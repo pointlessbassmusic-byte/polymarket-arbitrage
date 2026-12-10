@@ -34,6 +34,7 @@
 #   ./desk.sh repairbook  void closed trades booked at an impossible price (shows them, asks, stops and restarts the desk)
 #   ./desk.sh real        bounce-short sends REAL orders (needs arm + a funded perps balance; kept across restarts)
 #   ./desk.sh paper       bounce-short back to paper (kept across restarts)
+#   ./desk.sh account     every fill and settlement on the Kalshi account, from any app or bot (read-only)
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
 # Docker is not running (so they also work before the first deploy).
@@ -429,10 +430,11 @@ case "${1:-}" in
   pushstatus) cmd_pushstatus ;;
   repairbook) cmd_repairbook ;;
   real) cmd_trade real ;;
+  account) dc run --rm desk python -m cryptobot.account_check ;;
   paper) cmd_trade sim ;;
   review) dc run --rm desk python -m cryptobot.review --state /data ;;
   polyus) cmd_polyus ;;
   polyhistory) dc run --rm desk python -m cryptobot.polymarket_us_history --out /data/polymarket_us_record.json ;;
   digest) dc run --rm desk python -m cryptobot.desk --digest --state-dir /data ;;
-  *) sed -n '2,36p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,37p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac
