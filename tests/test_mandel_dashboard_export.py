@@ -39,6 +39,15 @@ def test_round_trips_match_the_tracker_and_mark_the_official_prints():
     assert round(sum(t["shadow_pnl_usd"] for t in trips if t["shadow_pnl_usd"] is not None), 2) == prog["shadow_pnl_usd"]
 
 
+def test_clean_journal_has_no_outage_rows_and_every_row_says_so():
+    """Added 2026-12-10: each round trip carries the tracker's verdict, and a session counts outage trips apart. With
+    none, every total is what it was (tests/test_mandel_tracker_outage.py has the journal with an outage trip)."""
+    j = _journal()
+    assert [(t["outage"], t["outage_reason"]) for t in X.round_trips(j)] == [(False, None), (False, None)]
+    assert [s["outage_trips_closed"] for s in X.paper_sessions(j)] == [0, 0]
+    assert T.calendar_progress(j)["outage_trips"] == 0
+
+
 def test_sessions_carry_ibs_rules_and_the_running_total():
     s = X.paper_sessions(_journal())
     assert [r["day"] for r in s] == ["2026-10-22", "2026-10-23"]

@@ -8,7 +8,9 @@ Writes ``strategies.json`` (one row per test, the dashboard's table) and appends
 ``history.jsonl`` (one row per test per day, the dashboard's progress chart). Sources, read-only:
 
   * Mandel's forward tests from the theory registry (status, decision rule) plus what each one counts:
-    the paper journal for T-559 / T-560 (sessions, fills, fill gap vs the modelled price, realised P&L),
+    the paper journal for T-559 / T-560 and the live journal for T-744 (sessions, fills, fill gap vs the official
+    prints, the share of auction orders filled, realised P&L over the round trips the rules asked for; and, apart,
+    what went wrong: unfilled orders, sessions nobody decided, missed and failed phases, outage trips),
     archived option-chain capture days for T-541 / T-542, event days since registration for T-543;
   * the children's tests from ``state/children/forward_tests.json`` (their own figures, unverified).
 
@@ -21,10 +23,12 @@ import argparse
 import gzip
 import json
 import os
-from datetime import date
+from collections.abc import Mapping
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Optional
 
+from mandel.live import nyse
 from mandel.paths import MANDEL_ROOT
 
 OUT = MANDEL_ROOT / "state" / "tracker"
@@ -74,15 +78,21 @@ def _registry() -> dict:
 
 
 def _journal(path: Path) -> list[dict]:
+    """The journal's rows that are not dry runs, oldest first. A line that is not JSON, or not a JSON object, is skipped,
+    and a damaged byte costs that line only, as in the runner's own reader (runner._rows): the live loss guard reads the
+    journal through this function before every order phase, and one torn write must not stop the morning's sale. No
+    journal is an empty list; a journal that exists and cannot be opened still raises."""
     if not path.exists():
         return []
     out = []
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
-            out.append(json.loads(line))
+            r = json.loads(line)
         except ValueError:
             continue
-    return [r for r in out if not r.get("dry_run")]
+        if isinstance(r, dict) and not r.get("dry_run"):
+            out.append(r)
+    return out
 
 
 def _bundles() -> dict:
@@ -103,16 +113,215 @@ def _rows_of(bundles: dict, name: str) -> list[dict]:
         return [json.loads(line) for line in f]
 
 
-def calendar_progress(journal: list[dict]) -> dict:
-    """T-559 from the journal: sessions decided, fills, mean fill gap vs the modelled (snapshot) price, P&L."""
-    days = {str(r.get("day")) for r in journal if r.get("kind") == "close.decision"}
-    # one row per order: the reconcile phase re-journaled every fill for three sessions before 2026-10-26
+def _order_id_parts(cid) -> tuple:
+    """(when, day) of a sleeve order id m-<cls|opg>-<SYM>-<YYYY-MM-DD>-<hex>: 'cls' or 'opg', and the session the order
+    was decided on. A part the id does not carry is None (hand-made ids such as m-cls-QQQM-1)."""
+    p = str(cid or "").split("-")
+    when = p[1] if len(p) > 2 and p[1] in ("cls", "opg") else None
+    try:
+        day = date.fromisoformat("-".join(p[3:6])).isoformat() if len(p) >= 7 else None
+    except ValueError:
+        day = None
+    return when, day
+
+
+def fill_day(fill: dict) -> Optional[str]:
+    """The session a filled order belongs to: the day in its client id, else the New York date it filled on."""
+    return _order_id_parts(fill.get("client_order_id"))[1] or nyse.ny_date(fill.get("filled_at"))
+
+
+def decided_days(journal: list[dict]) -> set:
+    """The sessions with a close decision that was not a dry run: the days the close phase is known to have run on."""
+    return {str(r.get("day")) for r in journal if r.get("kind") == "close.decision" and not r.get("dry_run")}
+
+
+def decisions(journal: list[dict]) -> dict:
+    """{session: the targets of its close decision} over the close decisions that were not dry runs. The targets are what
+    the rule asked for that night ({"QQQM": 1200.0, "SPYM": 0}: dollars, 0 = flat); a decision without readable targets
+    maps to {} and so asks for nothing."""
+    return {str(r.get("day")): (r.get("targets") if isinstance(r.get("targets"), dict) else {})
+            for r in journal if r.get("kind") == "close.decision" and not r.get("dry_run")}
+
+
+def sessions_undecided(decided: set) -> Optional[int]:
+    """NYSE sessions between the first and the last close decision that have none: closes on which the sleeve placed
+    nothing because nothing decided. This is the count that does not depend on the box having been up to write a row: a
+    'phase.missed' row needs a run after the window (on a normal day no timer fires there), and a box that was down wrote
+    nothing at all. The silence after the last decision is not counted here (the box-silence alert reads the pushes).
+    None when the offline calendar does not cover the span."""
+    days = []
+    for d in decided:
+        try:
+            days.append(date.fromisoformat(d))
+        except ValueError:
+            continue
+    if not days:
+        return 0
+    try:
+        return sum(1 for d in nyse.sessions_between(min(days), max(days)) if d.isoformat() not in decided)
+    except LookupError:
+        return None
+
+
+def outage_reason(symbol: str, buy: dict, sell: dict, decided) -> Optional[str]:
+    """None when the closed round trip ``buy`` -> ``sell`` (two order.fill rows) is the holding its rule asks for, else
+    one sentence saying why it is not. Such a trip is an OUTAGE trip and is booked apart from the test's P&L.
+
+    Why this exists: the paper box last ran on 2026-11-16 and stopped holding the 4 QQQM and 10 SPYM it bought at that
+    close. The next sale closes a holding of weeks that no rule asked for, and FIFO would book it as one night of the
+    overnight rule.
+
+      QQQM (overnight rule)        NORMAL only if the exit is an opening order ('opg') on the next NYSE session after
+                                   the entry day.
+      anything else, i.e. SPYM     NORMAL only if the exit is a closing order ('cls') and every session strictly between
+      (IBS, turn of month: held    entry and exit has a close decision in the journal whose target for the symbol is
+      close to close, chained)     above zero: the rule was asked on each of those days and said hold.
+
+    ``decided`` is tracker.decisions(journal): {session: that close decision's targets}. A decision that targeted zero
+    asked to be flat: if the share was still there the next day, its closing sale went unfilled or was refused, and the
+    extra night is not the rule's (until 2026-12-10 any decision on the day counted as "hold", whatever it said). A
+    plain set of days is accepted and says nothing about targets, so no day in it shows a hold.
+
+    Everything else is an outage trip. That includes holdings that an outage did not cause but no rule asked for either:
+    an exit whose auction order went unfilled so the shares rode another night, an order whose fill is dated on another
+    day than its id (queued over a night), a fill with no day at all, and a day the offline calendar (mandel/live/nyse.py)
+    does not cover. NORMAL has to be shown; it is never assumed."""
+    days = []
+    for leg, r in (("entry", buy), ("exit", sell)):
+        id_day, at = _order_id_parts(r.get("client_order_id"))[1], nyse.ny_date(r.get("filled_at"))
+        if id_day and at and id_day != at:
+            return f"the {leg} order of {id_day} filled on {at}: not that session's order"
+        if not (id_day or at):
+            return f"the {leg} fill carries no day"
+        days.append(date.fromisoformat(id_day or at))
+    entry, exit_ = days
+    when = _order_id_parts(sell.get("client_order_id"))[0]
+    try:
+        if symbol == "QQQM":
+            if when != "opg":
+                return f"sold by {'a closing order' if when == 'cls' else 'an order of unknown kind'} on {exit_}: the overnight rule sells at the next open"
+            nxt = nyse.next_session(entry)
+            return None if exit_ == nxt else f"sold at the open of {exit_}, not of {nxt}, the session after the entry on {entry}"
+        if when != "cls":
+            return f"sold by {'an opening order' if when == 'opg' else 'an order of unknown kind'} on {exit_}: the rule sells at a close"
+        asked = decided if isinstance(decided, Mapping) else {d: None for d in decided}
+        bad = []
+        for d in nyse.sessions_between(entry, exit_):
+            if d.isoformat() not in asked:
+                bad.append(f"{d}: no close decision")
+                continue
+            try:
+                held = float((asked[d.isoformat()] or {}).get(symbol) or 0) > 0
+            except (TypeError, ValueError):
+                held = False
+            if not held:
+                bad.append(f"{d}: the close decision did not target {symbol}")
+        if bad:
+            return (f"{len(bad)} session(s) between {entry} and {exit_} on which nothing asked the rule to hold "
+                    f"({'; '.join(bad[:3])}" + (f"; and {len(bad) - 3} more" if len(bad) > 3 else "") + ")")
+    except LookupError as e:
+        return str(e)
+    return None
+
+
+def _sleeve_fills(journal: list[dict]) -> list[dict]:
+    """One row per filled sleeve stock order, oldest fill first: the reconcile phase re-journaled every fill for three
+    sessions before 2026-10-26, and the spread's 'm-xsp' orders are not the calendar sleeve's."""
     by_id = {}
     for r in journal:
         if r.get("kind") == "order.fill" and str(r.get("client_order_id", "")).startswith("m-") \
                 and not str(r.get("client_order_id", "")).startswith("m-xsp") and r.get("filled_avg_price"):
             by_id[r["client_order_id"]] = r
-    fills = list(by_id.values())
+    return sorted(by_id.values(), key=lambda r: str(r.get("filled_at")))
+
+
+RETIRE_MARGIN_S = 60                # a lot is checked against a decision's 'held' only when it filled this long before it
+
+
+def _fifo(journal: list[dict]) -> tuple:
+    """(closed trips, retired lots, open lots) of the sleeve's fills, FIFO by quantity per symbol.
+
+    A closed trip is one piece of a sale matched to the oldest open purchase: {symbol, qty, buy, sell, entry, exit,
+    outage_reason} (buy and sell are the order.fill rows; outage_reason as in ``outage_reason``).
+
+    A RETIRED lot is a purchase the account stopped holding without any sleeve sale: {symbol, qty, entry_day,
+    noticed_day, buy}. Every close and open decision journals what the account held ('held', read before that run's
+    orders). When the book built from the fills holds more of a symbol than the account did at a decision, the oldest
+    lots are retired down to the account's quantity. Why: a share sold by hand (the documented KILL procedure ends with
+    "the user closes any position by hand"), an account that was reset, or keys of another account leave a lot at the
+    head of the FIFO book for ever. Each later sale then pairs with the previous night's purchase: no QQQM trip is
+    "the next session's open" again, so every trip is booked as an outage trip, the rule's P&L freezes, and the
+    realised figure the live loss halt reads is computed against the wrong purchase prices. A retired lot carries no
+    P&L (its sale is not in the journal, so no price is known); it is counted and listed. Only lots that filled at
+    least RETIRE_MARGIN_S before the decision's own timestamp are compared, and a lot or a decision without a readable
+    time is left alone: retiring is never a guess."""
+    decided = decisions(journal)
+    marks = []
+    for r in journal:
+        if r.get("kind") in ("close.decision", "open.decision") and not r.get("dry_run") and isinstance(r.get("held"), dict):
+            t = nyse.instant(r.get("ts"))
+            if t is not None:
+                marks.append((t, r))
+    marks.sort(key=lambda m: m[0])
+    book, trips, retired = {}, [], []
+
+    def apply(mark) -> None:
+        t, row = mark
+        for sym, lots in book.items():
+            try:
+                held = float(row["held"].get(sym) or 0)
+            except (TypeError, ValueError):
+                continue
+            extra = sum(lot[0] for lot in lots) - held
+            while extra > 1e-9 and lots:
+                at = nyse.instant(lots[0][2].get("filled_at"))
+                if at is None or at > t - timedelta(seconds=RETIRE_MARGIN_S):
+                    break
+                take = min(extra, lots[0][0])
+                retired.append({"symbol": sym, "qty": take, "entry_day": fill_day(lots[0][2]), "noticed_day": str(row.get("day")),
+                                "buy": lots[0][2]})
+                lots[0][0] -= take
+                extra -= take
+                if lots[0][0] <= 1e-9:
+                    lots.pop(0)
+
+    mi = 0
+    for r in _sleeve_fills(journal):
+        at = nyse.instant(r.get("filled_at"))
+        while at is not None and mi < len(marks) and marks[mi][0] < at:
+            apply(marks[mi])
+            mi += 1
+        q, px, sym = float(r.get("filled_qty") or 0), float(r["filled_avg_price"]), r.get("symbol")
+        lots = book.setdefault(sym, [])
+        if r.get("side") == "buy":
+            lots.append([q, px, r])
+            continue
+        while q > 0 and lots:
+            take = min(q, lots[0][0])
+            trips.append({"symbol": sym, "qty": take, "buy": lots[0][2], "sell": r, "entry": lots[0][1], "exit": px,
+                          "outage_reason": outage_reason(sym, lots[0][2], r, decided)})
+            lots[0][0] -= take; q -= take
+            if lots[0][0] <= 0:
+                lots.pop(0)
+    for m in marks[mi:]:
+        apply(m)
+    return trips, retired, {sym: sum(lot[0] for lot in lots) for sym, lots in book.items() if lots}
+
+
+def open_lots(journal: list[dict]) -> dict:
+    """{symbol: shares} the journal's fills leave open, after the retired lots: what the sleeve should be holding now."""
+    return _fifo(journal)[2]
+
+
+def calendar_progress(journal: list[dict], today: Optional[date] = None) -> dict:
+    """T-559 (and, on the live journal, T-744) from the journal: sessions decided, fills, the fill gap vs the official
+    prints, the fill share, P&L over the round trips the rules asked for, and what went wrong (unfilled orders, missed
+    and failed phases, fills no print could be found for, outage trips, lots that left the account without a sleeve
+    order). ``today`` only dates 'older than one day' for ``fills_without_print``."""
+    today = today or date.today()
+    days = {str(r.get("day")) for r in journal if r.get("kind") == "close.decision"}
+    decided = decided_days(journal)
+    fills = _sleeve_fills(journal)
     rejected = sum(1 for r in journal if r.get("kind") == "order.rejected")
     # official prints (print.official rows, Yahoo): the rules are defined on the close and the open, the paper venue
     # fills at 15:44 ET and a few minutes after the open; every closed round trip is marked at both
@@ -127,41 +336,72 @@ def calendar_progress(journal: list[dict]) -> dict:
         if not p:
             return None
         return p.get("close") if when == "cls" else p.get("open")
-    # Realised P&L from fills: sells minus buys, per symbol, over closed round trips (FIFO by quantity); the shadow P&L
-    # is the same round trips at the official prints, where both legs have one.
-    pnl, book, shadow, shadow_paper, n_trips, n_shadowed = 0.0, {}, 0.0, 0.0, 0, 0
     gaps_bp = []                                           # T-559 criterion (a): |fill - official print| per side, bp, every filled order
-    for r in sorted(fills, key=lambda r: str(r.get("filled_at"))):
-        q, px, sym = float(r.get("filled_qty") or 0), float(r["filled_avg_price"]), r.get("symbol")
-        ref = _print(r.get("client_order_id"))
+    no_print = 0                                           # filled orders, older than a day, that criterion cannot score
+    for r in fills:
+        px, ref = float(r["filled_avg_price"]), _print(r.get("client_order_id"))
         if ref:
             gaps_bp.append(abs(px - ref) / ref * 1e4)
-        lots = book.setdefault(sym, [])
-        if r.get("side") == "buy":
-            lots.append([q, px, _print(r.get("client_order_id"))])
-        else:
-            sell_print = _print(r.get("client_order_id"))
-            while q > 0 and lots:
-                take = min(q, lots[0][0])
-                pnl += take * (px - lots[0][1])
-                n_trips += 1
-                if sell_print is not None and lots[0][2] is not None:
-                    shadow += take * (sell_print - lots[0][2])
-                    shadow_paper += take * (px - lots[0][1])
-                    n_shadowed += 1
-                lots[0][0] -= take; q -= take
-                if lots[0][0] <= 0:
-                    lots.pop(0)
+        else:                                              # yesterday's and today's bars may simply not be published yet
+            day = fill_day(r)
+            no_print += 1 if day is None or (today - date.fromisoformat(day)).days > 1 else 0
+    # Realised P&L from fills: sells minus buys, per symbol, over closed round trips (FIFO by quantity, _fifo); the
+    # shadow P&L is the same round trips at the official prints, where both legs have one. A trip that is not the
+    # holding its rule asks for (outage_reason) is summed apart and enters none of pnl, shadow, slippage or the trip counts.
+    pnl, shadow, shadow_paper, n_trips, n_shadowed = 0.0, 0.0, 0.0, 0, 0
+    outage_pnl, outage_list = 0.0, []
+    trips, retired, _ = _fifo(journal)
+    for t in trips:
+        take, px, entry = t["qty"], t["exit"], t["entry"]
+        if t["outage_reason"]:
+            outage_pnl += take * (px - entry)
+            outage_list.append((t["symbol"], fill_day(t["buy"]), fill_day(t["sell"])))
+            continue
+        pnl += take * (px - entry)
+        n_trips += 1
+        sell_print, buy_print = _print(t["sell"].get("client_order_id")), _print(t["buy"].get("client_order_id"))
+        if sell_print is not None and buy_print is not None:
+            shadow += take * (sell_print - buy_print)
+            shadow_paper += take * (px - entry)
+            n_shadowed += 1
     # an auction order that did not fill ends 'expired' on paper and 'canceled' (after the auction) or 'rejected'
     # (outside the acceptance window) on Alpaca live: all three are unfilled (T-744 criterion (b))
     expired = sum(1 for r in journal if r.get("kind") == "order.fill" and str(r.get("client_order_id", "")).startswith("m-")
                   and not str(r.get("client_order_id", "")).startswith("m-xsp")
                   and str(r.get("status")) in ("expired", "canceled", "cancelled", "rejected"))
+    # An order Alpaca refuses at submission never becomes an Alpaca order: the runner journals 'order.rejected' and no
+    # 'order.fill' row can follow, so the count above cannot see it. The registered text (LIVE_EXECUTION_TEST.md) counts
+    # a rejected auction order as unfilled, so each one is counted here once, by client id. An id that does have an
+    # order.fill row is left to that row (a submit that timed out after the order reached the broker is not unfilled
+    # twice, and not unfilled at all if it filled).
+    known = {str(r.get("client_order_id")) for r in journal if r.get("kind") == "order.fill"}
+    refused = {str(r["order"].get("client_order_id", "")) for r in journal if r.get("kind") == "order.rejected" and isinstance(r.get("order"), dict)}
+    rejected_auction = sum(1 for cid in refused if cid.startswith(("m-cls-", "m-opg-")) and cid not in known)
+    unfilled = expired + rejected_auction
+
+    def _phase_rows(kind: str) -> int:                     # the options phase is the spread's (spread_progress counts it)
+        return sum(1 for r in journal if r.get("kind") == kind and r.get("phase") != "options")
     last = [r for r in journal if r.get("kind") == "close.decision"][-1:]
     old_code = bool(last and "SPLG" in (last[0].get("targets") or {}))        # the pre-2026-10-21 runner (SPLG, auction orders)
     return {"n_now": len(days), "fills": len(fills), "rejected": rejected, "expired": expired, "old_code": old_code,
-            "auction_fill_share": round(len(fills) / (len(fills) + expired), 4) if (len(fills) + expired) else None,
+            "rejected_auction": rejected_auction, "unfilled": unfilled,
+            "auction_fill_share": round(len(fills) / (len(fills) + unfilled), 4) if (len(fills) + unfilled) else None,
             "pnl_usd": round(pnl, 2) if fills else None, "round_trips": n_trips,
+            # closed trips no rule asked for (see outage_reason): never in pnl_usd, always shown next to it
+            "outage_trips": len(outage_list), "outage_pnl_usd": round(outage_pnl, 2) if outage_list else None,
+            "outage_trip_list": outage_list,
+            # every closed trip, outage or not: the money that actually left or entered the account. A loss limit must
+            # read this one, not pnl_usd.
+            "realised_pnl_usd": round(pnl + outage_pnl, 2) if fills else None,
+            # purchases the account stopped holding with no sleeve sale in the journal (see _fifo): no price, so no P&L;
+            # whatever they lost is in NO figure here, realised_pnl_usd included
+            "lots_retired": len(retired),
+            "lots_retired_list": [(x["symbol"], x["entry_day"], x["qty"], x["noticed_day"]) for x in retired],
+            "sessions_undecided": sessions_undecided(decided),
+            "phase_missed": _phase_rows("phase.missed"), "phase_failed": _phase_rows("phase.failed"),
+            "print_official_missing": sum(1 for r in journal if r.get("kind") == "print.official.missing"),
+            "live_skipped": sum(1 for r in journal if r.get("kind") == "live.skipped"),
+            "fills_without_print": no_print,
             "shadow_pnl_usd": round(shadow, 2) if n_shadowed else None,          # the same trips at the official prints
             "slippage_usd": round(shadow_paper - shadow, 2) if n_shadowed else None,   # paper minus official, those trips
             "shadowed_trips": n_shadowed,
@@ -188,7 +428,18 @@ def spread_progress(journal: list[dict]) -> dict:
                   and r.get("status") == "expired")
     filled = sum(1 for r in journal if r.get("kind") == "order.fill" and str(r.get("client_order_id", "")).startswith("m-xsp-open")
                  and r.get("status") == "filled")
-    return {"n_now": len(closed), "opened": len(opened), "filled": filled, "expired": expired, "last_plan": last}
+    # A cycle counts when one of our closing orders FILLED, by order id. Until 2026-12-10 it counted closing orders
+    # SENT; a closing order is now sent again on each session while the spread is still held (a day limit at the mid can
+    # expire), so the sends would count one spread several times. No closing order had been sent when this changed.
+    closed_ids = {str(r.get("client_order_id")) for r in journal if r.get("kind") == "order.fill" and r.get("status") == "filled"
+                  and str(r.get("client_order_id", "")).startswith("m-xsp-close")}
+    return {"n_now": len(closed_ids), "opened": len(opened), "filled": filled, "expired": expired, "last_plan": last,
+            "closing_sent": len(closed),
+            # a spread that was held and is no longer in the account with no closing order of ours (expired, assigned or
+            # closed by the broker during an outage): the row carries the broker's activities, no P&L is computed here
+            "gone": sum(1 for r in journal if r.get("kind") == "spread.gone"),
+            "phase_missed": sum(1 for r in journal if r.get("kind") == "phase.missed" and r.get("phase") == "options"),
+            "phase_failed": sum(1 for r in journal if r.get("kind") == "phase.failed" and r.get("phase") == "options")}
 
 
 def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
@@ -206,8 +457,12 @@ def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
     fills = [r for r in wide if r.get("kind") == "order.fill" and "-open-" in str(r.get("client_order_id", ""))]
     out["T-568"] = {"filled": sum(1 for r in fills if r.get("status") == "filled"),
                     "expired": sum(1 for r in fills if r.get("status") == "expired"),
-                    "n_now": sum(1 for r in wide if r.get("kind") == "order.fill" and "-close-" in str(r.get("client_order_id", ""))
-                                 and r.get("status") == "filled")}
+                    "gone": sum(1 for r in wide if r.get("kind") == "spread.gone"),
+                    # runs that could not tell what became of a spread in state (the broker could not be asked, or its
+                    # answer contradicts the journal): the state file stayed and nothing was planned for that underlying
+                    "unknown": sum(1 for r in wide if r.get("kind") == "spread.unknown"),
+                    "n_now": len({str(r.get("client_order_id")) for r in wide if r.get("kind") == "order.fill"
+                                  and "-close-" in str(r.get("client_order_id", "")) and r.get("status") == "filled"})}
     try:
         fam = json.loads((base / "status.json").read_text()).get("families", {})
     except (OSError, ValueError):
@@ -247,15 +502,45 @@ def _days_since(d: Optional[str], today: date) -> Optional[int]:
     return (today - date.fromisoformat(d)).days if d else None
 
 
-def live_progress(journal: list[dict]) -> dict:
-    """T-744 from the live journal: the calendar accounting plus the arming and halt records."""
-    cal = calendar_progress(journal)
+def trouble(p: dict, orders: bool = True) -> str:
+    """What went wrong, as the tail of a status line: empty when nothing did. Unfilled orders count against T-744's
+    criterion (b). The rest is what the fill share cannot see, because no order exists: a session without a close
+    decision and a missed phase are closes (or opens) on which nothing was placed; a failed or skipped run is one
+    attempt that placed nothing (the timers fire each phase more than once inside its window, so the session may still
+    have been served by the retry). A fill without a print is a hole in criterion (a); an outage trip is P&L booked
+    apart. ``orders=False`` leaves the order counts out (the paper venue runs no auction)."""
+    out = []
+    if orders and p.get("unfilled"):
+        out.append(f"{p['unfilled']} auction order(s) unfilled ({p['expired']} after acceptance, "
+                   f"{p['rejected_auction']} rejected at submission)")
+    if p.get("sessions_undecided"):
+        out.append(f"{p['sessions_undecided']} session(s) without a close decision")
+    if p.get("phase_missed"):
+        out.append(f"{p['phase_missed']} phase(s) missed")
+    if p.get("phase_failed"):
+        out.append(f"{p['phase_failed']} run(s) failed")
+    if orders and p.get("live_skipped"):
+        out.append(f"{p['live_skipped']} run(s) skipped (clock, open order or oversized position)")
+    if orders and p.get("fills_without_print"):
+        out.append(f"{p['fills_without_print']} fill(s) without an official print")
+    if p.get("outage_trips"):
+        out.append(f"{p['outage_trips']} outage trip(s) booked apart ({p['outage_pnl_usd']:+.2f} USD, not in the P&L)")
+    if p.get("lots_retired"):
+        out.append(f"{p['lots_retired']} lot(s) left the account without a sleeve order (no price, in no P&L)")
+    return "; " + ", ".join(out) if out else ""
+
+
+def live_progress(journal: list[dict], today: Optional[date] = None) -> dict:
+    """T-744 from the live journal: the calendar accounting plus the arming and halt records. ``unfilled`` (orders that
+    ended canceled, expired or rejected after Alpaca accepted them, plus orders rejected at submission), the sessions
+    nobody decided and the missed and failed phases come with it, and ``trouble`` says them in words."""
+    cal = calendar_progress(journal, today)
     armed = [r for r in journal if r.get("kind") == "live.armed"]
     not_armed = [r for r in journal if r.get("kind") == "live.not_armed"]
     cal.update(armed_rows=len(armed) + len(not_armed), switch_on=any(r.get("switch") for r in armed),
                first_armed=min((str(r.get("ts"))[:10] for r in armed if r.get("switch")), default=None),
                halted=any(r.get("kind") == "live.halted" for r in journal),
-               skipped=sum(1 for r in journal if r.get("kind") == "live.skipped"),
+               skipped=cal["live_skipped"], trouble=trouble(cal).lstrip("; "),
                blocked=any(r.get("kind") == "live.blocked" for r in journal),
                fill_days=len({str(r.get("filled_at"))[:10] for r in journal if r.get("kind") == "order.fill"
                               and r.get("status") == "filled" and r.get("filled_avg_price")}))
@@ -265,10 +550,10 @@ def live_progress(journal: list[dict]) -> dict:
 def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: Path = LIVE_JOURNAL) -> list[dict]:
     reg = _registry()
     journal = _journal(journal_path)
-    live = live_progress(_journal(live_journal_path))
+    live = live_progress(_journal(live_journal_path), today)
     bundles = _bundles()
     arch = archive_progress(bundles, today)
-    cal, spr = calendar_progress(journal), spread_progress(journal)
+    cal, spr = calendar_progress(journal, today), spread_progress(journal)
     box = linode_progress()
     rows = []
     for tid, m in MANDEL_TESTS.items():
@@ -280,10 +565,13 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
         if tid == "T-559":
             blocked = cal["n_now"] and not cal["fills"] and (cal["rejected"] or cal["expired"])
             row.update(n_now=cal["n_now"] if cal["fills"] else 0, fills=cal["fills"], pnl_usd=cal["pnl_usd"], capital_usd=None,
+                       outage_trips=cal["outage_trips"], outage_pnl_usd=cal["outage_pnl_usd"], sessions_undecided=cal["sessions_undecided"],
+                       lots_retired=cal["lots_retired"],
+                       phase_missed=cal["phase_missed"], phase_failed=cal["phase_failed"], fills_without_print=cal["fills_without_print"],
                        status=(f"waiting: {cal['n_now']} session(s) decided, {cal['rejected']} order(s) rejected and {cal['expired']} "
                                "expired, 0 filled (SPLG renamed SPYM; paper runs no auction)" if blocked else
                                "running" if cal["n_now"] else ("installed: first close orders at the next 3:44 pm ET close" if journal
-                                                                else "waiting on the Linode install")),
+                                                                else "waiting on the Linode install")) + trouble(cal, orders=False),
                        next_step=("re-pin the Linode paper checkout to the fixed commit (deploy/paper/install.sh with PIN)"
                                   if blocked and cal["old_code"] else "run deploy/paper/install.sh on the Linode"
                                   if not (cal["n_now"] or journal) else "reconcile fills daily"),
@@ -291,7 +579,9 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
         elif tid == "T-560":
             row.update(n_now=spr["n_now"], status=(f"running: {spr['opened']} opening order(s), {spr['filled']} filled, "
                                                    f"{spr['expired']} expired at the mid" if spr["opened"] else
-                                                   ("installed: waiting for a qualifying spread" if journal else "waiting on the Linode install")),
+                                                   ("installed: waiting for a qualifying spread" if journal else "waiting on the Linode install"))
+                       + (f"; {spr['gone']} spread(s) gone from the account unwatched (spread.gone rows: expired or assigned, no P&L booked)"
+                          if spr["gone"] else "") + trouble(spr),
                        next_step=spr["last_plan"] or "first plan at 15:20 ET once installed",
                        started=None if not spr["opened"] else REGISTERED[tid], source="paper journal")
         elif tid in ("T-541", "T-542"):
@@ -324,21 +614,31 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
             p = box[tid]
             row.update(n_now=p["n_now"], fills=p["filled"], status=(f"running: {p['filled']} spread(s) open, {p['expired']} opening "
                                                                     "order(s) expired at the mid" if (p["filled"] or p["expired"])
-                                                                    else "installed: first record after tonight's run"),
+                                                                    else "installed: first record after tonight's run")
+                       + (f"; {p['gone']} spread(s) gone from the account unwatched (spread.gone rows: expired or assigned, no P&L booked)"
+                          if p["gone"] else "")
+                       + (f"; {p['unknown']} run(s) could not tell whether a spread in state is held (spread.unknown rows: the state "
+                          "file stays, nothing is planned beside it)" if p["unknown"] else ""),
                        next_step="none: runs on its timers", started=REGISTERED.get(tid) if p["filled"] else None,
                        source="capture box wide-journal.jsonl")
         elif tid == "T-744":
             gap = live["fill_gap_bp_mean"]
             row.update(n_now=live["fill_days"], fills=live["fills"], pnl_usd=live["pnl_usd"], capital_usd=400,
                        fill_gap_bp_mean=gap, fill_gap_bp_upper95=live["fill_gap_bp_upper95"], fill_gap_n=live["fill_gap_n"],
-                       auction_fill_share=live["auction_fill_share"], unfilled=live["expired"],
+                       auction_fill_share=live["auction_fill_share"], unfilled=live["unfilled"], expired=live["expired"],
+                       rejected_auction=live["rejected_auction"], sessions_undecided=live["sessions_undecided"],
+                       phase_missed=live["phase_missed"], phase_failed=live["phase_failed"],
+                       skipped=live["skipped"], print_official_missing=live["print_official_missing"],
+                       fills_without_print=live["fills_without_print"], outage_trips=live["outage_trips"],
+                       outage_pnl_usd=live["outage_pnl_usd"], lots_retired=live["lots_retired"], realised_pnl_usd=live["realised_pnl_usd"],
                        status=("BLOCKED: the live account refuses to trade" if live["blocked"] else
                                "HALTED: marked loss passed the cap; buys stopped, held shares sell by their rule; the user decides" if live["halted"] else
                                f"running: {live['fill_days']} session(s) with a fill, {live['fills']} auction fills"
                                + (f", mean gap {gap} bp" if gap is not None else "") if live["fills"] else
                                "armed: the switch is set, no fill yet" if live["switch_on"] else
                                "installed, not armed: timers run and place nothing" if live["armed_rows"] else
-                               "waiting on the user: install deploy/live/install.sh, fund the live account, type the switch"),
+                               "waiting on the user: install deploy/live/install.sh, fund the live account, type the switch")
+                       + ("; " + live["trouble"] if live["trouble"] else ""),
                        next_step=("remove the HALT file only after reading the journal" if live["halted"] else
                                   "reconcile fills daily; read at 60 sessions" if live["fills"] else
                                   "first auction orders at the next 15:40 ET close" if live["switch_on"] else

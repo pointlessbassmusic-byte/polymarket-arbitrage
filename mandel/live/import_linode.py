@@ -7,6 +7,10 @@ summaries (branch capture/status: status.json, scores.json, calibration.json, sh
 Fetches both branches, copies their files to state/linode/<branch>/, writes state/tracker/capture_status.json and
 calibration.json for the evidence graph, then rebuilds the tracker (with the paper journal) and the evidence graph.
 Read-only on GitHub; the files hold no raw market data.
+
+It also writes state/tracker/box_pushes.json: when each branch was last pushed, as read at this fetch. The evidence
+graph's box-silence monitor works from that record; from 2026-11-16 the box pushed nothing on any branch for 24 days
+and no file said so.
 """
 
 from __future__ import annotations
@@ -15,8 +19,9 @@ import argparse
 import json
 import shutil
 import subprocess
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
+from typing import Optional
 
 from mandel.paths import MANDEL_ROOT
 
@@ -24,26 +29,85 @@ REPO = MANDEL_ROOT.parent
 DEST = MANDEL_ROOT / "state" / "linode"
 TRACKER = MANDEL_ROOT / "state" / "tracker"
 BRANCHES = ("paper/journal", "capture/status", "live/journal")
+BOX_PUSHES = TRACKER / "box_pushes.json"
+SPORTS_REPO = REPO.parent / "pointless-repo"       # sibling checkout of the sports repo: the same Linode pushes its telemetry branch
+SPORTS_PATH = "sports/telemetry"
 
 
-def _git(*args: str) -> str:
-    return subprocess.run(["git", "-C", str(REPO), *args], check=True, capture_output=True, text=True).stdout
+def _git(*args: str, repo: Optional[Path] = None) -> str:
+    return subprocess.run(["git", "-C", str(repo or REPO), *args], check=True, capture_output=True, text=True).stdout
 
 
-def fetch() -> dict:
-    out = {}
+def head_commit_time(ref: str, repo: Optional[Path] = None) -> Optional[str]:
+    """Committer time (ISO 8601, git's %cI) of the commit `ref` points at; None when the ref does not exist or git cannot
+    read it. The box commits and pushes in one script (deploy/*/push_*.sh), so a branch head's commit time is the time of
+    its last push to within seconds."""
+    try:
+        return _git("log", "-1", "--format=%cI", ref, "--", repo=repo).strip() or None
+    except (subprocess.CalledProcessError, OSError):
+        return None
+
+
+def _branch_absent(branch: str, repo: Path) -> bool:
+    """True only when origin answered and has no such branch: `git ls-remote --exit-code` exits 2 when no ref matches
+    (git-ls-remote(1), https://git-scm.com/docs/git-ls-remote) and with another status when it could not ask. A fetch
+    that failed for any other reason leaves the push time unknown, which is not the same as 'never pushed'."""
+    try:
+        return subprocess.run(["git", "-C", str(repo), "ls-remote", "--exit-code", "origin", f"refs/heads/{branch}"],
+                              capture_output=True, text=True).returncode == 2
+    except OSError:
+        return False
+
+
+def record_box_pushes(pushed: dict, unreachable: list, path: Optional[Path] = None, sports_repo: Optional[Path] = None,
+                      now: Optional[datetime] = None) -> dict:
+    """Write {"checked_at": iso, "paths": {branch: iso or null}} for the evidence graph's box-silence monitor (null: the
+    branch does not exist yet). Branches whose fetch failed are listed under "unreachable" and left out of "paths": the
+    remote-tracking ref of an earlier fetch would give an old time, and an unreachable GitHub would then read as a
+    silent box. The sports repo's telemetry branch is added from the sibling checkout when it is there, read only and
+    never fetched from here, so its time is as old as that checkout's last fetch; nothing about it can fail the import."""
+    rec = {"checked_at": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"), "paths": dict(pushed)}
+    if unreachable:
+        rec["unreachable"] = sorted(unreachable)
+    try:
+        sports = SPORTS_REPO if sports_repo is None else sports_repo
+        t = head_commit_time("origin/telemetry", sports) if (sports / ".git").exists() else None    # its own checkout, never a parent's
+        if t:
+            rec["paths"][SPORTS_PATH] = t
+    except Exception:                                    # corroboration only
+        pass
+    path = BOX_PUSHES if path is None else path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rec, indent=1))
+    return rec
+
+
+def fetch(repo: Optional[Path] = None, dest: Optional[Path] = None, pushes_path: Optional[Path] = None,
+          sports_repo: Optional[Path] = None, now: Optional[datetime] = None) -> dict:
+    repo, dest = repo or REPO, dest or DEST
+    out, pushed, unreachable = {}, {}, []
     for b in BRANCHES:
         try:
-            _git("fetch", "-q", "origin", b)
+            _git("fetch", "-q", "origin", b, repo=repo)
         except subprocess.CalledProcessError:
             out[b] = []
+            if _branch_absent(b, repo):
+                pushed[b] = None                       # no such branch (live/journal before the live install)
+            else:
+                unreachable.append(b)                  # could not ask: unknown, and the files under dest are the last import's
             continue
-        files = [f for f in _git("ls-tree", "--name-only", f"origin/{b}").split() if f]
-        d = DEST / b.replace("/", "_")
+        files = [f for f in _git("ls-tree", "--name-only", f"origin/{b}", repo=repo).split() if f]
+        d = dest / b.replace("/", "_")
         d.mkdir(parents=True, exist_ok=True)
         for f in files:
-            (d / f).write_text(_git("show", f"origin/{b}:{f}"))
+            (d / f).write_text(_git("show", f"origin/{b}:{f}", repo=repo))
         out[b] = files
+        t = head_commit_time(f"origin/{b}", repo)
+        if t:
+            pushed[b] = t
+        else:
+            unreachable.append(b)                      # fetched yet unreadable: unknown, never 'no such branch'
+    record_box_pushes(pushed, unreachable, pushes_path, sports_repo, now)
     return out
 
 

@@ -60,7 +60,7 @@
   <p class="note">The calendar sleeve on Alpaca paper (QQQM overnight; SPYM on IBS &lt; 0.2 and the turn of the month). Paper fills land at 15:44 and ~09:33 ET; the official-print shadow marks the same trips at the auction prints the rules are defined on. Both columns appear once the runner's reconcile records prints (from 2026-11-03).</p>
   <div class="grid">
     <div class="card"><h3>Realised P&amp;L by session</h3><p class="note">Bars: round trips closed that day. Line: running total.</p><div class="chart" id="pnl-chart" data-source="paper_sessions paper_by_day"><svg viewBox="0 0 640 240"></svg><div class="tip"></div></div></div>
-    <div class="card"><h3>Round trips</h3><p class="note">Paper fill vs the official print where one exists.</p><div class="tbl"><table id="trips" data-source="paper_round_trips" data-row-key="entry_day,symbol,exit_day"><thead><tr><th data-field="exit_day">Exit</th><th data-field="symbol">Symbol</th><th data-field="rule">Rule</th><th class="num" data-field="qty">Qty</th><th class="num" data-field="entry">Entry</th><th class="num" data-field="exit">Exit px</th><th class="num" data-field="pnl_usd">Paper $</th><th class="num" data-field="shadow_pnl_usd">Official $</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="card"><h3>Round trips</h3><p class="note">Paper fill vs the official print where one exists. A trip marked outage was held while the box was down, not by a rule: it is listed and counted in no total.</p><div class="tbl"><table id="trips" data-source="paper_round_trips" data-row-key="entry_day,symbol,exit_day"><thead><tr><th data-field="exit_day">Exit</th><th data-field="symbol">Symbol</th><th data-field="rule">Rule</th><th class="num" data-field="qty">Qty</th><th class="num" data-field="entry">Entry</th><th class="num" data-field="exit">Exit px</th><th class="num" data-field="pnl_usd">Paper $</th><th class="num" data-field="shadow_pnl_usd">Official $</th></tr></thead><tbody></tbody></table></div></div>
   </div>
   <div class="grid" style="margin-top: var(--cds-gap-md)">
     <div class="card"><h3>Fills</h3><p class="note">Every filled stock order, with the gap to the official print in basis points once recorded.</p><div class="tbl"><table id="fills" data-source="paper_fills" data-row-key="filled_at"><thead><tr><th data-field="filled_at">Filled (UTC)</th><th data-field="symbol">Symbol</th><th data-field="phase">Phase</th><th data-field="side">Side</th><th class="num" data-field="qty">Qty</th><th class="num" data-field="price">Price</th><th class="num" data-field="official_print">Official</th><th class="num" data-field="gap_bp">Gap bp</th></tr></thead><tbody></tbody></table></div></div>
@@ -102,14 +102,17 @@
     title: 'Paper P&L by exit day', description: 'Round-trip P&L summed by exit day, with the running total.',
     inputs: ['paper_round_trips', 'paper_sessions'],
     fn: (paper_round_trips, paper_sessions) => {
-      const by = {}; paper_round_trips.forEach(t => { by[t.exit_day] = (by[t.exit_day] || 0) + Number(t.pnl_usd); });
-      let cum = 0; return paper_sessions.map(s => { const p = by[s.day] || 0; cum += p; return {day: s.day, pnl_usd: p, cum_usd: cum}; });
+      // rows the tracker flags `outage` (held while the box was down, not a rule's holding) are in no total
+      // a trip counts on the first session row at or after its exit day (an exit day with no close decision has no row), as in dashboard_export.paper_sessions
+      const trips = paper_round_trips.filter(t => !t.outage).slice().sort((a, b) => String(a.exit_day).localeCompare(String(b.exit_day)));
+      let cum = 0, i = 0; return paper_sessions.map(s => { let p = 0; while (i < trips.length && String(trips[i].exit_day) <= String(s.day)) { p += Number(trips[i].pnl_usd); i++; } cum += p; return {day: s.day, pnl_usd: p, cum_usd: cum}; });
     }
   });
   dash.calc('paper_total', {
     title: 'Paper totals', description: 'Realised P&L, round trips, winners, sessions and the official-print shadow where prints exist.',
     inputs: ['paper_round_trips', 'paper_sessions'],
-    fn: (paper_round_trips, paper_sessions) => {
+    fn: (all_round_trips, paper_sessions) => {
+      const paper_round_trips = all_round_trips.filter(t => !t.outage);   // the tracker's pnl_usd: outage trips are in no total
       const pnl = paper_round_trips.reduce((a, t) => a + Number(t.pnl_usd), 0);
       const sh = paper_round_trips.filter(t => t.shadow_pnl_usd !== null && t.shadow_pnl_usd !== undefined);
       return [{pnl_usd: pnl, trips: paper_round_trips.length, wins: paper_round_trips.filter(t => Number(t.pnl_usd) > 0).length,
@@ -236,7 +239,7 @@
     root.querySelectorAll('[data-source][data-field]').forEach(el => { const g = dash.data(el.dataset.source); el.classList.remove('dash-skeleton'); if (g.status !== 'ok' || !g.data.length) { el.textContent = '—'; return; } const v = g.data[0][el.dataset.field]; const f = el.dataset.field;
       el.textContent = v === null || v === undefined ? '—' : (f.endsWith('_usd') ? fmtUsd(Number(v)) : typeof v === 'number' ? fmtInt(v) : String(v)); if (f.endsWith('_usd')) { el.classList.toggle('pos', Number(v) > 0); el.classList.toggle('neg', Number(v) < 0); } });
     drawPnl(); drawProgress(); drawStatus(); drawTimeline(); drawStrip(); drawAlerts();
-    const tr = dash.data('paper_round_trips'); fillTable('trips', tr.status === 'ok' ? tr.data.slice().reverse() : null, ['exit_day', 'symbol', 'rule', 'qty', 'entry', 'exit', 'pnl_usd', 'shadow_pnl_usd'], {qty: {cls: 'num'}, entry: price, exit: price, pnl_usd: money, shadow_pnl_usd: money}, r => [r.entry_day, r.symbol, r.exit_day].map(encodeURIComponent).join(','));
+    const tr = dash.data('paper_round_trips'); fillTable('trips', tr.status === 'ok' ? tr.data.slice().reverse() : null, ['exit_day', 'symbol', 'rule', 'qty', 'entry', 'exit', 'pnl_usd', 'shadow_pnl_usd'], {rule: {fmt: (v, r) => (v || '—') + (r.outage ? ' · outage, in no total' : '')}, qty: {cls: 'num'}, entry: price, exit: price, pnl_usd: money, shadow_pnl_usd: money}, r => [r.entry_day, r.symbol, r.exit_day].map(encodeURIComponent).join(','));
     const fl = dash.data('paper_fills'); fillTable('fills', fl.status === 'ok' ? fl.data.slice().reverse() : null, ['filled_at', 'symbol', 'phase', 'side', 'qty', 'price', 'official_print', 'gap_bp'], {qty: {cls: 'num'}, price: price, official_print: price, gap_bp: {fmt: v => num(v) === null ? '—' : d3.format('.1f')(num(v)), cls: 'num'}});
     const wd = dash.data('wide_orders'); fillTable('wide', wd.status === 'ok' ? wd.data.slice().reverse() : null, ['day', 'underlying', 'kind', 'side', 'qty', 'price', 'status'], {qty: {cls: 'num'}, price: price, status: {pill: v => v === 'filled' ? 'ok' : v === 'expired' ? 'warn' : v === 'rejected' ? 'bad' : ''}});
     const ft = dash.data('children_forward_tests'); fillTable('ft', ft.status === 'ok' ? ft.data : null, ['id', 'owner', 'mode', 'n_now', 'n_target', 'pnl_usd', 'status'], {n_now: {cls: 'num'}, n_target: {cls: 'num'}, pnl_usd: money, mode: {pill: v => v === 'live' ? 'warn' : ''}});

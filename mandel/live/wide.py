@@ -3,9 +3,10 @@ Widened asset sleeves (forward tests T-567 and T-568): more assets, holds up to 
 =====================================================================================================================
 
     python -m mandel.live.wide close    [--dry-run]   # runs at 12:46 and 15:46 ET; acts only 4-16 min before that day's close
-    python -m mandel.live.wide options  [--dry-run]   # 15:27 ET: open or manage the GLD / TLT / USO put spreads
-    python -m mandel.live.wide reconcile
+    python -m mandel.live.wide options  [--dry-run]   # runs at 12:27 and 15:27 ET; acts only 15-45 min before that day's close
+    python -m mandel.live.wide reconcile                # fills of the last 14 days the journal does not hold yet
     python -m mandel.live.wide status
+    python -m mandel.live.wide verify                   # read-only: is the account short the spreads the state files name? exit 3 if not
 
   T-567  pre-holiday IWM: buy IWM at the close of the session before the last session ahead of a scheduled NYSE holiday,
          sell it at that pre-holiday session's close (T-349: +12.3 bps vs other days, 2000-2026, p 0.048; one-day hold).
@@ -22,6 +23,18 @@ Separate from T-559/T-560 in everything: its own capital (MANDEL_WIDE_CAPITAL, d
 (MANDEL_WIDE_STATE), client-order prefix 'w-', KILL file, and Alpaca keys (a second paper account is recommended so the
 two forward records do not share cash). Paper only, under the same live switch as mandel.live.alpaca. Never borrows:
 the IWM slot is capped by cash plus what it already holds; a spread is opened only when its max loss fits its budget.
+
+A spread in state whose short leg is no longer in the account is journaled 'spread.closed' when one of our closing
+orders filled, 'spread.unfilled' when its opening order never filled (it expired at the mid or was rejected), and
+'spread.gone' when it was held and no closing order of ours filled: it expired, was assigned or was closed by the
+broker, typically while the box was down. That row carries the broker's activity rows on the two legs and no P&L; an
+assigned ETF put leaves shares in the account that no sleeve here manages. When the broker cannot be asked, or its
+answer contradicts the journal, the row is 'spread.unknown': the state file stays and nothing is planned for that
+underlying that day (alpaca.spread_opening has the rules). A state file is kept, with the closing order's id, after a
+closing order is SENT: the order is a day limit at the mid and both closing orders of the first eight weeks expired.
+
+The options phase acts once per underlying and session, inside its window: a 'spread.plan' or 'spread.check' row for
+(underlying, today) in the journal stops a second run, as the paper runner's does.
 """
 
 from __future__ import annotations
@@ -49,17 +62,20 @@ MONTHEND_SLOT = 0.30                                # T-576: IEF held over the m
 SPREADS = {"GLD": 5.0, "TLT": 2.0, "USO": 2.0}       # underlying -> width in points
 SPREAD_BUDGET = 0.10                                # max loss per spread, of CAPITAL
 CLOSE_WINDOW_MIN = (4, 16)                          # act only this many minutes before the session's close
+OPTIONS_WINDOW_MIN = (15, 45)                       # the spreads: the paper runner's options window (runner.WINDOW_MIN)
+VERIFY_MISMATCH = 3                                 # 'verify' exit status: the account is not the one this state describes
+RECONCILE_DAYS = 14                                 # broker fills read this far back (deduped by the journal); with 3, one
+                                                    # failed reconcile on a Friday or any longer outage dropped fills for good
 
 
 # ------------------------------------------------------------------------------------------------ calendar --
 
 def sessions_from(cal: list) -> dict:
-    """{date: close time} from Alpaca /v2/calendar rows."""
-    out = {}
-    for c in cal:
-        hh, mm = (c.get("close") or "16:00").split(":")[:2]
-        out[date.fromisoformat(c["date"])] = dtime(int(hh), int(mm))
-    return out
+    """{date: close time, or None} from Alpaca /v2/calendar rows: the parser the paper and live runners share
+    (alpaca.session_closes). A row without a readable close maps to None, not to an assumed 16:00, and the close phase
+    then sends nothing: on an early close a 15:46 'day' order would be queued for the next session."""
+    from mandel.live.alpaca import session_closes
+    return session_closes(cal)
 
 
 def is_pre_holiday(day: date, sess: dict) -> bool:
@@ -92,10 +108,13 @@ def monthend_target(day: date, sess: dict) -> bool:
     return not any(d > nxt and (d.year, d.month) == (nxt.year, nxt.month) for d in sess)
 
 
-def in_close_window(now: datetime, close_t: dtime) -> bool:
+def in_close_window(now: datetime, close_t: Optional[dtime], window: tuple = CLOSE_WINDOW_MIN) -> bool:
+    """``now`` is between window[1] and window[0] minutes before today's close. No close time: never."""
+    if close_t is None:
+        return False
     close_dt = now.replace(hour=close_t.hour, minute=close_t.minute, second=0, microsecond=0)
     mins = (close_dt - now).total_seconds() / 60
-    return CLOSE_WINDOW_MIN[0] <= mins <= CLOSE_WINDOW_MIN[1]
+    return window[0] <= mins <= window[1]
 
 
 # ------------------------------------------------------------------------------------------------- spreads --
@@ -147,6 +166,25 @@ def _journal(kind: str, payload: dict, dry: bool) -> None:
         f.write(json.dumps(rec, default=str) + "\n")
 
 
+def _rows() -> list:
+    """The journal's rows that are not dry runs, oldest first; a line that is not JSON, or has a damaged byte, is
+    skipped. No journal yet is an empty list; one that exists and cannot be opened raises instead of looking empty (the
+    reconcile would journal every fill again, and a held spread would look never opened)."""
+    out = []
+    try:
+        text = JOURNAL.read_text(encoding="utf-8", errors="replace")
+    except FileNotFoundError:
+        return out
+    for line in text.splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(r, dict) and not r.get("dry_run"):
+            out.append(r)
+    return out
+
+
 def _guard(phase: str) -> None:
     if KILL.exists():
         sys.exit(f"{phase}: KILL file present at {KILL}: no orders")
@@ -163,7 +201,17 @@ def _send(api, order: dict, dry: bool) -> None:
 
 
 def _calendar(api, today: date) -> dict:
-    return sessions_from(api.calendar((today - timedelta(days=10)).isoformat(), (today + timedelta(days=40)).isoformat()))
+    """{session: close time} around ``today``. An answer that is not a calendar raises (alpaca.sessions_around): read
+    leniently, an empty body says "today is not a session" and both phases would do nothing, silently, on a session."""
+    from mandel.live.alpaca import sessions_around
+    return sessions_around(api.calendar((today - timedelta(days=10)).isoformat(), (today + timedelta(days=40)).isoformat()), today)
+
+
+def _write_state(path: Path, st: dict) -> None:
+    """Replace a state file in one step (write beside it, then rename): a torn file would read as no spread."""
+    tmp = path.with_name("." + path.name + ".tmp")          # a dot name: the push scripts' spread*.json and *.json* globs skip it
+    tmp.write_text(json.dumps(st))
+    os.replace(tmp, path)
 
 
 def phase_close(api, dry: bool, now: Optional[datetime] = None) -> None:
@@ -175,7 +223,8 @@ def phase_close(api, dry: bool, now: Optional[datetime] = None) -> None:
     if today not in sess:
         print(f"{today} is not a session"); return
     if not dry and not in_close_window(now, sess[today]):
-        print(f"outside the closing-auction window for a {sess[today]} close"); return
+        print(f"outside the closing-auction window for a {sess[today]} close" if sess[today] else
+              f"/v2/calendar gave no close time for {today}: the window is unknown, nothing sent"); return
     acct = api.account()
     cash = float(acct.get("cash") or 0)
     held = {p["symbol"]: int(float(p["qty"])) for p in api.positions() if p["symbol"] in ("IWM", "IEF")}
@@ -215,20 +264,62 @@ def _book(api, underlying: str, today: date) -> tuple:
     return book, sym
 
 
-def phase_options(api, dry: bool) -> None:
+def _unheld_spread(api, u: str, path: Path, st: dict, today: date, positions: list, dry: bool) -> bool:
+    """The state file names a spread whose short leg is not in the account (the histories are told apart in
+    alpaca.spread_closing and alpaca.spread_opening, the rules the paper runner uses). True: the state was set aside as
+    closed, gone or unfilled and the caller plans again today. False: nothing may be planned for this underlying today
+    (its opening order is still working, or the broker could not be asked or contradicts the journal: 'spread.pending'
+    or 'spread.unknown', the state file stays)."""
+    from mandel.live.alpaca import spread_closing, spread_gone_payload, spread_opening
+    rows = _rows()
+    try:
+        closed = spread_closing(rows, st, api)
+        verdict, how = ("closed", None) if closed else spread_opening(rows, st, f"w-{u}-open-{st.get('opened')}", api)
+    except Exception as e:                     # noqa: BLE001 - "could not ask" is journaled as that, for this underlying only
+        _journal("spread.unknown", {"underlying": u, "day": today, "state": st, "error": f"{type(e).__name__}: {e}"[:300]}, dry)
+        return False
+    if verdict == "pending":
+        _journal("spread.pending", {"underlying": u, "day": today, "state": st, "status": how}, dry)
+        return False
+    if verdict == "closed":
+        _journal("spread.closed", {"underlying": u, "day": today, "state": st, "confirmed_by": closed[0], "closing_order": closed[1]}, dry)
+    elif verdict == "held":
+        # It WAS held and no closing order of ours filled: it expired, was assigned (these are American, physically
+        # settled) or was closed by the broker while the box was down. Journaled with the broker's activity rows on the
+        # two legs and no guessed P&L; recording it as 'unfilled' would erase a spread from the forward record.
+        _journal("spread.gone", {"underlying": u, **spread_gone_payload(api, st, today, positions, how)}, dry)
+        verdict = "gone"
+    else:
+        _journal("spread.unfilled", {"underlying": u, "day": today, "state": st}, dry)
+    if not dry:
+        path.rename(STATE / f"spread-{u}-{verdict}-{today}.json")
+    return True
+
+
+def phase_options(api, dry: bool, now: Optional[datetime] = None) -> None:
     _guard("options")
     from mandel.live.alpaca import spread_held, spread_order
-    today = datetime.now(ET).date()
-    if today not in _calendar(api, today):
+    now = now or datetime.now(ET)
+    today = now.date()
+    sess = _calendar(api, today)
+    if today not in sess:
         print(f"{today} is not a session"); return
+    # The window hangs on the session's close, like the paper runner's options phase. Until 2026-12-10 this phase had
+    # none: on an early close (13:00 on 2026-12-24) its one 15:27 run priced exits from post-close quotes and sent day
+    # orders that Alpaca queues for the next session, writing state for a spread that did not exist yet.
+    if not dry and not in_close_window(now, sess[today], OPTIONS_WINDOW_MIN):
+        print(f"outside the options window ({OPTIONS_WINDOW_MIN[1]} to {OPTIONS_WINDOW_MIN[0]} minutes before a {sess[today]} close): nothing to do"
+              if sess[today] else f"/v2/calendar gave no close time for {today}: the window is unknown, nothing sent"); return
+    done = {str(r.get("underlying")) for r in _rows() if r.get("kind") in ("spread.plan", "spread.check") and str(r.get("day")) == str(today)}
     positions = api.positions()
     for u in SPREADS:
+        if not dry and u in done:              # the journal is what makes a second run in the window safe
+            print(f"{u}: already decided for {today} (journal): nothing to do"); continue
         path = STATE / f"spread-{u}.json"
         st = json.loads(path.read_text()) if path.exists() else None
-        if st and not spread_held(positions, st["short"]):   # the opening order expired or was rejected: never held
-            _journal("spread.unfilled", {"underlying": u, "day": today, "state": st}, dry)
-            if not dry:
-                path.rename(STATE / f"spread-{u}-unfilled-{today}.json")
+        if st and not spread_held(positions, st["short"]):
+            if not _unheld_spread(api, u, path, st, today, positions, dry):
+                continue
             st = None                        # fall through and plan again today
         if st:
             exp = date.fromisoformat(st["expiry"])
@@ -241,10 +332,14 @@ def phase_options(api, dry: bool) -> None:
             why = S.spread_exit(today, exp, st["credit"], mid)
             _journal("spread.check", {"underlying": u, "day": today, "state": st, "buyback_mid": mid, "exit": why}, dry)
             if why:
-                _send(api, spread_order(st["short"], st["long"], 1, mid if mid is not None else SPREADS[u], False,
-                                        f"w-{u}-close-{today}"), dry)
+                cid = f"w-{u}-close-{today}"
+                _send(api, spread_order(st["short"], st["long"], 1, mid if mid is not None else SPREADS[u], False, cid), dry)
                 if not dry:
-                    path.rename(STATE / f"spread-{u}-closed-{today}.json")
+                    # The state stays, with the closing order's id, until the account shows the spread gone: a day limit
+                    # at the mid can expire (USO 2026-10-30 and GLD 2026-11-05 both did, and each spread then sat in the
+                    # account with no state file naming it). While the short leg is held, the next session checks again
+                    # and sends a new closing order if the exit still holds (the id carries the day).
+                    _write_state(path, {**st, "closing": [*(st.get("closing") or []), cid]})
             continue
         spot = api.stock_snapshots([u])[u]["latestTrade"]["p"]
         book, sym = _book(api, u, today)
@@ -260,20 +355,11 @@ def phase_options(api, dry: bool) -> None:
                                             "credit": plan.credit_mid, "opened": today.isoformat()}))
 
 
-def phase_reconcile(api) -> None:
-    since = (datetime.now(ET) - timedelta(days=3)).isoformat()
+def phase_reconcile(api, now: Optional[datetime] = None) -> None:
+    since = ((now or datetime.now(ET)) - timedelta(days=RECONCILE_DAYS)).isoformat()
     fills = [o for o in api.orders("closed", after=since) if str(o.get("client_order_id", "")).startswith("w-")]
-    seen = set()
-    try:                                                   # never journal the same fill twice (reconcile covers 3 days)
-        for line in JOURNAL.read_text(encoding="utf-8").splitlines():
-            try:
-                r = json.loads(line)
-            except ValueError:
-                continue
-            if r.get("kind") == "order.fill" and not r.get("dry_run"):
-                seen.add((str(r.get("client_order_id")), str(r.get("status"))))
-    except OSError:
-        pass
+    # never journal the same fill twice: the reconcile runs daily over a 14-day window
+    seen = {(str(r.get("client_order_id")), str(r.get("status"))) for r in _rows() if r.get("kind") == "order.fill"}
     new = [o for o in fills if (str(o.get("client_order_id")), str(o.get("status"))) not in seen]
     for o in new:
         _journal("order.fill", {k: o.get(k) for k in ("client_order_id", "symbol", "side", "qty", "filled_qty",
@@ -291,17 +377,49 @@ def phase_status(api) -> None:
                       "kill": KILL.exists()}, indent=1))
 
 
+def account_mismatches(api, today: Optional[date] = None) -> list:
+    """State files that name a spread not yet expired whose short leg the account these keys open is not short.
+    Read-only; the capture installer runs it after restoring a rebuilt box's state and before enabling any timer. With
+    the keys of another account the first options run would journal each restored spread as gone or unknown and plan a
+    new one beside it, in the wrong account, and the rows would stay in T-568's forward record."""
+    from mandel.live.alpaca import spread_held
+    today = today or datetime.now(ET).date()
+    positions = api.positions()
+    out = []
+    for u in SPREADS:
+        path = STATE / f"spread-{u}.json"
+        if not path.exists():
+            continue
+        st = json.loads(path.read_text())
+        if date.fromisoformat(str(st["expiry"])[:10]) >= today and not spread_held(positions, st["short"]):
+            out.append(f"spread-{u}.json names {st['short']} / {st['long']} (expiry {st['expiry']}) and the account is not short {st['short']}")
+    return out
+
+
+def phase_verify(api) -> int:
+    bad = account_mismatches(api)
+    if not bad:
+        print(f"verify: the account is short every unexpired spread the state in {STATE} names")
+        return 0
+    print(f"verify: the account these keys open does NOT hold what the state in {STATE} says:")
+    for b in bad:
+        print(f"  - {b}")
+    print("Either these are the keys of another account, or the spread left it (closed by hand, assigned early, an account\n"
+          "reset). Nothing was changed. With the timers running, the next options run would record the difference as fact.")
+    return VERIFY_MISMATCH
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m mandel.live.wide")
-    p.add_argument("phase", choices=["close", "options", "reconcile", "status"])
+    p.add_argument("phase", choices=["close", "options", "reconcile", "status", "verify"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--live", action="store_true", help="real money: also needs MANDEL_ALPACA_LIVE=I-UNDERSTAND")
     a = p.parse_args(argv)
     from mandel.live.alpaca import Alpaca
     api = Alpaca(live=a.live)
-    {"close": lambda: phase_close(api, a.dry_run), "options": lambda: phase_options(api, a.dry_run),
-     "reconcile": lambda: phase_reconcile(api), "status": lambda: phase_status(api)}[a.phase]()
-    return 0
+    return {"close": lambda: phase_close(api, a.dry_run), "options": lambda: phase_options(api, a.dry_run),
+            "reconcile": lambda: phase_reconcile(api), "status": lambda: phase_status(api),
+            "verify": lambda: phase_verify(api)}[a.phase]() or 0
 
 
 if __name__ == "__main__":
