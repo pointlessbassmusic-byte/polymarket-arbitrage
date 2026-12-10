@@ -88,3 +88,15 @@ def test_config_yaml_still_parses_after_arm(repo):
     run(repo, "arm")
     cfg = yaml.safe_load((repo / "cryptobot_config.yaml").read_text())
     assert cfg["perp"]["live"] is True and cfg["execution"]["live"] is False and cfg["carry"]["live"] is False
+
+
+def test_favarm_flips_only_the_favourite_block(repo):
+    r = run(repo, "favarm")
+    assert r.returncode == 0, r.stderr
+    import yaml
+    cfg = yaml.safe_load((repo / "cryptobot_config.yaml").read_text())
+    assert cfg["favourite"]["live"] is True and cfg["perp"]["live"] is False
+    assert run(repo, "favdisarm").returncode == 0
+    assert yaml.safe_load((repo / "cryptobot_config.yaml").read_text())["favourite"]["live"] is False
+    r = run(repo, "arm")         # perp arming still edits the perp block only (fails here: no keys)
+    assert "run ./desk.sh keys" in r.stdout

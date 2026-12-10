@@ -25,6 +25,12 @@
 #   ./desk.sh stocks      the stock day-trading backtest (daytrade-stocks): pulls 2 years of SPY/QQQ/IWM bars, about 5 minutes
 #   ./desk.sh meme        the memecoin judge's paper record (meme-judge-forward)
 #   ./desk.sh polyhistory your Polymarket US record: where the losses came from, and the opposite side
+#   ./desk.sh fav         the Kalshi daily BTC favourite: shadow log and (once armed) the real pilot
+#   ./desk.sh favcheck    the favourite bot's key, balance and what it would buy now (no order)
+#   ./desk.sh favarm      favourite.live: true (real pilot; refused by the bot until the registry verdict is alive)
+#   ./desk.sh favdisarm   favourite.live: false
+#   ./desk.sh export      today's status bundle (no secrets) into state/export/
+#   ./desk.sh pushstatus  export, then push it to the private branch desk/status (refuses while the repo is public)
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
 # Docker is not running (so they also work before the first deploy).
@@ -120,15 +126,33 @@ cmd_keys() {
 }
 
 set_live() {
-  local flag="$1" tmp
+  local flag="$1" block="${2:-perp}" tmp
   tmp="$(mktemp)"
-  # only the perp: block's own `live:` line (the first `  live:` after `^perp:`)
-  awk -v f="$flag" '
-    /^perp:/ {inperp=1}
-    inperp && /^  live:/ && !done {sub(/live: *(true|false)/, "live: " f); done=1}
-    /^[a-z]/ && !/^perp:/ {inperp=0}
+  # only that block's own `live:` line (the first `  live:` after `^<block>:`)
+  awk -v f="$flag" -v b="$block:" '
+    $0 ~ "^" b {inb=1}
+    inb && /^  live:/ && !done {sub(/live: *(true|false)/, "live: " f); done=1}
+    /^[a-z]/ && $0 !~ "^" b {inb=0}
     {print}' "$CFG" > "$tmp"
   cat "$tmp" > "$CFG"; rm -f "$tmp"
+}
+
+cmd_pushstatus() {
+  bash deploy/push_desk_status.sh || exit 1
+  local line="17 22 * * * cd $PWD && bash deploy/push_desk_status.sh >> $PWD/state/export/push.log 2>&1"
+  if ! crontab -l 2>/dev/null | grep -q push_desk_status; then
+    (crontab -l 2>/dev/null; echo "$line") | crontab -
+    echo "daily push installed: 22:17 UTC (crontab -l shows it)"
+  fi
+}
+
+cmd_favarm() {
+  # The favourite pilot also needs CRYPTOBOT_ARM_LIVE=yes (./desk.sh arm) and the
+  # registry verdict of kalshi-btc-daily-favourite-oos alive; the bot checks both.
+  set_live "$1" favourite
+  echo "favourite.live: $1 (pilot: \$25 a day max, stops itself at a \$100 loss or 30 settled days)"
+  restart_if_running
+  if have_docker; then dc run --rm desk python -m cryptobot.favourite_bot --state /data --check 2>/dev/null | sed 's/^/  /'; fi
 }
 
 cmd_kalshi() {
@@ -359,9 +383,15 @@ case "${1:-}" in
   orbcheck) dc run --rm desk python -m cryptobot.orb_bot --state /data --check ;;
   stocks) dc run --rm desk python -m cryptobot.daytrade_stocks_study --cache /data/stocks --fetch ;;
   meme) dc run --rm desk python -m cryptobot.meme_judge --state /data --report ;;
+  fav) dc run --rm desk python -m cryptobot.favourite_bot --state /data --report ;;
+  favcheck) dc run --rm desk python -m cryptobot.favourite_bot --state /data --check ;;
+  favarm) cmd_favarm true ;;
+  favdisarm) cmd_favarm false ;;
+  export) dc run --rm desk python -m cryptobot.status_export --state /data --out /data/export && echo "written to state/export/" ;;
+  pushstatus) cmd_pushstatus ;;
   review) dc run --rm desk python -m cryptobot.review --state /data ;;
   polyus) cmd_polyus ;;
   polyhistory) dc run --rm desk python -m cryptobot.polymarket_us_history --out /data/polymarket_us_record.json ;;
   digest) dc run --rm desk python -m cryptobot.desk --digest --state-dir /data ;;
-  *) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,33p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

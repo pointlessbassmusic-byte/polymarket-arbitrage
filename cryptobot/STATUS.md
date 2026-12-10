@@ -41,7 +41,7 @@ from the US.
 |---|---|---|
 | IBIT option surface, daily | the volatility-premium ladder, out of sample (`btc-vrp-ladder-oos`) | since 2026-10-12; 12 months decide; the backtest itself is done (below) |
 | Deribit DVOL and BTC closes, daily | the volatility-premium backtest's history and the IBIT basis | 2021-03 to date, refreshed daily |
-| Kalshi BTC / ETH / US500 hourly candles | does BTC lead the index perp off-session | 100 of 500 shared hours on 2026-10-13; Kalshi serves the whole history, so `python -m cryptobot.intraday_leadlag --state state --fetch` runs it any day, desk or no desk; about 2026-10-30 |
+| Kalshi BTC / ETH / US500 hourly candles | does BTC lead the index perp off-session | READ 2026-12-10 on 1,051 shared hours: KILLED (no lead, t +1.38 off-session; the follow rule loses 3.8 bp an hour) |
 | S&P-vs-BTC divergence days | the one cross-asset pattern, out of sample | 60 qualifying days needed, years |
 | Kalshi perp order books, eight tickers every 15 s (inside the desk) | does book imbalance predict the next minutes (`kalshi-book-imbalance`, pre-registered) | 30 days decide; `python -m cryptobot.book_recorder --report` |
 | Hype scanner, hourly (inside the desk): CoinGecko trending and top-100 meme volumes, StockTwits message rate for 14 coins, Fear & Greed | a mention-rate test on the Kalshi meme perps once 90 days are on file | `python -m cryptobot.hype_scanner --status` |

@@ -304,3 +304,14 @@ daytrade:
 # meme-judge-forward: the memecoin launch judge, PAPER ONLY (public data, no keys, no wallet)
 meme_judge:
   enabled: true
+
+# kalshi-btc-daily-favourite-oos: buy the 0.85-0.97 favourite on KXBTCD daily
+# contracts with 25% of life left. enabled = shadow log (no orders). live =
+# the real pilot, which the bot refuses unless CRYPTOBOT_ARM_LIVE=yes AND the
+# registry verdict is alive/adopted (set only by a passing read, 2026-12-13).
+favourite:
+  enabled: true
+  live: false                  # ./desk.sh favarm / favdisarm
+  daily_usd: 25                # all strikes together, per day
+  max_loss_usd: 100            # pilot stops itself at this realised loss
+  max_days: 30                 # ... or after 30 settled days, then it is read

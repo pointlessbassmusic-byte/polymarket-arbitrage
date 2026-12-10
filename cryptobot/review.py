@@ -183,13 +183,26 @@ def render(state: Path, bench: dict, today: Optional[dt.date] = None) -> str:
     except Exception:                                  # the review never fails on a research line
         pass
     o.append("forward tests:")
+    read = _read_verdicts()
     for rid, what, when, need in FORWARD:
-        if when:
+        if read.get(rid) in ("killed", "alive", "adopted"):
+            o.append(f"  {what}: READ, {read[rid]}  [{rid}]")
+        elif when:
             left = (when - today).days
             o.append(f"  {what}: read {when} ({'due' if left <= 0 else f'{left} days'}), needs {need}  [{rid}]")
         else:
             o.append(f"  {what}: read after {need}  [{rid}]")
     return "\n".join(o)
+
+
+def _read_verdicts() -> dict:
+    """Registry verdicts, so a forward test that has been read stops showing as due."""
+    try:
+        import yaml
+        rows = yaml.safe_load((Path(__file__).parent / "hypotheses.yaml").read_text()) or []
+        return {r["id"]: r.get("verdict") for r in rows if isinstance(r, dict) and "id" in r}
+    except Exception:                                  # noqa: BLE001 - the review never fails on this
+        return {}
 
 
 def load_bench() -> dict:

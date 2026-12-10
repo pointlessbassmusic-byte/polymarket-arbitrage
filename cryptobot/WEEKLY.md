@@ -15,3 +15,21 @@ the server (`./desk.sh review`, sent through the webhook every Monday).
 
 Forward reads due: none (next: btc-leads-us500-intraday about 2026-11-05).
 
+
+## 2026-12-10 (written by hand; the scheduled check last ran 2026-11-09 and did not commit)
+
+    shadow replay of the live bounce-short 2026-12-10 (public Hyperliquid daily candles; what the desk should have done)
+      DOGE  short from 2026-10-09: time_exit on 2026-10-23, net +7.7%
+      kSHIB short from 2026-10-09: time_exit on 2026-10-23, net +8.8%
+      DOGE  short from 2026-11-06: take_profit on 2026-11-14, net +19.8%
+      DOGE  short from 2026-11-15: time_exit on 2026-11-29, net +3.8%
+      kSHIB short from 2026-11-15: time_exit on 2026-11-29, net +9.0%
+      kSHIB short from 2026-12-05: stop_loss on 2026-12-07, net -10.2%
+      DOGE  short from 2026-12-06 at 0.049037: OPEN, +0.3% so far, time exit due 2026-12-20
+      closed: 6, mean +6.51% a trade, win rate 83% vs backtest +3.36% and 57%; chance the backtest does this badly or worse 72% -> within the backtest's range
+
+Forward reads:
+- btc-leads-us500-intraday: due since 2026-11-05, read today on 1,051 shared hours. No off-session lead (t +1.38 cash closed, +1.25 cash open); the follow rule loses 3.84 bp an hour after costs. KILLED.
+- kalshi-btc-daily-favourite-oos: due 2026-12-13; public data pull started today, not opened. A dated amendment (before the read) turns the post-candidate paper stage into a $25-a-day real pilot.
+- kalshi-book-imbalance: due since 2026-11-12; needs the server's books (`python -m cryptobot.book_study --state /data` inside the desk container).
+- hype-mention-fade (2027-01-12), kalshi-btc-carry-etf-hedge (2027-02-12): not due.

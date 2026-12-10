@@ -1850,3 +1850,36 @@ the average RISK-clean pool. Even then it would start with a dedicated
 wallet and $250 a trade, and the trade execution would be built only at
 that point.
 
+## Addendum, 2026-12-10 (34): the lead-lag read, and the road to real money
+
+**btc-leads-us500-intraday, read (killed).** Five weeks late, because the
+weekly check stopped running during the pause. Kalshi's public candles give
+1,051 consecutive hours on both perps (2026-10-06 to 2026-12-09). Within the
+hour the two move together: t +7.96 while the cash market is closed and
++5.03 while it is open. BTC's hour does not predict the index's next hour:
+beta +0.021, t +1.38 while closed (n 723), and t +1.25 while open. The
+registered follow rule loses 3.84 bp an hour after its 8.6 bp round trip
+(541 trades, total -29.1%, PSR 0.00). Killed by the written rule.
+
+**Shadow replay of the live bounce-short.** Six closed trades since
+go-live: mean +6.51%, 5 of 6 winners, against the backtest's +3.36% and
+57%. One DOGE short is open, due out 2026-12-20. This is what the desk
+should have done on public prices. The desk's own real book is on the
+server and has not been read since October.
+
+**Process changes for going live (2026-12-10).**
+
+1. Real money follows the registry. The new favourite bot refuses real
+   orders unless its registry verdict is alive or adopted. The perp bot
+   already needs explicit arming.
+2. Small real pilots replace paper wherever paper cannot measure the
+   thing in doubt. For the Kalshi daily favourite, a paper book at the
+   logged ask is what the study already measures. The open question is
+   whether the ask has size behind it. That change is recorded in the
+   registry as a dated amendment before the read.
+3. The server reports itself. cryptobot.status_export and
+   deploy/push_desk_status.sh push a daily bundle to the branch
+   desk/status: positions, trades, every report and heartbeats, with no
+   keys, token or logs. The script refuses while the GitHub repository is
+   public, which it was on this date.
+

@@ -1057,6 +1057,12 @@ async def _main(args) -> int:
         from .meme_judge import MemeJudge
         tasks.append(MemeJudge(Path(args.state_dir)).run_forever())
         logger.info("meme judge on (PAPER ONLY): new solana/base pools, verdicts in state/meme")
+    fav = cfg.get("favourite") or {}
+    if fav.get("enabled") and args.state_dir:
+        from .favourite_bot import FavConfig, FavouriteBot
+        fbot = FavouriteBot(Path(args.state_dir), FavConfig.from_dict(fav))
+        tasks.append(fbot.run_forever())
+        logger.info("kalshi daily favourite on: %s", fbot.live_gate()[1])
     dtc = cfg.get("daytrade") or {}
     if dtc.get("enabled") and args.state_dir:
         from .daytrade_bot import DayTradeBot
