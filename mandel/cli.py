@@ -504,6 +504,23 @@ def cmd_weighting_review(args) -> int:
     return 0
 
 
+def cmd_oos_track(args) -> int:
+    from pathlib import Path
+    from mandel.experiments.oos_tracking import OUT_JSON, OUT_MD, run, summary
+    archive = None
+    if args.archive_root:                                  # another archive (tests, a copy): its own ledger file, never Mandel's
+        root = Path(args.archive_root)
+        archive = Archive(root=root, ledger=Ledger(root / "ledger.jsonl"))
+    out = Path(args.out) if args.out else OUT_JSON
+    report = None if args.no_report else (Path(args.report) if args.report else OUT_MD)
+    rep = run(archive=archive, out=out, report=report, as_of=args.as_of)
+    print(summary(rep))
+    print(f"-> {out}")
+    if report is not None:
+        print(f"-> {report}")
+    return 0
+
+
 def cmd_graph(args) -> int:
     reg = Ctx().children
     ev = _graph_evidence()
@@ -618,6 +635,12 @@ def build_parser() -> argparse.ArgumentParser:
     add("ingest", cmd_ingest, "Turn knowledge/*.md adopt / skeptical / design bullets into candidate insights (idempotent).")
     p = add("graph", cmd_graph, "Rebuild viz/graph.json and viz/index.html (the signal map)."); p.add_argument("--json-only", action="store_true")
     add("weighting-review", cmd_weighting_review, "Re-rank the map, the next-test score and the IC scan under alternative weightings; report what moves.")
+    p = add("oos-track", cmd_oos_track, "Describe what each supported rule's own statistic did after its registered window (tracking only; no verdict moves).")
+    p.add_argument("--out", help="JSON path (default mandel/state/tracker/oos_tracking.json)")
+    p.add_argument("--report", help="markdown report path (default mandel/REPORT-2026-12-10-oos-tracking.md)")
+    p.add_argument("--no-report", action="store_true", help="write the JSON only")
+    p.add_argument("--archive-root", help="read another archive directory instead of mandel/archive")
+    p.add_argument("--as-of", help="the date to stamp the output with (default: today, UTC)")
     return ap
 
 
