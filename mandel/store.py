@@ -230,6 +230,11 @@ class InsightStore:
         for ev in self.ledger.events(kind="insight."):
             pl = ev.payload
             iid = pl.get("id")
+            if not iid:
+                # a free-form ledger note written with kind "insight.recorded" but not through this store (six such rows,
+                # 2026-10-26..2026-11-09) is not an insight record: skipping it keeps `mandel verify` green without
+                # editing the ledger. New free-form notes use kind "note.recorded".
+                continue
             if ev.kind == "insight.recorded":
                 expected[iid] = {"text": pl.get("text"), "kind": pl.get("kind"), "provenance": pl.get("provenance"),
                                  "confidence": pl.get("confidence"), "status": "candidate"}

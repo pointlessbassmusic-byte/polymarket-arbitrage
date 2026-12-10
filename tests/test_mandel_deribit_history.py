@@ -274,7 +274,8 @@ USDC = (_inst("USDC", E1, "2023-03-23T10:07:30+00:00", kind="future", name="BTCD
         _inst("USDC", E2, "2023-04-19T08:01:11+00:00", kind="future", name="BTCDVOL_USDC-31MAY23", period="month") +
         _inst("USDC", E3, "2023-05-24T08:00:53+00:00", kind="future", name="BTCDVOL_USDC-28JUN23", period="month") +
         _inst("USDC", E1, "2023-03-23", kind="future", name="ETHDVOL_USDC-26APR23") +            # not BTC DVOL
-        _inst("USDC", "2026-11-25", "2026-10-01", kind="future", name="BTCDVOL_USDC-25NOV26"))   # not expired yet
+        _inst("USDC", "2099-11-25", "2026-10-01", kind="future", name="BTCDVOL_USDC-25NOV99"))   # not expired yet (a fixed
+                                                                                                 # 2026-11-25 expiry made this test fail from that day on)
 
 
 def _dvol_tape():
