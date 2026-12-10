@@ -16,8 +16,10 @@ from __future__ import annotations
 import argparse
 import asyncio
 import datetime as dt
+import json
 import os
 from collections import defaultdict
+from pathlib import Path
 from typing import Optional
 
 from .execution.kalshi_perps import BASE, KalshiExecConfig, KalshiPerpsExecutor, _as_float
@@ -91,6 +93,46 @@ def summarize(rows: list[dict], label: str, since: dt.datetime = ARMED_AT, show:
     return out
 
 
+def balance_timeline(path: Path, max_changes: int = 25) -> list[str]:
+    """The perps balance the armed desk logged every hour (execution.jsonl
+    'margin' rows): one line per day, then every reading that moved by
+    more than $1 and 2% from the one before, with its time."""
+    if not path.exists():
+        return [f"balance history: {path.name} not found"]
+    rows = []
+    with path.open(errors="replace") as f:
+        for line in f:
+            if '"margin"' not in line:
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if r.get("kind") == "margin":
+                v = r.get("total_usd_balance", r.get("account_equity"))
+                if v is not None:
+                    rows.append((float(r["ts"]), float(v)))
+    if not rows:
+        return ["balance history: no hourly margin readings logged"]
+    rows.sort()
+    day = lambda t: dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%d")
+    out = [f"balance history (the desk's hourly readings of the perps balance): {len(rows)} readings, "
+           f"{dt.datetime.fromtimestamp(rows[0][0], dt.timezone.utc):%Y-%m-%d %H:%M} to "
+           f"{dt.datetime.fromtimestamp(rows[-1][0], dt.timezone.utc):%Y-%m-%d %H:%M} UTC"]
+    by_day: dict[str, list[float]] = {}
+    for t, v in rows:
+        by_day.setdefault(day(t), []).append(v)
+    out += [f"  {d}: first ${vs[0]:,.2f}, last ${vs[-1]:,.2f}, low ${min(vs):,.2f}, high ${max(vs):,.2f}"
+            for d, vs in by_day.items()]
+    moves = [(t1, v0, v1) for (t0, v0), (t1, v1) in zip(rows, rows[1:])
+             if abs(v1 - v0) > 1.0 and abs(v1 - v0) > 0.02 * max(abs(v0), 1.0)]
+    out.append(f"  moves over $1 and 2% between readings: {len(moves)}"
+               + ("" if len(moves) <= max_changes else f" (first {max_changes} shown)"))
+    out += [f"    {dt.datetime.fromtimestamp(t, dt.timezone.utc):%Y-%m-%d %H:%M} ${a:,.2f} -> ${b:,.2f} ({b - a:+,.2f})"
+            for t, a, b in moves[:max_changes]]
+    return out
+
+
 async def pages(ex: KalshiPerpsExecutor, path: str, key: str, limit: int = 200, max_pages: int = 25) -> list[dict]:
     rows, cursor = [], None
     for _ in range(max_pages):
@@ -138,7 +180,9 @@ async def run(ex: KalshiPerpsExecutor) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.parse_args(argv)
+    ap.add_argument("--state", type=Path, default=Path("state"))
+    a = ap.parse_args(argv)
+    print("\n".join(balance_timeline(a.state / "execution.jsonl")))
     key_id, pem = os.environ.get("CRYPTOBOT_KALSHI_KEY_ID", ""), os.environ.get("CRYPTOBOT_KALSHI_KEY_PEM", "")
     if not key_id or not pem:
         print("no Kalshi key in the environment: ./desk.sh kalshi ID FILE")

@@ -430,7 +430,7 @@ case "${1:-}" in
   pushstatus) cmd_pushstatus ;;
   repairbook) cmd_repairbook ;;
   real) cmd_trade real ;;
-  account) dc run --rm desk python -m cryptobot.account_check ;;
+  account) dc run --rm desk python -m cryptobot.account_check --state /data ;;
   paper) cmd_trade sim ;;
   review) dc run --rm desk python -m cryptobot.review --state /data ;;
   polyus) cmd_polyus ;;

@@ -259,6 +259,29 @@ and macro pilots count only what the bots logged; the IBIT ladder needs
 252 recorded rows (2027-11); the carry hedge and the KXBTCD favourite
 read public data and are unaffected.
 
+**Facts from the box, 2026-12-10 (read-only checks).** It powered off
+in an orderly way at 2026-11-17 17:47:44 UTC, so the hole starts then.
+The Alpaca paper account holds QQQ -30: the ORB pilot's short from the
+2026-11-17 session, left open by the power-off. orb_bot flattens a
+leftover before its next trade and logs it as `flattened_leftover`;
+per the registry's HOLE note it is scored at that session's 16:00 ET
+close. The paper account is shared with another project's session, so
+a QQQ position it opens would be flattened the same way. From the box,
+cdn.cboe.com answered 403 to a plain request on 2026-12-10: check the
+IBIT surface's row after the 21:15 UTC run (`./desk.sh export`).
+
+**Who can reach the "trade real" switch.** The desk's dashboard is
+published on 127.0.0.1 only (`127.0.0.1:${CRYPTOBOT_DASH_PORT}`, 8090 on
+this box), so it is not reachable from the internet; the ways in are an
+SSH tunnel and Tailscale Serve on the tailnet. Every /api route needs
+the dashboard token, and requests whose Host is not localhost or a
+configured tailnet name are refused (DNS rebinding). The real switch is
+also `./desk.sh real`, which needs root on the box. A listener on
+0.0.0.0:8080 seen on 2026-12-10 is NOT the desk (Docker-published ports
+skip ufw, so whatever it is may be public): identify it with
+`sudo ss -ltnp 'sport = :8080'` and either bind it to 127.0.0.1 or block
+8080 in the Linode Cloud Firewall.
+
 **Operator steps still open, in order:**
 1. The server is back (2026-12-10). Nothing from it has reached GitHub
    since about 2026-11-16.

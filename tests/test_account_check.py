@@ -38,3 +38,16 @@ def test_lists_account_fills_with_pages_and_months():
     assert "KXNFL-X buy yes 100 @ 0.5500" in out
     assert "event-contract settlements: none on the account" in out
     assert ("/margin/fills", "c1") in ex.calls
+
+
+def test_balance_timeline_finds_the_day_the_money_moved(tmp_path):
+    import json
+    p = tmp_path / "execution.jsonl"
+    t0 = 1792454400                    # 2026-10-20 00:00 UTC
+    rows = [{"ts": t0 + 3600 * h, "kind": "margin", "total_usd_balance": 1000.0 if h < 30 else 0.77} for h in range(48)]
+    rows.insert(5, {"ts": t0 + 1, "kind": "fill", "coin": "DOGE"})
+    p.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    out = "\n".join(A.balance_timeline(p))
+    assert "48 readings" in out and "2026-10-21: first $1,000.00, last $0.77" in out
+    assert "moves over $1 and 2% between readings: 1" in out and "2026-10-21 06:00 $1,000.00 -> $0.77 (-999.23)" in out
+    assert "not found" in A.balance_timeline(tmp_path / "nope.jsonl")[0]
