@@ -521,6 +521,7 @@ def test_merge_failure_keeps_the_previous_bundle(tmp_path):
 
 def test_cli_preview_and_dry_run(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(dh, "_client", lambda timeout=300: _deribit([], _dvol_tape(), usdc=USDC, deliveries=DELIVERIES, settlements=SETTLEMENTS))
+    monkeypatch.setattr(dh, "_now_ms", lambda: NOW)   # the CLI reads the wall clock: after 2026-11-25 the fixture's "not expired yet" contract counted as a 4th instrument
     assert dh.main(["dvol", "--preview", str(tmp_path), "--min-interval", "0"]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["bundle"] == dh.DVOLF_BUNDLE and out["_instruments"] == 3 and out["rows_returned"] > 0

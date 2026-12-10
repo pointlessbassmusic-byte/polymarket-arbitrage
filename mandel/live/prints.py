@@ -7,6 +7,9 @@ prints. Alpaca's paper venue runs no auctions, so the runner's orders fill at 15
 (2026-10-23: 09:33 ET). The reconcile phase journals the day's official open and close per filled symbol as
 ``print.official`` rows and the tracker marks every closed round trip at those prints beside the paper fill, so the
 forward test reports the rule's own P&L and the paper venue's slippage separately. Never raises into the reconcile.
+The live arm (T-744) is scored on the same rows: its registered statistic is |auction fill - official print|. The
+reconcile asks for as many days as its oldest fill without a print needs, and journals ``print.official.missing`` for a
+fill day the fetch does not return.
 """
 
 from __future__ import annotations
@@ -41,7 +44,10 @@ def _parse(body: dict) -> dict[str, dict]:
 
 
 def official_prints(symbols: list[str], days: int = 10, client: Optional[httpx.Client] = None) -> dict[str, dict[str, dict]]:
-    """{symbol: {YYYY-MM-DD: {open, close}}} for the last ``days`` sessions; a symbol Yahoo refuses is simply absent."""
+    """{symbol: {YYYY-MM-DD: {open, close}}} for the last ``days`` sessions; a symbol Yahoo refuses is simply absent.
+    ``days`` may be any count, not only the chart's named ranges (range=45d returned 45 daily bars, checked 2026-12-10).
+    During a session the last bar's "close" is the latest trade, not the closing print: the caller decides when today's
+    bar is final."""
     own = client is None
     c = client or httpx.Client(timeout=20.0, headers=UA)
     out: dict[str, dict[str, dict]] = {}

@@ -27,6 +27,9 @@ Monitors, all read-only (they recommend; nothing here places, sizes or cancels a
   4. checkpoint  a test at its pre-registered decision point gets the sizing rule's output (and only then)
   5. next tests  blocked / inconclusive / untested theories ranked by how ready their data is and what deciding
                  them would be worth (value of information), including theories the archive has since unblocked
+  6. box silence the Linode's last push per path (state/tracker/box_pushes.json, written by import_linode): two or more
+                 weekday sessions with no push on every path is one critical alert, and the capture outage it causes is
+                 demoted under it; one stale path beside a fresh one is a broken push, not a dead box
 
 Rule (MANDEL.md): a live parameter changes only through a ledgered, pre-registered run. These monitors may justify
 pausing (the runner's KILL file, which the user or the operator touches); adding risk waits for a checkpoint.
@@ -38,9 +41,10 @@ import argparse
 import json
 import math
 import re
-from datetime import date, datetime
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 from mandel.paths import MANDEL_ROOT
 
@@ -141,6 +145,26 @@ STREAM_STALE_OVERRIDE = {"fomc-meetings": 120, "macro-release-cpi": 40,   # cale
 CHILD_STALE_DAYS = 10        # a child's figures older than this are stale (weekly protocol + slack)
 
 STATUS_WEIGHT = {"inconclusive": 1.0, "untested": 0.8, "blocked": 0.5}
+
+# ------------------------------------------------------------------------------------------------ box silence --
+# The Linode pushes one branch per job (deploy/*/push_*.sh; weekdays 17:00 New York time for the two journals, 19:30 for
+# the capture status). Each maps to the phrase a tracker row's `source` uses for the tests that job feeds, which is how
+# the monitor knows what a silent path takes with it.
+BOX_PATHS = {"paper/journal": "paper journal", "capture/status": "capture box", "live/journal": "live journal"}
+BOX_PUSH_UNITS = {"paper/journal": "mandel-paper-journal", "capture/status": "mandel-capture-push", "live/journal": "mandel-live-journal"}
+SPORTS_PATH = "sports/telemetry"     # the sports repo's telemetry branch, pushed by the same box; import_linode reads it unfetched
+BOX_NODE = "box:linode"
+BOX_SILENT_SESSIONS = 2              # one ended session with no push is the normal gap between the close and the evening push
+BOX_DOC = 'see OPERATIONS.md, "When the box goes silent"'
+ET = ZoneInfo("America/New_York")
+SESSION_END = time(16, 0)            # early closes (13:00) are counted at 16:00: that session is counted three hours late, never twice
+# NYSE full-day closures for 2026-2028, from the table "Holidays & Trading Hours" at https://www.nyse.com/markets/hours-calendars
+# (read 2026-12-10; 2028 has no New Year's Day closure, 1 January being a Saturday). A weekday outside these years counts
+# as a session, so a table left to run out makes the monitor louder after a holiday, never quieter: add each new year.
+NYSE_HOLIDAYS = frozenset(date.fromisoformat(d) for d in (
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
+    "2028-01-17", "2028-02-21", "2028-04-14", "2028-05-29", "2028-06-19", "2028-07-04", "2028-09-04", "2028-11-23", "2028-12-25"))
 
 
 # ----------------------------------------------------------------------------------------------- data access --
@@ -515,16 +539,30 @@ def _ts(s) -> Optional[datetime]:
         return None
 
 
+def _aware(dt: Optional[datetime]) -> Optional[datetime]:
+    """A stamp with no offset is UTC (every stamp the box or the import writes is)."""
+    return dt.replace(tzinfo=timezone.utc) if dt is not None and dt.tzinfo is None else dt
+
+
+def _utc_min(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+
 def outage_diagnosis(latest: str, daily_path: Path = DAILY_LOG, ledger_path: Path = LEDGER_PATH) -> dict:
     """What the box's own run log (daily.jsonl, pushed with capture/status) says about an outage whose families stopped
     on `latest`, and what the ledger says has been done about it. The alert used to tell the operator to tail that log
     on the Linode; the log is already here, so the alert reads it: the failing steps, the last traceback line, how many
     runs in a row failed. A `capture.remediation` ledger row for the same outage node ({outage: "capture:<day>", commit,
     deployed_at, next_run}) marks the fix deployed; it counts as verified only once a run AFTER deployed_at is clean.
-    An outage stays critical until then: a deployed fix is a claim, a clean run is the evidence."""
+    An outage stays critical until then: a deployed fix is a claim, a clean run is the evidence.
+
+    `no_run_since` is the other way a clean log goes with stale families: the last recorded run was clean and it is the
+    run that captured them (its New York day is not after `latest`), so nothing failed; the log simply ends. From
+    2026-11-16 the box was gone and the alert kept asking for a code fix. The day is New York's because the 18:30 ET run
+    is stamped in UTC when it finishes, nine minutes before UTC midnight in winter."""
     runs = _jsonl_rows(daily_path)
     out = {"runs_failed": 0, "last_run": None, "failing_steps": [], "cause": "", "remediation": None,
-           "after_fix": False, "verified": False}
+           "after_fix": False, "verified": False, "no_run_since": False}
     for r in reversed(runs):
         steps = r.get("steps") or []
         if steps and all(s.get("rc") == 0 for s in steps):
@@ -538,6 +576,8 @@ def outage_diagnosis(latest: str, daily_path: Path = DAILY_LOG, ledger_path: Pat
         if bad:
             tail = bad[0].get("tail") or [""]
             out["cause"] = str(tail[-1]).strip()[:160]
+        ran = _aware(_ts(out["last_run"]))
+        out["no_run_since"] = bool(ran and out["runs_failed"] == 0 and ran.astimezone(ET).date().isoformat() <= str(latest))
     rem = None
     for row in _jsonl_rows(ledger_path):
         if row.get("kind") == "capture.remediation" and (row.get("payload") or {}).get("outage") == f"capture:{latest}":
@@ -559,7 +599,11 @@ def annotate_outage(alert: dict, diag: dict) -> dict:
         act.append(f"the box's run log names it: {', '.join(diag['failing_steps'][:3])} failed with `{diag['cause']}`, "
                    f"{diag['runs_failed']} run{'s' if diag['runs_failed'] != 1 else ''} in a row to {str(diag.get('last_run'))[:16]}Z")
     rem = diag.get("remediation")
-    if not rem:
+    if diag.get("no_run_since") and (not rem or diag.get("after_fix")):    # a fix deployed after that run is the branch below
+        bits.append(f"no run recorded since {str(diag.get('last_run'))[:16]}Z: the box stopped running or stopped pushing")
+        act.append("the last recorded run was clean and it captured these families, so no step failed and there is no code to "
+                   f"fix: check the box is up and still pushing branch capture/status; {BOX_DOC}")
+    elif not rem:
         act.append("fix the code, re-pin the box (deploy/capture/install.sh with PIN=<commit>, which smoke-imports the CLI "
                    "in the box's venv) and ledger a capture.remediation row naming the commit and deployed_at")
     elif not diag.get("after_fix"):
@@ -577,6 +621,135 @@ def annotate_outage(alert: dict, diag: dict) -> dict:
     if act:
         alert["action"] = "; ".join(act)
     return alert
+
+
+def sessions_missed(since: datetime, now: datetime) -> list[date]:
+    """The weekday NYSE sessions whose 16:00 New York close falls after `since` and at or before `now`: the sessions that
+    have ended with no push when `since` is a path's last push and `now` the time it was read. Weekends and the full-day
+    holidays in NYSE_HOLIDAYS are not sessions, so a push on Wednesday evening before Thanksgiving read on the Monday
+    morning after has missed one session (the Friday), not three days."""
+    out: list[date] = []
+    if now <= since:
+        return out
+    d, last = since.astimezone(ET).date(), now.astimezone(ET).date()
+    while d <= last:
+        if d.weekday() < 5 and d not in NYSE_HOLIDAYS and since < datetime.combine(d, SESSION_END, tzinfo=ET) <= now:
+            out.append(d)
+        d += timedelta(days=1)
+    return out
+
+
+def box_tests(rows: list[dict], paths=None) -> list[str]:
+    """The tracked tests that run on the box: Mandel's rows whose `source` names the paper journal, the capture box or
+    the live journal (or only the given push paths)."""
+    phrases = [BOX_PATHS[p] for p in (paths if paths is not None else BOX_PATHS) if p in BOX_PATHS]
+    return sorted(r["id"] for r in rows if r.get("owner") == "Mandel" and any(ph in str(r.get("source") or "").lower() for ph in phrases))
+
+
+def box_alerts(pushes: dict, rows: list[dict], today: Optional[date] = None) -> list[dict]:
+    """The box-silence monitor, from import_linode's record {"checked_at": iso, "paths": {branch: iso or null},
+    "unreachable": [branch, ...]} (null: the branch does not exist yet, as live/journal before the live install).
+
+    From 2026-11-16 the Linode pushed nothing on any path for 24 days (it had been deleted) and the only alert was a
+    capture 'outage' that read as a code problem. The rules, on sessions_missed between a path's last push and the read:
+      * every existing Mandel path has missed BOX_SILENT_SESSIONS or more: ONE critical alert at BOX_NODE naming the
+        newest push, the sessions missed and the last push per path; affected = box_tests. The sports repo's telemetry
+        branch is listed with it; when that one is still fresh the box is up and only Mandel's jobs are dark, which is
+        just as blind for Mandel, so the alert stays critical and says so instead of claiming the Linode is silent;
+      * some Mandel path stale beside a fresh one: a warning per stale path ('push path broken, box alive'), critical
+        when the path is the journal of a live arm past 'waiting' (real orders nobody can see), the rule every stale
+        feed of a live strategy already follows in monitors();
+      * all fresh: nothing.
+    A path the import could not fetch has no known push time: it is never read as silent, and a warning says the monitor
+    is blind on it; so does a record older than two sessions (nothing has looked since). Times are compared at the read
+    (`checked_at`), not at `today`: sessions that ended after the last read are unknown, not missed."""
+    pushes = pushes if isinstance(pushes, dict) else {}
+    now, paths = _aware(_ts(pushes.get("checked_at"))), pushes.get("paths")
+    if now is None or not isinstance(paths, dict):
+        return [_alert("warning", "box", "box:fetch", "box_pushes.json holds no readable check time or paths: the box-silence "
+                       "monitor is blind", box_tests(rows), "re-run python -m mandel.live.import_linode")]
+    unknown = sorted({str(p) for p in pushes.get("unreachable") or []})
+    last: dict[str, datetime] = {}
+    for p, t in paths.items():
+        ts = _aware(_ts(t)) if t else None
+        if ts is not None:
+            last[p] = ts
+        elif t and p not in unknown:
+            unknown.append(p)                                   # a time that does not parse is unknown, not 'never pushed'
+    missed = {p: sessions_missed(t, now) for p, t in last.items()}
+
+    def shown(p: str) -> str:
+        if p in last:
+            return f"{p} {_utc_min(last[p])}" + (" (as of the sibling checkout's last fetch)" if p == SPORTS_PATH else "")
+        return f"{p} unknown (fetch failed)" if p in unknown else f"{p} never pushed"
+
+    listed = [p for p in BOX_PATHS if p in paths or p in unknown] + sorted(p for p in {*paths, *unknown} if p not in BOX_PATHS)
+    listing = ", ".join(shown(p) for p in listed)
+    out: list[dict] = []
+    mandel = [p for p in BOX_PATHS if p in last]
+    stale = [p for p in mandel if len(missed[p]) >= BOX_SILENT_SESSIONS]
+    if mandel and len(stale) == len(mandel):
+        newest, n = max(last[p] for p in mandel), min(len(missed[p]) for p in mandel)
+        alive = [p for p in last if p not in BOX_PATHS and len(missed[p]) < BOX_SILENT_SESSIONS]
+        if alive:
+            a = _alert("critical", "box", BOX_NODE, f"Mandel's jobs on the Linode have pushed nothing since {_utc_min(newest)} "
+                       f"({n} weekday sessions missed) while {alive[0]} still arrives, so the box is up; last push per path: {listing}",
+                       box_tests(rows), "the box is up: ssh in and check the mandel-* timers (systemctl list-timers 'mandel-*') and "
+                       f"the deploy key ~/.ssh/mandel_journal; {BOX_DOC}")
+        else:
+            a = _alert("critical", "box", BOX_NODE, f"the Linode has pushed nothing since {_utc_min(newest)} ({n} weekday sessions "
+                       f"missed); last push per path: {listing}", box_tests(rows),
+                       f"check the Linode is running in the Cloud Manager; {BOX_DOC}")
+        a.update(since=newest.isoformat(), sessions_missed=n, checked_at=now.isoformat(),
+                 last_push={p: (last[p].isoformat() if p in last else None) for p in listed},
+                 status_day=last["capture/status"].astimezone(ET).date().isoformat() if "capture/status" in last else None)
+        out.append(a)
+    else:
+        fresh = [p for p in mandel if p not in stale] + [p for p in last if p not in BOX_PATHS and len(missed[p]) < BOX_SILENT_SESSIONS]
+        for p in stale:                                         # never empty-handed: a Mandel path that is not stale is fresh
+            hit = box_tests(rows, [p])
+            live = [r["id"] for r in rows if r["id"] in hit and r.get("mode") == "live" and r.get("state") not in ("waiting", "proposed")]
+            a = _alert("critical" if live else "warning", "box", f"box:{p}",
+                       f"push path broken, box alive: {p} last pushed {_utc_min(last[p])} ({len(missed[p])} weekday sessions missed) "
+                       f"while {fresh[0]} pushed {_utc_min(last[fresh[0]])}" + ("; a live arm's journal is not arriving" if live else ""),
+                       hit, f"on the Linode: journalctl -u {BOX_PUSH_UNITS[p]} -n 30 (a rejected push, the deploy key, or a stopped "
+                            f"timer); {BOX_DOC}")
+            a.update(since=last[p].isoformat(), sessions_missed=len(missed[p]), checked_at=now.isoformat())
+            out.append(a)
+    if unknown:
+        out.append(_alert("warning", "box", "box:fetch", f"the last push of {', '.join(unknown)} could not be read at {_utc_min(now)} "
+                          "(the fetch failed, or the time does not parse): the box-silence monitor is blind on "
+                          f"{'it' if len(unknown) == 1 else 'them'}", box_tests(rows, [p for p in unknown if p in BOX_PATHS]),
+                          "re-run python -m mandel.live.import_linode; if the fetch fails again, check the remote and the network"))
+    if today is not None:
+        unread = sessions_missed(now, datetime.combine(today, time(0, 0), tzinfo=ET))
+        if len(unread) >= BOX_SILENT_SESSIONS:
+            out.append(_alert("warning", "box", "box:check-age", f"the box's push times were last read {_utc_min(now)}: {len(unread)} "
+                              "weekday sessions have ended since and nothing has looked", box_tests(rows),
+                              "run python -m mandel.live.import_linode (it fetches the branches and rebuilds this graph)"))
+    return out
+
+
+def demote_box_consequences(alerts: list[dict], box: dict) -> list[dict]:
+    """With the box silent, the capture outage and the per-family stream alerts dated from the day of its last status push
+    are that same event seen from downstream: demote them to info and say so, leaving one critical line. The families'
+    dates come from the status file that push carried, so 'still current when the box last reported' is exactly `latest`
+    on or after that push's New York day. A family already behind on that day had stopped BEFORE the box did: a separate
+    cause, so it keeps its own alert, and so does an outage dated before the silence. The stale feed of a live strategy
+    is marked as part of the event but stays critical, as in collapse_outage: pausing that strategy is its own action."""
+    day = box.get("status_day")
+    if not day:
+        return alerts
+    for a in alerts:
+        latest = a["node"].split(":", 1)[1] if a.get("kind") == "outage" else a.get("latest") if a.get("kind") == "stream" else None
+        if not latest or latest < day:
+            continue
+        a["message"] += " (consequence of the box being silent)"
+        a["consequence_of"] = box["node"]
+        if a["kind"] == "outage" or a["severity"] != "critical":
+            a["severity"] = "info"
+            a["action"] = f"none of its own: it clears when the box pushes again ({box['node']})"
+    return alerts
 
 
 def run(today: date, out: Path = TRACKER) -> dict:
@@ -604,7 +777,13 @@ def run(today: date, out: Path = TRACKER) -> dict:
     alerts = collapse_outage(alerts)
     for a in alerts:                                            # the outage alert reads the box's own log and the ledger
         if a["kind"] == "outage":
-            annotate_outage(a, outage_diagnosis(a["node"].split(":", 1)[1]))
+            annotate_outage(a, outage_diagnosis(a["node"].split(":", 1)[1], DAILY_LOG, LEDGER_PATH))
+    if (out / "box_pushes.json").exists():                      # written by import_linode; no record, no box alert
+        box = box_alerts(_load(out / "box_pushes.json", None), rows, today)
+        for b in box:
+            if b["node"] == BOX_NODE:                           # the box is silent: its downstream alerts are that one event
+                demote_box_consequences(alerts, b)
+        alerts.extend(box)
     for a in alerts:                                            # a stale stream also holds back the theories it feeds
         if a["kind"] == "stream":
             fam = a["node"].split(":", 1)[1]

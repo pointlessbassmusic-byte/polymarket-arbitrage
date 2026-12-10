@@ -87,8 +87,8 @@ class FakeApi:
     def __init__(self, today):
         self.today = today; self.sent = []
 
-    def calendar(self, start, end):
-        return [{"date": d.isoformat()} for d in _sessions(date.fromisoformat(start), date.fromisoformat(end))]
+    def calendar(self, start, end):                               # "close" as /v2/calendar serves it: the runner's windows hang on it
+        return [{"date": d.isoformat(), "close": "16:00"} for d in _sessions(date.fromisoformat(start), date.fromisoformat(end))]
 
     def account(self):
         return {"equity": "750", "cash": "750"}
@@ -140,7 +140,12 @@ def test_tracker_counts_journal_sessions_fills_and_round_trip_pnl(tmp_path):
     c = T.calendar_progress(T._journal(j))
     assert c == {"n_now": 2, "fills": 2, "rejected": 0, "expired": 0, "old_code": False, "pnl_usd": 3.0, "round_trips": 1, "auction_fill_share": 1.0,
                  "shadow_pnl_usd": None, "slippage_usd": None, "shadowed_trips": 0,
-                 "fill_gap_bp_mean": None, "fill_gap_bp_upper95": None, "fill_gap_n": 0}   # no print.official rows: no shadow
+                 "fill_gap_bp_mean": None, "fill_gap_bp_upper95": None, "fill_gap_n": 0,   # no print.official rows: no shadow
+                 # added 2026-12-10 (tests/test_mandel_tracker_outage.py): what went wrong, counted; nothing did here
+                 "rejected_auction": 0, "unfilled": 0, "outage_trips": 0, "outage_pnl_usd": None, "outage_trip_list": [],
+                 "realised_pnl_usd": 3.0, "sessions_undecided": 0, "phase_missed": 0, "phase_failed": 0, "print_official_missing": 0,
+                 "lots_retired": 0, "lots_retired_list": [],                              # nothing left the account unsold
+                 "live_skipped": 0, "fills_without_print": 2}                             # both fills are scored by no print
     rows = T.build(date(2026, 10, 23), j)
     t559 = next(r for r in rows if r["id"] == "T-559")
     assert t559["state"] == "running" and t559["progress"] == pytest.approx(2 / 60, abs=1e-4)
@@ -162,6 +167,8 @@ def test_spread_held_reads_the_short_leg():
     assert not A.spread_held(pos, "XSP261120P00726000")       # the long leg alone is not the spread
     assert not A.spread_held([], "XSP261120P00729000")
     assert not A.spread_held([{"symbol": "XSP261120P00729000", "qty": "0"}], "XSP261120P00729000")
+    # LONG that contract (it is the long leg of another spread on the same underlying) is not short it: 2026-11-12, GLD
+    assert not A.spread_held([{"symbol": "GLD261218P00335000", "qty": "1"}], "GLD261218P00335000")
 
 
 def test_runner_options_discards_an_unfilled_spread_instead_of_closing_it(monkeypatch, tmp_path):
@@ -301,6 +308,10 @@ class LiveFake(FakeApi):
     def positions(self):
         return [{"symbol": s, "qty": str(q), "unrealized_pl": "0"} for s, q in self.held.items()]
 
+    def clock(self):                                              # /v2/clock: the server agrees with the (frozen) box clock
+        from mandel.live import runner as R
+        return {"timestamp": R.datetime.now(R.ET).isoformat()}
+
 
 def _freeze(monkeypatch, R, tmp_path, hour=15, minute=40):
     monkeypatch.setattr(R, "STATE", tmp_path); monkeypatch.setattr(R, "KILL", tmp_path / "KILL")
@@ -423,7 +434,9 @@ def test_live_refuses_a_second_run_with_open_orders_and_an_oversized_position(mo
 
 
 def test_live_refuses_orders_outside_alpaca_acceptance_windows_and_blocked_accounts(monkeypatch, tmp_path):
-    """Review item 7: a 'cls' order after 19:00 ET is queued for TOMORROW's auction; 'opg' after 09:28 is rejected."""
+    """Review item 7: a 'cls' order after 19:00 ET is queued for TOMORROW's auction; 'opg' after 09:28 is rejected. Since
+    2026-12-10 a run after its window with no decision journaled that day records one 'phase.missed' row (the windows come
+    from the calendar's close; tests/test_mandel_live_calendar.py), where it used to record 'live.skipped'."""
     from mandel.live import runner as R
     _freeze(monkeypatch, R, tmp_path, hour=19, minute=5)
     api = LiveFake(date(2026, 10, 14))
@@ -436,7 +449,7 @@ def test_live_refuses_orders_outside_alpaca_acceptance_windows_and_blocked_accou
     R.phase_open(api, dry=False)
     assert api.sent == []
     rows = [json.loads(l) for l in (tmp_path / "j.jsonl").read_text().splitlines()]
-    assert sum(1 for r in rows if r["kind"] == "live.skipped" and "window" in r["reason"]) == 2
+    assert [(r["kind"], r["phase"]) for r in rows] == [("phase.missed", "close"), ("phase.missed", "open")] and all(r["window"] for r in rows)
     _freeze(monkeypatch, R, tmp_path)
 
     class Blocked(LiveFake):
@@ -527,8 +540,8 @@ def test_live_arming_row_is_written_only_on_sessions(monkeypatch, tmp_path):
     _freeze(monkeypatch, R, tmp_path)
 
     class Weekend(LiveFake):
-        def calendar(self, start, end):
-            return []                                                # no sessions at all
+        def calendar(self, start, end):                               # sessions on both sides, none today: a holiday
+            return [c for c in super().calendar(start, end) if c["date"] != "2026-10-14"]
     R.phase_close(Weekend(date(2026, 10, 14)), dry=False)
     R.phase_open(Weekend(date(2026, 10, 14)), dry=False)
     assert not (tmp_path / "j.jsonl").exists()

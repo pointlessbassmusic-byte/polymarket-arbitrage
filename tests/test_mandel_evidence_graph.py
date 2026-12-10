@@ -182,3 +182,43 @@ def test_outage_alert_reads_the_box_log_and_the_ledgered_remediation(tmp_path):
     daily3 = _daily(tmp_path, [{"ts": "2026-10-22T22:30:00+00:00", "steps": [FAIL]}, {"ts": "2026-10-23T22:30:00+00:00", "steps": [OK]}])
     d = G.outage_diagnosis("2026-10-20", daily3, led)
     assert d["verified"] and d["runs_failed"] == 0 and d["cause"] == ""
+
+
+def test_a_clean_last_run_with_no_run_after_it_means_the_box_stopped(tmp_path):
+    """From 2026-11-16 the box was gone. Its last recorded run was clean and had captured the families now stale, so
+    nothing failed: the log just ends. The alert asked for a code fix (no remediation ledgered) or, with one ledgered,
+    said 'the run was clean, yet these families are still stale', as if a clean run had captured nothing."""
+    def outage(d):
+        return G.annotate_outage(G._alert("critical", "outage", "capture:2026-11-16", "capture outage: 13 families last captured 2026-11-16",
+                                          ["T-541"], "old"), d)
+    daily = _daily(tmp_path, [{"ts": "2026-11-13T23:51:17+00:00", "steps": [OK]}, {"ts": "2026-11-16T23:51:21+00:00", "steps": [OK]}])
+    d = G.outage_diagnosis("2026-11-16", daily, _ledger(tmp_path, []))
+    assert d["no_run_since"] and d["runs_failed"] == 0 and not d["cause"]
+    a = outage(d)
+    assert a["message"] == ("capture outage: 13 families last captured 2026-11-16; no run recorded since 2026-11-16T23:51Z: "
+                            "the box stopped running or stopped pushing")
+    assert "fix the code" not in a["action"] and "re-pin" not in a["action"] and "When the box goes silent" in a["action"]
+    assert a["severity"] == "critical"                                       # annotation never changes severity
+    # the same log with a fix ledgered before that run: the old 'verified' branch and its misleading sentence
+    fixed = [{"kind": "capture.remediation", "payload": {"outage": "capture:2026-11-16", "commit": "abc1234", "deployed_at": "2026-11-16T12:00:00Z"}}]
+    d = G.outage_diagnosis("2026-11-16", daily, _ledger(tmp_path, fixed))
+    assert d["verified"] and d["no_run_since"]
+    m = outage(d)["message"]
+    assert "no run recorded since 2026-11-16T23:51Z: the box stopped running or stopped pushing" in m and "yet these families" not in m
+    # a fix (or a rebuilt box) ledgered AFTER the last run is still 'deployed, unverified: the next run decides'
+    later = [{"kind": "capture.remediation", "payload": {"outage": "capture:2026-11-16", "commit": "abc1234", "deployed_at": "2026-12-11T15:00:00Z",
+                                                         "next_run": "2026-12-11T23:30Z"}}]
+    a = outage(G.outage_diagnosis("2026-11-16", daily, _ledger(tmp_path, later)))
+    assert "unverified" in a["message"] and "2026-12-11T23:30Z" in a["action"]
+    # the 18:30 ET run is stamped in UTC when it ends: one that finishes past UTC midnight still belongs to the 16th
+    late = _daily(tmp_path, [{"ts": "2026-11-17T00:04:00+00:00", "steps": [OK]}])
+    assert G.outage_diagnosis("2026-11-16", late, _ledger(tmp_path, []))["no_run_since"]
+    # a clean run AFTER the families' last day did capture nothing for them: there the old sentence is the true one
+    after = _daily(tmp_path, [{"ts": "2026-11-16T23:51:21+00:00", "steps": [OK]}, {"ts": "2026-11-17T23:51:00+00:00", "steps": [OK]}])
+    d = G.outage_diagnosis("2026-11-16", after, _ledger(tmp_path, fixed))
+    assert d["verified"] and not d["no_run_since"]
+    assert "the run at 2026-11-17T23:51Z was clean, yet these families are still stale" in outage(d)["message"]
+    # and a failing last run is a failure, whatever came after it
+    failing = _daily(tmp_path, [{"ts": "2026-11-16T23:51:21+00:00", "steps": [FAIL]}])
+    d = G.outage_diagnosis("2026-11-16", failing, _ledger(tmp_path, []))
+    assert not d["no_run_since"] and "cause: ModuleNotFoundError" in outage(d)["message"]

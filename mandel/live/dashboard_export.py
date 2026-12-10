@@ -93,38 +93,40 @@ def paper_fills(journal: list[dict]) -> list[dict]:
 
 
 def round_trips(journal: list[dict]) -> list[dict]:
-    """FIFO round trips per symbol, the tracker's accounting (its totals are the test): paper P&L and, where both legs
-    have an official print, the same trip at the prints."""
-    prints, out, lots = _prints(journal), [], defaultdict(list)
+    """FIFO round trips per symbol, straight from the tracker's own book (tracker._fifo: its totals are the test): paper
+    P&L and, where both legs have an official print, the same trip at the prints. ``outage`` is the tracker's verdict
+    (tracker.outage_reason): True for a closed trip that is not the holding its rule asks for, such as the shares the
+    box was holding when it stopped after 2026-11-16. An outage row keeps its real P&L and its reason, and belongs in NO
+    total: sum the rows where ``outage`` is false, as the tracker does. A lot the tracker retires (it left the account
+    without a sleeve order) closes no trip and has no row here."""
+    prints, out = _prints(journal), []
     rules = {(f["day"], f["symbol"], f["phase"]): f["rule"] for f in paper_fills(journal)}
-    for r in _filled(journal):
+
+    def leg(r: dict) -> tuple:
         parts = _id_parts(r.get("client_order_id"))
-        if not parts:
-            continue
+        if not parts:                                      # a hand-made id: the day it filled on, no print, no rule
+            return None, T.fill_day(r), None
         phase, sym, day = parts
-        q, px = float(r.get("filled_qty") or 0), float(r["filled_avg_price"])
-        ref = _official(prints, phase, sym, day)
-        if r.get("side") == "buy":
-            lots[sym].append([q, px, ref, day, rules.get((day, sym, phase), "")])
-            continue
-        while q > 0 and lots[sym]:
-            lot = lots[sym][0]
-            take = min(q, lot[0])
-            shadow = round(take * (ref - lot[2]), 2) if ref is not None and lot[2] is not None else None
-            out.append({"symbol": sym, "rule": lot[4], "entry_day": lot[3], "exit_day": day, "qty": int(take),
-                        "entry": lot[1], "exit": px, "pnl_usd": round(take * (px - lot[1]), 2), "shadow_pnl_usd": shadow})
-            lot[0] -= take
-            q -= take
-            if lot[0] <= 0:
-                lots[sym].pop(0)
+        return phase, day, _official(prints, phase, sym, day)
+    for t in T._fifo(journal)[0]:
+        sym, take = t["symbol"], t["qty"]
+        (buy_phase, entry_day, buy_ref), (_, exit_day, sell_ref) = leg(t["buy"]), leg(t["sell"])
+        shadow = round(take * (sell_ref - buy_ref), 2) if sell_ref is not None and buy_ref is not None else None
+        out.append({"symbol": sym, "rule": rules.get((entry_day, sym, buy_phase), ""), "entry_day": entry_day, "exit_day": exit_day,
+                    "qty": int(take), "entry": t["entry"], "exit": t["exit"], "pnl_usd": round(take * (t["exit"] - t["entry"]), 2),
+                    "shadow_pnl_usd": shadow, "outage": bool(t["outage_reason"]), "outage_reason": t["outage_reason"]})
     return out
 
 
 def paper_sessions(journal: list[dict]) -> list[dict]:
-    trips, out, cum = round_trips(journal), [], 0.0
-    by_exit = defaultdict(list)
-    for t in trips:
-        by_exit[t["exit_day"]].append(t)
+    """One row per close decision. The running total and the trip count are over the rule's own round trips only, the
+    tracker's pnl_usd; outage trips closed that day are counted in their own column and add nothing to the total.
+
+    A trip is counted on the first session row at or after its exit day. Usually that is the exit day itself. When the
+    exit day has no close decision (the close run failed or was missed after the morning's sale had gone out) the trip
+    is carried to the next row: until 2026-12-10 it was dropped, and the running total fell behind the tracker's
+    pnl_usd for good. A trip that exits after the last decision is in no row yet."""
+    trips, out, cum, i = sorted(round_trips(journal), key=lambda t: str(t["exit_day"])), [], 0.0, 0
     for r in journal:
         if r.get("kind") != "close.decision":
             continue
@@ -134,9 +136,15 @@ def paper_sessions(journal: list[dict]) -> list[dict]:
         ibs = round(((snap.get("last") or 0) - (snap.get("low") or 0)) / rng, 3) if rng else None
         reasons = r.get("reasons") or {}
         targets = r.get("targets") or {}
-        cum += sum(t["pnl_usd"] for t in by_exit.get(day, []))
+        closed = []
+        while i < len(trips) and str(trips[i]["exit_day"]) <= day:
+            closed.append(trips[i])
+            i += 1
+        rule = [t for t in closed if not t["outage"]]
+        cum += sum(t["pnl_usd"] for t in rule)
         out.append({"day": day, "equity_usd": r.get("equity"), "realised_pnl_to_date_usd": round(cum, 2),
-                    "round_trips_closed": len(by_exit.get(day, [])), "ibs_15_45": ibs,
+                    "round_trips_closed": len(rule), "outage_trips_closed": len(closed) - len(rule),
+                    "ibs_15_45": ibs,
                     "ibs_fired": "hold" in str(reasons.get("ibs", "")), "tom_window": "hold" in str(reasons.get("tom", "")),
                     "target_qqqm_usd": targets.get("QQQM"), "target_spym_usd": targets.get("SPYM")})
     return out

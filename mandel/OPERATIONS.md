@@ -149,24 +149,40 @@ lists them. The commands that matter day to day:
 `ALPACA_API_KEY_ID` and `ALPACA_API_SECRET_KEY` in the environment of the machine that runs it (the
 Linode), never in the repository. A file `mandel/state/paper/KILL` stops every order-placing phase.
 
-Cron on the Linode, in New York time (`CRON_TZ=America/New_York`), weekdays:
+`deploy/paper/install.sh` installs it on the Linode as systemd timers, in New York time, weekdays (2026-12-10; the
+first install used cron lines with one slot per phase):
 
 ```
-30 8  * * 1-5  cd /opt/mandel && python3 -m mandel.live.runner open
-25 15 * * 1-5  cd /opt/mandel && python3 -m mandel.live.runner options
-44 15 * * 1-5  cd /opt/mandel && python3 -m mandel.live.runner close
-20 16 * * 1-5  cd /opt/mandel && python3 -m mandel.live.runner reconcile
+open       08:30
+options    12:25 and 15:25
+close      12:44 and 15:44
+reconcile  16:20
+journal    17:00   push to branch paper/journal
 ```
 
-Closing-auction orders must reach Alpaca by 15:50 ET and opening-auction orders by 09:28 ET. Run each phase
-with `--dry-run` once by hand first; `status` prints equity, positions and the open spread.
+Before it writes a unit the installer reads the account (`status`) and compares it with the restored state
+(`runner verify`): the shares the journal's fills leave open and the short leg of `spread.json` must be in the account
+the keys open. A mismatch stops the install with no timer enabled; `ACCEPT_ACCOUNT_MISMATCH=1` goes on when the
+positions really left the account.
+
+The runner takes each session's close from Alpaca's calendar and acts in one slot a day: the 12:xx slots are for early
+closes (13:00 on 2026-12-24), and on an ordinary day they print one line and journal nothing. Closing-auction orders
+must reach Alpaca more than 10 minutes before the close and opening-auction orders by 09:28 ET. Run each phase with
+`--dry-run` once by hand first; `status` prints equity, positions and the open spread.
 
 ### Live execution test (T-744), added 2026-11-03
 
 The user's decision. `deploy/live/install.sh` installs a separate checkout, env file (`/etc/mandel-live.env`, live keys,
-no switch), timers (open 08:30, close 15:40, reconcile 16:20, journal push 17:00 ET to branch `live/journal`) and runs
-read-only dry runs. It is armed only by the user adding `MANDEL_ALPACA_LIVE=I-UNDERSTAND` to that file. One share per
-symbol, no borrowing, $40 realised-loss halt, `KILL` and `HALT` files. Full text: `mandel/live/LIVE_EXECUTION_TEST.md`.
+no switch), timers (open 08:30, 08:50 and 09:10; close 12:40, 12:45, 15:40 and 15:45; reconcile 16:20; journal push
+17:00 ET to branch `live/journal`) and runs read-only dry runs. The extra slots are retries and the early-close pair:
+the runner places nothing while a sleeve order is open, and once the day's decision is journaled a later run does one
+thing only: a sale that did not reach the broker is looked up there and, if absent, sent again. It is armed only by the
+user adding `MANDEL_ALPACA_LIVE=I-UNDERSTAND` to that file (exactly that line; the installer treats ANY mention of the
+switch as armed, and tests a new commit beside the running checkout before moving it). One share per symbol, no
+borrowing, a $40 marked-loss halt that counts every closed trip, `KILL` and `HALT` files. Full text, including the two
+questions to put to Alpaca before arming: `mandel/live/LIVE_EXECUTION_TEST.md`. If the read-only status step fails, the
+installer keeps the key file unless this run wrote it and Alpaca answered 401 or 403; a file holding the switch is
+never deleted. Its closing message prints a one-line key check that shows two HTTP codes and never the key.
 
 ### Paper strategy tracker
 
@@ -202,11 +218,13 @@ goes in `WIRING` in mandel/live/evidence_graph.py.
 - `mandel.live.shadow record` (16:35 ET) writes the frozen HMMs' readings for T-565 / T-566 (`shadow_params.json`,
   fitted through 2026-09-30, never refitted). Nothing is traded.
 - `mandel.live.wide` runs T-567 (pre-holiday IWM, 12:46 and 15:46 ET runs that act only near that session's close) and
-  T-568 (GLD/TLT/USO put spreads, 15:27 ET) on its own keys (`/etc/mandel-wide.env`; a second Alpaca paper account is
+  T-568 (GLD/TLT/USO put spreads, 12:27 and 15:27 ET runs that act only 15 to 45 minutes before that session's close,
+  once per underlying and day) on its own keys (`/etc/mandel-wide.env`; a second Alpaca paper account is
   recommended), capital `MANDEL_WIDE_CAPITAL` (5,000), state `~/mandel-capture-data/wide`, KILL file there.
-- 19:30 ET: `deploy/capture/push_status.sh` pushes status.json, scores.json, shadow.jsonl and the widened journal (no raw
-  data) to branch `capture/status`. Mandel copies status.json to `state/tracker/capture_status.json` before running the
-  evidence graph, which then reads stream freshness from the box.
+- 19:30 ET: `deploy/capture/push_status.sh` pushes status.json, scores.json, shadow.jsonl, the widened journal and the
+  widened sleeves' spread state (`wide-spread-*.json`; no raw data) to branch `capture/status`. Mandel copies
+  status.json to `state/tracker/capture_status.json` before running the evidence graph, which then reads stream
+  freshness from the box.
 The paper runner's journal push now runs `deploy/paper/push_journal.sh` (the earlier inline command was mangled by
 systemd's `$` and `%` expansion); re-running deploy/paper/install.sh installs it without changing the runner's code.
 
@@ -215,3 +233,115 @@ systemd's `$` and `%` expansion); re-running deploy/paper/install.sh installs it
 `python -m mandel.live.import_linode` fetches branches `paper/journal` and `capture/status` (pushed nightly by the
 Linode with the deploy key `~/.ssh/mandel_journal`), copies them to `state/linode/`, and rebuilds the tracker and the
 evidence graph from them. Then re-upload `state/tracker/*.json` to the dashboard.
+
+
+## When the box goes silent, and rebuilding it
+
+Added 2026-12-10. The Linode was deleted for non-payment after its last pushes on 2026-11-16 and nothing said so for
+24 days. `import_linode` now records when each branch was last pushed and the evidence graph raises an alert when one
+stops moving. This is what to do when it does.
+
+### 1. Look
+
+One line, from the PC or the phone (put the box's user and address in):
+
+```bash
+ssh USER@HOST 'uptime; date -u; df -h /; last -x reboot shutdown | head -5; systemctl --failed --no-pager; systemctl list-timers --all --no-pager | grep -E "mandel|sportsbot"; journalctl -u mandel-paper-journal -u mandel-capture-push -u mandel-live-journal -n 15 --no-pager; ssh -i ~/.ssh/mandel_journal -o IdentitiesOnly=yes -o BatchMode=yes -T git@github.com'
+```
+
+| What comes back | What it means |
+|---|---|
+| The ssh times out, or "No route to host" | The box is off or gone, not a key problem. Open the Linode Cloud Manager: either it is listed and powered off (boot it, then run the line again), or it is not listed (deleted: go to 2). |
+| `Permission denied` for the first ssh | The box is up; your own login key is the problem. Use the Cloud Manager's Lish console. |
+| It answers, `date -u` is wrong | The clock drifted: `sudo timedatectl set-ntp true`. A live order phase places nothing while it is more than 30 seconds off. |
+| `df` shows 100% | The disk is full (raw chains grow daily): nothing can append to a journal. Free space, then start the failed units. |
+| A push unit failed with exit status 2 | The push refused because the box's record is shorter than the branch's, or differs from it. Go to 4. |
+| `Permission denied (publickey)` from the last command | The deploy key is no longer on the repository: every push fails while everything else runs. Add `~/.ssh/mandel_journal.pub` again at github.com/pointlessbassmusic-byte/polymarket-arbitrage/settings/keys, with write access. |
+| "Hi pointlessbassmusic-byte/polymarket-arbitrage! You've successfully authenticated" | The good answer. GitHub gives no shell, so exit status 1 there is normal. |
+| Timers listed, nothing failed, branches still stale | Read `journalctl -u 'mandel-*' --since yesterday`: the phases are running and failing before they push. |
+
+### 2. If the Linode was deleted
+
+- Linode keeps a **recovery image** of a deleted Linode's disks (Cloud Manager, Images). It expires: the time allowed
+  is about as long as the Linode had been running, capped at 21 days, and after that it is deleted for good
+  (techdocs.akamai.com/cloud-computing/docs/images, read 2026-12-10). Past the date only Linode Support can say whether
+  anything is left. Ask on the day you find out.
+- If an image exists, deploy a new Linode from it: everything is back as of the deletion, including the raw chains and
+  the env files with the keys. Its journals are at least as long as the branches', so the pushes go through; if one
+  exits 2 anyway, go to 4.
+- If not, rebuild (3). The journals, the open spreads and the calibration record come back from the branches; the raw
+  data does not.
+
+### 3. Rebuild from nothing
+
+A fresh Ubuntu 24.04 Linode, as root or a sudo user (python3 must be 3.12 or later; the bootstrap refuses Ubuntu
+22.04's 3.10 before it installs anything). `PIN` is the commit every checkout is pinned to:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/pointlessbassmusic-byte/polymarket-arbitrage/claude/mandel-genesis/deploy/bootstrap.sh | PIN=<commit> bash
+```
+
+It installs the packages, stops unless the clock is synchronised, creates the deploy key `~/.ssh/mandel_journal` and
+waits while you add its public half at the repository's settings/keys page with write access (delete the dead box's
+key there), proves the key can push, then runs the paper and capture installers. Each installer restores its state
+from its branch before it enables a timer (`deploy/seed_state.sh`): the paper journal and `spread.json`; the shadow
+record, run logs and calibration files; the widened journal and its open spreads. It prints what it restored, with
+line counts, never overwrites a file that is there, and stops before any timer if the branch cannot be read. In each
+set the journal is copied last, so a seed that is interrupted is done again by the next run. The branch tips of
+2026-11-16 carry no widened spread files, so those are rebuilt from the widened journal: a spread is open when its
+opening order FILLED and no closing order of ours has. On the journal of 2026-11-16 that is GLD 340/335 (opened 11-03;
+its closing order of 11-05 expired), TLT 77/75 (opened 11-04) and USO 152/150 (opened 10-20, expiry 2026-11-20, its
+closing order of 10-30 expired): the three spreads the paper journal's last `open.decision` shows in the account. The
+USO spread expired while the box was down; the first options run journals it `spread.gone` with the broker's activity
+rows. A `spread.check` row is not evidence: the journal has two for a GLD 335/330 spread whose opening order was
+rejected. Safe to re-run.
+
+Then each installer reads the account and compares it with the restored state (`runner verify`, `wide verify`) before
+it enables a timer. If the account the keys open does not hold the restored shares and spreads it stops and says what
+is missing: wrong keys (remove the env file it names and re-run), or positions that really left the account (re-run
+with `ACCEPT_ACCOUNT_MISMATCH=1`).
+
+Have ready: new API keys for the SAME Alpaca paper accounts as before (generate a new pair on each account's
+dashboard; the old pairs died with the box). The restored journals and spreads are positions in those accounts. On
+2026-11-16 the widened sleeves shared the paper runner's account (the paper journal shows their legs beside the XSP
+ones), so at the second prompt press Enter to reuse the paper runner's keys.
+
+The live arm is not part of the bootstrap. `deploy/live/install.sh` is run on its own, when the user decides, and
+installs unarmed.
+
+### 4. A push that exits 2
+
+The three push scripts bring their clone to the branch tip and then refuse, exit 2 with one line, when a local
+append-only file (`journal.jsonl`, `shadow.jsonl`, the run logs, the widened journal) has fewer lines than the branch's
+copy or does not begin with it. A shorter local record is a box that was rebuilt without seeding, or restored from an
+older image; pushing it would replace the record. Nothing is lost while it refuses. To clear it:
+
+- The local file is an older copy of the branch's (a disk restored from a backup taken before the last push): stop the
+  timers, copy the branch's file over the local one (the push clones `~/mandel-paper-journal`, `~/mandel-capture-push`
+  and `~/mandel-live-journal` hold the branch tip after any push attempt), check the spread state beside it against
+  the Alpaca account, start the timers. **For the live arm copy `HALT` too** when `~/mandel-live-journal/HALT` exists
+  and `~/mandel-live-state/HALT` does not: the next push mirrors the box's HALT onto the branch, so a missing one would
+  delete the branch's. Re-running `deploy/live/install.sh` (with `PIN`) does this check itself: the seed restores a
+  HALT the branch holds whenever the box has none and its journal is not ahead of the branch's.
+- The local file holds rows the branch does not (the box ran unseeded): the rows must be merged by hand, branch rows
+  first, then the local ones, into the local file. Tell Mandel; do not delete either side.
+
+### 5. What a rebuild cannot bring back
+
+- **Raw Cboe chains.** They are snapshots of that day's quotes, kept only on the box, and cannot be fetched again.
+  Every weekday the box was down is a capture day lost (16 of them from 2026-11-17 to 2026-12-09).
+- **Family counts.** The archive on a rebuilt box starts empty, so status.json's dated-family counts and T-542's count
+  of capture days restart from zero there. The earlier figures are in the branch history (`git log capture/status`)
+  and in `mandel/state/linode/`; they are a record, no longer data on the box.
+- **The sessions in between.** Shares and spreads held when the box stopped stayed in the paper accounts with nothing
+  managing them. The first runs after a rebuild pick them up again; a round trip that spans the outage is not an
+  observation of the rule.
+- **The deploy key and the Alpaca API keys.** Both were only on the box: a new deploy key, new API key pairs.
+
+### 6. So it does not happen again
+
+- **Autopay** on the Linode account (Cloud Manager, Billing). This is the one that prevents the deletion.
+- **Linode Backups** on the box (Cloud Manager, the Linode's Backups tab): daily, weekly and biweekly copies of the
+  disk, for a disk that breaks or a mistake on a living box. They are deleted with the Linode
+  (techdocs.akamai.com/cloud-computing/docs/backup-service, read 2026-12-10), so they do not protect against a deleted
+  Linode: the branches do, and for the raw chains nothing does yet.
