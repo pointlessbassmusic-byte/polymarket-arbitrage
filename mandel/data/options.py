@@ -43,6 +43,7 @@ CBOE_INDICES = ["VIX", "VIX9D", "VIX3M", "VIX6M", "VIX1D", "VVIX", "SKEW", "GVZ"
 FRED_SERIES = ["DTB3", "DGS10", "DGS2", "DFF"]
 CHAIN_SYMBOLS = ["SPY", "QQQ", "IWM", "TLT", "GLD", "SLV", "USO", "IBIT", "ETHA", "TSLA", "NVDA", "AAPL", "_SPX", "_VIX"]
 DERIBIT_CURRENCIES = ["BTC", "ETH"]
+UNAVAILABLE = "unavailable: nothing stored (a stored bundle is kept)"
 _OCC = re.compile(r"^(?P<root>[A-Z^._]+?)(?P<ymd>\d{6})(?P<cp>[CP])(?P<strike>\d{8})$")
 
 
@@ -228,17 +229,23 @@ def collect_options_history(store: ObservationStore, indices: Iterable[str] = CB
         th = Throttle(0.7)
         for name in indices:
             rows = cboe_index_history(name, c, th)
+            if not rows:              # refused or malformed: an empty answer never replaces a stored history
+                out[name] = UNAVAILABLE; continue
             e = store.write_bundle(f"cboe-{name}-history", (Observation("cboe", "index", name, observed_at=r["day"] + "T21:15:00+00:00", available_at=r["day"] + "T21:30:00+00:00", value=r) for r in rows),
                                    recipe=f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{name}_History.csv", tags=["volatility", "cboe", "history"], schema="value = {day, open?, high?, low?, close}")
             out[name] = e.rows
         for sid in fred:
             rows = fred_series(sid, c, th)
+            if not rows:
+                out[sid] = UNAVAILABLE; continue
             e = store.write_bundle(f"fred-{sid}", (Observation("fred", "series", sid, observed_at=r["day"] + "T00:00:00+00:00", available_at=r["day"] + "T20:00:00+00:00", value=r) for r in rows),
                                    recipe=f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", tags=["rates", "fred", "history"], schema="value = {day, value}")
             out[sid] = e.rows
         th2 = Throttle(1.2)
         for cur in currencies:
             rows = deribit_dvol_history(cur, c, th2)
+            if not rows:
+                out[f"DVOL-{cur}"] = UNAVAILABLE; continue
             e = store.write_bundle(f"deribit-dvol-{cur}-history", (Observation("deribit", "dvol", cur, observed_at=iso(r["ts_ms"] / 1000), available_at=iso(r["ts_ms"] / 1000 + 86400), value=r) for r in rows),
                                    recipe=f"deribit /public/get_volatility_index_data currency={cur} resolution=86400 paginated", tags=["volatility", "crypto", "history"], schema="value = {ts_ms, open, high, low, close}")
             out[f"DVOL-{cur}"] = e.rows
