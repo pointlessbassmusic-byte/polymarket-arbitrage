@@ -265,9 +265,12 @@ def collect_options_daily(store: ObservationStore, capture_day: Optional[str] = 
             out["chains"][sym] = e.rows
             for row in surface_summary(sym, ch, day):
                 surface.append(Observation("cboe", "surface", f"{row['symbol']}:{row['expiry']}", observed_at=ch["timestamp"] or cap, available_at=cap, value=row))
-        e = store.write_bundle(f"options-surface-{day}", surface, recipe="mandel.data.options.surface_summary over the day's CBOE chains", tags=["options", "surface", day],
-                               schema="value = {symbol, expiry, dte, underlying, atm_iv, iv_call25d, iv_put25d, skew25, straddle_mid, implied_move_pct, oi/vol by side, pc ratios}")
-        out["surface_rows"] = e.rows
+        if surface:               # every chain refused (2026-12-10: Cloudflare 403 on delayed_quotes): an empty dated bundle would read as a fresh capture
+            e = store.write_bundle(f"options-surface-{day}", surface, recipe="mandel.data.options.surface_summary over the day's CBOE chains", tags=["options", "surface", day],
+                                   schema="value = {symbol, expiry, dte, underlying, atm_iv, iv_call25d, iv_put25d, skew25, straddle_mid, implied_move_pct, oi/vol by side, pc ratios}")
+            out["surface_rows"] = e.rows
+        else:
+            out["surface_rows"] = "no chain available: no surface bundle written"
         th2 = Throttle(1.2)
         for cur in currencies:
             rows = deribit_book(cur, c, th2)

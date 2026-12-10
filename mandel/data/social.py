@@ -37,6 +37,10 @@ SUBREDDITS = ["wallstreetbets", "options", "pennystocks", "stocks", "CryptoCurre
 WATCHLIST = ["SPY", "QQQ", "TSLA", "NVDA", "GME", "AMC", "AAPL", "PLTR", "MSTR", "COIN"]
 CRYPTO_ST = ["BTC.X", "ETH.X", "SOL.X", "DOGE.X"]
 YAHOO = ["SPY", "QQQ", "TSLA", "NVDA", "GME", "AMC", "AAPL", "PLTR", "MSTR", "COIN", "BTC-USD", "ETH-USD", "SOL-USD", "DOGE-USD"]
+YAHOO_HOSTS = ("https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com")   # query2 answers when query1 throttles
+YAHOO_RETRY_STATUS = (429, 500, 502, 503, 504)
+UNAVAILABLE = "unavailable: nothing stored (a stored bundle is kept)"
+_sleep = time.sleep                                    # patched in tests
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 POS = {"moon", "rocket", "calls", "call", "bull", "bullish", "long", "buy", "buying", "breakout", "squeeze", "tendies", "green",
@@ -160,24 +164,37 @@ def yahoo_daily(symbol: str, client: httpx.Client, throttle: Throttle, rng: str 
         return []
 
 
-def yahoo_history(symbol: str, client: httpx.Client, throttle: Throttle) -> list[dict]:
+def yahoo_history(symbol: str, client: httpx.Client, throttle: Throttle, retries: int = 4, backoff: float = 2.0) -> list[dict]:
     """Full daily history via period1=0..now. (range=max silently downgrades to monthly bars; it is not used.)
-    Yahoo sometimes answers with an HTML page; that and any non-daily granularity are treated as empty."""
-    throttle.wait()
-    try:
-        r = client.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"period1": -1400000000, "period2": int(time.time()), "interval": "1d"}, headers=UA, timeout=60)
-        if r.status_code != 200 or not r.headers.get("content-type", "").startswith("application/json"):
+    Yahoo sometimes answers with an HTML page; that and any non-daily granularity are treated as empty.
+    Yahoo throttles in bursts (429 'Too Many Requests', text/html, no Retry-After; 2026-12-10: every one of 43 symbols
+    in one weekly run): a 429/5xx or a transport error is retried with exponential backoff, alternating query1 and
+    query2. Any other answer is final."""
+    for attempt in range(retries):
+        throttle.wait()
+        try:
+            r = client.get(f"{YAHOO_HOSTS[attempt % len(YAHOO_HOSTS)]}/v8/finance/chart/{symbol}",
+                           params={"period1": -1400000000, "period2": int(time.time()), "interval": "1d"}, headers=UA, timeout=60)
+        except httpx.HTTPError:
+            r = None
+        if r is None or r.status_code in YAHOO_RETRY_STATUS:
+            if attempt < retries - 1:
+                _sleep(backoff * 2 ** attempt)
+            continue
+        try:
+            if r.status_code != 200 or not r.headers.get("content-type", "").startswith("application/json"):
+                return []
+            res = r.json()["chart"]["result"][0]
+            if res.get("meta", {}).get("dataGranularity", "1d") != "1d":
+                return []
+            ts = res["timestamp"]; q = res["indicators"]["quote"][0]
+            adj = (res["indicators"].get("adjclose") or [{}])[0].get("adjclose")
+            return [{"t": t, "open": q["open"][i], "high": q["high"][i], "low": q["low"][i], "close": q["close"][i], "volume": q["volume"][i],
+                     **({"adjclose": adj[i]} if adj and adj[i] is not None else {})}
+                    for i, t in enumerate(ts) if q["close"][i] is not None]
+        except (KeyError, IndexError, TypeError, ValueError):
             return []
-        res = r.json()["chart"]["result"][0]
-        if res.get("meta", {}).get("dataGranularity", "1d") != "1d":
-            return []
-        ts = res["timestamp"]; q = res["indicators"]["quote"][0]
-        adj = (res["indicators"].get("adjclose") or [{}])[0].get("adjclose")
-        return [{"t": t, "open": q["open"][i], "high": q["high"][i], "low": q["low"][i], "close": q["close"][i], "volume": q["volume"][i],
-                 **({"adjclose": adj[i]} if adj and adj[i] is not None else {})}
-                for i, t in enumerate(ts) if q["close"][i] is not None]
-    except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
-        return []
+    return []
 
 
 def collect_history(store: ObservationStore, symbols: Iterable[str] = ("BTC-USD", "ETH-USD", "SPY", "QQQ", "GLD", "SLV", "TLT", "IWM", "USO", "IBIT")) -> dict:
@@ -188,12 +205,18 @@ def collect_history(store: ObservationStore, symbols: Iterable[str] = ("BTC-USD"
     with httpx.Client() as c:
         fg = fear_greed(c, Throttle(1.5), limit=0)
         obs = [Observation("alternative.me", "fear_greed", "crypto", observed_at=iso(int(x["timestamp"])), available_at=iso(int(x["timestamp"]) + 86400), value={"value": int(x["value"]), "label": x.get("value_classification")}) for x in fg if x.get("timestamp")]
-        e = store.write_bundle("crypto-fear-greed-history", obs, recipe="alternative.me /fng/?limit=0 (full history; available_at = day + 24h, the index is published for the day after it closes)",
-                               tags=["sentiment", "crypto", "history"], schema="value = {value 0-100, label}")
-        out["fear_greed"] = e.rows
+        if obs:
+            e = store.write_bundle("crypto-fear-greed-history", obs, recipe="alternative.me /fng/?limit=0 (full history; available_at = day + 24h, the index is published for the day after it closes)",
+                                   tags=["sentiment", "crypto", "history"], schema="value = {value 0-100, label}")
+            out["fear_greed"] = e.rows
+        else:
+            out["fear_greed"] = UNAVAILABLE
         th = Throttle(1.5)
         for sym in symbols:
             rows = yahoo_history(sym, c, th)
+            if not rows:              # refused, throttled or not daily: an empty answer never replaces a stored history
+                out[sym] = UNAVAILABLE
+                continue
             e = store.write_bundle(f"daily-history-{sym}", (Observation("yahoo", "price", sym, observed_at=iso(r["t"]), available_at=iso(r["t"] + 86400), value={"symbol": sym, **r}) for r in rows),
                                    recipe=f"yahoo /v8/finance/chart/{sym}?period1=-1400000000 (1925)&period2=now&interval=1d (available_at = bar time + 24h: a daily close is usable the next day)",
                                    tags=["prices", "daily", "history"], schema="value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}")
