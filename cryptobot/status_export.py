@@ -26,18 +26,37 @@ from pathlib import Path
 from typing import Callable, Optional
 
 # Files whose age says whether a bot is alive (relative to the state dir).
+# Names ending in "(on trades)" write only when they trade, so their age
+# is not a liveness check and is never flagged stale.
 HEARTBEATS = {
     "bounce-short real book": "cryptobot_real_portfolio.json",
     "bounce-short paper book": "cryptobot_sim_portfolio.json",
     "execution log": "execution.jsonl",
+    "order-book recorder": "books",
+    "hype scanner": "hype",
+    "IBIT option surface": "options",
     "day trading bot": "daytrade",
     "ORB pilot": "orb",
-    "macro bot": "macro",
+    "macro bot (on trades)": "macro_bot",
     "meme judge": "meme",
     "favourite bot": "favourite",
     "KXBTCD daily collector": "binaries_daily",
     "Kalshi hourly perp candles": "kalshi_hourly",
 }
+
+# Recorders whose forward tests count days of data: which days are on
+# file, and the holes (runs of GAP_DAYS or more missing days).
+COVERAGE = {
+    "order-book recorder": "books",
+    "hype scanner": "hype",
+    "IBIT option surface": "options/ibit.jsonl",
+    "meme judge": "meme/verdicts.jsonl",
+    "day trading bot binaries": "daytrade/binaries.jsonl",
+    "ORB pilot": "orb/sessions.jsonl",
+}
+GAP_DAYS = 4
+_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
+_ROW_DAY = re.compile(r'"(?:date|day)":\s*"(\d{4}-\d{2}-\d{2})|"(?:ts|t|time|at)":\s*(1\d{9}(?:\.\d+)?)')
 
 _SECRET = [
     (re.compile(r"-----BEGIN[^-]*-----.*?-----END[^-]*-----", re.S), "[key removed]"),
@@ -69,6 +88,49 @@ def heartbeats(state: Path, now: Optional[float] = None) -> list[dict]:
     for name, rel in HEARTBEATS.items():
         m = newest_mtime(state / rel)
         out.append({"name": name, "path": rel, "age_h": None if m is None else round((now - m) / 3600, 1)})
+    return out
+
+
+def days_on_file(p: Path) -> set[str]:
+    """UTC days with data: from day-named files (books/<T>/<day>.jsonl,
+    hype/<day>.jsonl), else from each row's date or epoch timestamp."""
+    if not p.exists():
+        return set()
+    files = [p] if p.is_file() else sorted(p.rglob("*.jsonl"))
+    days: set[str] = set()
+    for f in files:
+        if _DAY.fullmatch(f.stem):
+            days.add(f.stem)
+            continue
+        try:
+            with f.open(errors="replace") as fh:
+                for line in fh:
+                    m = _ROW_DAY.search(line)
+                    if m:
+                        days.add(m.group(1) or dt.datetime.fromtimestamp(float(m.group(2)), dt.timezone.utc).date().isoformat())
+        except OSError:
+            continue
+    return days
+
+
+def holes(days: set[str], min_missing: int = GAP_DAYS) -> list[tuple[str, str, int]]:
+    """(first missing day, last missing day, n) for each run of at least
+    `min_missing` missing days between the first and last day on file."""
+    ds = sorted(dt.date.fromisoformat(d) for d in days)
+    out = []
+    for a, b in zip(ds, ds[1:]):
+        n = (b - a).days - 1
+        if n >= min_missing:
+            out.append(((a + dt.timedelta(days=1)).isoformat(), (b - dt.timedelta(days=1)).isoformat(), n))
+    return out
+
+
+def coverage(state: Path) -> list[dict]:
+    out = []
+    for name, rel in COVERAGE.items():
+        d = days_on_file(state / rel)
+        out.append({"name": name, "path": rel, "days": len(d), "first": min(d) if d else None,
+                    "last": max(d) if d else None, "holes": holes(d)})
     return out
 
 
@@ -140,7 +202,8 @@ def _fmt_ts(x) -> str:
 def render(state: Path, now: Optional[float] = None, reps: Optional[dict] = None) -> tuple[str, dict]:
     now = now or time.time()
     data = {"generated_at": dt.datetime.fromtimestamp(now, dt.timezone.utc).isoformat(timespec="seconds"),
-            "books": {b: book(state, b) for b in ("real", "sim")}, "heartbeats": heartbeats(state, now)}
+            "books": {b: book(state, b) for b in ("real", "sim")}, "heartbeats": heartbeats(state, now),
+            "coverage": coverage(state)}
     o = [f"# desk status {data['generated_at']}", ""]
     for b in ("real", "sim"):
         bk = data["books"][b]
@@ -158,8 +221,15 @@ def render(state: Path, now: Optional[float] = None, reps: Optional[dict] = None
                      f"{t.get('exit_reason')}: ${t.get('pnl_usd') or 0:+,.2f} ({r:+.1%})")
     o += ["", "## heartbeats (hours since each bot last wrote state; blank = never)"]
     for h in data["heartbeats"]:
-        flag = "" if h["age_h"] is None or h["age_h"] < 26 else "  <- STALE"
+        flag = "" if h["age_h"] is None or h["age_h"] < 26 or h["name"].endswith("(on trades)") else "  <- STALE"
         o.append(f"  {h['name']:<28} {'' if h['age_h'] is None else h['age_h']}{flag}")
+    o += ["", f"## days on file (holes of {GAP_DAYS}+ missing days)"]
+    for c in data["coverage"]:
+        if not c["days"]:
+            o.append(f"  {c['name']:<28} none")
+            continue
+        gap = "; ".join(f"HOLE {a} to {b} ({n} d)" for a, b, n in c["holes"]) or "no holes"
+        o.append(f"  {c['name']:<28} {c['days']} days, {c['first']} to {c['last']}; {gap}")
     for title, txt in (reps if reps is not None else reports(state)).items():
         o += ["", f"## {title}", txt or "(nothing)"]
     return scrub("\n".join(o)) + "\n", data
@@ -177,8 +247,11 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--state", type=Path, default=Path("state"))
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--print", action="store_true", help="also print status.md")
     a = ap.parse_args(argv)
     p = write(a.state, a.out or a.state / "export")
+    if a.print:
+        print(p.read_text())
     print(f"wrote {p}")
     return 0
 

@@ -112,7 +112,12 @@ def run(data: dict[str, list[dict]]) -> dict:
     pooled_trades: dict[tuple, list[dict]] = defaultdict(list)
     pooled_pairs: dict[tuple, list] = defaultdict(list)
     for tk, rows in data.items():
-        days = (rows[-1]["ts"] - rows[0]["ts"]) / 86400
+        # Days WITH rows, not the span: the desk's server was down about
+        # 2026-11-17 to 2026-12-10, and the 30 days registered are days of
+        # snapshots (clarified 2026-12-10, before the read). Returns never
+        # cross the hole: forward_changes drops any row whose next row is
+        # more than 3x the horizon away.
+        days = len({int(r["ts"] // 86400) for r in rows})
         out["days"] = max(out["days"], days)
         half_rows = rows[: len(rows) // 2]
         t = {"rows": len(rows), "days": days, "regress": {}, "rules": {}}

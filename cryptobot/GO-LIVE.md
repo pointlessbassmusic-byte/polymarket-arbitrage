@@ -204,11 +204,46 @@ The Kalshi daily favourite pilot (cryptobot.favourite_bot) has its own
 caps: $25 a day, stops at a $100 loss or after 30 settled days. It
 refuses real orders until its registry verdict is alive.
 
+**The outage, about 2026-11-17 to 2026-12-10.** The hosting account
+lapsed and the server was removed; it was restored on 2026-12-10 from a
+recovery image onto the same address (booted about 01:54 UTC). The disk
+is as it was when the box stopped, so `.env`, the config (armed) and
+`state/` are back. The SSH host keys are new: an SSH client that knew
+the old ones refuses to connect until the old entry is removed
+(`ssh-keygen -R 97.107.138.196` on that computer). The compose file says
+`restart: unless-stopped`, so the desk comes back with Docker, armed.
+
+What the armed bounce-short does when it starts with month-old state:
+- it first compares its real book with Kalshi's open positions
+  (reconcile). A difference is logged as `reconcile MISMATCH`, alerted
+  and shown on the dashboard, and nothing is changed automatically;
+- then, every minute, any real position past its 14-day time exit, or
+  past its stop or target at today's mid, is closed at market. A short
+  opened before the outage is past 14 days, so it is closed on the
+  first pass. Funding for the hours in between is booked at today's
+  rate, which is an approximation;
+- the daily evaluation runs at once and can open a new short if
+  today's signal fires.
+Kalshi held any real position through the outage with no stop working
+(the stops are the bot's, not orders resting at the venue). At 1x a
+liquidation needs the coin to roughly double, so the risk was a larger
+loss than the 10% stop, not a wipe-out. `./desk.sh export` prints the
+real book, the log lines for the startup, reconcile and any failed real
+orders, and each recorder's days on file with the hole.
+
+Each recorder's forward test now says how it treats the hole (registry
+notes dated 2026-12-10, written before any data after the hole was
+read): the order-book test counts days WITH snapshots and is readable
+now; hype-mention-fade needs 90 days with rows (about 2027-02-05); the
+meme judge needs 45 recorded days (about 2027-01-13); the ORB, day-trade
+and macro pilots count only what the bots logged; the IBIT ladder needs
+252 recorded rows (2027-11); the carry hedge and the KXBTCD favourite
+read public data and are unaffected.
+
 **Operator steps still open, in order:**
-1. Bring the server back if it is down. Nothing from it has reached
-   GitHub since about 2026-11-16, so the desk's recorders have a hole
-   from then.
-2. Run `./desk.sh update`, then `status`, `review` and `favcheck`, and
+1. The server is back (2026-12-10). Nothing from it has reached GitHub
+   since about 2026-11-16.
+2. Run `./desk.sh update`, then `status`, `export` and `favcheck`, and
    paste the output. That reads the real book for the first time.
 3. Make the GitHub repository private, then `./desk.sh pushstatus` with a
    write deploy key. From then the server reports daily on desk/status.

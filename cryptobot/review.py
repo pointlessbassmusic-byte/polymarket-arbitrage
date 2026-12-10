@@ -34,15 +34,15 @@ COST = 0.0018
 # (registry id, what, read when) - kept in step with cryptobot/hypotheses.yaml
 FORWARD = (
     ("btc-leads-us500-intraday", "BTC perp leads the US500 perp hour to hour", dt.date(2026, 11, 5), "500 consecutive shared hours (about 16 a day)"),
-    ("kalshi-book-imbalance", "order-book imbalance on 8 perps", dt.date(2026, 11, 12), "30 days of books"),
+    ("kalshi-book-imbalance", "order-book imbalance on 8 perps", dt.date(2026, 11, 12), "30 days with snapshots (hole 2026-11-17 to 12-10)"),
     ("kalshi-btc-daily-favourite-oos", "daily BTC favourite at 11:00 ET", dt.date(2026, 12, 13), "60 independent days"),
-    ("hype-mention-fade", "attention spikes fade on the Kalshi coins", dt.date(2027, 1, 12), "90 days of hype snapshots"),
+    ("hype-mention-fade", "attention spikes fade on the Kalshi coins", dt.date(2027, 2, 5), "90 days WITH snapshots, not before 2027-01-12 (date moved by the 2026-11-17 to 12-10 hole)"),
     ("kalshi-btc-carry-etf-hedge", "short BTC perp vs long IBIT while funding > 4%/yr", dt.date(2027, 2, 12), "120 days"),
-    ("btc-vrp-ladder-oos", "IBIT option ladder, out of sample", dt.date(2027, 10, 1), "12 months of IBIT rows"),
+    ("btc-vrp-ladder-oos", "IBIT option ladder, out of sample", dt.date(2027, 11, 1), "12 months (252) of recorded IBIT rows"),
     ("orb-qqq-pilot", "QQQ opening-range paper pilot", None, "60 traded sessions"),
     ("daytrade-timeblock", "day trading bot, time-block scalper V0-V2 (paper; backtest: no edge on any instrument)", None, "100 paper trades per variant"),
-    ("daytrade-bear-cross-bounce", "UP 15-minute binary after the evening down-cross", None, "300 forward entries (about 2027-05)"),
-    ("meme-judge-forward", "memecoin launch judge (paper, new solana/base pools)", None, "200 BUYs with a 4h outcome and 45 days"),
+    ("daytrade-bear-cross-bounce", "UP 15-minute binary after the evening down-cross", None, "300 logged forward entries (about 2027-06 after the hole)"),
+    ("meme-judge-forward", "memecoin launch judge (paper, new solana/base pools)", None, "200 BUYs with a 4h outcome and 45 recorded days (about 2027-01-13 at the earliest)"),
     ("macro pilot (2s10s -> XLF)", "macro paper pilot", None, "20 closed trades"),
 )
 

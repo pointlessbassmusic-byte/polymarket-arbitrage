@@ -37,3 +37,23 @@ def test_reports_never_raise(tmp_path, monkeypatch):
     r = X.reports(tmp_path)
     assert r["preflight (the real-money checklist)"] == "preflight here"
     assert set(r) >= {"weekly review (bounce-short vs backtest, forward tests)", "kalshi daily favourite"}
+
+
+def test_coverage_finds_the_hole(tmp_path):
+    st = tmp_path / "state"
+    for day in ("2026-11-14", "2026-11-15", "2026-11-16", "2026-12-10"):
+        (st / "books" / "KXDOGEPERP").mkdir(parents=True, exist_ok=True)
+        (st / "books" / "KXDOGEPERP" / f"{day}.jsonl").write_text("{}\n")
+    (st / "orb").mkdir()
+    (st / "orb" / "sessions.jsonl").write_text(
+        '{"date": "2026-11-13", "r": 0.1}\n{"date": "2026-11-16", "r": -1}\n{"date": "2026-12-10", "r": 0}\n')
+    (st / "meme").mkdir()
+    (st / "meme" / "verdicts.jsonl").write_text('{"pool": "x", "ts": 1794787200.5}\n{"pool": "y", "ts": 1796860800}\n')
+    cov = {c["name"]: c for c in X.coverage(st)}
+    assert cov["order-book recorder"]["days"] == 4
+    assert cov["order-book recorder"]["holes"] == [("2026-11-17", "2026-12-09", 23)]
+    assert cov["ORB pilot"]["holes"] == [("2026-11-17", "2026-12-09", 23)]
+    assert cov["meme judge"]["first"] == "2026-11-16" and cov["meme judge"]["days"] == 2
+    assert cov["hype scanner"]["days"] == 0
+    md = X.render(st, now=1.8e9, reps={})[0]
+    assert "HOLE 2026-11-17 to 2026-12-09 (23 d)" in md and "macro bot (on trades)" in md

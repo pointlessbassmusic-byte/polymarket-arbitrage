@@ -45,4 +45,26 @@ def test_spikes_become_events_and_a_fade_is_scored(tmp_path):
 def test_guard_refuses_before_the_read_date(tmp_path, capsys):
     _write_rows(tmp_path, hours=50)
     H.main(["--state", str(tmp_path)])
-    assert "days to go" in capsys.readouterr().out
+    assert "read on or after 2027-01-12" in capsys.readouterr().out
+
+
+def test_read_needs_90_days_with_rows(tmp_path, capsys, monkeypatch):
+    import datetime as dt
+    monkeypatch.setattr(H, "READ_AT", dt.date(2000, 1, 1))
+    _write_rows(tmp_path, hours=50)
+    H.main(["--state", str(tmp_path)])
+    assert "90 days of rows; 3 days on file" in capsys.readouterr().out
+
+
+def test_baseline_does_not_reach_across_a_hole(tmp_path):
+    """200 quiet hours, a 24-day hole, then a louder regime: the first hours
+    after the hole are not scored against the pre-hole median."""
+    t0 = 1_790_000_000 // 3600 * 3600
+    rows = []
+    for i in range(300):
+        late = i >= 200
+        t = t0 + 3600 * i + (24 * 86400 if late else 0)
+        tw = {c: {"rate_per_h": 20.0 if late else 2.0, "bull": 1, "bear": 1} for c in H.COINS}
+        rows.append({"ts": t, "trending": [], "memes": [], "twits": tw})
+    after = [s for t, c, s in H.scores(rows) if t >= rows[200]["ts"]]
+    assert after and max(after) < 0.5

@@ -29,7 +29,7 @@
 #   ./desk.sh favcheck    the favourite bot's key, balance and what it would buy now (no order)
 #   ./desk.sh favarm      favourite.live: true (real pilot; refused by the bot until the registry verdict is alive)
 #   ./desk.sh favdisarm   favourite.live: false
-#   ./desk.sh export      today's status bundle (no secrets) into state/export/
+#   ./desk.sh export      today's status (books, heartbeats, holes, reports; no secrets), also saved in state/export/
 #   ./desk.sh pushstatus  export, then push it to the private branch desk/status (refuses while the repo is public)
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
@@ -387,7 +387,11 @@ case "${1:-}" in
   favcheck) dc run --rm desk python -m cryptobot.favourite_bot --state /data --check ;;
   favarm) cmd_favarm true ;;
   favdisarm) cmd_favarm false ;;
-  export) dc run --rm desk python -m cryptobot.status_export --state /data --out /data/export && echo "written to state/export/" ;;
+  export)
+    dc run --rm desk python -m cryptobot.status_export --state /data --out /data/export --print
+    echo "## desk log: startups, daily evaluations, reconcile, real orders that failed, errors"
+    dc logs --no-color desk 2>&1 | grep -E "perp bot up|daily evaluation|reconcile|real short|real close|ERROR|Traceback" \
+      | sed -E 's/([?&]t=)[^ &]+/\1[removed]/g' | tail -25 || true ;;
   pushstatus) cmd_pushstatus ;;
   review) dc run --rm desk python -m cryptobot.review --state /data ;;
   polyus) cmd_polyus ;;

@@ -15,12 +15,23 @@ the scanner's data was read, exactly as registered:
     >= 30 events, both halves positive; KILLED if the mean is >= 0 at
     both horizons (no fade); otherwise inconclusive.
 
-    python -m cryptobot.hype_forward --state state            # refuses before 2027-01-12
+Amended 2026-12-10, before any of the scanner's data was read, because
+the desk's server was down from about 2026-11-17 to 2026-12-10 and the
+scanner's file has a 24-day hole:
+
+  * "7-day median" is calendar time: the baseline is the rows in the 7
+    days before the hour (it was the previous 168 rows, which after the
+    hole would compare December to mid-November);
+  * the read needs 90 days WITH rows, not 90 calendar days, and is still
+    not made before 2027-01-12 (about 2027-02-05 if nothing else is lost).
+
+    python -m cryptobot.hype_forward --state state            # refuses until both hold
     python -m cryptobot.hype_forward --state state --force    # a status count, not the verdict
 """
 from __future__ import annotations
 
 import argparse
+import bisect
 import datetime as dt
 import math
 import statistics
@@ -35,6 +46,8 @@ from .binary_tails_study import cluster_t
 from .hype_scanner import TRACKED, froth, rows as hype_rows
 
 READ_AT = dt.date(2027, 1, 12)
+READ_DAYS = 90
+WINDOW_S = 7 * 86400
 COINS = ("DOGE", "SHIB", "BTC", "ETH", "SOL", "XRP", "HYPE", "ZEC", "WLD", "SUI")
 TOP = 0.10
 MIN_PRIOR = 200
@@ -48,13 +61,20 @@ def scores(rs: list[dict], coins=COINS) -> list[tuple[float, str, float]]:
     """(hour ts, coin, score) for every row and coin, using only rows up to that hour."""
     tracked = {c: TRACKED[c] for c in coins if c in TRACKED}
     out = []
+    ts = [r["ts"] for r in rs]
     for i in range(1, len(rs)):
-        f = froth(rs[max(0, i - 24 * 7):i + 1], tracked)
+        lo = bisect.bisect_right(ts, ts[i] - WINDOW_S, 0, i)      # rows in the 7 days before this hour
+        f = froth(rs[max(lo, i - 24 * 7):i + 1], tracked)
         for c, v in f.items():
             if v.get("rate_ratio") is None and v.get("vol_ratio") is None:
                 continue
             out.append((rs[i]["ts"], c, v["score"]))
     return out
+
+
+def recorded_days(rs: list[dict]) -> int:
+    """UTC days with at least one scanner row."""
+    return len({dt.datetime.fromtimestamp(r["ts"], dt.timezone.utc).date() for r in rs})
 
 
 def events(sc: list[tuple[float, str, float]]) -> list[tuple[float, str, float]]:
@@ -171,13 +191,15 @@ def main(argv=None) -> int:
     ap.add_argument("--force", action="store_true", help="count snapshots and events before the read date (no returns shown)")
     a = ap.parse_args(argv)
     today = dt.date.today()
-    if today < READ_AT:
+    rs = sorted(hype_rows(a.state, days=100000), key=lambda r: r["ts"])
+    days = recorded_days(rs)
+    if today < READ_AT or days < READ_DAYS:
+        why = f"read on or after {READ_AT} with {READ_DAYS} days of rows; {days} days on file"
         if not a.force:
-            print(f"hype-mention-fade is read on {READ_AT}; {(READ_AT - today).days} days to go. --force counts snapshots and events only.")
+            print(f"hype-mention-fade: {why}. --force counts snapshots and events only.")
             return 0
-        rs = sorted(hype_rows(a.state, days=100000), key=lambda r: r["ts"])
         ev = events(scores(rs))
-        print(f"status only (before {READ_AT}): {len(rs)} hourly snapshots, {len(ev)} events so far; returns are not computed before the read date")
+        print(f"status only ({why}): {len(rs)} hourly snapshots, {len(ev)} events so far; returns are not computed before the read")
         return 0
     print(render(run(a.state), "VERDICT READ"))
     return 0
