@@ -2971,8 +2971,8 @@
   "day": "2026-12-10",
   "id": "T-543",
   "owner": "Mandel",
-  "n_now": 2,
-  "progress": 0.0667,
+  "n_now": 3,
+  "progress": 0.1,
   "pnl_usd": null
  },
  {
@@ -3035,7 +3035,7 @@
   "day": "2026-12-10",
   "id": "H-bounce-short",
   "owner": "Hurst",
-  "n_now": 2,
+  "n_now": 0,
   "progress": null,
   "pnl_usd": null
  },
@@ -3059,8 +3059,8 @@
   "day": "2026-12-10",
   "id": "H-btc-us500-lead",
   "owner": "Hurst",
-  "n_now": null,
-  "progress": null,
+  "n_now": 1051,
+  "progress": 1.0,
   "pnl_usd": null
  },
  {
@@ -3091,8 +3091,8 @@
   "day": "2026-12-10",
   "id": "H-ibit-carry",
   "owner": "Hurst",
-  "n_now": null,
-  "progress": null,
+  "n_now": 56,
+  "progress": 0.4667,
   "pnl_usd": null
  },
  {
@@ -3115,8 +3115,8 @@
   "day": "2026-12-10",
   "id": "K-tennis-longshot-no",
   "owner": "Kelly",
-  "n_now": null,
-  "progress": null,
+  "n_now": 84,
+  "progress": 0.56,
   "pnl_usd": null
  },
  {
@@ -3131,9 +3131,9 @@
   "day": "2026-12-10",
   "id": "B-paper-book",
   "owner": "Brier",
-  "n_now": 9,
+  "n_now": 579,
   "progress": null,
-  "pnl_usd": 2.61
+  "pnl_usd": 6.76
  },
  {
   "day": "2026-12-10",
@@ -3213,6 +3213,14 @@
   "owner": "Hurst",
   "n_now": null,
   "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-10",
+  "id": "B-book-lines",
+  "owner": "Brier",
+  "n_now": 12,
+  "progress": 0.12,
   "pnl_usd": null
  }
 ]

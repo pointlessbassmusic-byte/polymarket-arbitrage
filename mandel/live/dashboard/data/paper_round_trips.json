@@ -8,7 +8,9 @@
   "entry": 289.26,
   "exit": 289.4675,
   "pnl_usd": 0.83,
-  "shadow_pnl_usd": null
+  "shadow_pnl_usd": null,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "SPYM",
@@ -19,7 +21,9 @@
   "entry": 89.68,
   "exit": 89.46,
   "pnl_usd": -2.2,
-  "shadow_pnl_usd": null
+  "shadow_pnl_usd": null,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "QQQM",
@@ -30,7 +34,9 @@
   "entry": 290.03,
   "exit": 291.0975,
   "pnl_usd": 4.27,
-  "shadow_pnl_usd": null
+  "shadow_pnl_usd": null,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "QQQM",
@@ -41,7 +47,9 @@
   "entry": 293.75,
   "exit": 294.41,
   "pnl_usd": 2.64,
-  "shadow_pnl_usd": null
+  "shadow_pnl_usd": null,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "QQQM",
@@ -52,7 +60,9 @@
   "entry": 297.46,
   "exit": 298.2575,
   "pnl_usd": 3.19,
-  "shadow_pnl_usd": null
+  "shadow_pnl_usd": null,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "QQQM",
@@ -63,7 +73,9 @@
   "entry": 298.0425,
   "exit": 294.55,
   "pnl_usd": -13.97,
-  "shadow_pnl_usd": null
+  "shadow_pnl_usd": null,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "QQQM",
@@ -74,7 +86,9 @@
   "entry": 293.75,
   "exit": 286.5075,
   "pnl_usd": -28.97,
-  "shadow_pnl_usd": -29.88
+  "shadow_pnl_usd": -29.88,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "QQQM",
@@ -85,7 +99,9 @@
   "entry": 283.3,
   "exit": 286.1125,
   "pnl_usd": 11.25,
-  "shadow_pnl_usd": 7.84
+  "shadow_pnl_usd": 7.84,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "QQQM",
@@ -96,7 +112,9 @@
   "entry": 280.53,
   "exit": 281.84,
   "pnl_usd": 5.24,
-  "shadow_pnl_usd": 4.96
+  "shadow_pnl_usd": 4.96,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "SPYM",
@@ -107,7 +125,9 @@
   "entry": 90.12,
   "exit": 88.76,
   "pnl_usd": -12.24,
-  "shadow_pnl_usd": null
+  "shadow_pnl_usd": null,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "SPYM",
@@ -118,7 +138,9 @@
   "entry": 88.68,
   "exit": 88.76,
   "pnl_usd": 0.08,
-  "shadow_pnl_usd": -0.17
+  "shadow_pnl_usd": -0.17,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "QQQM",
@@ -129,7 +151,9 @@
   "entry": 282.32,
   "exit": 284.055,
   "pnl_usd": 6.94,
-  "shadow_pnl_usd": 5.28
+  "shadow_pnl_usd": 5.28,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "SPYM",
@@ -140,7 +164,9 @@
   "entry": 88.58,
   "exit": 90.31,
   "pnl_usd": 17.3,
-  "shadow_pnl_usd": 17.3
+  "shadow_pnl_usd": 17.3,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "QQQM",
@@ -151,7 +177,9 @@
   "entry": 284.855,
   "exit": 281.01,
   "pnl_usd": -15.38,
-  "shadow_pnl_usd": -14.52
+  "shadow_pnl_usd": -14.52,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "QQQM",
@@ -162,7 +190,9 @@
   "entry": 267.7225,
   "exit": 270.485,
   "pnl_usd": 11.05,
-  "shadow_pnl_usd": 17.16
+  "shadow_pnl_usd": 17.16,
+  "outage": false,
+  "outage_reason": null
  },
  {
   "symbol": "SPYM",
@@ -173,6 +203,86 @@
   "entry": 86.44,
   "exit": 86.74,
   "pnl_usd": 3.0,
-  "shadow_pnl_usd": 2.7
+  "shadow_pnl_usd": 2.7,
+  "outage": false,
+  "outage_reason": null
+ },
+ {
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "entry_day": "2026-11-06",
+  "exit_day": "2026-11-09",
+  "qty": 4,
+  "entry": 270.8425,
+  "exit": 273.0075,
+  "pnl_usd": 8.66,
+  "shadow_pnl_usd": 10.62,
+  "outage": false,
+  "outage_reason": null
+ },
+ {
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "entry_day": "2026-11-09",
+  "exit_day": "2026-11-10",
+  "qty": 4,
+  "entry": 280.1625,
+  "exit": 276.12,
+  "pnl_usd": -16.17,
+  "shadow_pnl_usd": -10.32,
+  "outage": false,
+  "outage_reason": null
+ },
+ {
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "entry_day": "2026-11-10",
+  "exit_day": "2026-11-11",
+  "qty": 4,
+  "entry": 277.38,
+  "exit": 283.2075,
+  "pnl_usd": 23.31,
+  "shadow_pnl_usd": 20.56,
+  "outage": false,
+  "outage_reason": null
+ },
+ {
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "entry_day": "2026-11-11",
+  "exit_day": "2026-11-12",
+  "qty": 4,
+  "entry": 284.54,
+  "exit": 280.4925,
+  "pnl_usd": -16.19,
+  "shadow_pnl_usd": -16.44,
+  "outage": false,
+  "outage_reason": null
+ },
+ {
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "entry_day": "2026-11-12",
+  "exit_day": "2026-11-13",
+  "qty": 4,
+  "entry": 282.96,
+  "exit": 283.1525,
+  "pnl_usd": 0.77,
+  "shadow_pnl_usd": 0.76,
+  "outage": false,
+  "outage_reason": null
+ },
+ {
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "entry_day": "2026-11-13",
+  "exit_day": "2026-11-16",
+  "qty": 4,
+  "entry": 279.43,
+  "exit": 275.29,
+  "pnl_usd": -16.56,
+  "shadow_pnl_usd": -14.72,
+  "outage": false,
+  "outage_reason": null
  }
 ]

@@ -140,9 +140,9 @@
    "id": "stream:cboe-VVIX-history",
    "kind": "stream",
    "label": "cboe-VVIX-history",
-   "state": "stale",
-   "age_days": 24,
-   "latest": "2026-11-16",
+   "state": "ok",
+   "age_days": 0,
+   "latest": "2026-12-10",
    "captures": null
   },
   {
@@ -162,9 +162,9 @@
    "id": "stream:deribit-dvol-BTC-history",
    "kind": "stream",
    "label": "deribit-dvol-BTC-history",
-   "state": "stale",
-   "age_days": 24,
-   "latest": "2026-11-16",
+   "state": "ok",
+   "age_days": 0,
+   "latest": "2026-12-10",
    "captures": null
   },
   {
@@ -172,8 +172,8 @@
    "kind": "stream",
    "label": "fomc-meetings",
    "state": "ok",
-   "age_days": 25,
-   "latest": "2026-11-15",
+   "age_days": 0,
+   "latest": "2026-12-10",
    "captures": null
   },
   {
@@ -181,8 +181,8 @@
    "kind": "stream",
    "label": "macro-release-cpi",
    "state": "ok",
-   "age_days": 25,
-   "latest": "2026-11-15",
+   "age_days": 0,
+   "latest": "2026-12-10",
    "captures": null
   },
   {
@@ -208,9 +208,9 @@
    "id": "stream:cboe-PUT-history",
    "kind": "stream",
    "label": "cboe-PUT-history",
-   "state": "stale",
-   "age_days": 25,
-   "latest": "2026-11-15",
+   "state": "ok",
+   "age_days": 0,
+   "latest": "2026-12-10",
    "captures": null
   },
   {
@@ -327,9 +327,9 @@
    "id": "stream:child:Hurst:kalshi-perp-books",
    "kind": "stream",
    "label": "child:Hurst:kalshi-perp-books",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "venue:kalshi-perps",
@@ -365,9 +365,9 @@
    "id": "stream:child:Hurst:alpaca-bars",
    "kind": "stream",
    "label": "child:Hurst:alpaca-bars",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "H-2s10s-xlf",
@@ -425,9 +425,9 @@
    "id": "stream:child:Hurst:kalshi-settled-binaries",
    "kind": "stream",
    "label": "child:Hurst:kalshi-settled-binaries",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "venue:kalshi",
@@ -452,9 +452,9 @@
    "id": "stream:child:Hurst:hype-signals",
    "kind": "stream",
    "label": "child:Hurst:hype-signals",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "H-ibit-carry",
@@ -473,17 +473,17 @@
    "id": "stream:child:Hurst:perp-funding",
    "kind": "stream",
    "label": "child:Hurst:perp-funding",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "stream:child:Hurst:ibit-surface",
    "kind": "stream",
    "label": "child:Hurst:ibit-surface",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "H-ibit-ladder",
@@ -510,7 +510,7 @@
    "owner": "Kelly",
    "label": "$1 touch-maker fill-share test",
    "mode": "live",
-   "state": "waiting"
+   "state": "running"
   },
   {
    "id": "signal:touch-maker-clv",
@@ -521,9 +521,9 @@
    "id": "stream:child:Kelly:kalshi-books",
    "kind": "stream",
    "label": "child:Kelly:kalshi-books",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "account:kalshi-kelly",
@@ -544,15 +544,15 @@
    "owner": "Brier",
    "label": "$1 touch-maker test, Polymarket US",
    "mode": "live",
-   "state": "waiting"
+   "state": "running"
   },
   {
    "id": "stream:child:Brier:pmus-books",
    "kind": "stream",
    "label": "child:Brier:pmus-books",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "venue:polymarket-us",
@@ -582,9 +582,9 @@
    "id": "stream:child:Brier:polymarket-tape",
    "kind": "stream",
    "label": "child:Brier:polymarket-tape",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "venue:polymarket",
@@ -609,9 +609,9 @@
    "id": "stream:child:Shannon:cb-watch",
    "kind": "stream",
    "label": "child:Shannon:cb-watch",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "H-btc-tom",
@@ -641,9 +641,9 @@
    "id": "stream:fred-DTB3",
    "kind": "stream",
    "label": "fred-DTB3",
-   "state": "stale",
-   "age_days": 24,
-   "latest": "2026-11-16",
+   "state": "ok",
+   "age_days": 0,
+   "latest": "2026-12-10",
    "captures": null
   },
   {
@@ -679,9 +679,9 @@
    "id": "stream:child:Shannon:kalshi-crypto-recorder",
    "kind": "stream",
    "label": "child:Shannon:kalshi-crypto-recorder",
-   "state": "stale",
-   "age_days": 31,
-   "latest": "2026-11-09"
+   "state": "child",
+   "age_days": 0,
+   "latest": "2026-12-10"
   },
   {
    "id": "S-macro-buckets",
@@ -697,7 +697,7 @@
    "owner": "Kelly",
    "label": "Markov queue model of maker fill probability",
    "mode": "forward",
-   "state": "proposed"
+   "state": "running"
   },
   {
    "id": "H-meme-judge",
@@ -705,6 +705,14 @@
    "owner": "Hurst",
    "label": "Memecoin launch judge (rules in place of a chat model), paper",
    "mode": "paper",
+   "state": "running"
+  },
+  {
+   "id": "B-book-lines",
+   "kind": "strategy",
+   "owner": "Brier",
+   "label": "DraftKings line (ESPN) vs Polymarket US at T-15 (book-lines #7)",
+   "mode": "forward",
    "state": "running"
   },
   {

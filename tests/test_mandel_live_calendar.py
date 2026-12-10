@@ -1379,3 +1379,30 @@ def test_verify_names_what_the_account_does_not_hold_and_exits_3(monkeypatch, tm
     long_only = type("LongOnly", (Paper,), {"positions": lambda self: [{"symbol": GLD_340["short"], "qty": "1"}]})()
     assert len(W.account_mismatches(long_only, date(2026, 12, 10))) == 1 and W.account_mismatches(long_only, date(2026, 12, 21)) == []
     assert W.phase_verify(Paper()) in (0, W.VERIFY_MISMATCH)        # by today's date; the dated calls above are the test
+
+
+def test_reconcile_reaches_back_across_an_outage_to_the_last_journaled_order(monkeypatch, tmp_path):
+    """The box stopped on 2026-11-17 after sending that morning's opening sale; the sale filled at the broker and was
+    never journaled. On 2026-12-10 it is 23 days old: a fixed 14-day reach would lose it for good."""
+    j = _state(monkeypatch, tmp_path)
+    _at(monkeypatch, "2026-12-10", "16:20")
+    monkeypatch.setattr(R, "journal_official_prints", lambda fills, prefix: 0)
+    j.write_text("".join(json.dumps(r) + "\n" for r in [
+        {"ts": "2026-11-16T20:44:05+00:00", "kind": "order.sent", "order": {"client_order_id": "m-cls-QQQM-2026-11-16-aaaaaa"}},
+        {"ts": "2026-11-16T21:20:07+00:00", "kind": "order.fill", **_fill("m-cls-QQQM-2026-11-16-aaaaaa", "QQQM", "buy", "272.0", "2026-11-16T21:00:00Z")},
+        {"ts": "2026-11-17T13:30:04+00:00", "kind": "order.sent", "order": {"client_order_id": "m-opg-QQQM-2026-11-17-bbbbbb"}}]))
+    assert R.reconcile_days(R._rows(), R._now()) == 26            # 23 days since the last order row, plus 3
+    seen_after = []
+
+    class Api(Book):
+        closed = [_fill("m-opg-QQQM-2026-11-17-bbbbbb", "QQQM", "sell", "270.0", "2026-11-17T14:30:00Z")]
+
+        def orders(self, status="all", after=None, limit=200):
+            seen_after.append(after)
+            return [o for o in self.closed if o["filled_at"] >= str(after)[:19]] if status == "closed" else []
+    R.phase_reconcile(Api())
+    assert seen_after and seen_after[0][:10] == "2026-11-14"      # reached back past the outage
+    assert [r["client_order_id"] for r in _rows(j) if r["kind"] == "order.fill"][-1] == "m-opg-QQQM-2026-11-17-bbbbbb"
+    assert R.reconcile_days([], R._now()) == R.RECONCILE_DAYS      # an empty journal keeps the normal reach
+    old = [{"ts": "2025-01-01T00:00:00+00:00", "kind": "order.fill"}]
+    assert R.reconcile_days(old, R._now()) == R.RECONCILE_MAX_DAYS  # and a very old one is capped

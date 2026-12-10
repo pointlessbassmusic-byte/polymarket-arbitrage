@@ -1,11 +1,51 @@
 [
  {
+  "id": "box:box:linode",
+  "severity": "critical",
+  "kind": "box",
+  "node": "box:linode",
+  "message": "Mandel's jobs on the Linode have pushed nothing since 2026-11-17T00:30Z (16 weekday sessions missed) while sports/telemetry still arrives, so the box is up; last push per path: paper/journal 2026-11-16T22:00Z, capture/status 2026-11-17T00:30Z, live/journal never pushed, sports/telemetry 2026-12-10T02:16Z (as of the sibling checkout's last fetch)",
+  "affected": "T-541, T-542, T-559, T-560, T-565, T-566, T-567, T-568, T-573, T-576, T-744",
+  "n_affected": 11,
+  "action": "the box is up: ssh in and check the mandel-* timers (systemctl list-timers 'mandel-*') and the deploy key ~/.ssh/mandel_journal; see OPERATIONS.md, \"When the box goes silent\"",
+  "since": "2026-11-17T00:30:07+00:00",
+  "sessions_missed": 16,
+  "checked_at": "2026-12-10T03:52:53+00:00",
+  "last_push": {
+   "paper/journal": "2026-11-16T22:00:14+00:00",
+   "capture/status": "2026-11-17T00:30:07+00:00",
+   "live/journal": null,
+   "sports/telemetry": "2026-12-10T02:16:26+00:00"
+  },
+  "status_day": "2026-11-16"
+ },
+ {
+  "id": "checkpoint:H-book-imbalance",
+  "severity": "action",
+  "kind": "checkpoint",
+  "node": "H-book-imbalance",
+  "message": "Order-book imbalance, 8 Kalshi perps has reached its decision point (None/None days; read 2026-11-12)",
+  "affected": "H-book-imbalance",
+  "n_affected": 1,
+  "action": "run the pre-registered read; size only through checkpoint_size on its result"
+ },
+ {
   "id": "checkpoint:H-btc-us500-lead",
   "severity": "action",
   "kind": "checkpoint",
   "node": "H-btc-us500-lead",
-  "message": "BTC perp leads US500 perp off-session has reached its decision point (None/None days; read 2026-11-05)",
+  "message": "BTC perp leads US500 perp off-session has reached its decision point (1051/500 days; read 2026-11-05)",
   "affected": "H-btc-us500-lead",
+  "n_affected": 1,
+  "action": "run the pre-registered read; size only through checkpoint_size on its result"
+ },
+ {
+  "id": "checkpoint:K-queue-markov-fill",
+  "severity": "action",
+  "kind": "checkpoint",
+  "node": "K-queue-markov-fill",
+  "message": "Markov queue model of maker fill probability has reached its decision point (None/30 days; read 2026-11-19)",
+  "affected": "K-queue-markov-fill",
   "n_affected": 1,
   "action": "run the pre-registered read; size only through checkpoint_size on its result"
  },
@@ -14,7 +54,7 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:finra-short-interest",
-  "message": "finra-short-interest: no data since 2026-09-30 (40 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
+  "message": "finra-short-interest: no data since 2026-09-30 (71 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -36,7 +76,7 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:coinbase-products",
-  "message": "coinbase-products: no data since 2026-10-16 (24 days); it also holds back 1 blocked theory (T-609)",
+  "message": "coinbase-products: no data since 2026-10-16 (55 days); it also holds back 1 blocked theory (T-609)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -52,6 +92,32 @@
   "affected": "H-2s10s-xlf, H-orb-qqq, T-559, T-560, T-567, T-744",
   "n_affected": 6,
   "action": "within the cap; they move together"
+ },
+ {
+  "id": "stream:stream:options-chain-SPX",
+  "severity": "info",
+  "kind": "stream",
+  "node": "stream:options-chain-SPX",
+  "message": "options-chain-SPX: no data since 2026-11-16 (24 days) (consequence of the box being silent); it also holds back 5 blocked theories (T-111, T-112, T-117, T-542, T-640)",
+  "affected": "T-542",
+  "n_affected": 1,
+  "action": "none of its own: it clears when the box pushes again (box:linode)",
+  "latest": "2026-11-16",
+  "consequence_of": "box:linode",
+  "theories_held": 5
+ },
+ {
+  "id": "stream:stream:options-chain-SPY",
+  "severity": "info",
+  "kind": "stream",
+  "node": "stream:options-chain-SPY",
+  "message": "options-chain-SPY: no data since 2026-11-16 (24 days) (consequence of the box being silent); it also holds back 6 blocked theories (T-108, T-117, T-118, T-120, T-122, T-537)",
+  "affected": "",
+  "n_affected": 0,
+  "action": "none of its own: it clears when the box pushes again (box:linode)",
+  "latest": "2026-11-16",
+  "consequence_of": "box:linode",
+  "theories_held": 6
  },
  {
   "id": "contradiction:favourite-longshot",
@@ -92,5 +158,72 @@
   "affected": "T-560, T-568",
   "n_affected": 2,
   "action": "within the cap; they move together"
+ },
+ {
+  "id": "outage:capture:2026-11-16",
+  "severity": "info",
+  "kind": "outage",
+  "node": "capture:2026-11-16",
+  "message": "capture outage: 5 families last captured 2026-11-16 (options-chain-SPX, options-chain-SPY, options-chain-VIX, options-surface, social-reddit); no run recorded since 2026-11-16T23:51Z: the box stopped running or stopped pushing (consequence of the box being silent)",
+  "affected": "T-541, T-542",
+  "n_affected": 2,
+  "action": "none of its own: it clears when the box pushes again (box:linode)",
+  "families": [
+   "options-chain-SPX",
+   "options-chain-SPY",
+   "options-chain-VIX",
+   "options-surface",
+   "social-reddit"
+  ],
+  "diagnosis": {
+   "runs_failed": 0,
+   "last_run": "2026-11-16T23:51:21+00:00",
+   "failing_steps": [],
+   "cause": "",
+   "remediation": null,
+   "after_fix": false,
+   "verified": false,
+   "no_run_since": true
+  },
+  "consequence_of": "box:linode"
+ },
+ {
+  "id": "stream:stream:options-chain-VIX",
+  "severity": "info",
+  "kind": "stream",
+  "node": "stream:options-chain-VIX",
+  "message": "options-chain-VIX: no data since 2026-11-16 (24 days) (consequence of the box being silent); it also holds back 1 blocked theory (T-541)",
+  "affected": "T-541",
+  "n_affected": 1,
+  "action": "none of its own: it clears when the box pushes again (box:linode)",
+  "latest": "2026-11-16",
+  "consequence_of": "box:linode",
+  "theories_held": 1
+ },
+ {
+  "id": "stream:stream:options-surface",
+  "severity": "info",
+  "kind": "stream",
+  "node": "stream:options-surface",
+  "message": "options-surface: no data since 2026-11-16 (24 days) (consequence of the box being silent); it also holds back 2 blocked theories (T-376, T-626)",
+  "affected": "",
+  "n_affected": 0,
+  "action": "none of its own: it clears when the box pushes again (box:linode)",
+  "latest": "2026-11-16",
+  "consequence_of": "box:linode",
+  "theories_held": 2
+ },
+ {
+  "id": "stream:stream:social-reddit",
+  "severity": "info",
+  "kind": "stream",
+  "node": "stream:social-reddit",
+  "message": "social-reddit: no data since 2026-11-16 (24 days) (consequence of the box being silent); it also holds back 1 blocked theory (T-46)",
+  "affected": "",
+  "n_affected": 0,
+  "action": "none of its own: it clears when the box pushes again (box:linode)",
+  "latest": "2026-11-16",
+  "consequence_of": "box:linode",
+  "theories_held": 1
  }
 ]

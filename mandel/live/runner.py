@@ -136,6 +136,27 @@ WINDOW_MIN = {("close", True): (30, 10, False), ("close", False): (30, 1, True),
 OPG_WINDOW = ((7, 0), (9, 28))                                                 # live open, New York time, end exclusive
 CLOCK_SKEW_MAX_S = 30                                                          # box clock vs Alpaca's /v2/clock, live order phases
 RECONCILE_DAYS = 14                                                            # how far back fills are read from the broker
+RECONCILE_MAX_DAYS = 120                                                       # ... and the most an outage can stretch that to
+
+
+def reconcile_days(rows: list, now: datetime) -> int:
+    """How far back the broker's closed orders are read. Normally RECONCILE_DAYS. After an outage that is not enough: an
+    order sent just before the box stopped (the opening sale of 2026-11-17) filled at the broker and was never
+    journaled, and 23 days later it is out of a 14-day reach for good. So the reach stretches to three days before the
+    newest order row the journal holds, never past RECONCILE_MAX_DAYS. The dedupe by (client_order_id, status) keeps a
+    long read from journaling anything twice."""
+    from mandel.live.alpaca import parse_ts
+    last = None
+    for r in rows:
+        if r.get("kind") in ("order.sent", "order.fill") and r.get("ts"):
+            try:
+                t = parse_ts(str(r["ts"]))
+            except (ValueError, TypeError):
+                continue
+            last = t if last is None or t > last else last
+    if last is None:
+        return RECONCILE_DAYS
+    return max(RECONCILE_DAYS, min(RECONCILE_MAX_DAYS, (now - last).days + 3))
 PRINTS_FINAL_AFTER = (16, 15)                                                  # ET: before this, today's daily bar is not final
 ORDER_PHASES = ("open", "close", "options")
 # The journal rows that say a phase decided for a day: with one of these for (phase, today) no later run acts again.
@@ -230,7 +251,7 @@ def _with_unjournaled_fills(rows: list, api) -> list:
     at the broker. Raises when the broker cannot be read; the caller decides what that means."""
     seen = {str(r.get("client_order_id")) for r in rows if r.get("kind") == "order.fill"}
     out = list(rows)
-    for o in api.orders("closed", after=(_now() - timedelta(days=RECONCILE_DAYS)).isoformat()):
+    for o in api.orders("closed", after=(_now() - timedelta(days=reconcile_days(rows, _now()))).isoformat()):
         cid = str(o.get("client_order_id", ""))
         if cid.startswith("m-") and cid not in seen and o.get("filled_avg_price"):
             out.append({"kind": "order.fill", **{k: o.get(k) for k in ("client_order_id", "symbol", "side", "qty", "filled_qty",
@@ -742,7 +763,7 @@ def phase_reconcile(api) -> None:
     then the official prints those fills are scored against. 14 days, not 3: with a 3-day reach one failed reconcile
     on a Friday, or any longer outage, dropped fills from the registered record for good. The dedupe by
     (client_order_id, status) is what makes the long reach safe to run daily."""
-    since = (_now() - timedelta(days=RECONCILE_DAYS)).isoformat()
+    since = (_now() - timedelta(days=reconcile_days(_rows(), _now()))).isoformat()
     fills = [o for o in api.orders("closed", after=since) if o.get("client_order_id", "").startswith("m-")]
     seen = _journaled("order.fill", ("client_order_id", "status"))
     new = [o for o in fills if (str(o.get("client_order_id")), str(o.get("status"))) not in seen]

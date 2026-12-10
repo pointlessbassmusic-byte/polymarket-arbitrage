@@ -208,5 +208,75 @@
   "price": null,
   "status": "expired",
   "day": "2026-11-06"
+ },
+ {
+  "order": "w-GLD-open-2026-11-09",
+  "underlying": "GLD",
+  "kind": "spread",
+  "side": "open spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-11-09"
+ },
+ {
+  "order": "w-USO-open-2026-11-09",
+  "underlying": "USO",
+  "kind": "spread",
+  "side": "open spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-11-09"
+ },
+ {
+  "order": "w-USO-open-2026-11-10",
+  "underlying": "USO",
+  "kind": "spread",
+  "side": "open spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-11-10"
+ },
+ {
+  "order": "w-USO-open-2026-11-11",
+  "underlying": "USO",
+  "kind": "spread",
+  "side": "open spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-11-11"
+ },
+ {
+  "order": "w-USO-open-2026-11-12",
+  "underlying": "USO",
+  "kind": "spread",
+  "side": "open spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-11-12"
+ },
+ {
+  "order": "w-USO-open-2026-11-13",
+  "underlying": "USO",
+  "kind": "spread",
+  "side": "open spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-11-13"
+ },
+ {
+  "order": "w-USO-open-2026-11-16",
+  "underlying": "USO",
+  "kind": "spread",
+  "side": "open spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-11-16"
  }
 ]

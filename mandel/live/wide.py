@@ -356,7 +356,9 @@ def phase_options(api, dry: bool, now: Optional[datetime] = None) -> None:
 
 
 def phase_reconcile(api, now: Optional[datetime] = None) -> None:
-    since = ((now or datetime.now(ET)) - timedelta(days=RECONCILE_DAYS)).isoformat()
+    from mandel.live.runner import reconcile_days          # after an outage the reach stretches to the journal's last order row
+    now = now or datetime.now(ET)
+    since = (now - timedelta(days=max(RECONCILE_DAYS, reconcile_days(_rows(), now)))).isoformat()
     fills = [o for o in api.orders("closed", after=since) if str(o.get("client_order_id", "")).startswith("w-")]
     # never journal the same fill twice: the reconcile runs daily over a 14-day window
     seen = {(str(r.get("client_order_id")), str(r.get("status"))) for r in _rows() if r.get("kind") == "order.fill"}
