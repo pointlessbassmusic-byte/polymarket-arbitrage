@@ -32,6 +32,8 @@
 #   ./desk.sh export      today's status (books, heartbeats, holes, reports; no secrets), also saved in state/export/
 #   ./desk.sh pushstatus  export, then push it to the private branch desk/status (refuses while the repo is public)
 #   ./desk.sh repairbook  void closed trades booked at an impossible price (shows them, asks, stops and restarts the desk)
+#   ./desk.sh real        bounce-short sends REAL orders (needs arm + a funded perps balance; kept across restarts)
+#   ./desk.sh paper       bounce-short back to paper (kept across restarts)
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
 # Docker is not running (so they also work before the first deploy).
@@ -145,6 +147,23 @@ cmd_pushstatus() {
     (crontab -l 2>/dev/null; echo "$line") | crontab -
     echo "daily push installed: 22:17 UTC (crontab -l shows it)"
   fi
+}
+
+cmd_trade() {
+  # The dashboard's "trade real" / "paper only" buttons, from the terminal.
+  ensure_env
+  local mode="$1" ok token
+  if [ "$mode" = real ]; then
+    echo "The bounce-short will send REAL orders on Kalshi from its next signal (up to \$500 an order),"
+    echo "and stays real across restarts until ./desk.sh paper or ./desk.sh disarm."
+    read -r -p "Type REAL to go on: " ok
+    [ "$ok" = REAL ] || { echo "nothing changed"; return 0; }
+  fi
+  token="$(get_env CRYPTOBOT_DASH_TOKEN)"
+  curl -sS -X POST -H "x-dashboard-token: $token" -H "content-type: application/json" \
+    -d "{\"strategy\":\"bounce\",\"mode\":\"$mode\"}" "http://127.0.0.1:$(dash_port)/api/strategy_mode" \
+    || echo "the desk did not answer on port $(dash_port): is it running? (./desk.sh status)"
+  echo
 }
 
 cmd_repairbook() {
@@ -263,6 +282,8 @@ cmd_disarm() {
   ensure_env
   set_live false
   set_env CRYPTOBOT_ARM_LIVE ""
+  # a later arm must not go real by itself: ./desk.sh real is asked again
+  if [ -d state ]; then printf '{"mode": "sim", "ts": %s}\n' "$(date +%s)" > state/perp_mode.json; fi
   echo "disarmed: paper trading only"
   restart_if_running
 }
@@ -287,6 +308,7 @@ cmd_status() {
   fi
   echo
   echo "armed: perp.live=$(grep -A40 '^perp:' "$CFG" | grep -m1 '^  live:' | awk '{print $2}'), CRYPTOBOT_ARM_LIVE=$(get_env CRYPTOBOT_ARM_LIVE | sed 's/^$/(blank)/')"
+  echo "bounce-short trades: $(grep -o '"mode": *"[a-z]*"' state/perp_mode.json 2>/dev/null | grep -o 'real\|sim' || echo sim) (real needs the line above, a funded perps balance and ./desk.sh real)"
   echo "keys: kalshi=$([ -n "$(get_env CRYPTOBOT_KALSHI_KEY_ID)" ] && echo yes || echo no) alpaca=$([ -n "$(get_env CRYPTOBOT_ALPACA_KEY_ID)" ] && echo yes || echo no) webhook=$([ -n "$(get_env CRYPTOBOT_ALERT_WEBHOOK)" ] && echo yes || echo no)"
   cmd_url | sed "s/?t=.*/?t=<token: .\/desk.sh url>/; s/^/dashboard /"
   echo
@@ -406,9 +428,11 @@ case "${1:-}" in
       | sed -E 's/([?&]t=)[^ &]+/\1[removed]/g' | tail -25 || true ;;
   pushstatus) cmd_pushstatus ;;
   repairbook) cmd_repairbook ;;
+  real) cmd_trade real ;;
+  paper) cmd_trade sim ;;
   review) dc run --rm desk python -m cryptobot.review --state /data ;;
   polyus) cmd_polyus ;;
   polyhistory) dc run --rm desk python -m cryptobot.polymarket_us_history --out /data/polymarket_us_record.json ;;
   digest) dc run --rm desk python -m cryptobot.desk --digest --state-dir /data ;;
-  *) sed -n '2,34p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,36p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

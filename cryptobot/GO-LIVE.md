@@ -102,12 +102,19 @@ The token in the URL is the only way in; keep the bookmark private.
 
 ```bash
 ./desk.sh arm
+./desk.sh real
 ./desk.sh status
 ```
 
 `arm` sets `perp.live: true` and `CRYPTOBOT_ARM_LIVE=yes` and
-restarts. The dashboard's real toggle unlocks. `./desk.sh disarm` goes
-back to paper at any time.
+restarts. That only UNLOCKS real money: the bot still trades paper
+until `./desk.sh real` (or the dashboard's "trade real" button) switches
+it. Since 2026-12-10 that choice is saved in `state/perp_mode.json` and
+survives restarts and updates; before, every restart quietly went back
+to paper, which is why an armed desk never traded. `./desk.sh status`
+shows `bounce-short trades: real|sim`. `./desk.sh paper` or `./desk.sh
+disarm` goes back to paper at any time (disarm also clears the saved
+choice, so a later `arm` needs `real` again).
 
 ## What happens once it is armed
 
@@ -173,6 +180,8 @@ perps balance is $0.77, so preflight says NOT ready and the bounce-short
 runs in sim even though perp.live and CRYPTOBOT_ARM_LIVE are set. Where
 the $1,000 seen on 2026-10-20 went is the operator's to check in the
 Kalshi app (the main balance and the perps balance are separate). The
+bot also starts every run in paper: real needs `./desk.sh real` (or the
+dashboard button), which until today was forgotten at each restart. The
 paper book carried one trade stopped at a garbage mid (DOGE, 2026-10-29,
 -$5.5e15) from a one-sided book; the client now refuses such quotes and
 `./desk.sh repairbook` voids the trade.

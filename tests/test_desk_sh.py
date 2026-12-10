@@ -100,3 +100,18 @@ def test_favarm_flips_only_the_favourite_block(repo):
     assert yaml.safe_load((repo / "cryptobot_config.yaml").read_text())["favourite"]["live"] is False
     r = run(repo, "arm")         # perp arming still edits the perp block only (fails here: no keys)
     assert "run ./desk.sh keys" in r.stdout
+
+
+def test_disarm_resets_the_saved_real_mode_and_status_shows_it(repo):
+    (repo / "state").mkdir()
+    (repo / "state" / "perp_mode.json").write_text('{"mode": "real", "ts": 1}')
+    assert "bounce-short trades: real" in run(repo, "status").stdout
+    assert run(repo, "disarm").returncode == 0
+    assert '"mode": "sim"' in (repo / "state" / "perp_mode.json").read_text()
+    assert "bounce-short trades: sim" in run(repo, "status").stdout
+
+
+def test_real_asks_for_REAL_and_does_nothing_otherwise(repo):
+    run(repo, "keys", stdin="\n" * 12)
+    r = run(repo, "real", stdin="yes\n")
+    assert r.returncode == 0 and "nothing changed" in r.stdout

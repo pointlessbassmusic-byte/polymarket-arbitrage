@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import logging
 from collections import deque
 from dataclasses import dataclass, field
@@ -174,7 +175,44 @@ class PerpBot:
             return False, ("real mode needs perp.live=true, CRYPTOBOT_ARM_LIVE=yes "
                            "and a funded wallet key")
         self.mode = mode
+        self._save_mode()
         return True, ""
+
+    # The operator's real/paper choice outlives a restart. Before
+    # 2026-12-10 it lived only in memory, so every restart and every
+    # `./desk.sh update` put an armed desk back on paper without a word.
+    def _mode_file(self) -> Optional[Path]:
+        return Path(self.cfg.state_dir) / "perp_mode.json" if self.cfg.state_dir else None
+
+    def _save_mode(self) -> None:
+        p = self._mode_file()
+        if p is None:
+            return
+        try:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(json.dumps({"mode": self.mode, "ts": now()}))
+        except OSError:
+            logger.exception("could not save the mode to %s", p)
+
+    def restore_mode(self) -> None:
+        """Back to real at startup if the operator chose real and the
+        executor is still armed; otherwise sim, said out loud."""
+        p = self._mode_file()
+        if p is None or not p.exists():
+            return
+        try:
+            want = json.loads(p.read_text()).get("mode")
+        except (OSError, ValueError):
+            logger.warning("unreadable %s: starting in sim", p)
+            return
+        if want != "real":
+            return
+        if self.real_armed:
+            self.mode = "real"
+            logger.warning("real mode restored from %s: real orders on the next signal", p.name)
+        else:
+            logger.warning("%s says real, but perp.live / CRYPTOBOT_ARM_LIVE / the key are not all set: "
+                           "starting in sim", p.name)
 
     def active_books(self) -> list[TradingBook]:
         return [self.books["sim"]] + ([self.books["real"]] if self.mode == "real" else [])
@@ -583,6 +621,7 @@ class PerpBot:
         return day > last_day and (t % 86400) >= scheduled
 
     async def run_forever(self) -> None:
+        self.restore_mode()
         logger.info("perp bot up: %d coins, rule %s, mode %s", len(self.cfg.coins),
                     self.cfg.rule, self.mode)
         await self.reconcile()          # before trading: does the venue agree with the book?

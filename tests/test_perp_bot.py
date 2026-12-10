@@ -259,6 +259,21 @@ class TestBooks:
         sim_pos = bot.books["sim"].portfolio.positions[f"{CHAIN}:A"]
         assert real_pos.entry_price > sim_pos.entry_price     # real records the fill
 
+    def test_real_mode_survives_a_restart_only_while_armed(self, monkeypatch, tmp_path):
+        bot, _ = self._fired_bot(monkeypatch, tmp=tmp_path, executor=FakeExecutor(armed=True))
+        assert bot.mode == "sim" and bot.set_mode("real")[0]
+        again, _ = self._fired_bot(monkeypatch, tmp=tmp_path, executor=FakeExecutor(armed=True))
+        assert again.mode == "sim"
+        again.restore_mode()
+        assert again.mode == "real"
+        disarmed, _ = self._fired_bot(monkeypatch, tmp=tmp_path, executor=FakeExecutor(armed=False))
+        disarmed.restore_mode()
+        assert disarmed.mode == "sim"
+        assert bot.set_mode("sim")[0]
+        later, _ = self._fired_bot(monkeypatch, tmp=tmp_path, executor=FakeExecutor(armed=True))
+        later.restore_mode()
+        assert later.mode == "sim"
+
     def test_set_mode_refuses_real_when_not_armed(self, monkeypatch):
         bot, _ = self._fired_bot(monkeypatch)
         ok, why = bot.set_mode("real")
