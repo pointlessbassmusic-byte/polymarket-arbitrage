@@ -390,7 +390,7 @@ def phase_close(api, dry: bool) -> None:
                 skipped[sym] = "HALT: no new buys (held shares still sell by their rule)"
                 want = held.get(sym, 0)
             elif want > held.get(sym, 0) and cash - spend < want * px * 1.01:
-                skipped[sym] = f"cash {cash - spend:.2f} < {want} x {px:.2f}: no buy (never borrow)"
+                skipped[sym] = f"cash does not cover {want} x {px:.2f}: no buy (never borrow)"   # no cash figure: the live journal is public
                 want = held.get(sym, 0)
         else:
             want = S.shares_for(usd, px)
@@ -399,8 +399,12 @@ def phase_close(api, dry: bool) -> None:
             spend += delta * px
         if delta:
             orders.append(api_order(sym, delta, "cls", today, not api.live))
-    _journal("close.decision", {"day": today, "equity": equity, "cash": cash, "sleeve_capital": SLEEVE_CAPITAL,
-                                "capital": capital, "snapshot_splg": bar, "live": bool(api.live),
+    # The live journal is pushed nightly to branch live/journal of a PUBLIC repository: it carries the sleeve's orders and
+    # fills (one share each) and nothing about the account around them. Equity, cash and the capital derived from them
+    # are journaled for the paper account only; the live figures stay on the box (`runner status --live`).
+    pub = (lambda v: None) if api.live else (lambda v: v)
+    _journal("close.decision", {"day": today, "equity": pub(equity), "cash": pub(cash), "sleeve_capital": SLEEVE_CAPITAL,
+                                "capital": pub(capital), "snapshot_splg": bar, "live": bool(api.live),
                                 "shares_per_symbol": LIVE_SHARES if api.live else None, "skipped": skipped or None,
                                 "halted": lv["halted"] if api.live else None,
                                 "targets": dec.targets, "reasons": dec.reasons, "held": held, "orders": orders,

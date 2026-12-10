@@ -1406,3 +1406,20 @@ def test_reconcile_reaches_back_across_an_outage_to_the_last_journaled_order(mon
     assert R.reconcile_days([], R._now()) == R.RECONCILE_DAYS      # an empty journal keeps the normal reach
     old = [{"ts": "2025-01-01T00:00:00+00:00", "kind": "order.fill"}]
     assert R.reconcile_days(old, R._now()) == R.RECONCILE_MAX_DAYS  # and a very old one is capped
+
+
+def test_live_journal_carries_no_account_totals(monkeypatch, tmp_path):
+    """Branch live/journal is in a public repository: the live decision row must not publish equity, cash or the capital
+    derived from them, and a skipped buy must not quote the cash it lacked. The paper row keeps them."""
+    from tests.test_mandel_live import FakeApi, LiveFake, _freeze
+    _freeze(monkeypatch, R, tmp_path)
+
+    class Poor(LiveFake):
+        def account(self):
+            return {"equity": "300", "cash": "300"}
+    R.phase_close(Poor(date(2026, 10, 14)), dry=False)
+    row = [json.loads(l) for l in (tmp_path / "j.jsonl").read_text().splitlines() if '"close.decision"' in l][0]
+    assert row["equity"] is None and row["cash"] is None and row["capital"] is None
+    assert "never borrow" in row["skipped"]["SPYM"] and "300" not in json.dumps(row["skipped"])
+    text = (tmp_path / "j.jsonl").read_text()
+    assert '"equity": 300' not in text and '"cash": 300' not in text
