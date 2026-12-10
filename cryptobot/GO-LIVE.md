@@ -164,3 +164,54 @@ The two things that do wait for you, by design:
 Never a key with withdrawal permission (Kalshi has none). Never the
 Hyperliquid wallet from the US. `.env` stays mode 600 and is never
 committed. Fund only the amount you are prepared to lose.
+
+## Live readiness, 2026-12-10
+
+**State as last seen.** The operator's server paste of 2026-10-20 had
+every preflight line [ok]: perp.live true, CRYPTOBOT_ARM_LIVE=yes,
+Kalshi key, perps enabled, kalshi_usd >= $1,000. That reads "READY for
+real money". From that day the desk was armed: the bounce-short sends
+real IOC orders on DOGE and SHIB perps when its signal fires. The real
+book (`state/cryptobot_real_portfolio.json`) has never been read from
+outside the server.
+
+**The trades in WEEKLY.md are not fills.** They come from
+`cryptobot.shadow_replay`, the rule replayed on public Hyperliquid daily
+candles. That includes the two closed on 2026-10-23 (DOGE +7.7%, kSHIB
++8.8%), which opened 2026-10-09, eleven days before the armed paste.
+Whether either was a real position depends on when the desk was armed.
+The real book answers it.
+
+**What settles it:** `./desk.sh status` and `./desk.sh review` on the
+server.
+- `armed: perp.live=true, CRYPTOBOT_ARM_LIVE=yes` plus a READY preflight
+  means it is armed today.
+- The review's `real:` line lists closed real trades against the
+  backtest. Its `fills:` line lists real fills against the order price.
+  "no closed trades yet" together with "fills: none logged yet" means no
+  real order has filled.
+
+**Caps and kill rules in force (config and allocator):**
+- bankroll $1,000; at most $500 per order (perp.max_trade_usd)
+- 1x, no leverage
+- -20% target, +10% stop and 14-day time exit per position
+- new entries halt after four stop-outs in two hours, or when real
+  equity is 25% below its peak; resume is manual
+- daily loss limit 10% of the bankroll
+- `./desk.sh disarm` goes back to paper at once
+
+The Kalshi daily favourite pilot (cryptobot.favourite_bot) has its own
+caps: $25 a day, stops at a $100 loss or after 30 settled days. It
+refuses real orders until its registry verdict is alive.
+
+**Operator steps still open, in order:**
+1. Bring the server back if it is down. Nothing from it has reached
+   GitHub since about 2026-11-16, so the desk's recorders have a hole
+   from then.
+2. Run `./desk.sh update`, then `status`, `review` and `favcheck`, and
+   paste the output. That reads the real book for the first time.
+3. Make the GitHub repository private, then `./desk.sh pushstatus` with a
+   write deploy key. From then the server reports daily on desk/status.
+4. Rotate any Kalshi key that was ever printed in a terminal or a chat.
+5. Only after the 2026-12-13 read, and only if it passes: `./desk.sh
+   favarm`.
