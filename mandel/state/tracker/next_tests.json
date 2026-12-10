@@ -36,6 +36,18 @@
   "note": ""
  },
  {
+  "id": "T-550",
+  "status": "inconclusive",
+  "claim": "On DoltHub end-of-day SPY chains 2019-02 to 2026-10, a 45-DTE 0.16-delta short strangle sold at mid minus half the quoted spread on each standard monthly expiry and bought back at ",
+  "data_ready": 1.0,
+  "new_data": true,
+  "missing": "",
+  "min_n": 60,
+  "score": 0.692,
+  "unblocked": false,
+  "note": ""
+ },
+ {
   "id": "T-690",
   "status": "inconclusive",
   "claim": "On the ML program's non-leveraged US-listed ETFs (local daily bars; TQQQ, SQQQ, IBIT and ETHA excluded), a ridge or gradient-boosting model refit each January on an expanding windo",
@@ -192,6 +204,30 @@
   "note": ""
  },
  {
+  "id": "T-558",
+  "status": "inconclusive",
+  "claim": "On QQQ, IWM and DIA from inception to 2026-09, the mean next-day close-to-close return after an internal bar strength below 0.2 exceeds the unconditional mean next-day return by mo",
+  "data_ready": 1.0,
+  "new_data": true,
+  "missing": "",
+  "min_n": 1000,
+  "score": 0.571,
+  "unblocked": false,
+  "note": ""
+ },
+ {
+  "id": "T-375",
+  "status": "inconclusive",
+  "claim": "From May 2020 to September 2026, stocks in the top decile of FINRA days-to-cover underperform the bottom decile by more than 0.83% per month (half of a 20% annual borrow fee, the l",
+  "data_ready": 0.5,
+  "new_data": true,
+  "missing": "2020-04",
+  "min_n": 120,
+  "score": 0.329,
+  "unblocked": false,
+  "note": ""
+ },
+ {
   "id": "T-714",
   "status": "blocked",
   "claim": "Take commodity-linked notes referencing WTI, Brent, gold, silver, natural gas, BCOM or GSCI, found by EDGAR full-text search of preliminary pricing supplements and FWPs filed 2008-",
@@ -200,42 +236,6 @@
   "missing": "sec-submissions.",
   "min_n": 100,
   "score": 0.267,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-120",
-  "status": "blocked",
-  "claim": "A 60-DTE SPY 1:2 put backspread (short ATM, long 2x 5%-OTM puts), entered at mid on captured chains and held to expiry, has negative mean P&L per unit max loss (the crash hedge cos",
-  "data_ready": 0.67,
-  "new_data": null,
-  "missing": "options-chain-SPY-<date> (3/250)",
-  "min_n": 250,
-  "score": 0.21,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-537",
-  "status": "blocked",
-  "claim": "A 30-45 DTE SPY 25-delta risk reversal (short put, long call), entered at captured mids and delta-hedged daily to expiry, has positive mean P&L per unit put vega.",
-  "data_ready": 0.67,
-  "new_data": null,
-  "missing": "options-chain-SPY-<date> (3/250)",
-  "min_n": 250,
-  "score": 0.21,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-111",
-  "status": "blocked",
-  "claim": "On captured SPX chains, opening the condor range bet as an iron condor (sold at the bid) costs less than buying the all-call condor at the ask at the same strikes, after PV adjustm",
-  "data_ready": 0.55,
-  "new_data": null,
-  "missing": "options-chain-SPX-<date> (3/30)",
-  "min_n": 30,
-  "score": 0.201,
   "unblocked": false,
   "note": ""
  }

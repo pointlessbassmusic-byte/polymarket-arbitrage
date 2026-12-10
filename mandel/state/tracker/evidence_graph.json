@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-09",
+ "as_of": "2026-12-10",
  "nodes": [
   {
    "id": "T-559",
@@ -92,7 +92,7 @@
    "owner": "Mandel",
    "label": "SPX put-call parity band",
    "mode": "forward",
-   "state": "running"
+   "state": "stalled"
   },
   {
    "id": "signal:put-call-parity",
@@ -103,9 +103,9 @@
    "id": "stream:options-chain-SPX",
    "kind": "stream",
    "label": "options-chain-SPX",
-   "state": "ok",
-   "age_days": 3,
-   "latest": "2026-11-06",
+   "state": "stale",
+   "age_days": 24,
+   "latest": "2026-11-16",
    "captures": 3
   },
   {
@@ -120,7 +120,7 @@
    "owner": "Mandel",
    "label": "VIX call spreads at captured mids",
    "mode": "forward",
-   "state": "running"
+   "state": "stalled"
   },
   {
    "id": "signal:vix-call-premium",
@@ -131,18 +131,18 @@
    "id": "stream:options-chain-VIX",
    "kind": "stream",
    "label": "options-chain-VIX",
-   "state": "ok",
-   "age_days": 3,
-   "latest": "2026-11-06",
+   "state": "stale",
+   "age_days": 24,
+   "latest": "2026-11-16",
    "captures": 3
   },
   {
    "id": "stream:cboe-VVIX-history",
    "kind": "stream",
    "label": "cboe-VVIX-history",
-   "state": "ok",
-   "age_days": 3,
-   "latest": "2026-11-06",
+   "state": "stale",
+   "age_days": 24,
+   "latest": "2026-11-16",
    "captures": null
   },
   {
@@ -162,9 +162,9 @@
    "id": "stream:deribit-dvol-BTC-history",
    "kind": "stream",
    "label": "deribit-dvol-BTC-history",
-   "state": "ok",
-   "age_days": 3,
-   "latest": "2026-11-06",
+   "state": "stale",
+   "age_days": 24,
+   "latest": "2026-11-16",
    "captures": null
   },
   {
@@ -173,7 +173,7 @@
    "label": "fomc-meetings",
    "state": "ok",
    "age_days": 25,
-   "latest": "2026-10-15",
+   "latest": "2026-11-15",
    "captures": null
   },
   {
@@ -182,7 +182,7 @@
    "label": "macro-release-cpi",
    "state": "ok",
    "age_days": 25,
-   "latest": "2026-10-15",
+   "latest": "2026-11-15",
    "captures": null
   },
   {
@@ -208,9 +208,9 @@
    "id": "stream:cboe-PUT-history",
    "kind": "stream",
    "label": "cboe-PUT-history",
-   "state": "ok",
-   "age_days": 8,
-   "latest": "2026-11-01",
+   "state": "stale",
+   "age_days": 25,
+   "latest": "2026-11-15",
    "captures": null
   },
   {
@@ -327,8 +327,8 @@
    "id": "stream:child:Hurst:kalshi-perp-books",
    "kind": "stream",
    "label": "child:Hurst:kalshi-perp-books",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {
@@ -365,8 +365,8 @@
    "id": "stream:child:Hurst:alpaca-bars",
    "kind": "stream",
    "label": "child:Hurst:alpaca-bars",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {
@@ -425,8 +425,8 @@
    "id": "stream:child:Hurst:kalshi-settled-binaries",
    "kind": "stream",
    "label": "child:Hurst:kalshi-settled-binaries",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {
@@ -452,8 +452,8 @@
    "id": "stream:child:Hurst:hype-signals",
    "kind": "stream",
    "label": "child:Hurst:hype-signals",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {
@@ -473,16 +473,16 @@
    "id": "stream:child:Hurst:perp-funding",
    "kind": "stream",
    "label": "child:Hurst:perp-funding",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {
    "id": "stream:child:Hurst:ibit-surface",
    "kind": "stream",
    "label": "child:Hurst:ibit-surface",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {
@@ -521,8 +521,8 @@
    "id": "stream:child:Kelly:kalshi-books",
    "kind": "stream",
    "label": "child:Kelly:kalshi-books",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {
@@ -550,8 +550,8 @@
    "id": "stream:child:Brier:pmus-books",
    "kind": "stream",
    "label": "child:Brier:pmus-books",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {
@@ -582,8 +582,8 @@
    "id": "stream:child:Brier:polymarket-tape",
    "kind": "stream",
    "label": "child:Brier:polymarket-tape",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {
@@ -609,8 +609,8 @@
    "id": "stream:child:Shannon:cb-watch",
    "kind": "stream",
    "label": "child:Shannon:cb-watch",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {
@@ -641,9 +641,9 @@
    "id": "stream:fred-DTB3",
    "kind": "stream",
    "label": "fred-DTB3",
-   "state": "ok",
-   "age_days": 3,
-   "latest": "2026-11-06",
+   "state": "stale",
+   "age_days": 24,
+   "latest": "2026-11-16",
    "captures": null
   },
   {
@@ -679,8 +679,8 @@
    "id": "stream:child:Shannon:kalshi-crypto-recorder",
    "kind": "stream",
    "label": "child:Shannon:kalshi-crypto-recorder",
-   "state": "child",
-   "age_days": 0,
+   "state": "stale",
+   "age_days": 31,
    "latest": "2026-11-09"
   },
   {

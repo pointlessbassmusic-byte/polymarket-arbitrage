@@ -617,7 +617,7 @@
   "kind": "reads",
   "target": "options-chain-SPX",
   "target_kind": "stream",
-  "health": "ok",
+  "health": "stale",
   "key": "T-542|stream:options-chain-SPX"
  },
  {
@@ -626,7 +626,7 @@
   "kind": "reads",
   "target": "options-chain-VIX",
   "target_kind": "stream",
-  "health": "ok",
+  "health": "stale",
   "key": "T-541|stream:options-chain-VIX"
  },
  {
@@ -635,7 +635,7 @@
   "kind": "reads",
   "target": "cboe-VVIX-history",
   "target_kind": "stream",
-  "health": "ok",
+  "health": "stale",
   "key": "T-541|stream:cboe-VVIX-history"
  },
  {
@@ -644,7 +644,7 @@
   "kind": "reads",
   "target": "deribit-dvol-BTC-history",
   "target_kind": "stream",
-  "health": "ok",
+  "health": "stale",
   "key": "T-543|stream:deribit-dvol-BTC-history"
  },
  {
@@ -671,7 +671,7 @@
   "kind": "reads",
   "target": "cboe-PUT-history",
   "target_kind": "stream",
-  "health": "ok",
+  "health": "stale",
   "key": "T-565|stream:cboe-PUT-history"
  },
  {
@@ -680,7 +680,7 @@
   "kind": "reads",
   "target": "child:Hurst:kalshi-perp-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-book-imbalance|stream:child:Hurst:kalshi-perp-books"
  },
  {
@@ -689,7 +689,7 @@
   "kind": "reads",
   "target": "child:Hurst:kalshi-perp-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-bounce-short|stream:child:Hurst:kalshi-perp-books"
  },
  {
@@ -698,7 +698,7 @@
   "kind": "reads",
   "target": "child:Hurst:kalshi-perp-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-btc-tom|stream:child:Hurst:kalshi-perp-books"
  },
  {
@@ -707,7 +707,7 @@
   "kind": "reads",
   "target": "child:Hurst:kalshi-perp-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-btc-us500-lead|stream:child:Hurst:kalshi-perp-books"
  },
  {
@@ -716,7 +716,7 @@
   "kind": "reads",
   "target": "child:Hurst:kalshi-perp-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-us500-overnight|stream:child:Hurst:kalshi-perp-books"
  },
  {
@@ -725,7 +725,7 @@
   "kind": "reads",
   "target": "child:Hurst:alpaca-bars",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-2s10s-xlf|stream:child:Hurst:alpaca-bars"
  },
  {
@@ -734,7 +734,7 @@
   "kind": "reads",
   "target": "child:Hurst:alpaca-bars",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-orb-qqq|stream:child:Hurst:alpaca-bars"
  },
  {
@@ -743,7 +743,7 @@
   "kind": "reads",
   "target": "child:Hurst:kalshi-settled-binaries",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-btc-favourite|stream:child:Hurst:kalshi-settled-binaries"
  },
  {
@@ -752,7 +752,7 @@
   "kind": "reads",
   "target": "child:Hurst:hype-signals",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-hype-fade|stream:child:Hurst:hype-signals"
  },
  {
@@ -761,7 +761,7 @@
   "kind": "reads",
   "target": "child:Hurst:perp-funding",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-gold-perp-carry|stream:child:Hurst:perp-funding"
  },
  {
@@ -770,7 +770,7 @@
   "kind": "reads",
   "target": "child:Hurst:perp-funding",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-ibit-carry|stream:child:Hurst:perp-funding"
  },
  {
@@ -779,7 +779,7 @@
   "kind": "reads",
   "target": "child:Hurst:ibit-surface",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-ibit-carry|stream:child:Hurst:ibit-surface"
  },
  {
@@ -788,7 +788,7 @@
   "kind": "reads",
   "target": "child:Hurst:ibit-surface",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "H-ibit-ladder|stream:child:Hurst:ibit-surface"
  },
  {
@@ -797,7 +797,7 @@
   "kind": "reads",
   "target": "child:Kelly:kalshi-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "K-maker-kalshi|stream:child:Kelly:kalshi-books"
  },
  {
@@ -806,7 +806,7 @@
   "kind": "reads",
   "target": "child:Kelly:kalshi-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "K-queue-markov-fill|stream:child:Kelly:kalshi-books"
  },
  {
@@ -815,7 +815,7 @@
   "kind": "reads",
   "target": "child:Kelly:kalshi-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "K-tennis-longshot-no|stream:child:Kelly:kalshi-books"
  },
  {
@@ -824,7 +824,7 @@
   "kind": "reads",
   "target": "child:Kelly:kalshi-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "K-thin-queue-maker|stream:child:Kelly:kalshi-books"
  },
  {
@@ -833,7 +833,7 @@
   "kind": "reads",
   "target": "child:Brier:pmus-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "B-longshot-calibration|stream:child:Brier:pmus-books"
  },
  {
@@ -842,7 +842,7 @@
   "kind": "reads",
   "target": "child:Brier:pmus-books",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "B-maker-pmus|stream:child:Brier:pmus-books"
  },
  {
@@ -851,7 +851,7 @@
   "kind": "reads",
   "target": "child:Brier:polymarket-tape",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "B-paper-book|stream:child:Brier:polymarket-tape"
  },
  {
@@ -860,7 +860,7 @@
   "kind": "reads",
   "target": "child:Shannon:cb-watch",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "S-fed-g10|stream:child:Shannon:cb-watch"
  },
  {
@@ -869,7 +869,7 @@
   "kind": "reads",
   "target": "child:Shannon:cb-watch",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "S-macro-buckets|stream:child:Shannon:cb-watch"
  },
  {
@@ -878,7 +878,7 @@
   "kind": "reads",
   "target": "fred-DTB3",
   "target_kind": "stream",
-  "health": "ok",
+  "health": "stale",
   "key": "H-gold-perp-carry|stream:fred-DTB3"
  },
  {
@@ -887,7 +887,7 @@
   "kind": "reads",
   "target": "child:Shannon:kalshi-crypto-recorder",
   "target_kind": "stream",
-  "health": "child",
+  "health": "stale",
   "key": "S-kalshi-crypto-short|stream:child:Shannon:kalshi-crypto-recorder"
  }
 ]
