@@ -28,6 +28,7 @@ def test_render_reads_the_desk_books(tmp_path):
     out = R.render(tmp_path, _bench())
     assert "mean 3.0 days over 6 trades" in out and "DOGE 3.0d (take_profit, +5.0%)" in out
     assert "real: 6 closed" in out and "sim: no closed trades yet" in out and "forward tests:" in out
+    assert "QQQ opening-range paper pilot: read after 60 traded sessions" in out      # the backtest verdict is not the pilot's
 
 
 def test_shipped_benchmark_is_present_and_sane():

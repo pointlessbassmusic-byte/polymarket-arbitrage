@@ -31,6 +31,10 @@ from typing import Optional
 BENCH = Path(__file__).parent / "data" / "bounce_benchmark.json"
 COST = 0.0018
 
+# Ids whose registry verdict is the backtest's, not this forward stage's
+# (the ORB backtest is alive; its 60-session paper pilot is still running).
+PRIOR_STAGE_VERDICT = {"orb-qqq-pilot"}
+
 # (registry id, what, read when) - kept in step with cryptobot/hypotheses.yaml
 FORWARD = (
     ("btc-leads-us500-intraday", "BTC perp leads the US500 perp hour to hour", dt.date(2026, 11, 5), "500 consecutive shared hours (about 16 a day)"),
@@ -185,7 +189,7 @@ def render(state: Path, bench: dict, today: Optional[dt.date] = None) -> str:
     o.append("forward tests:")
     read = _read_verdicts()
     for rid, what, when, need in FORWARD:
-        if read.get(rid) in ("killed", "alive", "adopted"):
+        if rid not in PRIOR_STAGE_VERDICT and read.get(rid) in ("killed", "alive", "adopted"):
             o.append(f"  {what}: READ, {read[rid]}  [{rid}]")
         elif when:
             left = (when - today).days

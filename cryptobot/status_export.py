@@ -56,7 +56,7 @@ COVERAGE = {
 }
 GAP_DAYS = 4
 _DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
-_ROW_DAY = re.compile(r'"(?:date|day)":\s*"(\d{4}-\d{2}-\d{2})|"(?:ts|t|time|at)":\s*(1\d{9}(?:\.\d+)?)')
+_ROW_DAY = re.compile(r'"(?:date|day)":\s*"(\d{4}-\d{2}-\d{2})|"(?:ts|t|time|at|entry_ts)":\s*(1\d{9}(?:\.\d+)?)')
 
 _SECRET = [
     (re.compile(r"-----BEGIN[^-]*-----.*?-----END[^-]*-----", re.S), "[key removed]"),

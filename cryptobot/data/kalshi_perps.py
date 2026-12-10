@@ -25,6 +25,28 @@ logger = logging.getLogger(__name__)
 DAY = 86400
 FUNDING_PERIOD_H = 8.0
 
+# A mid is only a price when both sides of the book are there and close
+# together. On 2026-10-29 from about 07:00 to 09:00 UTC the DOGE perp had
+# no ask; the listing's fallback number put the mid near 4.6e12 dollars,
+# the paper short was "stopped out" at it and booked a loss of 5.5e15. The
+# same mid drives the real book's stops and its close orders.
+MAX_SPREAD = 0.02        # DOGE and SHIB trade 5-10 bp wide; 2% is a broken book
+MAX_JUMP = 0.25          # a mid this far from the last accepted one ...
+CONFIRM = 3              # ... is used only after this many readings in a row agree
+
+
+def book_mid(m: dict) -> Optional[float]:
+    """Contract mid from a /margin/markets row, or None when the book is
+    one-sided, crossed or too wide to be a price. Never the 'price' field."""
+    try:
+        bid, ask = float(m.get("bid") or 0), float(m.get("ask") or 0)
+    except (TypeError, ValueError):
+        return None
+    if bid <= 0 or ask <= 0 or ask < bid:
+        return None
+    mid = (bid + ask) / 2
+    return mid if (ask - bid) / mid <= MAX_SPREAD else None
+
 
 class KalshiMarketData:
     def __init__(self, history_seed: Optional[Path] = None,
@@ -46,6 +68,8 @@ class KalshiMarketData:
                                "own candles only (since June 2026). Build it: python -m "
                                "cryptobot.data.coinbase_futures --seed %s", history_seed, history_seed)
         self._markets: tuple[float, dict] = (0.0, {})
+        self._last_mid: dict[str, float] = {}
+        self._pending: dict[str, tuple[float, int]] = {}
 
     async def close(self) -> None:
         if self._owns:
@@ -98,11 +122,35 @@ class KalshiMarketData:
             m = by.get(c.ticker)
             if not m or m.get("status") != "active":
                 continue
-            bid, ask = float(m.get("bid") or 0), float(m.get("ask") or 0)
-            px = (bid + ask) / 2 if bid > 0 and ask > 0 else float(m.get("price") or 0)
-            if px > 0:
-                out[coin] = px / c.units_per_contract
+            px = book_mid(m)
+            if px is None:
+                logger.warning("%s: no usable book (bid %s, ask %s); no mid this round",
+                               coin, m.get("bid"), m.get("ask"))
+                continue
+            px /= c.units_per_contract
+            if self._accept(coin, px):
+                out[coin] = px
         return out
+
+    def _accept(self, coin: str, px: float) -> bool:
+        """A jump of more than MAX_JUMP from the last accepted mid counts
+        only once CONFIRM readings in a row agree on the new level."""
+        last = self._last_mid.get(coin)
+        if last is None or abs(px / last - 1) <= MAX_JUMP:
+            self._last_mid[coin] = px
+            self._pending.pop(coin, None)
+            return True
+        prev = self._pending.get(coin)
+        n = prev[1] + 1 if prev and abs(px / prev[0] - 1) <= MAX_SPREAD * 2 else 1
+        self._pending[coin] = (px, n)
+        if n >= CONFIRM:
+            logger.warning("%s: mid moved %.0f%% and held for %d readings; accepted", coin, 100 * (px / last - 1), n)
+            self._last_mid[coin] = px
+            self._pending.pop(coin, None)
+            return True
+        logger.warning("%s: mid %.6g is %.0f%% from the last %.6g; held back (%d of %d)",
+                       coin, px, 100 * (px / last - 1), last, n, CONFIRM)
+        return False
 
     async def funding_rates(self) -> dict[str, float]:
         """Hourly-equivalent funding per coin (positive = longs pay)."""

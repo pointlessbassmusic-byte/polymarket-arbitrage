@@ -2,6 +2,7 @@
 balance, the market-data adapter and venue wiring."""
 import json
 import pickle
+import time
 
 import pytest
 
@@ -234,3 +235,26 @@ async def test_signed_path_tolerates_trailing_slash_in_base_url(monkeypatch):
 def test_size_too_small_is_shared_across_venues():
     from cryptobot.execution import coinbase_futures, kalshi_perps, perp_exchange
     assert coinbase_futures.SizeTooSmall is kalshi_perps.SizeTooSmall is perp_exchange.SizeTooSmall
+
+
+@pytest.mark.asyncio
+async def test_mids_refuse_a_one_sided_or_wide_book_and_hold_back_jumps():
+    """2026-10-29: the DOGE perp had no ask for two hours and the old mid
+    (the listing's 'price' fallback) stopped a paper short at 4.6e12."""
+    from cryptobot.data import kalshi_perps as KP
+    rows = {"markets": [
+        {"ticker": "KXDOGEPERP", "status": "active", "bid": "7.4400", "ask": None, "price": "456000000000000"},
+        {"ticker": "KXKSHIBPERP", "status": "active", "bid": "5.0", "ask": "5.3", "price": "5.1"}]}
+    http = FakeHttp({("GET", "/margin/markets"): rows})
+    md = KalshiMarketData(client=http)
+    assert await md.all_mids() == {}                     # no ask; 6% wide
+    assert KP.book_mid({"bid": "8.0", "ask": "7.9"}) is None and KP.book_mid({"bid": "8.0", "ask": "8.01"}) == pytest.approx(8.005)
+
+    md = KalshiMarketData(client=FakeHttp({("GET", "/margin/markets"): MARKETS}))
+    assert "DOGE" in await md.all_mids()
+    jumped = {"markets": [dict(MARKETS["markets"][0], bid="16.0", ask="16.01")]}
+    for i in range(KP.CONFIRM):
+        md._markets = (time.time(), {m["ticker"]: m for m in jumped["markets"]})
+        got = await md.all_mids()
+        assert ("DOGE" in got) == (i == KP.CONFIRM - 1)  # a doubling is used only on the third reading
+    assert got["DOGE"] == pytest.approx(16.005 / 100)

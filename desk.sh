@@ -31,6 +31,7 @@
 #   ./desk.sh favdisarm   favourite.live: false
 #   ./desk.sh export      today's status (books, heartbeats, holes, reports; no secrets), also saved in state/export/
 #   ./desk.sh pushstatus  export, then push it to the private branch desk/status (refuses while the repo is public)
+#   ./desk.sh repairbook  void closed trades booked at an impossible price (shows them, asks, stops and restarts the desk)
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
 # Docker is not running (so they also work before the first deploy).
@@ -144,6 +145,17 @@ cmd_pushstatus() {
     (crontab -l 2>/dev/null; echo "$line") | crontab -
     echo "daily push installed: 22:17 UTC (crontab -l shows it)"
   fi
+}
+
+cmd_repairbook() {
+  dc run --rm desk python -m cryptobot.book_repair --state /data
+  local ok
+  read -r -p "Stop the desk, void the trades above and start it again? [y/N] " ok
+  case "$ok" in y|Y|yes) ;; *) echo "nothing changed"; return 0 ;; esac
+  dc stop desk
+  dc run --rm desk python -m cryptobot.book_repair --state /data --apply
+  dc start desk
+  echo "desk restarted; the voided trades are in state/voided_trades.jsonl"
 }
 
 cmd_favarm() {
@@ -393,9 +405,10 @@ case "${1:-}" in
     dc logs --no-color desk 2>&1 | grep -E "perp bot up|daily evaluation|reconcile|real short|real close|ERROR|Traceback" \
       | sed -E 's/([?&]t=)[^ &]+/\1[removed]/g' | tail -25 || true ;;
   pushstatus) cmd_pushstatus ;;
+  repairbook) cmd_repairbook ;;
   review) dc run --rm desk python -m cryptobot.review --state /data ;;
   polyus) cmd_polyus ;;
   polyhistory) dc run --rm desk python -m cryptobot.polymarket_us_history --out /data/polymarket_us_record.json ;;
   digest) dc run --rm desk python -m cryptobot.desk --digest --state-dir /data ;;
-  *) sed -n '2,33p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,34p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

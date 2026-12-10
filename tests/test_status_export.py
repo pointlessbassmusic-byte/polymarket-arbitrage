@@ -49,7 +49,10 @@ def test_coverage_finds_the_hole(tmp_path):
         '{"date": "2026-11-13", "r": 0.1}\n{"date": "2026-11-16", "r": -1}\n{"date": "2026-12-10", "r": 0}\n')
     (st / "meme").mkdir()
     (st / "meme" / "verdicts.jsonl").write_text('{"pool": "x", "ts": 1794787200.5}\n{"pool": "y", "ts": 1796860800}\n')
+    (st / "daytrade").mkdir()
+    (st / "daytrade" / "binaries.jsonl").write_text('{"asset": "BTC", "variant": "V1", "entry_ts": 1794787200, "side": "down"}\n')
     cov = {c["name"]: c for c in X.coverage(st)}
+    assert cov["day trading bot binaries"]["first"] == "2026-11-16"
     assert cov["order-book recorder"]["days"] == 4
     assert cov["order-book recorder"]["holes"] == [("2026-11-17", "2026-12-09", 23)]
     assert cov["ORB pilot"]["holes"] == [("2026-11-17", "2026-12-09", 23)]
