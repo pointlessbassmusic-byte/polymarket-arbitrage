@@ -167,7 +167,17 @@ committed. Fund only the amount you are prepared to lose.
 
 ## Live readiness, 2026-12-10
 
-**State as last seen.** The operator's server paste of 2026-10-20 had
+**Read on 2026-12-10 (server paste after the restore).** The desk has
+never traded real money: no real book file, no fills logged. The Kalshi
+perps balance is $0.77, so preflight says NOT ready and the bounce-short
+runs in sim even though perp.live and CRYPTOBOT_ARM_LIVE are set. Where
+the $1,000 seen on 2026-10-20 went is the operator's to check in the
+Kalshi app (the main balance and the perps balance are separate). The
+paper book carried one trade stopped at a garbage mid (DOGE, 2026-10-29,
+-$5.5e15) from a one-sided book; the client now refuses such quotes and
+`./desk.sh repairbook` voids the trade.
+
+**State as first recorded.** The operator's server paste of 2026-10-20 had
 every preflight line [ok]: perp.live true, CRYPTOBOT_ARM_LIVE=yes,
 Kalshi key, perps enabled, kalshi_usd >= $1,000. That reads "READY for
 real money". From that day the desk was armed: the bounce-short sends
