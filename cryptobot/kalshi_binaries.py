@@ -177,11 +177,11 @@ class KalshiBinaries:
 
 
 async def collect(state_dir: Path, days: int = 30, client=None, limit: Optional[int] = None, pace_s: float = PACE_S,
-                  series: str = SERIES, interval: int = 1, min_span_s: int = 0) -> dict:
+                  series: str = SERIES, interval: int = 1, min_span_s: int = 0, list_markets: bool = True) -> dict:
     c = KalshiBinaries(state_dir, client=client, pace_s=pace_s, series=series, interval=interval, min_span_s=min_span_s)
     try:
         since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
-        listed = await c.list_settled(since)
+        listed = await c.list_settled(since) if list_markets else 0
         fetched = await c.fetch_candles(limit=limit)
         return {"listed": listed, "candles": fetched, "requests": c.requests, **c.status()}
     finally:
@@ -198,12 +198,14 @@ def main(argv=None) -> int:
     ap.add_argument("--interval", type=int, default=1, help="candle minutes (1, 60 or 1440)")
     ap.add_argument("--min-span", type=int, default=0, help="list only markets open at least this many seconds")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--no-list", action="store_true", help="skip listing (the market list is complete); fetch missing candles only")
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if a.status:
         print(KalshiBinaries(a.state).status())
         return 0
-    print(asyncio.run(collect(a.state, a.days, limit=a.limit, pace_s=a.pace, series=a.series, interval=a.interval, min_span_s=a.min_span)))
+    print(asyncio.run(collect(a.state, a.days, limit=a.limit, pace_s=a.pace, series=a.series, interval=a.interval, min_span_s=a.min_span,
+                                list_markets=not a.no_list)))
     return 0
 
 
