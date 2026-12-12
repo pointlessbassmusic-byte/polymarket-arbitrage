@@ -3222,5 +3222,293 @@
   "n_now": 12,
   "progress": 0.12,
   "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-559",
+  "owner": "Mandel",
+  "n_now": 20,
+  "progress": 0.3333,
+  "pnl_usd": -21.59
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-560",
+  "owner": "Mandel",
+  "n_now": 0,
+  "progress": 0.0,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-542",
+  "owner": "Mandel",
+  "n_now": 2,
+  "progress": 0.1,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-541",
+  "owner": "Mandel",
+  "n_now": 0,
+  "progress": 0.0,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-543",
+  "owner": "Mandel",
+  "n_now": 3,
+  "progress": 0.1,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-565",
+  "owner": "Mandel",
+  "n_now": 22,
+  "progress": 0.6111,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-566",
+  "owner": "Mandel",
+  "n_now": 22,
+  "progress": 0.11,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-573",
+  "owner": "Mandel",
+  "n_now": 22,
+  "progress": 0.11,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-576",
+  "owner": "Mandel",
+  "n_now": 1,
+  "progress": 0.0417,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-567",
+  "owner": "Mandel",
+  "n_now": 0,
+  "progress": 0.0,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-568",
+  "owner": "Mandel",
+  "n_now": 0,
+  "progress": 0.0,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "T-744",
+  "owner": "Mandel",
+  "n_now": 0,
+  "progress": 0.0,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-bounce-short",
+  "owner": "Hurst",
+  "n_now": 0,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-orb-qqq",
+  "owner": "Hurst",
+  "n_now": 5,
+  "progress": 0.0833,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-2s10s-xlf",
+  "owner": "Hurst",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-btc-us500-lead",
+  "owner": "Hurst",
+  "n_now": 1051,
+  "progress": 1.0,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-book-imbalance",
+  "owner": "Hurst",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-btc-favourite",
+  "owner": "Hurst",
+  "n_now": 57,
+  "progress": 0.95,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-hype-fade",
+  "owner": "Hurst",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-ibit-carry",
+  "owner": "Hurst",
+  "n_now": 56,
+  "progress": 0.4667,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-ibit-ladder",
+  "owner": "Hurst",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "K-maker-kalshi",
+  "owner": "Kelly",
+  "n_now": 0,
+  "progress": 0.0,
+  "pnl_usd": 0
+ },
+ {
+  "day": "2026-12-12",
+  "id": "K-tennis-longshot-no",
+  "owner": "Kelly",
+  "n_now": 84,
+  "progress": 0.56,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "B-maker-pmus",
+  "owner": "Brier",
+  "n_now": 0,
+  "progress": 0.0,
+  "pnl_usd": 0
+ },
+ {
+  "day": "2026-12-12",
+  "id": "B-paper-book",
+  "owner": "Brier",
+  "n_now": 579,
+  "progress": null,
+  "pnl_usd": 6.76
+ },
+ {
+  "day": "2026-12-12",
+  "id": "S-fed-g10",
+  "owner": "Shannon",
+  "n_now": 6,
+  "progress": null,
+  "pnl_usd": -37.41
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-btc-tom",
+  "owner": "Hurst",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-us500-overnight",
+  "owner": "Hurst",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-gold-perp-carry",
+  "owner": "Hurst",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "B-longshot-calibration",
+  "owner": "Brier",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "K-thin-queue-maker",
+  "owner": "Kelly",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "S-kalshi-crypto-short",
+  "owner": "Shannon",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "S-macro-buckets",
+  "owner": "Shannon",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "K-queue-markov-fill",
+  "owner": "Kelly",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "H-meme-judge",
+  "owner": "Hurst",
+  "n_now": null,
+  "progress": null,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-12",
+  "id": "B-book-lines",
+  "owner": "Brier",
+  "n_now": 12,
+  "progress": 0.12,
+  "pnl_usd": null
  }
 ]

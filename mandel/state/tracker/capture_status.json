@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-16T23:51:21+00:00",
+ "as_of": "2026-12-11T23:52:16+00:00",
  "families": {
   "social-reddit": {
    "latest": "2026-11-16",
@@ -7,29 +7,29 @@
    "bytes": 4294345
   },
   "social-stocktwits": {
-   "latest": "2026-11-16",
-   "count": 13,
-   "bytes": 504905
+   "latest": "2026-12-11",
+   "count": 15,
+   "bytes": 588324
   },
   "social-crypto": {
-   "latest": "2026-11-16",
-   "count": 13,
-   "bytes": 97319
+   "latest": "2026-12-11",
+   "count": 15,
+   "bytes": 112344
   },
   "social-prices": {
-   "latest": "2026-11-16",
-   "count": 13,
-   "bytes": 288062
+   "latest": "2026-12-11",
+   "count": 15,
+   "bytes": 331995
   },
   "social-house-ptr": {
-   "latest": "2026-11-16",
-   "count": 13,
-   "bytes": 131982
+   "latest": "2026-12-11",
+   "count": 15,
+   "bytes": 154610
   },
   "social-derived": {
-   "latest": "2026-11-16",
-   "count": 13,
-   "bytes": 79988
+   "latest": "2026-12-11",
+   "count": 15,
+   "bytes": 83900
   },
   "options-chain-SPY": {
    "latest": "2026-11-16",
@@ -107,34 +107,34 @@
    "bytes": 435968
   },
   "deribit-book-BTC": {
-   "latest": "2026-11-16",
-   "count": 13,
-   "bytes": 413378
+   "latest": "2026-12-11",
+   "count": 15,
+   "bytes": 490227
   },
   "deribit-surface-BTC": {
-   "latest": "2026-11-16",
-   "count": 13,
-   "bytes": 7752
+   "latest": "2026-12-11",
+   "count": 15,
+   "bytes": 8962
   },
   "deribit-book-ETH": {
-   "latest": "2026-11-16",
-   "count": 13,
-   "bytes": 329457
+   "latest": "2026-12-11",
+   "count": 15,
+   "bytes": 381104
   },
   "deribit-surface-ETH": {
-   "latest": "2026-11-16",
-   "count": 13,
-   "bytes": 7452
+   "latest": "2026-12-11",
+   "count": 15,
+   "bytes": 8625
   },
   "polymarket-books": {
-   "latest": "2026-11-16",
-   "count": 12,
-   "bytes": 3206641
+   "latest": "2026-12-11",
+   "count": 14,
+   "bytes": 3769575
   },
   "spy-smile": {
-   "latest": "2026-11-13",
-   "count": 12,
-   "bytes": 17215
+   "latest": "2026-11-16",
+   "count": 13,
+   "bytes": 18782
   },
   "coinbase-products": {
    "latest": "2026-10-16",
@@ -3420,42 +3420,42 @@
   "hourly--VIX": "2026-11-15T12:35:05",
   "cboe-PUT-history": "2026-11-15T12:35:06",
   "cboe-BXM-history": "2026-11-15T12:35:07",
-  "cboe-VIX-history": "2026-11-16T23:30:30",
-  "cboe-VIX9D-history": "2026-11-16T23:30:31",
-  "cboe-VIX3M-history": "2026-11-16T23:30:31",
-  "cboe-VIX6M-history": "2026-11-16T23:30:32",
-  "cboe-VIX1D-history": "2026-11-16T23:30:33",
-  "cboe-VVIX-history": "2026-11-16T23:30:34",
-  "cboe-SKEW-history": "2026-11-16T23:30:34",
-  "cboe-GVZ-history": "2026-11-16T23:30:35",
-  "cboe-OVX-history": "2026-11-16T23:30:36",
-  "cboe-VXN-history": "2026-11-16T23:30:36",
-  "cboe-RVX-history": "2026-11-16T23:30:37",
-  "cboe-VXD-history": "2026-11-16T23:30:38",
-  "cboe-VXTLT-history": "2026-11-16T23:30:38",
-  "cboe-VXEEM-history": "2026-11-16T23:30:39",
-  "cboe-COR1M-history": "2026-11-16T23:30:40",
-  "cboe-DSPX-history": "2026-11-16T23:30:40",
-  "cboe-VXAPL-history": "2026-11-16T23:30:41",
-  "cboe-VXGOG-history": "2026-11-16T23:30:42",
-  "cboe-VXAZN-history": "2026-11-16T23:30:43",
-  "fred-DTB3": "2026-11-16T23:30:44",
-  "fred-DGS10": "2026-11-16T23:30:45",
-  "fred-DGS2": "2026-11-16T23:30:45",
-  "fred-DFF": "2026-11-16T23:30:46",
-  "deribit-dvol-BTC-history": "2026-11-16T23:30:49",
-  "deribit-dvol-ETH-history": "2026-11-16T23:30:56"
+  "cboe-VIX-history": "2026-12-11T23:30:27",
+  "cboe-VIX9D-history": "2026-12-11T23:30:27",
+  "cboe-VIX3M-history": "2026-12-11T23:30:28",
+  "cboe-VIX6M-history": "2026-12-11T23:30:29",
+  "cboe-VIX1D-history": "2026-12-11T23:30:29",
+  "cboe-VVIX-history": "2026-12-11T23:30:30",
+  "cboe-SKEW-history": "2026-12-11T23:30:31",
+  "cboe-GVZ-history": "2026-12-11T23:30:31",
+  "cboe-OVX-history": "2026-12-11T23:30:32",
+  "cboe-VXN-history": "2026-12-11T23:30:33",
+  "cboe-RVX-history": "2026-12-11T23:30:33",
+  "cboe-VXD-history": "2026-12-11T23:30:34",
+  "cboe-VXTLT-history": "2026-12-11T23:30:35",
+  "cboe-VXEEM-history": "2026-12-11T23:30:35",
+  "cboe-COR1M-history": "2026-12-11T23:30:36",
+  "cboe-DSPX-history": "2026-12-11T23:30:37",
+  "cboe-VXAPL-history": "2026-12-11T23:30:38",
+  "cboe-VXGOG-history": "2026-12-11T23:30:38",
+  "cboe-VXAZN-history": "2026-12-11T23:30:39",
+  "fred-DTB3": "2026-12-11T23:30:50",
+  "fred-DGS10": "2026-12-11T23:31:00",
+  "fred-DGS2": "2026-12-11T23:31:08",
+  "fred-DFF": "2026-12-11T23:31:17",
+  "deribit-dvol-BTC-history": "2026-12-11T23:31:19",
+  "deribit-dvol-ETH-history": "2026-12-11T23:31:23"
  },
  "last_runs": {
   "daily": {
-   "ts": "2026-11-16T23:51:21+00:00",
+   "ts": "2026-12-11T23:52:16+00:00",
    "steps": [
     {
      "step": "options-fetch",
      "rc": 0,
-     "seconds": 18.9,
+     "seconds": 15.6,
      "tail": [
-      "    \"ETH-surface\": 11",
+      "    \"ETH-surface\": 12",
       "  }",
       "}"
      ]
@@ -3463,30 +3463,30 @@
     {
      "step": "options-fetch --smile",
      "rc": 0,
-     "seconds": 3.5,
+     "seconds": 4.9,
      "tail": [
-      "  },",
-      "  \"2026-11-16\": \"no VIX close for quote date 2026-11-16\"",
+      "  \"2026-11-13\": \"skipped\",",
+      "  \"2026-11-16\": \"skipped\"",
       "}"
      ]
     },
     {
      "step": "options-fetch --history",
      "rc": 0,
-     "seconds": 27.3,
+     "seconds": 57.5,
      "tail": [
-      "  \"DVOL-BTC\": 2064,",
-      "  \"DVOL-ETH\": 2064",
+      "  \"DVOL-BTC\": 2089,",
+      "  \"DVOL-ETH\": 2089",
       "}"
      ]
     },
     {
      "step": "social-fetch",
      "rc": 0,
-     "seconds": 1150.1,
+     "seconds": 1178.9,
      "tail": [
       "  ],",
-      "  \"wall_seconds\": 1149.6",
+      "  \"wall_seconds\": 1178.5",
       "}"
      ]
     },
