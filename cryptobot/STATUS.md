@@ -106,9 +106,11 @@ Greed) now runs hourly in the desk as a data build.
 Inconclusive, forward test running (addendum 28): Kalshi's crypto
 contracts at every horizon. Longshots are overpriced at every horizon;
 the favourite pays after the fee only on the daily BTC contract, +3.2%
-per dollar at t 1.8 on 52 days. A one-decision forward test starts
-2026-10-14 and is read at 60 days (mid-December); the desk's daily
-collector gathers it.
+per dollar at t 1.8 on 52 days. The one-decision forward test was read
+on 2026-12-13 at 60 days: 493 trades on 53 days, +1.10% per dollar at
+t 0.53, both 30-day halves positive (+1.68% / +0.67%). Inconclusive by
+the written rule (t under 2.0, under 60 days); read again 2027-02-11 at
+120 days. The real pilot stays locked; the favourite bot logs in shadow.
 Killed (2026-10-14): quoting as a maker on Kalshi perps and event
 contracts. On 6 million perp trades makers lose the 2 bp fee net on
 every liquid contract, and resting orders on event contracts fill when

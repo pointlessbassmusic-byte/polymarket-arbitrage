@@ -1883,3 +1883,34 @@ server and has not been read since October.
    keys, token or logs. The script refuses while the GitHub repository is
    public, which it was on this date.
 
+## Addendum, 2026-12-13 (35): the daily BTC favourite, read at 60 days
+
+**Read.** `kalshi-btc-daily-favourite-oos`, by `cryptobot.favourite_read`
+(committed before it ran, ef809a0) on the public KXBTCD pull: 3,659
+settled contracts with hourly candles, to the 2026-12-13 17:00 ET
+settlement. The desk's own collector has the 2026-11-17 to 12-10 hole,
+so the public pull was the data, as the 2026-12-10 amendment said.
+
+Daily class at 25% of life left, favourite 0.85-0.97 bought at the ask
+with the fee: 493 trades on 53 days (8 of the 61 had no qualifying
+quote), net +1.10% per dollar, cluster t +0.53. Hit 94.7% against 93.3%
+paid. 30-day halves by date +1.68% (208 trades) and +0.67% (285); the
+study's median-trade halves +2.00% and +0.20%.
+
+**Verdict by the written rule: inconclusive.** The net clears +1% and
+both halves are positive, but t is 0.53 against 2.0 and there are 53
+independent days against 60. Not killed, since the net is above zero.
+Read again at 120 days (contracts to 2027-02-10, read 2027-02-11).
+
+**What it means.** The favourite pays about 1.4 points of probability
+more than its price, roughly what the backtest found. But every strike
+on a day is decided by the same BTC close, so 53 days is 53
+observations. A miss loses about the whole stake. At this size of edge
+the noise needs several times more days. The real pilot stays locked:
+the bot refuses real orders while the verdict is inconclusive. Shadow
+logging of the live ask and its size continues, which the pilot was
+meant to measure anyway.
+
+**For the ten-day plan.** The only strategy with a live go is the
+bounce-short on Kalshi perps. It needs the perps balance funded
+(it read $0.77 on 2026-12-10) and `./desk.sh real`.

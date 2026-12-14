@@ -16,6 +16,11 @@ the server (`./desk.sh review`, sent through the webhook every Monday).
 Forward reads due: none (next: btc-leads-us500-intraday about 2026-11-05).
 
 
+## 2026-12-13 (the scheduled formal read)
+
+- kalshi-btc-daily-favourite-oos read at 60 days (cryptobot.favourite_read, committed before it ran): 493 trades on 53 days, net +1.10% per $ at cluster t +0.53, hit 94.7% vs 93.3% paid, 30-day halves +1.68% / +0.67%. INCONCLUSIVE (t < 2.0, 53 < 60 days); re-read 2027-02-11 at 120 days. The pilot stays locked; shadow logging continues.
+- Repo still public on 2026-12-13, so no desk/status push yet. Waiting on the operator's `./desk.sh account` (where the $1,000 went) and the port-8080 check.
+
 ## 2026-12-10 (written by hand; the scheduled check last ran 2026-11-09 and did not commit)
 
     shadow replay of the live bounce-short 2026-12-10 (public Hyperliquid daily candles; what the desk should have done)
