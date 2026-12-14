@@ -96,7 +96,7 @@ NEXT=$DIR.next
 git -C "$DIR" worktree remove --force "$NEXT" >/dev/null 2>&1 || true
 rm -rf "$NEXT"; git -C "$DIR" worktree prune
 git -C "$DIR" worktree add -q --detach "$NEXT" "$TARGET"
-sudo apt-get -o DPkg::Lock::Timeout=600 install -y python3-venv >/dev/null </dev/null
+sudo apt-get install -y -o DPkg::Lock::Timeout=600 python3-venv >/dev/null </dev/null
 python3 -m venv "$DIR/.venv"
 "$DIR/.venv/bin/pip" install -q "httpx>=0.25" tzdata pytest
 # The timers below fire each order phase more than once a day, and the close at 12:xx as well as 15:xx. That is safe

@@ -64,7 +64,7 @@ main() {
   echo "== 1. packages (git, curl, python3-venv, tzdata, ssh client)"
   # stdin from /dev/null throughout: under 'curl ... | bash' stdin is this script, and a child that reads it eats it.
   $SUDO env DEBIAN_FRONTEND=noninteractive apt-get update -qq </dev/null >/dev/null
-  $SUDO env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=600 install -y -qq git curl python3-venv tzdata openssh-client ca-certificates sudo </dev/null >/dev/null
+  $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o DPkg::Lock::Timeout=600 git curl python3-venv tzdata openssh-client ca-certificates sudo </dev/null >/dev/null
   py_ok || py_refuse "Only the packages of step 1 were installed: no checkout, key, unit or timer."
 
   echo "== 2. clock"

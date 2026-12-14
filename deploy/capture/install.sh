@@ -40,7 +40,7 @@ if [ ! -d "$DIR/.git" ]; then git clone --branch "$BRANCH" "$REPO" "$DIR"; fi
 git -C "$DIR" fetch -q origin "$BRANCH"
 if [ -n "$PIN" ]; then git -C "$DIR" checkout -q --detach "$PIN"; else git -C "$DIR" checkout -q --detach "origin/$BRANCH"; fi
 COMMIT=$(git -C "$DIR" rev-parse --short HEAD); echo "   pinned at $COMMIT"
-$SUDO apt-get -o DPkg::Lock::Timeout=600 install -y python3-venv >/dev/null </dev/null
+$SUDO apt-get install -y -o DPkg::Lock::Timeout=600 python3-venv >/dev/null </dev/null
 python3 -m venv "$DIR/.venv"
 "$DIR/.venv/bin/pip" install -q "httpx>=0.25" numpy tzdata pytest
 "$DIR/.venv/bin/python" -m pytest -q "$DIR/tests/test_mandel_wide_shadow_capture.py" "$DIR/tests/test_mandel_batch8_markov.py"

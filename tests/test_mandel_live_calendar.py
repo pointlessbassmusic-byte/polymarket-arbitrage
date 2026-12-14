@@ -1124,7 +1124,16 @@ def test_runner_keeps_the_spread_state_until_a_closing_order_fills_and_sends_it_
     assert (p["n_now"], p["closing_sent"]) == (0, 2)
     rows.append({"kind": "order.fill", "client_order_id": "m-xsp-close-2026-12-15", "status": "filled", "filled_qty": "1"})
     rows.append({"kind": "order.fill", "client_order_id": "m-xsp-close-2026-12-14", "status": "expired", "filled_qty": "0"})
-    assert T.spread_progress(rows)["n_now"] == 1                   # one, once the reconcile has journaled the fill
+    # Once the reconcile has journaled the fill it is one closed spread. This one was opened 2026-11-03 and closed after
+    # the outage, three weeks past its exit date: an OUTAGE trip, reported apart and not a cycle (ledger seq 6985).
+    p = T.spread_progress(rows)
+    assert p["n_now"] == 0 and p["outage_closed"] == ["m-xsp-close-2026-12-15"]
+    later = {**XSP, "expiry": "2027-01-15", "short": "XSP270115P00700000", "long": "XSP270115P00697000", "opened": "2026-12-16"}
+    rows += [{"kind": "spread.check", "day": "2027-01-04", "state": later, "exit": "x"},
+             {"kind": "order.sent", "order": {"client_order_id": "m-xsp-close-2027-01-04", "legs": [{"symbol": later["short"], "side": "buy"}, {"symbol": later["long"], "side": "sell"}]}},
+             {"kind": "order.fill", "client_order_id": "m-xsp-close-2027-01-04", "status": "filled", "filled_qty": "1"}]
+    p = T.spread_progress(rows)                                    # a spread opened and closed after the outage is a cycle
+    assert p["n_now"] == 1 and p["outage_closed"] == ["m-xsp-close-2026-12-15"]
 
 
 def test_runner_records_a_spread_whose_closing_orders_all_expired_as_gone_at_expiry_not_as_nothing(monkeypatch, tmp_path):

@@ -419,6 +419,38 @@ def _sd(x: list) -> float:
     return (sum((v - m) ** 2 for v in x) / (len(x) - 1)) ** 0.5
 
 
+# Ledger seq 6985 (forward.amendment, 2026-12-10), registered before any post-outage fill: "every position opened on or
+# before 2026-11-17 and closed after 2026-12-10 is an OUTAGE trip: reported apart and excluded from ... the round-trip
+# count". The box was off from 2026-11-17 to 2026-12-10; the spreads it held then (XSP 716/713, GLD 340/335, TLT 77/75,
+# all expiring 2026-12-18) passed their 21-day exit date with nobody watching, so their late exits are not the rule's.
+OUTAGE_OPENED_BY, OUTAGE_CLOSED_FROM = "2026-11-17", "2026-12-10"
+
+
+def spread_closes(journal: list[dict], marker: str) -> tuple:
+    """(normal, outage): the client ids of OUR closing orders that filled, split by the outage rule above. ``marker`` picks
+    the sleeve's closing orders ('m-xsp-close-' for the paper spread, '-close-' in the widened journal). The closing
+    order's day is the end of its id; the spread's open day is the state of the newest spread.check, spread.restored or
+    spread.closed row naming the leg that order bought back. A closing order whose spread cannot be found counts as
+    normal: nothing is dropped from the record on a guess."""
+    filled = sorted({str(r.get("client_order_id")) for r in journal if r.get("kind") == "order.fill" and r.get("status") == "filled"
+                     and marker in str(r.get("client_order_id", ""))})
+    bought = {}                                              # closing id -> the short leg it bought back
+    for r in journal:
+        o = r.get("order") or {}
+        if r.get("kind") == "order.sent" and str(o.get("client_order_id")) in filled:
+            bought[str(o["client_order_id"])] = next((leg.get("symbol") for leg in (o.get("legs") or []) if leg.get("side") == "buy"), None)
+    normal, outage = [], []
+    for cid in filled:
+        day, opened = cid[-10:], None
+        for r in journal:
+            st = r.get("state") or {}
+            if (r.get("kind") in ("spread.check", "spread.restored", "spread.closed") and st.get("short") and st.get("short") == bought.get(cid)
+                    and str(r.get("day")) <= day or (r.get("kind") == "spread.closed" and r.get("closing_order") == cid)):
+                opened = str(st.get("opened") or "") or opened
+        (outage if opened and opened <= OUTAGE_OPENED_BY and day >= OUTAGE_CLOSED_FROM else normal).append(cid)
+    return normal, outage
+
+
 def spread_progress(journal: list[dict]) -> dict:
     opened = [r for r in journal if r.get("kind") == "order.sent" and str((r.get("order") or {}).get("client_order_id", "")).startswith("m-xsp-open")]
     closed = [r for r in journal if r.get("kind") == "order.sent" and str((r.get("order") or {}).get("client_order_id", "")).startswith("m-xsp-close")]
@@ -431,10 +463,12 @@ def spread_progress(journal: list[dict]) -> dict:
     # A cycle counts when one of our closing orders FILLED, by order id. Until 2026-12-10 it counted closing orders
     # SENT; a closing order is now sent again on each session while the spread is still held (a day limit at the mid can
     # expire), so the sends would count one spread several times. No closing order had been sent when this changed.
-    closed_ids = {str(r.get("client_order_id")) for r in journal if r.get("kind") == "order.fill" and r.get("status") == "filled"
-                  and str(r.get("client_order_id", "")).startswith("m-xsp-close")}
-    return {"n_now": len(closed_ids), "opened": len(opened), "filled": filled, "expired": expired, "last_plan": last,
+    normal, outage = spread_closes(journal, "m-xsp-close-")
+    return {"n_now": len(normal), "opened": len(opened), "filled": filled, "expired": expired, "last_plan": last,
             "closing_sent": len(closed),
+            "outage_closed": outage,                         # closed late after the outage: reported apart, not a cycle (seq 6985)
+            # a run that found option positions on XSP with no state naming them and planned nothing (a person settles it)
+            "orphan": sum(1 for r in journal if r.get("kind") == "spread.orphan"),
             # a spread that was held and is no longer in the account with no closing order of ours (expired, assigned or
             # closed by the broker during an outage): the row carries the broker's activities, no P&L is computed here
             "gone": sum(1 for r in journal if r.get("kind") == "spread.gone"),
@@ -455,14 +489,20 @@ def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
         out[tid] = {"days": len({r.get("day") for r in dec}), "n_now": sum(1 for r in dec if r.get(flag)),
                     "last": dec[-1].get("day") if dec else None}
     fills = [r for r in wide if r.get("kind") == "order.fill" and "-open-" in str(r.get("client_order_id", ""))]
-    out["T-568"] = {"filled": sum(1 for r in fills if r.get("status") == "filled"),
-                    "expired": sum(1 for r in fills if r.get("status") == "expired"),
+    normal, outage = spread_closes(wide, "-close-")
+    # Distinct order ids: the early reconcile journaled some fills up to three times (5 filled and 18 expired rows for
+    # 3 and 14 orders on 2026-11-16).
+    out["T-568"] = {"filled": len({str(r.get("client_order_id")) for r in fills if r.get("status") == "filled"}),
+                    "expired": len({str(r.get("client_order_id")) for r in fills if r.get("status") == "expired"}),
                     "gone": sum(1 for r in wide if r.get("kind") == "spread.gone"),
+                    "outage_closed": outage,                 # closed late after the outage: reported apart (seq 6985)
+                    # spreads the account held with no state naming them: brought back from the journal, or left alone
+                    "restored": sum(1 for r in wide if r.get("kind") == "spread.restored"),
+                    "orphan_days": len({(r.get("underlying"), r.get("day")) for r in wide if r.get("kind") == "spread.orphan"}),
                     # runs that could not tell what became of a spread in state (the broker could not be asked, or its
                     # answer contradicts the journal): the state file stayed and nothing was planned for that underlying
                     "unknown": sum(1 for r in wide if r.get("kind") == "spread.unknown"),
-                    "n_now": len({str(r.get("client_order_id")) for r in wide if r.get("kind") == "order.fill"
-                                  and "-close-" in str(r.get("client_order_id", "")) and r.get("status") == "filled"})}
+                    "n_now": len(normal)}
     try:
         fam = json.loads((base / "status.json").read_text()).get("families", {})
     except (OSError, ValueError):
@@ -581,7 +621,10 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                                                    f"{spr['expired']} expired at the mid" if spr["opened"] else
                                                    ("installed: waiting for a qualifying spread" if journal else "waiting on the Linode install"))
                        + (f"; {spr['gone']} spread(s) gone from the account unwatched (spread.gone rows: expired or assigned, no P&L booked)"
-                          if spr["gone"] else "") + trouble(spr),
+                          if spr["gone"] else "")
+                       + (f"; {len(spr['outage_closed'])} spread(s) closed late after the outage, not counted as cycles" if spr["outage_closed"] else "")
+                       + (f"; {spr['orphan']} run(s) found XSP option positions no state names and planned nothing (spread.orphan)"
+                          if spr["orphan"] else "") + trouble(spr),
                        next_step=spr["last_plan"] or "first plan at 15:20 ET once installed",
                        started=None if not spr["opened"] else REGISTERED[tid], source="paper journal")
         elif tid in ("T-541", "T-542"):
@@ -618,7 +661,11 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                        + (f"; {p['gone']} spread(s) gone from the account unwatched (spread.gone rows: expired or assigned, no P&L booked)"
                           if p["gone"] else "")
                        + (f"; {p['unknown']} run(s) could not tell whether a spread in state is held (spread.unknown rows: the state "
-                          "file stays, nothing is planned beside it)" if p["unknown"] else ""),
+                          "file stays, nothing is planned beside it)" if p["unknown"] else "")
+                       + (f"; {len(p['outage_closed'])} spread(s) closed late after the outage, not counted as cycles" if p["outage_closed"] else "")
+                       + (f"; {p['restored']} spread(s) restored from the journal" if p["restored"] else "")
+                       + (f"; {p['orphan_days']} underlying-day(s) with option positions no state names, nothing planned (spread.orphan)"
+                          if p["orphan_days"] else ""),
                        next_step="none: runs on its timers", started=REGISTERED.get(tid) if p["filled"] else None,
                        source="capture box wide-journal.jsonl")
         elif tid == "T-744":

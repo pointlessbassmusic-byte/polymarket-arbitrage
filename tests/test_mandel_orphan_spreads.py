@@ -418,3 +418,28 @@ def test_the_paper_runner_still_plans_on_an_account_with_no_xsp_option_and_check
     with pytest.raises(RuntimeError, match="not a list of positions"):
         R.phase_options(NoAnswer(), dry=False)
     assert not j3.exists()
+
+
+# ------------------------------------------------------------------- the forward record's round-trip count --
+
+def test_spreads_closed_late_after_the_outage_are_reported_apart_and_are_not_cycles(monkeypatch, tmp_path):
+    """Ledger seq 6985: a position opened on or before 2026-11-17 and closed after 2026-12-10 is an outage trip. GLD
+    340/335 (opened 11-03) and TLT 77/75 (11-04) passed their 21-day exit on 11-27 with the box off."""
+    from mandel.live import tracker as T
+    j = _box(monkeypatch, tmp_path)
+    W.phase_options(Box(), dry=False, now=_at("2026-12-14"))
+    uso = {"expiry": "2027-01-15", "short": "USO270115P00120000", "long": "USO270115P00118000", "credit": 0.5, "opened": "2026-12-14"}
+    rows = _rows(j) + [
+        {"kind": "order.fill", "client_order_id": "w-GLD-close-2026-12-14", "status": "filled", "filled_qty": "1"},
+        {"kind": "order.fill", "client_order_id": "w-GLD-close-2026-12-14", "status": "filled", "filled_qty": "1"},   # journaled twice
+        {"kind": "order.fill", "client_order_id": "w-TLT-close-2026-12-14", "status": "filled", "filled_qty": "1"},
+        {"kind": "spread.check", "underlying": "USO", "day": "2026-12-28", "state": uso, "exit": "x"},
+        {"kind": "order.sent", "order": {"client_order_id": "w-USO-close-2026-12-28",
+                                         "legs": [{"symbol": uso["short"], "side": "buy"}, {"symbol": uso["long"], "side": "sell"}]}},
+        {"kind": "order.fill", "client_order_id": "w-USO-close-2026-12-28", "status": "filled", "filled_qty": "1"}]
+    normal, outage = T.spread_closes(rows, "-close-")
+    assert outage == ["w-GLD-close-2026-12-14", "w-TLT-close-2026-12-14"] and normal == ["w-USO-close-2026-12-28"]
+    (tmp_path / "wide-journal.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    p = T.linode_progress(tmp_path)["T-568"]
+    assert p["n_now"] == 1 and p["outage_closed"] == outage and p["restored"] == 1 and p["orphan_days"] == 0
+    assert (p["filled"], p["expired"]) == (3, 14)                  # distinct orders in the real journal, not 5 and 18 rows
