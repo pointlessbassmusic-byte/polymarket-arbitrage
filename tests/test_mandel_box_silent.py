@@ -182,8 +182,11 @@ def _tracker_dir(tmp_path, monkeypatch, box_pushes):
     out = tmp_path / "tracker"
     out.mkdir()
     (out / "strategies.json").write_text(json.dumps(_rows()))
-    fams = {f: {"latest": "2026-11-16", "count": 13} for f in ("options-chain-SPX", "options-chain-VIX", "options-chain-SPY",
-                                                               "social-reddit", "social-crypto", "options-surface")}
+    # six families whose source is still open (a box that stops takes these with it), and one whose source is closed for
+    # good under ledger seq 6994: that one is a recorded end, never part of an outage (evidence_graph.CLOSED_SOURCES)
+    fams = {f: {"latest": "2026-11-16", "count": 13} for f in ("deribit-book-BTC", "deribit-book-ETH", "polymarket-books",
+                                                               "social-stocktwits", "social-crypto", "social-prices",
+                                                               "options-chain-SPX")}
     (out / "capture_status.json").write_text(json.dumps({"families": fams, "undated": {}}))
     if box_pushes is not None:
         (out / "box_pushes.json").write_text(json.dumps(box_pushes))
@@ -210,8 +213,13 @@ def test_run_reads_box_pushes_and_leaves_one_critical_line_for_the_silent_box(tm
     outage = next(a for a in alerts if a["kind"] == "outage")
     assert outage["severity"] == "info" and outage["node"] == "capture:2026-11-16"
     assert "no run recorded since 2026-11-16T23:51Z: the box stopped running or stopped pushing (consequence of the box being silent)" in outage["message"]
+    assert outage["families"] == ["deribit-book-BTC", "deribit-book-ETH", "polymarket-books", "social-crypto", "social-prices",
+                                  "social-stocktwits"]
+    btc = next(a for a in alerts if a["node"] == "stream:deribit-book-BTC")
+    assert btc["severity"] == "info" and "(consequence of the box being silent); it also holds back 1 blocked theory" in btc["message"]
     spx = next(a for a in alerts if a["node"] == "stream:options-chain-SPX")
-    assert spx["severity"] == "info" and "(consequence of the box being silent); it also holds back 1 blocked theory" in spx["message"]
+    assert spx["kind"] == "closed" and spx["severity"] == "info" and "ledger seq 6994" in spx["message"]
+    assert "consequence of the box being silent" not in spx["message"]        # its end is the source's, not the box's
 
 
 def test_run_without_a_box_record_raises_no_box_alert(tmp_path, monkeypatch):

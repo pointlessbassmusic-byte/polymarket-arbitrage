@@ -27,7 +27,10 @@ import httpx
 from mandel.paths import MANDEL_ROOT
 
 STORE = MANDEL_ROOT / "ml_data" / "bars"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"}
+# This program's own name, as mandel/live/prints.py sends it to the same host. Never a browser's: a host that turns
+# this client away has refused it, and the refusal is reported, not worked around.
+UA = {"User-Agent": "mandel-substrate/0.1 (research; contact via repo)"}
+REFUSED = ("401", "403", "404", "451")           # an answer that waiting does not change: reported at once, never retried
 
 EQUITY_ETF = ["SPY", "QQQ", "IWM", "DIA", "MDY", "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY", "XLC",
               "XLRE", "SMH", "ARKK", "EEM", "EFA", "FXI", "EWJ", "EWZ", "VNQ", "TQQQ", "SQQQ", "IBIT", "ETHA"]
@@ -73,19 +76,23 @@ def write(interval: str, sym: str, rows: list) -> Path:
 
 
 def yahoo(client: httpx.Client, sym: str, interval: str, rng: str) -> list:
-    """Yahoo chart API through curl: Yahoo's edge answers 429 to httpx's TLS fingerprint while curl gets 200
-    (2026-10-20). ``client`` is unused, kept for the call signature."""
+    """Yahoo chart API through curl, under this program's own name (UA). curl because httpx got 429 from Yahoo's edge
+    on 2026-10-20 where curl got 200; the transport is a tool choice, the name sent is not disguised. 429 and 5xx ask for
+    a wait and get one (five attempts, growing pauses); a refusal (REFUSED) raises at once. ``client`` is unused, kept
+    for the call signature."""
     import json as _json
     import subprocess
     import urllib.parse
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?"
            + urllib.parse.urlencode({"interval": interval, "range": rng, "includePrePost": "false"}))
     for attempt in range(5):
-        p = subprocess.run(["curl", "-s", "-A", "Mozilla/5.0", "-w", "\n%{http_code}", url], capture_output=True, text=True,
+        p = subprocess.run(["curl", "-s", "-A", UA["User-Agent"], "-w", "\n%{http_code}", url], capture_output=True, text=True,
                            timeout=60)
         body, _, code = p.stdout.rpartition("\n")
         if code == "200":
             break
+        if code in REFUSED:
+            raise RuntimeError(f"yahoo {sym} {interval}: HTTP {code}: the host refused this client; not retried")
         time.sleep(10 * (attempt + 1))
     else:
         raise RuntimeError(f"yahoo {sym} {interval}: HTTP {code}")
