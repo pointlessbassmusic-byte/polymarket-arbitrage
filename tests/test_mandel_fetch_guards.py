@@ -246,3 +246,13 @@ def test_social_capture_with_reddit_closed_sends_it_nothing_and_files_stocktwits
     assert not [n for n in names if n.startswith(("social-derived-", "social-reddit-"))]
     rows = [r["value"] for r in a.load("stocktwits-derived-2026-12-14")]
     assert rows and {r["source"] for r in rows} == {"stocktwits"}
+
+
+def test_the_social_harness_does_not_read_stocktwits_only_days_into_the_reddit_record(tmp_path):
+    from mandel.experiments import run as RUN
+    a = _arch(tmp_path)
+    for day in ("2026-11-16", "2026-12-10", "2026-12-11"):
+        a.store(f"social-derived-{day}", "data", [{"value": {"source": "stocktwits", "ticker": "SPY", "day": day, "mentions": 3}}], recipe="test")
+    got = [r["value"]["day"] for r in RUN._social_derived(a)]
+    assert got == ["2026-11-16"]                                   # ledger seq 6995: the record ends with the last Reddit day
+    assert len(list(RUN._load_many(a, "social-derived-*"))) == 3   # nothing was deleted: the bundles are still there

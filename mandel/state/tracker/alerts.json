@@ -1,32 +1,5 @@
 [
  {
-  "id": "outage:capture:2026-11-16",
-  "severity": "critical",
-  "kind": "outage",
-  "node": "capture:2026-11-16",
-  "message": "capture outage: 5 families last captured 2026-11-16 (options-chain-SPX, options-chain-SPY, options-chain-VIX, options-surface, social-reddit)",
-  "affected": "T-541, T-542",
-  "n_affected": 2,
-  "action": "fix the code, re-pin the box (deploy/capture/install.sh with PIN=<commit>, which smoke-imports the CLI in the box's venv) and ledger a capture.remediation row naming the commit and deployed_at",
-  "families": [
-   "options-chain-SPX",
-   "options-chain-SPY",
-   "options-chain-VIX",
-   "options-surface",
-   "social-reddit"
-  ],
-  "diagnosis": {
-   "runs_failed": 0,
-   "last_run": "2026-12-11T23:52:16+00:00",
-   "failing_steps": [],
-   "cause": "",
-   "remediation": null,
-   "after_fix": false,
-   "verified": false,
-   "no_run_since": false
-  }
- },
- {
   "id": "checkpoint:H-book-imbalance",
   "severity": "action",
   "kind": "checkpoint",
@@ -101,6 +74,32 @@
   "theories_held": 1
  },
  {
+  "id": "closed:stream:options-chain-SPX",
+  "severity": "info",
+  "kind": "closed",
+  "node": "stream:options-chain-SPX",
+  "message": "options-chain-SPX: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 5 blocked theories (T-111, T-112, T-117, T-542, T-640)",
+  "affected": "T-542",
+  "n_affected": 1,
+  "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
+  "latest": "2026-11-16",
+  "source_closed": "cboe-delayed-chains",
+  "theories_held": 5
+ },
+ {
+  "id": "closed:stream:options-chain-SPY",
+  "severity": "info",
+  "kind": "closed",
+  "node": "stream:options-chain-SPY",
+  "message": "options-chain-SPY: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 6 blocked theories (T-108, T-117, T-118, T-120, T-122, T-537)",
+  "affected": "",
+  "n_affected": 0,
+  "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
+  "latest": "2026-11-16",
+  "source_closed": "cboe-delayed-chains",
+  "theories_held": 6
+ },
+ {
   "id": "exposure:factor:us-equity-beta",
   "severity": "info",
   "kind": "exposure",
@@ -111,28 +110,30 @@
   "action": "within the cap; they move together"
  },
  {
-  "id": "stream:stream:options-chain-SPX",
+  "id": "closed:stream:options-chain-VIX",
   "severity": "info",
-  "kind": "stream",
-  "node": "stream:options-chain-SPX",
-  "message": "options-chain-SPX: no data since 2026-11-16 (28 days); it also holds back 5 blocked theories (T-111, T-112, T-117, T-542, T-640)",
-  "affected": "T-542",
+  "kind": "closed",
+  "node": "stream:options-chain-VIX",
+  "message": "options-chain-VIX: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 1 blocked theory (T-541)",
+  "affected": "T-541",
   "n_affected": 1,
-  "action": "restart the capture",
+  "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
   "latest": "2026-11-16",
-  "theories_held": 5
+  "source_closed": "cboe-delayed-chains",
+  "theories_held": 1
  },
  {
-  "id": "stream:stream:options-chain-SPY",
+  "id": "closed:stream:options-surface",
   "severity": "info",
-  "kind": "stream",
-  "node": "stream:options-chain-SPY",
-  "message": "options-chain-SPY: no data since 2026-11-16 (28 days); it also holds back 6 blocked theories (T-108, T-117, T-118, T-120, T-122, T-537)",
+  "kind": "closed",
+  "node": "stream:options-surface",
+  "message": "options-surface: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 2 blocked theories (T-376, T-626)",
   "affected": "",
   "n_affected": 0,
-  "action": "restart the capture",
+  "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
   "latest": "2026-11-16",
-  "theories_held": 6
+  "source_closed": "cboe-delayed-chains",
+  "theories_held": 2
  },
  {
   "id": "contradiction:favourite-longshot",
@@ -175,39 +176,16 @@
   "action": "within the cap; they move together"
  },
  {
-  "id": "stream:stream:options-chain-VIX",
+  "id": "closed:stream:social-reddit",
   "severity": "info",
-  "kind": "stream",
-  "node": "stream:options-chain-VIX",
-  "message": "options-chain-VIX: no data since 2026-11-16 (28 days); it also holds back 1 blocked theory (T-541)",
-  "affected": "T-541",
-  "n_affected": 1,
-  "action": "restart the capture",
-  "latest": "2026-11-16",
-  "theories_held": 1
- },
- {
-  "id": "stream:stream:options-surface",
-  "severity": "info",
-  "kind": "stream",
-  "node": "stream:options-surface",
-  "message": "options-surface: no data since 2026-11-16 (28 days); it also holds back 2 blocked theories (T-376, T-626)",
-  "affected": "",
-  "n_affected": 0,
-  "action": "restart the capture",
-  "latest": "2026-11-16",
-  "theories_held": 2
- },
- {
-  "id": "stream:stream:social-reddit",
-  "severity": "info",
-  "kind": "stream",
+  "kind": "closed",
   "node": "stream:social-reddit",
-  "message": "social-reddit: no data since 2026-11-16 (28 days); it also holds back 1 blocked theory (T-46)",
+  "message": "social-reddit: source closed, record ends 2026-11-16 (ledger seq 6995): Reddit retired its public RSS feeds; StockTwits-only rows are filed as stocktwits-derived; it also holds back 1 blocked theory (T-46)",
   "affected": "",
   "n_affected": 0,
-  "action": "restart the capture",
+  "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
   "latest": "2026-11-16",
+  "source_closed": "reddit-rss",
   "theories_held": 1
  }
 ]

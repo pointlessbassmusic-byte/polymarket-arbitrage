@@ -92,7 +92,7 @@
    "owner": "Mandel",
    "label": "SPX put-call parity band",
    "mode": "forward",
-   "state": "stalled"
+   "state": "running"
   },
   {
    "id": "signal:put-call-parity",
@@ -120,7 +120,7 @@
    "owner": "Mandel",
    "label": "VIX call spreads at captured mids",
    "mode": "forward",
-   "state": "stalled"
+   "state": "running"
   },
   {
    "id": "signal:vix-call-premium",

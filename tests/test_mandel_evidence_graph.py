@@ -222,3 +222,33 @@ def test_a_clean_last_run_with_no_run_after_it_means_the_box_stopped(tmp_path):
     failing = _daily(tmp_path, [{"ts": "2026-11-16T23:51:21+00:00", "steps": [FAIL]}])
     d = G.outage_diagnosis("2026-11-16", failing, _ledger(tmp_path, []))
     assert not d["no_run_since"] and "cause: ModuleNotFoundError" in outage(d)["message"]
+
+
+def test_families_of_a_closed_source_are_a_recorded_end_not_a_capture_outage():
+    """2026-12-14. Cboe's delayed chains and Reddit's RSS feeds are closed for good (ledger seq 6994, 6995). Their five
+    families ended 2026-11-16 and read every evening as one critical capture outage asking for a code fix and a re-pin."""
+    from mandel.live import evidence_graph as G
+    fams = ["options-chain-SPX", "options-chain-SPY", "options-chain-VIX", "options-surface", "social-reddit"]
+    alerts = []
+    for f in fams:
+        a = G._alert("warning", "stream", f"stream:{f}", f"{f}: no data since 2026-11-16 (28 days)", [], "restart the capture")
+        a["latest"] = "2026-11-16"
+        alerts.append(a)
+    live = G._alert("critical", "stream", "stream:spy-smile", "spy-smile: no data since 2026-11-16", ["T-999"], "pause the live strategies")
+    live["latest"] = "2026-11-16"
+    other = G._alert("warning", "stream", "stream:social-derived-extra", "x: no data since 2026-11-16", [], "restart the capture")
+    other["latest"] = "2026-11-16"
+    out = G.collapse_outage(G.mark_closed_sources(alerts + [live, other]))
+    assert not [a for a in out if a["kind"] == "outage"]                       # five closed families are not a box outage
+    closed = [a for a in out if a["kind"] == "closed"]
+    assert [a["node"] for a in closed] == [f"stream:{f}" for f in fams] and {a["severity"] for a in closed} == {"info"}
+    assert "ledger seq 6994" in closed[0]["message"] and "record ends 2026-11-16" in closed[0]["message"]
+    assert "ledger seq 6995" in closed[-1]["message"] and closed[0]["action"].startswith("none")
+    assert {a["id"] for a in closed} == {f"closed:stream:{f}" for f in fams}
+    assert live["kind"] == "stream" and live["severity"] == "critical"         # a live strategy's feed keeps its alarm
+    assert other["kind"] == "stream" and other["severity"] == "warning"        # a name that only starts alike is not closed
+    assert G.closed_source("options-chain-GLD")[0] == "cboe-delayed-chains" and G.closed_source("social-derived")[0] == "reddit-rss"
+    assert G.closed_source("stocktwits-derived") is None and G.closed_source("deribit-surface-BTC") is None
+    # five families that are NOT closed and stopped on one day are still one outage
+    live_fams = [G._alert("warning", "stream", f"stream:deribit-book-{i}", "x", [], "restart the capture") | {"latest": "2026-12-11"} for i in range(5)]
+    assert [a["kind"] for a in G.collapse_outage(G.mark_closed_sources(live_fams))].count("outage") == 1

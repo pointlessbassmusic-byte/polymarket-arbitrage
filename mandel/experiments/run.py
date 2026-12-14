@@ -1374,10 +1374,22 @@ def _load_many(archive: Archive, pattern: str):
         yield from archive.load(name)
 
 
+SOCIAL_RECORD_END = "2026-11-16"                    # ledger seq 6995: the last day with Reddit rows
+
+
+def _social_derived(archive: Archive):
+    """The social-derived days of the registered record: Reddit plus StockTwits. Reddit retired its RSS feeds; the bundles
+    dated after 2026-11-16 (2026-12-10 and 12-11, written before the collector filed such days as stocktwits-derived)
+    hold StockTwits rows only and are not days of this record (ledger seq 6995). They stay in the archive, unread."""
+    for name in _bundles_matching(archive, "social-derived-*"):
+        if name[-10:] <= SOCIAL_RECORD_END:
+            yield from archive.load(name)
+
+
 def harness_social_attention(archive: Archive) -> tuple[dict, int, str, str]:
     """Retail attention (standardised mention count per ticker-day) vs next-day absolute return.
     Inconclusive until 30 distinct collection days exist; the daily capture supplies them."""
-    rep = attention_vs_abs_return(_load_many(archive, "social-derived-*"), _load_many(archive, "social-prices-*"))
+    rep = attention_vs_abs_return(_social_derived(archive), _load_many(archive, "social-prices-*"))
     return rep, rep["n_ticker_days"], rep["verdict"], rep["reason"]
 
 

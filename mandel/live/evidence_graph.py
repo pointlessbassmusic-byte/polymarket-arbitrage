@@ -498,6 +498,44 @@ def stale_family_alerts(bundles: dict, reg: list, today: date, alerted: set) -> 
 
 OUTAGE_MIN_FAMILIES = 5
 
+# Capture families whose SOURCE is closed for good, each by its ledger row. Their record has ended: there is no capture
+# to restart and no code to fix, so they are not an outage. Until 2026-12-14 the five families that ended on 2026-11-16
+# read as one critical "capture outage" asking for a code fix and a re-pin, every evening, for a month.
+CLOSED_SOURCES = {
+    "cboe-delayed-chains": {"seq": 6994, "families": ("options-chain-", "options-surface", "spy-smile"),
+                            "why": "Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction"},
+    "reddit-rss": {"seq": 6995, "families": ("social-reddit", "social-derived"),
+                   "why": "Reddit retired its public RSS feeds; StockTwits-only rows are filed as stocktwits-derived"},
+}
+
+
+def closed_source(family: str) -> Optional[tuple]:
+    """(source name, its entry) when ``family`` belongs to a closed source, else None. 'options-chain-' is a prefix (one
+    family per symbol); the others are exact names, so 'social-derived' never swallows a family that merely starts alike."""
+    for name, src in CLOSED_SOURCES.items():
+        if any(family.startswith(f) if f.endswith("-") else family == f for f in src["families"]):
+            return name, src
+    return None
+
+
+def mark_closed_sources(alerts: list[dict]) -> list[dict]:
+    """Turn the stale-stream alert of a closed source's family into one 'closed' line at info: what ended, when, why and
+    under which ledger row. Run before collapse_outage, which then no longer counts these as a box outage. An alert that
+    is critical (a live strategy reads the feed) keeps its severity and its kind: pausing that strategy is still owed."""
+    for a in alerts:
+        if a.get("kind") != "stream" or a.get("severity") == "critical":
+            continue
+        fam = a["node"].split(":", 1)[1]
+        hit = closed_source(fam)
+        if not hit:
+            continue
+        name, src = hit
+        a["kind"], a["severity"], a["source_closed"] = "closed", "info", name
+        a["id"] = f"closed:{a['node']}"
+        a["message"] = (f"{fam}: source closed, record ends {a.get('latest') or 'with no capture'} (ledger seq {src['seq']}): {src['why']}")
+        a["action"] = "none: nothing to restart or fix; a replacement source is a new family under its own registration"
+    return alerts
+
 
 def collapse_outage(alerts: list[dict], min_families: int = OUTAGE_MIN_FAMILIES) -> list[dict]:
     """Many capture families stale from the SAME date is one event, the box itself: raise one critical outage alert and
@@ -774,7 +812,7 @@ def run(today: date, out: Path = TRACKER) -> dict:
                                  "pre-register the parameter switch; it takes effect only at the test's checkpoint"))
     alerted = {a["node"] for a in alerts}
     alerts.extend(stale_family_alerts(bundles, reg, today, alerted))
-    alerts = collapse_outage(alerts)
+    alerts = collapse_outage(mark_closed_sources(alerts))
     for a in alerts:                                            # the outage alert reads the box's own log and the ledger
         if a["kind"] == "outage":
             annotate_outage(a, outage_diagnosis(a["node"].split(":", 1)[1], DAILY_LOG, LEDGER_PATH))
@@ -785,7 +823,7 @@ def run(today: date, out: Path = TRACKER) -> dict:
                 demote_box_consequences(alerts, b)
         alerts.extend(box)
     for a in alerts:                                            # a stale stream also holds back the theories it feeds
-        if a["kind"] == "stream":
+        if a["kind"] in ("stream", "closed"):
             fam = a["node"].split(":", 1)[1]
             held = [t["id"] for t in reg if t.get("status") == "blocked" and fam in str((t.get("trial") or {}).get("data", ""))]
             if held:

@@ -456,10 +456,11 @@ def spread_progress(journal: list[dict]) -> dict:
     closed = [r for r in journal if r.get("kind") == "order.sent" and str((r.get("order") or {}).get("client_order_id", "")).startswith("m-xsp-close")]
     plans = [r for r in journal if r.get("kind") == "spread.plan"]
     last = plans[-1]["reason"] if plans else None
-    expired = sum(1 for r in journal if r.get("kind") == "order.fill" and str(r.get("client_order_id", "")).startswith("m-xsp-open")
-                  and r.get("status") == "expired")
-    filled = sum(1 for r in journal if r.get("kind") == "order.fill" and str(r.get("client_order_id", "")).startswith("m-xsp-open")
-                 and r.get("status") == "filled")
+    # distinct orders, not rows: the early reconcile journaled some outcomes more than once
+    expired = len({str(r.get("client_order_id")) for r in journal if r.get("kind") == "order.fill"
+                   and str(r.get("client_order_id", "")).startswith("m-xsp-open") and r.get("status") == "expired"})
+    filled = len({str(r.get("client_order_id")) for r in journal if r.get("kind") == "order.fill"
+                  and str(r.get("client_order_id", "")).startswith("m-xsp-open") and r.get("status") == "filled"})
     # A cycle counts when one of our closing orders FILLED, by order id. Until 2026-12-10 it counted closing orders
     # SENT; a closing order is now sent again on each session while the spread is still held (a day limit at the mid can
     # expire), so the sends would count one spread several times. No closing order had been sent when this changed.
@@ -633,9 +634,14 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
             last = max(filter(None, (arch[tid].get("last"), boxed.get("latest"))), default=None)
             stale = _days_since(last, today)
             n = arch[tid]["n_now"] if tid == "T-542" else 0
-            row.update(n_now=n, status=(f"stalled: last capture {last}" if stale is None or stale > 3 else
+            # Ledger seq 6994 (2026-12-14): Cboe's delayed-chain source is closed for good. T-542 is frozen at its capture
+            # days with no verdict; T-541 closes with no reading. Nothing is restarted, so the row must not ask for it.
+            row.update(n_now=n, status=(f"closed source: the Cboe delayed chains ended {last} (ledger seq 6994); "
+                                        + ("frozen at its capture days, no verdict" if tid == "T-542" else "closed with no reading")
+                                        if stale is None or stale > 3 else
                                         f"recording: chains captured through {last} ({boxed.get('count', 0)} on the box)"),
-                       next_step=("restart the daily options capture on the Linode (options-fetch job)" if stale is None or stale > 3 else
+                       next_step=("none: the source is closed; a replacement feed is a new family under its own registration"
+                                  if stale is None or stale > 3 else
                                   "none: the capture box records daily" if tid == "T-542" else
                                   "first settlements follow the November VIX expiry"),
                        source="capture box + archive captures")
