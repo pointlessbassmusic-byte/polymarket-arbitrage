@@ -98,6 +98,13 @@ def _at(monkeypatch, day, hhmm, mod=R):
         def now(tz=None):
             return dt.datetime.combine(date.fromisoformat(day), t, tzinfo=tz)
     monkeypatch.setattr(mod, "datetime", D)
+    if hasattr(mod, "utcnow_iso"):
+        # journal rows carry the frozen clock too. The tracker orders decisions against fills by their timestamps, so a
+        # row stamped with the real clock lands inside any fixture whose dates straddle the day the test is run on (a
+        # 'held: {}' decision stamped between a fixture's purchase and its sale retires the purchase).
+        stamp = dt.datetime.combine(date.fromisoformat(day), t, tzinfo=getattr(mod, "ET", dt.timezone.utc)).astimezone(dt.timezone.utc)
+        ticks = iter(range(10 ** 9))
+        monkeypatch.setattr(mod, "utcnow_iso", lambda: (stamp + dt.timedelta(microseconds=next(ticks))).isoformat(timespec="microseconds"))
 
 
 def _rows(j):
