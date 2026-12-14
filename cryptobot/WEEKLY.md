@@ -16,6 +16,22 @@ the server (`./desk.sh review`, sent through the webhook every Monday).
 Forward reads due: none (next: btc-leads-us500-intraday about 2026-11-05).
 
 
+## 2026-12-14 (scheduled Monday check)
+
+    shadow replay of the live bounce-short 2026-12-14 (public Hyperliquid daily candles; what the desk should have done)
+      DOGE  short from 2026-10-09: time_exit on 2026-10-23, net +7.7%
+      kSHIB short from 2026-10-09: time_exit on 2026-10-23, net +8.8%
+      DOGE  short from 2026-11-06: take_profit on 2026-11-14, net +19.8%
+      DOGE  short from 2026-11-15: time_exit on 2026-11-29, net +3.8%
+      kSHIB short from 2026-11-15: time_exit on 2026-11-29, net +9.0%
+      kSHIB short from 2026-12-05: stop_loss on 2026-12-07, net -10.2%
+      DOGE  short from 2026-12-06 at 0.049037: OPEN, +2.8% so far, time exit due 2026-12-20
+      closed: 6, mean +6.51% a trade, win rate 83% vs backtest +3.36% and 57%; chance the backtest does this badly or worse 72% -> within the backtest's range
+
+- Real book: none. The desk has never filled a real order: the perps balance read $0.77 on 2026-12-10, and until 2026-12-10 the real/paper switch reset to paper on every restart. No desk/status branch yet (the repo is still public), so nothing newer from the server than the operator's 2026-12-10 paste.
+- Forward reads due: only kalshi-book-imbalance (since 2026-11-12), which needs the server's books: `sudo docker compose run --rm desk python -m cryptobot.book_study --state /data`. Asked of the operator 2026-12-10; not yet pasted. Nothing due on public data (the daily favourite was read 2026-12-13: inconclusive, re-read 2027-02-11).
+- Open for the operator: `./desk.sh account` (where the $1,000 went), `sudo ss -ltnp 'sport = :8080'` (a public listener that is not the desk), the book read, and making the repo private.
+
 ## 2026-12-13 (the scheduled formal read)
 
 - kalshi-btc-daily-favourite-oos read at 60 days (cryptobot.favourite_read, committed before it ran): 493 trades on 53 days, net +1.10% per $ at cluster t +0.53, hit 94.7% vs 93.3% paid, 30-day halves +1.68% / +0.67%. INCONCLUSIVE (t < 2.0, 53 < 60 days); re-read 2027-02-11 at 120 days. The pilot stays locked; shadow logging continues.
