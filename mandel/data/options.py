@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 import re
 import time
 from collections import defaultdict
@@ -112,8 +113,26 @@ def parse_occ(symbol: str) -> Optional[dict]:
             "strike": int(m.group("strike")) / 1000.0}
 
 
+CBOE_CHAINS_CLOSED = ("closed: Cboe's delayed-quote endpoint has answered this client 403 since 2026-11-19 and Cboe's terms prohibit "
+                      "automated extraction; not requested (MANDEL_CHAIN_SOURCES does not name cboe)")
+
+
+def chain_sources() -> tuple:
+    """The option-chain sources this process may request: the comma list in MANDEL_CHAIN_SOURCES, default none.
+
+    'cboe' is the delayed-quote endpoint below. It is CLOSED by default since 2026-12-14: Cboe's edge has refused this
+    client (403) since about 2026-11-19, from the capture box and elsewhere, and the site's terms prohibit automated
+    extraction of the delayed quotes (mandel/knowledge/VENUES.md). A refusal is honoured: no request is sent, with any
+    client name, until Cboe has given permission in writing; only then does the box's env file name 'cboe' here. The
+    Cboe index-history CSVs (VIX and the rest) are a different, published download and are not affected."""
+    return tuple(x.strip().lower() for x in (os.environ.get("MANDEL_CHAIN_SOURCES") or "").split(",") if x.strip())
+
+
 def cboe_chain(symbol: str, client: httpx.Client, throttle: Throttle) -> Optional[dict]:
-    """Returns {"meta": {...underlying fields...}, "timestamp": str, "options": [compact rows]} or None."""
+    """Returns {"meta": {...underlying fields...}, "timestamp": str, "options": [compact rows]} or None. Sends nothing and
+    returns None unless chain_sources() names 'cboe': every path to the delayed-quote endpoint goes through here."""
+    if "cboe" not in chain_sources():
+        return None
     throttle.wait()
     r = client.get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{symbol}.json")
     if r.status_code != 200 or not r.headers.get("content-type", "").startswith("application/json"):
@@ -259,9 +278,14 @@ def collect_options_daily(store: ObservationStore, capture_day: Optional[str] = 
     day = capture_day or cap[:10]
     out: dict = {"capture": cap, "chains": {}, "surface_rows": 0, "deribit": {}}
     surface: list[Observation] = []
+    cboe_open = "cboe" in chain_sources()
+    if not cboe_open:
+        out["chain_source"] = CBOE_CHAINS_CLOSED       # said in the run's own output: a closed source is not a quiet success
     with _client() as c:
         th = Throttle(1.0)
         for sym in symbols:
+            if not cboe_open:
+                out["chains"][sym] = "closed"; continue
             ch = cboe_chain(sym, c, th)
             if not ch:
                 out["chains"][sym] = "unavailable"; continue

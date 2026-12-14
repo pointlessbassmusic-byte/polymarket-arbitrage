@@ -40,7 +40,7 @@ if [ -n "$PIN" ]; then git -C "$DIR" checkout --detach "$PIN"; else git -C "$DIR
 COMMIT=$(git -C "$DIR" rev-parse --short HEAD); echo "   pinned at $COMMIT"
 
 echo "== 2. venv"
-sudo apt-get install -y python3-venv >/dev/null </dev/null
+sudo apt-get -o DPkg::Lock::Timeout=600 install -y python3-venv >/dev/null </dev/null
 python3 -m venv "$DIR/.venv"
 "$DIR/.venv/bin/pip" install -q "httpx>=0.25" tzdata pytest
 # The runner must import in THIS venv, pass its tests, and take its windows from the session's close: the timers below

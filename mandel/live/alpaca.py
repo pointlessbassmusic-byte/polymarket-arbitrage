@@ -310,6 +310,15 @@ def occ_root(symbol: str) -> str:
     return symbol[:-15] if len(symbol) > 15 else symbol
 
 
+def occ_expiry(symbol: str) -> Optional[date]:
+    """Expiration day in an OCC option symbol (GLD261218P00340000 -> 2026-12-18); None when the symbol is not one."""
+    tail = symbol[-15:] if len(symbol) > 15 else ""
+    try:
+        return date(2000 + int(tail[0:2]), int(tail[2:4]), int(tail[4:6])) if tail[6:7] in ("C", "P") and tail[7:].isdigit() else None
+    except ValueError:
+        return None
+
+
 def leg_activities(api, st: dict) -> list[dict]:
     """What the broker recorded on a spread's two legs since its open date: [{type, symbol, qty, price, net_amount,
     date}] (plus side on fills), oldest first. Kept: every activity on either leg symbol (the opening fills, a
@@ -358,6 +367,87 @@ def _order_filled(o: dict) -> bool:
         return False
 
 
+_POST_STATUS = re.compile(r"^POST \S+ -> (\d{3})\b")
+
+
+def post_refused(row: dict) -> bool:
+    """True when an 'order.rejected' row proves the broker never created the order: its error text is the POST's own
+    answer with a 4xx status ("POST <url> -> 422: {...}", the form Alpaca.submit raises). A refused POST created
+    nothing, so the journal alone settles "never opened" and no lookup is needed (2026-11-12: Alpaca answered the GLD
+    335/330 opening order 422 "position intent mismatch"; the lookup that followed leaned on an unverified "404 means no
+    such order").
+
+    NOT conclusive, and False: a row with no status in its text (a timeout or a reset: the order may have landed), a
+    5xx, a 408/409/425/429, and a 4xx whose text names the client order id ("client_order_id must be unique" means an
+    order with that id EXISTS). The caller then asks the broker as before."""
+    text = str(row.get("error") or "")
+    m = _POST_STATUS.match(text)
+    if not m:
+        return False
+    status = int(m.group(1))
+    if not 400 <= status < 500 or status in (408, 409, 425, 429):
+        return False
+    low = text.lower()
+    return "client_order_id" not in low and "client order id" not in low
+
+
+def _order_cid(row: dict) -> str:
+    return str((row.get("order") or {}).get("client_order_id") or "")
+
+
+def filled_in_journal(rows: list, cid: str) -> bool:
+    return any(not r.get("dry_run") and r.get("kind") == "order.fill" and r.get("client_order_id") == cid and _order_filled(r) for r in rows)
+
+
+def ended_unfilled_in_journal(rows: list, cid: str) -> bool:
+    """The journal shows this order ended with nothing filled: a reconciled 'order.fill' row in an end state and no
+    filled row, or nothing but refused POSTs (post_refused) with no 'order.sent' row for the id."""
+    mine = [r for r in rows if not r.get("dry_run")]
+    fills = [r for r in mine if r.get("kind") == "order.fill" and r.get("client_order_id") == cid]
+    if any(_order_filled(r) for r in fills):
+        return False
+    if any(str(r.get("status")) in ENDED_UNFILLED for r in fills):
+        return True
+    rejected = [r for r in mine if r.get("kind") == "order.rejected" and _order_cid(r) == cid]
+    sent = any(r.get("kind") == "order.sent" and _order_cid(r) == cid for r in mine)
+    return bool(rejected) and not sent and all(post_refused(r) for r in rejected)
+
+
+def opening_in_journal(rows: list, open_cid: str) -> Optional[str]:
+    """What the journal alone says became of an opening order: "filled", "unfilled", or None when it does not settle it."""
+    if filled_in_journal(rows, open_cid):
+        return "filled"
+    return "unfilled" if ended_unfilled_in_journal(rows, open_cid) else None
+
+
+def account_positions(api) -> list:
+    """The account's positions, or a raise. An answer that is not a list of positions (None from an empty 200 body, a
+    dict from an error page) must never read as "no positions": the callers plan a new spread on an empty root."""
+    p = api.positions()
+    if not isinstance(p, list) or any(not isinstance(x, dict) for x in p):
+        raise RuntimeError(f"the positions answer is not a list of positions ({type(p).__name__}): nothing is decided on it")
+    return p
+
+
+def option_legs(positions: list, root: str) -> Optional[dict]:
+    """{OCC symbol: signed quantity} of the option positions whose root is EXACTLY ``root`` (GLD, not GLDM; a stock
+    such as QQQ or SPYM is never an option leg). None when a matching position's quantity cannot be read: "could not
+    tell" is never "none held". Used before a spread is planned: on 2026-12-10 the account held the GLD 340/335 spread
+    of 2026-11-03 with no state file naming it, and the run would have planned a second GLD spread beside it."""
+    out: dict = {}
+    for p in positions:
+        sym = str(p.get("symbol") or "")
+        if occ_root(sym) != root or occ_expiry(sym) is None:
+            continue
+        try:
+            q = float(p.get("qty"))
+        except (TypeError, ValueError):
+            return None
+        if q:
+            out[sym] = q
+    return out
+
+
 def spread_opening(rows: list, st: dict, open_cid: str, api=None) -> tuple:
     """What became of the opening order of the spread a state file names, when its short leg is not in the account:
     ("held", how), ("unfilled", None) or ("pending", the order's status). The state file is written when the opening
@@ -365,6 +455,9 @@ def spread_opening(rows: list, st: dict, open_cid: str, api=None) -> tuple:
 
       1. the journal's own 'order.fill' rows for the opening client id: a filled one is ("held", "order.fill"), one that
          ended expired, canceled or rejected is ("unfilled", None);
+      1b. the journal's 'order.rejected' rows for it, when every one is a POST the broker refused with a 4xx and no
+         'order.sent' row exists for the id (post_refused): ("unfilled", None) with no lookup. A refused POST created no
+         order, so nothing can have filled;
       2. the broker's record of that order (the reconcile reaches 14 days back, so a spread opened just before a long
          outage may never have had its fill journaled): filled is ("held", "broker order"), ended unfilled is
          ("unfilled", None), still working is ("pending", status) and the caller leaves the state alone and plans
@@ -381,10 +474,10 @@ def spread_opening(rows: list, st: dict, open_cid: str, api=None) -> tuple:
     A 'spread.check' row alone is NOT evidence that a spread was held. The checks of 2026-10-21 and 10-22 in the paper
     journal and of 2026-11-13 and 11-16 in the widened one were written for spreads whose opening order had expired or
     been rejected (see spread_held). A client with no order lookup (a test fake) is judged on the journal's fills."""
-    fills = [r for r in rows if not r.get("dry_run") and r.get("kind") == "order.fill" and r.get("client_order_id") == open_cid]
-    if any(_order_filled(r) for r in fills):
+    seen = opening_in_journal(rows, open_cid)          # fill rows first, then a POST the broker itself refused (post_refused)
+    if seen == "filled":
         return "held", "order.fill"
-    if any(str(r.get("status")) in ENDED_UNFILLED for r in fills):
+    if seen == "unfilled":
         return "unfilled", None
     if getattr(api, "order_by_client_id", None) is None:
         return "unfilled", None
@@ -415,6 +508,8 @@ def spread_closing(rows: list, st: dict, api=None) -> Optional[tuple]:
             return "order.fill", cid
     if getattr(api, "order_by_client_id", None) is not None:
         for cid in reversed(ids):
+            if ended_unfilled_in_journal(rows, cid):       # the reconcile already journaled its end (GLD 2026-11-05: expired, 0 filled)
+                continue
             o = order_or_none(api, cid)
             if o is not None and _order_filled(o):
                 return "broker order", cid

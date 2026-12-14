@@ -2,11 +2,12 @@
 Social and flow layer: retail sentiment, attention and trade pre-notification, captured point-in-time.
 ======================================================================================================
 
-Sources that work without credentials from a server: Reddit RSS feeds (r/wallstreetbets, r/options,
-r/pennystocks, crypto threads), StockTwits public streams, alternative.me Fear & Greed, CoinGecko
+Sources that work without credentials from a server: StockTwits public streams, alternative.me Fear & Greed, CoinGecko
 trending and daily prices, Yahoo daily closes for a watchlist, the House of Representatives financial
 disclosure index (periodic transaction reports). X/Twitter is collected only through the official API
 when ``X_BEARER_TOKEN`` is set. SEC EDGAR refuses this host; its recipe is kept in the archive index.
+Reddit's RSS feeds (r/wallstreetbets, r/options, r/pennystocks, crypto threads) were a source until Reddit retired
+them in November 2026; the collector no longer requests them (see social_sources).
 
 Everything is stored as point-in-time observations: ``observed_at`` is the post or filing time,
 ``available_at`` the capture time. A derived bundle aggregates cashtag mentions and a small lexicon
@@ -101,8 +102,23 @@ def parse_reddit_atom(xml_text: str, subreddit: str) -> list[dict]:
     return out
 
 
+REDDIT_CLOSED = ("closed: Reddit retired its public RSS feeds (announced for 2026-11-13; this client gets 404 since); not requested "
+                 "(MANDEL_SOCIAL_SOURCES does not name reddit)")
+
+
+def social_sources() -> tuple:
+    """Optional social sources this process may request: the comma list in MANDEL_SOCIAL_SOURCES, default none. 'reddit'
+    is the public RSS listing below, CLOSED by default since 2026-12-14: Reddit retired the feeds and the box was still
+    sending 20 requests a night to a 404. Nothing is sent to reddit.com unless the env names it, and the official API is
+    not a drop-in (its terms and its own wind-down are a separate decision)."""
+    return tuple(x.strip().lower() for x in (os.environ.get("MANDEL_SOCIAL_SOURCES") or "").split(",") if x.strip())
+
+
 def reddit_feed(subreddit: str, sort: str, client: httpx.Client, throttle: Throttle, limit: int = 100, retries: int = 3) -> Optional[list[dict]]:
-    """One RSS listing. Returns None when Reddit refuses (429/403 after retries) so callers can tell 'refused' from 'empty'."""
+    """One RSS listing. Returns None when Reddit refuses (429/403 after retries) so callers can tell 'refused' from 'empty'.
+    Sends nothing and returns None unless social_sources() names 'reddit'."""
+    if "reddit" not in social_sources():
+        return None
     for attempt in range(retries + 1):
         throttle.wait()
         try:
@@ -314,7 +330,8 @@ def collect_social(store: ObservationStore, capture_day: Optional[str] = None, s
         # Reddit (unauthenticated RSS is rate limited: 3 s between feeds, backoff on 429; never store an empty refusal as data)
         reddit, refused = [], 0
         th_r = Throttle(3.0)
-        for sub in subreddits:
+        reddit_open = "reddit" in social_sources()
+        for sub in (subreddits if reddit_open else ()):
             for sort in ("new", "hot"):
                 got = reddit_feed(sub, sort, c, th_r)
                 if got is None:
@@ -329,6 +346,8 @@ def collect_social(store: ObservationStore, capture_day: Optional[str] = None, s
             e = store.write_bundle(f"social-reddit-{day}", (Observation("reddit", "post", p["id"], observed_at=p["published"] or cap, available_at=cap, value=p) for p in reddit_u),
                                    recipe=f"reddit RSS /r/<sub>/{{new,hot}}/.rss?limit=100 for {list(subreddits)}", tags=["social", "reddit", day], schema="value = {id, subreddit, title, author, published, link, flair, text}")
             summary["bundles"]["reddit"] = e.rows
+        elif not reddit_open:
+            summary["bundles"]["reddit"] = REDDIT_CLOSED
         else:
             summary["bundles"]["reddit"] = f"refused: {refused} feeds rate-limited (HTTP 429); no bundle written"
         summary["reddit_feeds_refused"] = refused
@@ -383,8 +402,15 @@ def collect_social(store: ObservationStore, capture_day: Optional[str] = None, s
     for m in st_u:
         known |= {str(s).replace(".X", "") for s in (m.get("symbols") or [])}
     rows = derive(reddit_u, st_u, known)
-    e = store.write_bundle(f"social-derived-{day}", (Observation("derived", "ticker-day", f"{r['source']}:{r['ticker']}:{r['day']}", observed_at=r["day"] + "T00:00:00+00:00", available_at=cap, value=r) for r in rows),
-                           recipe="mandel.data.social.derive(reddit, stocktwits) with the lexicon in social.py", tags=["social", "derived", day], schema="value = {source, ticker, day, mentions, unique_authors, mean_score, bullish, bearish}")
+    # With the Reddit source closed the derived rows are StockTwits alone. They go to their own family: written as
+    # 'social-derived-<day>' (as the box did on 2026-12-10 and 12-11), a harness registered on Reddit plus StockTwits
+    # would keep reading days that hold half its input and never say so.
+    family = "social-derived" if reddit_open else "stocktwits-derived"
+    e = store.write_bundle(f"{family}-{day}", (Observation("derived", "ticker-day", f"{r['source']}:{r['ticker']}:{r['day']}", observed_at=r["day"] + "T00:00:00+00:00", available_at=cap, value=r) for r in rows),
+                           recipe=("mandel.data.social.derive(reddit, stocktwits) with the lexicon in social.py" if reddit_open else
+                                   "mandel.data.social.derive([], stocktwits) with the lexicon in social.py; the Reddit source is closed, StockTwits rows only"),
+                           tags=["social", "derived", day], schema="value = {source, ticker, day, mentions, unique_authors, mean_score, bullish, bearish}")
+    summary["derived_family"] = family
     summary["bundles"]["derived"] = e.rows
     summary["top_tickers"] = [f"{r['source']}:{r['ticker']}={r['mentions']}" for r in rows[:12]]
     summary["wall_seconds"] = round(time.time() - t0, 1)

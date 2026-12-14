@@ -1252,7 +1252,13 @@ def test_a_long_leg_of_another_spread_does_not_make_a_rejected_spread_look_held(
     api = Api()
     W.phase_options(api, dry=False, now=dt.datetime(2026, 11, 13, 15, 27, tzinfo=W.ET))
     rows = [r for r in _rows(jw)[len(GLD_ROWS):] if r["underlying"] == "GLD"]
-    assert [r["kind"] for r in rows] == ["spread.unfilled", "spread.plan"] and rows[0]["state"] == GLD_335   # not a spread.check
+    # Not a spread.check for the rejected spread. And, since 2026-12-14, not a spread.plan either: the account holds the
+    # 340/335 legs with no state naming them, and a second GLD spread is never planned beside them. These shortened rows
+    # carry no order legs, so the journal cannot prove the legs ours: 'spread.orphan' (with the real rows it is
+    # 'spread.restored'; tests/test_mandel_orphan_spreads.py replays those).
+    assert [r["kind"] for r in rows] == ["spread.unfilled", "spread.orphan"] and rows[0]["state"] == GLD_335
+    assert not [o for o in api.sent if "GLD" in o["client_order_id"]]
+    assert "w-GLD-open-2026-11-12" not in api.lookups              # a POST the broker refused (422) needs no lookup
     assert (tmp_path / "spread-GLD-unfilled-2026-11-13.json").exists() and not (tmp_path / "spread-GLD.json").exists()
     # and the check rows the old code did write on 11-13 and 11-16 are not proof, before or after the expiry
     checks = [{"kind": "spread.check", "underlying": "GLD", "day": d, "state": GLD_335, "exit": None} for d in ("2026-11-13", "2026-11-16")]

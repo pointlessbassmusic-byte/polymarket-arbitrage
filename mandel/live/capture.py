@@ -2,7 +2,8 @@
 Linode data captures: Mandel's daily and weekly fetches, run where they can run every day, with the raw data kept there.
 =======================================================================================================================
 
-    python -m mandel.live.capture daily     # after the US close: CBOE chains + surfaces, Deribit books, histories, social
+    python -m mandel.live.capture daily     # after the US close: Deribit books, index and rate histories, social
+                                            # (Cboe delayed chains and Reddit RSS are closed sources: not requested)
     python -m mandel.live.capture weekly    # Sunday: the slower histories (Yahoo OHLC, factors, FOMC, Deribit, VX, AQR)
     python -m mandel.live.capture score     # forward-test statistics that need the raw chains (T-542's parity share)
     python -m mandel.live.capture status    # a data-free summary: newest day and count per bundle family
@@ -50,9 +51,25 @@ def run_steps(steps: list, log_name: str) -> list:
         tail = (p.stdout + p.stderr).strip().splitlines()[-3:]
         results.append({"step": " ".join(args)[:120], "rc": p.returncode, "seconds": round(time.time() - t0, 1), "tail": tail})
         print(f"{' '.join(args)}: rc {p.returncode} in {time.time() - t0:.0f}s")
+    row = {"ts": _now(), "steps": results}
+    if log_name == "daily.jsonl":
+        row["sources_closed"] = sources_closed()   # every step can end rc 0 with a source closed: the row says which, and why
     with open(OUT / log_name, "a") as f:
-        f.write(json.dumps({"ts": _now(), "steps": results}) + "\n")
+        f.write(json.dumps(row) + "\n")
     return results
+
+
+def sources_closed() -> dict:
+    """{source: reason} for the daily sources this box does not request, by design (mandel.data.options.chain_sources,
+    mandel.data.social.social_sources). Written into every daily run row and pushed with it."""
+    from mandel.data.options import CBOE_CHAINS_CLOSED, chain_sources
+    from mandel.data.social import REDDIT_CLOSED, social_sources
+    out = {}
+    if "cboe" not in chain_sources():
+        out["cboe-delayed-chains"] = CBOE_CHAINS_CLOSED
+    if "reddit" not in social_sources():
+        out["reddit-rss"] = REDDIT_CLOSED
+    return out
 
 
 def status() -> dict:

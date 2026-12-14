@@ -160,7 +160,8 @@ def reconcile_days(rows: list, now: datetime) -> int:
 PRINTS_FINAL_AFTER = (16, 15)                                                  # ET: before this, today's daily bar is not final
 ORDER_PHASES = ("open", "close", "options")
 # The journal rows that say a phase decided for a day: with one of these for (phase, today) no later run acts again.
-DECISION_KINDS = {"close": ("close.decision",), "open": ("open.decision",), "options": ("spread.plan", "spread.check")}
+DECISION_KINDS = {"close": ("close.decision",), "open": ("open.decision",),
+                  "options": ("spread.plan", "spread.check", "spread.orphan")}
 
 
 def _now() -> datetime:
@@ -605,19 +606,28 @@ def phase_options(api, dry: bool) -> None:
     _guard("options")
     if getattr(api, "live", False):
         sys.exit("options: the XSP spread sleeve is paper-only (T-560); the live arm is the calendar sleeve alone (T-744)")
-    from mandel.live.alpaca import spread_held, spread_order
+    from mandel.live.alpaca import account_positions, option_legs, spread_held, spread_order
     now = _now()
     today = now.date()
     session, close_t = _session_close(api, today)
     if not session or not _gate("options", False, now, close_t, dry):
         return
     st = json.loads(SPREAD_STATE.read_text()) if SPREAD_STATE.exists() else None
-    if st:
-        positions = api.positions()
-        if not spread_held(positions, st["short"]):
-            if not _unheld_spread(api, st, today, positions, dry):
-                return                       # its opening order is still working: nothing is planned beside it
-            st = None                        # fall through and plan again today
+    positions = account_positions(api)       # read with or without a state file; not a list of positions raises
+    if st and not spread_held(positions, st["short"]):
+        if not _unheld_spread(api, st, today, positions, dry):
+            return                           # its opening order is still working: nothing is planned beside it
+        st = None                            # set aside: look at the account before planning again today
+    if st is None:
+        # No live state names a spread. If the account holds option positions on XSP all the same (a state file lost or
+        # set aside wrongly; the widened sleeve's GLD spread sat unnamed this way from 2026-11-05), plan nothing beside
+        # them: 'spread.orphan', once a day, until a person settles it. Fail closed; nothing is rebuilt from here.
+        legs = option_legs(positions, "XSP")
+        if legs is None or legs:
+            _journal("spread.orphan", {"day": today, "legs": legs,
+                                       "reason": "option positions on XSP with no state file naming a spread: nothing is planned"
+                                       if legs else "an option position on XSP has a quantity that cannot be read: nothing is planned"}, dry)
+            return
     if st:                                   # manage the open spread
         exp = date.fromisoformat(st["expiry"])
         snaps = api.option_snapshots([st["short"], st["long"]])

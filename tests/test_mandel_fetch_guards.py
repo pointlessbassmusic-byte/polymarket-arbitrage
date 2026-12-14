@@ -115,6 +115,7 @@ def _chain_json(root="SPY"):
 
 
 def test_collect_options_daily_writes_no_empty_surface_when_every_chain_is_refused(tmp_path, monkeypatch):
+    monkeypatch.setenv("MANDEL_CHAIN_SOURCES", "cboe")          # the source as it was before it closed (2026-12-14)
     def net(request):
         if request.url.host == "cdn.cboe.com":             # the 307 to cdn-api.cboe.com the CDN answers since 2026
             return httpx.Response(307, headers={"location": str(request.url).replace("cdn.cboe.com", "cdn-api.cboe.com")})
@@ -134,6 +135,7 @@ def test_collect_options_daily_writes_no_empty_surface_when_every_chain_is_refus
 
 
 def test_collect_options_daily_still_writes_the_surface_when_a_chain_answers(tmp_path, monkeypatch):
+    monkeypatch.setenv("MANDEL_CHAIN_SOURCES", "cboe")          # the source as it was before it closed (2026-12-14)
     def net(request):
         if request.url.host.endswith("cboe.com"):
             return httpx.Response(200, json=_chain_json()) if request.url.path.endswith("/SPY.json") else CLOUDFLARE_403
@@ -167,3 +169,80 @@ def test_collect_options_history_keeps_stored_histories_when_a_source_is_down(tm
     fresh = Archive(root=a.root, ledger=a.ledger)
     assert {n: (fresh.get(n).rows, fresh.get(n).sha256) for n in names} == before
     assert out == {"VIX": options_mod.UNAVAILABLE, "DTB3": options_mod.UNAVAILABLE, "DVOL-BTC": options_mod.UNAVAILABLE}
+
+
+# ------------------------------------------------------------------------- sources that are closed, not refused --
+
+def test_no_request_reaches_cboes_delayed_quotes_or_reddit_unless_the_env_names_them(tmp_path, monkeypatch):
+    """2026-12-14. Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction;
+    Reddit retired its RSS feeds. Until this change the box still sent 14 and 20 requests a night to them."""
+    monkeypatch.delenv("MANDEL_CHAIN_SOURCES", raising=False)
+    monkeypatch.delenv("MANDEL_SOCIAL_SOURCES", raising=False)
+    hosts = []
+
+    def net(request):
+        hosts.append(request.url.host)
+        return httpx.Response(200, json=BOOK)
+
+    monkeypatch.setattr(options_mod, "_client", lambda: httpx.Client(transport=httpx.MockTransport(net), follow_redirects=True))
+    monkeypatch.setattr(options_mod, "Throttle", lambda s: Throttle(0))
+    assert options_mod.chain_sources() == () and social.social_sources() == ()
+    a = _arch(tmp_path)
+    out = options_mod.collect_options_daily(ObservationStore(a), capture_day="2026-12-14", symbols=["SPY", "_SPX"], currencies=["BTC"])
+    assert out["chains"] == {"SPY": "closed", "_SPX": "closed"} and out["chain_source"] == options_mod.CBOE_CHAINS_CLOSED
+    assert "no surface bundle" in out["surface_rows"] and out["deribit"]["BTC"] == 1      # the rest of the step still runs
+    assert hosts and not [h for h in hosts if "cboe" in h]
+    names = {e.name for e in Archive(root=a.root, ledger=a.ledger).entries()}
+    assert not [n for n in names if n.startswith(("options-chain-", "options-surface-"))]
+    with httpx.Client(transport=httpx.MockTransport(net)) as c:
+        n = len(hosts)
+        assert options_mod.cboe_chain("SPY", c, Throttle(0)) is None                      # the one door to the endpoint, shut
+        assert social.reddit_feed("wallstreetbets", "new", c, Throttle(0)) is None
+        assert len(hosts) == n
+    monkeypatch.setenv("MANDEL_CHAIN_SOURCES", " CBOE , alpaca")
+    monkeypatch.setenv("MANDEL_SOCIAL_SOURCES", "reddit")
+    assert options_mod.chain_sources() == ("cboe", "alpaca") and social.social_sources() == ("reddit",)
+
+
+def test_the_daily_run_row_names_the_closed_sources(tmp_path, monkeypatch):
+    from mandel.live import capture as C
+    monkeypatch.delenv("MANDEL_CHAIN_SOURCES", raising=False)
+    monkeypatch.delenv("MANDEL_SOCIAL_SOURCES", raising=False)
+    monkeypatch.setattr(C, "OUT", tmp_path)
+    C.run_steps([["-c", "print('ok')"]], "daily.jsonl")
+    C.run_steps([["-c", "print('ok')"]], "weekly.jsonl")
+    import json as _json
+    daily = _json.loads((tmp_path / "daily.jsonl").read_text())
+    assert set(daily["sources_closed"]) == {"cboe-delayed-chains", "reddit-rss"} and daily["steps"][0]["rc"] == 0
+    assert "403" in daily["sources_closed"]["cboe-delayed-chains"] and "retired" in daily["sources_closed"]["reddit-rss"]
+    assert "sources_closed" not in _json.loads((tmp_path / "weekly.jsonl").read_text())
+    monkeypatch.setenv("MANDEL_CHAIN_SOURCES", "cboe")
+    assert set(C.sources_closed()) == {"reddit-rss"}
+
+
+def test_social_capture_with_reddit_closed_sends_it_nothing_and_files_stocktwits_rows_under_their_own_name(tmp_path, monkeypatch):
+    monkeypatch.delenv("MANDEL_SOCIAL_SOURCES", raising=False)
+    monkeypatch.delenv("X_BEARER_TOKEN", raising=False)
+    hosts = []
+    msg = {"id": 1, "created_at": "2026-12-14T15:00:00Z", "body": "$SPY calls", "user": {"username": "u", "followers": 1},
+           "symbols": [{"symbol": "SPY"}], "entities": {"sentiment": {"basic": "Bullish"}}, "likes": {"total": 0}}
+
+    def net(request):
+        hosts.append(request.url.host)
+        if request.url.host == "api.stocktwits.com":
+            return httpx.Response(200, json={"messages": [msg]})
+        return httpx.Response(404, json={})
+
+    real = httpx.Client
+    monkeypatch.setattr(social.httpx, "Client", lambda *a, **k: real(transport=httpx.MockTransport(net)))
+    monkeypatch.setattr(social, "Throttle", lambda s: Throttle(0))
+    a = _arch(tmp_path)
+    out = social.collect_social(ObservationStore(a), capture_day="2026-12-14", watchlist=["SPY"], crypto_st=[], yahoo=[])
+    assert not [h for h in hosts if "reddit" in h] and "api.stocktwits.com" in hosts
+    assert out["bundles"]["reddit"] == social.REDDIT_CLOSED and out["reddit_feeds_refused"] == 0
+    assert out["derived_family"] == "stocktwits-derived"
+    names = {e.name for e in Archive(root=a.root, ledger=a.ledger).entries()}
+    assert "stocktwits-derived-2026-12-14" in names and "social-stocktwits-2026-12-14" in names
+    assert not [n for n in names if n.startswith(("social-derived-", "social-reddit-"))]
+    rows = [r["value"] for r in a.load("stocktwits-derived-2026-12-14")]
+    assert rows and {r["source"] for r in rows} == {"stocktwits"}
