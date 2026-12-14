@@ -47,7 +47,7 @@ python3 -m venv "$DIR/.venv"
 # fire the close-side phases at 12:xx as well as 15:xx, and a runner without phase_window would trade at midday.
 if ! (cd "$DIR" && "$DIR/.venv/bin/python" -c "import mandel.live.runner as r, mandel.live.wide; assert hasattr(r, 'phase_window'), 'this commit has no close-derived windows'" \
       && [ -f deploy/seed_state.sh ] \
-      && "$DIR/.venv/bin/python" -m pytest -q tests/test_mandel_live.py tests/test_mandel_live_calendar.py tests/test_mandel_tracker_outage.py); then
+      && "$DIR/.venv/bin/python" -m pytest -q tests/test_mandel_live.py tests/test_mandel_live_calendar.py tests/test_mandel_tracker_outage.py tests/test_mandel_orphan_spreads.py); then
   echo "   $COMMIT cannot run under these timers (import, tests, or it predates the calendar windows and deploy/seed_state.sh):"
   echo "   restoring the previous checkout $(git -C "$DIR" rev-parse --short "$OLD"); no key, state, unit or timer was touched"
   git -C "$DIR" checkout -q --detach "$OLD"; exit 1

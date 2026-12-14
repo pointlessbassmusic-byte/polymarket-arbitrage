@@ -43,7 +43,8 @@ COMMIT=$(git -C "$DIR" rev-parse --short HEAD); echo "   pinned at $COMMIT"
 $SUDO apt-get install -y -o DPkg::Lock::Timeout=600 python3-venv >/dev/null </dev/null
 python3 -m venv "$DIR/.venv"
 "$DIR/.venv/bin/pip" install -q "httpx>=0.25" numpy tzdata pytest
-"$DIR/.venv/bin/python" -m pytest -q "$DIR/tests/test_mandel_wide_shadow_capture.py" "$DIR/tests/test_mandel_batch8_markov.py"
+"$DIR/.venv/bin/python" -m pytest -q "$DIR/tests/test_mandel_wide_shadow_capture.py" "$DIR/tests/test_mandel_batch8_markov.py" \
+  "$DIR/tests/test_mandel_orphan_spreads.py" "$DIR/tests/test_mandel_fetch_guards.py"   # the replay on the real journal; the closed sources
 (cd "$DIR" && "$DIR/.venv/bin/python" -m mandel --help > /dev/null)   # the CLI must import in THIS venv (2026-10-21..23: pandas/scipy on the import path killed every nightly capture)
 
 echo "== 2. data directories in $DATA (records restored from branch capture/status where this box lacks them)"
