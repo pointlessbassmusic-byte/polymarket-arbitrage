@@ -1,0 +1,858 @@
+{
+ "G1": {
+  "mean": {
+   "risk_parity": 2.278335765264762,
+   "equal": 4.6194768816736635,
+   "v22": 2.8929220355540832
+  },
+  "sharpe": {
+   "risk_parity": 1.3054537837437354,
+   "equal": 0.8963190104633202,
+   "v22": 1.014436192125968
+  },
+  "worst": {
+   "risk_parity": -1.2623289951588323,
+   "equal": -7.096656733111084
+  },
+  "verdict": "REJECT",
+  "years": [
+   {
+    "year": 2008,
+    "rp": 0.045140134876231364,
+    "equal": -3.30632326494205,
+    "shares": {
+     "overnight QQQ": 0.083,
+     "overnight IWM": 0.077,
+     "pre-holiday IWM": 0.273,
+     "turn of month SPY": 0.079,
+     "IEF month end": 0.489
+    }
+   },
+   {
+    "year": 2009,
+    "rp": 3.4267158069303543,
+    "equal": 5.979903128450682,
+    "shares": {
+     "overnight QQQ": 0.071,
+     "overnight IWM": 0.062,
+     "pre-holiday IWM": 0.212,
+     "turn of month SPY": 0.063,
+     "IEF month end": 0.592
+    }
+   },
+   {
+    "year": 2010,
+    "rp": 5.045758009983087,
+    "equal": 8.272343087552978,
+    "shares": {
+     "overnight QQQ": 0.075,
+     "overnight IWM": 0.063,
+     "pre-holiday IWM": 0.184,
+     "turn of month SPY": 0.066,
+     "IEF month end": 0.612
+    }
+   },
+   {
+    "year": 2011,
+    "rp": 1.2807342534572528,
+    "equal": 2.2621270427150595,
+    "shares": {
+     "overnight QQQ": 0.072,
+     "overnight IWM": 0.06,
+     "pre-holiday IWM": 0.177,
+     "turn of month SPY": 0.065,
+     "IEF month end": 0.626
+    }
+   },
+   {
+    "year": 2012,
+    "rp": 2.2479796837455326,
+    "equal": 5.5231815970608364,
+    "shares": {
+     "overnight QQQ": 0.079,
+     "overnight IWM": 0.062,
+     "pre-holiday IWM": 0.173,
+     "turn of month SPY": 0.079,
+     "IEF month end": 0.607
+    }
+   },
+   {
+    "year": 2013,
+    "rp": 1.841593533352371,
+    "equal": 6.53013186919949,
+    "shares": {
+     "overnight QQQ": 0.078,
+     "overnight IWM": 0.063,
+     "pre-holiday IWM": 0.212,
+     "turn of month SPY": 0.087,
+     "IEF month end": 0.561
+    }
+   },
+   {
+    "year": 2014,
+    "rp": 2.097689121529084,
+    "equal": 3.7901120841809357,
+    "shares": {
+     "overnight QQQ": 0.081,
+     "overnight IWM": 0.065,
+     "pre-holiday IWM": 0.225,
+     "turn of month SPY": 0.091,
+     "IEF month end": 0.538
+    }
+   },
+   {
+    "year": 2015,
+    "rp": 1.144682447308761,
+    "equal": 0.6774916017394386,
+    "shares": {
+     "overnight QQQ": 0.066,
+     "overnight IWM": 0.06,
+     "pre-holiday IWM": 0.25,
+     "turn of month SPY": 0.079,
+     "IEF month end": 0.545
+    }
+   },
+   {
+    "year": 2016,
+    "rp": 1.1508962973596082,
+    "equal": -0.04065025782353485,
+    "shares": {
+     "overnight QQQ": 0.052,
+     "overnight IWM": 0.06,
+     "pre-holiday IWM": 0.247,
+     "turn of month SPY": 0.068,
+     "IEF month end": 0.575
+    }
+   },
+   {
+    "year": 2017,
+    "rp": 1.8419854585560356,
+    "equal": 6.181647780666503,
+    "shares": {
+     "overnight QQQ": 0.053,
+     "overnight IWM": 0.061,
+     "pre-holiday IWM": 0.232,
+     "turn of month SPY": 0.073,
+     "IEF month end": 0.58
+    }
+   },
+   {
+    "year": 2018,
+    "rp": 1.616325538541083,
+    "equal": 4.695524985380747,
+    "shares": {
+     "overnight QQQ": 0.056,
+     "overnight IWM": 0.064,
+     "pre-holiday IWM": 0.224,
+     "turn of month SPY": 0.079,
+     "IEF month end": 0.577
+    }
+   },
+   {
+    "year": 2019,
+    "rp": 3.3691205600373864,
+    "equal": 7.009459992596195,
+    "shares": {
+     "overnight QQQ": 0.056,
+     "overnight IWM": 0.066,
+     "pre-holiday IWM": 0.147,
+     "turn of month SPY": 0.068,
+     "IEF month end": 0.663
+    }
+   },
+   {
+    "year": 2020,
+    "rp": 6.479344495852889,
+    "equal": 16.922899348971846,
+    "shares": {
+     "overnight QQQ": 0.056,
+     "overnight IWM": 0.072,
+     "pre-holiday IWM": 0.155,
+     "turn of month SPY": 0.065,
+     "IEF month end": 0.652
+    }
+   },
+   {
+    "year": 2021,
+    "rp": 2.3050833493347875,
+    "equal": 7.486474433403623,
+    "shares": {
+     "overnight QQQ": 0.044,
+     "overnight IWM": 0.04,
+     "pre-holiday IWM": 0.17,
+     "turn of month SPY": 0.06,
+     "IEF month end": 0.686
+    }
+   },
+   {
+    "year": 2022,
+    "rp": -1.2623289951588323,
+    "equal": -7.096656733111084,
+    "shares": {
+     "overnight QQQ": 0.046,
+     "overnight IWM": 0.04,
+     "pre-holiday IWM": 0.223,
+     "turn of month SPY": 0.065,
+     "IEF month end": 0.626
+    }
+   },
+   {
+    "year": 2023,
+    "rp": 3.203296724953108,
+    "equal": 6.016050604553789,
+    "shares": {
+     "overnight QQQ": 0.051,
+     "overnight IWM": 0.047,
+     "pre-holiday IWM": 0.253,
+     "turn of month SPY": 0.071,
+     "IEF month end": 0.578
+    }
+   },
+   {
+    "year": 2024,
+    "rp": 3.290949230851316,
+    "equal": 8.776619784170222,
+    "shares": {
+     "overnight QQQ": 0.063,
+     "overnight IWM": 0.065,
+     "pre-holiday IWM": 0.282,
+     "turn of month SPY": 0.078,
+     "IEF month end": 0.512
+    }
+   },
+   {
+    "year": 2025,
+    "rp": 1.8850781232556564,
+    "equal": 3.470246785360258,
+    "shares": {
+     "overnight QQQ": 0.063,
+     "overnight IWM": 0.062,
+     "pre-holiday IWM": 0.303,
+     "turn of month SPY": 0.082,
+     "IEF month end": 0.49
+    }
+   }
+  ]
+ },
+ "G2": {
+  "n": 39,
+  "sum_difference_sd_units": -1273.6181787437845,
+  "p5": -1608.789598749063,
+  "stopped": 31,
+  "verdict": "REJECT",
+  "instances": [
+   {
+    "name": "overnight SPY",
+    "family": "calendar",
+    "n3": 2822,
+    "stopped_at": 30,
+    "always_on": 74.87079073289782,
+    "with_stop": -12.881155996084795
+   },
+   {
+    "name": "turn of month SPY",
+    "family": "calendar",
+    "n3": 942,
+    "stopped_at": 387,
+    "always_on": 74.08290422326937,
+    "with_stop": 25.7451443263193
+   },
+   {
+    "name": "overnight QQQ",
+    "family": "calendar",
+    "n3": 2309,
+    "stopped_at": 452,
+    "always_on": 88.53451430540989,
+    "with_stop": 14.534783987196679
+   },
+   {
+    "name": "overnight IWM",
+    "family": "calendar",
+    "n3": 2205,
+    "stopped_at": 549,
+    "always_on": 135.29041547710654,
+    "with_stop": 16.547817792327294
+   },
+   {
+    "name": "turn of month IWM",
+    "family": "calendar",
+    "n3": 739,
+    "stopped_at": 185,
+    "always_on": 31.124320954294983,
+    "with_stop": 3.75333533949975
+   },
+   {
+    "name": "overnight IJR",
+    "family": "calendar",
+    "n3": 2205,
+    "stopped_at": 549,
+    "always_on": 92.29502386025985,
+    "with_stop": 18.02388774162589
+   },
+   {
+    "name": "turn of month IJR",
+    "family": "calendar",
+    "n3": 739,
+    "stopped_at": 185,
+    "always_on": 37.23934506824203,
+    "with_stop": 4.034176028211386
+   },
+   {
+    "name": "turn of month IVV",
+    "family": "calendar",
+    "n3": 739,
+    "stopped_at": 184,
+    "always_on": 57.82774689970108,
+    "with_stop": 8.813164061817314
+   },
+   {
+    "name": "overnight IWD",
+    "family": "calendar",
+    "n3": 2205,
+    "stopped_at": 549,
+    "always_on": 79.71596396563106,
+    "with_stop": 23.467792702322853
+   },
+   {
+    "name": "turn of month IWD",
+    "family": "calendar",
+    "n3": 739,
+    "stopped_at": 184,
+    "always_on": 47.76028743137671,
+    "with_stop": 3.754133203380331
+   },
+   {
+    "name": "turn of month IWF",
+    "family": "calendar",
+    "n3": 739,
+    "stopped_at": null,
+    "always_on": 62.26357133183578,
+    "with_stop": 62.26357133183578
+   },
+   {
+    "name": "turn of month EFA",
+    "family": "calendar",
+    "n3": 704,
+    "stopped_at": null,
+    "always_on": 27.227763355377153,
+    "with_stop": 27.227763355377153
+   },
+   {
+    "name": "overnight VNQ",
+    "family": "calendar",
+    "n3": 1843,
+    "stopped_at": 193,
+    "always_on": 55.545869094522395,
+    "with_stop": 3.8778512359871096
+   },
+   {
+    "name": "turn of month VNQ",
+    "family": "calendar",
+    "n3": 616,
+    "stopped_at": null,
+    "always_on": 26.862200769896663,
+    "with_stop": 26.862200769896663
+   },
+   {
+    "name": "overnight XLB",
+    "family": "calendar",
+    "n3": 2326,
+    "stopped_at": 469,
+    "always_on": 29.929549305253246,
+    "with_stop": 8.095941235471578
+   },
+   {
+    "name": "turn of month XLB",
+    "family": "calendar",
+    "n3": 779,
+    "stopped_at": 225,
+    "always_on": 41.531861727716844,
+    "with_stop": 4.501250210115247
+   },
+   {
+    "name": "turn of month XLE",
+    "family": "calendar",
+    "n3": 779,
+    "stopped_at": 224,
+    "always_on": 36.13429044420801,
+    "with_stop": -3.6224013887263156
+   },
+   {
+    "name": "pre-holiday XLE",
+    "family": "calendar",
+    "n3": 89,
+    "stopped_at": null,
+    "always_on": 7.135795206227615,
+    "with_stop": 7.135795206227615
+   },
+   {
+    "name": "turn of month XLF",
+    "family": "calendar",
+    "n3": 779,
+    "stopped_at": null,
+    "always_on": 32.308926857068606,
+    "with_stop": 32.308926857068606
+   },
+   {
+    "name": "overnight XLI",
+    "family": "calendar",
+    "n3": 2326,
+    "stopped_at": 469,
+    "always_on": 82.85342570850226,
+    "with_stop": 7.542034409023488
+   },
+   {
+    "name": "turn of month XLI",
+    "family": "calendar",
+    "n3": 779,
+    "stopped_at": 224,
+    "always_on": 50.964120823360346,
+    "with_stop": 9.450651779962975
+   },
+   {
+    "name": "pre-holiday XLI",
+    "family": "calendar",
+    "n3": 89,
+    "stopped_at": 13,
+    "always_on": 12.191121580054276,
+    "with_stop": -3.5958144609126896
+   },
+   {
+    "name": "overnight XLK",
+    "family": "calendar",
+    "n3": 2326,
+    "stopped_at": 469,
+    "always_on": 82.54437543822449,
+    "with_stop": 9.751938532439604
+   },
+   {
+    "name": "turn of month XLK",
+    "family": "calendar",
+    "n3": 779,
+    "stopped_at": 604,
+    "always_on": 56.86652790051407,
+    "with_stop": 41.19617438056282
+   },
+   {
+    "name": "turn of month XLP",
+    "family": "calendar",
+    "n3": 779,
+    "stopped_at": 53,
+    "always_on": 26.96471097924162,
+    "with_stop": -6.1250397451241545
+   },
+   {
+    "name": "overnight XLU",
+    "family": "calendar",
+    "n3": 2326,
+    "stopped_at": 675,
+    "always_on": 58.424079923463005,
+    "with_stop": -18.985969825497676
+   },
+   {
+    "name": "turn of month XLU",
+    "family": "calendar",
+    "n3": 779,
+    "stopped_at": 224,
+    "always_on": 25.96611658106552,
+    "with_stop": 2.697270031278
+   },
+   {
+    "name": "overnight XLV",
+    "family": "calendar",
+    "n3": 2326,
+    "stopped_at": 670,
+    "always_on": -3.5673541609208574,
+    "with_stop": 11.083588698825466
+   },
+   {
+    "name": "turn of month XLV",
+    "family": "calendar",
+    "n3": 779,
+    "stopped_at": 53,
+    "always_on": 53.103133906898016,
+    "with_stop": -3.8985730219389865
+   },
+   {
+    "name": "turn of month XLY",
+    "family": "calendar",
+    "n3": 779,
+    "stopped_at": 407,
+    "always_on": 44.27700337624922,
+    "with_stop": 23.63684822626586
+   },
+   {
+    "name": "pre-holiday XLY",
+    "family": "calendar",
+    "n3": 89,
+    "stopped_at": null,
+    "always_on": 12.162541765965006,
+    "with_stop": 12.162541765965006
+   },
+   {
+    "name": "month end IEF",
+    "family": "calendar",
+    "n3": 97,
+    "stopped_at": null,
+    "always_on": 20.811829389271928,
+    "with_stop": 20.811829389271928
+   },
+   {
+    "name": "month end TLT",
+    "family": "calendar",
+    "n3": 97,
+    "stopped_at": 48,
+    "always_on": 5.369844004269342,
+    "with_stop": 5.887597997067447
+   },
+   {
+    "name": "month end AGG",
+    "family": "calendar",
+    "n3": 92,
+    "stopped_at": 39,
+    "always_on": 15.921705189038825,
+    "with_stop": 8.110996742633208
+   },
+   {
+    "name": "month end MBB",
+    "family": "calendar",
+    "n3": 79,
+    "stopped_at": 26,
+    "always_on": 15.786774394685624,
+    "with_stop": 6.394324885633644
+   },
+   {
+    "name": "VIX/SPY",
+    "family": "variance_premium",
+    "n3": 135,
+    "stopped_at": 56,
+    "always_on": 18.0300392303177,
+    "with_stop": -4.476574349871495
+   },
+   {
+    "name": "GVZ/GLD",
+    "family": "variance_premium",
+    "n3": 68,
+    "stopped_at": 59,
+    "always_on": 10.582176905326817,
+    "with_stop": 4.983131709387238
+   },
+   {
+    "name": "VXTLT/TLT",
+    "family": "variance_premium",
+    "n3": 91,
+    "stopped_at": 11,
+    "always_on": 38.353359888049944,
+    "with_stop": -9.402440054752537
+   },
+   {
+    "name": "dvol/BTC-USD",
+    "family": "variance_premium",
+    "n3": 23,
+    "stopped_at": null,
+    "always_on": 1.5279409248393143,
+    "with_stop": 1.5279409248393143
+   }
+  ]
+ },
+ "G3": {
+  "entries": 194,
+  "first": "2009-09-18",
+  "mean_top3_minus_all": 0.07645678314274096,
+  "t": 1.6944242898044615,
+  "verdict": "FORWARD",
+  "note": "entries overlap in information only through the trailing window; outcomes are non-overlapping 21-session windows"
+ },
+ "G4": {
+  "mean_bp_per_night": {
+   "top5": 1.9819145271790954,
+   "fixed": 2.6080894586550842,
+   "all": 1.645159709953807
+  },
+  "t_vs_fixed": -1.2900369876319555,
+  "t_vs_all": 1.4344434726983153,
+  "verdict": "REJECT",
+  "years": [
+   {
+    "year": 2006,
+    "top5": 2.38224392106235,
+    "fixed": 0.8190044176986332,
+    "all": 2.0103711599740106,
+    "picked": [
+     "XLU",
+     "IJR",
+     "XLE",
+     "IWF",
+     "XLI"
+    ]
+   },
+   {
+    "year": 2007,
+    "top5": 5.10101904193917,
+    "fixed": 5.2158763677860795,
+    "all": 4.660230826756493,
+    "picked": [
+     "VNQ",
+     "XLU",
+     "IJR",
+     "IWF",
+     "XLE"
+    ]
+   },
+   {
+    "year": 2008,
+    "top5": -2.3180629258843033,
+    "fixed": -7.844910130785499,
+    "all": -4.265287522926849,
+    "picked": [
+     "XLU",
+     "VNQ",
+     "IWF",
+     "IWD",
+     "IJR"
+    ]
+   },
+   {
+    "year": 2009,
+    "top5": 3.168060132256108,
+    "fixed": 3.5304208351867707,
+    "all": 5.429557288134199,
+    "picked": [
+     "VNQ",
+     "XLU",
+     "XLV",
+     "IWF",
+     "XLP"
+    ]
+   },
+   {
+    "year": 2010,
+    "top5": 2.2671185141968277,
+    "fixed": 4.8198590509341575,
+    "all": 2.2436442819447198,
+    "picked": [
+     "VNQ",
+     "XLU",
+     "XLP",
+     "XLB",
+     "XLV"
+    ]
+   },
+   {
+    "year": 2011,
+    "top5": 2.2545595910371494,
+    "fixed": -0.2294236648266394,
+    "all": 0.7398080935280145,
+    "picked": [
+     "VNQ",
+     "XLB",
+     "XLU",
+     "XLI",
+     "XLP"
+    ]
+   },
+   {
+    "year": 2012,
+    "top5": 0.7116352225807969,
+    "fixed": 2.8945201177585322,
+    "all": 0.9100209289702578,
+    "picked": [
+     "XLU",
+     "VNQ",
+     "XLB",
+     "XLI",
+     "XLY"
+    ]
+   },
+   {
+    "year": 2013,
+    "top5": 3.6536464890968703,
+    "fixed": 5.242732458129043,
+    "all": 4.16223815311861,
+    "picked": [
+     "VNQ",
+     "XLU",
+     "XLY",
+     "XLP",
+     "XLI"
+    ]
+   },
+   {
+    "year": 2014,
+    "top5": 2.8812022793572116,
+    "fixed": 2.8687573708162213,
+    "all": 2.051201426142009,
+    "picked": [
+     "XLI",
+     "XLK",
+     "XLB",
+     "VNQ",
+     "XLU"
+    ]
+   },
+   {
+    "year": 2015,
+    "top5": -0.07899814213915266,
+    "fixed": 0.02935256596645419,
+    "all": -1.0572809006821826,
+    "picked": [
+     "VNQ",
+     "QQQ",
+     "XLV",
+     "XLI",
+     "XLK"
+    ]
+   },
+   {
+    "year": 2016,
+    "top5": -3.4253838017228704,
+    "fixed": -1.6829118130538245,
+    "all": -3.417672831572307,
+    "picked": [
+     "XLV",
+     "VNQ",
+     "XLK",
+     "QQQ",
+     "XLY"
+    ]
+   },
+   {
+    "year": 2017,
+    "top5": 2.91723948270615,
+    "fixed": 4.664247758193676,
+    "all": 2.7625864378869096,
+    "picked": [
+     "VNQ",
+     "XLV",
+     "QQQ",
+     "XLK",
+     "IJR"
+    ]
+   },
+   {
+    "year": 2018,
+    "top5": 2.9297527961478,
+    "fixed": 3.428313429855648,
+    "all": 2.2642478587162223,
+    "picked": [
+     "IJR",
+     "QQQ",
+     "XLV",
+     "XLK",
+     "XLF"
+    ]
+   },
+   {
+    "year": 2019,
+    "top5": 2.916648118216218,
+    "fixed": 4.408370242589312,
+    "all": 2.9696423164154377,
+    "picked": [
+     "QQQ",
+     "IJR",
+     "XLK",
+     "XLY",
+     "XLF"
+    ]
+   },
+   {
+    "year": 2020,
+    "top5": 6.994818904656083,
+    "fixed": 10.684694396993761,
+    "all": 5.591283258481353,
+    "picked": [
+     "IJR",
+     "QQQ",
+     "IWF",
+     "XLY",
+     "XLK"
+    ]
+   },
+   {
+    "year": 2021,
+    "top5": 7.528203890595724,
+    "fixed": 7.374362912241877,
+    "all": 5.820186507805679,
+    "picked": [
+     "IWM",
+     "QQQ",
+     "IJR",
+     "XLY",
+     "IWF"
+    ]
+   },
+   {
+    "year": 2022,
+    "top5": -7.134620501234586,
+    "fixed": -7.92258350437148,
+    "all": -5.4848173398202205,
+    "picked": [
+     "IWM",
+     "IJR",
+     "XLY",
+     "QQQ",
+     "IWD"
+    ]
+   },
+   {
+    "year": 2023,
+    "top5": 0.9697759061820801,
+    "fixed": 2.4026946567889347,
+    "all": -0.3137917154602363,
+    "picked": [
+     "IWM",
+     "XLE",
+     "IJR",
+     "IWD",
+     "VNQ"
+    ]
+   },
+   {
+    "year": 2024,
+    "top5": 5.111026782653591,
+    "fixed": 9.30075440051594,
+    "all": 5.02523144869474,
+    "picked": [
+     "IWM",
+     "XLE",
+     "IJR",
+     "VNQ",
+     "IWD"
+    ]
+   },
+   {
+    "year": 2025,
+    "top5": 0.8084048418786919,
+    "fixed": 2.1576573046840823,
+    "all": 0.8017945229692885,
+    "picked": [
+     "IWM",
+     "XLE",
+     "IJR",
+     "QQQ",
+     "XLI"
+    ]
+   }
+  ]
+ },
+ "G5": {
+  "wide": {
+   "n": 29,
+   "losses": 10
+  },
+  "narrow": {
+   "n": 32,
+   "losses": 3
+  },
+  "fisher_p": 0.01800695047574625,
+  "verdict": "PASS"
+ },
+ "G6": {
+  "n": 62,
+  "losses": 1,
+  "mean_r": 0.002172504719798416,
+  "note": "exploratory and tainted: the idea came from N3; the forward version is the test"
+ },
+ "scored_at": "2026-12-15T10:54:49.792358+00:00",
+ "preregistration": "experimental/web2/PREREGISTRATION_P6.md @ 722f33b"
+}

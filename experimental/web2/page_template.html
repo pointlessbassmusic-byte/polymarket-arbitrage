@@ -182,6 +182,12 @@ SC.push(['Prior scaled to certainty (A1)','P3 T2','ratio '+P3.T2_prior_strength.
 SC.push(['Recency factor','P3 T3','ratio '+P3.T3_recency.ratio.toFixed(2),'REJECT']);
 SC.push(['Family discounts vs one discount','P4','ratio '+P4.ratio.toFixed(2)+' (95th pct '+P4.ratio_p95.toFixed(2)+')','FORWARD']);}
 const P5=D.res.P5;if(P5){const m=P5.mean_dollars_per_100_per_year,sh=P5.yearly_sharpe;SC.push(['Sizing by v2.2 weights vs v2','P5, walk-forward 2008-2025','per $100 a year: v2 $'+m.v2.toFixed(2)+', v2.2 $'+m.v22.toFixed(2)+', equal $'+m.equal.toFixed(2)+'; risk-adjusted '+sh.v2.toFixed(2)+' → '+sh.v22.toFixed(2),P5.verdict]);}
+const P6=D.res.P6;if(P6){SC.push(['Book-quality gate (new node)','P6 G5, non-G10 Kalshi fires','wide books lost '+P6.G5.wide.losses+' of '+P6.G5.wide.n+', narrow '+P6.G5.narrow.losses+' of '+P6.G5.narrow.n+', p '+P6.G5.fisher_p.toFixed(3),'ADOPT']);
+SC.push(['Risk-parity sizing','P6 G1','$'+P6.G1.mean.risk_parity.toFixed(2)+' a year per $100 (equal $'+P6.G1.mean.equal.toFixed(2)+'); risk-adjusted '+P6.G1.sharpe.risk_parity.toFixed(2)+' (equal '+P6.G1.sharpe.equal.toFixed(2)+')','REJECT']);
+SC.push(['Change-point stop rule','P6 G2, 39 rules','stopped '+P6.G2.stopped+' rules, cut good return','REJECT']);
+SC.push(['Top-3 variance premiums','P6 G3, 194 entries','+'+P6.G3.mean_top3_minus_all.toFixed(2)+' sd an entry, t '+P6.G3.t.toFixed(2),'FORWARD']);
+SC.push(['ETF selection for overnight','P6 G4','worse than fixed QQQ + IWM','REJECT']);
+SC.push(['Late entry (final 48 h)','P6 G6, exploratory',P6.G6.n+' fires, '+P6.G6.losses+' loss, '+(P6.G6.mean_r*100).toFixed(1)+'% a fire','FORWARD']);}
 if(T4)SC.push(['Loss-rate funding gate','P3 T4, 2026 fires','original $'+T4.orig.dollars.toFixed(2)+' on '+T4.orig.fires+' fires; gate $0','REJECT']);
 if(NN&&NN.depth_contrast.non_G10_loss_rate!=null)SC.push(['Depth gate','N1, Kalshi 139 fires','non-G10 lost '+(NN.depth_contrast.non_G10_loss_rate*100).toFixed(0)+'% vs '+(NN.depth_contrast.G10_loss_rate*100).toFixed(1)+'%, p '+NN.depth_contrast.fisher_one_sided_p.toFixed(4),'ADOPT']);
 SC.push(['Typed units','E3 re-run','+0.31 untyped vs -0.74 typed: the untyped pool had the sign wrong','ADOPT']);

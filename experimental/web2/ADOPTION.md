@@ -66,3 +66,14 @@ bad-year losses 3 to 5 times smaller, return per unit of risk doubled, because i
 split earned the most. Recommendation: do not size by link weight yet; size equal across the adopted rules, or by v2.2
 weights where drawdown matters more than return. The $100 here is idle on most days (each rule trades only on its own
 days); the paper sleeves reuse cash across rules, so these figures understate dollars per $100 of a real sleeve.
+
+## New links and modeling methods (P6, commit 722f33b)
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| Book-quality gate on prediction-market fires (new node) | non-G10 Kalshi fires with a wide book (ask - bid >= 0.05 or no bid) lost 10 of 29, narrow books 3 of 32; Fisher p 0.018. The idea came from G10 losses; non-G10 fires had not been inspected | **ADOPT**: a reference-price fire counts only with a two-sided book under 5 cents wide |
+| Risk-parity sizing of the calendar rules | yearly mean / sd 1.31 (equal 0.90, v2.2 1.01), worst year -$1.26, but $2.28 a year per $100 against equal's $4.62 (bar: at least 80%) | REJECT on the bar; the best choice where drawdown matters more than return |
+| Change-point (CUSUM) stop rule | stopped 31 of 39 rules and cut far more good return than bad | REJECT |
+| Hold only the 3 richest variance premiums | +0.08 sd an entry over all six, t 1.69, 194 entries | FORWARD |
+| Pick ETFs for the overnight rule by their past | worse than fixed QQQ + IWM | REJECT |
+| Enter central-bank buckets only in the final 48 h | 62 fires, 1 loss, +0.2% a fire (exploratory, the idea came from N3) | FORWARD: recorder column `late_rule_fire` |

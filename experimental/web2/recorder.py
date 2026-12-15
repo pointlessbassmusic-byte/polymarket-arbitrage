@@ -154,7 +154,12 @@ def run():
         edge = f - cost
         lr = json.load(open(os.path.join(HERE, "results", "P2_LR1_partial.json")))["polymarket_g10_backtest"]
         new_fire = bool(old_fire and lr["verdict"] == "PASS")
-        rows.append({"kind": "forecast", "ts": now.isoformat(), "bank": k["bank"], "group": group, "event": k["event"], "ticker": k["ticker"],
+        spread = (k["ask"] - k["bid"]) if (k["ask"] is not None and k["bid"] is not None) else None
+        book_ok = spread is not None and spread < 0.05                       # G5 book-quality gate (P6, PASS)
+        mid = (k["ask"] + k["bid"]) / 2 if spread is not None else None
+        hrs = (D - now).total_seconds() / 3600
+        late_fire = bool(group != "non-G10" and hrs <= 48 and mid is not None and mid >= 0.90 and book_ok)   # G6 forward version
+        rows.append({"kind": "forecast", "book_spread": spread, "book_ok": book_ok, "late_rule_fire": late_fire, "ts": now.isoformat(), "bank": k["bank"], "group": group, "event": k["event"], "ticker": k["ticker"],
                      "bucket": k["bucket"], "decision": k["decision"], "hours_to_decision": round((D - now).total_seconds() / 3600, 1),
                      "kalshi_ask": k["ask"], "kalshi_bid": k["bid"], "poly_ask": p and p["ask"], "poly_bid": p and p["bid"],
                      "poly_question": p and p["question"], "regime": reg, "ask_7d_before": ask7,

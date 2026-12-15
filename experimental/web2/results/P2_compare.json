@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-15T10:12:12.987068+00:00",
+ "made_at": "2026-12-15T10:57:07.183693+00:00",
  "discount": {
   "rules": [
    {
@@ -176,8 +176,19 @@
    "bank": "BoE",
    "bucket": "hike_25",
    "decision": "2026-12-17T11:55:00Z",
-   "kalshi_ask": 0.82,
-   "poly_ask": 0.81,
+   "kalshi_ask": 0.8,
+   "poly_ask": 0.79,
+   "regime": "telegraphed",
+   "our_p": 0.9417,
+   "old_rule_fire": false,
+   "new_rule_fire": false
+  },
+  {
+   "bank": "BoJ",
+   "bucket": "hike_25",
+   "decision": "2026-12-18T03:29:00Z",
+   "kalshi_ask": 0.99,
+   "poly_ask": null,
    "regime": "telegraphed",
    "our_p": 0.9417,
    "old_rule_fire": false,
@@ -187,7 +198,7 @@
    "bank": "Norges",
    "bucket": "hold",
    "decision": "2026-12-17T08:59:00Z",
-   "kalshi_ask": 0.95,
+   "kalshi_ask": 0.94,
    "poly_ask": null,
    "regime": "telegraphed",
    "our_p": 0.9417,
@@ -209,7 +220,7 @@
    "bank": "Chile",
    "bucket": "hold",
    "decision": "2026-12-15T21:59:00Z",
-   "kalshi_ask": 0.82,
+   "kalshi_ask": 0.85,
    "poly_ask": null,
    "regime": "non-G10",
    "our_p": 0.9304,
@@ -221,17 +232,6 @@
    "bucket": "hold",
    "decision": "2026-12-18T11:29:00Z",
    "kalshi_ask": 0.96,
-   "poly_ask": null,
-   "regime": "non-G10",
-   "our_p": 0.9304,
-   "old_rule_fire": false,
-   "new_rule_fire": false
-  },
-  {
-   "bank": "Hungary",
-   "bucket": "hold",
-   "decision": "2026-12-15T12:59:00Z",
-   "kalshi_ask": 0.99,
    "poly_ask": null,
    "regime": "non-G10",
    "our_p": 0.9304,
