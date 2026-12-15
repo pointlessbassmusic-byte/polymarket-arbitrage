@@ -671,8 +671,68 @@
    "batch": 5,
    "bh_survives": true,
    "recommend": true
+  },
+  {
+   "id": "6.1",
+   "idea": "X1: S&P daily buckets, VIX1D lognormal vs Kalshi mid 2 h before close",
+   "stat": "Brier model - market +0.0060, t +0.45, 119 buckets / 40 days",
+   "p": 0.6749308859204041,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.2",
+   "idea": "X3: buy NO on S&P tail buckets (+-3) at 11 am ET",
+   "stat": "return -13.86% per $, t -1.74, 28 buys / 24 days, losses 5",
+   "p": 0.9587121780812536,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.3",
+   "idea": "X5 (variation of failed T-378): KXFED near-certain side 48 h before, book gate",
+   "stat": "return +7.08% per $, t +2.59, 6 fires / 6 meetings, losses 0",
+   "p": 0.004758859354765843,
+   "own_pass": true,
+   "batch": 6,
+   "bh_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "6.4",
+   "idea": "TLT variance premium: VXTLT^2 above next-21-session realised variance",
+   "stat": "mean +28.4 vol pts^2, t +1.74, 224 months, share positive 0.73",
+   "p": 0.041232507563870105,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.5",
+   "idea": "real-yield change (DFII10) predicts GLD next month",
+   "stat": "slope -1.27% per 1 pt, t -0.70, 260 months",
+   "p": 0.24344748341627281,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.3-note",
+   "idea": "6.3 has 6 fires and no losses; its t comes only from differences in entry price, so it is degenerate. Jeffreys 95% upper loss rate 0.27 against a breakeven of 0.075: not established. Verdict FORWARD (recorder), not ADOPT.",
+   "stat": "see batch06_robustness.json",
+   "p": null,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 25,
- "bh_cutoff_rank": 6
+ "n_tests": 30,
+ "bh_cutoff_rank": 7
 }

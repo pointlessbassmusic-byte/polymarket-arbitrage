@@ -33,3 +33,12 @@ Amendment before any fetch or score (17:00 UTC): hourly SPY on disk starts 2023-
 2023-11-15 to 2026-09-30. Yahoo hourly bars end at :30, so L uses the SPY bar ending 1:30 pm ET (6.1) and 10:30 am ET
 (6.2), half an hour before the Kalshi bar; this handicaps the model, not the market. The Kalshi bars are those ending
 2 h and 5 h before each event's close (4 pm ET).
+
+## After scoring (added 17:40 UTC; the registration above is unchanged)
+Scores: 6.1 t +0.45 fail (the VIX1D model does not beat the Kalshi S&P book); 6.2 -13.9% per $, t -1.74 fail (S&P tail
+buckets lost 5 of 28 NO buys: tails were if anything cheap, not rich); 6.3 +7.1% per $, t +2.59 PASS; 6.4 t +1.74 fail
+(TLT implied variance above realised in 73% of months, but not by the bar); 6.5 t -0.70 fail. 30 p-values; BH keeps 7.
+6.3 check (batch06_robustness.json, description only): of 69 Fed markets only 19 had a two-sided book 48 h before, and
+the rule fired 6 times with no losses. With no losses the t is built only from differences in entry price, so it is
+degenerate. Jeffreys 95% upper loss rate 0.27 against a breakeven of 0.075 (mean price 0.925): not established. It is a
+variation of the failed T-378. Verdict for intake: FORWARD (add KXFED to the daily recorder's book-gated fires), not ADOPT.

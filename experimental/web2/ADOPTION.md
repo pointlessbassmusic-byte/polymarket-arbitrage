@@ -94,3 +94,10 @@ failed (X-ef7cb82d, X-54b93ca1). Verdict changed from FORWARD to PARK, no paper 
 |---|---|---|
 | Dollar weakens in the 24 h before the FOMC statement (pre-FOMC drift moved to FX) | +8.9 bp a meeting across 11 currencies, t +2.90 (1999-2026); both halves positive; half of it is 6 large days | FORWARD (paper only); trade route queued as X7 (Kalshi EUR/USD) |
 | Momentum crashes after a negative 24-month market (Daniel & Moskowitz) | -1.50% a month, t -2.77, mostly the paper's own sample; 1990 on t -1.74 | PARK (known; a gate only if an equity momentum rule is adopted) |
+
+## Fifty-idea program, batch 6 (first tests on new Kalshi markets)
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| Fed level ladder (KXFED) near-certain side 48 h before, with the book gate | 6 fires, 0 losses, +7.1% a dollar; loss-rate bound 0.27 against breakeven 0.075, so too few fires to tell | FORWARD (record forward), not ADOPT |
+| S&P daily buckets: VIX1D model against the Kalshi book; NO on S&P tail buckets | the model loses to the book (t +0.45); tail NO lost 13.9% a dollar | REJECT both |
