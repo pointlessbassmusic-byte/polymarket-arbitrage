@@ -1,0 +1,37 @@
+{
+ "n_with_p": 145,
+ "n_supported_with_p": 20,
+ "pi0_storey": 0.7724137931034483,
+ "alpha_realised_on_not_supported": 0.184,
+ "decided_all": 393,
+ "supported_all": 61,
+ "expected_false_supports": 55.85478620689655,
+ "false_discovery_share_estimate": 0.9156522328999435,
+ "bh_q010_supported_survivors": [
+  "T-48",
+  "T-49",
+  "T-50",
+  "T-53",
+  "T-59",
+  "T-63",
+  "T-64",
+  "T-436",
+  "T-534",
+  "T-216",
+  "T-540",
+  "T-170",
+  "T-345",
+  "T-349",
+  "T-366",
+  "T-548",
+  "T-569",
+  "T-572",
+  "T-574"
+ ],
+ "bh_q010_supported_dropped": [
+  "T-570"
+ ],
+ "note": "p taken from the first recorded p or t per theory; 145 of 393 decided theories have one, so the sample is selected. A not_supported theory can still have p < 0.05 when its bar needed more (both halves, costs).",
+ "scored_at": "2026-12-15T07:22:22.066315+00:00",
+ "preregistration": "experimental/web2/PREREGISTRATION_P2.md @ 88e0eda"
+}

@@ -1,0 +1,9 @@
+{
+ "untyped_pool_refused_with": "refusing to pool: T-515 is descriptive, T-53 is descriptive",
+ "typed_n": 18,
+ "typed_beta": -0.735308742740246,
+ "matches_correction": true,
+ "old_E3_beta_untyped": 0.30711807494705234,
+ "scored_at": "2026-12-15T07:22:22.458755+00:00",
+ "preregistration": "experimental/web2/PREREGISTRATION_P2.md @ 88e0eda"
+}

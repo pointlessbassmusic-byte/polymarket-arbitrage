@@ -1,0 +1,10 @@
+{
+ "rule": "a maker link is paper-ready only with a measured fill rate and a queue-adjusted markout",
+ "touch_maker_old_reading": "+0.80 to +0.93c per fill (front of queue, Kalshi MLB, 396 games)",
+ "touch_maker_new_reading": "-0.19c [-1.01, +0.04] per fill behind a real queue; 17 fills in 1,634 joins (1.0%)",
+ "polymarket_maker_old": "best-evidenced experiment (Kalshi leads Polymarket, t 5.3)",
+ "polymarket_maker_new": "not ready: 0 fills measured (B-maker-pmus, K-maker-kalshi)",
+ "source": "research_ledger 2026-10-15, 2026-10-19; forward_tests 2026-12-14",
+ "scored_at": "2026-12-15T07:22:22.493053+00:00",
+ "preregistration": "experimental/web2/PREREGISTRATION_P2.md @ 88e0eda"
+}

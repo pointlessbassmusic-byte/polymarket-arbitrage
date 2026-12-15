@@ -1,0 +1,26 @@
+{
+ "polymarket_g10_backtest": {
+  "n": 57,
+  "losses": 0,
+  "mean_cost": 0.977553943,
+  "q95": 0.025575937485311916,
+  "breakeven_q": 0.02244605700000002,
+  "verdict": "FAIL",
+  "quarter_kelly_at_q95_capped": 0.0,
+  "old_score_d": 0.853039472100033
+ },
+ "forward_record": {
+  "n": 12,
+  "losses": 2,
+  "mean_cost": 0.93,
+  "q95": 0.38995881270086497,
+  "breakeven_q": 0.06999999999999995,
+  "verdict": "FAIL",
+  "quarter_kelly_at_q95_capped": 0.0,
+  "old_score_d": -0.30583887092059836,
+  "note": "12 two_venue rows from 6 meetings; mean cost 0.93 is the record's typical entry (0.90-0.94); rows within a meeting are not independent"
+ },
+ "note": "Kalshi N1 fires are scored in P2_kalshi.json once the download finishes.",
+ "scored_at": "2026-12-15T07:22:22.492733+00:00",
+ "preregistration": "experimental/web2/PREREGISTRATION_P2.md @ 88e0eda"
+}
