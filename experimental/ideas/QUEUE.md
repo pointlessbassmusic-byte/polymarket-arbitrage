@@ -24,3 +24,7 @@ X3. Variance premium in range markets: WTI (WTI, WTIW) and S&P range buckets; do
 X4. Month-end Treasury rally in Kalshi 10Y markets (KXTNOTEW, KX10YRDIRHM): is the month-end yield drop priced?
 X5. Fed level ladders (KXFED) and cut counts (KXRATECUTCOUNT): the gated central-bank rule replicated on new contracts.
 X6. Gold vs silver daily (KXGOLDVSSILVERD) against a model built on GVZ and the futures.
+
+## Found in batch 3 (opposite of the registered direction, so not a pass)
+Q1. IEF's month-end gain is WEAKER at quarter ends (-12.6 bp, t -2.72 against the other month ends). Test the reversed
+    claim out of sample on the other bond funds (TLT, AGG, MBB), not on IEF, which suggested it.

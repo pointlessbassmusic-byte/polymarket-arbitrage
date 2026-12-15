@@ -134,8 +134,423 @@
    "batch": 2,
    "bh_survives": false,
    "recommend": false
+  },
+  {
+   "id": "3.1",
+   "idea": "W1 (Watson): rule edge as a local level, Kalman-filtered, vs the 0.44 discount",
+   "stat": "MSE ratio 1.372 (95th pct 2.390); median q 1.00e-08; 39 rules",
+   "p": 0.7895,
+   "own_pass": false,
+   "detail": [
+    {
+     "name": "overnight SPY",
+     "family": "calendar",
+     "p_kal": 0.026544763877806746,
+     "p_k": 0.015241054609507419,
+     "d3": 0.023234492541849033,
+     "w": 2822,
+     "q": 3.2570206556597827e-06
+    },
+    {
+     "name": "turn of month SPY",
+     "family": "calendar",
+     "p_kal": 0.07376030284986451,
+     "p_k": 0.0324631277548561,
+     "d3": 0.0871936371680043,
+     "w": 942,
+     "q": 1e-08
+    },
+    {
+     "name": "overnight QQQ",
+     "family": "calendar",
+     "p_kal": 0.03378147037422172,
+     "p_k": 0.01784903074529148,
+     "d3": 0.038272605687311785,
+     "w": 2309,
+     "q": 1.1253355826007645e-05
+    },
+    {
+     "name": "overnight IWM",
+     "family": "calendar",
+     "p_kal": 0.028799439644419698,
+     "p_k": 0.01545579983485504,
+     "d3": 0.049125395537405,
+     "w": 2205,
+     "q": 1.8047217668271703e-07
+    },
+    {
+     "name": "turn of month IWM",
+     "family": "calendar",
+     "p_kal": 0.07622484489130689,
+     "p_k": 0.03357853956089112,
+     "d3": 0.04351247634720076,
+     "w": 739,
+     "q": 1e-08
+    },
+    {
+     "name": "overnight IJR",
+     "family": "calendar",
+     "p_kal": 0.045553579625445435,
+     "p_k": 0.020306451769568717,
+     "d3": 0.03606460226422548,
+     "w": 2205,
+     "q": 1.511775070615663e-08
+    },
+    {
+     "name": "turn of month IJR",
+     "family": "calendar",
+     "p_kal": 0.08301802800461379,
+     "p_k": 0.03837650315995256,
+     "d3": 0.05009884794401674,
+     "w": 739,
+     "q": 4.124626382901348e-07
+    },
+    {
+     "name": "turn of month IVV",
+     "family": "calendar",
+     "p_kal": 0.07310405332169125,
+     "p_k": 0.03216843488538102,
+     "d3": 0.08068305232643877,
+     "w": 739,
+     "q": 1e-08
+    },
+    {
+     "name": "overnight IWD",
+     "family": "calendar",
+     "p_kal": 0.032601212217870275,
+     "p_k": 0.014531045697118355,
+     "d3": 0.03449651263309662,
+     "w": 2205,
+     "q": 1e-08
+    },
+    {
+     "name": "turn of month IWD",
+     "family": "calendar",
+     "p_kal": 0.0880844122610275,
+     "p_k": 0.038782788878739816,
+     "d3": 0.07338102179862878,
+     "w": 739,
+     "q": 1e-08
+    },
+    {
+     "name": "turn of month IWF",
+     "family": "calendar",
+     "p_kal": 0.058399709925788516,
+     "p_k": 0.025684669374617962,
+     "d3": 0.07671476937190405,
+     "w": 739,
+     "q": 1e-08
+    },
+    {
+     "name": "turn of month EFA",
+     "family": "calendar",
+     "p_kal": 0.04943593710682557,
+     "p_k": 0.033824133966495896,
+     "d3": 0.05124451258813283,
+     "w": 704,
+     "q": 3.2570206556597827e-06
+    },
+    {
+     "name": "overnight VNQ",
+     "family": "calendar",
+     "p_kal": 0.006862825153016116,
+     "p_k": 0.02623499909763292,
+     "d3": 0.03117639525649165,
+     "w": 1843,
+     "q": 2.1544346900318865e-06
+    },
+    {
+     "name": "turn of month VNQ",
+     "family": "calendar",
+     "p_kal": 0.06772542631416753,
+     "p_k": 0.02982310768836938,
+     "d3": 0.064246389580941,
+     "w": 616,
+     "q": 1e-08
+    },
+    {
+     "name": "overnight XLB",
+     "family": "calendar",
+     "p_kal": 0.031229476724044213,
+     "p_k": 0.013979775081280342,
+     "d3": 0.011966753507407158,
+     "w": 2326,
+     "q": 1e-08
+    },
+    {
+     "name": "turn of month XLB",
+     "family": "calendar",
+     "p_kal": 0.07384673821742518,
+     "p_k": 0.040485128911751024,
+     "d3": 0.06478788885492258,
+     "w": 779,
+     "q": 2.1544346900318865e-06
+    },
+    {
+     "name": "turn of month XLE",
+     "family": "calendar",
+     "p_kal": 0.05968991801795102,
+     "p_k": 0.02628069301924202,
+     "d3": 0.04585799924558811,
+     "w": 779,
+     "q": 1e-08
+    },
+    {
+     "name": "pre-holiday XLE",
+     "family": "calendar",
+     "p_kal": 0.16118782925971248,
+     "p_k": 0.0709238109504839,
+     "d3": 0.07065818062635143,
+     "w": 89,
+     "q": 1e-08
+    },
+    {
+     "name": "turn of month XLF",
+     "family": "calendar",
+     "p_kal": 0.06800158677873898,
+     "p_k": 0.02992927359780978,
+     "d3": 0.05969916360615298,
+     "w": 779,
+     "q": 1e-08
+    },
+    {
+     "name": "overnight XLI",
+     "family": "calendar",
+     "p_kal": 0.017327506779333347,
+     "p_k": 0.01585668523812128,
+     "d3": 0.03465920486348902,
+     "w": 2326,
+     "q": 4.124626382901348e-07
+    },
+    {
+     "name": "turn of month XLI",
+     "family": "calendar",
+     "p_kal": 0.061706325966964154,
+     "p_k": 0.027163617045036885,
+     "d3": 0.07061116375043557,
+     "w": 779,
+     "q": 1e-08
+    },
+    {
+     "name": "pre-holiday XLI",
+     "family": "calendar",
+     "p_kal": 0.15966794486556116,
+     "p_k": 0.0702551747111712,
+     "d3": 0.17694785868199805,
+     "w": 89,
+     "q": 1e-08
+    },
+    {
+     "name": "overnight XLK",
+     "family": "calendar",
+     "p_kal": 0.021734897931784816,
+     "p_k": 0.01924505056910764,
+     "d3": 0.03417141419382579,
+     "w": 2326,
+     "q": 2.571913809059347e-05
+    },
+    {
+     "name": "turn of month XLK",
+     "family": "calendar",
+     "p_kal": 0.05643767329156324,
+     "p_k": 0.024832304532748484,
+     "d3": 0.07456480291003897,
+     "w": 779,
+     "q": 1e-08
+    },
+    {
+     "name": "turn of month XLP",
+     "family": "calendar",
+     "p_kal": 0.05901630936054145,
+     "p_k": 0.02596061884780361,
+     "d3": 0.034836722872609055,
+     "w": 779,
+     "q": 1e-08
+    },
+    {
+     "name": "overnight XLU",
+     "family": "calendar",
+     "p_kal": -0.02516280164270741,
+     "p_k": 0.03217610503471898,
+     "d3": 0.027772907301767936,
+     "w": 2326,
+     "q": 0.00013433993325989016
+    },
+    {
+     "name": "turn of month XLU",
+     "family": "calendar",
+     "p_kal": 0.07430560460003627,
+     "p_k": 0.03274443703698125,
+     "d3": 0.03244111577577757,
+     "w": 779,
+     "q": 1e-08
+    },
+    {
+     "name": "overnight XLV",
+     "family": "calendar",
+     "p_kal": -0.028251229257488044,
+     "p_k": 0.014213989717921876,
+     "d3": -0.0017199101554081382,
+     "w": 2326,
+     "q": 2.571913809059347e-05
+    },
+    {
+     "name": "turn of month XLV",
+     "family": "calendar",
+     "p_kal": 0.08760184933804402,
+     "p_k": 0.03856573442068662,
+     "d3": 0.0700179869972244,
+     "w": 779,
+     "q": 1e-08
+    },
+    {
+     "name": "turn of month XLY",
+     "family": "calendar",
+     "p_kal": 0.08891670180804644,
+     "p_k": 0.03913821215721753,
+     "d3": 0.057626981518653225,
+     "w": 779,
+     "q": 1e-08
+    },
+    {
+     "name": "pre-holiday XLY",
+     "family": "calendar",
+     "p_kal": 0.18130092357841238,
+     "p_k": 0.07977311496567807,
+     "d3": 0.16089372734059665,
+     "w": 89,
+     "q": 1e-08
+    },
+    {
+     "name": "month end IEF",
+     "family": "calendar",
+     "p_kal": 0.2528407224059446,
+     "p_k": 0.13530796663541886,
+     "d3": 0.21213911065452226,
+     "w": 97,
+     "q": 0.00013433993325989016
+    },
+    {
+     "name": "month end TLT",
+     "family": "calendar",
+     "p_kal": 0.2979704050558388,
+     "p_k": 0.13110848901010813,
+     "d3": 0.04923451978185837,
+     "w": 97,
+     "q": 1e-08
+    },
+    {
+     "name": "month end AGG",
+     "family": "calendar",
+     "p_kal": 0.2993815528470033,
+     "p_k": 0.19440656740883513,
+     "d3": 0.13006346220587667,
+     "w": 92,
+     "q": 0.002424462017082331
+    },
+    {
+     "name": "month end MBB",
+     "family": "calendar",
+     "p_kal": 0.38180090280300544,
+     "p_k": 0.18498603464441002,
+     "d3": 0.0968632697342632,
+     "w": 79,
+     "q": 0.001603718743751331
+    },
+    {
+     "name": "VIX/SPY",
+     "family": "variance_premium",
+     "p_kal": 0.18576279386288197,
+     "p_k": 0.08173537773965947,
+     "d3": 0.13941613363101282,
+     "w": 135,
+     "q": 1e-08
+    },
+    {
+     "name": "GVZ/GLD",
+     "family": "variance_premium",
+     "p_kal": 0.32448908871627213,
+     "p_k": 0.1427754303740464,
+     "d3": 0.1294434129766675,
+     "w": 68,
+     "q": 1e-08
+    },
+    {
+     "name": "VXTLT/TLT",
+     "family": "variance_premium",
+     "p_kal": 0.22654009090760283,
+     "p_k": 0.09967760284297464,
+     "d3": 0.20681500859102017,
+     "w": 91,
+     "q": 1e-08
+    },
+    {
+     "name": "dvol/BTC-USD",
+     "family": "variance_premium",
+     "p_kal": 0.2503668495904718,
+     "p_k": 0.24657699007260533,
+     "d3": 0.15422383857018873,
+     "w": 23,
+     "q": 0.012663801734674022
+    }
+   ],
+   "batch": 3,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "3.2",
+   "idea": "W2 (Watson): Kalman-filtered Kalshi favourite price vs raw mid at D-48h",
+   "stat": "Brier filtered - raw +0.00037, t +0.05, 73 meetings, q 1.0e-08",
+   "p": 0.5212890980367832,
+   "own_pass": false,
+   "batch": 3,
+   "bh_survives": false,
+   "recommend": false,
+   "superseded_by": "3.2c"
+  },
+  {
+   "id": "3.3",
+   "idea": "IEF month end: quarter ends stronger than other month ends",
+   "stat": "-12.59 bp (97 quarter ends vs 193), t -2.72",
+   "p": 0.9967399973821922,
+   "own_pass": false,
+   "batch": 3,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "3.4",
+   "idea": "TLT on the session before a holiday",
+   "stat": "-7.82 bp (223 events), t -1.43",
+   "p": 0.9231848123699762,
+   "own_pass": false,
+   "batch": 3,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "3.5",
+   "idea": "GLD on turn-of-month days -4..+3",
+   "stat": "-0.11 bp a day, t -0.03",
+   "p": 0.5137601485664145,
+   "own_pass": false,
+   "batch": 3,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "3.2c",
+   "idea": "W2 corrected: Kalman-filtered Kalshi favourite price vs raw mid (flat series excluded from the q fit)",
+   "corrects": "3.2",
+   "stat": "Brier filtered - raw +0.00037, t +0.05, 73 meetings, q 1.0e-08",
+   "p": 0.5212890980367832,
+   "own_pass": false,
+   "batch": 3,
+   "bh_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 10,
+ "n_tests": 15,
  "bh_cutoff_rank": 0
 }

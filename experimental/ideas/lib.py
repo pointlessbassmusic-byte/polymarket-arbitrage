@@ -46,7 +46,7 @@ def record(batch, rows):
             if r.get("p") is not None:
                 r["p"] = float(r["p"])
             allr["tests"].append(r)
-    ps = [(t["id"], t["p"]) for t in allr["tests"] if t.get("p") is not None]
+    ps = [(t["id"], t["p"]) for t in allr["tests"] if t.get("p") is not None and not t.get("superseded_by")]
     ps.sort(key=lambda z: z[1]); n = len(ps); kmax = 0
     for i, (_, p) in enumerate(ps, 1):
         if p <= 0.10 * i / n:
