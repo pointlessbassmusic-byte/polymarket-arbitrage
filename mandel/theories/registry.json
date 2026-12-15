@@ -1026,10 +1026,12 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
+   "status": "parked",
    "blocked_on": ">= 30 capture days (1 now); extend social_attention",
    "results": [],
-   "notes": ""
+   "notes": "",
+   "status_before_park": "blocked",
+   "parked_reason": "Parked 2026-12-15. Registered on Reddit plus StockTwits; Reddit's public RSS feeds were retired on 2026-11-13 and the last Reddit bundle is 2026-11-16 (ledger seq 6995). Days after that are not days of its forward record. A StockTwits-only reading would be a new registration."
   },
   {
    "id": "T-40",
@@ -1128,10 +1130,12 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
+   "status": "parked",
    "blocked_on": ">= 30 capture days",
    "results": [],
-   "notes": ""
+   "notes": "",
+   "status_before_park": "blocked",
+   "parked_reason": "Parked 2026-12-15. Its forward record needs Reddit rows and ends at 2026-11-16 with no further reading: Reddit's public RSS feeds are retired and the source is not requested (ledger seq 6995). The official Reddit API is a separate decision for the user."
   },
   {
    "id": "T-44",
@@ -1201,10 +1205,12 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
+   "status": "parked",
    "blocked_on": "topic-to-market matching and >= 30 capture days",
    "results": [],
-   "notes": ""
+   "notes": "",
+   "status_before_park": "blocked",
+   "parked_reason": "Parked 2026-12-15. Its forward record needs Reddit rows and ends at 2026-11-16 with no further reading: Reddit's public RSS feeds are retired and the source is not requested (ledger seq 6995). The official Reddit API is a separate decision for the user."
   },
   {
    "id": "T-47",
@@ -14028,10 +14034,12 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
+   "status": "parked",
    "blocked_on": "VIX option chain capture: 200 entry days including a vol spike; VIX futures history not available",
    "results": [],
-   "notes": "from the options-library library: VIX Call Spread (long vol-of-vol hedge); harness suggestion: Harness 'vix_call_spread' reading options-chain-VIX-*; settlement values from CBOE. | added by the verifier pass"
+   "notes": "from the options-library library: VIX Call Spread (long vol-of-vol hedge); harness suggestion: Harness 'vix_call_spread' reading options-chain-VIX-*; settlement values from CBOE. | added by the verifier pass",
+   "status_before_park": "blocked",
+   "parked_reason": "Parked 2026-12-15. Its settlements needed Cboe delayed chain captures, and that source is closed to this project (403 since about 2026-11-19, automated extraction prohibited; ledger seq 6994). The last chain capture is 2026-11-16. It closes with no reading. It reopens only as a new registration on a chain source that permits the capture."
   },
   {
    "id": "T-542",
@@ -14053,10 +14061,12 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
+   "status": "parked",
    "blocked_on": "20 SPX capture days (2 of 20 on 2026-10-15)",
    "results": [],
-   "notes": "pre-registered restatement of T-505 without its day-one gate, which let one noisy day decide the claim"
+   "notes": "pre-registered restatement of T-505 without its day-one gate, which let one noisy day decide the claim",
+   "status_before_park": "blocked",
+   "parked_reason": "Parked 2026-12-15. Frozen at its Cboe capture days through 2026-11-16 (ledger seq 6994): the registered count over the first 20 capture days cannot be completed on that source and is not completed on another. No verdict. A reading on another chain source would be a new registration."
   },
   {
    "id": "T-543",

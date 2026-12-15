@@ -140,7 +140,7 @@
       "server_head": "c681e74"
     },
     "report_count": 6,
-    "guidance_count": 2
+    "guidance_count": 3
   },
   "Kelly": {
     "name": "Kelly",
@@ -198,7 +198,7 @@
       "kalshi_mlb_fee_multiplier": 1.0
     },
     "report_count": 6,
-    "guidance_count": 2
+    "guidance_count": 3
   },
   "Shannon": {
     "name": "Shannon",
@@ -281,6 +281,6 @@
       "last_recorder_commit": "2026-12-12T12:53:09Z"
     },
     "report_count": 6,
-    "guidance_count": 1
+    "guidance_count": 2
   }
 }
