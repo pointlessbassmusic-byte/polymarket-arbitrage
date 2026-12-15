@@ -77,7 +77,7 @@ v2 and v2.1 weights side by side. `compare.py` writes the old-against-new view (
 | 9 Leak checks | Kept | `preflight.py`: every check passes; a caveat found on E2 (53% of its rows priced above 0.97). |
 | 10 Regime label | Kept as a label | Converging meetings lost 2 of 19, telegraphed 3 of 59; Fisher p 0.35, so a description. |
 
-## N1 to N3: the central-bank rule on Kalshi (Fed and G10; non-G10 still downloading)
+## N1 to N3: the central-bank rule on Kalshi
 
 - **N1 FAIL.** 78 fires, 5 losses, -3.8% a fire (Fed 27 fires, 1 loss; other G10 51, 4 losses).
 - Three of the five losses were the registered rule firing on empty books (an ask of 0.97 to 0.99 with no real bid,
@@ -85,7 +85,10 @@ v2 and v2.1 weights side by side. `compare.py` writes the old-against-new view (
   75 fires, 2 losses (Fed September 2024, RBNZ October 2026), -0.4% a fire. Even the cleanest version breaks
   even at best after Kalshi's fee.
 - **N2 (0.80 to 0.90 band) FAIL**: 13 fires, 1 loss, +8.9% mean, lower bound -8.8%. Too few to say.
-- **Depth contrast** (non-G10 against G10): pending the download.
+- **Depth contrast PASS** (scored once the download finished; same rules): non-G10 banks lost 13 of 61 fires (21%, -18.2% a
+  fire) against 5 of 78 (6.4%) for Fed and G10; Fisher one-sided p 0.0095. Where no deep rate market leads the bucket, the
+  rule loses far more often. Thin books also make more empty-book fires, which is part of the same depth effect. This
+  supports point 4's depth gate as a filter. It does not make the G10 version profitable.
 - What this means: the reference-price member does not replicate on a second venue. With the forward record's two
   losses, the evidence now leans against it as a trade at these prices. It stays on the map as information
   (the price is usually right a week out), not as an edge.
