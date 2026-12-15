@@ -49,3 +49,20 @@ v2.2 keeps the same 20 ETF and index links as v2, re-weighted: Treasury month en
 premiums, the VIX futures roll, SPY vs TLT at month end lead; the overnight rules rank lower. No prediction-market
 link is ready. A dollar comparison of v2 against v2.2 needs an allocation rule; that is the next registered test if
 wanted.
+
+## Dollars per $100 (P5, walk-forward 2008-2025, commit 5fc1fe6)
+
+Five Alpaca-tradeable calendar rules (overnight QQQ and IWM, pre-holiday IWM, turn of month SPY, IEF month end), $100 split
+each 1 January by weights computed only from earlier data.
+
+| Weighting | Mean per year | Worst years | Mean / sd of yearly result |
+|---|---|---|---|
+| Original (v2) | $2.80 | -$9.89 (2008), -$11.13 (2022) | 0.51 |
+| v2.2 | $2.89 | -$2.02 (2008), -$2.93 (2022) | 1.01 |
+| Equal split | $4.62 | -$3.31 (2008), -$7.10 (2022) | 0.90 |
+
+Verdict FORWARD: v2.2 earns $0.09 a year more than v2 per $100 (paired t 0.12, 8 of 18 years ahead). Its gain is risk:
+bad-year losses 3 to 5 times smaller, return per unit of risk doubled, because it puts 51-67% in IEF month end. An equal
+split earned the most. Recommendation: do not size by link weight yet; size equal across the adopted rules, or by v2.2
+weights where drawdown matters more than return. The $100 here is idle on most days (each rule trades only on its own
+days); the paper sleeves reuse cash across rules, so these figures understate dollars per $100 of a real sleeve.

@@ -1,0 +1,404 @@
+{
+ "test_years": [
+  2008,
+  2025
+ ],
+ "mean_dollars_per_100_per_year": {
+  "v2": 2.7987826077642945,
+  "v22": 2.8929220355540832,
+  "equal": 4.6194768816736635
+ },
+ "yearly_sharpe": {
+  "v2": 0.5103071503307846,
+  "v22": 1.014436192125968,
+  "equal": 0.8963190104633201
+ },
+ "paired_diff_mean": 0.0941394277897883,
+ "paired_diff_t": 0.11977498224745915,
+ "years_v22_ahead": 8,
+ "verdict": "FORWARD",
+ "years": [
+  {
+   "year": 2008,
+   "v2": -9.891015038318907,
+   "v22": -2.015687143669268,
+   "equal": -3.30632326494205,
+   "shares_v2": {
+    "overnight QQQ": 0.287,
+    "overnight IWM": 0.226,
+    "pre-holiday IWM": 0.0,
+    "turn of month SPY": 0.003,
+    "IEF month end": 0.484
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.093,
+    "overnight IWM": 0.133,
+    "pre-holiday IWM": 0.0,
+    "turn of month SPY": 0.13,
+    "IEF month end": 0.644
+   }
+  },
+  {
+   "year": 2009,
+   "v2": 3.769272397008443,
+   "v22": 4.645764431426621,
+   "equal": 5.979903128450682,
+   "shares_v2": {
+    "overnight QQQ": 0.0,
+    "overnight IWM": 0.0,
+    "pre-holiday IWM": 0.259,
+    "turn of month SPY": 0.28,
+    "IEF month end": 0.46
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.1,
+    "overnight IWM": 0.138,
+    "pre-holiday IWM": 0.0,
+    "turn of month SPY": 0.129,
+    "IEF month end": 0.633
+   }
+  },
+  {
+   "year": 2010,
+   "v2": 6.312768280154786,
+   "v22": 6.565188431611142,
+   "equal": 8.27234308755298,
+   "shares_v2": {
+    "overnight QQQ": 0.062,
+    "overnight IWM": 0.123,
+    "pre-holiday IWM": 0.079,
+    "turn of month SPY": 0.142,
+    "IEF month end": 0.594
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.094,
+    "overnight IWM": 0.1,
+    "pre-holiday IWM": 0.036,
+    "turn of month SPY": 0.157,
+    "IEF month end": 0.614
+   }
+  },
+  {
+   "year": 2011,
+   "v2": 2.933209249434083,
+   "v22": 2.7785962205394554,
+   "equal": 2.2621270427150595,
+   "shares_v2": {
+    "overnight QQQ": 0.026,
+    "overnight IWM": 0.061,
+    "pre-holiday IWM": 0.046,
+    "turn of month SPY": 0.132,
+    "IEF month end": 0.736
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.087,
+    "overnight IWM": 0.09,
+    "pre-holiday IWM": 0.057,
+    "turn of month SPY": 0.143,
+    "IEF month end": 0.623
+   }
+  },
+  {
+   "year": 2012,
+   "v2": 4.415889377793267,
+   "v22": 2.6822361930118888,
+   "equal": 5.5231815970608364,
+   "shares_v2": {
+    "overnight QQQ": 0.0,
+    "overnight IWM": 0.013,
+    "pre-holiday IWM": 0.0,
+    "turn of month SPY": 0.396,
+    "IEF month end": 0.59
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.077,
+    "overnight IWM": 0.081,
+    "pre-holiday IWM": 0.067,
+    "turn of month SPY": 0.13,
+    "IEF month end": 0.645
+   }
+  },
+  {
+   "year": 2013,
+   "v2": 5.627949838512094,
+   "v22": 2.406949230127457,
+   "equal": 6.53013186919949,
+   "shares_v2": {
+    "overnight QQQ": 0.137,
+    "overnight IWM": 0.099,
+    "pre-holiday IWM": 0.193,
+    "turn of month SPY": 0.372,
+    "IEF month end": 0.2
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.079,
+    "overnight IWM": 0.08,
+    "pre-holiday IWM": 0.022,
+    "turn of month SPY": 0.15,
+    "IEF month end": 0.669
+   }
+  },
+  {
+   "year": 2014,
+   "v2": 4.987608550935041,
+   "v22": 1.9236554566633588,
+   "equal": 3.7901120841809353,
+   "shares_v2": {
+    "overnight QQQ": 0.304,
+    "overnight IWM": 0.277,
+    "pre-holiday IWM": 0.032,
+    "turn of month SPY": 0.387,
+    "IEF month end": 0.0
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.083,
+    "overnight IWM": 0.083,
+    "pre-holiday IWM": 0.05,
+    "turn of month SPY": 0.162,
+    "IEF month end": 0.622
+   }
+  },
+  {
+   "year": 2015,
+   "v2": 1.7897662391588711,
+   "v22": 1.306239236381956,
+   "equal": 0.6774916017394386,
+   "shares_v2": {
+    "overnight QQQ": 0.198,
+    "overnight IWM": 0.045,
+    "pre-holiday IWM": 0.373,
+    "turn of month SPY": 0.081,
+    "IEF month end": 0.303
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.093,
+    "overnight IWM": 0.094,
+    "pre-holiday IWM": 0.052,
+    "turn of month SPY": 0.173,
+    "IEF month end": 0.587
+   }
+  },
+  {
+   "year": 2016,
+   "v2": 0.6226320702576151,
+   "v22": 0.6290205530386763,
+   "equal": -0.040650257823534736,
+   "shares_v2": {
+    "overnight QQQ": 0.099,
+    "overnight IWM": 0.0,
+    "pre-holiday IWM": 0.041,
+    "turn of month SPY": 0.082,
+    "IEF month end": 0.777
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.094,
+    "overnight IWM": 0.09,
+    "pre-holiday IWM": 0.078,
+    "turn of month SPY": 0.167,
+    "IEF month end": 0.571
+   }
+  },
+  {
+   "year": 2017,
+   "v2": 1.3995747329171164,
+   "v22": 3.284281367049815,
+   "equal": 6.181647780666503,
+   "shares_v2": {
+    "overnight QQQ": 0.0,
+    "overnight IWM": 0.0,
+    "pre-holiday IWM": 0.398,
+    "turn of month SPY": 0.193,
+    "IEF month end": 0.409
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.092,
+    "overnight IWM": 0.08,
+    "pre-holiday IWM": 0.074,
+    "turn of month SPY": 0.161,
+    "IEF month end": 0.592
+   }
+  },
+  {
+   "year": 2018,
+   "v2": 6.986851906108115,
+   "v22": 2.7802236809029077,
+   "equal": 4.695524985380747,
+   "shares_v2": {
+    "overnight QQQ": 0.255,
+    "overnight IWM": 0.085,
+    "pre-holiday IWM": 0.004,
+    "turn of month SPY": 0.507,
+    "IEF month end": 0.15
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.086,
+    "overnight IWM": 0.073,
+    "pre-holiday IWM": 0.108,
+    "turn of month SPY": 0.159,
+    "IEF month end": 0.574
+   }
+  },
+  {
+   "year": 2019,
+   "v2": 5.646410990742879,
+   "v22": 4.181395987502976,
+   "equal": 7.009459992596195,
+   "shares_v2": {
+    "overnight QQQ": 0.17,
+    "overnight IWM": 0.159,
+    "pre-holiday IWM": 0.0,
+    "turn of month SPY": 0.207,
+    "IEF month end": 0.465
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.091,
+    "overnight IWM": 0.078,
+    "pre-holiday IWM": 0.103,
+    "turn of month SPY": 0.164,
+    "IEF month end": 0.564
+   }
+  },
+  {
+   "year": 2020,
+   "v2": 11.977452482888179,
+   "v22": 9.879624886148894,
+   "equal": 16.922899348971846,
+   "shares_v2": {
+    "overnight QQQ": 0.104,
+    "overnight IWM": 0.139,
+    "pre-holiday IWM": 0.382,
+    "turn of month SPY": 0.138,
+    "IEF month end": 0.237
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.094,
+    "overnight IWM": 0.081,
+    "pre-holiday IWM": 0.079,
+    "turn of month SPY": 0.167,
+    "IEF month end": 0.578
+   }
+  },
+  {
+   "year": 2021,
+   "v2": 5.314376326354929,
+   "v22": 3.7054178852238353,
+   "equal": 7.4864744334036235,
+   "shares_v2": {
+    "overnight QQQ": 0.129,
+    "overnight IWM": 0.149,
+    "pre-holiday IWM": 0.177,
+    "turn of month SPY": 0.351,
+    "IEF month end": 0.194
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.09,
+    "overnight IWM": 0.081,
+    "pre-holiday IWM": 0.116,
+    "turn of month SPY": 0.16,
+    "IEF month end": 0.553
+   }
+  },
+  {
+   "year": 2022,
+   "v2": -11.125057833648347,
+   "v22": -2.926931915152956,
+   "equal": -7.096656733111084,
+   "shares_v2": {
+    "overnight QQQ": 0.201,
+    "overnight IWM": 0.438,
+    "pre-holiday IWM": 0.0,
+    "turn of month SPY": 0.01,
+    "IEF month end": 0.352
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.088,
+    "overnight IWM": 0.083,
+    "pre-holiday IWM": 0.135,
+    "turn of month SPY": 0.163,
+    "IEF month end": 0.53
+   }
+  },
+  {
+   "year": 2023,
+   "v2": 4.156655835106947,
+   "v22": 4.513390432825952,
+   "equal": 6.016050604553788,
+   "shares_v2": {
+    "overnight QQQ": 0.0,
+    "overnight IWM": 0.0,
+    "pre-holiday IWM": 0.608,
+    "turn of month SPY": 0.161,
+    "IEF month end": 0.232
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.089,
+    "overnight IWM": 0.091,
+    "pre-holiday IWM": 0.126,
+    "turn of month SPY": 0.159,
+    "IEF month end": 0.535
+   }
+  },
+  {
+   "year": 2024,
+   "v2": 1.7411204086633356,
+   "v22": 3.547026687917938,
+   "equal": 8.776619784170222,
+   "shares_v2": {
+    "overnight QQQ": 0.066,
+    "overnight IWM": 0.063,
+    "pre-holiday IWM": 0.203,
+    "turn of month SPY": 0.347,
+    "IEF month end": 0.322
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.08,
+    "overnight IWM": 0.087,
+    "pre-holiday IWM": 0.15,
+    "turn of month SPY": 0.165,
+    "IEF month end": 0.518
+   }
+  },
+  {
+   "year": 2025,
+   "v2": 3.712621125688857,
+   "v22": 2.1862050184228448,
+   "equal": 3.4702467853602577,
+   "shares_v2": {
+    "overnight QQQ": 0.295,
+    "overnight IWM": 0.275,
+    "pre-holiday IWM": 0.23,
+    "turn of month SPY": 0.0,
+    "IEF month end": 0.2
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.078,
+    "overnight IWM": 0.084,
+    "pre-holiday IWM": 0.16,
+    "turn of month SPY": 0.164,
+    "IEF month end": 0.514
+   }
+  },
+  {
+   "year": 2026,
+   "v2": 4.3657550859807825,
+   "v22": 3.6370625782411694,
+   "equal": 6.199550752079041,
+   "shares_v2": {
+    "overnight QQQ": 0.146,
+    "overnight IWM": 0.002,
+    "pre-holiday IWM": 0.313,
+    "turn of month SPY": 0.173,
+    "IEF month end": 0.366
+   },
+   "shares_v22": {
+    "overnight QQQ": 0.084,
+    "overnight IWM": 0.089,
+    "pre-holiday IWM": 0.168,
+    "turn of month SPY": 0.158,
+    "IEF month end": 0.5
+   }
+  }
+ ],
+ "scored_at": "2026-12-15T10:52:20.660574+00:00",
+ "preregistration": "experimental/web2/PREREGISTRATION_P5.md @ 5fc1fe6"
+}

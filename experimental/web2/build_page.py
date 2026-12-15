@@ -7,7 +7,7 @@ for l in g["links"]:      # display v2.2 in the v2.1 slots; v2 stays as the "old
     if l["id"] in g22:
         l["w_v21"], l["ready_v21"] = g22[l["id"]]["w_v22"], g22[l["id"]]["ready_v22"]
 res = {}
-for f in ("P3.json", "P4.json", "N1_N3.json", "N1_N3_fed_g10.json", "R1.json", "P2_compare.json", "P2_kalshi.json"):
+for f in ("P3.json", "P4.json", "P5.json", "N1_N3.json", "N1_N3_fed_g10.json", "R1.json", "P2_compare.json", "P2_kalshi.json"):
     p = os.path.join(HERE, "results", f)
     if os.path.exists(p):
         res[f[:-5]] = json.load(open(p))
