@@ -23,3 +23,7 @@
 
 Description only (no p-value, not in the program's correction): the book gate's loss rates at thresholds 0.02, 0.03,
 0.05, 0.08 on all central-bank fires.
+
+Amendment to 2.5, written before any CPI or payrolls candle was downloaded (2026-12-15 ~12:15 UTC): the three series
+hold 120 events and 1,028 markets, more than the shared rate budget can fetch in the ten hours. Events are fetched
+newest first and 2.5 is scored at batch 10 on every event whose markets are all downloaded by then.
