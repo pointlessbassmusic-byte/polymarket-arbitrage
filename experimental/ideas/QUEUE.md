@@ -12,3 +12,15 @@ W2. Filtered prediction-market price. Treat a Kalshi bucket's hourly mid as leve
     noise; a market whose price already is the efficient level gains nothing.
 Watson's warning (page 50) also applies to our own carry-over estimates: equal short-run fit can hide very different
 long-run persistence, so k and A1 should be re-estimated as forward data arrives, not treated as settled.
+
+## New markets that reuse our data (user's question, 2026-12-15). Kalshi series confirmed live via /series.
+Each samples the strike nearest the money once a day over recent months (shared rate budget ~1-5 requests a minute).
+X1. S&P 500 daily ladders (KXINX / INXU) against a lognormal on VIX1D (implied by the deep SPX options market, not the
+    spot model of non-member #7). Brier against the book at close - 2 h; depth-gate thesis.
+X2. Calendar drifts inside Kalshi's daily S&P books: on pre-holiday, turn-of-month and post-overnight days, does the book
+    under-price the drift our ETF rules measure? Score the up/down contracts (INXZ) on those days against the rest.
+X3. Variance premium in range markets: WTI (WTI, WTIW) and S&P range buckets; do the outer buckets settle less often than
+    priced, as options tails do? Buy NO on outer buckets, taker fee, clustered by day.
+X4. Month-end Treasury rally in Kalshi 10Y markets (KXTNOTEW, KX10YRDIRHM): is the month-end yield drop priced?
+X5. Fed level ladders (KXFED) and cut counts (KXRATECUTCOUNT): the gated central-bank rule replicated on new contracts.
+X6. Gold vs silver daily (KXGOLDVSSILVERD) against a model built on GVZ and the futures.
