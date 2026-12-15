@@ -1,0 +1,101 @@
+{
+ "tests": [
+  {
+   "id": "P6.G5",
+   "idea": "book-quality gate (P6)",
+   "stat": "wide lost 10/29, narrow 3/32",
+   "p": 0.01800695047574625,
+   "own_pass": true,
+   "batch": 0,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "1.1",
+   "idea": "hold vs move buckets (move loses more)",
+   "stat": "move lost 3/37, hold 2/81",
+   "p": 0.17695321007581025,
+   "own_pass": false,
+   "context": {
+    "gated_fires_all_banks": {
+     "n": 118,
+     "losses": 5,
+     "mean_r": -0.013478028573076123
+    }
+   },
+   "batch": 1,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "1.2",
+   "idea": "runner-up mid >= 0.05 loses more",
+   "stat": "strong runner-up lost 4/42, weak 1/76",
+   "p": 0.05348173370941648,
+   "own_pass": false,
+   "context": {
+    "gated_fires_all_banks": {
+     "n": 118,
+     "losses": 5,
+     "mean_r": -0.013478028573076123
+    }
+   },
+   "batch": 1,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "1.3",
+   "idea": "late momentum: mid change D-72h to D-48h predicts outcome beyond mid48",
+   "stat": "slope +0.801, t +1.25, n 67",
+   "p": 0.10652743176770542,
+   "own_pass": false,
+   "context": {
+    "gated_fires_all_banks": {
+     "n": 118,
+     "losses": 5,
+     "mean_r": -0.013478028573076123
+    }
+   },
+   "batch": 1,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "1.4",
+   "idea": "buy NO on central-bank longshots (mid 0.02-0.15) at D-48h",
+   "stat": "mean -0.27% per $, t -0.28, 179 buckets, 93 meetings",
+   "p": 0.6097777838473927,
+   "own_pass": false,
+   "context": {
+    "gated_fires_all_banks": {
+     "n": 118,
+     "losses": 5,
+     "mean_r": -0.013478028573076123
+    }
+   },
+   "batch": 1,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "1.5",
+   "idea": "low-volume meetings lose more (volume confirmation)",
+   "stat": "low volume lost 2/59, high 3/59",
+   "p": 0.8179115570419918,
+   "own_pass": false,
+   "context": {
+    "gated_fires_all_banks": {
+     "n": 118,
+     "losses": 5,
+     "mean_r": -0.013478028573076123
+    }
+   },
+   "batch": 1,
+   "bh_survives": false,
+   "recommend": false
+  }
+ ],
+ "n_tests": 6,
+ "bh_cutoff_rank": 0
+}
