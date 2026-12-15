@@ -112,3 +112,24 @@ def test_lexicon_compiles_to_one_scan_per_concept_and_counts_a_span_once():
     assert set(rx) == set(G.LEXICON) and all(len(v) == 1 for v in rx.values())
     rxs = [__import__("re").compile("|".join(f"(?:{p})" for p in (r"\bfoo bar\b", r"\bfoo\b")), 2)]
     assert G._count_mentions("foo bar and foo again, no f00", rxs) == 2
+
+
+def test_extra_concepts_come_from_a_file_and_never_replace_a_curated_one(tmp_path, capsys):
+    """A web sweep adds concepts through knowledge/lexicon_extra.json; a bad pattern or a clash with the curated lexicon is
+    skipped by name, never an error and never an override."""
+    import json
+    from mandel import graph as G
+    before = dict(G.LEXICON)
+    f = tmp_path / "lexicon_extra.json"
+    f.write_text(json.dumps({"zz_test_concept": {"label": "Test concept", "group": "markets", "patterns": [r"\\bzz test\\b"]},
+                             "entropy": {"label": "Clash", "group": "markets", "patterns": [r"x"]},
+                             "zz_bad": {"label": "Bad", "patterns": ["("]}}))
+    try:
+        assert G.load_extra_lexicon(f) == ["zz_test_concept"]
+        assert G.LEXICON["entropy"] == before["entropy"] and "zz_bad" not in G.LEXICON
+        out = capsys.readouterr().out
+        assert "entropy skipped" in out and "zz_bad skipped" in out
+        assert "zz_test_concept" in G._compile()
+    finally:
+        G.LEXICON.pop("zz_test_concept", None)
+        G._EXTRA_IDS.discard("zz_test_concept")

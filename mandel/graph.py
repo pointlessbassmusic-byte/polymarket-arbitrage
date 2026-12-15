@@ -197,6 +197,40 @@ class Edge:
     label: str = ""
 
 
+LEXICON_EXTRA_PATH = KNOWLEDGE_ROOT / "lexicon_extra.json"
+
+
+def load_extra_lexicon(path: Optional[Path] = None) -> list[str]:
+    """Add the concepts of knowledge/lexicon_extra.json ({id: {label, group, patterns, added, from}}) to LEXICON and
+    return the ids added. The file is how a web sweep grows the map without a code change: each entry was proposed by a
+    research lane and checked by its verifier against the lane's own knowledge file. An entry whose id is already in
+    the lexicon, or whose patterns do not compile, is skipped and named on stdout: the curated lexicon always wins."""
+    path = LEXICON_EXTRA_PATH if path is None else path
+    if not path.exists():
+        return []
+    added = []
+    for cid, e in json.loads(path.read_text()).items():
+        pats = [p for p in (e.get("patterns") or []) if isinstance(p, str) and p]
+        try:
+            for p_ in pats:
+                re.compile(p_, re.I)
+        except re.error as err:
+            print(f"lexicon_extra: {cid} skipped, a pattern does not compile ({err})")
+            continue
+        if cid in LEXICON or not pats or not e.get("label"):
+            if cid not in _EXTRA_IDS:
+                print(f"lexicon_extra: {cid} skipped (already a concept, or no label or patterns)")
+            continue
+        LEXICON[cid] = (str(e["label"]), str(e.get("group") or "markets"), pats)
+        _EXTRA_IDS.add(cid)
+        added.append(cid)
+    return added
+
+
+_EXTRA_IDS: set = set()
+load_extra_lexicon()
+
+
 def _compile() -> dict[str, list[re.Pattern]]:
     """One alternation pattern per concept (a list of one, so callers iterate as before): the 272 lexicon patterns run as
     58 scans of each document instead of 272, which took 14 of the map's 16 build seconds (efficiency review 2026-10-26)."""
