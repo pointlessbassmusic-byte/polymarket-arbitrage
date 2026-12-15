@@ -1,0 +1,38 @@
+{
+ "g10": {
+  "FEDDECISION": "Fed",
+  "KXFEDDECISION": "Fed",
+  "KXCBDECISIONEU": "ECB",
+  "KXCBDECISIONENGLAND": "BoE",
+  "KXBOJDECISION": "BoJ",
+  "KXCBDECISIONJAPAN": "BoJ",
+  "KXCBDECISIONCANADA": "BoC",
+  "KXRBADECISION": "RBA",
+  "KXCBDECISIONAUSTRALIA": "RBA",
+  "KXCBDECISIONNZ": "RBNZ",
+  "KXCBDSWISS": "SNB",
+  "KXCBDNORWAY": "Norges",
+  "KXCBDSWEDEN": "Riksbank"
+ },
+ "non_g10": {
+  "KXCBDCZECH": "Czech",
+  "KXCBDCHILE": "Chile",
+  "KXCBDINDONESIA": "Indonesia",
+  "KXCBDECISIONRUSSIA": "Russia",
+  "KXCBDECISIONKOREA": "Korea",
+  "KXCBDECISIONINDIA": "India",
+  "KXCBDSA": "South Africa",
+  "KXCBDTHAILAND": "Thailand",
+  "KXCBDECISIONBRAZIL": "Brazil",
+  "KXCBDHUNGARY": "Hungary",
+  "KXCBDTAIWAN": "Taiwan",
+  "KXCBDTURKEY": "Turkey",
+  "KXCBDISRAEL": "Israel",
+  "KXCBDECISIONMEXICO": "Mexico",
+  "KXCBDECISIONCHINA": "China",
+  "KXCBDCOLOMBIA": "Colombia",
+  "KXCBDPOLAND": "Poland",
+  "KXCBDPHILIPPINES": "Philippines"
+ },
+ "source": "Kalshi /series?category=Economics, 2026-12-15"
+}
