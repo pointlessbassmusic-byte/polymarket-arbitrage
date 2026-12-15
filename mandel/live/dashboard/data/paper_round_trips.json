@@ -8,7 +8,7 @@
   "entry": 289.26,
   "exit": 289.4675,
   "pnl_usd": 0.83,
-  "shadow_pnl_usd": null,
+  "shadow_pnl_usd": -4.12,
   "outage": false,
   "outage_reason": null
  },
@@ -21,7 +21,7 @@
   "entry": 89.68,
   "exit": 89.46,
   "pnl_usd": -2.2,
-  "shadow_pnl_usd": null,
+  "shadow_pnl_usd": -4.8,
   "outage": false,
   "outage_reason": null
  },
@@ -34,7 +34,7 @@
   "entry": 290.03,
   "exit": 291.0975,
   "pnl_usd": 4.27,
-  "shadow_pnl_usd": null,
+  "shadow_pnl_usd": 4.32,
   "outage": false,
   "outage_reason": null
  },
@@ -47,7 +47,7 @@
   "entry": 293.75,
   "exit": 294.41,
   "pnl_usd": 2.64,
-  "shadow_pnl_usd": null,
+  "shadow_pnl_usd": 5.0,
   "outage": false,
   "outage_reason": null
  },
@@ -60,7 +60,7 @@
   "entry": 297.46,
   "exit": 298.2575,
   "pnl_usd": 3.19,
-  "shadow_pnl_usd": null,
+  "shadow_pnl_usd": 4.8,
   "outage": false,
   "outage_reason": null
  },
@@ -73,7 +73,7 @@
   "entry": 298.0425,
   "exit": 294.55,
   "pnl_usd": -13.97,
-  "shadow_pnl_usd": null,
+  "shadow_pnl_usd": -14.76,
   "outage": false,
   "outage_reason": null
  },
@@ -125,7 +125,7 @@
   "entry": 90.12,
   "exit": 88.76,
   "pnl_usd": -12.24,
-  "shadow_pnl_usd": null,
+  "shadow_pnl_usd": -11.52,
   "outage": false,
   "outage_reason": null
  },
@@ -282,6 +282,19 @@
   "exit": 275.29,
   "pnl_usd": -16.56,
   "shadow_pnl_usd": -14.72,
+  "outage": false,
+  "outage_reason": null
+ },
+ {
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "entry_day": "2026-11-16",
+  "exit_day": "2026-11-17",
+  "qty": 4,
+  "entry": 272.23,
+  "exit": 272.62,
+  "pnl_usd": 1.56,
+  "shadow_pnl_usd": 2.36,
   "outage": false,
   "outage_reason": null
  }

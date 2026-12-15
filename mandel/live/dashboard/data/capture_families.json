@@ -16,23 +16,23 @@
  },
  {
   "family": "deribit-book-BTC",
-  "latest": "2026-11-16",
-  "count": 13
+  "latest": "2026-12-14",
+  "count": 16
  },
  {
   "family": "deribit-book-ETH",
-  "latest": "2026-11-16",
-  "count": 13
+  "latest": "2026-12-14",
+  "count": 16
  },
  {
   "family": "deribit-surface-BTC",
-  "latest": "2026-11-16",
-  "count": 13
+  "latest": "2026-12-14",
+  "count": 16
  },
  {
   "family": "deribit-surface-ETH",
-  "latest": "2026-11-16",
-  "count": 13
+  "latest": "2026-12-14",
+  "count": 16
  },
  {
   "family": "finra-short-interest",
@@ -116,28 +116,28 @@
  },
  {
   "family": "polymarket-books",
-  "latest": "2026-11-16",
-  "count": 12
+  "latest": "2026-12-14",
+  "count": 15
  },
  {
   "family": "social-crypto",
-  "latest": "2026-11-16",
-  "count": 13
+  "latest": "2026-12-14",
+  "count": 16
  },
  {
   "family": "social-derived",
-  "latest": "2026-11-16",
-  "count": 13
+  "latest": "2026-12-14",
+  "count": 16
  },
  {
   "family": "social-house-ptr",
-  "latest": "2026-11-16",
-  "count": 13
+  "latest": "2026-12-14",
+  "count": 16
  },
  {
   "family": "social-prices",
-  "latest": "2026-11-16",
-  "count": 13
+  "latest": "2026-12-14",
+  "count": 16
  },
  {
   "family": "social-reddit",
@@ -146,13 +146,13 @@
  },
  {
   "family": "social-stocktwits",
-  "latest": "2026-11-16",
-  "count": 13
+  "latest": "2026-12-14",
+  "count": 16
  },
  {
   "family": "spy-smile",
-  "latest": "2026-11-13",
-  "count": 12
+  "latest": "2026-11-16",
+  "count": 13
  },
  {
   "family": "ssga-spy-holdings",

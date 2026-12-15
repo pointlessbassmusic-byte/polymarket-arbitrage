@@ -5,7 +5,7 @@
  },
  {
   "status": "blocked",
-  "count": 211
+  "count": 206
  },
  {
   "status": "supported",
@@ -17,6 +17,6 @@
  },
  {
   "status": "parked",
-  "count": 17
+  "count": 22
  }
 ]

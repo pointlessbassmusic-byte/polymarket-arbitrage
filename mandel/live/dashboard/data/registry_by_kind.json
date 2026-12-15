@@ -22,7 +22,7 @@
  {
   "kind": "flow",
   "status": "blocked",
-  "count": 35
+  "count": 34
  },
  {
   "kind": "flow",
@@ -33,6 +33,11 @@
   "kind": "flow",
   "status": "not_supported",
   "count": 13
+ },
+ {
+  "kind": "flow",
+  "status": "parked",
+  "count": 1
  },
  {
   "kind": "forecasting",
@@ -82,7 +87,7 @@
  {
   "kind": "options-strategy",
   "status": "blocked",
-  "count": 68
+  "count": 66
  },
  {
   "kind": "options-strategy",
@@ -93,6 +98,11 @@
   "kind": "options-strategy",
   "status": "not_supported",
   "count": 111
+ },
+ {
+  "kind": "options-strategy",
+  "status": "parked",
+  "count": 2
  },
  {
   "kind": "options-strategy",
@@ -122,7 +132,7 @@
  {
   "kind": "social",
   "status": "blocked",
-  "count": 4
+  "count": 2
  },
  {
   "kind": "social",
@@ -132,7 +142,7 @@
  {
   "kind": "social",
   "status": "parked",
-  "count": 1
+  "count": 3
  },
  {
   "kind": "strategy",

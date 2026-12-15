@@ -8,8 +8,8 @@
   "qty": 4,
   "price": 289.26,
   "filled_at": "2026-10-22 19:44:01Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 290.1300048828125,
+  "gap_bp": 29.99
  },
  {
   "day": "2026-10-22",
@@ -20,8 +20,8 @@
   "qty": 10,
   "price": 89.68,
   "filled_at": "2026-10-22 19:44:02Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 89.93000030517578,
+  "gap_bp": 27.8
  },
  {
   "day": "2026-10-23",
@@ -32,8 +32,8 @@
   "qty": 4,
   "price": 289.4675,
   "filled_at": "2026-10-23 13:32:57Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 289.1000061035156,
+  "gap_bp": 12.71
  },
  {
   "day": "2026-10-23",
@@ -44,8 +44,8 @@
   "qty": 4,
   "price": 290.03,
   "filled_at": "2026-10-23 19:44:08Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 290.05999755859375,
+  "gap_bp": 1.03
  },
  {
   "day": "2026-10-23",
@@ -56,8 +56,8 @@
   "qty": 10,
   "price": 89.46,
   "filled_at": "2026-10-23 19:44:10Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 89.44999694824219,
+  "gap_bp": 1.12
  },
  {
   "day": "2026-10-26",
@@ -68,8 +68,8 @@
   "qty": 4,
   "price": 291.0975,
   "filled_at": "2026-10-26 13:34:15Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 291.1400146484375,
+  "gap_bp": 1.46
  },
  {
   "day": "2026-10-26",
@@ -80,8 +80,8 @@
   "qty": 9,
   "price": 90.12,
   "filled_at": "2026-10-26 19:44:09Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 90.05999755859375,
+  "gap_bp": 6.66
  },
  {
   "day": "2026-10-26",
@@ -92,8 +92,8 @@
   "qty": 4,
   "price": 293.75,
   "filled_at": "2026-10-26 19:44:09Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 293.260009765625,
+  "gap_bp": 16.71
  },
  {
   "day": "2026-10-27",
@@ -104,8 +104,8 @@
   "qty": 4,
   "price": 294.41,
   "filled_at": "2026-10-27 13:31:02Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 294.510009765625,
+  "gap_bp": 3.4
  },
  {
   "day": "2026-10-27",
@@ -116,8 +116,8 @@
   "qty": 4,
   "price": 297.46,
   "filled_at": "2026-10-27 19:44:08Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 296.9599914550781,
+  "gap_bp": 16.84
  },
  {
   "day": "2026-10-28",
@@ -128,8 +128,8 @@
   "qty": 4,
   "price": 298.2575,
   "filled_at": "2026-10-28 13:32:33Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 298.1600036621094,
+  "gap_bp": 3.27
  },
  {
   "day": "2026-10-28",
@@ -140,8 +140,8 @@
   "qty": 4,
   "price": 298.0425,
   "filled_at": "2026-10-28 19:44:08Z",
-  "official_print": null,
-  "gap_bp": null
+  "official_print": 298.7099914550781,
+  "gap_bp": 22.35
  },
  {
   "day": "2026-10-29",
@@ -538,5 +538,17 @@
   "filled_at": "2026-11-16 20:44:11Z",
   "official_print": 87.0999984741211,
   "gap_bp": 17.22
+ },
+ {
+  "day": "2026-11-17",
+  "phase": "open",
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "side": "sell",
+  "qty": 4,
+  "price": 272.62,
+  "filled_at": "2026-11-17 14:32:01Z",
+  "official_print": 273.0790100097656,
+  "gap_bp": 16.81
  }
 ]
