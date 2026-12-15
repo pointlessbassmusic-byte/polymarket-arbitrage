@@ -45,7 +45,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <section class="band hero"><div class="in">
-<h1>Families, loss rates and leak checks change the map more than any new link</h1>
+<h1>Five changes earned a place in the original model; four lost</h1>
 <p class="lead" id="lead">HERO_LEAD</p>
 <p>Mandel's original web is unchanged. Version 2 keeps every link but weighs each one only by what it has been measured to add beyond the price, discounted for out-of-sample decay, age and lack of replication.</p>
 <div class="kpis" id="kpis"></div>
@@ -56,7 +56,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <p>Left hub: prediction-market prices. Right hub: ETF and index prices, where the benchmark is zero excess return. Line thickness is the link's weight after points 1 to 7; colour says whether it is ready for paper trading.</p>
 <div class="key"><span style="--c:var(--leaf)">paper-ready</span><span style="--c:var(--sun)">positive, not ready</span><span style="--c:var(--grey)">zero</span><span style="--c:var(--warn)">negative</span></div>
 <svg id="net" viewBox="-150 -30 1580 760" role="img" aria-label="Two price hubs with weighted links from each input"></svg>
-<p class="note">Weights shown are v2.1 (family discounts, A1 prior strength, the checks below). Thickness is capped so the smallest links stay visible.</p>
+<p class="note">Weights shown are v2.2: only parts that won a head-to-head test. Thickness is capped so the smallest links stay visible.</p>
 </div></section>
 
 <section class="band alt"><div class="in">
@@ -66,9 +66,9 @@ code{font-size:14px;overflow-wrap:anywhere}
 <div class="cards">
 <div class="card"><b>1. Measured weight only</b><p class="note">A link with no measurement against the price weighs 0.</p></div>
 <div class="card"><b>2. Price hubs</b><p class="note">Every predictive link ends at the price it must beat.</p></div>
-<div class="card"><b>3. Out-of-sample discount</b><p class="note">In-sample strength x 0.31, then forward data moves it.</p></div>
+<div class="card"><b>3. Out-of-sample discount</b><p class="note">v2.2: in-sample strength x 0.44 (estimated, tested), prior scaled to certainty (A1).</p></div>
 <div class="card"><b>4. Depth gate</b><p class="note">No deeper market pricing the same event: capped at 0.</p></div>
-<div class="card"><b>5. Recency</b><p class="note">Last ten years against the whole history (R1).</p></div>
+<div class="card"><b>5. Recency</b><p class="note">Tested and rejected (P3 T3: 50% worse). Not in v2.2.</p></div>
 <div class="card"><b>6. Replication</b><p class="note">x1 replicated, x0.5 untested, x0.25 failed.</p></div>
 <div class="card"><b>7. Soil screen</b><p class="note">E1's triage third shown on theory links; never moves a weight.</p></div>
 </div>
@@ -89,6 +89,13 @@ code{font-size:14px;overflow-wrap:anywhere}
 <p id="e3c"></p>
 <h3>Amendment A1 to the weighting rule</h3>
 <p>Under the registered rule, the in-sample history counts as 30 forward observations whatever its length, so 52 noisy nights pushed the overnight QQQ link below zero despite 27 years of data. A1 sets the prior's strength from how uncertain the carry-over is: n0 = max(30, 1 / (0.66 x |d|)^2). It is post hoc and needs Mandel's approval; both weights are in the table and in <code>graph_v2.json</code>.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Scorecard: what goes into Mandel's original model</h2>
+<p>Each change was tested against the original on data it was not fitted to (pre-registered: P3 commit 67ba211, P4 f7617a8). Ratio is the new rule's prediction error over the original's; below 1 is better.</p>
+<div class="tw"><table class="stack" id="score"><thead><tr><th>Change</th><th>Test</th><th>Result</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Full list with proposed edits: experimental/web2/ADOPTION.md.</p>
 </div></section>
 
 <section class="band alt"><div class="in">
@@ -113,7 +120,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 
 <section class="band"><div class="in">
 <h2>All links</h2>
-<div class="tw"><table class="stack" id="tbl"><thead><tr><th>Input</th><th>Predicts</th><th>v2 weight</th><th>v2.1 weight</th><th>Paper v2 → v2.1</th><th>Why not ready (v2.1)</th></tr></thead><tbody></tbody></table></div>
+<div class="tw"><table class="stack" id="tbl"><thead><tr><th>Input</th><th>Predicts</th><th>v2 weight</th><th>v2.2 weight</th><th>Paper v2 → v2.2</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
 <p class="note">ETF links "ready" means the theory is supported and its weight positive. Several are variance-premium measures that need options to trade; the paper sleeves already trade the ones Alpaca can hold.</p>
 </div></section>
 
@@ -127,7 +134,7 @@ const pct=v=>v==null?'–':(v*100).toFixed(1)+'%';
 const L=D.links,S=D.summary;
 const ready=L.filter(l=>l.ready_v21);
 document.getElementById('lead').textContent=LEAD;
-const kp=[[L.length,'measured links'],[L.filter(l=>l.paper_ready_amended).length+' → '+ready.length,'paper-ready, v2 → v2.1'],[L.filter(l=>l.w_v21<0).length,'negative weight'],[D.old.talk_edges_weight_zero_in_v2.toLocaleString(),'talk links set to 0']];
+const kp=[[L.length,'measured links'],[L.filter(l=>l.paper_ready_amended).length+' → '+ready.length,'paper-ready, v2 → v2.2'],[L.filter(l=>l.w_v21<0).length,'negative weight'],[D.old.talk_edges_weight_zero_in_v2.toLocaleString(),'talk links set to 0']];
 document.getElementById('kpis').innerHTML=kp.map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 
 /* network */
@@ -167,6 +174,20 @@ const tg=r=>r?'<span class="tag ok">ready</span>':'<span class="tag no">no</span
 tb.innerHTML=L.slice().sort((a,b)=>b.w_v21-a.w_v21).map(l=>`<tr><td>${esc(l.from)}</td><td>${esc((l.target||'').slice(0,100))}</td><td class="n">${l.w_amended>=0?'+':''}${l.w_amended.toFixed(3)}</td><td class="n">${l.w_v21>=0?'+':''}${l.w_v21.toFixed(3)}</td><td>${tg(l.paper_ready_amended)} → ${tg(l.ready_v21)}</td><td class="note">${esc((l.why_not_v21||[]).filter(x=>x!=='not ready in v2').join('; ')||(l.ready_v21?'':'not ready in v2'))}${l.soil?` · soil ${esc(l.soil.third)}`:''}</td></tr>`).join('');
 
 
+
+const P3=D.res.P3&&D.res.P3.T123,P4=D.res.P4,NN=D.res.N1_N3,T4=D.res.P3&&D.res.P3.T4;
+const SC=[];
+if(P3){SC.push(['Estimated discount (k '+P4.k_global.toFixed(2)+') vs flat 0.31','P3 T1, 39 rules, next third','ratio '+P3.T1_discount.ratio.toFixed(2)+' (95th pct '+P3.T1_discount.ratio_p95.toFixed(2)+')','ADOPT']);
+SC.push(['Prior scaled to certainty (A1)','P3 T2','ratio '+P3.T2_prior_strength.ratio.toFixed(2)+' (95th pct '+P3.T2_prior_strength.ratio_p95.toFixed(2)+')','ADOPT']);
+SC.push(['Recency factor','P3 T3','ratio '+P3.T3_recency.ratio.toFixed(2),'REJECT']);
+SC.push(['Family discounts vs one discount','P4','ratio '+P4.ratio.toFixed(2)+' (95th pct '+P4.ratio_p95.toFixed(2)+')','FORWARD']);}
+if(T4)SC.push(['Loss-rate funding gate','P3 T4, 2026 fires','original $'+T4.orig.dollars.toFixed(2)+' on '+T4.orig.fires+' fires; gate $0','REJECT']);
+if(NN&&NN.depth_contrast.non_G10_loss_rate!=null)SC.push(['Depth gate','N1, Kalshi 139 fires','non-G10 lost '+(NN.depth_contrast.non_G10_loss_rate*100).toFixed(0)+'% vs '+(NN.depth_contrast.G10_loss_rate*100).toFixed(1)+'%, p '+NN.depth_contrast.fisher_one_sided_p.toFixed(4),'ADOPT']);
+SC.push(['Typed units','E3 re-run','+0.31 untyped vs -0.74 typed: the untyped pool had the sign wrong','ADOPT']);
+SC.push(['Price-hub weights','old web audit','strongest old "evidence" links were mention counts','ADOPT']);
+SC.push(['Venue pooling','PV1, 45 meetings','no Brier gain','REJECT']);
+SC.push(['t >= 3 gate','F1','all 6 rules under t 3 held up','REJECT']);
+document.querySelector('#score tbody').innerHTML=SC.map(([a,b,c,v])=>`<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td><td>${esc(c)}</td><td><span class="tag ${v==='ADOPT'?'ok':v==='REJECT'?'bad':'no'}">${v}</span></td></tr>`).join('');
 /* items, comparison, forward */
 const IT=D.items||{};document.querySelector('#items tbody').innerHTML=Object.entries(IT).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('');
 const C=D.cmp;if(C){const d=C.discount,r=C.ready_oos,cb=C.short_vol_member;

@@ -1,7 +1,7 @@
 {
  "_about": "Measured prediction-market links for web v2. d = mean net result per observation / its sd, against the price paid. 'approx' marks a d derived from a reported t and n (d = t / sqrt(n)) or from a reported mean with an assumed sd; the note says which. Sources are the sportsbot repo (pointless-repo CLAUDE.md, docs/EDGE_VERDICT_2026-09-23.md, docs/research_ledger.json) and Mandel's forward_tests.json as of 2026-12-14.",
  "links": [
-  {"id": "pm:ois-cb-buckets", "from": "OIS / fed funds futures", "to": "hub:pm", "target": "Central-bank buckets >= 0.90 (Polymarket, G10)",
+  {"id": "pm:ois-cb-buckets", "from": "OIS, Polymarket G10 at 0.90", "to": "hub:pm", "target": "Central-bank buckets >= 0.90 (Polymarket, G10)",
    "d_is": 0.10, "n_is": 57, "d_fw": -0.31, "n_fw": 12, "last_data": "2026-12-14", "replication": "pending N1", "deep_reference": true,
    "registered": "T-742 forward, open", "trade_fail": false, "approx": true,
    "note": "in-sample: G10 57 fires 0 losses, mean about +3% a row; sd taken at the breakeven loss rate (0.295 at a 0.92 entry). Forward: 12 rows, 10 paid 2 lost, mean -12.5%, sd 40.9%.",

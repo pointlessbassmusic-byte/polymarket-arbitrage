@@ -1,0 +1,714 @@
+{
+ "k": 0.4405952708586026,
+ "se": 0.05582344958792699,
+ "links": [
+  {
+   "id": "etf:T-574/IEF",
+   "from": "IEF month end (T-574)",
+   "target": "From 1990-01 to 2026-09, the synthetic 10-year Treasury total return (from FRED DGS10: carry y/252 minus modified duration x daily yield change) on the last tra",
+   "registered": "supported (T-574)",
+   "w_v2": 0.08865037580010983,
+   "ready_v2": true,
+   "w_v21": 0.21513081477855572,
+   "ready_v21": true,
+   "w_v22": 0.12414596759776754,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.0005",
+    "family": "calendar"
+   }
+  },
+  {
+   "id": "etf:T-574/FRED",
+   "from": "10y Treasury month end (T-574)",
+   "target": "From 1990-01 to 2026-09, the synthetic 10-year Treasury total return (from FRED DGS10: carry y/252 minus modified duration x daily yield change) on the last tra",
+   "registered": "supported (T-574)",
+   "w_v2": 0.10828039412303204,
+   "ready_v2": true,
+   "w_v21": 0.2792016709420909,
+   "ready_v21": true,
+   "w_v22": 0.11968050575446022,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.0005",
+    "family": "calendar"
+   }
+  },
+  {
+   "id": "etf:T-175",
+   "from": "BTC DVOL over realised (T-175)",
+   "target": "From 2021-03-24 to 2026-10, Deribit BTC DVOL exceeds the subsequent 30-calendar-day realised volatility of BTC daily closes by more than 5 vol points on average",
+   "registered": "supported (T-175)",
+   "w_v2": 0.0325311165862242,
+   "ready_v2": true,
+   "w_v21": 0.08578645707314772,
+   "ready_v21": true,
+   "w_v22": 0.10850216881008173,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "p from in-sample t 7.97e-110",
+    "family": "variance_premium"
+   }
+  },
+  {
+   "id": "etf:T-574/TLT",
+   "from": "TLT month end (T-574)",
+   "target": "From 1990-01 to 2026-09, the synthetic 10-year Treasury total return (from FRED DGS10: carry y/252 minus modified duration x daily yield change) on the last tra",
+   "registered": "supported (T-574)",
+   "w_v2": 0.07904624915930254,
+   "ready_v2": true,
+   "w_v21": 0.2153067024893441,
+   "ready_v21": true,
+   "w_v22": 0.09309363029699684,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.0005",
+    "family": "calendar"
+   }
+  },
+  {
+   "id": "etf:T-534",
+   "from": "VIX futures roll in contango (T-534)",
+   "target": "When VIX3M/VIX > 1.10, spot VIX 21 trading days later is below the forward-variance-implied level F = sqrt((93*VIX3M^2 - 30*VIX^2)/63) in more than 60% of non-o",
+   "registered": "supported (T-534)",
+   "w_v2": 0.04870868503725722,
+   "ready_v2": true,
+   "w_v21": 0.04870868503725722,
+   "ready_v21": true,
+   "w_v22": 0.09197797281234156,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.0005",
+    "family": null
+   }
+  },
+  {
+   "id": "etf:T-49",
+   "from": "BTC variance premium (T-49)",
+   "target": "Deribit DVOL-implied variance exceeds realised BTC variance over the following 30 days on average.",
+   "registered": "supported (T-49)",
+   "w_v2": 0.025887039047816536,
+   "ready_v2": true,
+   "w_v21": 0.06923687444212229,
+   "ready_v21": true,
+   "w_v22": 0.08862677923000202,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.001",
+    "family": "variance_premium"
+   }
+  },
+  {
+   "id": "etf:T-345/prev-close",
+   "from": "SPY vs TLT month end (T-345b)",
+   "target": "Over 2002-2026, in months where SPY has beaten TLT month-to-date by more than 2 pp at the T-3 close, SPY's return over the last two trading days is lower than i",
+   "registered": "supported (T-345)",
+   "w_v2": 0.048305268416161715,
+   "ready_v2": true,
+   "w_v21": 0.15282377072995024,
+   "ready_v21": true,
+   "w_v22": 0.06865507361843959,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.0018",
+    "family": "calendar"
+   }
+  },
+  {
+   "id": "etf:T-345/entry-close",
+   "from": "SPY vs TLT month end (T-345a)",
+   "target": "Over 2002-2026, in months where SPY has beaten TLT month-to-date by more than 2 pp at the T-3 close, SPY's return over the last two trading days is lower than i",
+   "registered": "supported (T-345)",
+   "w_v2": 0.04270273812176391,
+   "ready_v2": true,
+   "w_v21": 0.1350990000518892,
+   "ready_v21": true,
+   "w_v22": 0.060692336997298535,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.0018",
+    "family": "calendar"
+   }
+  },
+  {
+   "id": "pm:kalshi-cb-band",
+   "from": "OIS, Kalshi band 0.80-0.90",
+   "target": "Kalshi Fed + G10 buckets 0.80-0.90",
+   "registered": "FAIL (N-test, web2 prereg 2dcc4e4)",
+   "w_v2": 0.04198683938695296,
+   "ready_v2": false,
+   "w_v21": 0.04198683938695296,
+   "ready_v21": false,
+   "w_v22": 0.05967484797481028,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.329",
+    "family": null
+   }
+  },
+  {
+   "id": "etf:T-50",
+   "from": "GLD variance premium (T-50)",
+   "target": "GVZ-implied variance exceeds realised GLD variance over the following 21 trading days on average.",
+   "registered": "supported (T-50)",
+   "w_v2": 0.0005875491715556577,
+   "ready_v2": false,
+   "w_v21": 0.025905683253476707,
+   "ready_v21": false,
+   "w_v22": 0.050915566701234795,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.004",
+    "family": "variance_premium"
+   }
+  },
+  {
+   "id": "etf:T-540",
+   "from": "Short SPY variance at VIX^2 (T-540)",
+   "target": "Short 30-day variance struck at (VIX_t/100)^2 and settled on the next 21 trading days' SPY close-to-close realised variance has positive mean P&L in monthly var",
+   "registered": "supported (T-540)",
+   "w_v2": 0.017734562134701187,
+   "ready_v2": true,
+   "w_v21": 0.03780166495937703,
+   "ready_v21": true,
+   "w_v22": 0.03976887993859425,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.014",
+    "family": "variance_premium"
+   }
+  },
+  {
+   "id": "etf:T-48",
+   "from": "SPY variance premium (T-48)",
+   "target": "VIX-implied variance exceeds the realised variance of SPY over the following 21 trading days on average (a positive variance risk premium).",
+   "registered": "supported (T-48)",
+   "w_v2": 0.017743863878098665,
+   "ready_v2": true,
+   "w_v21": 0.037775721659114324,
+   "ready_v21": true,
+   "w_v22": 0.03969524495439899,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.014",
+    "family": "variance_premium"
+   }
+  },
+  {
+   "id": "etf:T-64",
+   "from": "TLT variance premium (T-64)",
+   "target": "VXTLT-implied variance exceeds realised TLT variance over the following 21 trading days on average.",
+   "registered": "supported (T-64)",
+   "w_v2": 0.02604723801114358,
+   "ready_v2": true,
+   "w_v21": 0.0429686730229094,
+   "ready_v21": true,
+   "w_v22": 0.03333608972840562,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.022",
+    "family": "variance_premium"
+   }
+  },
+  {
+   "id": "etf:T-63",
+   "from": "USO variance premium (T-63)",
+   "target": "OVX-implied variance exceeds realised USO variance over the following 21 trading days on average.",
+   "registered": "supported (T-63)",
+   "w_v2": 0.024754883739667943,
+   "ready_v2": true,
+   "w_v21": 0.04092484796950436,
+   "ready_v21": true,
+   "w_v22": 0.031798680362506195,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.0015",
+    "family": "variance_premium"
+   }
+  },
+  {
+   "id": "etf:T-349",
+   "from": "Pre-holiday IWM (T-349)",
+   "target": "Over 2000-2026, IWM's return on the last trading day before scheduled NYSE holidays exceeds its mean return on all other days by at least 10 bps, with both halv",
+   "registered": "supported (T-349)",
+   "w_v2": 0.0231584546052016,
+   "ready_v2": true,
+   "w_v21": 0.06850408143549229,
+   "ready_v21": true,
+   "w_v22": 0.030042764336854814,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.0005",
+    "family": "calendar"
+   }
+  },
+  {
+   "id": "etf:T-436",
+   "from": "BTC Monday (T-436)",
+   "target": "Over 2014-2026, BTC-USD's mean Monday (UTC) return exceeds the mean of the other six days by at least 20 bps, with both halves positive.",
+   "registered": "supported (T-436)",
+   "w_v2": 0.018702210900834886,
+   "ready_v2": true,
+   "w_v21": 0.018702210900834886,
+   "ready_v21": true,
+   "w_v22": 0.028964870103425938,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.012",
+    "family": null
+   }
+  },
+  {
+   "id": "etf:T-332",
+   "from": "IBS < 0.2, SPY (T-332)",
+   "target": "On SPY from 2000-01 to 2026-09, the mean next-day close-to-close return after IBS < 0.2 exceeds the unconditional mean next-day return by more than 2 bps (one r",
+   "registered": "supported (T-332)",
+   "w_v2": 0.019471915143902667,
+   "ready_v2": true,
+   "w_v21": 0.019471915143902667,
+   "ready_v21": true,
+   "w_v22": 0.02137214934144136,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "p from in-sample t 0.000455",
+    "family": null
+   }
+  },
+  {
+   "id": "etf:T-535",
+   "from": "VIX after spikes (T-535)",
+   "target": "After VIX closes above 30 and above VIX3M, spot VIX 21 trading days later is below the forward-variance-implied level F = sqrt((93*VIX3M^2 - 30*VIX^2)/63) in mo",
+   "registered": "supported (T-535)",
+   "w_v2": 0.014004408864254301,
+   "ready_v2": true,
+   "w_v21": 0.014004408864254301,
+   "ready_v21": false,
+   "w_v22": 0.019904117150841092,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.665",
+    "family": null
+   }
+  },
+  {
+   "id": "etf:T-549/IWM",
+   "from": "Overnight IWM (T-549)",
+   "target": "On QQQ (1999-03 on) and IWM (2000-05 on) to 2026-09, the mean close-to-next-open return (dividends added back on ex-dates) exceeds the mean open-to-close return",
+   "registered": "supported (T-549)",
+   "w_v2": 0.014088214064965339,
+   "ready_v2": true,
+   "w_v21": 0.04013390521458524,
+   "ready_v21": true,
+   "w_v22": 0.01775121091385453,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "p from in-sample t 0.00105",
+    "family": "calendar"
+   }
+  },
+  {
+   "id": "etf:T-549/QQQ",
+   "from": "Overnight QQQ (T-549)",
+   "target": "On QQQ (1999-03 on) and IWM (2000-05 on) to 2026-09, the mean close-to-next-open return (dividends added back on ex-dates) exceeds the mean open-to-close return",
+   "registered": "supported (T-549)",
+   "w_v2": 0.010362712828027717,
+   "ready_v2": true,
+   "w_v21": 0.0361291389275607,
+   "ready_v21": true,
+   "w_v22": 0.017520311977734605,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "p from in-sample t 0.00092",
+    "family": "calendar"
+   }
+  },
+  {
+   "id": "etf:T-59",
+   "from": "Turn of month, SPY (T-59)",
+   "target": "SPY earns more on the last four and first three trading days of each month than on the other days.",
+   "registered": "supported (T-59)",
+   "w_v2": 0.014577622238634923,
+   "ready_v2": true,
+   "w_v21": 0.03988856175061425,
+   "ready_v21": true,
+   "w_v22": 0.01726818482106277,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "recorded p 0.002",
+    "family": "calendar"
+   }
+  },
+  {
+   "id": "etf:T-320",
+   "from": "BTC after a bottom-decile day (T-320)",
+   "target": "For BTC-USD 2015-2026, the mean next-day return after a bottom-decile daily return is NOT greater than the unconditional mean by more than 0.6% (one Coinbase ta",
+   "registered": "supported (T-320)",
+   "w_v2": 0.019262076189365308,
+   "ready_v2": true,
+   "w_v21": 0.019262076189365308,
+   "ready_v21": false,
+   "w_v22": 0.016691004041943246,
+   "ready_v22": true,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.0939",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:ois-cb-buckets",
+   "from": "OIS, Polymarket G10 at 0.90",
+   "target": "Central-bank buckets >= 0.90 (Polymarket, G10)",
+   "registered": "T-742 forward, open",
+   "w_v2": 0.003490754532480133,
+   "ready_v2": false,
+   "w_v21": 0.003490754532480133,
+   "ready_v21": false,
+   "w_v22": 0.010981793924739571,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.45",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:dk-close-pmus",
+   "from": "DraftKings close (ESPN)",
+   "target": "Polymarket US at T-15",
+   "registered": "near miss (t 1.7 under its bar)",
+   "w_v2": -0.0013008700347325298,
+   "ready_v2": false,
+   "w_v21": -0.0013008700347325298,
+   "ready_v21": false,
+   "w_v22": 0.009740859664684706,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.0891",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:kalshi-pm-maker",
+   "from": "Kalshi book",
+   "target": "Polymarket resting bid inside the gap (maker)",
+   "registered": "unmeasured: needs real fills (E7)",
+   "w_v2": 0.0,
+   "ready_v2": false,
+   "w_v21": 0.0,
+   "ready_v21": false,
+   "w_v22": 0.0,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "no p",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:btc-favourite",
+   "from": "Price only (favourite)",
+   "target": "Kalshi BTC daily favourite",
+   "registered": "inconclusive (re-read 2027-02-11)",
+   "w_v2": 0.0,
+   "ready_v2": false,
+   "w_v21": 0.0,
+   "ready_v21": false,
+   "w_v22": 0.0,
+   "ready_v22": false,
+   "depth_gated": true,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "no p",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:nws",
+   "from": "NWS forecast",
+   "target": "Kalshi weather dailies",
+   "registered": "non-member",
+   "w_v2": 0.0,
+   "ready_v2": false,
+   "w_v21": 0.0,
+   "ready_v21": false,
+   "w_v22": 0.0,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 1",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:deribit",
+   "from": "Deribit spot + DVOL",
+   "target": "Polymarket BTC/ETH digitals",
+   "registered": "non-member",
+   "w_v2": -0.0062,
+   "ready_v2": false,
+   "w_v21": -0.0062,
+   "ready_v21": false,
+   "w_v22": -0.008811905417172052,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "p from in-sample t 0.00829",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:inplay",
+   "from": "In-play feeds (MLB, NFL, NBA)",
+   "target": "Polymarket in-play",
+   "registered": "non-member",
+   "w_v2": -0.0062,
+   "ready_v2": false,
+   "w_v21": -0.0062,
+   "ready_v21": false,
+   "w_v22": -0.008811905417172052,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.555",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:soccer-books",
+   "from": "Sportsbook consensus",
+   "target": "Polymarket soccer, 1 h before kickoff",
+   "registered": "non-member",
+   "w_v2": -0.0093,
+   "ready_v2": false,
+   "w_v21": -0.0093,
+   "ready_v21": false,
+   "w_v22": -0.013217858125758078,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.331",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:tennis-longshot-no",
+   "from": "Price only (longshot)",
+   "target": "NO on tennis longshots, PM US T-30",
+   "registered": "pending, negative so far",
+   "w_v2": -0.01512109375,
+   "ready_v2": false,
+   "w_v21": -0.01512109375,
+   "ready_v21": false,
+   "w_v22": -0.01512109375,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 1",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:elo",
+   "from": "In-house Elo",
+   "target": "Kalshi / Polymarket MLB and tennis",
+   "registered": "non-member",
+   "w_v2": -0.01705,
+   "ready_v2": false,
+   "w_v21": -0.01705,
+   "ready_v21": false,
+   "w_v22": -0.024232739897223143,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.029",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:kalshi-cb-g10",
+   "from": "OIS, Kalshi Fed + G10 at 0.90",
+   "target": "Kalshi Fed + G10 buckets >= 0.90",
+   "registered": "FAIL (N-test, web2 prereg 2dcc4e4)",
+   "w_v2": -0.01974846660041053,
+   "ready_v2": false,
+   "w_v21": -0.01974846660041053,
+   "ready_v21": false,
+   "w_v22": -0.028068003196290145,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.26",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:touch-queue",
+   "from": "Front of touch queue",
+   "target": "Kalshi bid one tick under the print",
+   "registered": "FAIL with the queue counted",
+   "w_v2": -0.026350000000000002,
+   "ready_v2": false,
+   "w_v21": -0.026350000000000002,
+   "ready_v21": false,
+   "w_v22": -0.03745059802298122,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.726",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:clev-nowcast",
+   "from": "Cleveland Fed nowcast",
+   "target": "Polymarket CPI buckets",
+   "registered": "non-member",
+   "w_v2": -0.031,
+   "ready_v2": false,
+   "w_v21": -0.031,
+   "ready_v21": false,
+   "w_v22": -0.04405952708586026,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": false,
+    "bh_source": "p from in-sample t 0.0949",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:index-hourly",
+   "from": "Index spot, lognormal",
+   "target": "Kalshi hourly S&P / Nasdaq ladders",
+   "registered": "non-member",
+   "w_v2": -0.03317,
+   "ready_v2": false,
+   "w_v21": -0.03317,
+   "ready_v21": false,
+   "w_v22": -0.047143693981870474,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "p from in-sample t 1.19e-15",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:aaa-gas",
+   "from": "AAA gas print",
+   "target": "Kalshi daily gas ladder",
+   "registered": "non-member",
+   "w_v2": -0.05425,
+   "ready_v2": false,
+   "w_v21": -0.05425,
+   "ready_v21": false,
+   "w_v22": -0.07710417240025545,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "p from in-sample t 9.58e-07",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:kalshi-pm-taker",
+   "from": "Kalshi book",
+   "target": "Polymarket book, taker toward Kalshi",
+   "registered": "FAIL as a taker trade",
+   "w_v2": -0.062,
+   "ready_v2": false,
+   "w_v21": -0.062,
+   "ready_v21": false,
+   "w_v22": -0.08811905417172052,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "p from in-sample t 0.0143",
+    "family": null
+   }
+  },
+  {
+   "id": "pm:kalshi-cb-nong10",
+   "from": "Shallow local rate markets",
+   "target": "Kalshi non-G10 buckets >= 0.90",
+   "registered": "FAIL (N-test, web2 prereg 2dcc4e4)",
+   "w_v2": -0.06542479399756392,
+   "ready_v2": false,
+   "w_v21": -0.06542479399756392,
+   "ready_v21": false,
+   "w_v22": -0.09298662849104822,
+   "ready_v22": false,
+   "depth_gated": false,
+   "diagnostics": {
+    "bh_ok": true,
+    "bh_source": "p from in-sample t 0.000978",
+    "family": null
+   }
+  }
+ ],
+ "summary": {
+  "links": 39,
+  "ready_v2": 20,
+  "ready_v21": 18,
+  "ready_v22": 20
+ }
+}

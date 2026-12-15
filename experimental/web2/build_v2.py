@@ -124,14 +124,14 @@ def main():
                        "last_data": s["last"], "replication": "yes" if verdict == "PASS" else "untested", "deep_reference": deep,
                        "registered": f"{verdict} (N-test, web2 prereg 2dcc4e4)", "trade_fail": verdict != "PASS", "approx": False,
                        "note": note, "source": "experimental/web2/results/N1_N3.json"})
-        add("pm:kalshi-cb-g10", "OIS / fed funds futures", "Kalshi Fed + G10 buckets >= 0.90", g, True, n1["N1_verdict"],
+        add("pm:kalshi-cb-g10", "OIS, Kalshi Fed + G10 at 0.90", "Kalshi Fed + G10 buckets >= 0.90", g, True, n1["N1_verdict"],
             f"{g['n']} fires, {g['losses']} losses, mean {g['mean_r']*100:+.2f}% a fire, lower bound {g['lower_95_one_sided']*100:+.2f}%")
         s = n1["N1c_non_G10"]
         add("pm:kalshi-cb-nong10", "Shallow local rate markets", "Kalshi non-G10 buckets >= 0.90", s, False,
             "PASS" if s.get("n") and s["mean_r"] > 0 and s["lower_95_one_sided"] > 0 else "FAIL",
             f"{s.get('n')} fires, {s.get('losses')} losses, mean {s.get('mean_r', 0)*100:+.2f}%")
         s = n1["N2_band_080_090_Fed_plus_G10"]
-        add("pm:kalshi-cb-band", "OIS / fed funds futures", "Kalshi Fed + G10 buckets 0.80-0.90", s, True, n1["N2_verdict"],
+        add("pm:kalshi-cb-band", "OIS, Kalshi band 0.80-0.90", "Kalshi Fed + G10 buckets 0.80-0.90", s, True, n1["N2_verdict"],
             f"{s.get('n')} fires, {s.get('losses')} losses, mean {s.get('mean_r', 0)*100:+.2f}%")
     for l in pm:
         l.setdefault("f_rec", f_rec_default(l.get("last_data"))); l.setdefault("f_rec_source", "default")

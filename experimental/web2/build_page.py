@@ -2,8 +2,12 @@
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 g = json.load(open(os.path.join(HERE, "graph_v21.json")))
+g22 = {l["id"]: l for l in json.load(open(os.path.join(HERE, "graph_v22.json")))["links"]}
+for l in g["links"]:      # display v2.2 in the v2.1 slots; v2 stays as the "old" column
+    if l["id"] in g22:
+        l["w_v21"], l["ready_v21"] = g22[l["id"]]["w_v22"], g22[l["id"]]["ready_v22"]
 res = {}
-for f in ("N1_N3.json", "N1_N3_fed_g10.json", "R1.json", "P2_compare.json", "P2_kalshi.json"):
+for f in ("P3.json", "P4.json", "N1_N3.json", "N1_N3_fed_g10.json", "R1.json", "P2_compare.json", "P2_kalshi.json"):
     p = os.path.join(HERE, "results", f)
     if os.path.exists(p):
         res[f[:-5]] = json.load(open(p))
@@ -18,11 +22,11 @@ ready = [l for l in g["links"] if l["ready_v21"]]
 old_ready = sum(1 for l in g["links"] if l["paper_ready_amended"])
 cmp = res.get("P2_compare") or {}
 dd = cmp.get("discount", {})
-lead = (f"Version 2.1 keeps {len(ready)} paper-ready links (v2 had {old_ready}), all ETF and index rules. "
-        f"Measuring decay by family instead of with one flat discount halves the error on held-out history "
-        f"({dd.get('weighted_mse_old_k031', 0)*1000:.2f} to {dd.get('weighted_mse_new_family', 0)*1000:.2f}). "
-        "Scoring short-volatility rules by their loss rate would have flagged the central-bank backtest as unproven before its forward losses. "
-        "No prediction-market link is ready. " + kal)
+p3 = res.get("P3", {}).get("T123", {})
+lead = ("Head-to-head tests settled which parts belong in Mandel's model. Adopt: one estimated discount (k 0.44; 38% less error than the flat 0.31), "
+        "a prior that scales with certainty (half the error), the depth gate (non-G10 lost 21% of fires vs 6.4%), typed units and price-hub weights. "
+        "Reject: the recency factor (50% worse), the loss-rate funding gate, venue pooling and a t>=3 gate. "
+        f"Version 2.2 keeps {len(ready)} paper-ready links, all ETF and index rules; no prediction-market link is ready.")
 tpl = tpl.replace("LEAD;", json.dumps(lead) + ";")
 open(os.path.join(HERE, "web-v2.html"), "w").write(tpl.replace("/*DATA*/null", json.dumps(data)))
 print("written", len(tpl))

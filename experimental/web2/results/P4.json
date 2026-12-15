@@ -1,0 +1,15 @@
+{
+ "k_global": 0.4405952708586026,
+ "k_family": {
+  "calendar": 0.5101353082099173,
+  "variance_premium": 0.26955019060096497
+ },
+ "mse_family": 0.0006281098951090294,
+ "mse_single": 0.0006901044910521291,
+ "ratio": 0.9101663635769374,
+ "ratio_p95": 1.0257888968716142,
+ "verdict": "FORWARD",
+ "n_selected": 39,
+ "scored_at": "2026-12-15T10:10:43.166439+00:00",
+ "preregistration": "experimental/web2/PREREGISTRATION_P4.md"
+}

@@ -296,7 +296,7 @@
   },
   {
    "id": "pm:kalshi-cb-band",
-   "from": "OIS / fed funds futures",
+   "from": "OIS, Kalshi band 0.80-0.90",
    "to": "hub:pm",
    "target": "Kalshi Fed + G10 buckets 0.80-0.90",
    "d_is": 0.27088283475453523,
@@ -956,7 +956,7 @@
   },
   {
    "id": "pm:ois-cb-buckets",
-   "from": "OIS / fed funds futures",
+   "from": "OIS, Polymarket G10 at 0.90",
    "to": "hub:pm",
    "target": "Central-bank buckets >= 0.90 (Polymarket, G10)",
    "d_is": 0.1,
@@ -1016,7 +1016,7 @@
   },
   {
    "id": "pm:kalshi-cb-g10",
-   "from": "OIS / fed funds futures",
+   "from": "OIS, Kalshi Fed + G10 at 0.90",
    "to": "hub:pm",
    "target": "Kalshi Fed + G10 buckets >= 0.90",
    "d_is": -0.12740946193813243,
