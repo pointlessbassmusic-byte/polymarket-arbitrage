@@ -41,17 +41,170 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+# A `-c` step is run as  python -c <this wrapper> <the step's code> <the step's other args>. The step's code is never
+# joined to other source: it is compiled on its own, so a leading `from __future__ import`, a module docstring and its
+# line numbers are what plain `python -c` gives. The wrapper puts THIS checkout first on sys.path (for `python -c` the
+# current directory comes before PYTHONPATH, and a directory holding another `mandel` package would be imported
+# instead), starts the notes, removes the code from sys.argv and its own two names from the module, and runs the code
+# in the real `__main__` module (sys.modules["__main__"], with its __loader__ and __annotations__: pickle,
+# multiprocessing and typing look names up there). An uncaught exception, KeyboardInterrupt included, goes to the
+# interpreter as it does without the wrapper (same exit status, same sys.excepthook), with the wrapper's own frames
+# taken off the traceback (from Python 3.13 a traceback quotes source lines: the step's code is registered for them,
+# where linecache allows it).
+_DASH_C = """import sys
+sys.path.insert(0, {root!r})
+def _run():
+    import sys
+    try:
+        from mandel.data import fetchlog
+        fetchlog.install()
+    except Exception:
+        pass
+    g = sys.modules["__main__"].__dict__
+    g.pop("_run", None)
+    g.pop("sys", None)
+    try:
+        s = sys.argv.pop(1)
+        c = compile(s, "<string>", "exec", 0, True)
+        try:
+            import linecache
+            linecache._register_code(c, s, "<string>")
+        except Exception:
+            pass
+        exec(c, g)
+    except SystemExit:
+        raise
+    except BaseException as e:
+        tb = e.__traceback__.tb_next
+        hook = sys.excepthook
+        def trimmed(t, v, _tb):
+            sys.excepthook = hook
+            hook(t, v.with_traceback(tb), tb)
+        sys.excepthook = trimmed
+        raise
+_run()
+"""
+
+
+def step_command(args: list) -> list:
+    """The argv a step runs with. `-m mandel` steps are unchanged; a `-c` step goes through _DASH_C."""
+    if args[0] == "-c":
+        root = str(Path(__file__).resolve().parents[2])       # the directory that holds this `mandel` package
+        return [sys.executable, "-c", _DASH_C.format(root=root), args[1], *args[2:]]
+    return [sys.executable, "-m", "mandel", *args]
+
+
+_URL = re.compile(r"\b([A-Za-z][A-Za-z0-9+.-]*)://(?:[^/\s'\"@]*@)?([^/\s'\":?#@]*)[^\s'\"]*")
+_PATH = re.compile(r"(?<![\w.:/~<-])~?/(?=[^/\s'\":])(?:[^/\s'\":]+/)*([^/\s'\":]*)")
+
+
+def public_line(line: str) -> str:
+    """A line of a step's output as the pushed row carries it: a URL becomes scheme://host (no user, path or query: a
+    key can sit in any of them) and an absolute or home-relative path its last component (no directory or user name).
+    A failing step's last lines are a traceback, an exception message quoting a file, or an httpx error quoting the
+    whole URL."""
+    return _PATH.sub(lambda m: m.group(1), _URL.sub(lambda m: f"{m.group(1)}://{m.group(2)}", line))
+
+
+def _hold_histories() -> dict:
+    """Before a step: a hard link (a copy where linking fails) to every stored UNDATED data bundle that has rows, so
+    the step cannot destroy it (a bundle is replaced by rename, never written in place: the link keeps the old one). {name: (entry, bundle path, held path)}."""
+    import shutil
+    from mandel.archive import Archive
+    a = Archive()
+    keep = a.root / f".keep-{os.getpid()}"
+    held = {}
+    for e in a.entries():
+        src = a._abs(e.path)
+        if e.kind != "data" or e.rows <= 0 or _DATED.match(e.name) or not src.is_file():
+            continue
+        keep.mkdir(parents=True, exist_ok=True)
+        dst = keep / f"{e.kind}-{src.name}"
+        dst.unlink(missing_ok=True)
+        try:
+            os.link(src, dst)
+        except OSError:
+            shutil.copy2(src, dst)
+        held[e.name] = (e, src, dst)
+    return held
+
+
+def _restore_emptied(held: dict) -> list:
+    """After a step: a history that had rows and was re-stored with none gets its bundle and INDEX entry back. The
+    weekly fetchers (mandel.data.unlocks) store whatever they were given, so a Sunday on which a host refuses would
+    otherwise replace years of stored history with an empty bundle, rc 0: an empty answer never replaces a stored
+    history. Returns the names put back; the ledger records each."""
+    import shutil
+    from mandel._io import file_lock
+    from mandel.archive import Archive
+    kept = []
+    try:
+        if held:
+            a = Archive()
+            for name, (old, src, dst) in held.items():
+                now = a._entries.get(name)
+                if now is None or now.rows != 0 or now.sha256 == old.sha256:
+                    continue
+                with file_lock(a.index_path):
+                    os.replace(dst, src)
+                    a._reload_index()
+                    a._entries[name] = old
+                    a._flush()
+                kept.append(name)
+                try:
+                    a.ledger.append("archive.kept", {"name": name, "rows": old.rows, "sha256": old.sha256,
+                                                     "reason": "re-stored with no rows by a capture step; the stored bundle was put back"}, actor="capture")
+                except Exception:          # noqa: BLE001 - the bundle is back either way; the run row names it
+                    pass
+    finally:
+        for d in {dst.parent for _, _, dst in held.values()}:
+            shutil.rmtree(d, ignore_errors=True)
+    return kept
+
+
 def run_steps(steps: list, log_name: str) -> list:
+    """Run each step in its own process and append one row for the run. A collector that is refused returns no rows and
+    its step still ends rc 0, so each step's row also carries ``http_failures``: every answer with a status of 400 or
+    more and every transport error it saw, counted by host, each with ``also_ok`` (the same host also answered below
+    400 in that step); None, with ``http_log_error``, when that is not known (mandel.data.fetchlog). The row carries
+    ``refused``, the hosts that answered this client 401, 403, 404 or 451 and gave no successful answer in that step,
+    and ``refused_unknown``, the steps whose notes are not known: an empty ``refused`` means "nothing refused" only
+    when ``refused_unknown`` is empty too. Until 2026-12-15 the rows of 2026-12-10 and 12-11, when Cboe answered 403
+    and Reddit 404, read as clean runs. Each step's row also carries ``kept``: the stored undated histories the step
+    re-stored with no rows, which were put back (``_restore_emptied``); None, with ``keep_error``, when that guard
+    itself failed. ``tail`` is the step's last three output lines with URLs and paths cut down (``public_line``):
+    the row is pushed to a public branch."""
+    from mandel.data import fetchlog
     OUT.mkdir(parents=True, exist_ok=True)
     results = []
-    for args in steps:
+    for i, args in enumerate(steps):
         t0 = time.time()
-        cmd = [sys.executable, *args] if args[0] == "-c" else [sys.executable, "-m", "mandel", *args]
-        p = subprocess.run(cmd, capture_output=True, text=True)
-        tail = (p.stdout + p.stderr).strip().splitlines()[-3:]
-        results.append({"step": " ".join(args)[:120], "rc": p.returncode, "seconds": round(time.time() - t0, 1), "tail": tail})
+        log = OUT / f".fetchlog-{os.getpid()}-{i}.jsonl"
+        cmd = step_command(args)
+        try:
+            log.unlink(missing_ok=True)
+        except OSError:
+            pass
+        keep = {}
+        try:
+            held = _hold_histories()
+        except Exception as e:             # noqa: BLE001 - the guard never stops a capture; the row says it did not run
+            held, keep = None, {"kept": None, "keep_error": type(e).__name__}
+        p = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, fetchlog.ENV: str(log)})
+        tail = [public_line(x) for x in (p.stdout + p.stderr).strip().splitlines()[-3:]]
+        if held is not None:
+            try:
+                keep = {"kept": _restore_emptied(held)}
+            except Exception as e:         # noqa: BLE001
+                keep = {"kept": None, "keep_error": type(e).__name__}
+        results.append({"step": " ".join(args)[:120], "rc": p.returncode, "seconds": round(time.time() - t0, 1), "tail": tail,
+                        **fetchlog.read(log), **keep})
+        try:
+            log.unlink(missing_ok=True)
+        except OSError:
+            pass
         print(f"{' '.join(args)}: rc {p.returncode} in {time.time() - t0:.0f}s")
-    row = {"ts": _now(), "steps": results}
+    row = {"ts": _now(), "steps": results, "refused": fetchlog.refused(results), "refused_unknown": fetchlog.refused_unknown(results)}
     if log_name == "daily.jsonl":
         row["sources_closed"] = sources_closed()   # every step can end rc 0 with a source closed: the row says which, and why
     with open(OUT / log_name, "a") as f:

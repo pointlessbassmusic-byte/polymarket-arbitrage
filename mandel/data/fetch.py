@@ -37,7 +37,12 @@ class Throttle:
         self._last = time.monotonic()
 
 
+REFUSED = (401, 403, 404, 451)             # the host's answer to this client is "no": final, never asked again in a loop
+
+
 def _get(client: httpx.Client, url: str, params: Optional[dict], throttle: Throttle, retries: int = 4):
+    """JSON from a GET, or None. A 429, a 5xx and a transport error are retried with a growing pause. A refusal (401,
+    403, 404, 451) is final at the first answer: until 2026-12-15 it was asked four times over."""
     for attempt in range(retries):
         throttle.wait()
         try:
@@ -45,6 +50,8 @@ def _get(client: httpx.Client, url: str, params: Optional[dict], throttle: Throt
             if r.status_code == 429:
                 time.sleep(2.0 * (attempt + 1))
                 continue
+            if r.status_code in REFUSED:
+                return None
             r.raise_for_status()
             return r.json()
         except (httpx.HTTPError, json.JSONDecodeError):
@@ -111,9 +118,21 @@ def _tokens(m: dict) -> list[str]:
     return list(t or [])
 
 
+NO_ROWS = "no rows (refused, throttled or unavailable); no bundle written"
+
+
+class NotWritten:
+    """What a dated fetch returns in place of an archive entry when it captured nothing: no bundle exists, and where
+    the caller prints the entry's name and row count it prints None and the reason in words."""
+    name = None
+    rows = NO_ROWS
+
+
 def fetch_polymarket_books(store: ObservationStore, n_books: int = 300, day: Optional[str] = None):
     """One dated snapshot of YES and NO books for the most active markets: bundle polymarket-books-<day>.
-    (The first snapshot, 2026-10-14, is the bundle named polymarket-books-snapshot.)"""
+    (The first snapshot, 2026-10-14, is the bundle named polymarket-books-snapshot.) Returns (entry, api_calls). When
+    no book was captured (one 401/403/404/451 on Gamma's first listing page is final and leaves no market to ask
+    about) NO bundle is written and the entry is a NotWritten, whose ``rows`` says so in words."""
     day = day or now_iso()[:10]
     active = polymarket_active_markets(n_books)
     book_obs, calls = [], 0
@@ -133,6 +152,10 @@ def fetch_polymarket_books(store: ObservationStore, n_books: int = 300, day: Opt
                 book_obs.append(Observation("polymarket", "book", str(m.get("id")), observed_at=ts, available_at=ts,
                                             value={"question": m.get("question"), "tokens": toks, "books": books,
                                                    "volume24hr": m.get("volume24hr"), "negRisk": m.get("negRisk")}))
+    if not book_obs:
+        # the listing or every book was refused, throttled or unavailable: a dated bundle with no rows would read as a
+        # capture of that day and the family's latest day would move past the night nothing was captured
+        return NotWritten(), calls
     e = store.write_bundle(f"polymarket-books-{day}", book_obs, recipe=f"CLOB /book for both tokens of the {n_books} most active markets (one dated snapshot)",
                            tags=["polymarket", "books", "snapshot", day], schema="value = {question, tokens, books{yes,no}{bids,asks}}")
     return e, calls

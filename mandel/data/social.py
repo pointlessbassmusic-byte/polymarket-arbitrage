@@ -349,7 +349,7 @@ def collect_social(store: ObservationStore, capture_day: Optional[str] = None, s
         elif not reddit_open:
             summary["bundles"]["reddit"] = REDDIT_CLOSED
         else:
-            summary["bundles"]["reddit"] = f"refused: {refused} feeds rate-limited (HTTP 429); no bundle written"
+            summary["bundles"]["reddit"] = f"refused or unavailable: {refused} feed(s) gave no listing; no bundle written"
         summary["reddit_feeds_refused"] = refused
         # StockTwits
         st = []
@@ -360,9 +360,13 @@ def collect_social(store: ObservationStore, capture_day: Optional[str] = None, s
         for m in st:
             if m["id"] not in seen:
                 seen.add(m["id"]); st_u.append(m)
-        e = store.write_bundle(f"social-stocktwits-{day}", (Observation("stocktwits", "message", str(m["id"]), observed_at=m["created_at"] or cap, available_at=cap, value=m) for m in st_u),
-                               recipe=f"stocktwits /api/2/streams/trending.json and /symbol/<S>.json for {list(watchlist) + list(crypto_st)}", tags=["social", "stocktwits", day], schema="value = {id, created_at, body, user, followers, symbols, sentiment, likes}")
-        summary["bundles"]["stocktwits"] = e.rows
+        if st_u:
+            e = store.write_bundle(f"social-stocktwits-{day}", (Observation("stocktwits", "message", str(m["id"]), observed_at=m["created_at"] or cap, available_at=cap, value=m) for m in st_u),
+                                   recipe=f"stocktwits /api/2/streams/trending.json and /symbol/<S>.json for {list(watchlist) + list(crypto_st)}", tags=["social", "stocktwits", day], schema="value = {id, created_at, body, user, followers, symbols, sentiment, likes}")
+            summary["bundles"]["stocktwits"] = e.rows
+        else:
+            # every stream refused or empty: a dated bundle with no rows would read as a fresh capture of that day
+            summary["bundles"]["stocktwits"] = "no message from any stream (refused, throttled or unavailable); no bundle written"
         # Crypto sentiment + trending + daily prices
         th3 = Throttle(1.5)
         fg = fear_greed(c, th3)
@@ -372,31 +376,37 @@ def collect_social(store: ObservationStore, capture_day: Optional[str] = None, s
         for coin in ("bitcoin", "ethereum", "solana", "dogecoin"):
             for ts_ms, price in coingecko_daily(coin, c, th3):
                 crypto_obs.append(Observation("coingecko", "price", coin, observed_at=iso(ts_ms / 1000), available_at=iso(ts_ms / 1000), value={"coin": coin, "usd": price}))
-        e = store.write_bundle(f"social-crypto-{day}", crypto_obs, recipe="alternative.me /fng/?limit=60; coingecko /search/trending; /coins/<coin>/market_chart?days=90&interval=daily",
-                               tags=["social", "crypto", day], schema="fear_greed | trending | price rows")
-        summary["bundles"]["crypto"] = e.rows
+        none = "no rows (refused, throttled or unavailable); no bundle written"     # an empty dated bundle would read as a capture of that day
+        if crypto_obs:
+            e = store.write_bundle(f"social-crypto-{day}", crypto_obs, recipe="alternative.me /fng/?limit=60; coingecko /search/trending; /coins/<coin>/market_chart?days=90&interval=daily",
+                                   tags=["social", "crypto", day], schema="fear_greed | trending | price rows")
+        summary["bundles"]["crypto"] = e.rows if crypto_obs else none
         # Equity/crypto daily closes
         th4 = Throttle(0.7)
         px = []
         for sym in yahoo:
             for row in yahoo_daily(sym, c, th4):
                 px.append(Observation("yahoo", "price", sym, observed_at=iso(row["t"]), available_at=iso(row["t"]), value={"symbol": sym, **row}))
-        e = store.write_bundle(f"social-prices-{day}", px, recipe=f"yahoo /v8/finance/chart/<sym>?range=3mo&interval=1d for {list(yahoo)}", tags=["prices", "daily", day], schema="value = {symbol, t, close, volume}")
-        summary["bundles"]["prices"] = e.rows
+        if px:
+            e = store.write_bundle(f"social-prices-{day}", px, recipe=f"yahoo /v8/finance/chart/<sym>?range=3mo&interval=1d for {list(yahoo)}", tags=["prices", "daily", day], schema="value = {symbol, t, close, volume}")
+        summary["bundles"]["prices"] = e.rows if px else none
         # Congress PTRs
         year = int(day[:4])
         ptr = house_ptr_index(year, c, Throttle(2.0))
-        e = store.write_bundle(f"social-house-ptr-{day}", (Observation("house-clerk", "ptr", r["doc_id"], observed_at=r["filing_date"], available_at=cap, value=r) for r in ptr),
-                               recipe=f"https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}FD.zip, FilingType P rows", tags=["flow", "congress", day], schema="value = {doc_id, last, first, state_dst, filing_date, pdf}")
-        summary["bundles"]["house_ptr"] = e.rows
+        if ptr:
+            e = store.write_bundle(f"social-house-ptr-{day}", (Observation("house-clerk", "ptr", r["doc_id"], observed_at=r["filing_date"], available_at=cap, value=r) for r in ptr),
+                                   recipe=f"https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}FD.zip, FilingType P rows", tags=["flow", "congress", day], schema="value = {doc_id, last, first, state_dst, filing_date, pdf}")
+        summary["bundles"]["house_ptr"] = e.rows if ptr else none
         # X (official API only)
         xs = x_recent_search("($GME OR $TSLA OR $NVDA OR $SPY) -is:retweet lang:en", c, Throttle(1.0))
         if xs is None:
             summary["bundles"]["x"] = "skipped: set X_BEARER_TOKEN (official API) to collect"
-        else:
+        elif xs:
             e = store.write_bundle(f"social-x-{day}", (Observation("x", "tweet", str(t.get("id")), observed_at=t.get("created_at") or cap, available_at=cap, value=t) for t in xs),
                                    recipe="X API v2 /tweets/search/recent (bearer token)", tags=["social", "x", day], schema="value = raw tweet")
             summary["bundles"]["x"] = e.rows
+        else:
+            summary["bundles"]["x"] = none             # a token is set and X gave nothing: no empty dated bundle
     # Derived
     known = set(watchlist) | {s.replace(".X", "") for s in crypto_st} | {str(t.get("symbol", "")).upper() for t in trend} | {s["symbol"] for m in st_u for s in [] }
     for m in st_u:
@@ -405,13 +415,18 @@ def collect_social(store: ObservationStore, capture_day: Optional[str] = None, s
     # With the Reddit source closed the derived rows are StockTwits alone. They go to their own family: written as
     # 'social-derived-<day>' (as the box did on 2026-12-10 and 12-11), a harness registered on Reddit plus StockTwits
     # would keep reading days that hold half its input and never say so.
-    family = "social-derived" if reddit_open else "stocktwits-derived"
-    e = store.write_bundle(f"{family}-{day}", (Observation("derived", "ticker-day", f"{r['source']}:{r['ticker']}:{r['day']}", observed_at=r["day"] + "T00:00:00+00:00", available_at=cap, value=r) for r in rows),
-                           recipe=("mandel.data.social.derive(reddit, stocktwits) with the lexicon in social.py" if reddit_open else
-                                   "mandel.data.social.derive([], stocktwits) with the lexicon in social.py; the Reddit source is closed, StockTwits rows only"),
-                           tags=["social", "derived", day], schema="value = {source, ticker, day, mentions, unique_authors, mean_score, bullish, bearish}")
+    # Chosen by what was COLLECTED, not by what was asked: with the Reddit source named in the env and every feed
+    # refused (2026-12-10 and 12-11), the rows are StockTwits alone all the same.
+    family = "social-derived" if reddit_u else "stocktwits-derived"
     summary["derived_family"] = family
-    summary["bundles"]["derived"] = e.rows
+    if rows:
+        e = store.write_bundle(f"{family}-{day}", (Observation("derived", "ticker-day", f"{r['source']}:{r['ticker']}:{r['day']}", observed_at=r["day"] + "T00:00:00+00:00", available_at=cap, value=r) for r in rows),
+                               recipe=("mandel.data.social.derive(reddit, stocktwits) with the lexicon in social.py" if reddit_u else
+                                       "mandel.data.social.derive([], stocktwits) with the lexicon in social.py; no Reddit rows (the source is closed or refused), StockTwits rows only"),
+                               tags=["social", "derived", day], schema="value = {source, ticker, day, mentions, unique_authors, mean_score, bullish, bearish}")
+        summary["bundles"]["derived"] = e.rows
+    else:
+        summary["bundles"]["derived"] = "no rows to derive from; no bundle written"
     summary["top_tickers"] = [f"{r['source']}:{r['ticker']}={r['mentions']}" for r in rows[:12]]
     summary["wall_seconds"] = round(time.time() - t0, 1)
     return summary
