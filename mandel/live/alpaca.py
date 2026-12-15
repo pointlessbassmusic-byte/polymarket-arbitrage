@@ -45,6 +45,11 @@ class LiveRefused(RuntimeError):
     pass
 
 
+class OtherAccount(RuntimeError):
+    """The journal saw a spread held and this account has no such order: the keys of another account. Its own class so
+    an account check can call it a mismatch while "the broker could not be asked" (any other raise) stops unverified."""
+
+
 class ApiError(RuntimeError):
     """An HTTP error status from Alpaca. ``status`` is what lets a caller tell "no such thing" (404) from "could not
     ask" (anything else); the text is the one line the client has always raised ("GET <url> -> 401: <body>"), which the
@@ -219,11 +224,17 @@ def spread_held(positions: list[dict], short_sym: str) -> bool:
     the rejected spread look held: 'spread.check' rows were written for it on 11-13 and 11-16, for a spread that never
     existed."""
     for p in positions:
+        if p.get("symbol") != short_sym:
+            continue
         try:
-            if p.get("symbol") == short_sym and float(p.get("qty") or 0) < 0:
+            if float(p.get("qty")) < 0:
                 return True
         except (TypeError, ValueError):
-            continue
+            # "Cannot tell" is never "not held": read as not held, a held spread was journaled 'spread.gone' and its state
+            # set aside before anything noticed the quantity was unreadable. The sleeves look with option_legs first and
+            # never get here on such a row; a caller that does stops.
+            raise RuntimeError(f"the position in {short_sym} has a quantity that cannot be read ({p.get('qty')!r}): "
+                               "held or not cannot be told, nothing is decided on it") from None
     return False
 
 
@@ -370,7 +381,7 @@ def _order_filled(o: dict) -> bool:
 _POST_STATUS = re.compile(r"^POST \S+ -> (\d{3})\b")
 
 
-def post_refused(row: dict) -> bool:
+def post_refused(row: dict, cid: Optional[str] = None) -> bool:
     """True when an 'order.rejected' row proves the broker never created the order: its error text is the POST's own
     answer with a 4xx status ("POST <url> -> 422: {...}", the form Alpaca.submit raises). A refused POST created
     nothing, so the journal alone settles "never opened" and no lookup is needed (2026-11-12: Alpaca answered the GLD
@@ -378,8 +389,9 @@ def post_refused(row: dict) -> bool:
     such order").
 
     NOT conclusive, and False: a row with no status in its text (a timeout or a reset: the order may have landed), a
-    5xx, a 408/409/425/429, and a 4xx whose text names the client order id ("client_order_id must be unique" means an
-    order with that id EXISTS). The caller then asks the broker as before."""
+    5xx, a 408/409/425/429, and a 4xx whose text names the client order id, by the words ("client_order_id must be
+    unique") or by its value (``cid``), or calls the order a duplicate or already existing: each of those says an order
+    with that id EXISTS. The caller then asks the broker as before."""
     text = str(row.get("error") or "")
     m = _POST_STATUS.match(text)
     if not m:
@@ -388,7 +400,9 @@ def post_refused(row: dict) -> bool:
     if not 400 <= status < 500 or status in (408, 409, 425, 429):
         return False
     low = text.lower()
-    return "client_order_id" not in low and "client order id" not in low
+    if "client_order_id" in low or "client order id" in low or "duplicate" in low or "already exists" in low:
+        return False
+    return not (cid and len(str(cid)) >= 8 and str(cid).lower() in low)       # the sleeves' ids are 17+ characters; a one-letter id is in any text
 
 
 def _order_cid(row: dict) -> str:
@@ -410,7 +424,7 @@ def ended_unfilled_in_journal(rows: list, cid: str) -> bool:
         return True
     rejected = [r for r in mine if r.get("kind") == "order.rejected" and _order_cid(r) == cid]
     sent = any(r.get("kind") == "order.sent" and _order_cid(r) == cid for r in mine)
-    return bool(rejected) and not sent and all(post_refused(r) for r in rejected)
+    return bool(rejected) and not sent and all(post_refused(r, cid) for r in rejected)
 
 
 def opening_in_journal(rows: list, open_cid: str) -> Optional[str]:
@@ -426,6 +440,11 @@ def account_positions(api) -> list:
     p = api.positions()
     if not isinstance(p, list) or any(not isinstance(x, dict) for x in p):
         raise RuntimeError(f"the positions answer is not a list of positions ({type(p).__name__}): nothing is decided on it")
+    # A row with no symbol cannot be put under any underlying: skipped, the whole account read as holding nothing and a
+    # held spread as gone. (A row whose symbol is readable and whose quantity is not is left to option_legs, which
+    # answers "cannot tell" for that underlying alone.)
+    if any(not isinstance(x.get("symbol"), str) or not x.get("symbol") for x in p):
+        raise RuntimeError("the positions answer has a row with no symbol: nothing is decided on it")
     return p
 
 
@@ -469,7 +488,10 @@ def spread_opening(rows: list, st: dict, open_cid: str, api=None) -> tuple:
       * the journal holds a 'spread.check' row for this spread (same short leg and open date, no 'order.rejected' for
         its opening order) and the broker answers 404. The journal saw it held and this account has no such order:
         these are the keys of another account. Recording 'spread.unfilled' or 'spread.gone' here would put a wrong row
-        into the forward record for good.
+        into the forward record for good. Raised as OtherAccount;
+      * the journal holds an 'order.sent' row for the opening id (the broker accepted it and answered with an order
+        id) and the broker answers 404 for it: the same conclusion, also OtherAccount. A 404 stays ("unfilled", None)
+        only for an id the journal never saw accepted (a POST lost to a timeout or a 5xx that created nothing).
 
     A 'spread.check' row alone is NOT evidence that a spread was held. The checks of 2026-10-21 and 10-22 in the paper
     journal and of 2026-11-13 and 11-16 in the widened one were written for spreads whose opening order had expired or
@@ -490,8 +512,13 @@ def spread_opening(rows: list, st: dict, open_cid: str, api=None) -> tuple:
                    for r in rows)
     checked = any(not r.get("dry_run") and r.get("kind") == "spread.check" and (r.get("state") or {}).get("short") == st.get("short")
                   and (r.get("state") or {}).get("opened") == st.get("opened") for r in rows)
+    if any(not r.get("dry_run") and r.get("kind") == "order.sent" and _order_cid(r) == open_cid for r in rows):
+        # an 'order.sent' row is the broker's own acceptance of this id; an account that answers 404 for it is another one
+        raise OtherAccount(f"the journal holds the broker's acceptance of {open_cid} (order.sent) and this account has no such order "
+                           f"(404): the keys of another account, or an account that was reset? The state file is kept and nothing is planned; "
+                           f"after a reset of the paper account, set the state file aside by hand (mandel/OPERATIONS.md)")
     if checked and not rejected:
-        raise RuntimeError(f"the journal has spread.check rows for {st.get('short')} opened {st.get('opened')}, and this account has no "
+        raise OtherAccount(f"the journal has spread.check rows for {st.get('short')} opened {st.get('opened')}, and this account has no "
                            f"order {open_cid} (404): the keys of another account? The state file is kept and nothing is planned")
     return "unfilled", None
 
@@ -501,7 +528,11 @@ def spread_closing(rows: list, st: dict, api=None) -> Optional[tuple]:
     closing orders sent for it under "closing" (kept since 2026-12-10: before that the state was set aside as closed the
     moment a closing order was SENT, and both closing orders in the widened record, USO 2026-10-30 and GLD 2026-11-05,
     expired unfilled with the spread still in the account and no state file naming it). Evidence: a filled 'order.fill'
-    row for one of those ids, else the broker's record of it. A broker that cannot be asked raises (see order_or_none)."""
+    row for one of those ids, else the broker's record of it. A broker that cannot be asked raises (see order_or_none).
+
+    A 404 for a closing id the journal holds as ACCEPTED ('order.sent') raises OtherAccount, as spread_opening does for
+    an opening id: read as "not filled", our own closing fill in the broker's activities then looked like someone
+    else's buy-back and the spread was journaled 'spread.gone'."""
     ids = [str(c) for c in (st.get("closing") or [])]
     for cid in reversed(ids):
         if any(not r.get("dry_run") and r.get("kind") == "order.fill" and r.get("client_order_id") == cid and _order_filled(r) for r in rows):
@@ -511,8 +542,232 @@ def spread_closing(rows: list, st: dict, api=None) -> Optional[tuple]:
             if ended_unfilled_in_journal(rows, cid):       # the reconcile already journaled its end (GLD 2026-11-05: expired, 0 filled)
                 continue
             o = order_or_none(api, cid)
+            if o is None and any(not r.get("dry_run") and r.get("kind") == "order.sent" and _order_cid(r) == cid for r in rows):
+                raise OtherAccount(f"the journal holds the broker's acceptance of {cid} (order.sent) and this account has no such order "
+                                   f"(404): the keys of another account, or an account that was reset? The state file is kept and nothing "
+                                   f"is planned; after a reset of the paper account, set the state file aside by hand (mandel/OPERATIONS.md)")
             if o is not None and _order_filled(o):
                 return "broker order", cid
+    return None
+
+
+def order_legs(order: dict) -> tuple:
+    """(symbols sold, symbols bought) of a journaled multi-leg order."""
+    legs = order.get("legs") or []
+    return ([leg.get("symbol") for leg in legs if leg.get("side") == "sell"], [leg.get("symbol") for leg in legs if leg.get("side") == "buy"])
+
+
+def unrecorded_spreads(rows: list, open_prefix: str, close_prefix: str, live: Optional[dict], is_plan=None) -> list:
+    """[(state, opening client id)] for every spread a sleeve OPENED (a sent opening order under ``open_prefix`` for one
+    short and one long leg, quantity 1, filled in the journal) whose end the journal does not hold: no 'spread.closed'
+    or 'spread.gone' row names it, no closing order of ours for its legs (``close_prefix``) filled, and the live state
+    ``live`` does not name it (the options run records the end of a named spread itself). Oldest first; the state
+    carries the expiry read from the OCC symbol, the credit of that day's 'spread.plan' row (``is_plan`` picks the
+    sleeve's own plan rows) and the closing orders sent for its legs.
+
+    Why: until 2026-12-10 a state file was set aside the moment a closing order was SENT. USO 152/150 (opened
+    2026-10-20) had its closing order of 2026-10-30 expire, sat in the account unnamed and expired on 2026-11-20 with
+    the box off: a filled opening with no end anywhere in T-568's record. GLD 340/335 (opened 2026-11-03) sat unnamed
+    the same way and goes the same way if no options run restores it before its expiry on 2026-12-18."""
+    sent = [r.get("order") or {} for r in rows if r.get("kind") == "order.sent" and not r.get("dry_run")]
+    ended = {((r.get("state") or {}).get("short"), str((r.get("state") or {}).get("opened")))
+             for r in rows if r.get("kind") in ("spread.closed", "spread.gone")}
+    out, seen = [], set()
+    for o in sent:
+        cid = str(o.get("client_order_id") or "")
+        if not cid.startswith(open_prefix) or cid in seen or str(o.get("qty")) != "1" or not filled_in_journal(rows, cid):
+            continue
+        seen.add(cid)
+        sells, buys = order_legs(o)
+        if len(sells) != 1 or len(buys) != 1:
+            continue
+        short, long_, opened = sells[0], buys[0], cid[len(open_prefix):]
+        exp = occ_expiry(str(short))
+        if exp is None or exp != occ_expiry(str(long_)) or (short, opened) in ended:
+            continue
+        if live and live.get("short") == short and str(live.get("opened")) == opened:
+            continue
+        closing = list(dict.fromkeys(str(c.get("client_order_id")) for c in sent
+                                     if str(c.get("client_order_id") or "").startswith(close_prefix) and order_legs(c) == ([long_], [short])
+                                     and str(c.get("client_order_id"))[len(close_prefix):] >= opened))
+        if any(filled_in_journal(rows, c) for c in closing):
+            continue
+        credit = next(((r.get("plan") or {}).get("credit_mid") for r in rows
+                       if r.get("kind") == "spread.plan" and str(r.get("day")) == opened and r.get("plan") and (is_plan is None or is_plan(r))), None)
+        out.append(({"expiry": exp.isoformat(), "short": short, "long": long_, "credit": credit, "opened": opened, "closing": closing}, cid))
+    return out
+
+
+SWEPT_ENDED = "no state file named this spread when it ended"
+SWEPT_CLOSED = "no state file named this spread when it was closed"
+
+
+def sweep_ended_spreads(api, found: list, rows: list, today: date, positions: list, journal, label: str) -> None:
+    """For each spread of ``found`` (unrecorded_spreads) whose expiry day has PASSED and whose short leg the account no
+    longer lists, journal its end once: 'spread.closed' when one of our own closing orders for it filled (asked of the
+    broker when the journal does not say), else 'spread.gone' with the broker's activity rows. ``journal(kind,
+    payload)`` is the sleeve's own writer. Sends nothing and plans nothing. A spread whose activities cannot be read is
+    left for the next run: its end is recorded from the broker's record or not at all. Nothing here may stop the
+    options run, so every failure is printed and the run goes on."""
+    try:
+        for st, cid in found:
+            if date.fromisoformat(st["expiry"]) >= today:
+                continue
+            if spread_held(positions, st["short"]):
+                continue                         # still listed after its expiry: the caller watches it until the broker removes it
+            closed = spread_closing(rows, st, api)             # a closing order of OURS that filled is a close, not "gone"
+            if closed:
+                journal("spread.closed", {"day": today, "state": st, "confirmed_by": closed[0], "closing_order": closed[1],
+                                          "opening_order": cid, "swept": SWEPT_CLOSED})
+                continue
+            payload = spread_gone_payload(api, st, today, positions, "order.fill")
+            if payload.get("activities") is None:
+                print(f"{label}: the end of the spread opened by {cid} is not recorded yet: the broker's activities could not be read "
+                      f"({payload.get('error')}); tried again next run")
+                continue
+            journal("spread.gone", {**payload, "end_seen": spread_end_seen(payload), "opening_order": cid, "swept": SWEPT_ENDED})
+    except Exception as e:                     # noqa: BLE001 - bookkeeping for the record; the run goes on
+        print(f"{label}: the sweep for ended spreads failed ({type(e).__name__}: {e}); tried again next run")
+
+
+def unrecorded_spread_settled(api, found: list, rows: list, today: date, positions: list, journal, label: str) -> bool:
+    """Called when no state names a spread on ``label`` and the account shows no option position there, before a plan.
+    True: plan. False: the journal shows a spread of this sleeve OPENED there and still unexpired (``found``, from
+    unrecorded_spreads with no live state), nothing records its end, and the account does not show it. That is either
+    an end nobody recorded or a positions answer that is incomplete:
+
+      * one of our own closing orders for it filled (the broker is asked): 'spread.closed', and planning goes on;
+      * the broker's activities show the end (spread_end_seen): 'spread.gone' is journaled and planning goes on;
+      * they show none, or the broker cannot be asked: 'spread.unknown', and NOTHING is planned there today. A second
+        spread is never opened beside one that may still be held (2026-11-11 and 11-12: two opening orders were sent
+        beside the unnamed GLD 340/335; only the broker's refusal stopped them). It resolves by itself: the next run
+        that sees the legs restores the spread or flags it, and past its expiry the sweep records its end."""
+    for st, cid in found:
+        if date.fromisoformat(st["expiry"]) < today:
+            continue                             # ended by date: the sweep's to record, never a reason not to plan
+        try:
+            closed = spread_closing(rows, st, api)             # a closing order of OURS that filled is a close, not "gone"
+        except Exception as e:                   # noqa: BLE001 - "could not ask": nothing is planned beside it today
+            journal("spread.unknown", {"day": today, "state": st, "opening_order": cid, "error": f"{type(e).__name__}: {e}"[:300]})
+            return False
+        if closed:
+            journal("spread.closed", {"day": today, "state": st, "confirmed_by": closed[0], "closing_order": closed[1],
+                                      "opening_order": cid, "swept": SWEPT_CLOSED})
+            continue
+        payload = spread_gone_payload(api, st, today, positions, "order.fill")
+        seen = spread_end_seen(payload)
+        if seen is None:
+            journal("spread.unknown", {"day": today, "state": st, "opening_order": cid,
+                                       "error": (f"the journal shows {cid} filled and nothing records the end of that spread; the account "
+                                                 f"shows no option position on {label} and the broker's activities show no end"
+                                                 + (f" (they could not be read: {payload.get('error')})" if payload.get("activities") is None else "")
+                                                 + ": nothing is planned beside a spread that may still be held")[:500]})
+            return False
+        journal("spread.gone", {**payload, "end_seen": seen, "opening_order": cid, "swept": SWEPT_ENDED})
+    return True
+
+
+def state_incomplete(name: str, st: dict) -> Optional[str]:
+    """A line for the account checks when a state file lacks what every reader of it needs (short, long, expiry, and the
+    credit the exit rule reads), else None. No sleeve writes such a file; one edited by hand read as a KeyError and a
+    traceback, and the options run fails on it the same way ('phase.failed'), so the install stops until a person sets
+    the file right or aside."""
+    missing = [k for k in ("short", "long", "expiry") if not st.get(k)]
+    if not missing:
+        try:
+            date.fromisoformat(str(st["expiry"])[:10])
+        except ValueError:
+            missing = ["expiry (not a date)"]
+    try:
+        float(st["credit"])
+    except KeyError:
+        missing.append("credit")
+    except (TypeError, ValueError):
+        missing.append("credit (not a number)")
+    if missing:
+        return (f"{name} is incomplete: it lacks {', '.join(missing)} (it holds {sorted(st)}). The options run cannot read it and "
+                f"fails every day until a person sets it right or aside")
+    return None
+
+
+def anchor_mismatch(rows: list, api, prefix: str) -> Optional[str]:
+    """The account checks call this when nothing the account HOLDS ties it to the journal (no state-named spread is
+    held). It asks the broker for one order the journal saw filled under ``prefix``: the newest share order when there
+    is one (the lookup by client order id is documented for those), else the newest of any kind. A mismatch text when
+    this account has no such filled order, None when it has, when the journal has no filled order, or when the client
+    cannot look orders up (a test fake). A broker that cannot be asked raises: unverified is not verified.
+
+    Why the paper runner needs it too (review 2026-12-15): its notes for "expires today", "its closing order filled" and
+    "its opening order ended unfilled" rest on the journal alone, so with no share lot open the keys of ANOTHER account
+    passed the check."""
+    if getattr(api, "order_by_client_id", None) is None:
+        return None
+    fills = [r for r in rows if not r.get("dry_run") and r.get("kind") == "order.fill" and _order_filled(r)
+             and str(r.get("client_order_id") or "").startswith(prefix)]
+    if not fills:
+        return None
+    shares = [r for r in fills if str(r.get("order_class") or "") != "mleg"]
+    cid = str((shares or fills)[-1].get("client_order_id"))
+    o = order_or_none(api, cid)
+    if o is None or not _order_filled(o):
+        return (f"no spread in state is held, and this account has no filled order {cid}, the newest "
+                f"{'share order' if shares else 'one'} the journal saw filled: the keys of another account?")
+    return None
+
+
+def spread_size_report(positions: list, st: dict, today: Optional[date] = None) -> tuple:
+    """(mismatch or None, note or None) for a spread whose short leg IS held, from the two quantities the account shows
+    against the one spread (short 1, long 1) the state names. The account checks call this; nothing here sends or plans.
+
+      * the long leg is missing, or not long: a STOP. The record says a defined-risk spread and the account holds a
+        short put with nothing under it. Being short the state's own contract says this IS the right account, so the
+        text says a person must look, not "another account". On the spread's expiry day (``today``) it is a NOTE: the
+        broker may take the two legs off one at a time that evening, and the next options run records the end;
+      * any other difference from -1 / +1 (two spreads where the state names one, or the same contracts held by the
+        account's other user): a NOTE. More than the record says is not "another account".
+
+    A quantity that cannot be read is a note: the options run journals 'spread.unknown' for it and sends nothing."""
+    try:
+        legs = {p.get("symbol"): float(p.get("qty")) for p in positions if p.get("symbol") in (st["short"], st["long"])}
+    except (TypeError, ValueError):
+        return None, f"a quantity on {st['short']} / {st['long']} cannot be read; the options run sends nothing on it"
+    short, long_ = legs.get(st["short"], 0.0), legs.get(st["long"], 0.0)
+    if long_ <= 0:
+        text = (f"the account is short {st['short']} ({short:g}) and holds no long {st['long']} ({long_:g}): a short put with "
+                f"nothing under it, where the state names a spread")
+        if today is not None and str(st.get("expiry"))[:10] == today.isoformat():
+            return None, text + ". It expires today: the broker may be taking the legs off one at a time; the next options run records its end"
+        return text + ". The account is the right one (it is short the state's own contract); a person must look at it before the timers run", None
+    if (short, long_) != (-1.0, 1.0):
+        return None, f"the state names one spread and the account shows {short:g} {st['short']} and {long_:g} {st['long']}"
+    return None, None
+
+
+def spread_end_seen(row: dict) -> Optional[str]:
+    """Why a 'spread.gone' row may be written for the payload ``row`` (spread_gone_payload), or None when nothing shows
+    that the spread ended. An end is one of:
+
+      * the broker's activities hold an expiration, an assignment or an exercise on one of the spread's two contracts.
+        A row of those types booked under the underlying's root alone (the share side of an assignment, or another
+        contract's) is kept in the record and is NOT an end: it cannot be tied to this spread, and the expiration of an
+        older spread on the same root, dated after this one opened, would end this one in the record;
+      * they hold a fill that BOUGHT the short leg after the open (a buy-back that was not one of our closing orders:
+        by hand, or by the broker);
+      * the expiry day has passed: the contracts no longer exist, so nothing can be held, whatever the activities say
+        (whether the paper venue writes an expiration row for a spread that dies worthless is not documented).
+
+    Without one of these, "the short leg is not in this positions answer" is not an end. Until 2026-12-15 it was
+    journaled 'spread.gone' and a new spread could be planned the same run: one incomplete positions answer (a list
+    with the stock rows only) would have opened a second spread beside each held one, the 2026-11-11 incident again."""
+    short, long_ = (row.get("state") or {}).get("short"), (row.get("state") or {}).get("long")
+    for a in row.get("activities") or []:
+        typ = str(a.get("type") or "")
+        if typ in OPTION_END_ACTIVITIES and a.get("symbol") in (short, long_):
+            return f"{typ} on {a.get('symbol')} ({a.get('date')})"
+        if a.get("symbol") == short and str(a.get("side") or "").lower().startswith("buy"):
+            return f"a fill that bought back {short} ({a.get('date')})"
+    if row.get("past_expiry"):
+        return "the expiry day has passed"
     return None
 
 

@@ -503,6 +503,11 @@ def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
                     # runs that could not tell what became of a spread in state (the broker could not be asked, or its
                     # answer contradicts the journal): the state file stayed and nothing was planned for that underlying
                     "unknown": sum(1 for r in wide if r.get("kind") == "spread.unknown"),
+                    # an order phase that died before it finished (wide.main journals one row; the paper runner has
+                    # done so since October): the day is not simply absent from the journal
+                    "phase_failed": sum(1 for r in wide if r.get("kind") == "phase.failed"),
+                    # exits that were due and sent no order: a leg had no quote, or the legs were listed past expiry
+                    "no_order": sum(1 for r in wide if r.get("kind") == "spread.check" and r.get("no_order")),
                     "n_now": len(normal)}
     try:
         fam = json.loads((base / "status.json").read_text()).get("families", {})
@@ -661,8 +666,10 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                        source="capture box wide-journal.jsonl")
         elif tid == "T-568":
             p = box[tid]
-            row.update(n_now=p["n_now"], fills=p["filled"], status=(f"running: {p['filled']} spread(s) open, {p['expired']} opening "
-                                                                    "order(s) expired at the mid" if (p["filled"] or p["expired"])
+            # 'filled' counts opening orders ever filled, not spreads held now: printed as "open" it read 3 open with 2
+            # held on 2026-12-15, and would have gone on reading 3 after both closed.
+            row.update(n_now=p["n_now"], fills=p["filled"], status=(f"running: {p['filled']} opening order(s) filled, {p['expired']} "
+                                                                    "expired at the mid" if (p["filled"] or p["expired"])
                                                                     else "installed: first record after tonight's run")
                        + (f"; {p['gone']} spread(s) gone from the account unwatched (spread.gone rows: expired or assigned, no P&L booked)"
                           if p["gone"] else "")
@@ -671,7 +678,10 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                        + (f"; {len(p['outage_closed'])} spread(s) closed late after the outage, not counted as cycles" if p["outage_closed"] else "")
                        + (f"; {p['restored']} spread(s) restored from the journal" if p["restored"] else "")
                        + (f"; {p['orphan_days']} underlying-day(s) with option positions no state names, nothing planned (spread.orphan)"
-                          if p["orphan_days"] else ""),
+                          if p["orphan_days"] else "")
+                       + (f"; {p['no_order']} exit(s) due with no order sent (a leg had no quote, or the legs were listed past expiry)"
+                          if p.get("no_order") else "")
+                       + (f"; {p['phase_failed']} order run(s) failed (phase.failed rows)" if p.get("phase_failed") else ""),
                        next_step="none: runs on its timers", started=REGISTERED.get(tid) if p["filled"] else None,
                        source="capture box wide-journal.jsonl")
         elif tid == "T-744":

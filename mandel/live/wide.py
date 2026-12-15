@@ -43,6 +43,7 @@ import argparse
 import json
 import os
 import sys
+import traceback
 import uuid
 from dataclasses import dataclass
 from datetime import date, datetime, time as dtime, timedelta
@@ -159,9 +160,13 @@ def plan_spread(underlying: str, today: date, spot: float, book: dict, budget: f
 
 # -------------------------------------------------------------------------------------------------- runner --
 
+_DRY_ROWS: list = []                           # what this dry run has printed in place of journaling it (see _seen)
+
+
 def _journal(kind: str, payload: dict, dry: bool) -> None:
     rec = {"ts": datetime.now(ET).isoformat(timespec="seconds"), "kind": kind, "dry_run": dry, **payload}
     if dry:
+        _DRY_ROWS.append(json.loads(json.dumps({**rec, "dry_run": False}, default=str)))      # in the form the journal would hold
         print(json.dumps(rec, default=str, indent=1)); return
     STATE.mkdir(parents=True, exist_ok=True)
     with open(JOURNAL, "a") as f:
@@ -185,6 +190,15 @@ def _rows() -> list:
         if isinstance(r, dict) and not r.get("dry_run"):
             out.append(r)
     return out
+
+
+def _seen(dry: bool) -> list:
+    """The journal's rows and, in a dry run, the rows this run has printed so far in place of journaling them. Every
+    decision of the options run that reads the journal reads this: until 2026-12-15 a dry run could not see its own
+    earlier rows, so after printing 'spread.closed' or 'spread.gone' for a spread it went on to print a second, different
+    end for it ('swept', or 'spread.unknown' and no plan) that the real run never writes. A preview that differs from the
+    run it previews is worse than none."""
+    return _rows() + (_DRY_ROWS if dry else [])
 
 
 def _guard(phase: str) -> None:
@@ -224,9 +238,11 @@ def phase_close(api, dry: bool, now: Optional[datetime] = None) -> None:
     sess = _calendar(api, today)
     if today not in sess:
         print(f"{today} is not a session"); return
+    if not dry and not sess[today]:
+        # raised, not printed: main records it as 'phase.failed'. Printed, the day was simply absent from the journal.
+        raise RuntimeError(f"/v2/calendar gave no close time for {today}: the window is unknown, nothing sent")
     if not dry and not in_close_window(now, sess[today]):
-        print(f"outside the closing-auction window for a {sess[today]} close" if sess[today] else
-              f"/v2/calendar gave no close time for {today}: the window is unknown, nothing sent"); return
+        print(f"outside the closing-auction window for a {sess[today]} close"); return
     acct = api.account()
     cash = float(acct.get("cash") or 0)
     held = {p["symbol"]: int(float(p["qty"])) for p in api.positions() if p["symbol"] in ("IWM", "IEF")}
@@ -272,8 +288,8 @@ def _unheld_spread(api, u: str, path: Path, st: dict, today: date, positions: li
     closed, gone or unfilled and the caller plans again today. False: nothing may be planned for this underlying today
     (its opening order is still working, or the broker could not be asked or contradicts the journal: 'spread.pending'
     or 'spread.unknown', the state file stays)."""
-    from mandel.live.alpaca import spread_closing, spread_gone_payload, spread_opening
-    rows = _rows()
+    from mandel.live.alpaca import spread_closing, spread_end_seen, spread_gone_payload, spread_opening
+    rows = _seen(dry)
     try:
         closed = spread_closing(rows, st, api)
         verdict, how = ("closed", None) if closed else spread_opening(rows, st, f"w-{u}-open-{st.get('opened')}", api)
@@ -289,19 +305,24 @@ def _unheld_spread(api, u: str, path: Path, st: dict, today: date, positions: li
         # It WAS held and no closing order of ours filled: it expired, was assigned (these are American, physically
         # settled) or was closed by the broker while the box was down. Journaled with the broker's activity rows on the
         # two legs and no guessed P&L; recording it as 'unfilled' would erase a spread from the forward record.
-        _journal("spread.gone", {"underlying": u, **spread_gone_payload(api, st, today, positions, how)}, dry)
+        # Only when an END was seen (alpaca.spread_end_seen): otherwise this is one positions answer without the leg, the
+        # state stays and nothing is planned beside a spread that may well be held.
+        payload = spread_gone_payload(api, st, today, positions, how)
+        seen = spread_end_seen(payload)
+        if seen is None:
+            _journal("spread.unknown", {"underlying": u, "day": today, "state": st,
+                                        "error": (f"the account does not show the short leg {st['short']}, its expiry has not passed and the "
+                                                  "broker's activities show no expiry, assignment, exercise or buy-back on it"
+                                                  + (f" (they could not be read: {payload.get('error')})" if payload.get("activities") is None else "")
+                                                  + ": not recorded as gone, the state is kept and nothing is planned")[:500]}, dry)
+            return False
+        _journal("spread.gone", {"underlying": u, **payload, "end_seen": seen}, dry)
         verdict = "gone"
     else:
         _journal("spread.unfilled", {"underlying": u, "day": today, "state": st}, dry)
     if not dry:
         path.rename(STATE / f"spread-{u}-{verdict}-{today}.json")
     return True
-
-
-def _order_legs(order: dict) -> tuple:
-    """(symbols sold, symbols bought) of a journaled multi-leg order."""
-    legs = order.get("legs") or []
-    return ([l.get("symbol") for l in legs if l.get("side") == "sell"], [l.get("symbol") for l in legs if l.get("side") == "buy"])
 
 
 def _restorable(rows: list, u: str, legs: dict, today: date) -> tuple:
@@ -311,8 +332,9 @@ def _restorable(rows: list, u: str, legs: dict, today: date) -> tuple:
       * the account holds exactly two option positions on the root: short exactly 1 of one, long exactly 1 of the other;
       * the journal has an 'order.sent' opening order of this sleeve (w-<u>-open-<day>, quantity 1) that sold the short
         leg and bought the long one, and an 'order.fill' row shows that order filled;
-      * no closing order of this sleeve for those two legs, sent on or after that day, shows filled in the journal (the
-        journal would then say "closed" and the account "held": not ours to settle);
+      * no closing order of this sleeve for those two legs, sent on or after that day, shows filled in the journal, and
+        no 'spread.closed' or 'spread.gone' row names that spread (the journal would then say "ended" and the account
+        "held": not ours to settle);
       * the credit and expiry can be read from the journal (the newest 'spread.check' state for these legs and that open
         day, else that day's 'spread.plan'), and the expiry agrees with the OCC symbol.
 
@@ -321,6 +343,7 @@ def _restorable(rows: list, u: str, legs: dict, today: date) -> tuple:
     account still held it and no state named it; the next run would have planned a second GLD spread beside it and its
     expiry on 2026-12-18 would have been recorded nowhere."""
     from mandel.live.alpaca import filled_in_journal, occ_expiry
+    from mandel.live.alpaca import order_legs as _order_legs
     if len(legs) != 2:
         return None, f"{len(legs)} option position(s) on {u}: one spread is exactly two"
     shorts, longs = [k for k, q in legs.items() if q == -1], [k for k, q in legs.items() if q == 1]
@@ -343,6 +366,12 @@ def _restorable(rows: list, u: str, legs: dict, today: date) -> tuple:
     done = [c for c in closing if filled_in_journal(rows, c)]
     if done:
         return None, f"the journal shows closing order {done[-1]} filled, and the account still holds both legs"
+    # A spread the journal already records as ended is never brought back: the options run writes 'spread.closed' when
+    # the BROKER shows a closing order filled that the reconcile has not journaled yet, and the two legs may still be in
+    # the positions answer that same minute. Restored here, a second closing order would go out against them.
+    if any(r.get("kind") in ("spread.closed", "spread.gone") and (r.get("state") or {}).get("short") == short
+           and str((r.get("state") or {}).get("opened")) == opened for r in rows):
+        return None, f"the journal records the spread opened by {cid} as ended (spread.closed or spread.gone), and the account still holds both legs"
     st = None
     for r in rows:                                       # oldest first: the last match is the newest
         got = r.get("state") or {}
@@ -361,6 +390,36 @@ def _restorable(rows: list, u: str, legs: dict, today: date) -> tuple:
     if not ok:
         return None, f"the journal's rows for {cid} do not give a usable credit and expiry"
     return {**st, "expiry": exp.isoformat(), "closing": closing, "restored": today.isoformat()}, cid
+
+
+def _unrecorded(rows: list, u: str, live: Optional[dict]) -> list:
+    """[(state, opening client id)] for every spread of this sleeve on ``u`` that the journal shows OPENED and whose end
+    it does not hold (alpaca.unrecorded_spreads, the rule the paper runner uses for XSP)."""
+    from mandel.live.alpaca import unrecorded_spreads
+    return unrecorded_spreads(rows, f"w-{u}-open-", f"w-{u}-close-", live, lambda r: str(r.get("underlying")) == u)
+
+
+def _sweep_ended(api, u: str, live: Optional[dict], today: date, positions: list, dry: bool) -> None:
+    """Journal the end of each spread _unrecorded finds whose expiry day has PASSED and whose short leg the account no
+    longer lists (alpaca.sweep_ended_spreads). Sends nothing, plans nothing and never stops the run."""
+    from mandel.live.alpaca import sweep_ended_spreads
+    try:
+        rows = _seen(dry)
+        found = _unrecorded(rows, u, live)
+    except Exception as e:                     # noqa: BLE001 - bookkeeping for the record; the run goes on
+        print(f"{u}: the sweep for ended spreads failed ({type(e).__name__}: {e}); tried again next run")
+        return
+    sweep_ended_spreads(api, found, rows, today, positions, lambda kind, payload: _journal(kind, {"underlying": u, **payload}, dry), u)
+
+
+def _unrecorded_settled(api, u: str, today: date, positions: list, dry: bool) -> bool:
+    """Called when no state names a spread on ``u`` and the account shows no option position there, before a plan. True:
+    plan. False: the journal shows a spread of this sleeve opened on ``u``, unexpired, with no end recorded and none to
+    be seen at the broker: 'spread.unknown', nothing is planned (alpaca.unrecorded_spread_settled)."""
+    from mandel.live.alpaca import unrecorded_spread_settled
+    rows = _seen(dry)
+    return unrecorded_spread_settled(api, _unrecorded(rows, u, None), rows, today, positions,
+                                     lambda kind, payload: _journal(kind, {"underlying": u, **payload}, dry), u)
 
 
 def _unnamed_legs(u: str, positions: list, rows: list, today: date, dry: bool) -> tuple:
@@ -391,7 +450,7 @@ def _unnamed_legs(u: str, positions: list, rows: list, today: date, dry: bool) -
 
 def phase_options(api, dry: bool, now: Optional[datetime] = None) -> None:
     _guard("options")
-    from mandel.live.alpaca import account_positions, spread_held, spread_order
+    from mandel.live.alpaca import account_positions, option_legs, spread_closing, spread_held, spread_order
     now = now or datetime.now(ET)
     today = now.date()
     sess = _calendar(api, today)
@@ -400,24 +459,57 @@ def phase_options(api, dry: bool, now: Optional[datetime] = None) -> None:
     # The window hangs on the session's close, like the paper runner's options phase. Until 2026-12-10 this phase had
     # none: on an early close (13:00 on 2026-12-24) its one 15:27 run priced exits from post-close quotes and sent day
     # orders that Alpaca queues for the next session, writing state for a spread that did not exist yet.
+    if not dry and not sess[today]:
+        raise RuntimeError(f"/v2/calendar gave no close time for {today}: the window is unknown, nothing sent")
     if not dry and not in_close_window(now, sess[today], OPTIONS_WINDOW_MIN):
-        print(f"outside the options window ({OPTIONS_WINDOW_MIN[1]} to {OPTIONS_WINDOW_MIN[0]} minutes before a {sess[today]} close): nothing to do"
-              if sess[today] else f"/v2/calendar gave no close time for {today}: the window is unknown, nothing sent"); return
+        print(f"outside the options window ({OPTIONS_WINDOW_MIN[1]} to {OPTIONS_WINDOW_MIN[0]} minutes before a {sess[today]} close): nothing to do"); return
+    _DRY_ROWS.clear()
     done = {str(r.get("underlying")) for r in _rows() if r.get("kind") in DECIDED_KINDS and str(r.get("day")) == str(today)}
     positions = account_positions(api)         # not a list of positions raises: "no answer" must never read as "nothing held"
     for u in SPREADS:
         if not dry and u in done:              # the journal is what makes a second run in the window safe
             print(f"{u}: already decided for {today} (journal): nothing to do"); continue
         path = STATE / f"spread-{u}.json"
-        st = json.loads(path.read_text()) if path.exists() else None
+        # {} or [] in a file someone emptied by hand is no state: it must take the account look below, not skip it
+        st = (json.loads(path.read_text()) if path.exists() else None) or None
+        _sweep_ended(api, u, st, today, positions, dry)
+        if st and option_legs(positions, u) is None:
+            # Held or not cannot be told. Read as "not held", a held spread was journaled gone and its state set aside
+            # before the quantity was noticed; the state stays and nothing is sent or planned here today.
+            _journal("spread.unknown", {"underlying": u, "day": today, "state": st,
+                                        "error": f"an option position on {u} has a quantity that cannot be read: the state is kept, nothing is sent"}, dry)
+            continue
         if st and not spread_held(positions, st["short"]):
             if not _unheld_spread(api, u, path, st, today, positions, dry):
                 continue
             st = None                        # set aside: look at the account before planning again today
-        if st is None:
-            st, may_plan = _unnamed_legs(u, positions, _rows(), today, dry)
-            if not may_plan:
+        elif st and st.get("closing"):
+            # The account still shows the short leg. If one of THIS spread's closing orders filled, it is closed whatever
+            # the positions answer shows (a lagging read, or the same contract held by the account's other user): no
+            # second closing order goes out against legs that are no longer ours. The state is set aside as closed and
+            # what the account still shows goes through the look below ('spread.orphan': nothing planned beside it).
+            try:
+                closed = spread_closing(_seen(dry), st, api)
+            except Exception as e:             # noqa: BLE001 - "could not ask": nothing is sent for this underlying today
+                _journal("spread.unknown", {"underlying": u, "day": today, "state": st, "error": f"{type(e).__name__}: {e}"[:300]}, dry)
                 continue
+            if closed:
+                row = {"underlying": u, "day": today, "state": st, "confirmed_by": closed[0], "closing_order": closed[1],
+                       "legs_still_shown": {p.get("symbol"): p.get("qty") for p in positions if p.get("symbol") in (st["short"], st["long"])}}
+                _journal("spread.closed", row, dry)
+                if not dry:
+                    path.rename(STATE / f"spread-{u}-closed-{today}.json")
+                st = None
+        if st is None:
+            st, may_plan = _unnamed_legs(u, positions, _seen(dry), today, dry)
+            if not may_plan or (st is None and not _unrecorded_settled(api, u, today, positions, dry)):
+                continue
+        if st and today > date.fromisoformat(st["expiry"]):
+            # Its expiry has passed and the account still lists the leg: nothing can be bought back. No order is sent on
+            # contracts that no longer trade; the run after the broker removes them records the end ('spread.gone').
+            _journal("spread.check", {"underlying": u, "day": today, "state": st, "buyback_mid": None, "exit": None,
+                                      "no_order": f"expired {st['expiry']} and still listed in the account: waiting for the broker to remove the legs"}, dry)
+            continue
         if st:
             exp = date.fromisoformat(st["expiry"])
             sn = api.option_snapshots([st["short"], st["long"]])
@@ -427,10 +519,17 @@ def phase_options(api, dry: bool, now: Optional[datetime] = None) -> None:
             except (KeyError, TypeError):
                 mid = None
             why = S.spread_exit(today, exp, st["credit"], mid)
-            _journal("spread.check", {"underlying": u, "day": today, "state": st, "buyback_mid": mid, "exit": why}, dry)
-            if why:
+            row = {"underlying": u, "day": today, "state": st, "buyback_mid": mid, "exit": why}
+            if why and mid is None:
+                # No order is priced without a quote. Until 2026-12-15 the limit fell back to the spread's full width
+                # (5.00 on GLD: the most the spread can ever cost, offered as a debit) the first time the 21-day rule
+                # fired on a leg with no quote. The check is made again next session.
+                row["no_order"] = "a leg has no quote: no closing order is sent without a price; checked again next session"
+            _journal("spread.check", row, dry)
+            if why and mid is not None:
                 cid = f"w-{u}-close-{today}"
-                _send(api, spread_order(st["short"], st["long"], 1, mid if mid is not None else SPREADS[u], False, cid), dry)
+                # never a debit when the two mids say the book would pay to close (a negative mid went out as its absolute value)
+                _send(api, spread_order(st["short"], st["long"], 1, max(mid, 0.0), False, cid), dry)
                 if not dry:
                     # The state stays, with the closing order's id, until the account shows the spread gone: a day limit
                     # at the mid can expire (USO 2026-10-30 and GLD 2026-11-05 both did, and each spread then sat in the
@@ -482,59 +581,91 @@ def account_report(api, today: Optional[date] = None) -> tuple:
 
     A MISMATCH stops the install (exit 3). It means "this may be another account", the one thing the options phase
     cannot repair, since its rows would stay in T-568's forward record:
-      * a state file names an unexpired spread, the journal saw its opening order FILLED, no closing order of ours
-        filled, and the account is not short its short leg;
-      * the same with an opening order whose outcome the journal does not hold yet (sent, not reconciled);
+      * a state file names an unexpired spread, its opening order FILLED (the journal, else the broker's record of the
+        order), no closing order of ours filled, and the account is not short its short leg;
+      * the journal checked a spread as held and this account has no such opening order (alpaca.OtherAccount);
       * nothing in the account anchors it (no state-named spread is held) and the broker has no filled order under the
         newest client id the journal saw filled.
 
     A NOTE is printed and the install goes on, because the next options run settles it from the journal alone:
-      * a state file whose opening order the journal shows ended unfilled or refused (a stale file: on 2026-12-10 the
-        GLD 335/330 and USO 132/130 files stopped the install this way, and the account was the right one);
-      * a state file whose own closing order the journal shows filled;
+      * a state file whose opening order ended unfilled, was refused or never reached the broker (a stale file: on
+        2026-12-10 the GLD 335/330 and USO 132/130 files stopped the install this way, and the account was the right
+        one), or is still working there;
+      * a state file whose own closing order filled (the journal, else the broker);
+      * a state file whose spread expires today and whose short leg the account no longer shows;
       * option positions on a sleeve underlying that no state file names (restored or flagged 'spread.orphan' there)."""
-    from mandel.live.alpaca import account_positions, filled_in_journal, opening_in_journal, option_legs, order_or_none, spread_held, _order_filled
+    from mandel.live.alpaca import (OtherAccount, account_positions, anchor_mismatch, option_legs, spread_closing, spread_held,
+                                    spread_opening, spread_size_report, state_incomplete)
     today = today or datetime.now(ET).date()
     positions = account_positions(api)
     rows = _rows()
     bad, notes, anchored = [], [], False
     for u in SPREADS:
         path = STATE / f"spread-{u}.json"
-        st = json.loads(path.read_text()) if path.exists() else None
+        st = (json.loads(path.read_text()) if path.exists() else None) or None
         named = set()
-        if st and date.fromisoformat(str(st["expiry"])[:10]) >= today:
+        legs = option_legs(positions, u)
+        broken = state_incomplete(f"spread-{u}.json", st) if st else None
+        if broken:
+            bad.append(broken)
+            st = None                            # nothing below can read it; what the account holds on this root is still noted
+        if st and date.fromisoformat(str(st["expiry"])[:10]) < today:
+            # Past its expiry there is nothing to compare, and silence would read as "all recorded": the file still names
+            # a spread, and no row records its end until the next options run writes one.
+            notes.append(f"spread-{u}.json names {st['short']} / {st['long']}, which expired {st['expiry']}; the next options run "
+                         f"records its end ('spread.gone', with the broker's activities) and sets the file aside")
+        elif st and legs is None:
+            pass                                 # held or not cannot be told (spread_held would raise): the note below says so
+        elif st:
             what = f"spread-{u}.json names {st['short']} / {st['long']} (expiry {st['expiry']}, opened {st.get('opened')})"
             if spread_held(positions, st["short"]):
                 anchored, named = True, {st["short"], st["long"]}
+                wrong, odd = spread_size_report(positions, st, today)
+                if wrong:
+                    bad.append(f"{what}: {wrong}")
+                if odd:
+                    notes.append(f"{what}: {odd}")
             else:
-                seen = opening_in_journal(rows, f"w-{u}-open-{st.get('opened')}")
-                closed = [c for c in (st.get("closing") or []) if filled_in_journal(rows, str(c))]
-                if closed:
-                    notes.append(f"{what}: the journal shows its closing order {closed[-1]} filled; the next options run records it closed")
-                elif seen == "unfilled":
-                    notes.append(f"{what}: the journal shows its opening order ended unfilled or was refused, so this spread never "
-                                 f"existed; the next options run sets the file aside")
-                elif seen == "filled":
-                    bad.append(f"{what}: the journal saw its opening order FILLED and the account is not short {st['short']}")
+                # Settled the way the options run settles it: the journal first, then the broker's own record of the
+                # order (alpaca.spread_closing, alpaca.spread_opening). A broker that cannot be asked raises and the
+                # check stops unverified. Until 2026-12-15 only the journal was read here, so a closing order that
+                # filled an hour before the reconcile, or an opening POST lost to a timeout, read as "another account".
+                try:
+                    closed = spread_closing(rows, st, api)
+                    verdict, how = ("closed", None) if closed else spread_opening(rows, st, f"w-{u}-open-{st.get('opened')}", api)
+                except OtherAccount as e:
+                    bad.append(f"{what}: {e}")
+                    continue
+                if verdict == "closed":
+                    notes.append(f"{what}: its closing order {closed[1]} filled ({closed[0]}); the next options run records it closed")
+                elif verdict == "unfilled":
+                    notes.append(f"{what}: its opening order ended unfilled, was refused or never reached the broker, so this "
+                                 f"spread never existed; the next options run sets the file aside")
+                elif verdict == "pending":
+                    notes.append(f"{what}: its opening order is still working at the broker ({how}); nothing is held yet")
+                elif str(st["expiry"])[:10] == today.isoformat():
+                    notes.append(f"{what}: it expires today and the account no longer shows its short leg; the next options run "
+                                 f"records its end")
                 else:
-                    bad.append(f"{what}: the account is not short {st['short']} and the journal does not hold the outcome of its "
-                               f"opening order yet (sent today? the 16:22 reconcile records it; run this check again after it)")
-        legs = option_legs(positions, u)
+                    bad.append(f"{what}: its opening order FILLED ({how}) and the account is not short {st['short']}")
         if legs is None:
-            notes.append(f"an option position on {u} has a quantity that cannot be read; the options run plans nothing there")
+            notes.append(f"an option position on {u} has a quantity that cannot be read; the options run sends and plans nothing "
+                         f"there ('spread.unknown') and keeps any state file")
         else:
             extra = {k: q for k, q in legs.items() if k not in named}
             if extra:
                 notes.append(f"the account holds {extra} on {u} with no state file naming them; the next options run restores the "
                              f"spread from the journal or records 'spread.orphan' and plans nothing beside it")
+        # These are American, physically settled puts: an assignment leaves 100 shares of the underlying, and no sleeve
+        # on this account trades GLD, TLT or USO shares. Nothing here sells them; a person decides.
+        shares = [p.get("qty") for p in positions if p.get("symbol") == u]
+        if shares:
+            notes.append(f"the account holds {shares[0]} share(s) of {u}, which no sleeve trades: left by an assignment? No record "
+                         f"explains them and nothing here sells them")
     if not anchored:
-        fills = [str(r.get("client_order_id")) for r in rows if r.get("kind") == "order.fill" and _order_filled(r)
-                 and str(r.get("client_order_id") or "").startswith("w-")]
-        if fills and getattr(api, "order_by_client_id", None) is not None:
-            o = order_or_none(api, fills[-1])              # a broker that cannot be asked raises: the install stops, unverified
-            if o is None or not _order_filled(o):
-                bad.append(f"no spread in state is held, and this account has no filled order {fills[-1]}, the newest one the "
-                           f"journal saw filled: the keys of another account?")
+        wrong = anchor_mismatch(rows, api, "w-")           # a broker that cannot be asked raises: the install stops, unverified
+        if wrong:
+            bad.append(wrong)
     return bad, notes
 
 
@@ -543,7 +674,17 @@ def account_mismatches(api, today: Optional[date] = None) -> list:
 
 
 def phase_verify(api) -> int:
-    bad, notes = account_report(api)
+    """0: nothing contradicts the record. 3 (VERIFY_MISMATCH): something does, listed line by line. 1: the check could
+    not be made (the broker unreachable, an answer in a shape nothing here reads): the traceback, then one plain line,
+    because the installers print different advice for 1 and 3 and ACCEPT_ACCOUNT_MISMATCH cannot pass a check that did
+    not run."""
+    try:
+        bad, notes = account_report(api)
+    except Exception as e:                     # noqa: BLE001 - unverified is not verified, and it must say so in words
+        traceback.print_exc()
+        print(f"verify: the check could NOT be made ({type(e).__name__}: {str(e)[:300]}). Nothing was compared and nothing was "
+              f"changed; this is not an account mismatch.")
+        return 1
     for n in notes:
         print(f"verify: note: {n}")
     if not bad:
@@ -553,7 +694,8 @@ def phase_verify(api) -> int:
     for b in bad:
         print(f"  - {b}")
     print("Either these are the keys of another account, or the spread left it (closed by hand, assigned early, an account\n"
-          "reset). Nothing was changed. With the timers running, the next options run would record the difference as fact.")
+          "reset), or a line above names something a person must look at. Nothing was changed. With the timers running,\n"
+          "the next options run would record the difference as fact.")
     return VERIFY_MISMATCH
 
 
@@ -565,9 +707,26 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     from mandel.live.alpaca import Alpaca
     api = Alpaca(live=a.live)
-    return {"close": lambda: phase_close(api, a.dry_run), "options": lambda: phase_options(api, a.dry_run),
-            "reconcile": lambda: phase_reconcile(api), "status": lambda: phase_status(api),
-            "verify": lambda: phase_verify(api)}[a.phase]() or 0
+    run = {"close": lambda: phase_close(api, a.dry_run), "options": lambda: phase_options(api, a.dry_run),
+           "reconcile": lambda: phase_reconcile(api), "status": lambda: phase_status(api),
+           "verify": lambda: phase_verify(api)}[a.phase]
+    if a.phase not in ("close", "options"):
+        return run() or 0
+    try:
+        return run() or 0
+    except Exception as e:                     # noqa: BLE001
+        # An order phase that dies (the broker unreachable, a body in an unexpected shape, no close time in the
+        # calendar) sent nothing further. Until 2026-12-15 it left a bare traceback and no row: the day was absent
+        # from the journal, and an underlying decided before the failure looked like the whole run. One row, the
+        # traceback, and a non-zero exit so systemd marks the unit failed, as the paper runner does. A KILL file
+        # leaves through SystemExit and is not a failure. The rows written before the failure stand; a later run in
+        # the window takes up the underlyings not yet decided.
+        traceback.print_exc()
+        try:
+            _journal("phase.failed", {"phase": a.phase, "day": datetime.now(ET).date(), "error": f"{type(e).__name__}: {e}"[:300]}, a.dry_run)
+        except Exception:                      # noqa: BLE001 - the journal itself may be what failed
+            traceback.print_exc()
+        return 1
 
 
 if __name__ == "__main__":

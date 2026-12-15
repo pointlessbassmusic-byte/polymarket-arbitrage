@@ -311,7 +311,9 @@ def test_a_calendar_row_without_a_close_time_places_nothing(monkeypatch, tmp_pat
         def calendar(self, start, end):
             return [{"date": c["date"]} for c in _cal(start, end)]
     wapi = WideNoClose()
-    W.phase_close(wapi, dry=False, now=dt.datetime(2026, 12, 30, 15, 46, tzinfo=W.ET))    # IEF's month-end buy day
+    for phase in (W.phase_close, W.phase_options):                 # raised, as the runner does: main records 'phase.failed'
+        with pytest.raises(RuntimeError, match="no close time"):
+            phase(wapi, dry=False, now=dt.datetime(2026, 12, 30, 15, 46, tzinfo=W.ET))        # IEF's month-end buy day
     assert wapi.sent == [] and not jw.exists()
 
 
@@ -578,6 +580,8 @@ class Gone(Paper):
         if self.lookup_error:
             raise A.ApiError(*self.lookup_error)
         if self.open_order is None:
+            if any(o.get("client_order_id") == cid for o in self.sent):     # an order this broker accepted: a day limit that did not fill
+                return {"status": "expired", "filled_qty": "0", "client_order_id": cid}
             raise A.ApiError(404, f"GET /v2/orders:by_client_order_id -> 404: {cid}")
         return dict(self.open_order, client_order_id=cid)
 
@@ -1095,6 +1099,8 @@ class Spread(Gone):
     def order_by_client_id(self, cid):
         self.lookups.append(cid)
         if cid not in self.orders_known:
+            if any(o.get("client_order_id") == cid for o in self.sent):     # an order this broker accepted: a day limit that did not fill
+                return {"status": "expired", "filled_qty": "0", "client_order_id": cid}
             raise A.ApiError(404, f"GET /v2/orders:by_client_order_id -> 404: {cid}")
         return dict(self.orders_known[cid], client_order_id=cid)
 
@@ -1163,6 +1169,102 @@ def test_runner_records_a_spread_whose_closing_orders_all_expired_as_gone_at_exp
 
 # -------------------------------------------------------- what the broker's order record can and cannot say --
 
+def test_runner_does_not_record_a_held_spread_gone_on_one_positions_answer_without_it(monkeypatch, tmp_path):
+    """XSP 716/713 is in spread.json, its opening order filled, its expiry (2026-12-18) has not passed and the broker's
+    activities show no end. A positions answer without the leg is not an end: until 2026-12-15 it was journaled
+    'spread.gone', the state set aside, and a new spread planned in the same run."""
+    j = _state(monkeypatch, tmp_path)
+    (tmp_path / "spread.json").write_text(json.dumps(XSP))
+    j.write_text(json.dumps(OPEN_FILL) + "\n")
+    api = Spread()
+    api.legs, api.acts = False, []
+    _at(monkeypatch, "2026-12-15", "15:25")
+    R.phase_options(api, dry=False)
+    rows = _rows(j)
+    assert [r["kind"] for r in rows[1:]] == ["spread.unknown"] and "not recorded as gone" in rows[1]["error"] and rows[1]["state"] == XSP
+    assert json.loads((tmp_path / "spread.json").read_text()) == XSP and api.sent == []
+    api.acts_error = "503 unavailable"                             # activities that cannot be read change nothing
+    R.phase_options(api, dry=False)
+    assert _kinds(j)[1:] == ["spread.unknown"] * 2 and "could not be read" in _rows(j)[2]["error"]
+    api.acts_error = None
+    api.legs = True                                                # the next answer is whole: the spread is checked as held
+    _at(monkeypatch, "2026-12-16", "15:25")
+    R.phase_options(api, dry=False)
+    assert _kinds(j)[3:] == ["spread.check", "order.sent"] and api.sent[0]["client_order_id"] == "m-xsp-close-2026-12-16"
+
+    j2 = _state(monkeypatch, tmp_path / "b" if (tmp_path / "b").mkdir() is None else tmp_path)
+    (tmp_path / "b" / "spread.json").write_text(json.dumps(XSP))
+    j2.write_text(json.dumps(OPEN_FILL) + "\n")
+    api = Spread()                                                 # the broker shows an assignment on the short leg: an end
+    api.legs = False
+    api.acts = [{"id": "9", "activity_type": "OPASN", "symbol": XSP["short"], "qty": "1", "net_amount": "-300.00", "date": "2026-12-14"}]
+    _at(monkeypatch, "2026-12-15", "15:25")
+    R.phase_options(api, dry=False)
+    assert _kinds(j2)[1:] == ["spread.gone", "spread.plan"] and "OPASN" in _rows(j2)[1]["end_seen"]
+    assert (tmp_path / "b" / "spread-gone-2026-12-15.json").exists()
+
+
+def test_runner_sends_no_closing_order_without_a_quote_and_none_against_a_spread_already_closed(monkeypatch, tmp_path, capsys):
+    j = _state(monkeypatch, tmp_path)
+    (tmp_path / "spread.json").write_text(json.dumps(XSP))
+    j.write_text(json.dumps(OPEN_FILL) + "\n")
+
+    class NoQuote(Spread):
+        def option_snapshots(self, syms):
+            return {XSP["short"]: {"latestQuote": {"bp": 0.10, "ap": 0.14}}, XSP["long"]: {}}
+    api = NoQuote()
+    _at(monkeypatch, "2026-12-14", "15:25")                        # 4 days to expiry: the exit fires whatever the quotes say
+    R.phase_options(api, dry=False)
+    check = _rows(j)[1]
+    assert _kinds(j)[1:] == ["spread.check"] and check["buyback_mid"] is None and "no quote" in check["no_order"] and "days to expiry" in check["exit"]
+    assert api.sent == [] and json.loads((tmp_path / "spread.json").read_text()) == XSP          # until 2026-12-15: a 3.00 limit
+
+    class Crossed(Spread):
+        def option_snapshots(self, syms):
+            return {XSP["short"]: {"latestQuote": {"bp": 0.01, "ap": 0.03}}, XSP["long"]: {"latestQuote": {"bp": 0.04, "ap": 0.06}}}
+    api = Crossed()
+    _at(monkeypatch, "2026-12-15", "15:25")
+    R.phase_options(api, dry=False)
+    assert api.sent[0]["limit_price"] == "0.00" and _rows(j)[2]["buyback_mid"] == -0.03       # never 0.03 as a debit
+
+    # that order filled at the broker (the reconcile has not journaled it) and the account still lists both legs next day
+    api = Spread()
+    api.orders_known = {"m-xsp-close-2026-12-15": {"status": "filled", "filled_qty": "1"}}
+    _at(monkeypatch, "2026-12-16", "15:25")
+    R.phase_options(api, dry=False)
+    rows = _rows(j)
+    assert [r["kind"] for r in rows[4:]] == ["spread.closed", "spread.orphan"] and api.sent == []
+    assert rows[4]["confirmed_by"] == "broker order" and rows[4]["legs_still_shown"] == {XSP["short"]: "-1", XSP["long"]: "1"}
+    assert (tmp_path / "spread-closed-2026-12-16.json").exists() and not (tmp_path / "spread.json").exists()
+
+    # the account check on the evening a closing order filled: a note, and the installer goes on (exit 0)
+    (tmp_path / "v").mkdir()
+    jv = _state(monkeypatch, tmp_path / "v")
+    jv.write_text(json.dumps(OPEN_FILL) + "\n")
+    (tmp_path / "v" / "spread.json").write_text(json.dumps({**XSP, "closing": ["m-xsp-close-2026-12-15"]}))
+
+    class Evening(Spread):
+        legs = False
+        orders_known = {"m-xsp-close-2026-12-15": {"status": "filled", "filled_qty": "1"},
+                        "m-xsp-open-2026-11-03": {"status": "filled", "filled_qty": "1"}}     # the order the check asks this account for
+
+        def orders(self, status="all", after=None, limit=500):
+            return []
+    _at(monkeypatch, "2026-12-15", "18:00")
+    bad, notes = R.account_report(Evening())
+    assert bad == [] and len(notes) == 1 and "closing order m-xsp-close-2026-12-15 filled (broker order)" in notes[0]
+    capsys.readouterr()
+    assert R.phase_verify(Evening()) == 0
+    out = capsys.readouterr().out
+    assert "verify: note:" in out and "(1 note(s))" in out
+    (tmp_path / "v" / "spread.json").write_text(json.dumps(XSP))  # no closing order of ours, the opening filled, the leg is not there
+    bad, notes = R.account_report(Evening())
+    assert len(bad) == 1 and "its opening order FILLED (order.fill)" in bad[0] and notes == [] and R.phase_verify(Evening()) == R.VERIFY_MISMATCH
+    _at(monkeypatch, "2026-12-18", "18:00")                        # on its expiry day that is what expiry looks like
+    bad, notes = R.account_report(Evening())
+    assert bad == [] and len(notes) == 1 and "expires today" in notes[0]
+
+
 def test_runner_fails_the_options_phase_when_the_broker_cannot_be_asked_about_the_opening_order(monkeypatch, tmp_path):
     """A state file from the box's last afternoon: no fill row, no check row, so the broker's order record is the only
     evidence. A 503 on that lookup used to read as 'no such order': spread.unfilled, state renamed, a second spread
@@ -1183,15 +1285,17 @@ def test_runner_fails_the_options_phase_when_the_broker_cannot_be_asked_about_th
 
 def test_a_spread_the_journal_saw_held_that_this_account_never_ordered_is_another_accounts(monkeypatch, tmp_path):
     """The rebuild's key mix-up at run time: check rows say held, the broker these keys open answers 404 for the opening
-    order. Neither 'gone' nor 'unfilled' is true of the spread; nothing is journaled about it and nothing is planned."""
+    order. Neither 'gone' nor 'unfilled' is true of the spread: 'spread.unknown' says what was found, the state file is
+    kept and nothing is planned (until 2026-12-15 the paper runner raised here and the day's row was 'phase.failed')."""
     j = _state(monkeypatch, tmp_path)
     _at(monkeypatch, "2026-12-10", "15:25")
     (tmp_path / "spread.json").write_text(json.dumps(ST))
     j.write_text(json.dumps(_check_row()) + "\n")
     api = Gone()                                                   # 404 for every client order id
-    with pytest.raises(RuntimeError, match="another account"):
-        R.phase_options(api, dry=False)
-    assert _kinds(j) == ["spread.check"] and api.sent == [] and (tmp_path / "spread.json").exists()
+    R.phase_options(api, dry=False)
+    rows = _rows(j)
+    assert [r["kind"] for r in rows] == ["spread.check", "spread.unknown"] and "another account" in rows[1]["error"]
+    assert api.sent == [] and (tmp_path / "spread.json").exists()
     # the same question in the widened sleeves stops that underlying only
     jw = _state(monkeypatch, tmp_path / "w", W)
     (tmp_path / "w").mkdir()
@@ -1350,7 +1454,8 @@ def test_verify_names_what_the_account_does_not_hold_and_exits_3(monkeypatch, tm
     j = _state(monkeypatch, tmp_path)
     j.write_text("".join(json.dumps(r) + "\n" for r in [
         {"kind": "order.fill", **_fill("m-cls-QQQM-2026-11-16-aaaaaa", "QQQM", "buy", "272.23", "2026-11-16T20:44:09Z"), "qty": "4", "filled_qty": "4"},
-        {"kind": "order.fill", **_fill("m-cls-SPYM-2026-11-16-bbbbbb", "SPYM", "buy", "86.95", "2026-11-16T20:44:11Z"), "qty": "10", "filled_qty": "10"}]))
+        {"kind": "order.fill", **_fill("m-cls-SPYM-2026-11-16-bbbbbb", "SPYM", "buy", "86.95", "2026-11-16T20:44:11Z"), "qty": "10", "filled_qty": "10"},
+        OPEN_FILL]))                                               # the spread's opening order filled: a state file alone proves nothing
     (tmp_path / "spread.json").write_text(json.dumps(XSP))
     _at(monkeypatch, "2026-12-10", "11:00")
 
@@ -1386,6 +1491,7 @@ def test_verify_names_what_the_account_does_not_hold_and_exits_3(monkeypatch, tm
             return [{"symbol": "QQQM", "qty": "1"}, {"symbol": XSP["short"], "qty": "1"}]
     bad = R.account_mismatches(Other())
     assert len(bad) == 3 and "4 QQQM" in bad[0] and "holds 1" in bad[0] and "10 SPYM" in bad[1] and XSP["short"] in bad[2]
+    assert "its opening order FILLED (order.fill)" in bad[2]
     monkeypatch.setattr(A, "Alpaca", lambda **kw: Other())
     assert R.main(["verify"]) == R.VERIFY_MISMATCH == 3
     out = capsys.readouterr().out
@@ -1393,9 +1499,10 @@ def test_verify_names_what_the_account_does_not_hold_and_exits_3(monkeypatch, tm
     _at(monkeypatch, "2026-12-21", "11:00")                        # past the expiry a missing spread is what expiry looks like
     assert len(R.account_mismatches(Other())) == 2
     # the widened sleeves: spreads only
-    _state(monkeypatch, tmp_path / "w", W)
+    jw = _state(monkeypatch, tmp_path / "w", W)
     (tmp_path / "w").mkdir()
     (tmp_path / "w" / "spread-GLD.json").write_text(json.dumps(GLD_340))
+    jw.write_text(json.dumps({"kind": "order.fill", "client_order_id": "w-GLD-open-2026-11-03", "status": "filled", "filled_qty": "1"}) + "\n")
     held = type("Held", (Paper,), {"positions": lambda self: GLD_ACCOUNT})()
     assert W.account_mismatches(held, date(2026, 12, 10)) == [] and W.phase_verify(held) == 0
     long_only = type("LongOnly", (Paper,), {"positions": lambda self: [{"symbol": GLD_340["short"], "qty": "1"}]})()
