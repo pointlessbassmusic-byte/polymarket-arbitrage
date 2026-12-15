@@ -30,7 +30,7 @@
   "group": "Paper",
   "progress": 0.3333,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-560",
@@ -49,13 +49,13 @@
   "verified": "Mandel records",
   "source": "paper journal",
   "n_now": 0,
-  "status": "running: 2 opening order(s), 1 filled, 3 expired at the mid",
+  "status": "running: 2 opening order(s), 1 filled, 1 expired at the mid",
   "next_step": "open",
   "state": "running",
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-542",
@@ -80,7 +80,7 @@
   "group": "Forward record",
   "progress": 0.1,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-541",
@@ -105,7 +105,7 @@
   "group": "Forward record",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-543",
@@ -123,14 +123,14 @@
   "fills": null,
   "verified": "Mandel records",
   "source": "archive calendars",
-  "n_now": 3,
+  "n_now": 4,
   "status": "recording",
   "next_step": "next FOMC 2027-01-27",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.1,
+  "progress": 0.1333,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-565",
@@ -148,14 +148,14 @@
   "fills": null,
   "verified": "Mandel records",
   "source": "capture box shadow.jsonl",
-  "n_now": 22,
-  "status": "recording: 22 shadow day(s), first 2026-10-20",
+  "n_now": 23,
+  "status": "recording: 23 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.6111,
+  "progress": 0.6389,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-566",
@@ -173,14 +173,14 @@
   "fills": null,
   "verified": "Mandel records",
   "source": "capture box shadow.jsonl",
-  "n_now": 22,
-  "status": "recording: 22 shadow day(s), first 2026-10-20",
+  "n_now": 23,
+  "status": "recording: 23 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.11,
+  "progress": 0.115,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-573",
@@ -198,14 +198,14 @@
   "fills": null,
   "verified": "Mandel records",
   "source": "capture box shadow.jsonl",
-  "n_now": 22,
-  "status": "recording: 22 shadow day(s), first 2026-10-20",
+  "n_now": 23,
+  "status": "recording: 23 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.11,
+  "progress": 0.115,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-576",
@@ -230,7 +230,7 @@
   "group": "Paper",
   "progress": 0.0417,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-567",
@@ -255,7 +255,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-568",
@@ -280,7 +280,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "T-744",
@@ -323,7 +323,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-bounce-short",
@@ -337,19 +337,19 @@
   "read_date": null,
   "pnl_usd": null,
   "status": "armed with a 1,000-dollar bankroll since 2026-10-15; NO real fill is recorded in either repo and the Kalshi perps account has not been read since October. Correction 2026-12-10: the '2 closed real trades' shown here before were shadow-replay trades entered 2026-10-09, before arming. Shadow replay to 2026-12-10: 6 closed, mean +6.51%, 5 of 6 winners, one DOGE short open; the desk's own data path (a daily candle 19-20 hours old) fires on different days. After a restart new real entries are off, real exits are on",
-  "next_step": "user reads the Kalshi perps account (positions, fills since 2026-10-15, balance); Hurst fixes the candle boundary and the mode after a restart; no 'trade real' until then",
+  "next_step": "user reads the Kalshi perps account (./desk.sh account; the Kalshi app's history for transfers). Mode after a restart is fixed on the branch (30b1b80); the candle-boundary item is still open",
   "decision": "no read date set by the child; MinTRL 32-104 months",
   "started": "2026-10-15",
   "capital_usd": 1000,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10; Mandel check T-556",
+  "verified": "child's own figures as of 2026-12-14; Mandel check T-556",
   "source": "Hurst branch 28216bf + Mandel audit 2026-12-10",
   "state": "running",
   "group": "Live money",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-orb-qqq",
@@ -369,13 +369,13 @@
   "capital_usd": null,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "R-831322fc73; session status 2026-10-20",
   "state": "running",
   "group": "Paper",
   "progress": 0.0833,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-2s10s-xlf",
@@ -395,13 +395,13 @@
   "capital_usd": null,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "R-831322fc73",
   "state": "running",
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-btc-us500-lead",
@@ -421,13 +421,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "Hurst commit ff0a3e3 + Mandel audit",
   "state": "running",
   "group": "Forward record",
   "progress": 1.0,
-  "days_to_read": -39,
-  "as_of": "2026-12-14"
+  "days_to_read": -40,
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-book-imbalance",
@@ -447,13 +447,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "R-831322fc73",
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": -32,
-  "as_of": "2026-12-14"
+  "days_to_read": -33,
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-btc-favourite",
@@ -462,24 +462,24 @@
   "venue": "Kalshi",
   "mode": "forward",
   "unit": "days",
-  "n_now": 57,
+  "n_now": 53,
   "n_target": 60,
-  "read_date": "2026-12-13",
+  "read_date": "2027-02-11",
   "pnl_usd": null,
-  "status": "collecting: 57 settled days; read scheduled 2026-12-13T23:30Z. Amended 2026-12-10 before the read: a pass goes to a 25-dollar-a-day real pilot instead of 30 days of paper (the user must accept); the pilot's daily cap is not enforced across polls and must be fixed before any arming",
-  "next_step": "user accepts or rejects the amendment before the read; Hurst fixes the cap",
+  "status": "READ 2026-12-13 by the registered script (committed before it ran): 493 trades on 53 days, net +1.10% per dollar, cluster t +0.53, hit 94.7% vs 93.3% paid, 30-day halves +1.68% / +0.67%. INCONCLUSIVE by the registered rule (t < 2.0, 53 < 60 days). The 25-dollar-a-day pilot stays locked; shadow logging continues. Mandel's earlier 57 counted settled days, the read counts days with a qualifying trade",
+  "next_step": "re-read 2027-02-11 at 120 days; the pilot's daily cap across polls is still open and matters only if a read passes",
   "decision": "60-day forward test",
   "started": "2026-10-14",
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "R-831322fc73",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.95,
-  "days_to_read": -1,
-  "as_of": "2026-12-14"
+  "progress": 0.8833,
+  "days_to_read": 58,
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-hype-fade",
@@ -499,13 +499,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "R-831322fc73",
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": 29,
-  "as_of": "2026-12-14"
+  "days_to_read": 28,
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-ibit-carry",
@@ -525,13 +525,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "R-831322fc73",
   "state": "running",
   "group": "Forward record",
   "progress": 0.4667,
-  "days_to_read": 60,
-  "as_of": "2026-12-14"
+  "days_to_read": 59,
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-ibit-ladder",
@@ -551,13 +551,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "R-831322fc73",
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": 291,
-  "as_of": "2026-12-14"
+  "days_to_read": 290,
+  "as_of": "2026-12-15"
  },
  {
   "id": "K-maker-kalshi",
@@ -570,46 +570,46 @@
   "n_target": 200,
   "read_date": null,
   "pnl_usd": 0,
-  "status": "the SAME one-dollar test on its fallback venue, not a second test: Kalshi needs PR #134 first (main's cancel route returns 410 Gone); used only if Polymarket US onboarding fails",
-  "next_step": "user decides PR #134; otherwise none",
+  "status": "the SAME one-dollar test on its fallback venue. PR #134 merged 2026-12-14T22:47:52Z (Cancel Order V2, fill-before-cancel booking, Ed25519 keys). Not on the box yet: server HEAD c681e74, main's CI red on a venue fee change (Kalshi MLB multiplier now 1), PR #146 open. By deploy/update.sh the box pulls main daily at about 14:17 UTC with no CI condition, so #134 should arrive at the next run (not verified on the box). 0 orders, not armed",
+  "next_step": "user: PR #146 merge or not; pick the venue with keys.sh; funding, loss statement, kill-switch drill, golive.sh. Kelly: the 0.5 fallback multiplier for KXMLBGAME when the series lookup fails",
   "decision": "200 fills or 30 days; fund only if fill share x CLV clears the maker fee",
   "started": null,
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "R-35bea78f15",
   "state": "running",
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "K-tennis-longshot-no",
   "owner": "Kelly",
   "strategy": "NO on tennis longshots at T-30",
-  "venue": "Kalshi",
+  "venue": "Polymarket US",
   "mode": "forward",
   "unit": "markets",
-  "n_now": 84,
+  "n_now": 98,
   "n_target": 150,
   "read_date": null,
   "pnl_usd": null,
-  "status": "pending: n 84, +0.65c, t 0.23 (telemetry 2026-12-10T02:16Z; was +3.48c, t 1.47 at n 71); T-30 quotes missing 2026-11-17..12-10, not backfillable",
+  "status": "pending: n 98, -2.39c, t -0.78 at the 2026-12-14T22:48Z export (n 84, +0.65c, t 0.23 on 2026-12-10; +3.48c, t 1.47 at n 71). Pass bar n >= 150 with mean net P&L > 0 and t >= 2. Venue corrected 2026-12-14: Polymarket US (cell polymarket_us/tennis/LONG-NO), not Kalshi. T-30 quotes missing 2026-11-17..12-10",
   "next_step": "recorder resumed with the box; read at n 150",
   "decision": "pre-registered forward record",
   "started": null,
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "R-35bea78f15",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.56,
+  "progress": 0.6533,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "B-maker-pmus",
@@ -622,20 +622,20 @@
   "n_target": 200,
   "read_date": null,
   "pnl_usd": 0,
-  "status": "not started: 0 orders. THE one-dollar live maker test (hockey and football touch arms, 30-dollar learning budget) on Polymarket US per the plan on main (docs/GO_LIVE_PLAN_2026-12-10.md): keys Dec 11, kill-switch drill Dec 12, go-live Dec 13. Safety fixes merged 2026-12-10 (PRs #141, #142). Ledger evidence: front-of-queue PASS corrected to FAIL once the queue is counted; this is a paid measurement",
-  "next_step": "user: remove the two leftover units, open and fund Polymarket US, keys.sh, tape verify, drill, type LIVE",
+  "status": "not started: 0 orders, 0 fills, kill switch clear, no US tape, no live unit at the 2026-12-14T22:48Z export. The plan's dates (keys Dec 11, drill Dec 12, go-live Dec 13) passed with no record of any step; the two leftover units are gone (PR #144). Three touch arms are funded at 10 dollars each (baseball, football, hockey), 30 of a 50-dollar cap. The box's maker-test config reads exchange: kalshi while the plan's default is Polymarket US",
+  "next_step": "user: Polymarket US account and API key, fund only what may be lost, keys.sh (which sets the venue), us-tape --verify, kill-switch drill, state the most to lose, golive.sh and type LIVE",
   "decision": "200 fills or 30 days; 200-fill CI-above-zero gate",
   "started": null,
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "R-e9b3472e1c",
   "state": "running",
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "B-paper-book",
@@ -655,13 +655,13 @@
   "capital_usd": 100,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "daily check-in PR #135",
   "state": "running",
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "S-fed-g10",
@@ -674,20 +674,20 @@
   "n_target": null,
   "read_date": null,
   "pnl_usd": -37.41,
-  "status": "6 meetings settled, 12 two_venue rows, 10 paid, 2 lost, -12.47% a row (unchanged since 2026-11-06). Four December meetings fell in the routine outage and are lost to the record (RBA 12-08; RBNZ, BoC, Fed 12-09). Ahead: BoE and ECB 12-17, BoJ 12-18",
-  "next_step": "record at 12:51Z daily through 12-18; user decides whether Shannon's scheduled recorder merges; bar on Shannon's branch reads at 60 settled meetings or 2027-12-31",
+  "status": "settled record unchanged: 6 meetings, 12 two_venue rows, 10 paid, 2 lost, -12.5% a row. Open, on Shannon's branch only (not main): 5 two_venue rows for 3 December meetings: ECB 12-17 both venues and BoE 12-17 Polymarket only at 0.90 (first seen 2026-12-10T12:52Z), BoJ both venues (first seen 2026-12-12T12:53Z, a day late: the 12-11 run was not executed). RBA 12-08, RBNZ, BoC and the Fed 12-09 were missed in the routine outage and not backfilled. Shannon's registered sample (branch only): rows first recorded on or after 2026-12-10, unit the meeting, 0 settled of 60, 3 fired; the first twelve rows are never pooled into its verdict. No recorder commit since 2026-12-12; the scheduled recorder is unmerged",
+  "next_step": "the three open meetings settle 12-17 and 12-18; user decides whether the scheduled recorder and the registered bar go to main (merge the whole branch so the open rows travel with the workflow)",
   "decision": "fed_watch / cb_watch forward recorders",
   "started": null,
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "PR #132, arb-scanner/docs/cb_signals.csv + fed_signals.csv",
   "state": "running",
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-btc-tom",
@@ -707,13 +707,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "G-bde6c8d0a8",
   "state": "proposed",
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-us500-overnight",
@@ -733,13 +733,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "G-bde6c8d0a8",
   "state": "proposed",
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-gold-perp-carry",
@@ -759,13 +759,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "G-bde6c8d0a8",
   "state": "proposed",
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "B-longshot-calibration",
@@ -785,13 +785,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "G-5f4b67f8c4",
   "state": "proposed",
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "K-thin-queue-maker",
@@ -804,20 +804,20 @@
   "n_target": null,
   "read_date": null,
   "pnl_usd": null,
-  "status": "proposed by Mandel",
-  "next_step": "child to pre-register (guidance G-a0b8df9f14)",
+  "status": "proposed by Mandel; the child had already answered on 2026-10-20 (commit 1ec4e30): under 50 contracts 64 joins, 1 fill; 50-500: 575 joins, 7 fills, +0.05c; 'There is no thin-queue arm worth pre-registering from this'",
+  "next_step": "none unless new evidence: the child's cut found nothing to register",
   "decision": "positive markout in a thin-queue bucket, then its own arm",
   "started": null,
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "G-a0b8df9f14",
   "state": "proposed",
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "S-kalshi-crypto-short",
@@ -837,13 +837,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "G-82466b5e44",
   "state": "proposed",
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "S-macro-buckets",
@@ -863,13 +863,13 @@
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "G-82466b5e44",
   "state": "proposed",
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "K-queue-markov-fill",
@@ -880,22 +880,22 @@
   "unit": "days",
   "n_now": null,
   "n_target": 30,
-  "read_date": "2026-11-19",
+  "read_date": null,
   "pnl_usd": null,
-  "status": "the registered window (days 0-29, 2026-10-20..11-18) has a hole of about 30 hours (box shut down 2026-11-17 17:47Z); read date 2026-11-19 passed unread; nothing may be scored until the user chooses",
-  "next_step": "user chooses: score the recorded days under a written amendment, or void and restart 30 days",
+  "status": "the user chose (a), score the window as recorded (PR #145, merged 2026-12-10T22:43:52Z, before the scorer ran); the scorer has not been run. Registered window days 0-29 (2026-10-20..11-18); the hole is day 28 from 17:47Z plus day 29, about 1.3 of the 23 scored days (the child's figures; Mandel's earlier 'about 30 hours' and read date 2026-11-19 were Mandel's own and are withdrawn). Kelly's recorder-gap amendment (crashes on Nov 4 and Nov 7, fill shares are lower bounds) is drafted on its branch, not on main",
+  "next_step": "user runs the scorer read-only on the box (scripts/queue_fill_model.py data/queue_forward.sqlite); the printed verdict goes into the research ledger exactly as printed",
   "decision": "top predicted-fill quintile fills > 3x the overall share, markout no worse",
   "started": null,
   "capital_usd": 0,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "G-90c3346389",
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": -25,
-  "as_of": "2026-12-14"
+  "days_to_read": null,
+  "as_of": "2026-12-15"
  },
  {
   "id": "H-meme-judge",
@@ -915,13 +915,13 @@
   "capital_usd": null,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "crypto branch addendum 33",
   "state": "running",
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  },
  {
   "id": "B-book-lines",
@@ -930,23 +930,23 @@
   "venue": "Polymarket US (record only)",
   "mode": "forward",
   "unit": "primary trades",
-  "n_now": 12,
+  "n_now": 15,
   "n_target": 100,
   "read_date": null,
   "pnl_usd": null,
-  "status": "collecting: 460 games, 12 of 100 primary trades, -26.65 +- 8.57c (t -3.11); snapshots missing 2026-11-17..12-10",
+  "status": "collecting: 535 games, 1,604 snapshots, 15 of 100 primary trades, -23.71 +- 9.63c (t -2.46) at the 2026-12-14T22:48Z export (was 12 trades, -26.65c on 2026-12-10); snapshots missing 2026-11-17..12-10",
   "next_step": "read at 100 trades; mean <= 0 kills it",
   "decision": ">= 100 T-15 trades; mean > 0 with t >= 1.65 goes to the pre-live gate",
   "started": "2026-10-26",
   "capital_usd": null,
   "registry_status": null,
   "fills": null,
-  "verified": "child's own figures as of 2026-12-10",
+  "verified": "child's own figures as of 2026-12-14",
   "source": "telemetry 2026-12-10",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.12,
+  "progress": 0.15,
   "days_to_read": null,
-  "as_of": "2026-12-14"
+  "as_of": "2026-12-15"
  }
 ]

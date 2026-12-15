@@ -10,16 +10,6 @@
   "action": "run the pre-registered read; size only through checkpoint_size on its result"
  },
  {
-  "id": "checkpoint:H-btc-favourite",
-  "severity": "action",
-  "kind": "checkpoint",
-  "node": "H-btc-favourite",
-  "message": "Daily BTC favourite on Kalshi binaries has reached its decision point (57/60 days; read 2026-12-13)",
-  "affected": "H-btc-favourite",
-  "n_affected": 1,
-  "action": "run the pre-registered read; size only through checkpoint_size on its result"
- },
- {
   "id": "checkpoint:H-btc-us500-lead",
   "severity": "action",
   "kind": "checkpoint",
@@ -30,21 +20,11 @@
   "action": "run the pre-registered read; size only through checkpoint_size on its result"
  },
  {
-  "id": "checkpoint:K-queue-markov-fill",
-  "severity": "action",
-  "kind": "checkpoint",
-  "node": "K-queue-markov-fill",
-  "message": "Markov queue model of maker fill probability has reached its decision point (None/30 days; read 2026-11-19)",
-  "affected": "K-queue-markov-fill",
-  "n_affected": 1,
-  "action": "run the pre-registered read; size only through checkpoint_size on its result"
- },
- {
   "id": "stream:stream:finra-short-interest",
   "severity": "warning",
   "kind": "stream",
   "node": "stream:finra-short-interest",
-  "message": "finra-short-interest: no data since 2026-09-30 (75 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
+  "message": "finra-short-interest: no data since 2026-09-30 (76 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -62,11 +42,24 @@
   "action": "give each owner its own paper account"
  },
  {
+  "id": "box:box:paper/journal",
+  "severity": "warning",
+  "kind": "box",
+  "node": "box:paper/journal",
+  "message": "push path broken, box alive: paper/journal last pushed 2026-12-10T22:00Z (2 weekday sessions missed) while capture/status pushed 2026-12-15T00:30Z",
+  "affected": "T-559, T-560",
+  "n_affected": 2,
+  "action": "on the Linode: journalctl -u mandel-paper-journal -n 30 (a rejected push, the deploy key, or a stopped timer); see OPERATIONS.md, \"When the box goes silent\"",
+  "since": "2026-12-10T22:00:06+00:00",
+  "sessions_missed": 2,
+  "checked_at": "2026-12-15T02:24:53+00:00"
+ },
+ {
   "id": "stream:stream:coinbase-products",
   "severity": "warning",
   "kind": "stream",
   "node": "stream:coinbase-products",
-  "message": "coinbase-products: no data since 2026-10-16 (59 days); it also holds back 1 blocked theory (T-609)",
+  "message": "coinbase-products: no data since 2026-10-16 (60 days); it also holds back 1 blocked theory (T-609)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",

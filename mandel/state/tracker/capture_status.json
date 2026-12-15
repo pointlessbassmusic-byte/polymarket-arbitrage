@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-11T23:52:16+00:00",
+ "as_of": "2026-12-14T23:52:23+00:00",
  "families": {
   "social-reddit": {
    "latest": "2026-11-16",
@@ -7,29 +7,29 @@
    "bytes": 4294345
   },
   "social-stocktwits": {
-   "latest": "2026-12-11",
-   "count": 15,
-   "bytes": 588324
+   "latest": "2026-12-14",
+   "count": 16,
+   "bytes": 631743
   },
   "social-crypto": {
-   "latest": "2026-12-11",
-   "count": 15,
-   "bytes": 112344
+   "latest": "2026-12-14",
+   "count": 16,
+   "bytes": 119822
   },
   "social-prices": {
-   "latest": "2026-12-11",
-   "count": 15,
-   "bytes": 331995
+   "latest": "2026-12-14",
+   "count": 16,
+   "bytes": 353986
   },
   "social-house-ptr": {
-   "latest": "2026-12-11",
-   "count": 15,
-   "bytes": 154610
+   "latest": "2026-12-14",
+   "count": 16,
+   "bytes": 165972
   },
   "social-derived": {
-   "latest": "2026-12-11",
-   "count": 15,
-   "bytes": 83900
+   "latest": "2026-12-14",
+   "count": 16,
+   "bytes": 85582
   },
   "options-chain-SPY": {
    "latest": "2026-11-16",
@@ -107,29 +107,29 @@
    "bytes": 435968
   },
   "deribit-book-BTC": {
-   "latest": "2026-12-11",
-   "count": 15,
-   "bytes": 490227
+   "latest": "2026-12-14",
+   "count": 16,
+   "bytes": 526294
   },
   "deribit-surface-BTC": {
-   "latest": "2026-12-11",
-   "count": 15,
-   "bytes": 8962
+   "latest": "2026-12-14",
+   "count": 16,
+   "bytes": 9540
   },
   "deribit-book-ETH": {
-   "latest": "2026-12-11",
-   "count": 15,
-   "bytes": 381104
+   "latest": "2026-12-14",
+   "count": 16,
+   "bytes": 405325
   },
   "deribit-surface-ETH": {
-   "latest": "2026-12-11",
-   "count": 15,
-   "bytes": 8625
+   "latest": "2026-12-14",
+   "count": 16,
+   "bytes": 9185
   },
   "polymarket-books": {
-   "latest": "2026-12-11",
-   "count": 14,
-   "bytes": 3769575
+   "latest": "2026-12-14",
+   "count": 15,
+   "bytes": 4051459
   },
   "spy-smile": {
    "latest": "2026-11-16",
@@ -3352,110 +3352,111 @@
   "kraken-trades-1m-XBTUSD-2025-08": "2026-10-20T05:22:22",
   "kraken-trades-1m-XBTUSD-2025-09": "2026-10-20T05:38:49",
   "kraken-trades-1m-XBTUSD-2025-10": "2026-10-20T06:06:09",
-  "french-ff3-daily": "2026-11-08T12:31:09",
-  "french-ff5-daily": "2026-11-08T12:31:10",
-  "french-momentum-daily": "2026-11-08T12:31:11",
-  "french-industry49-daily": "2026-11-08T12:31:16",
-  "crypto-fear-greed-history": "2026-11-15T12:30:08",
-  "daily-history--GSPC": "2026-11-15T12:30:09",
-  "daily-history--RUT": "2026-11-15T12:30:10",
-  "daily-history-SPY": "2026-11-15T12:30:12",
-  "daily-history-QQQ": "2026-11-15T12:30:13",
-  "daily-history-IWM": "2026-11-15T12:30:15",
-  "daily-history-TLT": "2026-11-15T12:30:16",
-  "daily-history-GLD": "2026-11-15T12:30:18",
-  "daily-history-SLV": "2026-11-15T12:30:19",
-  "daily-history-USO": "2026-11-15T12:30:21",
-  "daily-history-IBIT": "2026-11-15T12:30:22",
-  "daily-history-BTC-USD": "2026-11-15T12:30:24",
-  "daily-history-ETH-USD": "2026-11-15T12:30:25",
-  "daily-history-EFA": "2026-11-15T12:30:27",
-  "daily-history-AGG": "2026-11-15T12:30:28",
-  "daily-history-SPLV": "2026-11-15T12:30:30",
-  "daily-history-SPHB": "2026-11-15T12:30:31",
-  "daily-history-USMV": "2026-11-15T12:30:33",
-  "daily-history-SVXY": "2026-11-15T12:30:34",
-  "daily-history-GC-F": "2026-11-15T12:30:36",
-  "daily-history-SI-F": "2026-11-15T12:30:37",
-  "daily-history-XLB": "2026-11-15T12:30:39",
-  "daily-history-XLE": "2026-11-15T12:30:40",
-  "daily-history-XLF": "2026-11-15T12:30:42",
-  "daily-history-XLI": "2026-11-15T12:30:43",
-  "daily-history-XLK": "2026-11-15T12:30:45",
-  "daily-history-XLP": "2026-11-15T12:30:46",
-  "daily-history-XLU": "2026-11-15T12:30:48",
-  "daily-history-XLV": "2026-11-15T12:30:49",
-  "daily-history-XLY": "2026-11-15T12:30:51",
-  "daily-history-IVV": "2026-11-15T12:30:52",
-  "daily-history-TQQQ": "2026-11-15T12:30:54",
-  "daily-history-SQQQ": "2026-11-15T12:30:55",
-  "daily-history-IJR": "2026-11-15T12:30:57",
-  "daily-history-IWD": "2026-11-15T12:30:58",
-  "daily-history-IWF": "2026-11-15T12:31:00",
-  "daily-history-QUAL": "2026-11-15T12:31:01",
-  "daily-history-COWZ": "2026-11-15T12:31:03",
-  "daily-history-PKW": "2026-11-15T12:31:04",
-  "daily-history-DBC": "2026-11-15T12:31:06",
-  "daily-history-IEF": "2026-11-15T12:31:07",
-  "daily-history-VNQ": "2026-11-15T12:31:09",
-  "daily-history-CL-F": "2026-11-15T12:31:10",
-  "daily-history-ES-F": "2026-11-15T12:31:12",
-  "fomc-meetings": "2026-11-15T12:31:39",
-  "deribit-funding-BTC-PERPETUAL": "2026-11-15T12:33:03",
-  "deribit-delivery-prices-btc": "2026-11-15T12:33:10",
-  "deribit-quarterly-futures-btc": "2026-11-15T12:33:19",
-  "cboe-vx-futures": "2026-11-15T12:34:34",
-  "macro-release-cpi": "2026-11-15T12:34:34",
-  "macro-release-employment-situation": "2026-11-15T12:34:36",
-  "macro-release-gdp": "2026-11-15T12:34:36",
-  "fx-spot-g10": "2026-11-15T12:34:56",
-  "fx-rates-3m": "2026-11-15T12:34:57",
-  "hourly-SPY": "2026-11-15T12:34:57",
-  "hourly-QQQ": "2026-11-15T12:34:58",
-  "hourly-IWM": "2026-11-15T12:34:59",
-  "hourly-TLT": "2026-11-15T12:35:00",
-  "hourly-GLD": "2026-11-15T12:35:01",
-  "hourly-BTC-USD": "2026-11-15T12:35:03",
-  "hourly-ETH-USD": "2026-11-15T12:35:04",
-  "hourly--VIX": "2026-11-15T12:35:05",
-  "cboe-PUT-history": "2026-11-15T12:35:06",
-  "cboe-BXM-history": "2026-11-15T12:35:07",
-  "cboe-VIX-history": "2026-12-11T23:30:27",
-  "cboe-VIX9D-history": "2026-12-11T23:30:27",
-  "cboe-VIX3M-history": "2026-12-11T23:30:28",
-  "cboe-VIX6M-history": "2026-12-11T23:30:29",
-  "cboe-VIX1D-history": "2026-12-11T23:30:29",
-  "cboe-VVIX-history": "2026-12-11T23:30:30",
-  "cboe-SKEW-history": "2026-12-11T23:30:31",
-  "cboe-GVZ-history": "2026-12-11T23:30:31",
-  "cboe-OVX-history": "2026-12-11T23:30:32",
-  "cboe-VXN-history": "2026-12-11T23:30:33",
-  "cboe-RVX-history": "2026-12-11T23:30:33",
-  "cboe-VXD-history": "2026-12-11T23:30:34",
-  "cboe-VXTLT-history": "2026-12-11T23:30:35",
-  "cboe-VXEEM-history": "2026-12-11T23:30:35",
-  "cboe-COR1M-history": "2026-12-11T23:30:36",
-  "cboe-DSPX-history": "2026-12-11T23:30:37",
-  "cboe-VXAPL-history": "2026-12-11T23:30:38",
-  "cboe-VXGOG-history": "2026-12-11T23:30:38",
-  "cboe-VXAZN-history": "2026-12-11T23:30:39",
-  "fred-DTB3": "2026-12-11T23:30:50",
-  "fred-DGS10": "2026-12-11T23:31:00",
-  "fred-DGS2": "2026-12-11T23:31:08",
-  "fred-DFF": "2026-12-11T23:31:17",
-  "deribit-dvol-BTC-history": "2026-12-11T23:31:19",
-  "deribit-dvol-ETH-history": "2026-12-11T23:31:23"
+  "crypto-fear-greed-history": "2026-12-13T12:30:06",
+  "daily-history--GSPC": "2026-12-13T12:30:08",
+  "daily-history--RUT": "2026-12-13T12:30:09",
+  "daily-history-SPY": "2026-12-13T12:30:10",
+  "daily-history-QQQ": "2026-12-13T12:30:12",
+  "daily-history-IWM": "2026-12-13T12:30:13",
+  "daily-history-TLT": "2026-12-13T12:30:15",
+  "daily-history-GLD": "2026-12-13T12:30:16",
+  "daily-history-SLV": "2026-12-13T12:30:17",
+  "daily-history-USO": "2026-12-13T12:30:19",
+  "daily-history-IBIT": "2026-12-13T12:30:20",
+  "daily-history-BTC-USD": "2026-12-13T12:30:22",
+  "daily-history-ETH-USD": "2026-12-13T12:30:23",
+  "daily-history-EFA": "2026-12-13T12:30:25",
+  "daily-history-AGG": "2026-12-13T12:30:27",
+  "daily-history-SPLV": "2026-12-13T12:30:28",
+  "daily-history-SPHB": "2026-12-13T12:30:29",
+  "daily-history-USMV": "2026-12-13T12:30:31",
+  "daily-history-SVXY": "2026-12-13T12:30:32",
+  "daily-history-GC-F": "2026-12-13T12:30:34",
+  "daily-history-SI-F": "2026-12-13T12:30:36",
+  "daily-history-XLB": "2026-12-13T12:30:37",
+  "daily-history-XLE": "2026-12-13T12:30:39",
+  "daily-history-XLF": "2026-12-13T12:30:40",
+  "daily-history-XLI": "2026-12-13T12:30:42",
+  "daily-history-XLK": "2026-12-13T12:30:43",
+  "daily-history-XLP": "2026-12-13T12:30:45",
+  "daily-history-XLU": "2026-12-13T12:30:46",
+  "daily-history-XLV": "2026-12-13T12:30:48",
+  "daily-history-XLY": "2026-12-13T12:30:49",
+  "daily-history-IVV": "2026-12-13T12:30:51",
+  "daily-history-TQQQ": "2026-12-13T12:30:52",
+  "daily-history-SQQQ": "2026-12-13T12:30:53",
+  "daily-history-IJR": "2026-12-13T12:30:55",
+  "daily-history-IWD": "2026-12-13T12:30:57",
+  "daily-history-IWF": "2026-12-13T12:30:58",
+  "daily-history-QUAL": "2026-12-13T12:30:59",
+  "daily-history-COWZ": "2026-12-13T12:31:01",
+  "daily-history-PKW": "2026-12-13T12:31:03",
+  "daily-history-DBC": "2026-12-13T12:31:04",
+  "daily-history-IEF": "2026-12-13T12:31:06",
+  "daily-history-VNQ": "2026-12-13T12:31:07",
+  "daily-history-CL-F": "2026-12-13T12:31:09",
+  "daily-history-ES-F": "2026-12-13T12:31:10",
+  "french-ff3-daily": "2026-12-13T12:31:11",
+  "french-ff5-daily": "2026-12-13T12:31:12",
+  "french-momentum-daily": "2026-12-13T12:31:13",
+  "french-industry49-daily": "2026-12-13T12:31:18",
+  "fomc-meetings": "2026-12-13T12:31:45",
+  "deribit-funding-BTC-PERPETUAL": "2026-12-13T12:32:54",
+  "deribit-delivery-prices-btc": "2026-12-13T12:33:01",
+  "deribit-quarterly-futures-btc": "2026-12-13T12:33:10",
+  "cboe-vx-futures": "2026-12-13T12:34:25",
+  "macro-release-cpi": "2026-12-13T12:34:26",
+  "macro-release-employment-situation": "2026-12-13T12:34:26",
+  "macro-release-gdp": "2026-12-13T12:34:28",
+  "fx-spot-g10": "2026-12-13T12:38:02",
+  "fx-rates-3m": "2026-12-13T12:38:03",
+  "hourly-SPY": "2026-12-13T12:38:04",
+  "hourly-QQQ": "2026-12-13T12:38:05",
+  "hourly-IWM": "2026-12-13T12:38:06",
+  "hourly-TLT": "2026-12-13T12:38:07",
+  "hourly-GLD": "2026-12-13T12:38:08",
+  "hourly-BTC-USD": "2026-12-13T12:38:09",
+  "hourly-ETH-USD": "2026-12-13T12:38:10",
+  "hourly-IBIT": "2026-12-13T12:38:11",
+  "hourly--VIX": "2026-12-13T12:38:12",
+  "cboe-PUT-history": "2026-12-13T12:38:13",
+  "cboe-BXM-history": "2026-12-13T12:38:14",
+  "cboe-VIX-history": "2026-12-14T23:30:32",
+  "cboe-VIX9D-history": "2026-12-14T23:30:33",
+  "cboe-VIX3M-history": "2026-12-14T23:30:33",
+  "cboe-VIX6M-history": "2026-12-14T23:30:34",
+  "cboe-VIX1D-history": "2026-12-14T23:30:35",
+  "cboe-VVIX-history": "2026-12-14T23:30:35",
+  "cboe-SKEW-history": "2026-12-14T23:30:36",
+  "cboe-GVZ-history": "2026-12-14T23:30:37",
+  "cboe-OVX-history": "2026-12-14T23:30:37",
+  "cboe-VXN-history": "2026-12-14T23:30:38",
+  "cboe-RVX-history": "2026-12-14T23:30:39",
+  "cboe-VXD-history": "2026-12-14T23:30:40",
+  "cboe-VXTLT-history": "2026-12-14T23:30:40",
+  "cboe-VXEEM-history": "2026-12-14T23:30:41",
+  "cboe-COR1M-history": "2026-12-14T23:30:42",
+  "cboe-DSPX-history": "2026-12-14T23:30:42",
+  "cboe-VXAPL-history": "2026-12-14T23:30:43",
+  "cboe-VXGOG-history": "2026-12-14T23:30:44",
+  "cboe-VXAZN-history": "2026-12-14T23:30:45",
+  "fred-DTB3": "2026-12-14T23:30:54",
+  "fred-DGS10": "2026-12-14T23:31:03",
+  "fred-DGS2": "2026-12-14T23:31:12",
+  "fred-DFF": "2026-12-14T23:31:23",
+  "deribit-dvol-BTC-history": "2026-12-14T23:31:26",
+  "deribit-dvol-ETH-history": "2026-12-14T23:31:29"
  },
  "last_runs": {
   "daily": {
-   "ts": "2026-12-11T23:52:16+00:00",
+   "ts": "2026-12-14T23:52:22+00:00",
    "steps": [
     {
      "step": "options-fetch",
      "rc": 0,
-     "seconds": 15.6,
+     "seconds": 18.4,
      "tail": [
-      "    \"ETH-surface\": 12",
+      "    \"ETH-surface\": 11",
       "  }",
       "}"
      ]
@@ -3463,7 +3464,7 @@
     {
      "step": "options-fetch --smile",
      "rc": 0,
-     "seconds": 4.9,
+     "seconds": 7.5,
      "tail": [
       "  \"2026-11-13\": \"skipped\",",
       "  \"2026-11-16\": \"skipped\"",
@@ -3473,27 +3474,27 @@
     {
      "step": "options-fetch --history",
      "rc": 0,
-     "seconds": 57.5,
+     "seconds": 58.8,
      "tail": [
-      "  \"DVOL-BTC\": 2089,",
-      "  \"DVOL-ETH\": 2089",
+      "  \"DVOL-BTC\": 2092,",
+      "  \"DVOL-ETH\": 2092",
       "}"
      ]
     },
     {
      "step": "social-fetch",
      "rc": 0,
-     "seconds": 1178.9,
+     "seconds": 1178.6,
      "tail": [
       "  ],",
-      "  \"wall_seconds\": 1178.5",
+      "  \"wall_seconds\": 1178.0",
       "}"
      ]
     },
     {
      "step": "book-snapshot",
      "rc": 0,
-     "seconds": 73.9,
+     "seconds": 73.8,
      "tail": [
       "  \"markets\": 300,",
       "  \"api_calls\": 600",
@@ -3503,12 +3504,12 @@
    ]
   },
   "weekly": {
-   "ts": "2026-11-15T12:35:07+00:00",
+   "ts": "2026-12-13T12:38:14+00:00",
    "steps": [
     {
      "step": "unlock-fetch all",
      "rc": 0,
-     "seconds": 299.0,
+     "seconds": 487.2,
      "tail": [
       "    }",
       "  }",
@@ -3518,7 +3519,7 @@
     {
      "step": "-c from mandel.archive import Archive; from mandel.data.cboe_strategy import fetch_cboe_strategy as f; f(Archive(), symb",
      "rc": 0,
-     "seconds": 1.6,
+     "seconds": 1.8,
      "tail": []
     }
    ]
