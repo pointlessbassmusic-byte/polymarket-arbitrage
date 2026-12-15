@@ -28,3 +28,8 @@ plus the taker fee ceil(0.07 p (1 - p) x 100) / 100. Candle stamps are bar ends.
     2005-2026. HC1 slope t. Own bar t <= -2 (higher real yields, weaker gold next month).
 
 All p-values join the program's BH table (q 0.10). Passes get a description-only check before any intake verdict.
+
+Amendment before any fetch or score (17:00 UTC): hourly SPY on disk starts 2023-11-15, so the 6.1/6.2 draw is from
+2023-11-15 to 2026-09-30. Yahoo hourly bars end at :30, so L uses the SPY bar ending 1:30 pm ET (6.1) and 10:30 am ET
+(6.2), half an hour before the Kalshi bar; this handicaps the model, not the market. The Kalshi bars are those ending
+2 h and 5 h before each event's close (4 pm ET).
