@@ -63,7 +63,15 @@ main() {
 
   echo "== 1. packages (git, curl, python3-venv, tzdata, ssh client)"
   # stdin from /dev/null throughout: under 'curl ... | bash' stdin is this script, and a child that reads it eats it.
-  $SUDO env DEBIAN_FRONTEND=noninteractive apt-get update -qq </dev/null >/dev/null
+  # A fresh box runs its own apt job in its first minutes (unattended upgrades hold the lists lock): wait for it, up to
+  # two minutes, instead of stopping at "Could not get lock" with nothing installed.
+  tries=0
+  until $SUDO env DEBIAN_FRONTEND=noninteractive apt-get update -qq </dev/null >/dev/null; do
+    tries=$((tries + 1))
+    [ "$tries" -lt 6 ] || { echo "refusing: apt-get update failed six times (its error is above). Nothing was installed or changed." >&2; exit 1; }
+    echo "   apt-get update did not finish (another apt run on a new box holds its lock?): attempt $tries of 6, waiting 20 s"
+    sleep 20
+  done
   $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o DPkg::Lock::Timeout=600 git curl python3-venv tzdata openssh-client ca-certificates sudo </dev/null >/dev/null
   py_ok || py_refuse "Only the packages of step 1 were installed: no checkout, key, unit or timer."
 
@@ -155,10 +163,16 @@ MSG
        journal shows the GLD, TLT and USO legs beside the XSP ones), so: Enter, to reuse the paper runner's keys.
 
 MSG
+  # One ACCEPT_ACCOUNT_MISMATCH=1 in this shell would reach BOTH installers and wave through an account check nobody
+  # looked at. It is not passed on: each installer has its own switch here, given only after reading that check's output.
+  if [ -n "${ACCEPT_ACCOUNT_MISMATCH:-}" ]; then
+    echo "   note: ACCEPT_ACCOUNT_MISMATCH is not passed on by the bootstrap. Use ACCEPT_PAPER_ACCOUNT_MISMATCH=1 or"
+    echo "   ACCEPT_WIDE_ACCOUNT_MISMATCH=1, for the one account check whose output you have read."
+  fi
   echo "== 5a. paper runner: deploy/paper/install.sh at $PIN"
-  PIN=$full REPO=$REPO SSH_REPO=$SSH_REPO BRANCH=$BRANCH bash "$BOOT/deploy/paper/install.sh" </dev/null
+  PIN=$full REPO=$REPO SSH_REPO=$SSH_REPO BRANCH=$BRANCH ACCEPT_ACCOUNT_MISMATCH=${ACCEPT_PAPER_ACCOUNT_MISMATCH:-} ACCEPT_HINT=ACCEPT_PAPER_ACCOUNT_MISMATCH bash "$BOOT/deploy/paper/install.sh" </dev/null
   echo "== 5b. captures, shadows, widened sleeves: deploy/capture/install.sh at $PIN"
-  PIN=$full REPO=$REPO SSH_REPO=$SSH_REPO BRANCH=$BRANCH bash "$BOOT/deploy/capture/install.sh" </dev/null
+  PIN=$full REPO=$REPO SSH_REPO=$SSH_REPO BRANCH=$BRANCH ACCEPT_ACCOUNT_MISMATCH=${ACCEPT_WIDE_ACCOUNT_MISMATCH:-} ACCEPT_HINT=ACCEPT_WIDE_ACCOUNT_MISMATCH bash "$BOOT/deploy/capture/install.sh" </dev/null
 
   echo "== 6. timers"
   systemctl list-timers 'mandel-*' --no-pager </dev/null || true

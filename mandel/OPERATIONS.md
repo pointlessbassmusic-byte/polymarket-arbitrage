@@ -165,6 +165,66 @@ Before it writes a unit the installer reads the account (`status`) and compares 
 the keys open. A mismatch stops the install with no timer enabled; `ACCEPT_ACCOUNT_MISMATCH=1` goes on when the
 positions really left the account.
 
+What the next options run settles by itself is printed as a `verify: note:` line and does not stop anything: a spread
+whose own closing order filled, an opening order that ended unfilled or is still working, a spread that expires today
+or has expired, option legs no state file names. The check asks the broker about an order the journal has not caught
+up with (a closing order fills at 15:28, the reconcile journals it at 16:20). It stops only on what a run cannot
+repair: the opening order filled, no closing order of ours did, and the leg is not there; the short leg is held with
+no long leg under it (the text says the account is the right one and a person must look; on the spread's expiry day
+this is a note, all day, so on that one day a long leg that went missing in the morning does not stop an install);
+the broker accepted an order (the journal's `order.sent`) that this account does not have; a state file that lacks
+`short`, `long`, `expiry` or a numeric `credit`; or, when no state-named spread is held, the account has no filled
+order under the newest share order id the journal saw filled (both sleeves ask since 2026-12-15).
+
+`verify` exits 0, 3 or 1. Exit 3 is a mismatch, listed line by line: the installer stops and names the switch that
+goes on (`ACCEPT_ACCOUNT_MISMATCH=1`, or under the bootstrap the one it prints). Exit 1 means the check could not be
+made: the traceback, then one line that says so. No switch passes exit 1. Two causes share it. The broker did not
+answer, or answered in a shape nothing reads: re-run when it answers. Or a local file could not be read (a state
+file that is not JSON, a journal that cannot be opened; the error names the file): that does not pass by waiting, a
+person sets the file right or aside and re-runs.
+
+If the paper account is reset at Alpaca, or the box runs on the keys of another account, the broker no longer has
+the orders and positions the journal holds. The options runs then journal `spread.unknown` every day, keep the state
+file and plan nothing on that underlying. What ends that depends on what the journal holds for the spread:
+
+- The journal holds the opening order's fill and no order of that spread waits on an answer (the usual case for a
+  spread that was held). This ends by itself: once the spread's expiry day has passed, one run journals `spread.gone`
+  (`end_seen: the expiry day has passed`) and plans again. Setting the state file aside does not shorten the wait.
+  The journal still shows a spread opened and not ended, with or without the file, and a second spread is never
+  opened beside one that may still be held.
+- The journal holds an order of that spread as accepted (`order.sent`) with no outcome, and the broker answers 404
+  for it: `spread.unknown` with "the keys of another account, or an account that was reset?". While the state file
+  names the spread this does not end by itself, on purpose, expiry or not. With the right keys in place and the
+  account really reset, set the state file aside by hand:
+
+  ```bash
+  mv ~/mandel-paper-state/spread.json ~/mandel-paper-state/spread-reset-$(date +%F).json            # the paper runner
+  mv ~/mandel-capture-data/wide/spread-GLD.json ~/mandel-capture-data/wide/spread-GLD-reset-$(date +%F).json   # one underlying
+  ```
+
+  If the unanswered order was the opening order, the next run plans. If the opening order's fill is journaled, the
+  wait of the first case applies: planning starts again after the expiry. When the unanswered order is a closing
+  order, no end row is written for that spread (each run prints that the sweep failed and goes on). There is no
+  command yet that records a reset by hand and frees planning at once; it is on the list of open items in the
+  2026-12-15 `forward.amendment` row.
+
+Rules the options runs follow since 2026-12-15 (ledger: the `forward.amendment` row of that day):
+
+- A spread is journaled `spread.gone` only when an end was seen: an expiration, assignment, exercise or buy-back in the
+  broker's activities, or the expiry day has passed. One positions answer without the leg is `spread.unknown`: the
+  state file stays and nothing is planned on that underlying that day.
+- No closing order is sent without a quote on both legs (`spread.check` then carries `no_order`), and never as a debit
+  when the two mids say the book would pay.
+- A held spread whose closing order filled is `spread.closed` even while the account still lists its legs; what stays
+  listed is `spread.orphan` and nothing is planned beside it.
+- Both sleeves record, once, the end of a spread their journal shows opened and no row shows ended, after its expiry
+  and once the account no longer lists its legs (`spread.gone` with `swept`, or `spread.closed` when one of our own
+  closing orders for it filled), and plan nothing beside one that has not expired (`spread.unknown`).
+- A closing or opening order the journal holds as accepted and the broker answers 404 for is `spread.unknown` ("another
+  account"), never "not filled": read as not filled, our own closing fill looked like someone else's buy-back.
+- A dry run of the options phase decides from the rows it has printed so far as well as the journal, so it previews
+  the rows the real run writes.
+
 The runner takes each session's close from Alpaca's calendar and acts in one slot a day: the 12:xx slots are for early
 closes (13:00 on 2026-12-24), and on an ordinary day they print one line and journal nothing. Closing-auction orders
 must reach Alpaca more than 10 minutes before the close and opening-auction orders by 09:28 ET. Run each phase with
@@ -225,6 +285,27 @@ goes in `WIRING` in mandel/live/evidence_graph.py.
   widened sleeves' spread state (`wide-spread-*.json`; no raw data) to branch `capture/status`. Mandel copies
   status.json to `state/tracker/capture_status.json` before running the evidence graph, which then reads stream
   freshness from the box.
+What a run row says about refusals (since 2026-12-15). A collector that is refused carries on and its step still ends
+rc 0, so each step in a `daily.jsonl` / `weekly.jsonl` row carries:
+
+- `http_failures`: one entry per host and failure, `{host, status or error, n, also_ok}`, for every answer of 400 or
+  more and every transport error the step saw. The host is the one that answered (after any redirect); `also_ok` says
+  the same host also gave a successful answer in that step. `[]` means the step was noting and nothing failed. `null`
+  with a short `http_log_error` (an exception class name and a fixed phrase, never a path) means the step's notes are
+  missing, unreadable or incomplete: not known.
+- `kept`: the stored undated histories the step re-stored with no rows, which the runner put back (an empty answer
+  never replaces a stored history; the ledger on the box gets an `archive.kept` event). `null` with `keep_error` when
+  that guard itself failed. This covers runs through `mandel.live.capture` only: a fetch command run by hand is not
+  guarded.
+- `tail`: the step's last three output lines, with URLs cut to scheme and host and paths to their last component.
+
+The row carries `refused`, the hosts that answered 401, 403, 404 or 451 and gave no successful answer in that step,
+and `refused_unknown`, the steps whose notes are not known. An empty `refused` means "nothing refused" only when
+`refused_unknown` is empty too. A CDN that answers 403 for one missing file on an otherwise clean run shows in
+`http_failures` with `also_ok` true and not in `refused`. A dated bundle (Polymarket books, the social families) is
+never written with zero rows: the step's summary says "no bundle written" and the family's latest day stays at the
+last real capture. A source's refusal is honoured: asked once, never retried, never worked around.
+
 The paper runner's journal push now runs `deploy/paper/push_journal.sh` (the earlier inline command was mangled by
 systemd's `$` and `%` expansion); re-running deploy/paper/install.sh installs it without changing the runner's code.
 
@@ -299,7 +380,18 @@ rejected. Safe to re-run.
 Then each installer reads the account and compares it with the restored state (`runner verify`, `wide verify`) before
 it enables a timer. If the account the keys open does not hold the restored shares and spreads it stops and says what
 is missing: wrong keys (remove the env file it names and re-run), or positions that really left the account (re-run
-with `ACCEPT_ACCOUNT_MISMATCH=1`).
+that installer with `ACCEPT_ACCOUNT_MISMATCH=1`). `deploy/bootstrap.sh` does not pass that switch on, because one
+switch would wave both checks through: under the bootstrap use `ACCEPT_PAPER_ACCOUNT_MISMATCH=1` or
+`ACCEPT_WIDE_ACCOUNT_MISMATCH=1`, for the one check whose output you have read (each installer's stop message names
+the switch that applies to it). An installer whose packages or tests fail on the box puts the previous checkout back,
+so timers from an earlier install do not go on running a commit that failed. When the run made the checkout itself
+there is no earlier one: the checkout is moved to `<dir>.failed.<time>` and the message says so. Two gaps remain.
+While the packages install and the tests run (a few minutes) the new commit is already checked out, so a timer that
+fires in that window runs it untested, and an install that is interrupted there (Ctrl-C, a lost connection) leaves
+it checked out: start an install when no timer is about to fire, and re-run one that was interrupted. And a first
+install that dies after its own clone and before the tests (a `PIN` that does not exist) leaves a checkout the next
+run takes for an earlier install. Both installers run their tests from inside the checkout, so they can be started
+from any directory.
 
 Have ready: new API keys for the SAME Alpaca paper accounts as before (generate a new pair on each account's
 dashboard; the old pairs died with the box). The restored journals and spreads are positions in those accounts. On

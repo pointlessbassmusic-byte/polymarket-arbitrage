@@ -29,6 +29,7 @@ SSH_REPO=${SSH_REPO:-git@github.com:pointlessbassmusic-byte/polymarket-arbitrage
 BRANCH=${BRANCH:-claude/mandel-genesis}
 PIN=${PIN:-}
 DIR=${DIR:-$HOME/mandel-capture}
+while [ "${DIR%/}" != "$DIR" ] && [ -n "${DIR%/}" ]; do DIR=${DIR%/}; done   # "x/" would make the set-aside name a path inside the checkout
 DATA=${DATA:-$HOME/mandel-capture-data}
 CAPITAL=${CAPITAL:-5000}
 ACCEPT_ACCOUNT_MISMATCH=${ACCEPT_ACCOUNT_MISMATCH:-}
@@ -36,16 +37,39 @@ USER_NAME=$(id -un)
 SUDO=$([ "$(id -u)" = 0 ] && echo "" || echo sudo)
 
 echo "== 1. checkout ($BRANCH) into $DIR"
-if [ ! -d "$DIR/.git" ]; then git clone --branch "$BRANCH" "$REPO" "$DIR"; fi
+FRESH=0                            # 1: this run made the checkout, so there is no earlier commit to go back to
+if [ ! -d "$DIR/.git" ]; then git clone --branch "$BRANCH" "$REPO" "$DIR"; FRESH=1; fi
+OLD=$(git -C "$DIR" rev-parse HEAD)
 git -C "$DIR" fetch -q origin "$BRANCH"
 if [ -n "$PIN" ]; then git -C "$DIR" checkout -q --detach "$PIN"; else git -C "$DIR" checkout -q --detach "origin/$BRANCH"; fi
 COMMIT=$(git -C "$DIR" rev-parse --short HEAD); echo "   pinned at $COMMIT"
-$SUDO apt-get install -y -o DPkg::Lock::Timeout=600 python3-venv >/dev/null </dev/null
-python3 -m venv "$DIR/.venv"
-"$DIR/.venv/bin/pip" install -q "httpx>=0.25" numpy tzdata pytest
-"$DIR/.venv/bin/python" -m pytest -q "$DIR/tests/test_mandel_wide_shadow_capture.py" "$DIR/tests/test_mandel_batch8_markov.py" \
-  "$DIR/tests/test_mandel_orphan_spreads.py" "$DIR/tests/test_mandel_fetch_guards.py"   # the replay on the real journal; the closed sources
-(cd "$DIR" && "$DIR/.venv/bin/python" -m mandel --help > /dev/null)   # the CLI must import in THIS venv (2026-10-21..23: pandas/scipy on the import path killed every nightly capture)
+# The packages, the tests (the replay on the real journal; the closed sources) and the CLI import in THIS venv
+# (2026-10-21..23: pandas/scipy on the import path killed every nightly capture). If any of them fails the previous
+# checkout comes back: until 2026-12-15 the script stopped here with the timers of an earlier install, the 15:27
+# options run included, left running from a commit whose own tests had just failed on this box.
+# The tests run FROM the checkout (cd first, in this subshell only), as the paper installer's do: started from a
+# directory that holds another copy of the package (an older checkout), python put that copy first and the tests of
+# the new commit ran against the old code and failed.
+if ! ($SUDO apt-get install -y -o DPkg::Lock::Timeout=600 python3-venv >/dev/null </dev/null \
+      && python3 -m venv "$DIR/.venv" \
+      && "$DIR/.venv/bin/pip" install -q "httpx>=0.25" numpy tzdata pytest \
+      && cd "$DIR" \
+      && "$DIR/.venv/bin/python" -m pytest -q -p no:cacheprovider tests/test_mandel_wide_shadow_capture.py tests/test_mandel_batch8_markov.py \
+           tests/test_mandel_orphan_spreads.py tests/test_mandel_fetch_guards.py \
+      && "$DIR/.venv/bin/python" -m mandel --help > /dev/null); then
+  echo "   $COMMIT cannot run under these timers (packages, tests or the CLI import failed; the error is above):"
+  if [ "$FRESH" = 1 ]; then
+    # Nothing ran from this directory before: "restoring" would detach at the branch tip, a commit that never ran here.
+    ASIDE="$DIR.failed.$(date +%s)"
+    mv "$DIR" "$ASIDE"
+    echo "   this run made the checkout, so there is no earlier one to restore: it was moved to $ASIDE for you to look at,"
+    echo "   and $DIR does not exist again. Nothing was installed; no key, record, unit or timer was touched."
+  else
+    echo "   restoring the previous checkout $(git -C "$DIR" rev-parse --short "$OLD"); no key, record, unit or timer was touched"
+    git -C "$DIR" checkout -q --detach "$OLD"
+  fi
+  exit 1
+fi
 
 echo "== 2. data directories in $DATA (records restored from branch capture/status where this box lacks them)"
 mkdir -p "$DATA/archive" "$DATA/state" "$DATA/capture" "$DATA/wide"
@@ -103,11 +127,22 @@ VERIFY_RC=0
   "$PY" -m mandel.live.wide verify ) || VERIFY_RC=$?
 if [ "$VERIFY_RC" = 3 ] && [ "$ACCEPT_ACCOUNT_MISMATCH" = 1 ]; then
   echo "   ACCEPT_ACCOUNT_MISMATCH=1: going on. The options phase will journal each missing spread by what the broker's records say."
-elif [ "$VERIFY_RC" != 0 ]; then
-  echo "   stopping before any unit or timer is written (status or account check exited $VERIFY_RC; its output is above)."
-  echo "   Wrong keys, or the keys of the other paper account? sudo rm /etc/mandel-wide.env and re-run: it asks again."
-  echo "   The right account, and the spread really left it (closed by hand, assigned)? Re-run with ACCEPT_ACCOUNT_MISMATCH=1."
+elif [ "$VERIFY_RC" = 3 ]; then
+  echo "   stopping before any unit or timer is written (the account check found a mismatch; its lines are above)."
+  echo "   Timers an earlier install left on this box are unchanged and now run this checkout ($COMMIT, which passed its tests)."
+  echo "   The keys of the other paper account? sudo rm /etc/mandel-wide.env and re-run: it asks again."
+  echo "   The right account, and you have read each line above? Re-run with ${ACCEPT_HINT:-ACCEPT_ACCOUNT_MISMATCH}=1."
   echo "   The restored records in $DATA are not touched either way."
+  exit 1
+elif [ "$VERIFY_RC" != 0 ]; then
+  # Not a mismatch: the status read failed, or the check did not run to an answer. The switch above cannot pass a
+  # check that was never made, so it is not offered.
+  echo "   stopping before any unit or timer is written: the status read or the account check could not be made"
+  echo "   (exit $VERIFY_RC; the error is above). Timers an earlier install left on this box are unchanged and now run"
+  echo "   this checkout ($COMMIT, which passed its tests). Wrong keys (401 or 403)? sudo rm /etc/mandel-wide.env and"
+  echo "   re-run: it asks again. The broker did not answer? Re-run when it answers. The error names a file in"
+  echo "   $DATA/wide (a state file or journal that cannot be read)? Nothing repairs that by itself: a person"
+  echo "   sets that file right or aside, then re-run. No switch skips this check. Nothing in $DATA was changed."
   exit 1
 fi
 
@@ -151,6 +186,7 @@ timer mandel-capture-push "Mon..Fri 19:30:00"
 $SUDO systemctl daemon-reload
 for t in capture-daily capture-weekly shadow wide-close wide-options wide-reconcile capture-push; do
   $SUDO systemctl enable --now "mandel-$t.timer" >/dev/null
+  $SUDO systemctl restart "mandel-$t.timer"   # on a box whose timers already run, a changed slot must replace the old one now
 done
 
 echo "== 6. dry runs"

@@ -28,29 +28,42 @@ SSH_REPO=${SSH_REPO:-git@github.com:pointlessbassmusic-byte/polymarket-arbitrage
 BRANCH=${BRANCH:-claude/mandel-genesis}
 PIN=${PIN:-}                       # a commit to pin; empty = the branch head at install time
 DIR=${DIR:-$HOME/mandel-paper}
+while [ "${DIR%/}" != "$DIR" ] && [ -n "${DIR%/}" ]; do DIR=${DIR%/}; done   # "x/" would make the set-aside name a path inside the checkout
 STATE=${STATE:-$HOME/mandel-paper-state}
 ACCEPT_ACCOUNT_MISMATCH=${ACCEPT_ACCOUNT_MISMATCH:-}
 USER_NAME=$(id -un)
 
 echo "== 1. checkout ($BRANCH) into $DIR"
-if [ ! -d "$DIR/.git" ]; then git clone --branch "$BRANCH" "$REPO" "$DIR"; fi
+FRESH=0                            # 1: this run made the checkout, so there is no earlier commit to go back to
+if [ ! -d "$DIR/.git" ]; then git clone --branch "$BRANCH" "$REPO" "$DIR"; FRESH=1; fi
 OLD=$(git -C "$DIR" rev-parse HEAD)
 git -C "$DIR" fetch origin "$BRANCH"
 if [ -n "$PIN" ]; then git -C "$DIR" checkout --detach "$PIN"; else git -C "$DIR" checkout --detach "origin/$BRANCH"; fi
 COMMIT=$(git -C "$DIR" rev-parse --short HEAD); echo "   pinned at $COMMIT"
 
 echo "== 2. venv"
-sudo apt-get install -y -o DPkg::Lock::Timeout=600 python3-venv >/dev/null </dev/null
-python3 -m venv "$DIR/.venv"
-"$DIR/.venv/bin/pip" install -q "httpx>=0.25" tzdata pytest
 # The runner must import in THIS venv, pass its tests, and take its windows from the session's close: the timers below
 # fire the close-side phases at 12:xx as well as 15:xx, and a runner without phase_window would trade at midday.
-if ! (cd "$DIR" && "$DIR/.venv/bin/python" -c "import mandel.live.runner as r, mandel.live.wide; assert hasattr(r, 'phase_window'), 'this commit has no close-derived windows'" \
+# The package install is inside the guard too: until 2026-12-15 a failed apt or pip stopped the script here with the
+# checkout already on the new commit, its tests never run, and the timers of an earlier install running from it.
+if ! (sudo apt-get install -y -o DPkg::Lock::Timeout=600 python3-venv >/dev/null </dev/null \
+      && python3 -m venv "$DIR/.venv" \
+      && "$DIR/.venv/bin/pip" install -q "httpx>=0.25" tzdata pytest \
+      && cd "$DIR" && "$DIR/.venv/bin/python" -c "import mandel.live.runner as r, mandel.live.wide; assert hasattr(r, 'phase_window'), 'this commit has no close-derived windows'" \
       && [ -f deploy/seed_state.sh ] \
       && "$DIR/.venv/bin/python" -m pytest -q tests/test_mandel_live.py tests/test_mandel_live_calendar.py tests/test_mandel_tracker_outage.py tests/test_mandel_orphan_spreads.py); then
-  echo "   $COMMIT cannot run under these timers (import, tests, or it predates the calendar windows and deploy/seed_state.sh):"
-  echo "   restoring the previous checkout $(git -C "$DIR" rev-parse --short "$OLD"); no key, state, unit or timer was touched"
-  git -C "$DIR" checkout -q --detach "$OLD"; exit 1
+  echo "   $COMMIT cannot run under these timers (packages, import, tests, or it predates the calendar windows and deploy/seed_state.sh):"
+  if [ "$FRESH" = 1 ]; then
+    # Nothing ran from this directory before: "restoring" would detach at the branch tip, a commit that never ran here.
+    ASIDE="$DIR.failed.$(date +%s)"
+    mv "$DIR" "$ASIDE"
+    echo "   this run made the checkout, so there is no earlier one to restore: it was moved to $ASIDE for you to look at,"
+    echo "   and $DIR does not exist again. Nothing was installed; no key, state, unit or timer was touched."
+  else
+    echo "   restoring the previous checkout $(git -C "$DIR" rev-parse --short "$OLD"); no key, state, unit or timer was touched"
+    git -C "$DIR" checkout -q --detach "$OLD"
+  fi
+  exit 1
 fi
 
 echo "== 3. keys (Alpaca PAPER account: dashboard -> Paper Trading -> API keys)"
@@ -96,11 +109,21 @@ VERIFY_RC=0
 if [ "$VERIFY_RC" = 3 ] && [ "$ACCEPT_ACCOUNT_MISMATCH" = 1 ]; then
   echo "   ACCEPT_ACCOUNT_MISMATCH=1: going on. The runner will journal the missing spread by what the broker's records say,"
   echo "   and the tracker retires the share lots the account no longer holds at the next decision."
-elif [ "$VERIFY_RC" != 0 ]; then
-  echo "   stopping before any unit or timer is written (the account check exited $VERIFY_RC; its output is above)."
+elif [ "$VERIFY_RC" = 3 ]; then
+  echo "   stopping before any unit or timer is written (the account check found a mismatch; its lines are above)."
+  echo "   Timers an earlier install left on this box are unchanged and now run this checkout ($COMMIT, which passed its tests)."
   echo "   Keys of ANOTHER paper account? sudo rm /etc/mandel-paper.env and re-run with the keys of the account the"
-  echo "   restored journal belongs to. The right account, and the positions really left it? Re-run with"
-  echo "   ACCEPT_ACCOUNT_MISMATCH=1. The restored state in $STATE is not touched either way."
+  echo "   restored journal belongs to. The right account, and you have read each line above? Re-run with"
+  echo "   ${ACCEPT_HINT:-ACCEPT_ACCOUNT_MISMATCH}=1. The restored state in $STATE is not touched either way."
+  exit 1
+elif [ "$VERIFY_RC" != 0 ]; then
+  # Not a mismatch: the check did not run to an answer (the broker unreachable, an answer nothing here reads). The
+  # switch above cannot pass a check that was never made, so it is not offered.
+  echo "   stopping before any unit or timer is written: the account check could not be made (exit $VERIFY_RC; the error is above)."
+  echo "   Timers an earlier install left on this box are unchanged and now run this checkout ($COMMIT, which passed its tests)."
+  echo "   The broker did not answer, or answered what nothing here reads? Re-run when it answers. The error names a file"
+  echo "   in $STATE (a state file or journal that cannot be read)? Nothing repairs that by itself: a person"
+  echo "   sets that file right or aside, then re-run. No switch skips this check. Nothing in $STATE was changed."
   exit 1
 fi
 

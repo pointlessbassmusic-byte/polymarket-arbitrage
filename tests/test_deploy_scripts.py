@@ -818,10 +818,75 @@ def test_paper_installer_with_keys_alpaca_rejects_says_how_to_be_asked_again_and
 def test_paper_installer_refuses_a_commit_without_the_calendar_windows_and_puts_the_checkout_back(tmp_path):
     """The 12:25 and 12:44 slots on a runner without close-derived windows would trade at midday on every ordinary session."""
     m = Machine(tmp_path)
-    rc, out = m.install("paper", PIN=m.older, IMPORT_RC="1")
+    rc, out = m.install("paper", typed=b"PKPAPERKEYID0000000000000A\npaper-secret/abc+123=\n", PIN=m.older)     # the box as it runs today
+    assert rc == 0 and m.head("mandel-paper") == m.older, out
+    before = (m.calls("systemctl"), m.units())
+    rc, out = m.install("paper", IMPORT_RC="1")
     assert rc == 1 and "restoring the previous checkout" in out
-    assert m.head("mandel-paper") == m.tip and not (m.etc / "mandel-paper.env").exists()
+    assert m.head("mandel-paper") == m.older and (m.calls("systemctl"), m.units()) == before
+
+
+@pytest.mark.parametrize("which, failure", [("paper", {"IMPORT_RC": "1"}), ("paper", {"TEST_RC": "1"}), ("capture", {"TEST_RC": "1"})])
+def test_an_installer_that_fails_on_a_checkout_it_made_itself_claims_no_restore_and_leaves_none_behind(tmp_path, which, failure):
+    """On a box with no earlier checkout the failure message said 'restoring the previous checkout <branch tip>' and
+    detached there: a commit that never ran on the box, and with PIN at the tip the very commit whose tests had failed.
+    The checkout is moved aside instead, so nothing (a unit a person writes later, a re-run with no PIN) starts from it."""
+    m = Machine(tmp_path)
+    rc, out = m.install(which, PIN=m.older, **failure)
+    assert rc == 1 and "restoring the previous checkout" not in out and "no earlier one to restore" in out
+    assert not (m.home / f"mandel-{which}").exists() and len(list(m.home.glob(f"mandel-{which}.failed.*"))) == 1
+    assert not (m.etc / f"mandel-{'paper' if which == 'paper' else 'wide'}.env").exists()
     assert m.units() == [] and m.calls("systemctl") == []
+
+
+@pytest.mark.parametrize("which", ["paper", "capture"])
+def test_a_checkout_path_given_with_a_trailing_slash_is_still_moved_aside(tmp_path, which):
+    """DIR=~/mandel-paper/ made the set-aside name '~/mandel-paper/.failed.<time>', a path inside the checkout: the move
+    failed and the checkout whose tests had just failed stayed in place."""
+    m = Machine(tmp_path)
+    rc, out = m.install(which, PIN=m.older, TEST_RC="1", DIR=f"{m.home}/mandel-{which}//")
+    assert rc == 1 and "no earlier one to restore" in out, out
+    assert not (m.home / f"mandel-{which}").exists() and len(list(m.home.glob(f"mandel-{which}.failed.*"))) == 1
+    assert m.units() == [] and m.calls("systemctl") == []
+
+
+def test_an_installer_whose_packages_or_tests_fail_puts_the_previous_checkout_back(tmp_path):
+    """Until 2026-12-15 the capture installer had no way back: a failed test run on the box left the timers of the
+    earlier install (the 15:27 options run included) on a commit whose own tests had just failed there. The paper
+    installer restored only after the tests, so a failed package install left the new commit in place untested."""
+    m = Machine(tmp_path)
+    (m.etc / "mandel-paper.env").write_text("ALPACA_API_KEY_ID=PKPAPERKEYID0000000000000A\nALPACA_API_SECRET_KEY=paper-secret\n")
+    rc, out = m.install("capture", typed=b"\n", PIN=m.older)       # the box as it runs today
+    assert rc == 0 and m.head("mandel-capture") == m.older, out
+    before = (m.calls("systemctl"), m.units())
+    rc, out = m.install("capture", TEST_RC="1")                    # the new pin fails its tests on this box
+    assert rc == 1 and "restoring the previous checkout" in out and "== 2." not in out
+    assert m.head("mandel-capture") == m.older and (m.calls("systemctl"), m.units()) == before
+    rc, out = m.install("capture")                                 # and passes: the box moves
+    assert rc == 0 and m.head("mandel-capture") == m.tip, out
+    restarted = [c for c in m.calls("systemctl restart")]
+    assert len(restarted) == 14 and "mandel-wide-options.timer" in " ".join(restarted)   # both good installs restart all seven timers
+
+    p = Machine(tmp_path / "p" if (tmp_path / "p").mkdir() is None else tmp_path)
+    _stub(p.bin, "venv-pip", 'echo "pip $*" >> "$CALLS"; exit 1')  # PyPI cannot be reached
+    rc, out = p.install("paper", PIN=p.older)                      # a box with no checkout yet: nothing to restore, none left behind
+    assert rc == 1 and "no earlier one to restore" in out and not (p.home / "mandel-paper").exists()
+    assert not (p.etc / "mandel-paper.env").exists() and p.calls("systemctl") == []
+
+
+def test_the_capture_installer_runs_its_tests_from_the_checkout(tmp_path):
+    """It ran them by absolute path from wherever the user stood. Standing in an older checkout (the paper runner's,
+    before it was re-pinned) python put that copy of the package first: the new commit's tests ran against the old code,
+    failed, and the installer rolled back a commit that was fine."""
+    m = Machine(tmp_path)
+    (m.etc / "mandel-paper.env").write_text("ALPACA_API_KEY_ID=PKPAPERKEYID0000000000000A\nALPACA_API_SECRET_KEY=paper-secret\n")
+    rc, out = m.install("capture", typed=b"\n")
+    assert rc == 0, out
+    assert m.calls("tests in ") == [f"tests in {m.home}/mandel-capture with the running checkout at "]
+    tests = [c for c in m.calls("python -m pytest")]
+    assert len(tests) == 1 and str(m.home) not in tests[0]         # relative paths, from the checkout
+    text = (DEPLOY / "capture" / "install.sh").read_text()
+    assert text.index('&& cd "$DIR"') < text.index("-m pytest") < text.index("-m mandel --help")
 
 
 def test_live_installer_installs_unarmed_with_the_retry_and_early_close_slots(tmp_path):
@@ -1026,6 +1091,36 @@ def test_bootstrap_under_curl_pipe_bash_makes_the_key_waits_for_enter_and_runs_t
     assert len([c for c in f.calls() if c.startswith("ssh-keygen") and "-t ed25519" in c]) == 1
     assert len(f.installers()) == 4
     assert (f.home / ".ssh" / "known_hosts").read_text().count("github.com ssh-ed25519") == 1
+
+
+def test_bootstrap_waits_for_apt_and_gives_the_account_override_to_one_installer_only(tmp_path):
+    """A new box runs its own apt job in its first minutes, and 'apt-get update' stopped the rebuild at a lock error.
+    And one ACCEPT_ACCOUNT_MISMATCH=1 typed for the paper installer's check reached the capture installer too."""
+    f = Fresh(tmp_path)
+    src = tmp_path / "source"
+    for name in ("paper", "capture"):
+        (src / "deploy" / name / "install.sh").write_text(f'echo "{name} accept=[${{ACCEPT_ACCOUNT_MISMATCH:-}}]" >> "$HOME/installers.log"\n'
+                                                          f'echo "{name} hint=[${{ACCEPT_HINT:-}}]" >> "$HOME/hints.log"\n')
+    f._git("add", "-A", cwd=src)
+    f._git("commit", "-q", "-m", "installers that say what they were given", cwd=src)
+    pin = f._git("rev-parse", "HEAD", cwd=src)[:12]
+    f.stub("apt-get", 'echo "apt-get $*" >> "$CALLS"\nif [ "$1" = update ] && [ "$(grep -c "^apt-get update" "$CALLS")" -lt 3 ]; then '
+                      'echo "E: Could not get lock /var/lib/apt/lists/lock" >&2; exit 100; fi')
+    (f.bin / "sleep").unlink()                                     # a link to the real tool: replaced, never written through
+    f.stub("sleep", 'echo "sleep $*" >> "$CALLS"')
+    rc, out = f.run(typed=b"\n", PIN=pin, ACCEPT_ACCOUNT_MISMATCH="1")
+    assert rc == 0, out
+    assert out.count("apt-get update did not finish") == 2 and f.calls().count("sleep 20") == 2
+    assert f.installers() == ["paper accept=[]", "capture accept=[]"] and "is not passed on by the bootstrap" in out
+    # each installer is told the name of ITS switch, so its stop message names the one the bootstrap passes on
+    assert (f.home / "hints.log").read_text().splitlines() == ["paper hint=[ACCEPT_PAPER_ACCOUNT_MISMATCH]", "capture hint=[ACCEPT_WIDE_ACCOUNT_MISMATCH]"]
+    rc, out = f.run(PIN=pin, ACCEPT_WIDE_ACCOUNT_MISMATCH="1")
+    assert rc == 0 and f.installers()[2:] == ["paper accept=[]", "capture accept=[1]"] and "is not passed on" not in out
+    rc, out = f.run(PIN=pin, ACCEPT_PAPER_ACCOUNT_MISMATCH="1")
+    assert rc == 0 and f.installers()[4:] == ["paper accept=[1]", "capture accept=[]"]
+    f.stub("apt-get", 'echo "apt-get $*" >> "$CALLS"\n[ "$1" != update ] || exit 100')
+    rc, out = f.run(PIN=pin)                                       # apt never frees up: it stops, having installed nothing
+    assert rc == 1 and "failed six times" in out and len(f.installers()) == 6
 
 
 def test_bootstrap_does_not_go_on_while_the_key_cannot_push(tmp_path):
@@ -1260,6 +1355,11 @@ def test_installers_stop_before_any_timer_when_the_account_does_not_hold_the_res
     assert m.units() == [] and m.calls("systemctl") == []
     rc, out = m.install(which, ACCOUNT_CHECK_RC="1", ACCEPT_ACCOUNT_MISMATCH="1")     # the check could not ask: nothing to accept
     assert rc == 1 and m.units() == [] and m.calls("systemctl") == []
+    if which != "live":
+        # exit 1 is not a mismatch: the switch cannot pass a check that was never made, so it is not offered
+        assert "could not be made" in out and "No switch skips this check" in out and "ACCEPT_ACCOUNT_MISMATCH=1" not in out
+        rc, out = m.install(which, ACCOUNT_CHECK_RC="3", ACCEPT_HINT="ACCEPT_WIDE_ACCOUNT_MISMATCH")   # under the bootstrap
+        assert rc == 1 and "ACCEPT_WIDE_ACCOUNT_MISMATCH=1" in out and " ACCEPT_ACCOUNT_MISMATCH=1" not in out
     rc, out = m.install(which, ACCOUNT_CHECK_RC="3", ACCEPT_ACCOUNT_MISMATCH="1")     # the user says the positions really are gone
     assert rc == 0 and "ACCEPT_ACCOUNT_MISMATCH=1: going on" in out and m.calls("systemctl enable"), out
 
