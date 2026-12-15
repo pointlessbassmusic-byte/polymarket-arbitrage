@@ -87,3 +87,10 @@ days); the paper sleeves reuse cash across rules, so these figures understate do
 
 Correction (2026-12-15 15:20 UTC): the Treasury auction cycle row above duplicates two registered theories that already
 failed (X-ef7cb82d, X-54b93ca1). Verdict changed from FORWARD to PARK, no paper fund. See ideas/batch04.md.
+
+## Fifty-idea program, batch 5
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| Dollar weakens in the 24 h before the FOMC statement (pre-FOMC drift moved to FX) | +8.9 bp a meeting across 11 currencies, t +2.90 (1999-2026); both halves positive; half of it is 6 large days | FORWARD (paper only); trade route queued as X7 (Kalshi EUR/USD) |
+| Momentum crashes after a negative 24-month market (Daniel & Moskowitz) | -1.50% a month, t -2.77, mostly the paper's own sample; 1990 on t -1.74 | PARK (known; a gate only if an equity momentum rule is adopted) |

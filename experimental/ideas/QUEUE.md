@@ -28,3 +28,10 @@ X6. Gold vs silver daily (KXGOLDVSSILVERD) against a model built on GVZ and the 
 ## Found in batch 3 (opposite of the registered direction, so not a pass)
 Q1. IEF's month-end gain is WEAKER at quarter ends (-12.6 bp, t -2.72 against the other month ends). Test the reversed
     claim out of sample on the other bond funds (TLT, AGG, MBB), not on IEF, which suggested it.
+
+## Taken
+Q1 -> batch 4 (4.1).
+
+## Found in batch 5
+X7. Pre-FOMC dollar weakness (5.4c) on Kalshi's daily EUR/USD markets: buy the "EUR/USD above strike" side nearest the
+    money at the day-before close of each FOMC decision; score against the book with taker fees, small keyless sample.

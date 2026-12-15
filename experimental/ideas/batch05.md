@@ -27,3 +27,15 @@ the CPI/payrolls download (event ~100 of 120).
 
 All p-values join the program's Benjamini-Hochberg table (q 0.10). Recommend only if own bar AND BH survive.
 Passes get a description-only check of halves and clustering before any verdict for intake.
+
+## After scoring (added 15:45 UTC; the registration above is unchanged)
+Scores: 5.1 t -2.77 PASS; 5.4 t +2.52 PASS; 5.2, 5.3 and 5.5 fail. 25 p-values; BH keeps 6.
+Correction 5.4c: the scorer used FOMC meetings from 1994; the registered sample is 1999-2026. On that sample: +8.9 bp,
+t +2.90, 223 meetings. 5.4 is marked superseded_by 5.4c (taken out of BH; 5.4c put in).
+Description only (batch05_robustness.py, not counted as tests):
+- 5.4 holds in both halves (1999-2012 t +1.89, 2013-2026 t +2.47) and in 10 of 11 currencies; JPY moves the other way
+  (safe haven). Dropping the 6 meetings with a move of 100 bp or more halves it (+4.4 bp, t +1.95), so part of it is
+  a few large days. The "G10" file also holds MXN and ZAR. Verdict for intake: FORWARD (paper only). A US-legal way to
+  trade it is Kalshi's daily EUR/USD markets (queue X7).
+- 5.1 is mostly the paper's own sample; 1990 on, t -1.74. It only matters as a gate if an equity momentum rule is
+  adopted. Verdict: PARK as a known effect, with that note.

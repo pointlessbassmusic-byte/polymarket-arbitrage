@@ -599,8 +599,80 @@
    "batch": 4,
    "bh_survives": false,
    "recommend": false
+  },
+  {
+   "id": "4.2-note",
+   "idea": "correction: 4.2 and 4.3 duplicate failed registry theories X-ef7cb82d and X-54b93ca1; parked, not funded",
+   "stat": "see batch04.md correction",
+   "p": null,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.1",
+   "idea": "momentum returns lower after a negative 24-month market (Daniel-Moskowitz)",
+   "stat": "bear - other -1.50% a month, t -2.77, 191 bear / 985 other; 1990 on -1.60% t -1.74 (61 bear)",
+   "p": 0.002806080143429103,
+   "own_pass": true,
+   "batch": 5,
+   "bh_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "5.2",
+   "idea": "month-end FX hedge rebalancing: US over foreign stocks -> dollar weaker at month end",
+   "stat": "slope -0.45 bp of USD per 1% outperformance, t -0.19, 300 months",
+   "p": 0.5767221432813068,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.3",
+   "idea": "more long Treasury issuance -> stronger IEF month-end last session",
+   "stat": "slope +5.1 bp per +100% issuance, t +0.62, 261 months",
+   "p": 0.2677282082004552,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.4",
+   "idea": "dollar weakens in the 24 h before the FOMC statement (noon to noon)",
+   "stat": "FOMC - other +6.9 bp, t +2.52, 263 meetings",
+   "p": 0.005875384229557873,
+   "own_pass": true,
+   "batch": 5,
+   "bh_survives": false,
+   "recommend": false,
+   "superseded_by": "5.4c"
+  },
+  {
+   "id": "5.5",
+   "idea": "TLT weaker the session before CPI",
+   "stat": "pre-CPI - other -2.3 bp, t -0.45, 305 releases",
+   "p": 0.3271265309435618,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.4c",
+   "idea": "correction of 5.4: the scorer used meetings from 1994; the registered sample is 1999-2026",
+   "stat": "FOMC - other +8.9 bp, t +2.90, 223 meetings (1999-2026, as registered)",
+   "p": 0.0018658133003840384,
+   "own_pass": true,
+   "corrects": "5.4",
+   "batch": 5,
+   "bh_survives": true,
+   "recommend": true
   }
  ],
- "n_tests": 20,
- "bh_cutoff_rank": 4
+ "n_tests": 25,
+ "bh_cutoff_rank": 6
 }
