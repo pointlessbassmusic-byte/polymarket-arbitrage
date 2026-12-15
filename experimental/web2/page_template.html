@@ -45,7 +45,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <section class="band hero"><div class="in">
-<h1>Weighed against the price, no prediction-market link is ready yet</h1>
+<h1>Families, loss rates and leak checks change the map more than any new link</h1>
 <p class="lead" id="lead">HERO_LEAD</p>
 <p>Mandel's original web is unchanged. Version 2 keeps every link but weighs each one only by what it has been measured to add beyond the price, discounted for out-of-sample decay, age and lack of replication.</p>
 <div class="kpis" id="kpis"></div>
@@ -56,7 +56,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <p>Left hub: prediction-market prices. Right hub: ETF and index prices, where the benchmark is zero excess return. Line thickness is the link's weight after points 1 to 7; colour says whether it is ready for paper trading.</p>
 <div class="key"><span style="--c:var(--leaf)">paper-ready</span><span style="--c:var(--sun)">positive, not ready</span><span style="--c:var(--grey)">zero</span><span style="--c:var(--warn)">negative</span></div>
 <svg id="net" viewBox="-150 -30 1580 760" role="img" aria-label="Two price hubs with weighted links from each input"></svg>
-<p class="note">Weights shown use amendment A1 (see below). Thickness is capped so the smallest links stay visible.</p>
+<p class="note">Weights shown are v2.1 (family discounts, A1 prior strength, the checks below). Thickness is capped so the smallest links stay visible.</p>
 </div></section>
 
 <section class="band alt"><div class="in">
@@ -91,16 +91,33 @@ code{font-size:14px;overflow-wrap:anywhere}
 <p>Under the registered rule, the in-sample history counts as 30 forward observations whatever its length, so 52 noisy nights pushed the overnight QQQ link below zero despite 27 years of data. A1 sets the prior's strength from how uncertain the carry-over is: n0 = max(30, 1 / (0.66 x |d|)^2). It is post hoc and needs Mandel's approval; both weights are in the table and in <code>graph_v2.json</code>.</p>
 </div></section>
 
+<section class="band alt"><div class="in">
+<h2>The ten overlooked items: what held up</h2>
+<p>Each item was pre-registered (commit 88e0eda), built into v2.1 and tested on past data where data exists. Items whose test went against them are changed or dropped, with the reason.</p>
+<div class="tw"><table class="stack" id="items"><thead><tr><th>Item</th><th>Outcome</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
 <section class="band"><div class="in">
-<h2>All links</h2>
-<div class="tw"><table class="stack" id="tbl"><thead><tr><th>Input</th><th>Predicts</th><th>Weight (registered)</th><th>Weight (A1)</th><th>Paper</th><th>Record</th></tr></thead><tbody></tbody></table></div>
-<p class="note">ETF links "ready" means the theory is supported and its weight positive. Several are variance-premium measures that need options to trade; the paper sleeves already trade the ones Alpaca can hold.</p>
+<h2>Old against new, on past data</h2>
+<div class="cards" id="cmp"></div>
+<h3>Second-half strength predicted from the first half</h3>
+<p>Each rule's history is split at its midpoint. The old rule predicts the second half as 0.31 x the first; the new rule uses its family's carry-over, estimated from the other rules in the family only.</p>
+<div class="tw"><table class="stack" id="disc"><thead><tr><th>Rule</th><th>First half d</th><th>Second half d</th><th>Old prediction</th><th>New prediction</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band alt"><div class="in">
-<h2>What is being overlooked</h2>
-<ol id="over"></ol>
+<h2>Going forward: the independent recorder</h2>
+<p>A keyless recorder now logs every central-bank bucket at 0.80 or above within a week of its decision, with our probability, the regime and both rules' decisions. It runs apart from the Linode box. Rows below are the latest run; settlements follow as banks decide.</p>
+<div class="tw"><table class="stack" id="fw"><thead><tr><th>Bank</th><th>Bucket</th><th>Decision</th><th>Kalshi ask</th><th>Polymarket ask</th><th>Regime</th><th>Our p</th><th>Old rule</th><th>New rule</th></tr></thead><tbody></tbody></table></div>
 </div></section>
+
+<section class="band"><div class="in">
+<h2>All links</h2>
+<div class="tw"><table class="stack" id="tbl"><thead><tr><th>Input</th><th>Predicts</th><th>v2 weight</th><th>v2.1 weight</th><th>Paper v2 → v2.1</th><th>Why not ready (v2.1)</th></tr></thead><tbody></tbody></table></div>
+<p class="note">ETF links "ready" means the theory is supported and its weight positive. Several are variance-premium measures that need options to trade; the paper sleeves already trade the ones Alpaca can hold.</p>
+</div></section>
+
+
 
 <script>
 {
@@ -108,19 +125,19 @@ const D=/*DATA*/null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pct=v=>v==null?'–':(v*100).toFixed(1)+'%';
 const L=D.links,S=D.summary;
-const ready=L.filter(l=>l.paper_ready_amended);
+const ready=L.filter(l=>l.ready_v21);
 document.getElementById('lead').textContent=LEAD;
-const kp=[[L.length,'measured links'],[ready.length,'paper-ready (A1)'],[L.filter(l=>l.w_amended<0).length,'negative weight'],[D.old.talk_edges_weight_zero_in_v2.toLocaleString(),'talk links set to 0']];
+const kp=[[L.length,'measured links'],[L.filter(l=>l.paper_ready_amended).length+' → '+ready.length,'paper-ready, v2 → v2.1'],[L.filter(l=>l.w_v21<0).length,'negative weight'],[D.old.talk_edges_weight_zero_in_v2.toLocaleString(),'talk links set to 0']];
 document.getElementById('kpis').innerHTML=kp.map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 
 /* network */
 const svg=document.getElementById('net');
-const col=l=>l.paper_ready_amended?'var(--leaf)':l.w_amended>0?'var(--sun)':l.w_amended<0?'var(--warn)':'var(--grey)';
-const pm=L.filter(l=>l.to==='hub:pm').sort((a,b)=>b.w_amended-a.w_amended),etf=L.filter(l=>l.to==='hub:etf').sort((a,b)=>b.w_amended-a.w_amended);
+const col=l=>l.ready_v21?'var(--leaf)':l.w_v21>0?'var(--sun)':l.w_v21<0?'var(--warn)':'var(--grey)';
+const pm=L.filter(l=>l.to==='hub:pm').sort((a,b)=>b.w_v21-a.w_v21),etf=L.filter(l=>l.to==='hub:etf').sort((a,b)=>b.w_v21-a.w_v21);
 const H=[{x:400,y:350,ls:pm,lab:'Prediction-market price',side:-1},{x:880,y:350,ls:etf,lab:'ETF / index price',side:1}];
 let s='';
 for(const h of H){const n=h.ls.length;h.ls.forEach((l,i)=>{const a=(-0.44+0.88*(n>1?i/(n-1):0.5))*Math.PI;const r=300;const x=h.x+h.side*r*Math.cos(a),y=h.y+r*Math.sin(a)*1.12;
-const w=Math.min(14,1+Math.abs(l.w_amended)*120);
+const w=Math.min(14,1+Math.abs(l.w_v21)*60);
 s+=`<line x1="${h.x}" y1="${h.y}" x2="${x}" y2="${y}" stroke="${col(l)}" stroke-width="${w}" stroke-linecap="round" ${l.d_is==null&&!l.n_fw?'stroke-dasharray="6 6"':''} opacity=".9"/>`;
 const lab=(l.to==='hub:pm'?l.from:l.from)+'';const anc=h.side<0?'end':'start';const dx=h.side*10;
 s+=`<circle cx="${x}" cy="${y}" r="6" fill="${col(l)}"/><text x="${x+dx}" y="${y+4}" text-anchor="${anc}" font-size="14" fill="var(--ink)">${esc(lab.length>30?lab.slice(0,29)+'…':lab)}</text>`});
@@ -146,10 +163,19 @@ const e=D.e3c;document.getElementById('e3c').textContent=`E3 pooled two trackers
 
 /* table */
 const tb=document.querySelector('#tbl tbody');
-tb.innerHTML=L.slice().sort((a,b)=>b.w_amended-a.w_amended).map(l=>`<tr><td>${esc(l.from)}</td><td>${esc((l.target||'').slice(0,110))}</td><td class="n">${l.w>=0?'+':''}${l.w.toFixed(3)}</td><td class="n">${l.w_amended>=0?'+':''}${l.w_amended.toFixed(3)}</td><td>${l.paper_ready_amended?'<span class="tag ok">ready</span>':l.w_amended<0?'<span class="tag bad">no</span>':'<span class="tag no">no</span>'}</td><td>${esc(l.registered)}${l.soil?` <span class="note">· soil ${esc(l.soil.third)}</span>`:''}</td></tr>`).join('');
+const tg=r=>r?'<span class="tag ok">ready</span>':'<span class="tag no">no</span>';
+tb.innerHTML=L.slice().sort((a,b)=>b.w_v21-a.w_v21).map(l=>`<tr><td>${esc(l.from)}</td><td>${esc((l.target||'').slice(0,100))}</td><td class="n">${l.w_amended>=0?'+':''}${l.w_amended.toFixed(3)}</td><td class="n">${l.w_v21>=0?'+':''}${l.w_v21.toFixed(3)}</td><td>${tg(l.paper_ready_amended)} → ${tg(l.ready_v21)}</td><td class="note">${esc((l.why_not_v21||[]).filter(x=>x!=='not ready in v2').join('; ')||(l.ready_v21?'':'not ready in v2'))}${l.soil?` · soil ${esc(l.soil.third)}`:''}</td></tr>`).join('');
 
-/* overlooked */
-const OV=[["Count false discoveries.", "393 theories are decided and 61 supported. If each bar lets 2.5% to 5% of chance results through, 10 to 20 of the 61 are luck. Harvey, Liu and Zhu (2016) argue new factors need t above 3. Require t >= 3, or a deflated equivalent, before a link is paper-ready, and publish the registry's false-discovery estimate beside the map."], ["Read families, not single rules.", "The E3 correction shows forward windows of 1 to 52 observations cannot measure decay rule by rule. Pool related rules (all variance-premium links, all calendar links) and estimate their shared carry-over; read verdicts per family."], ["Make capture redundant.", "The box went silent for 24 days, four central-bank meetings were missed and at least seven forward tests have holes. Forward records cannot be backfilled, so every missed day is lost for good. A second, independent recorder on keyless reads would protect the records that decide everything."], ["Type every measurement.", "E3 mixed a variance ratio and a VIX change with returns and got the sign wrong. Give each tracker a unit class (return per dollar, bp, variance P&L, descriptive) and make pooling code refuse to mix classes."], ["Judge short-volatility rules by their loss rate.", "A 94% hit rate lost 12.5% a row. For a bucket bought at p, breakeven is a loss rate of 1 - p (8% at 0.92). Score these with a bound on the loss rate against breakeven, and size so one total loss changes nothing."], ["Log our own forecast at every decision.", "The forecast log holds market prices and coin and oracle controls, but no forecast of ours. A network that learns weights needs rows of (our probability, the price, the time, the outcome). Start writing one on every recorder fire."], ["Pool venues before modelling.", "When Kalshi and Polymarket price the same event, a logit average of the two may beat either. Research on aggregation (Satop\u00e4\u00e4 and colleagues) says to push the average toward 0 or 1 only when sources hold different information; ours mostly share it, so expect a small gain. Cheap to test once both histories sit on disk."], ["Measure execution before edge.", "The touch-maker edge is +0.8c at the front of the queue and -0.19c behind it. Queue position and fill rate decide maker edges; the $1 tests that measure them have zero fills so far."], ["Automate the leak checks.", "Candle stamps, closedTime anchors, the v2 trades API's missing end filter and stale last trades have each produced a fake edge. Run them as preflight checks on every new study, as the stamp check was run by hand today."], ["Label the regime on every fire.", "The central-bank rule fires only when a decision is telegraphed; in a contested cycle the bucket stays under 0.90. Store the implied probability path with each fire so the forward read can be split by regime instead of averaged across it."]];
-document.getElementById('over').innerHTML=OV.map(([t,b])=>`<li><b>${esc(t)}</b> ${esc(b)}</li>`).join('');
+
+/* items, comparison, forward */
+const IT=D.items||{};document.querySelector('#items tbody').innerHTML=Object.entries(IT).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('');
+const C=D.cmp;if(C){const d=C.discount,r=C.ready_oos,cb=C.short_vol_member;
+document.getElementById('cmp').innerHTML=[
+['Discount error, old → new',(d.weighted_mse_old_k031*1000).toFixed(2)+' → '+(d.weighted_mse_new_family*1000).toFixed(2),'weighted squared error x 1000 predicting second-half d; no discount: '+(d.weighted_mse_no_discount*1000).toFixed(2)],
+['Central-bank backtest','d '+cb.old_score_backtest_d.toFixed(2)+' → '+cb.new_verdict_backtest,`loss-rate bound ${(cb.new_q95*100).toFixed(1)}% vs breakeven ${(cb.breakeven*100).toFixed(1)}%. Forward since: ${cb.forward_after}`],
+['Ready links since their windows',`d ${r.v2.oos_d.toFixed(3)} → ${r.v21.oos_d.toFixed(3)}`,`v2 ${r.v2.links} links, v2.1 ${r.v21.links}; the one dropped link with data (${r.dropped.keys.join(', ')}) did +${r.dropped.oos_d.toFixed(2)} on ${r.dropped.obs} observations: noise-sized, but against item 1`]
+].map(([t,b,n])=>`<div class="card"><b>${esc(t)}</b><span class="big">${esc(b)}</span><span class="note">${esc(n)}</span></div>`).join('');
+document.querySelector('#disc tbody').innerHTML=d.rules.map(x=>`<tr><td>${esc(x.rule)}</td><td class="n">${x.d1.toFixed(3)}</td><td class="n">${x.d2.toFixed(3)}</td><td class="n">${x.old_pred.toFixed(3)}</td><td class="n">${x.new_pred.toFixed(3)}</td></tr>`).join('');
+document.querySelector('#fw tbody').innerHTML=(C.forward_latest||[]).map(x=>`<tr><td>${esc(x.bank)}</td><td>${esc(x.bucket)}</td><td>${esc((x.decision||'').slice(0,10))}</td><td class="n">${x.kalshi_ask??'–'}</td><td class="n">${x.poly_ask??'–'}</td><td>${esc(x.regime)}</td><td class="n">${x.our_p}</td><td>${x.old_rule_fire?'fire':'no'}</td><td>${x.new_rule_fire?'fire':'no'}</td></tr>`).join('')}
 }
 </script>

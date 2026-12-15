@@ -170,8 +170,10 @@ def fisher_one_sided(a, b, c, d):
     return sum(comb(n1, x) * comb(n2, k - x) for x in range(a, min(n1, k) + 1)) / tot
 
 
-def score():
+def score(part="all"):
     ev = events()
+    if part == "fed_g10":       # same rules, scored when Fed and G10 are complete; non-G10 and the depth contrast follow
+        ev = {k: e for k, e in ev.items() if e["group"] in ("Fed", "G10 other")}
     rng = np.random.default_rng(SEED)
     n1 = fires(ev, 0.90, 2.0)
     n2 = fires(ev, 0.80, 0.90)
@@ -188,6 +190,8 @@ def score():
     p = fisher_one_sided(a, b, c, d) if (a + b) and (c + d) else None
     res["depth_contrast"] = {"non_G10_loss_rate": a / (a + b) if a + b else None, "G10_loss_rate": c / (c + d) if c + d else None,
                              "fisher_one_sided_p": p, "verdict": "PASS" if p is not None and p < 0.05 and a / (a + b) > c / (c + d) else "FAIL"}
+    if part == "fed_g10":
+        res["depth_contrast"] = {"verdict": "pending: non-G10 still downloading"}
     p2 = summ(g(n2, {"Fed", "G10 other"}), rng)
     res["N2_band_080_090_Fed_plus_G10"] = p2
     res["N2_verdict"] = "PASS" if p2.get("n") and p2["mean_r"] > 0 and p2["lower_95_one_sided"] > 0 else "FAIL"
@@ -198,11 +202,12 @@ def score():
     res["scored_at"] = datetime.now(timezone.utc).isoformat()
     res["preregistration"] = "experimental/web2/PREREGISTRATION.md @ 2dcc4e4"
     os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
-    out = os.path.join(HERE, "results", "N1_N3.json")
+    out = os.path.join(HERE, "results", "N1_N3.json" if part == "all" else f"N1_N3_{part}.json")
+    res["part"] = part
     if os.path.exists(out):
         print("exists, not overwritten"); return
     json.dump(res, open(out, "w"), indent=1)
-    with open(os.path.join(HERE, "results", "fires.csv"), "w", newline="") as f:
+    with open(os.path.join(HERE, "results", "fires.csv" if part == "all" else f"fires_{part}.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["rule"] + list(n1[0].keys()) if n1 else ["rule"])
         w.writeheader()
         for x in n1:
@@ -225,4 +230,4 @@ if __name__ == "__main__":
                 print(i, k, flush=True)
         print("done")
     else:
-        score()
+        score(sys.argv[2] if len(sys.argv) > 2 else "all")

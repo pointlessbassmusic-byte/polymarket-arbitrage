@@ -33,7 +33,7 @@ def bars(e):
 
 
 def main():
-    ev = K.events()
+    ev = {k: e for k, e in K.events().items() if e["group"] in ("Fed", "G10 other")}   # RG1, LR1 and PV1 use Fed and G10 only
     fires = [f for f in K.fires(ev, 0.90, 2.0) if f["group"] in ("Fed", "G10 other")]
     byev = {e["event"]: e for e in ev.values()}
     # RG1

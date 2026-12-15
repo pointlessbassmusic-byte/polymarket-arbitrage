@@ -106,7 +106,10 @@ def main():
                       "f_rec_source": "R1" if rk in r1 else "default", "f_rec": frec, "theory": x["theory_id"],
                       "soil": soil.get(x["theory_id"]), "source": "oos_tracking.json " + x["key"]})
     pm = json.load(open(os.path.join(HERE, "pm_links.json")))["links"]
-    n1p = os.path.join(HERE, "results", "N1_N3.json"); n1 = json.load(open(n1p)) if os.path.exists(n1p) else None
+    n1p = os.path.join(HERE, "results", "N1_N3.json")
+    if not os.path.exists(n1p):
+        n1p = os.path.join(HERE, "results", "N1_N3_fed_g10.json")
+    n1 = json.load(open(n1p)) if os.path.exists(n1p) else None
     if n1:
         g = n1["N1_Fed_plus_G10"]
         for l in pm:

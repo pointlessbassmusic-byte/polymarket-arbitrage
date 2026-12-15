@@ -1,0 +1,253 @@
+{
+ "made_at": "2026-12-15T07:34:02.403333+00:00",
+ "discount": {
+  "rules": [
+   {
+    "family": "calendar",
+    "rule": "overnight QQQ (T-549)",
+    "d1": 0.040019019243842616,
+    "d2": 0.03992235524414525,
+    "old_pred": 0.012405895965591211,
+    "new_pred": 0.03910761177930624,
+    "k_loo": 0.977225642163217,
+    "n2": 3464
+   },
+   {
+    "family": "calendar",
+    "rule": "overnight IWM (T-549)",
+    "d1": 0.04094324533183558,
+    "d2": 0.0395944301496446,
+    "old_pred": 0.01269240605286903,
+    "new_pred": 0.040272532668264034,
+    "k_loo": 0.9836184782584874,
+    "n2": 3312
+   },
+   {
+    "family": "calendar",
+    "rule": "pre-holiday IWM (T-349)",
+    "d1": 0.04036868149232518,
+    "d2": 0.21700763924559346,
+    "old_pred": 0.012514291262620806,
+    "new_pred": 0.038465907037646546,
+    "k_loo": 0.9528650829222554,
+    "n2": 124
+   },
+   {
+    "family": "calendar",
+    "rule": "IEF month end (T-574)",
+    "d1": 0.3063555569989829,
+    "d2": 0.24111889234813097,
+    "old_pred": 0.0949702226696847,
+    "new_pred": 0.3063555569989829,
+    "k_loo": 1.0,
+    "n2": 145
+   },
+   {
+    "family": "calendar",
+    "rule": "turn of month SPY (T-59)",
+    "d1": 0.07108788843421222,
+    "d2": 0.08694710713400379,
+    "old_pred": 0.022037245414605788,
+    "new_pred": 0.06478112628760117,
+    "k_loo": 0.9112821848345151,
+    "n2": 1413
+   },
+   {
+    "family": "variance_premium",
+    "rule": "SPY variance premium (T-48)",
+    "d1": 0.1503460839572796,
+    "d2": 0.2019485714000323,
+    "old_pred": 0.04660728602675668,
+    "new_pred": 0.07010845291095362,
+    "k_loo": 0.4663137945839329,
+    "n2": 202
+   },
+   {
+    "family": "variance_premium",
+    "rule": "GLD variance premium (T-50)",
+    "d1": 0.37617205910063994,
+    "d2": 0.16799653527039504,
+    "old_pred": 0.11661333832119838,
+    "new_pred": 0.21454573000189908,
+    "k_loo": 0.570339356184081,
+    "n2": 102
+   },
+   {
+    "family": "variance_premium",
+    "rule": "USO variance premium (T-63)",
+    "d1": 0.43384586944409487,
+    "d2": 0.1386484156363427,
+    "old_pred": 0.1344922195276694,
+    "new_pred": 0.28347119529563497,
+    "k_loo": 0.6533914813084625,
+    "n2": 102
+   },
+   {
+    "family": "variance_premium",
+    "rule": "TLT variance premium (T-64)",
+    "d1": 0.191414020472963,
+    "d2": 0.21903046095031783,
+    "old_pred": 0.059338346346618526,
+    "new_pred": 0.09162244202241246,
+    "k_loo": 0.47866108133575314,
+    "n2": 136
+   },
+   {
+    "family": "variance_premium",
+    "rule": "BTC variance premium (T-49)",
+    "d1": 0.6058211205308079,
+    "d2": 0.269077032142346,
+    "old_pred": 0.18780454736455046,
+    "new_pred": 0.34255730388792427,
+    "k_loo": 0.5654429868469799,
+    "n2": 34
+   }
+  ],
+  "weighted_mse_old_k031": 0.0031097980817713987,
+  "weighted_mse_new_family": 0.0014977448651789758,
+  "weighted_mse_no_discount": 0.0025075733567222827
+ },
+ "ready_oos": {
+  "v2": {
+   "links": 17,
+   "obs": 167,
+   "oos_d": 0.05085623276989217,
+   "keys": [
+    "T-574/FRED",
+    "T-574/TLT",
+    "T-574/IEF",
+    "T-175",
+    "T-49",
+    "T-349",
+    "T-534",
+    "T-64",
+    "T-63",
+    "T-549/IWM",
+    "T-59",
+    "T-540",
+    "T-48",
+    "T-549/QQQ",
+    "T-332",
+    "T-320",
+    "T-436"
+   ]
+  },
+  "v21": {
+   "links": 16,
+   "obs": 155,
+   "oos_d": 0.01279953013938445,
+   "keys": [
+    "T-574/FRED",
+    "T-574/TLT",
+    "T-574/IEF",
+    "T-175",
+    "T-49",
+    "T-349",
+    "T-534",
+    "T-64",
+    "T-63",
+    "T-549/IWM",
+    "T-59",
+    "T-540",
+    "T-48",
+    "T-549/QQQ",
+    "T-332",
+    "T-436"
+   ]
+  },
+  "dropped": {
+   "links": 1,
+   "obs": 12,
+   "oos_d": 0.5424219750806168,
+   "keys": [
+    "T-320"
+   ]
+  }
+ },
+ "short_vol_member": {
+  "old_score_backtest_d": 0.853039472100033,
+  "new_verdict_backtest": "FAIL",
+  "new_q95": 0.025575937485311916,
+  "breakeven": 0.02244605700000002,
+  "forward_after": "12 rows, 2 lost, -12.5% a row (both RBNZ, October)"
+ },
+ "forward_latest": [
+  {
+   "bank": "BoE",
+   "bucket": "hike_25",
+   "decision": "2026-12-17T11:55:00Z",
+   "kalshi_ask": 0.82,
+   "poly_ask": 0.81,
+   "regime": "telegraphed",
+   "our_p": 0.9914,
+   "old_rule_fire": false,
+   "new_rule_fire": false
+  },
+  {
+   "bank": "Norges",
+   "bucket": "hold",
+   "decision": "2026-12-17T08:59:00Z",
+   "kalshi_ask": 0.95,
+   "poly_ask": null,
+   "regime": "telegraphed",
+   "our_p": 0.9914,
+   "old_rule_fire": false,
+   "new_rule_fire": false
+  },
+  {
+   "bank": "Riksbank",
+   "bucket": "hold",
+   "decision": "2026-12-16T08:29:00Z",
+   "kalshi_ask": 0.99,
+   "poly_ask": null,
+   "regime": "telegraphed",
+   "our_p": 0.9914,
+   "old_rule_fire": false,
+   "new_rule_fire": false
+  },
+  {
+   "bank": "Chile",
+   "bucket": "hold",
+   "decision": "2026-12-15T21:59:00Z",
+   "kalshi_ask": 0.82,
+   "poly_ask": null,
+   "regime": "non-G10",
+   "our_p": 0.9914,
+   "old_rule_fire": false,
+   "new_rule_fire": false
+  },
+  {
+   "bank": "Russia",
+   "bucket": "hold",
+   "decision": "2026-12-18T11:29:00Z",
+   "kalshi_ask": 0.96,
+   "poly_ask": null,
+   "regime": "non-G10",
+   "our_p": 0.9914,
+   "old_rule_fire": false,
+   "new_rule_fire": false
+  },
+  {
+   "bank": "Hungary",
+   "bucket": "hold",
+   "decision": "2026-12-15T12:59:00Z",
+   "kalshi_ask": 0.99,
+   "poly_ask": null,
+   "regime": "non-G10",
+   "our_p": 0.9914,
+   "old_rule_fire": false,
+   "new_rule_fire": false
+  },
+  {
+   "bank": "Mexico",
+   "bucket": "hold",
+   "decision": "2026-12-17T18:59:00Z",
+   "kalshi_ask": 0.98,
+   "poly_ask": null,
+   "regime": "non-G10",
+   "our_p": 0.9914,
+   "old_rule_fire": false,
+   "new_rule_fire": false
+  }
+ ]
+}
