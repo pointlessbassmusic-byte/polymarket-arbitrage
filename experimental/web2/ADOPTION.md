@@ -84,3 +84,6 @@ days); the paper sleeves reuse cash across rules, so these figures understate do
 |---|---|---|
 | Quarter-end exception to the bond month-end rule (found on IEF in batch 3, tested on TLT, AGG, MBB) | quarter-end last session 12.0 bp weaker than other month ends, t -2.29; each fund weaker since 2014 too | **ADOPT**: skip the month-end bond rule in Mar, Jun, Sep, Dec |
 | Treasury auction cycle (Lou, Yan & Zhang 2013), 10-year on IEF and 30-year on TLT | post minus pre +14.7 bp (t +2.47) and +32.0 bp (t +2.22); faded since 2014 (t +1.27 and +0.94, nominal auctions) | FORWARD (paper only) |
+
+Correction (2026-12-15 15:20 UTC): the Treasury auction cycle row above duplicates two registered theories that already
+failed (X-ef7cb82d, X-54b93ca1). Verdict changed from FORWARD to PARK, no paper fund. See ideas/batch04.md.

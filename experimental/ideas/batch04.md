@@ -35,3 +35,13 @@ Notes found after scoring (batch04_robustness.py, description only, not counted 
   gone since 2014 (+0.3 bp). TLT 2014-2026 t +0.94. Verdict for intake: FORWARD (paper only), not ADOPT.
 - 4.1 holds in recent data: since 2014, TLT -31.7 bp (t -2.51), AGG -7.1 (t -1.76), MBB -7.8 (t -1.91). Use: skip the
   IEF/bond month-end rule in March, June, September and December. Verdict for intake: ADOPT as a quarter-end exception.
+
+## Correction (added 2026-12-15 15:20 UTC; nothing above is changed)
+The registry check for 4.2 and 4.3 was wrong: it searched for the data bundle name, not the theory. Mandel already
+tested this cycle twice, and both were not_supported: b6c_pub_treasury_auction_cycle (X-ef7cb82d: +7.9 bp, p 0.18, 652
+auctions) and b13_calendar_a_pre_auction_concession (X-54b93ca1: pre-auction concession -2.6 bp net, p 0.44).
+4.2 and 4.3 are another way to measure a theory that already failed, and the earlier tries are not counted in this
+program's BH table. With the post-2014 fade (t +1.27, +0.94), the verdict for intake is changed from FORWARD to
+PARK: no paper fund. Their rows stay in results.json as scored. 4.4 and 4.5 (bid-to-cover, supply size) are not in
+the registry. 4.1 is distinct from T-345 (pension rebalancing signal), which sorts months by stock-bond performance,
+not by quarter end. From batch 5 the check also searches harness names and theory text for the idea's keywords.
