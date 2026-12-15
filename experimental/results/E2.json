@@ -1,0 +1,21 @@
+{
+ "test": "E2 information age, central-bank buckets",
+ "n_rows": 519,
+ "n_rows_dropped_blank": 1,
+ "n_events": 104,
+ "mean_residual": 0.011072560818304437,
+ "b": -0.013275572043509803,
+ "se": 0.013940568907079185,
+ "t": -0.9522977241458426,
+ "verdict": "FAIL",
+ "description_fav_ge_0_90": {
+  "n_rows": 408,
+  "n_events": 88,
+  "b": -0.013244792027791028,
+  "t": -1.8604694184332382,
+  "losses": 9
+ },
+ "median_print_age_h": 1.13,
+ "scored_at": "2026-12-15T05:14:20.642543+00:00",
+ "preregistration": "experimental/PREREGISTRATION.md @ 2008446"
+}

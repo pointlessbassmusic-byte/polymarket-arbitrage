@@ -1,0 +1,68 @@
+{
+ "test": "E4 torus coupling: overnight drift inside vs outside turn-of-month window",
+ "statistic": 1.2361317403708032,
+ "unit": "bp per night, window minus outside",
+ "verdict": "FAIL",
+ "QQQ_primary": {
+  "in_sample": {
+   "diff_bp": 5.662349586280536,
+   "mean_in_window_bp": 9.609900873798543,
+   "mean_outside_bp": 3.947551287518006,
+   "n_window": 1161,
+   "n_outside": 2314,
+   "boot_ci95": [
+    0.1263711160858136,
+    10.987027401711945
+   ],
+   "p_one_sided": 0.0228,
+   "first": "1999-03-11",
+   "last": "2012-12-31"
+  },
+  "out_of_sample": {
+   "diff_bp": 1.2361317403708032,
+   "mean_in_window_bp": 6.140411529361124,
+   "mean_outside_bp": 4.904279788990321,
+   "n_window": 1155,
+   "n_outside": 2302,
+   "boot_ci95": [
+    -4.196288772636595,
+    6.667897137587898
+   ],
+   "p_one_sided": 0.3164,
+   "first": "2013-01-02",
+   "last": "2026-09-30"
+  }
+ },
+ "SPY_description": {
+  "in_sample": {
+   "diff_bp": 5.1871881544655825,
+   "mean_in_window_bp": 6.251313586880489,
+   "mean_outside_bp": 1.0641254324149063,
+   "n_window": 1159,
+   "n_outside": 2316,
+   "boot_ci95": [
+    0.9149580429927706,
+    9.681814245315906
+   ],
+   "p_one_sided": 0.0076,
+   "first": "1999-03-11",
+   "last": "2012-12-31"
+  },
+  "out_of_sample": {
+   "diff_bp": 0.402094481408811,
+   "mean_in_window_bp": 4.0881625358205085,
+   "mean_outside_bp": 3.6860680544116975,
+   "n_window": 1155,
+   "n_outside": 2302,
+   "boot_ci95": [
+    -3.906485113210362,
+    4.875981943609072
+   ],
+   "p_one_sided": 0.4208,
+   "first": "2013-01-02",
+   "last": "2026-09-30"
+  }
+ },
+ "scored_at": "2026-12-15T05:14:26.981873+00:00",
+ "preregistration": "experimental/PREREGISTRATION.md @ 2008446"
+}

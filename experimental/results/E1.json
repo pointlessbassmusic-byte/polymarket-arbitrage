@@ -1,0 +1,92 @@
+{
+ "test": "E1 seed test",
+ "n_train": 236,
+ "n_test": 157,
+ "train_ids": [
+  "T-02",
+  "T-436"
+ ],
+ "test_ids": [
+  "T-437",
+  "T-743"
+ ],
+ "train_support_share": 0.17796610169491525,
+ "test_support_share": 0.12101910828025478,
+ "statistic": 0.03856824080700701,
+ "unit": "bits per theory (baseline log-loss minus model log-loss)",
+ "ci95": [
+  -0.0017482105332177183,
+  0.08255906672045994
+ ],
+ "verdict": "FAIL",
+ "test_support_share_by_predicted_third": [
+  0.0,
+  0.19230769230769232,
+  0.17307692307692307
+ ],
+ "top_coefficients": [
+  [
+   "intercept",
+   -1.2784415910312499
+  ],
+  [
+   "data=polymarket-price-history-daily",
+   0.9024102562005037
+  ],
+  [
+   "data=iwm",
+   0.8287032216611804
+  ],
+  [
+   "kind=strategy",
+   0.7843830395925828
+  ],
+  [
+   "data=fred dgs3mo",
+   -0.7260594196143733
+  ],
+  [
+   "kind=market-structure",
+   -0.6737739403710363
+  ],
+  [
+   "data=cboe-vix-history",
+   0.6522488902669386
+  ],
+  [
+   "data=cboe vix",
+   -0.6481364944426405
+  ],
+  [
+   "data=options-surface-2026-10-14",
+   -0.6321658967901276
+  ],
+  [
+   "kind=underlying-strategy",
+   -0.6273702345555913
+  ],
+  [
+   "has_supersedes",
+   0.6171551465823856
+  ],
+  [
+   "origin=engine",
+   0.5840244374393391
+  ],
+  [
+   "origin=underlying-library",
+   -0.49873028937824904
+  ],
+  [
+   "data=qqq",
+   -0.4965809344929619
+  ],
+  [
+   "data=fred 3-month bill",
+   -0.41248666222205665
+  ]
+ ],
+ "n_features": 53,
+ "scored_at": "2026-12-15T05:14:14.615927+00:00",
+ "preregistration": "experimental/PREREGISTRATION.md @ 2008446"
+}

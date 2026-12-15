@@ -1,0 +1,159 @@
+{
+ "test": "E3 brain learning rate (out-of-sample share of in-sample edge)",
+ "n_trackers": 20,
+ "beta": 0.30711807494705234,
+ "se": 0.4354068858098077,
+ "ci90_one_sided_lower": -0.40912625221008125,
+ "ci95": [
+  -0.5462794212401707,
+  1.1605155711342754
+ ],
+ "verdict": "NO WEIGHT YET",
+ "power_if_true_beta_1": 0.742703383623726,
+ "sign_agreement": 12,
+ "trackers": [
+  {
+   "key": "T-549/QQQ",
+   "family": "calendar sleeve",
+   "is_sharpe_per_obs": 0.03980114828600764,
+   "oos_sharpe_per_obs_on_is_sd": -0.04436382505761479,
+   "oos_n": 52
+  },
+  {
+   "key": "T-549/IWM",
+   "family": "calendar sleeve",
+   "is_sharpe_per_obs": 0.040265420450505504,
+   "oos_sharpe_per_obs_on_is_sd": 0.05755362794633307,
+   "oos_n": 52
+  },
+  {
+   "key": "T-332",
+   "family": "calendar sleeve",
+   "is_sharpe_per_obs": 0.09687330444155037,
+   "oos_sharpe_per_obs_on_is_sd": 0.27974708379366825,
+   "oos_n": 9
+  },
+  {
+   "key": "T-59",
+   "family": "calendar sleeve",
+   "is_sharpe_per_obs": 0.07831022616070382,
+   "oos_sharpe_per_obs_on_is_sd": 0.15883030720380062,
+   "oos_n": 14
+  },
+  {
+   "key": "T-349",
+   "family": "calendar sleeve",
+   "is_sharpe_per_obs": 0.13630979240795638,
+   "oos_sharpe_per_obs_on_is_sd": 0.5450284014958938,
+   "oos_n": 1
+  },
+  {
+   "key": "T-574/FRED",
+   "family": "calendar sleeve",
+   "is_sharpe_per_obs": 0.27125510058739344,
+   "oos_sharpe_per_obs_on_is_sd": 0.4833895273072123,
+   "oos_n": 2
+  },
+  {
+   "key": "T-574/IEF",
+   "family": "calendar sleeve",
+   "is_sharpe_per_obs": 0.28115242795317186,
+   "oos_sharpe_per_obs_on_is_sd": 0.6753123553838084,
+   "oos_n": 2
+  },
+  {
+   "key": "T-574/TLT",
+   "family": "calendar sleeve",
+   "is_sharpe_per_obs": 0.21107975652076824,
+   "oos_sharpe_per_obs_on_is_sd": 0.4275982900016304,
+   "oos_n": 2
+  },
+  {
+   "key": "T-48",
+   "family": "variance premium",
+   "is_sharpe_per_obs": 0.1805399199209048,
+   "oos_sharpe_per_obs_on_is_sd": -0.6813651119336342,
+   "oos_n": 2
+  },
+  {
+   "key": "T-50",
+   "family": "variance premium",
+   "is_sharpe_per_obs": 0.23234204113648388,
+   "oos_sharpe_per_obs_on_is_sd": -1.4962462037544284,
+   "oos_n": 2
+  },
+  {
+   "key": "T-63",
+   "family": "variance premium",
+   "is_sharpe_per_obs": 0.14427108538217212,
+   "oos_sharpe_per_obs_on_is_sd": 0.3118372020314826,
+   "oos_n": 2
+  },
+  {
+   "key": "T-64",
+   "family": "variance premium",
+   "is_sharpe_per_obs": 0.15124360698456102,
+   "oos_sharpe_per_obs_on_is_sd": 0.31190145727673607,
+   "oos_n": 2
+  },
+  {
+   "key": "T-49",
+   "family": "variance premium",
+   "is_sharpe_per_obs": 0.4051677168146386,
+   "oos_sharpe_per_obs_on_is_sd": -1.0556446336579404,
+   "oos_n": 2
+  },
+  {
+   "key": "T-540",
+   "family": "variance premium",
+   "is_sharpe_per_obs": 0.1808763076805014,
+   "oos_sharpe_per_obs_on_is_sd": -0.6830051728378372,
+   "oos_n": 2
+  },
+  {
+   "key": "T-53",
+   "family": "variance premium",
+   "is_sharpe_per_obs": 0.6049607619290917,
+   "oos_sharpe_per_obs_on_is_sd": 0.4337037918223343,
+   "oos_n": 1
+  },
+  {
+   "key": "T-534",
+   "family": "variance premium",
+   "is_sharpe_per_obs": 0.41883093515652553,
+   "oos_sharpe_per_obs_on_is_sd": -0.8751892246457399,
+   "oos_n": 1
+  },
+  {
+   "key": "T-436",
+   "family": "crypto calendar",
+   "is_sharpe_per_obs": 0.1315552344055,
+   "oos_sharpe_per_obs_on_is_sd": -0.018262723882408554,
+   "oos_n": 8
+  },
+  {
+   "key": "T-515",
+   "family": "crypto calendar",
+   "is_sharpe_per_obs": -0.38201352467856037,
+   "oos_sharpe_per_obs_on_is_sd": -0.44146688133850537,
+   "oos_n": 18
+  },
+  {
+   "key": "T-320",
+   "family": "crypto calendar",
+   "is_sharpe_per_obs": 0.07551929663881524,
+   "oos_sharpe_per_obs_on_is_sd": 0.5424219750806168,
+   "oos_n": 12
+  },
+  {
+   "key": "T-175",
+   "family": "other",
+   "is_sharpe_per_obs": 0.4977491729093691,
+   "oos_sharpe_per_obs_on_is_sd": -1.273537923269392,
+   "oos_n": 2
+  }
+ ],
+ "note": "expect sign applied so a positive value always means the rule's registered direction",
+ "scored_at": "2026-12-15T05:14:20.644527+00:00",
+ "preregistration": "experimental/PREREGISTRATION.md @ 2008446"
+}
