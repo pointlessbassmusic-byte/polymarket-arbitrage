@@ -77,3 +77,10 @@ days); the paper sleeves reuse cash across rules, so these figures understate do
 | Hold only the 3 richest variance premiums | +0.08 sd an entry over all six, t 1.69, 194 entries | FORWARD |
 | Pick ETFs for the overnight rule by their past | worse than fixed QQQ + IWM | REJECT |
 | Enter central-bank buckets only in the final 48 h | 62 fires, 1 loss, +0.2% a fire (exploratory, the idea came from N3) | FORWARD: recorder column `late_rule_fire` |
+
+## Fifty-idea program, batch 4 (experimental/ideas/batch04.md; survives the program's BH table at q 0.10)
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| Quarter-end exception to the bond month-end rule (found on IEF in batch 3, tested on TLT, AGG, MBB) | quarter-end last session 12.0 bp weaker than other month ends, t -2.29; each fund weaker since 2014 too | **ADOPT**: skip the month-end bond rule in Mar, Jun, Sep, Dec |
+| Treasury auction cycle (Lou, Yan & Zhang 2013), 10-year on IEF and 30-year on TLT | post minus pre +14.7 bp (t +2.47) and +32.0 bp (t +2.22); faded since 2014 (t +1.27 and +0.94, nominal auctions) | FORWARD (paper only) |

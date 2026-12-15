@@ -24,3 +24,14 @@ treasury-auctions (auction-result rows; the schedule is announced about a week a
     Welch t. Own bar t <= -2. p one-sided (lower tail).
 
 All p-values go into the program's Benjamini-Hochberg table (q 0.10). Recommend only if own bar AND BH survive.
+
+## After scoring (added 14:30 UTC; the registration above is unchanged)
+Scores: 4.1 t -2.29 PASS; 4.2 t +2.47 PASS; 4.3 t +2.22 PASS; 4.4 and 4.5 fail. With 20 p-values, Benjamini-Hochberg
+keeps 4 (P6.G5, 4.1, 4.2, 4.3), so all four are "recommended" under the program rule.
+Notes found after scoring (batch04_robustness.py, description only, not counted as tests):
+- The "Note" and "Bond" families as registered include inflation-protected (TIPS) auctions. Nominal auctions only, month
+  clusters: IEF t +2.23 (holds), TLT t +1.83 (weaker).
+- The auction cycle has faded. Nominal 10-year on IEF: 2002-2013 t +1.88, 2014-2026 t +1.27; the after-auction rally is
+  gone since 2014 (+0.3 bp). TLT 2014-2026 t +0.94. Verdict for intake: FORWARD (paper only), not ADOPT.
+- 4.1 holds in recent data: since 2014, TLT -31.7 bp (t -2.51), AGG -7.1 (t -1.76), MBB -7.8 (t -1.91). Use: skip the
+  IEF/bond month-end rule in March, June, September and December. Verdict for intake: ADOPT as a quarter-end exception.

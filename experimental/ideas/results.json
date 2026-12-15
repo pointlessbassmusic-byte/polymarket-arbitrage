@@ -7,8 +7,8 @@
    "p": 0.01800695047574625,
    "own_pass": true,
    "batch": 0,
-   "bh_survives": false,
-   "recommend": false
+   "bh_survives": true,
+   "recommend": true
   },
   {
    "id": "1.1",
@@ -549,8 +549,58 @@
    "batch": 3,
    "bh_survives": false,
    "recommend": false
+  },
+  {
+   "id": "4.1",
+   "idea": "Q1 reversed: bond funds' last session weaker at quarter ends (TLT, AGG, MBB)",
+   "stat": "quarter - other -12.0 bp, t -2.29, 96 quarter / 194 other months",
+   "p": 0.011055106787192358,
+   "own_pass": true,
+   "batch": 4,
+   "bh_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "4.2",
+   "idea": "Treasury auction cycle (Lou-Yan-Zhang): post minus pre, 10-year auctions, IEF",
+   "stat": "post-pre +14.7 bp, t +2.47, 391 auctions (pre -5.0 t -1.25; post +9.7 t +2.22)",
+   "p": 0.006789622594332863,
+   "own_pass": true,
+   "batch": 4,
+   "bh_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "4.3",
+   "idea": "Treasury auction cycle (Lou-Yan-Zhang): post minus pre, 30-year auctions, TLT",
+   "stat": "post-pre +32.0 bp, t +2.22, 263 auctions (pre -26.1 t -2.55; post +5.9 t +0.56)",
+   "p": 0.01336229471097002,
+   "own_pass": true,
+   "batch": 4,
+   "bh_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "4.4",
+   "idea": "10-year bid-to-cover surprise predicts IEF over the next 5 sessions",
+   "stat": "slope -2.1 bp per sd, t -0.58, n 385",
+   "p": 0.7175527876372173,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.5",
+   "idea": "10-year offering size up vs not: IEF pre-auction concession larger",
+   "stat": "up - not -2.1 bp, t -0.26, 172 up / 218 not",
+   "p": 0.39870007003670493,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 15,
- "bh_cutoff_rank": 0
+ "n_tests": 20,
+ "bh_cutoff_rank": 4
 }
