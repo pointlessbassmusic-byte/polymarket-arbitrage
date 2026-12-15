@@ -5,7 +5,7 @@ python3 experimental/web2/kalshi_cb.py score   # writes experimental/web2/result
 
 Polite: one request at a time, 0.35 s apart, backs off on HTTP 429. Read-only.
 """
-import csv, json, math, os, sys, time, urllib.request, urllib.error
+import csv, json, math, os, sys, time, urllib.parse, urllib.request, urllib.error
 from collections import defaultdict
 from datetime import datetime, timezone
 import numpy as np
@@ -77,13 +77,13 @@ def list_markets(series):
 
 
 def candles(series, m, D):
-    t = m["ticker"]; s, e = int(D - 170 * 3600), int(D)
+    t = urllib.parse.quote(m["ticker"], safe=""); s, e = int(D - 170 * 3600), int(D)
     def fn():
         d = get(f"/historical/markets/{t}/candlesticks?start_ts={s}&end_ts={e}&period_interval=60")
         if not d or not d.get("candlesticks"):
             d = get(f"/series/{series}/markets/{t}/candlesticks?start_ts={s}&end_ts={e}&period_interval=60")
         return (d or {}).get("candlesticks", [])
-    return cached(f"c/{t}.json", fn)
+    return cached(f"c/{m['ticker'].replace('/', '_')}.json", fn)
 
 
 def bank_of(series):

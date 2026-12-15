@@ -45,8 +45,8 @@ code{font-size:14px;overflow-wrap:anywhere}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <section class="band hero"><div class="in">
-<h1>HERO_TITLE</h1>
-<p class="lead">HERO_LEAD</p>
+<h1>Weighed against the price, no prediction-market link is ready yet</h1>
+<p class="lead" id="lead">HERO_LEAD</p>
 <p>Mandel's original web is unchanged. Version 2 keeps every link but weighs each one only by what it has been measured to add beyond the price, discounted for out-of-sample decay, age and lack of replication.</p>
 <div class="kpis" id="kpis"></div>
 </div></section>
@@ -109,6 +109,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const pct=v=>v==null?'–':(v*100).toFixed(1)+'%';
 const L=D.links,S=D.summary;
 const ready=L.filter(l=>l.paper_ready_amended);
+document.getElementById('lead').textContent=LEAD;
 const kp=[[L.length,'measured links'],[ready.length,'paper-ready (A1)'],[L.filter(l=>l.w_amended<0).length,'negative weight'],[D.old.talk_edges_weight_zero_in_v2.toLocaleString(),'talk links set to 0']];
 document.getElementById('kpis').innerHTML=kp.map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 
