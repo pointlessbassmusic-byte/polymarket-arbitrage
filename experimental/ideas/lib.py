@@ -42,7 +42,10 @@ def record(batch, rows):
     have = {t["id"] for t in allr["tests"]}
     for r in rows:
         if r["id"] not in have:
-            r["batch"] = batch; allr["tests"].append(r)
+            r["batch"] = batch; r["own_pass"] = bool(r.get("own_pass"))
+            if r.get("p") is not None:
+                r["p"] = float(r["p"])
+            allr["tests"].append(r)
     ps = [(t["id"], t["p"]) for t in allr["tests"] if t.get("p") is not None]
     ps.sort(key=lambda z: z[1]); n = len(ps); kmax = 0
     for i, (_, p) in enumerate(ps, 1):

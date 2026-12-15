@@ -1,0 +1,28 @@
+{
+ "gate_threshold_curve_all_ask_fires": {
+  "0.02": {
+   "wide_n": 80,
+   "wide_loss_rate": 0.213,
+   "narrow_n": 59,
+   "narrow_loss_rate": 0.017
+  },
+  "0.03": {
+   "wide_n": 64,
+   "wide_loss_rate": 0.25,
+   "narrow_n": 75,
+   "narrow_loss_rate": 0.027
+  },
+  "0.05": {
+   "wide_n": 45,
+   "wide_loss_rate": 0.311,
+   "narrow_n": 94,
+   "narrow_loss_rate": 0.043
+  },
+  "0.08": {
+   "wide_n": 28,
+   "wide_loss_rate": 0.393,
+   "narrow_n": 111,
+   "narrow_loss_rate": 0.063
+  }
+ }
+}

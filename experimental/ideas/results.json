@@ -94,8 +94,48 @@
    "batch": 1,
    "bh_survives": false,
    "recommend": false
+  },
+  {
+   "id": "2.1",
+   "idea": "our forecast (past win rates by group and price band) blended with the price",
+   "stat": "Brier blend - price +0.00469, t +1.14, 103 meetings",
+   "p": 0.8735993987446268,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.2",
+   "idea": "today's 2-year Treasury move predicts tomorrow's move in the Kalshi Fed buckets' implied rate",
+   "stat": "coef -0.016 bp per bp, t -0.44, 82 day pairs",
+   "p": 0.6714506567424914,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.3",
+   "idea": "soil screen (E1 model) on a rolling origin, three later blocks",
+   "stat": "gain +0.0329 bits a theory, 5th pct -0.0215, 236 theories",
+   "p": 0.155,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.4",
+   "idea": "maker bid on central-bank favourites (front-of-queue upper bound)",
+   "stat": "maker +0.27% per $ on 77 fills (t +0.09); taker at the same bar -1.87% on 126",
+   "p": 0.46506746621178147,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 6,
+ "n_tests": 10,
  "bh_cutoff_rank": 0
 }
