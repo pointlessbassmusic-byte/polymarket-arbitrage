@@ -1,0 +1,54 @@
+{
+ "T-549 overnight QQQ": {
+  "n_full": 6932,
+  "mean_full_bp": 3.5789896111460755,
+  "d_full": 0.039803971339394874,
+  "n_recent": 2512,
+  "mean_recent_bp": 3.668523231838402,
+  "d_recent": 0.0422224889875161,
+  "f_rec": 1.0,
+  "first": "1999-03-11"
+ },
+ "T-549 overnight IWM": {
+  "n_full": 6624,
+  "mean_full_bp": 3.3568201818436805,
+  "d_full": 0.04026668209544419,
+  "n_recent": 2512,
+  "mean_recent_bp": 4.812307115241278,
+  "d_recent": 0.053019519676516746,
+  "f_rec": 1.0,
+  "first": "2000-05-30"
+ },
+ "T-349 pre-holiday IWM": {
+  "n_full": 243,
+  "mean_full_bp": 13.57473532143165,
+  "d_full": 0.11197426187642003,
+  "n_recent": 96,
+  "mean_recent_bp": 21.75421708346183,
+  "d_recent": 0.21573440620564202,
+  "f_rec": 1.0,
+  "first": "2000-07-03"
+ },
+ "T-574 IEF month end": {
+  "n_full": 290,
+  "mean_full_bp": 10.674263494274816,
+  "d_full": 0.275587151360405,
+  "n_recent": 120,
+  "mean_recent_bp": 7.176550295184788,
+  "d_recent": 0.19715547555837162,
+  "f_rec": 0.7154015511432074,
+  "first": "2002-08-30"
+ },
+ "T-559 turn of month SPY": {
+  "n_full": 2828,
+  "mean_full_bp": 8.945683079462267,
+  "d_full": 0.07786975172234242,
+  "n_recent": 840,
+  "mean_recent_bp": 8.56274605703023,
+  "d_recent": 0.07956979813826487,
+  "f_rec": 1.0,
+  "first": "1993-02-01"
+ },
+ "preregistration": "experimental/web2/PREREGISTRATION.md @ 2dcc4e4",
+ "scored_at": "2026-12-15T06:10:53.127611+00:00"
+}

@@ -1,0 +1,154 @@
+<title>Predictive web v2</title>
+<meta name="claude:search" content="A research page showing a rebuilt evidence network for prediction-market and ETF trading rules. Every link is weighted by measured edge over the market price, discounted for out-of-sample decay, recency and replication. It shows new links tested on Kalshi central-bank history, rechecks of current links, and a list of overlooked improvements. Also called an evidence graph or signal map.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#11100d);--ink:light-dark(#1c1a16,#eee8de);--mute:light-dark(#6b655b,#a59e92);
+--soil:light-dark(#3f2d21,#241a13);--leaf:light-dark(#2e7d4f,#5bb57d);--petal:light-dark(#d6336c,#f06595);--sun:light-dark(#e0a21a,#f5c451);
+--grey:light-dark(#b3ab9f,#5f5950);--line:light-dark(#e4dfd5,#2c2924);--panel:light-dark(#ffffff,#1a1814);--warn:light-dark(#b8461f,#ef8354);--alt:light-dark(#f2efe8,#171511)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.1;font-weight:800;margin:0 0 10px}
+h3{font-size:18px;margin:18px 0 6px}
+p{max-width:70ch;margin:0 0 12px}
+.hero{background:var(--soil);color:#f4ede2;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.hero p{color:#e2d6c6}.lead{font-size:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.kpi{border-top:3px solid #f5c451;padding-top:8px}.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.1}.kpi span{font-size:14px;color:#cdbfae}
+.alt{background:var(--alt)}
+svg{display:block;width:100%;height:auto}svg text{font-family:Figtree,system-ui,sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:8px 0}
+.key span::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px;background:var(--c)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.ok{background:light-dark(#e3efe7,#18301f);color:var(--leaf)}.no{background:light-dark(#efece6,#26231e);color:var(--mute)}.bad{background:light-dark(#f6e4dc,#3a2219);color:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card b{font-size:15px}.card .big{font-size:26px;font-weight:800;display:block;margin:4px 0}
+.note{font-size:14px;color:var(--mute);max-width:70ch}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:12em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.track{background:var(--line);border-radius:3px;height:14px;position:relative}.track i{position:absolute;top:0;bottom:0;left:0;border-radius:3px;background:var(--leaf)}
+ol{padding-left:1.3em;max-width:72ch}li{margin:8px 0}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:8em minmax(0,1fr) 4.5em}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="band hero"><div class="in">
+<h1>HERO_TITLE</h1>
+<p class="lead">HERO_LEAD</p>
+<p>Mandel's original web is unchanged. Version 2 keeps every link but weighs each one only by what it has been measured to add beyond the price, discounted for out-of-sample decay, age and lack of replication.</p>
+<div class="kpis" id="kpis"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Every link now points at the price it must beat</h2>
+<p>Left hub: prediction-market prices. Right hub: ETF and index prices, where the benchmark is zero excess return. Line thickness is the link's weight after points 1 to 7; colour says whether it is ready for paper trading.</p>
+<div class="key"><span style="--c:var(--leaf)">paper-ready</span><span style="--c:var(--sun)">positive, not ready</span><span style="--c:var(--grey)">zero</span><span style="--c:var(--warn)">negative</span></div>
+<svg id="net" viewBox="-150 -30 1580 760" role="img" aria-label="Two price hubs with weighted links from each input"></svg>
+<p class="note">Weights shown use amendment A1 (see below). Thickness is capped so the smallest links stay visible.</p>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>What changed from the original web</h2>
+<div class="bars" id="oldnew"></div>
+<p>In the original web, the strongest positive "evidence" links were mention counts: "the child's reports mention prediction markets 89 times". In v2 those links stay as background with zero predictive weight.</p>
+<div class="cards">
+<div class="card"><b>1. Measured weight only</b><p class="note">A link with no measurement against the price weighs 0.</p></div>
+<div class="card"><b>2. Price hubs</b><p class="note">Every predictive link ends at the price it must beat.</p></div>
+<div class="card"><b>3. Out-of-sample discount</b><p class="note">In-sample strength x 0.31, then forward data moves it.</p></div>
+<div class="card"><b>4. Depth gate</b><p class="note">No deeper market pricing the same event: capped at 0.</p></div>
+<div class="card"><b>5. Recency</b><p class="note">Last ten years against the whole history (R1).</p></div>
+<div class="card"><b>6. Replication</b><p class="note">x1 replicated, x0.5 untested, x0.25 failed.</p></div>
+<div class="card"><b>7. Soil screen</b><p class="note">E1's triage third shown on theory links; never moves a weight.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>New links tested on Kalshi central-bank history</h2>
+<p>Pre-registered (commit 2dcc4e4) before any price was fetched. Keyless reads of Kalshi's settled central-bank decision markets, hourly candles stamped at the bar's end (checked against 1-minute bars), taker fee included.</p>
+<div class="cards" id="ncards"></div>
+<p class="note" id="nnote"></p>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Current links rechecked</h2>
+<h3>R1: recency, last ten years against the whole history</h3>
+<div class="bars" id="r1"></div>
+<h3>Correction to this morning's E3</h3>
+<p id="e3c"></p>
+<h3>Amendment A1 to the weighting rule</h3>
+<p>Under the registered rule, the in-sample history counts as 30 forward observations whatever its length, so 52 noisy nights pushed the overnight QQQ link below zero despite 27 years of data. A1 sets the prior's strength from how uncertain the carry-over is: n0 = max(30, 1 / (0.66 x |d|)^2). It is post hoc and needs Mandel's approval; both weights are in the table and in <code>graph_v2.json</code>.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>All links</h2>
+<div class="tw"><table class="stack" id="tbl"><thead><tr><th>Input</th><th>Predicts</th><th>Weight (registered)</th><th>Weight (A1)</th><th>Paper</th><th>Record</th></tr></thead><tbody></tbody></table></div>
+<p class="note">ETF links "ready" means the theory is supported and its weight positive. Several are variance-premium measures that need options to trade; the paper sleeves already trade the ones Alpaca can hold.</p>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>What is being overlooked</h2>
+<ol id="over"></ol>
+</div></section>
+
+<script>
+{
+const D=/*DATA*/null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=v=>v==null?'–':(v*100).toFixed(1)+'%';
+const L=D.links,S=D.summary;
+const ready=L.filter(l=>l.paper_ready_amended);
+const kp=[[L.length,'measured links'],[ready.length,'paper-ready (A1)'],[L.filter(l=>l.w_amended<0).length,'negative weight'],[D.old.talk_edges_weight_zero_in_v2.toLocaleString(),'talk links set to 0']];
+document.getElementById('kpis').innerHTML=kp.map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+
+/* network */
+const svg=document.getElementById('net');
+const col=l=>l.paper_ready_amended?'var(--leaf)':l.w_amended>0?'var(--sun)':l.w_amended<0?'var(--warn)':'var(--grey)';
+const pm=L.filter(l=>l.to==='hub:pm').sort((a,b)=>b.w_amended-a.w_amended),etf=L.filter(l=>l.to==='hub:etf').sort((a,b)=>b.w_amended-a.w_amended);
+const H=[{x:400,y:350,ls:pm,lab:'Prediction-market price',side:-1},{x:880,y:350,ls:etf,lab:'ETF / index price',side:1}];
+let s='';
+for(const h of H){const n=h.ls.length;h.ls.forEach((l,i)=>{const a=(-0.44+0.88*(n>1?i/(n-1):0.5))*Math.PI;const r=300;const x=h.x+h.side*r*Math.cos(a),y=h.y+r*Math.sin(a)*1.12;
+const w=Math.min(14,1+Math.abs(l.w_amended)*120);
+s+=`<line x1="${h.x}" y1="${h.y}" x2="${x}" y2="${y}" stroke="${col(l)}" stroke-width="${w}" stroke-linecap="round" ${l.d_is==null&&!l.n_fw?'stroke-dasharray="6 6"':''} opacity=".9"/>`;
+const lab=(l.to==='hub:pm'?l.from:l.from)+'';const anc=h.side<0?'end':'start';const dx=h.side*10;
+s+=`<circle cx="${x}" cy="${y}" r="6" fill="${col(l)}"/><text x="${x+dx}" y="${y+4}" text-anchor="${anc}" font-size="14" fill="var(--ink)">${esc(lab.length>30?lab.slice(0,29)+'…':lab)}</text>`});
+s+=`<circle cx="${h.x}" cy="${h.y}" r="52" fill="var(--sun)"/>`;const words=h.lab.split(' ');const w1=words.slice(0,words.length-1).join(' '),w2=words[words.length-1];s+=`<text x="${h.x}" y="${h.y-4}" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1a16">${esc(w1)}</text><text x="${h.x}" y="${h.y+13}" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1a16">${esc(w2)}</text>`}
+svg.innerHTML=s;
+
+/* old vs new */
+const O=D.old;const rows=[['Original web links',O.edges,O.edges],['  talk and co-occurrence',O.talk_edges_weight_zero_in_v2,O.edges],['  "evidence" (mention-weighted)',O.evidence_edges,O.edges],['v2 measured links',L.length,O.edges],['v2 paper-ready',ready.length,O.edges]];
+document.getElementById('oldnew').innerHTML=rows.map(([a,b,m])=>`<div class="bar"><span>${esc(a)}</span><div class="track"><i style="width:${Math.max(.5,b/m*100)}%"></i></div><span>${b.toLocaleString()}</span></div>`).join('');
+
+/* N cards */
+const N=D.res.N1_N3;
+if(N){const c=(t,s,v)=>s&&s.n?`<div class="card"><b>${esc(t)}</b><span class="big">${s.mean_r>=0?'+':''}${(s.mean_r*100).toFixed(2)}% a fire</span><span class="note">${s.n} fires, ${s.losses} lost; lower bound ${(s.lower_95_one_sided*100).toFixed(2)}%; mean entry ${s.mean_ask.toFixed(3)}</span><p style="margin-top:8px">${v?`<span class="tag ${v==='PASS'?'ok':'bad'}">${esc(v)}</span>`:'<span class="tag no">description</span>'}</p></div>`:`<div class="card"><b>${esc(t)}</b><span class="note">no fires</span></div>`;
+document.getElementById('ncards').innerHTML=[c('N1a Fed, ask >= 0.90',N.N1a_Fed),c('N1b other G10',N.N1b_G10_other),c('N1 Fed + G10 pooled',N.N1_Fed_plus_G10,N.N1_verdict),c('N1c non-G10',N.N1c_non_G10),c('N2 band 0.80-0.90, Fed + G10',N.N2_band_080_090_Fed_plus_G10,N.N2_verdict),c('N3 entry 1-24 h before',N.N3_description['1_to_24h']),c('N3 entry more than 24 h before',N.N3_description.over_24h)].join('');
+const dc=N.depth_contrast;document.getElementById('nnote').textContent=`Meetings settled on Kalshi: Fed ${N.meetings_settled.Fed}, other G10 ${N.meetings_settled['G10 other']}, non-G10 ${N.meetings_settled['non-G10']}. Depth contrast (point 4): non-G10 loss rate ${pct(dc.non_G10_loss_rate)} against ${pct(dc.G10_loss_rate)} for Fed + G10, one-sided Fisher p ${dc.fisher_one_sided_p==null?'–':dc.fisher_one_sided_p.toFixed(3)}: ${dc.verdict}. These are backtests on the same meetings Polymarket priced, so they replicate the venue, not the events, and enter v2 at the in-sample discount.`}
+
+/* R1 */
+const R=D.res.R1||{};const rk=Object.keys(R).filter(k=>typeof R[k]==='object'&&R[k].d_full!=null);
+document.getElementById('r1').innerHTML=rk.map(k=>{const r=R[k];const f=Math.min(2,r.d_recent/r.d_full);return `<div class="bar"><span>${esc(k)}</span><div class="track"><i style="width:${Math.max(1,f/2*100)}%;background:${f<1?'var(--sun)':'var(--leaf)'}"></i></div><span>${(f*100).toFixed(0)}%</span></div>`}).join('')+'<p class="note">Bar: recent strength per observation as a share of the full history (half the track is 100%). Only IEF month end has faded; its weight carries the factor.</p>';
+
+/* E3 correction */
+const e=D.e3c;document.getElementById('e3c').textContent=`E3 pooled two trackers that are not tradeable returns (a variance ratio, T-515, and the VIX index, T-53). Without them, the share of in-sample edge that survives is ${e.beta.toFixed(2)} with a 95% interval of ${e.ci95[0].toFixed(2)} to ${e.ci95[1].toFixed(2)}, on 18 trackers. The earlier +0.31 was carried by one mis-typed tracker. Our forward windows (1 to 52 observations each) are too short to measure the discount, so v2 keeps 0.31 as a judgement, close to the published finding that anomaly returns shrink out of sample and shrink further after publication. The original E3 file is unchanged; the correction is a new file.`;
+
+/* table */
+const tb=document.querySelector('#tbl tbody');
+tb.innerHTML=L.slice().sort((a,b)=>b.w_amended-a.w_amended).map(l=>`<tr><td>${esc(l.from)}</td><td>${esc((l.target||'').slice(0,110))}</td><td class="n">${l.w>=0?'+':''}${l.w.toFixed(3)}</td><td class="n">${l.w_amended>=0?'+':''}${l.w_amended.toFixed(3)}</td><td>${l.paper_ready_amended?'<span class="tag ok">ready</span>':l.w_amended<0?'<span class="tag bad">no</span>':'<span class="tag no">no</span>'}</td><td>${esc(l.registered)}${l.soil?` <span class="note">· soil ${esc(l.soil.third)}</span>`:''}</td></tr>`).join('');
+
+/* overlooked */
+const OV=[["Count false discoveries.", "393 theories are decided and 61 supported. If each bar lets 2.5% to 5% of chance results through, 10 to 20 of the 61 are luck. Harvey, Liu and Zhu (2016) argue new factors need t above 3. Require t >= 3, or a deflated equivalent, before a link is paper-ready, and publish the registry's false-discovery estimate beside the map."], ["Read families, not single rules.", "The E3 correction shows forward windows of 1 to 52 observations cannot measure decay rule by rule. Pool related rules (all variance-premium links, all calendar links) and estimate their shared carry-over; read verdicts per family."], ["Make capture redundant.", "The box went silent for 24 days, four central-bank meetings were missed and at least seven forward tests have holes. Forward records cannot be backfilled, so every missed day is lost for good. A second, independent recorder on keyless reads would protect the records that decide everything."], ["Type every measurement.", "E3 mixed a variance ratio and a VIX change with returns and got the sign wrong. Give each tracker a unit class (return per dollar, bp, variance P&L, descriptive) and make pooling code refuse to mix classes."], ["Judge short-volatility rules by their loss rate.", "A 94% hit rate lost 12.5% a row. For a bucket bought at p, breakeven is a loss rate of 1 - p (8% at 0.92). Score these with a bound on the loss rate against breakeven, and size so one total loss changes nothing."], ["Log our own forecast at every decision.", "The forecast log holds market prices and coin and oracle controls, but no forecast of ours. A network that learns weights needs rows of (our probability, the price, the time, the outcome). Start writing one on every recorder fire."], ["Pool venues before modelling.", "When Kalshi and Polymarket price the same event, a logit average of the two may beat either. Research on aggregation (Satop\u00e4\u00e4 and colleagues) says to push the average toward 0 or 1 only when sources hold different information; ours mostly share it, so expect a small gain. Cheap to test once both histories sit on disk."], ["Measure execution before edge.", "The touch-maker edge is +0.8c at the front of the queue and -0.19c behind it. Queue position and fill rate decide maker edges; the $1 tests that measure them have zero fills so far."], ["Automate the leak checks.", "Candle stamps, closedTime anchors, the v2 trades API's missing end filter and stale last trades have each produced a fake edge. Run them as preflight checks on every new study, as the stamp check was run by hand today."], ["Label the regime on every fire.", "The central-bank rule fires only when a decision is telegraphed; in a contested cycle the bucket stays under 0.90. Store the implied probability path with each fire so the forward read can be split by regime instead of averaged across it."]];
+document.getElementById('over').innerHTML=OV.map(([t,b])=>`<li><b>${esc(t)}</b> ${esc(b)}</li>`).join('');
+}
+</script>

@@ -1,0 +1,19 @@
+{
+ "corrects": "experimental/results/E3.json (left unchanged)",
+ "reason": "E3 pooled two trackers whose statistic is not a tradeable return per observation; the registered rule meant return-like trackers. Correction made after E3 was scored, on 2026-12-15.",
+ "excluded": {
+  "T-515": "ratio of variance levels; mean/sd is not an effect",
+  "T-53": "change in the VIX index, which cannot be traded directly"
+ },
+ "n_trackers": 18,
+ "beta": -0.7353087427402459,
+ "se": 0.6619692331728754,
+ "ci95": [
+  -2.0327684397590815,
+  0.5621509542785897
+ ],
+ "ci90_one_sided_lower": -1.8242481313096262,
+ "verdict": "NO WEIGHT YET",
+ "power_if_true_beta_1": 0.44656062592685847,
+ "scored_at": "2026-12-15T06:13:01.320024+00:00"
+}
