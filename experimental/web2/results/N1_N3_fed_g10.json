@@ -1,0 +1,83 @@
+{
+ "meetings_settled": {
+  "Fed": 31,
+  "G10 other": 54,
+  "non-G10": 0
+ },
+ "N1a_Fed": {
+  "n": 27,
+  "losses": 1,
+  "mean_r": -0.004918937002800257,
+  "lower_95_one_sided": -0.08068778337195036,
+  "mean_ask": 0.9585185185185184,
+  "first": "2023-05-03",
+  "last": "2026-12-09",
+  "sd_r": 0.20202808629300809
+ },
+ "N1b_G10_other": {
+  "n": 51,
+  "losses": 4,
+  "mean_r": -0.05488000823766316,
+  "lower_95_one_sided": -0.11946922464780066,
+  "mean_ask": 0.9658823529411764,
+  "first": "2025-03-19",
+  "last": "2026-12-10",
+  "sd_r": 0.2801138463560095
+ },
+ "N1c_non_G10": {
+  "n": 0
+ },
+ "N1_Fed_plus_G10": {
+  "n": 78,
+  "losses": 5,
+  "mean_r": -0.03758579127174907,
+  "lower_95_one_sided": -0.08986500396315096,
+  "mean_ask": 0.9633333333333334,
+  "first": "2023-05-03",
+  "last": "2026-12-10",
+  "sd_r": 0.2555476244237665
+ },
+ "N1_verdict": "FAIL",
+ "depth_contrast": {
+  "verdict": "pending: non-G10 still downloading"
+ },
+ "N2_band_080_090_Fed_plus_G10": {
+  "n": 13,
+  "losses": 1,
+  "mean_r": 0.08924253843176107,
+  "lower_95_one_sided": -0.08763539571202984,
+  "mean_ask": 0.8346153846153845,
+  "first": "2023-05-03",
+  "last": "2026-11-04",
+  "sd_r": 0.32945069595358306
+ },
+ "N2_verdict": "FAIL",
+ "N2_non_G10_description": {
+  "n": 0
+ },
+ "N3_description": {
+  "1_to_24h": {
+   "n": 1,
+   "losses": 0,
+   "mean_r": 0.09890109890109877,
+   "lower_95_one_sided": 0.09890109890109877,
+   "mean_ask": 0.9,
+   "first": "2026-10-28",
+   "last": "2026-10-28",
+   "sd_r": null
+  },
+  "over_24h": {
+   "n": 77,
+   "losses": 5,
+   "mean_r": -0.03935834828698087,
+   "lower_95_one_sided": -0.09119246936858787,
+   "mean_ask": 0.9641558441558441,
+   "first": "2023-05-03",
+   "last": "2026-12-10",
+   "sd_r": 0.25674026145782414
+  }
+ },
+ "scored_at": "2026-12-15T07:46:00.201162+00:00",
+ "preregistration": "experimental/web2/PREREGISTRATION.md @ 2dcc4e4",
+ "part": "fed_g10"
+}

@@ -58,3 +58,34 @@ it has no FAIL on its trade, and its forward t, if any, is above -2.
   readiness.
 - "Ready" for a variance-premium link means the measure is supported and positive. Trading it needs options;
   the paper sleeves already hold the ones Alpaca can trade (T-560, T-568).
+
+## Part 2: the ten overlooked items (v2.1)
+
+Pre-registered in `PREREGISTRATION_P2.md` (commit 88e0eda). Built by `build_v21.py` into `graph_v21.json`, with
+v2 and v2.1 weights side by side. `compare.py` writes the old-against-new view (`results/P2_compare.json`).
+
+| Item | Outcome | Evidence |
+|---|---|---|
+| 1 False discoveries | Kept, changed | The pre-registered estimator was invalid (it multiplied by the share of rejected theories with p < 0.05, about 18%; those were rejected by stricter bars, so that share isn't the rate at which chance results pass). Benjamini-Hochberg at q = 0.10 kept: 19 of 20 supported theories with a recorded p survive. The t >= 3 gate is dropped: on past data all six rules with first-half t < 3 stayed positive in the second half. First forward evidence goes against the check: the one link it removed that has data (T-320) did +0.54 on 12 observations, noise-sized. |
+| 2 Families | Kept | Carry-over from first to second half: calendar 0.98 [0.63, 1.33], variance premium 0.54 [0.28, 0.80]. Predicting each rule's second half from the other rules in its family halves the error of the flat 0.31 (weighted squared error 0.0031 to 0.0015). |
+| 3 Redundant capture | Kept | `recorder.py`: keyless, independent of the Linode box, append-only `forward/recorder.jsonl`. First rows logged for the 12-15 to 12-18 meetings (one correction row for a first-run bug). |
+| 4 Typed measurements | Kept | `units.py` refuses the pool E3 made; re-run through it, E3 reproduces the correction. |
+| 5 Loss rate | Kept | The Polymarket G10 backtest (57 wins, 0 losses) scored d 0.85 the old way; the loss-rate bound (2.6%) does not clear breakeven (2.2%) at a 0.978 entry, so it is unproven. Forward since: 2 losses in 12. Kalshi: 5 losses in 78, bound 12.2% against breakeven 2.7%. |
+| 6 Forecast log | Kept | Every recorder row carries our probability (Kalshi win rate by regime: 0.942 telegraphed, 0.875 converging), the price, the time; settlement rows follow. |
+| 7 Venue pooling | Dropped | PV1: pooled Brier 0.00535 against Kalshi 0.00538 and Polymarket 0.00578 on 178 rows, 45 meetings; difference inside noise. |
+| 8 Execution first | Kept as a rule | Changes no current verdict; both maker links were already not ready. |
+| 9 Leak checks | Kept | `preflight.py`: every check passes; a caveat found on E2 (53% of its rows priced above 0.97). |
+| 10 Regime label | Kept as a label | Converging meetings lost 2 of 19, telegraphed 3 of 59; Fisher p 0.35, so a description. |
+
+## N1 to N3: the central-bank rule on Kalshi (Fed and G10; non-G10 still downloading)
+
+- **N1 FAIL.** 78 fires, 5 losses, -3.8% a fire (Fed 27 fires, 1 loss; other G10 51, 4 losses).
+- Three of the five losses were the registered rule firing on empty books (an ask of 0.97 to 0.99 with no real bid,
+  a week out). A labelled post-hoc check (`results/N1_sensitivity_mid.json`) fires on the bid-ask midpoint instead:
+  75 fires, 2 losses (Fed September 2024, RBNZ October 2026), -0.4% a fire. Even the cleanest version breaks
+  even at best after Kalshi's fee.
+- **N2 (0.80 to 0.90 band) FAIL**: 13 fires, 1 loss, +8.9% mean, lower bound -8.8%. Too few to say.
+- **Depth contrast** (non-G10 against G10): pending the download.
+- What this means: the reference-price member does not replicate on a second venue. With the forward record's two
+  losses, the evidence now leans against it as a trade at these prices. It stays on the map as information
+  (the price is usually right a week out), not as an edge.

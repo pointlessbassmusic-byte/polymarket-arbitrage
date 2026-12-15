@@ -78,7 +78,7 @@ items = {
  "2 families": f"kept: calendar carry-over {fams['calendar']['beta']:.2f} (k {fams['calendar']['k_used']:.2f}), variance premium {fams['variance_premium']['beta']:.2f} (k {fams['variance_premium']['k_used']:.2f}); both families ready",
  "3 redundant capture": "kept: recorder.py runs keyless and independent of the Linode box; forward log experimental/web2/forward/recorder.jsonl",
  "4 typed measurements": "kept: units.py refuses to pool descriptive trackers; E3 re-run through it reproduces the correction",
- "5 loss rate": "kept: short-volatility links need q95 below breakeven; it flags the Polymarket G10 backtest (57 wins, 0 losses) as unproven at a 0.978 entry",
+ "5 loss rate": "kept: short-volatility links need q95 below breakeven. It flags the Polymarket G10 backtest (57 wins, 0 losses) as unproven at a 0.978 entry; Kalshi's 78 fires then lost 5 (q95 12% vs breakeven 2.7%)",
  "6 forecast log": "kept: every recorder row carries our probability, the price and the time; settlement rows follow",
  "7 venue pooling": "pending PV1" if not KAL else ("kept" if KAL["PV1"].get("verdict") == "PASS" else f"dropped: PV1 {KAL['PV1'].get('verdict')} (pooled minus better venue {KAL['PV1'].get('pool_minus_better', float('nan')):+.4f} Brier)"),
  "8 execution first": "kept as a rule; it changes no current verdict (both maker links were already not ready)",

@@ -1,0 +1,57 @@
+{
+ "note": "POST HOC sensitivity, not a verdict; a confirmatory version needs its own pre-registration and forward data",
+ "fed": {
+  "n": 27,
+  "losses": 1,
+  "mean_r": -0.0071026579654296295,
+  "lower_95_one_sided": -0.0827447369698817,
+  "mean_ask": 0.9603703703703702,
+  "first": "2023-05-03",
+  "last": "2026-12-09",
+  "sd_r": 0.2009920657717474
+ },
+ "g10_other": {
+  "n": 48,
+  "losses": 1,
+  "mean_r": -0.0021088599607199574,
+  "lower_95_one_sided": -0.04406703110429425,
+  "mean_ask": 0.9706250000000001,
+  "first": "2025-03-19",
+  "last": "2026-12-10",
+  "sd_r": 0.14881695390862423
+ },
+ "pooled": {
+  "n": 75,
+  "losses": 2,
+  "mean_r": -0.0039066272424154395,
+  "lower_95_one_sided": -0.040583930966344314,
+  "mean_ask": 0.9669333333333333,
+  "first": "2023-05-03",
+  "last": "2026-12-10",
+  "sd_r": 0.16812394210510512
+ },
+ "losses": [
+  {
+   "bank": "Fed",
+   "date": "2024-09-18",
+   "ticker": "FEDDECISION-24SEP-C25",
+   "ask": 0.95,
+   "bid": 0.93,
+   "hours_before": 167.9,
+   "won": 0,
+   "r": -1.0,
+   "cost": 0.96
+  },
+  {
+   "bank": "RBNZ",
+   "date": "2026-10-28",
+   "ticker": "KXCBDECISIONNZ-26OCT27-H25",
+   "ask": 0.92,
+   "bid": 0.88,
+   "hours_before": 87.0,
+   "won": 0,
+   "r": -1.0,
+   "cost": 0.93
+  }
+ ]
+}

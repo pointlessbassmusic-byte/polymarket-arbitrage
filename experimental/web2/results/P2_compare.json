@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-15T07:34:02.403333+00:00",
+ "made_at": "2026-12-15T07:50:00.458030+00:00",
  "discount": {
   "rules": [
    {
@@ -179,7 +179,7 @@
    "kalshi_ask": 0.82,
    "poly_ask": 0.81,
    "regime": "telegraphed",
-   "our_p": 0.9914,
+   "our_p": 0.9417,
    "old_rule_fire": false,
    "new_rule_fire": false
   },
@@ -190,7 +190,7 @@
    "kalshi_ask": 0.95,
    "poly_ask": null,
    "regime": "telegraphed",
-   "our_p": 0.9914,
+   "our_p": 0.9417,
    "old_rule_fire": false,
    "new_rule_fire": false
   },
@@ -201,7 +201,7 @@
    "kalshi_ask": 0.99,
    "poly_ask": null,
    "regime": "telegraphed",
-   "our_p": 0.9914,
+   "our_p": 0.9417,
    "old_rule_fire": false,
    "new_rule_fire": false
   },
@@ -212,7 +212,7 @@
    "kalshi_ask": 0.82,
    "poly_ask": null,
    "regime": "non-G10",
-   "our_p": 0.9914,
+   "our_p": 0.9304,
    "old_rule_fire": false,
    "new_rule_fire": false
   },
@@ -223,7 +223,7 @@
    "kalshi_ask": 0.96,
    "poly_ask": null,
    "regime": "non-G10",
-   "our_p": 0.9914,
+   "our_p": 0.9304,
    "old_rule_fire": false,
    "new_rule_fire": false
   },
@@ -234,7 +234,7 @@
    "kalshi_ask": 0.99,
    "poly_ask": null,
    "regime": "non-G10",
-   "our_p": 0.9914,
+   "our_p": 0.9304,
    "old_rule_fire": false,
    "new_rule_fire": false
   },
@@ -245,7 +245,7 @@
    "kalshi_ask": 0.98,
    "poly_ask": null,
    "regime": "non-G10",
-   "our_p": 0.9914,
+   "our_p": 0.9304,
    "old_rule_fire": false,
    "new_rule_fire": false
   }

@@ -38,6 +38,8 @@ def open_stamped_daily(name="deribit-dvol-BTC-history"):
 def n1_entries_before_decision():
     p = os.path.join(HERE, "results", "fires.csv")
     if not os.path.exists(p):
+        p = os.path.join(HERE, "results", "fires_fed_g10.csv")
+    if not os.path.exists(p):
         return "N1 entries before decision", None, "fires.csv not written yet"
     bad = [r for r in csv.DictReader(open(p)) if float(r["hours_before"]) < 1.0]
     return "N1 entries before decision", not bad, f"{len(bad)} entries less than 1 h before the decision"

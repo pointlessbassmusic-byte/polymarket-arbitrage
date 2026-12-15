@@ -1,0 +1,776 @@
+{
+ "RG1": {
+  "telegraphed": {
+   "n": 59,
+   "losses": 3,
+   "mean_r": -0.024889556592693332
+  },
+  "converging": {
+   "n": 19,
+   "losses": 2,
+   "mean_r": -0.07701094106460642
+  },
+  "all": {
+   "n": 78,
+   "losses": 5
+  },
+  "fisher_one_sided_p_converging_loses_more": 0.35324135324135325,
+  "verdict": "description"
+ },
+ "LR1_kalshi_fed_g10": {
+  "n": 78,
+  "losses": 5,
+  "mean_cost": 0.9733333333333334,
+  "q95": 0.12185037798386583,
+  "breakeven_q": 0.026666666666666616,
+  "verdict": "FAIL",
+  "quarter_kelly_at_q95_capped": 0.0,
+  "old_score_d": -0.14707940000029798
+ },
+ "LR1_kalshi_by_regime": {
+  "telegraphed": {
+   "n": 59,
+   "losses": 3,
+   "mean_cost": 0.9745762711864407,
+   "q95": 0.11470762689813307,
+   "breakeven_q": 0.025423728813559254,
+   "verdict": "FAIL",
+   "quarter_kelly_at_q95_capped": 0.0,
+   "old_score_d": null
+  },
+  "converging": {
+   "n": 19,
+   "losses": 2,
+   "mean_cost": 0.9694736842105264,
+   "q95": 0.2620037800001459,
+   "breakeven_q": 0.030526315789473624,
+   "verdict": "FAIL",
+   "quarter_kelly_at_q95_capped": 0.0,
+   "old_score_d": null
+  }
+ },
+ "PV1": {
+  "n_rows": 178,
+  "n_events": 45,
+  "disagreements_dropped": 0,
+  "unmatched": 122,
+  "brier": {
+   "pm": 0.00578395495273483,
+   "k": 0.0053842696629213494,
+   "pool": 0.005348540423627524
+  },
+  "better_single_venue": "k",
+  "pool_minus_better": -3.5729239293825175e-05,
+  "ci95": [
+   -0.0004353296782016327,
+   0.0005331740912764647
+  ],
+  "verdict": "FAIL"
+ },
+ "fires_with_regime": [
+  {
+   "bank": "BoC",
+   "date": "2025-10-29",
+   "ask": 0.99,
+   "won": 0,
+   "r": -1.0,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoC",
+   "date": "2025-12-10",
+   "ask": 0.96,
+   "won": 1,
+   "r": 0.030927835051546504,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoC",
+   "date": "2026-01-28",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoC",
+   "date": "2026-03-18",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoC",
+   "date": "2026-04-29",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoC",
+   "date": "2026-06-10",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 162.5,
+   "regime": "converging"
+  },
+  {
+   "bank": "BoC",
+   "date": "2026-09-02",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 66.5,
+   "regime": "converging"
+  },
+  {
+   "bank": "BoC",
+   "date": "2026-10-28",
+   "ask": 0.9,
+   "won": 1,
+   "r": 0.09890109890109877,
+   "hours_before": 13.5,
+   "regime": "converging"
+  },
+  {
+   "bank": "BoC",
+   "date": "2026-12-09",
+   "ask": 0.9,
+   "won": 1,
+   "r": 0.09890109890109877,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoE",
+   "date": "2025-12-18",
+   "ask": 0.96,
+   "won": 1,
+   "r": 0.030927835051546504,
+   "hours_before": 168.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoE",
+   "date": "2026-02-05",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 167.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoE",
+   "date": "2026-03-19",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 166.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoE",
+   "date": "2026-04-30",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 166.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoE",
+   "date": "2026-06-18",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 167.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoE",
+   "date": "2026-07-30",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 167.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoE",
+   "date": "2026-09-17",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 167.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoE",
+   "date": "2026-11-05",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 161.9,
+   "regime": "converging"
+  },
+  {
+   "bank": "BoJ",
+   "date": "2025-03-19",
+   "ask": 0.92,
+   "won": 1,
+   "r": 0.07526881720430101,
+   "hours_before": 167.6,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoJ",
+   "date": "2025-12-19",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 167.7,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoJ",
+   "date": "2026-01-23",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 167.7,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoJ",
+   "date": "2026-03-19",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 168.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoJ",
+   "date": "2026-04-28",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 167.3,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoJ",
+   "date": "2026-06-16",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoJ",
+   "date": "2026-07-31",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoJ",
+   "date": "2026-09-18",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "BoJ",
+   "date": "2026-10-30",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "ECB",
+   "date": "2025-12-18",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 167.2,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "ECB",
+   "date": "2026-03-19",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 123.2,
+   "regime": "converging"
+  },
+  {
+   "bank": "ECB",
+   "date": "2026-04-30",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 167.2,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "ECB",
+   "date": "2026-06-11",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 167.2,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "ECB",
+   "date": "2026-07-23",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 167.2,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "ECB",
+   "date": "2026-09-10",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 166.2,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "ECB",
+   "date": "2026-10-29",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 167.2,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2023-05-03",
+   "ask": 0.9,
+   "won": 1,
+   "r": 0.09890109890109877,
+   "hours_before": 148.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2023-06-14",
+   "ask": 0.93,
+   "won": 1,
+   "r": 0.06382978723404253,
+   "hours_before": 28.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2023-07-26",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 163.9,
+   "regime": "converging"
+  },
+  {
+   "bank": "Fed",
+   "date": "2023-09-20",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 166.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2023-11-01",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 166.9,
+   "regime": "converging"
+  },
+  {
+   "bank": "Fed",
+   "date": "2023-12-13",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 124.9,
+   "regime": "converging"
+  },
+  {
+   "bank": "Fed",
+   "date": "2024-03-20",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 124.9,
+   "regime": "converging"
+  },
+  {
+   "bank": "Fed",
+   "date": "2024-05-01",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 144.9,
+   "regime": "converging"
+  },
+  {
+   "bank": "Fed",
+   "date": "2024-06-12",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 166.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2024-07-31",
+   "ask": 0.96,
+   "won": 1,
+   "r": 0.030927835051546504,
+   "hours_before": 164.9,
+   "regime": "converging"
+  },
+  {
+   "bank": "Fed",
+   "date": "2024-09-18",
+   "ask": 0.95,
+   "won": 0,
+   "r": -1.0,
+   "hours_before": 167.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2024-11-07",
+   "ask": 0.91,
+   "won": 1,
+   "r": 0.08695652173913038,
+   "hours_before": 161.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2024-12-18",
+   "ask": 0.94,
+   "won": 1,
+   "r": 0.05263157894736836,
+   "hours_before": 167.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2025-01-29",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 167.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2025-03-19",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 166.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2025-05-07",
+   "ask": 0.9,
+   "won": 1,
+   "r": 0.09890109890109877,
+   "hours_before": 167.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2025-06-18",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 167.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2025-07-30",
+   "ask": 0.95,
+   "won": 1,
+   "r": 0.04166666666666674,
+   "hours_before": 167.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2025-09-17",
+   "ask": 0.91,
+   "won": 1,
+   "r": 0.08695652173913038,
+   "hours_before": 116.9,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2025-10-29",
+   "ask": 0.96,
+   "won": 1,
+   "r": 0.030927835051546504,
+   "hours_before": 168.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2025-12-10",
+   "ask": 0.94,
+   "won": 1,
+   "r": 0.05263157894736836,
+   "hours_before": 168.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2026-01-28",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 168.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2026-03-18",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 168.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2026-04-29",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 168.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2026-06-17",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 168.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2026-10-28",
+   "ask": 0.9,
+   "won": 1,
+   "r": 0.09890109890109877,
+   "hours_before": 150.8,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Fed",
+   "date": "2026-12-09",
+   "ask": 0.94,
+   "won": 1,
+   "r": 0.05263157894736836,
+   "hours_before": 167.8,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Norges",
+   "date": "2026-09-24",
+   "ask": 0.97,
+   "won": 0,
+   "r": -1.0,
+   "hours_before": 168.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Norges",
+   "date": "2026-11-05",
+   "ask": 0.96,
+   "won": 1,
+   "r": 0.030927835051546504,
+   "hours_before": 167.0,
+   "regime": "converging"
+  },
+  {
+   "bank": "RBA",
+   "date": "2025-04-02",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 167.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "RBA",
+   "date": "2025-12-09",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "RBA",
+   "date": "2026-02-04",
+   "ask": 0.98,
+   "won": 0,
+   "r": -1.0,
+   "hours_before": 166.5,
+   "regime": "converging"
+  },
+  {
+   "bank": "RBA",
+   "date": "2026-03-17",
+   "ask": 0.93,
+   "won": 1,
+   "r": 0.06382978723404253,
+   "hours_before": 109.5,
+   "regime": "converging"
+  },
+  {
+   "bank": "RBA",
+   "date": "2026-05-05",
+   "ask": 0.91,
+   "won": 1,
+   "r": 0.08695652173913038,
+   "hours_before": 141.1,
+   "regime": "converging"
+  },
+  {
+   "bank": "RBA",
+   "date": "2026-06-16",
+   "ask": 0.97,
+   "won": 1,
+   "r": 0.020408163265306145,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "RBA",
+   "date": "2026-09-29",
+   "ask": 0.93,
+   "won": 1,
+   "r": 0.06382978723404253,
+   "hours_before": 167.4,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "RBA",
+   "date": "2026-11-03",
+   "ask": 0.91,
+   "won": 1,
+   "r": 0.08695652173913038,
+   "hours_before": 141.5,
+   "regime": "converging"
+  },
+  {
+   "bank": "RBA",
+   "date": "2026-12-08",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "RBNZ",
+   "date": "2026-09-01",
+   "ask": 0.96,
+   "won": 1,
+   "r": 0.030927835051546504,
+   "hours_before": 166.3,
+   "regime": "converging"
+  },
+  {
+   "bank": "RBNZ",
+   "date": "2026-10-28",
+   "ask": 0.92,
+   "won": 0,
+   "r": -1.0,
+   "hours_before": 92.0,
+   "regime": "converging"
+  },
+  {
+   "bank": "RBNZ",
+   "date": "2026-12-09",
+   "ask": 0.9,
+   "won": 1,
+   "r": 0.09890109890109877,
+   "hours_before": 168.0,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Riksbank",
+   "date": "2026-09-24",
+   "ask": 0.98,
+   "won": 1,
+   "r": 0.010101010101010166,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "Riksbank",
+   "date": "2026-11-04",
+   "ask": 0.91,
+   "won": 1,
+   "r": 0.08695652173913038,
+   "hours_before": 107.5,
+   "regime": "converging"
+  },
+  {
+   "bank": "SNB",
+   "date": "2026-09-24",
+   "ask": 0.99,
+   "won": 1,
+   "r": 0.0,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  },
+  {
+   "bank": "SNB",
+   "date": "2026-12-10",
+   "ask": 0.94,
+   "won": 1,
+   "r": 0.05263157894736836,
+   "hours_before": 167.5,
+   "regime": "telegraphed"
+  }
+ ],
+ "scored_at": "2026-12-15T07:46:33.997371+00:00",
+ "preregistration": "experimental/web2/PREREGISTRATION_P2.md @ 88e0eda"
+}

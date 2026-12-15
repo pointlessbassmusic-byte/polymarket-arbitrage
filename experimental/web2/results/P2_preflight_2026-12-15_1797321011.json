@@ -1,0 +1,45 @@
+{
+ "run_at": "2026-12-15T07:50:11.799466+00:00",
+ "checks": [
+  {
+   "check": "kalshi candle stamp",
+   "ok": true,
+   "detail": "hourly close matches same-end minute bar 3x, an-hour-later bar 2x"
+  },
+  {
+   "check": "deribit-dvol-BTC-history open stamp",
+   "ok": true,
+   "detail": "available_at - observed_at = [24.0] h; F1 keys DVOL and BTC both by bar date, so the entry uses the close known at that time"
+  },
+  {
+   "check": "N1 entries before decision",
+   "ok": true,
+   "detail": "0 entries less than 1 h before the decision"
+  },
+  {
+   "check": "anchor on scheduled decision",
+   "ok": true,
+   "detail": "kalshi_cb.py anchors on close_time / occurrence_datetime (the scheduled decision), no closedTime"
+  },
+  {
+   "check": "stale last prints (E2 data)",
+   "ok": true,
+   "detail": "1.0% of rows priced from a print older than 24 h (median 1.13 h)"
+  },
+  {
+   "check": "prices at the rail (E2 data)",
+   "ok": null,
+   "detail": "52.6% of favourite prices above 0.97: at the rail, a residual is mostly the 1-cent tick; reported, not failed"
+  },
+  {
+   "check": "Polymarket v2 trades end filter",
+   "ok": true,
+   "detail": "0 study files pass an end filter v2 silently ignores: []"
+  },
+  {
+   "check": "E4 split by session date",
+   "ok": true,
+   "detail": "E4 assigns each overnight return to the session of the open; in-sample ends 2012-12-31, out-of-sample starts 2013-01-01"
+  }
+ ]
+}
