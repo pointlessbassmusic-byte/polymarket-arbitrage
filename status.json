@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-14T23:52:23+00:00",
+ "as_of": "2026-12-15T23:32:55+00:00",
  "families": {
   "social-reddit": {
    "latest": "2026-11-16",
@@ -7,24 +7,24 @@
    "bytes": 4294345
   },
   "social-stocktwits": {
-   "latest": "2026-12-14",
-   "count": 16,
-   "bytes": 631743
+   "latest": "2026-12-15",
+   "count": 17,
+   "bytes": 672926
   },
   "social-crypto": {
-   "latest": "2026-12-14",
-   "count": 16,
-   "bytes": 119822
+   "latest": "2026-12-15",
+   "count": 17,
+   "bytes": 127384
   },
   "social-prices": {
-   "latest": "2026-12-14",
-   "count": 16,
-   "bytes": 353986
+   "latest": "2026-12-15",
+   "count": 17,
+   "bytes": 375977
   },
   "social-house-ptr": {
-   "latest": "2026-12-14",
-   "count": 16,
-   "bytes": 165972
+   "latest": "2026-12-15",
+   "count": 17,
+   "bytes": 177334
   },
   "social-derived": {
    "latest": "2026-12-14",
@@ -107,29 +107,29 @@
    "bytes": 435968
   },
   "deribit-book-BTC": {
-   "latest": "2026-12-14",
-   "count": 16,
-   "bytes": 526294
+   "latest": "2026-12-15",
+   "count": 17,
+   "bytes": 563365
   },
   "deribit-surface-BTC": {
-   "latest": "2026-12-14",
-   "count": 16,
-   "bytes": 9540
+   "latest": "2026-12-15",
+   "count": 17,
+   "bytes": 10129
   },
   "deribit-book-ETH": {
-   "latest": "2026-12-14",
-   "count": 16,
-   "bytes": 405325
+   "latest": "2026-12-15",
+   "count": 17,
+   "bytes": 430694
   },
   "deribit-surface-ETH": {
-   "latest": "2026-12-14",
-   "count": 16,
-   "bytes": 9185
+   "latest": "2026-12-15",
+   "count": 17,
+   "bytes": 9750
   },
   "polymarket-books": {
-   "latest": "2026-12-14",
-   "count": 15,
-   "bytes": 4051459
+   "latest": "2026-12-15",
+   "count": 16,
+   "bytes": 4339540
   },
   "spy-smile": {
    "latest": "2026-11-16",
@@ -160,6 +160,11 @@
    "latest": "2026-10-16",
    "count": 1,
    "bytes": 2483541
+  },
+  "stocktwits-derived": {
+   "latest": "2026-12-15",
+   "count": 1,
+   "bytes": 1695
   }
  },
  "undated": {
@@ -3421,87 +3426,110 @@
   "hourly--VIX": "2026-12-13T12:38:12",
   "cboe-PUT-history": "2026-12-13T12:38:13",
   "cboe-BXM-history": "2026-12-13T12:38:14",
-  "cboe-VIX-history": "2026-12-14T23:30:32",
-  "cboe-VIX9D-history": "2026-12-14T23:30:33",
-  "cboe-VIX3M-history": "2026-12-14T23:30:33",
-  "cboe-VIX6M-history": "2026-12-14T23:30:34",
-  "cboe-VIX1D-history": "2026-12-14T23:30:35",
-  "cboe-VVIX-history": "2026-12-14T23:30:35",
-  "cboe-SKEW-history": "2026-12-14T23:30:36",
-  "cboe-GVZ-history": "2026-12-14T23:30:37",
-  "cboe-OVX-history": "2026-12-14T23:30:37",
-  "cboe-VXN-history": "2026-12-14T23:30:38",
-  "cboe-RVX-history": "2026-12-14T23:30:39",
-  "cboe-VXD-history": "2026-12-14T23:30:40",
-  "cboe-VXTLT-history": "2026-12-14T23:30:40",
-  "cboe-VXEEM-history": "2026-12-14T23:30:41",
-  "cboe-COR1M-history": "2026-12-14T23:30:42",
-  "cboe-DSPX-history": "2026-12-14T23:30:42",
-  "cboe-VXAPL-history": "2026-12-14T23:30:43",
-  "cboe-VXGOG-history": "2026-12-14T23:30:44",
-  "cboe-VXAZN-history": "2026-12-14T23:30:45",
-  "fred-DTB3": "2026-12-14T23:30:54",
-  "fred-DGS10": "2026-12-14T23:31:03",
-  "fred-DGS2": "2026-12-14T23:31:12",
-  "fred-DFF": "2026-12-14T23:31:23",
-  "deribit-dvol-BTC-history": "2026-12-14T23:31:26",
-  "deribit-dvol-ETH-history": "2026-12-14T23:31:29"
+  "cboe-VIX-history": "2026-12-15T23:30:14",
+  "cboe-VIX9D-history": "2026-12-15T23:30:15",
+  "cboe-VIX3M-history": "2026-12-15T23:30:16",
+  "cboe-VIX6M-history": "2026-12-15T23:30:16",
+  "cboe-VIX1D-history": "2026-12-15T23:30:17",
+  "cboe-VVIX-history": "2026-12-15T23:30:18",
+  "cboe-SKEW-history": "2026-12-15T23:30:19",
+  "cboe-GVZ-history": "2026-12-15T23:30:19",
+  "cboe-OVX-history": "2026-12-15T23:30:20",
+  "cboe-VXN-history": "2026-12-15T23:30:21",
+  "cboe-RVX-history": "2026-12-15T23:30:21",
+  "cboe-VXD-history": "2026-12-15T23:30:22",
+  "cboe-VXTLT-history": "2026-12-15T23:30:23",
+  "cboe-VXEEM-history": "2026-12-15T23:30:23",
+  "cboe-COR1M-history": "2026-12-15T23:30:24",
+  "cboe-DSPX-history": "2026-12-15T23:30:25",
+  "cboe-VXAPL-history": "2026-12-15T23:30:25",
+  "cboe-VXGOG-history": "2026-12-15T23:30:26",
+  "cboe-VXAZN-history": "2026-12-15T23:30:27",
+  "fred-DTB3": "2026-12-15T23:30:36",
+  "fred-DGS10": "2026-12-15T23:30:44",
+  "fred-DGS2": "2026-12-15T23:30:54",
+  "fred-DFF": "2026-12-15T23:31:03",
+  "deribit-dvol-BTC-history": "2026-12-15T23:31:06",
+  "deribit-dvol-ETH-history": "2026-12-15T23:31:10"
  },
  "last_runs": {
   "daily": {
-   "ts": "2026-12-14T23:52:22+00:00",
+   "ts": "2026-12-15T23:32:55+00:00",
    "steps": [
     {
      "step": "options-fetch",
      "rc": 0,
-     "seconds": 18.4,
+     "seconds": 3.3,
      "tail": [
-      "    \"ETH-surface\": 11",
-      "  }",
+      "  },",
+      "  \"chain_source\": \"closed: Cboe's delayed-quote endpoint has answered this client 403 since 2026-11-19 and Cboe's terms prohibit automated extraction; not requested (MANDEL_CHAIN_SOURCES does not name cboe)\"",
       "}"
-     ]
+     ],
+     "http_failures": [],
+     "kept": []
     },
     {
      "step": "options-fetch --smile",
      "rc": 0,
-     "seconds": 7.5,
+     "seconds": 4.9,
      "tail": [
       "  \"2026-11-13\": \"skipped\",",
       "  \"2026-11-16\": \"skipped\"",
       "}"
-     ]
+     ],
+     "http_failures": [],
+     "kept": []
     },
     {
      "step": "options-fetch --history",
      "rc": 0,
-     "seconds": 58.8,
+     "seconds": 56.7,
      "tail": [
-      "  \"DVOL-BTC\": 2092,",
-      "  \"DVOL-ETH\": 2092",
+      "  \"DVOL-BTC\": 2093,",
+      "  \"DVOL-ETH\": 2093",
       "}"
-     ]
+     ],
+     "http_failures": [],
+     "kept": []
     },
     {
      "step": "social-fetch",
      "rc": 0,
-     "seconds": 1178.6,
+     "seconds": 30.0,
      "tail": [
       "  ],",
-      "  \"wall_seconds\": 1178.0",
+      "  \"wall_seconds\": 29.2",
       "}"
-     ]
+     ],
+     "http_failures": [],
+     "kept": []
     },
     {
      "step": "book-snapshot",
      "rc": 0,
-     "seconds": 73.8,
+     "seconds": 74.4,
      "tail": [
-      "  \"markets\": 300,",
+      "  \"markets\": 298,",
       "  \"api_calls\": 600",
       "}"
-     ]
+     ],
+     "http_failures": [
+      {
+       "host": "clob.polymarket.com",
+       "status": 404,
+       "n": 4,
+       "also_ok": true
+      }
+     ],
+     "kept": []
     }
-   ]
+   ],
+   "refused": [],
+   "refused_unknown": [],
+   "sources_closed": {
+    "cboe-delayed-chains": "closed: Cboe's delayed-quote endpoint has answered this client 403 since 2026-11-19 and Cboe's terms prohibit automated extraction; not requested (MANDEL_CHAIN_SOURCES does not name cboe)",
+    "reddit-rss": "closed: Reddit retired its public RSS feeds (announced for 2026-11-13; this client gets 404 since); not requested (MANDEL_SOCIAL_SOURCES does not name reddit)"
+   }
   },
   "weekly": {
    "ts": "2026-12-13T12:38:14+00:00",
