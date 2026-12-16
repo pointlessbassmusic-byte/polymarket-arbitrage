@@ -35889,11 +35889,15 @@
     "pass": "Post alpha < 0.5 x pre alpha for PUT with one-sided p < 0.10, and the same direction for WPUT, CNDR and PUT-BXM",
     "controls": "Era split fixed before any look; 2020 excluded from both eras in the primary test; power stated up front (about 70 post months); one trial"
    },
-   "experiments": [],
+   "experiments": [
+    "b15_putwrite_decay"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-a2fc4f75"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "vrpext",

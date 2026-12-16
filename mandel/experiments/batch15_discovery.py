@@ -254,3 +254,122 @@ def b15_vix_scaled_sizing(archive):
 
 HARNESSES["b15_vix_scaled_sizing"] = b15_vix_scaled_sizing
 THEORY_MAP["T-844"] = "b15_vix_scaled_sizing"
+
+
+# ---------------------------------------------------------------------------------------------------------- T-843 --
+#  * T-843  Post-2020 decay of the S&P put-write premium. Month-end closes of Cboe PUT, WPUT, CNDR, BXM and ^GSPC;
+#           simple monthly returns in excess of DTB3 (prior month-end print / 12). Each index's excess return is regressed
+#           on ^GSPC's over the full common sample (2007-06..2026-11); monthly alpha = intercept + residual. Eras:
+#           pre 2007-06..2019-12, post 2021-01..2026-11, 2020 in neither (primary). PUT-BXM uses the raw monthly
+#           difference. Statistic D = 0.5 x pre mean - post mean; p = share of era-wise block-bootstrap draws (6-month
+#           blocks, 10,000) with D <= 0. Pass: PUT post < 0.5 x pre with p < 0.10, AND the same direction (post below
+#           pre) for WPUT, CNDR and PUT-BXM. A pre-era alpha <= 0 leaves nothing to decay and fails. min_n 70 post months.
+
+BUNDLES_843 = ("cboe-PUT-history", "cboe-WPUT-history", "cboe-CNDR-history", "cboe-BXM-history", "fred-DTB3", "daily-history--GSPC")
+PRE_843, POST_843, MIN_N_843 = ("2007-06", "2019-12"), ("2021-01", "2026-11"), 70
+
+
+def _month_end(daymap: dict) -> dict:
+    out = {}
+    for d in sorted(daymap):
+        out[d[:7]] = daymap[d]
+    return out
+
+
+def _monthly_returns(me: dict) -> dict:
+    ks = sorted(me)
+    return {k: me[k] / me[p] - 1 for p, k in zip(ks[:-1], ks[1:])}
+
+
+def _era_boot_p(pre: np.ndarray, post: np.ndarray, draws: int = 10000, block: int = 6, seed: int = 0) -> float:
+    rng = np.random.default_rng(seed)
+
+    def bm(x):
+        n = len(x); nb = math.ceil(n / block)
+        idx = ((rng.integers(0, n, (draws, nb))[:, :, None] + np.arange(block)[None, None, :]) % n).reshape(draws, -1)[:, :n]
+        return x[idx].mean(axis=1)
+    d = 0.5 * bm(pre) - bm(post)
+    return float((np.sum(d <= 0) + 1) / (draws + 1))
+
+
+def decay_table(ex: dict, mkt: dict, months: list, eras=(PRE_843, POST_843), skip=("2020",), era_beta=False) -> dict:
+    """ex: {name: {month: excess return}}, mkt: {month: excess return}. Returns pre/post alpha means per series."""
+    out = {}
+    pre_m = [m for m in months if eras[0][0] <= m <= eras[0][1] and m[:4] not in skip]
+    post_m = [m for m in months if eras[1][0] <= m <= eras[1][1] and m[:4] not in skip]
+    for name, s in ex.items():
+        if name == "PUT-BXM":
+            a = {m: s[m] for m in months if m in s}
+        else:
+            common = [m for m in months if m in s and m in mkt]
+
+            def alphas(ms):
+                y = np.array([s[m] for m in ms]); x = np.array([mkt[m] for m in ms])
+                b = np.polyfit(x, y, 1)[0]
+                return {m: s[m] - b * mkt[m] for m in ms}, float(b)
+            if era_beta:
+                a1, b1 = alphas([m for m in common if m in pre_m]); a2, b2 = alphas([m for m in common if m in post_m])
+                a = {**a1, **a2}; beta = [b1, b2]
+            else:
+                a, beta = alphas(common)
+        pre = np.array([a[m] for m in pre_m if m in a]); post = np.array([a[m] for m in post_m if m in a])
+        out[name] = {"pre": float(pre.mean()) if len(pre) else None, "post": float(post.mean()) if len(post) else None,
+                     "n_pre": len(pre), "n_post": len(post), "beta": None if name == "PUT-BXM" else beta,
+                     "p": _era_boot_p(pre, post) if len(pre) > 6 and len(post) > 6 else None}
+    return out
+
+
+def b15_putwrite_decay(archive):
+    """T-843: PUT's monthly alpha vs ^GSPC at least halves after 2020; WPUT, CNDR and PUT-BXM decline too."""
+    missing = []
+    for b in BUNDLES_843:
+        try:
+            archive.get(b)
+        except KeyError:
+            missing.append(b)
+    if missing:
+        return _out({"missing": missing}, 0, "inconclusive", f"not archived: {', '.join(missing)} (rule 9)")
+    idx = {s: _month_end(_by_day(archive, f"cboe-{s}-history", "close")) for s in ("PUT", "WPUT", "CNDR", "BXM")}
+    days, closes = _days_closes(archive, "daily-history--GSPC")
+    spx = _month_end(dict(zip(days, closes)))
+    rf_me = _month_end(_by_day(archive, "fred-DTB3", "value"))
+    rk = sorted(rf_me)
+
+    def rf(m):                                            # prior month-end bill print, monthly
+        i = np.searchsorted(rk, m) - 1
+        return rf_me[rk[i]] / 100 / 12 if i >= 0 else np.nan
+    first = "2007-06"
+    rets = {s: {m: r - rf(m) for m, r in _monthly_returns(v).items() if m >= first} for s, v in idx.items()}
+    mkt = {m: r - rf(m) for m, r in _monthly_returns(spx).items() if m >= first}
+    months = sorted(m for m in mkt if m <= POST_843[1])
+    ex = {s: rets[s] for s in ("PUT", "WPUT", "CNDR")}
+    ex["PUT-BXM"] = {m: rets["PUT"][m] - rets["BXM"][m] for m in months if m in rets["PUT"] and m in rets["BXM"]}
+    prim = decay_table(ex, mkt, months)
+    with2020 = decay_table(ex, mkt, months, skip=())
+    erab = decay_table(ex, mkt, months, era_beta=True)
+    P = prim["PUT"]
+    n = P["n_post"]
+    if n < MIN_N_843:
+        return _out({"primary": prim}, n, "inconclusive", f"{n} post months < min_n {MIN_N_843}")
+    put_ok = P["pre"] > 0 and P["post"] < 0.5 * P["pre"] and P["p"] < 0.10
+    dirs = {k: prim[k]["post"] < prim[k]["pre"] for k in ("WPUT", "CNDR", "PUT-BXM")}
+    verdict = "supported" if put_ok and all(dirs.values()) else "not_supported"
+    stat = {"primary_ex2020": prim, "with_2020": with2020, "era_specific_beta": erab, "pre": PRE_843, "post": POST_843,
+            "same_direction_reading": "post mean below pre mean (the claim's 'same direction'); the 50% bar applies to PUT only",
+            "note": "^GSPC is a price index (no dividends): alphas carry the dividend yield, equally in both eras"}
+
+    def f(k):
+        r = prim[k]
+        return f"{k} {r['pre']*100:+.3f}% -> {r['post']*100:+.3f}% a month (p {r['p']:.3f})"
+    why = ("pass" if verdict == "supported" else "fails: " + ", ".join(
+        (["PUT pre alpha <= 0"] if P["pre"] <= 0 else []) +
+        (["PUT not halved at p < 0.10"] if P["pre"] > 0 and not put_ok else []) + [f"{k} not lower" for k, v in dirs.items() if not v]))
+    reason = (f"monthly alpha vs ^GSPC over DTB3, eras {PRE_843[0]}..{PRE_843[1]} / {POST_843[0]}..{POST_843[1]}, 2020 out: "
+              + "; ".join(f(k) for k in ("PUT", "WPUT", "CNDR", "PUT-BXM"))
+              + f"; with 2020 PUT {with2020['PUT']['pre']*100:+.3f}% -> {with2020['PUT']['post']*100:+.3f}%; era betas PUT "
+              f"{erab['PUT']['pre']*100:+.3f}% -> {erab['PUT']['post']*100:+.3f}% — {why}")
+    return _out(stat, n, verdict, reason)
+
+
+HARNESSES["b15_putwrite_decay"] = b15_putwrite_decay
+THEORY_MAP["T-843"] = "b15_putwrite_decay"

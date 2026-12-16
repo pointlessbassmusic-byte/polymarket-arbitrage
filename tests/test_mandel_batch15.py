@@ -40,3 +40,15 @@ def test_sizing_compare_constant_arm_and_caps():
     assert abs(r["scaled"]["max_f"] - 0.03) < 1e-12 and abs(r["scale_down_only"]["max_f"] - 0.02) < 1e-12
     assert abs(r["constant"]["max_dd"] - 0.02) < 1e-9 and abs(r["scaled"]["max_dd"] - 0.03) < 1e-9
     assert r["scale_down_only"]["ratio"] == r["constant"]["ratio"]
+
+
+def test_decay_table_removes_beta_and_skips_2020():
+    from mandel.experiments.batch15_discovery import decay_table
+    months = [f"{y}-{m:02d}" for y in range(2010, 2026) for m in range(1, 13)]
+    rng = np.random.default_rng(0)
+    mkt = {m: float(rng.normal(0, 0.04)) for m in months}
+    a = {m: (0.01 if m < "2020" else 0.002) for m in months}
+    s = {m: 0.5 * mkt[m] + a[m] for m in months}
+    s["2020-03"] = -0.5                                   # a 2020 crash month never enters either era
+    t = decay_table({"X": s}, mkt, months, eras=(("2010-01", "2019-12"), ("2021-01", "2025-12")))["X"]
+    assert abs(t["pre"] - 0.01) < 2e-3 and abs(t["post"] - 0.002) < 2e-3 and t["p"] < 0.05
