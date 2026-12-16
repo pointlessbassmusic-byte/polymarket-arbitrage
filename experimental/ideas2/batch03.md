@@ -19,3 +19,12 @@ b6c_pmcal_late_favorite restricted to sports, labelled so.
     with nba, fifwc, premier, champions, nfl, mlb, nhl or ufc; the YES token's last daily price at least 24 h before
     the close, when in 0.60-0.90. Statistic: outcome minus price, clustered by event. Own bar t >= 2 (favourites
     under-priced).
+
+## After scoring (the registration above is unchanged)
+3.4 PASS: a 1-point rise in the 10-year breakeven (DGS10 - DFII10) over a month is followed by DBC beating SPY by 6.3%
+the next month (t +3.30, 246 months); survives BH in program 2 and jointly. Check (batch03_robustness.json, description
+only): 2006-2015 t +3.16, 2016-2026 slope +6.8 but t +1.55; without 2008-2009 t +2.22. As a sign rule: DBC - SPY
++0.92% a month after months when breakevens rose, against when they fell (51% of months rose). Verdict for intake:
+FORWARD (paper): monthly, hold DBC over SPY after a month in which the 10-year breakeven rose; both Alpaca-tradeable.
+3.1 industry momentum after publication +0.63% a month, t +1.57 (fail, near); 3.2 sector SPDR momentum t +0.30;
+3.3 curve leading XLF t +0.02; 3.5 only 7 sports markets qualified (t -0.78), too few to say anything.

@@ -152,3 +152,10 @@ EFA-SPY was t 0.99 before 2016, so that pair carries less weight than the other 
 Program 2, batch 2: all five rejected (rotation by SEP meeting, on other central banks' days, by Kalshi pre-meeting
 uncertainty, by VIX level, on cut days). The T-858 rotation does not grow with any of these; it is a plain Fed
 decision-day effect. 2.3's strong opposite sign came from one broken Kalshi book (see ideas2/batch02.md).
+
+Program 2, batch 3:
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| Breakeven rise leads DBC over SPY next month | slope +6.3% per point, t +3.30; 2016 on t +1.55; without 2008-09 t +2.22 | FORWARD (paper), monthly sign rule |
+| Industry and sector momentum, curve leading XLF, Polymarket sports favourites | t +1.57, +0.30, +0.02, n = 7 | REJECT |

@@ -1,0 +1,24 @@
+{
+ "all": [
+  6.311,
+  3.303,
+  246
+ ],
+ "2006-2015": [
+  5.972,
+  3.156,
+  119
+ ],
+ "2016-2026": [
+  6.844,
+  1.545,
+  127
+ ],
+ "excluding 2008-2009": [
+  6.118,
+  2.221,
+  222
+ ],
+ "sign rule: DBC-SPY next month when breakevens rose minus fell (%)": 0.92,
+ "share of months breakevens rose": 0.51
+}
