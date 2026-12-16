@@ -141,3 +141,10 @@ T-858 (equal-weight basket of EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU on FOMC decis
 2029-12-31) and T-859 (quarter-end skip of the bond month-end rule; read at 36 month-ends). Not registered: 5.4c (fresh
 checks failed). P6.G5 and 6.3: reported column in Shannon's record. Parked: 4.2, 4.3, 5.1. Note from the reproduction:
 EFA-SPY was t 0.99 before 2016, so that pair carries less weight than the other three.
+
+## Ideas program 2, batch 1 (experimental/ideas2)
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| XLY minus XLP on FOMC decision days | +30.4 bp, t +3.86; beta-hedged t +3.10; 2016 on t +2.20 | FORWARD: candidate fifth leg of T-858 |
+| The rotation the day before, the day after, on minutes days; IJR-SPY | t +0.43, -0.97, +0.71, +1.25 | REJECT: the effect is the decision day only |
