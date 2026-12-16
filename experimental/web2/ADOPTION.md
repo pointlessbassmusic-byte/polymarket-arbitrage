@@ -173,3 +173,6 @@ FORWARD to PARK.
 Program 2, batch 6: quality (RMW) loses on FOMC days from 1999 (t -2.73; 1994-98 t +0.29): support for the T-858 theme,
 not a separate rule (PARK). Press-conference meetings and the post-2011 era do not enlarge the rotation; GDP days and
 XLY-XLP on CPI/payroll days show nothing, so XLY-XLP stays a Fed-specific FORWARD candidate.
+
+Program 2, batch 7: all five rejected (dispersion-timed sector momentum, implied or realised; BTC and GLD drift on CPI
+days; USO on EIA Wednesdays). Two rows were rescored after a code bug (7.1c, 7.2c).

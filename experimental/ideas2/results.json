@@ -340,10 +340,91 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "7.1",
+   "idea": "sector momentum after high implied dispersion (DSPX above 12-month median)",
+   "stat": "high - low +nan% a month, t +nan, 0 / 0",
+   "p": null,
+   "own_pass": false,
+   "batch": 7,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false,
+   "superseded_by": "7.1c"
+  },
+  {
+   "id": "7.2",
+   "idea": "sector momentum after high realised sector dispersion",
+   "stat": "high - low +nan% a month, t +nan, 0 / 0",
+   "p": null,
+   "own_pass": false,
+   "batch": 7,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false,
+   "superseded_by": "7.2c"
+  },
+  {
+   "id": "7.3",
+   "idea": "BTC-USD drift on CPI release days",
+   "stat": "CPI - other +25.0 bp, t +0.67, 148 days",
+   "p": 0.2523136629033243,
+   "own_pass": false,
+   "batch": 7,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "7.4",
+   "idea": "GLD drift on CPI release days",
+   "stat": "CPI - other +8.2 bp, t +1.21, 276 days",
+   "p": 0.11341380598192606,
+   "own_pass": false,
+   "batch": 7,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "7.5",
+   "idea": "USO on Wednesdays (EIA report)",
+   "stat": "Wed - other +6.9 bp, t +0.83, 1058 days",
+   "p": 0.20375113360506486,
+   "own_pass": false,
+   "batch": 7,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "7.1c",
+   "idea": "correction of 7.1 (numpy bool bug left both groups empty): sector momentum after high implied dispersion (DSPX above 12-month median)",
+   "stat": "high - low -0.22% a month, t -0.33, 80 / 54",
+   "p": 0.6290895984638353,
+   "own_pass": false,
+   "corrects": "7.1",
+   "batch": 7,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "7.2c",
+   "idea": "correction of 7.2 (numpy bool bug left both groups empty): sector momentum after high realised sector dispersion",
+   "stat": "high - low +0.06% a month, t +0.13, 140 / 155",
+   "p": 0.4482392177126106,
+   "own_pass": false,
+   "corrects": "7.2",
+   "batch": 7,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 29,
+ "n_tests": 34,
  "bh_cutoff_rank": 5,
- "joint_n": 79,
+ "joint_n": 84,
  "joint_cutoff_rank": 16
 }
