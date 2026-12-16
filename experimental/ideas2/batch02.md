@@ -18,3 +18,10 @@ Basket = T-858's four pairs (EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU), equal-weight
     1999-2026, basket difference, Welch t. Own bar t >= 2.
 2.5 Cuts: FOMC days where the fed funds rate (fred-DFF) 5 days after is at least 15 bp below 5 days before, minus the
     other FOMC days, 1999-2026, basket difference, Welch t. Own bar t >= 2.
+
+## After scoring (the registration above is unchanged)
+All five fail. 2.1 SEP meetings t -1.00; 2.2 other central banks' days t -0.32 (21 days): the rotation is Fed-only;
+2.4 high-VIX meetings +16.2 bp, t +1.36; 2.5 cut meetings -42.0 bp, t -1.60.
+2.3 came out strongly the other way (t -4.32), but a check (batch02_check23.json, description only) shows one broken
+input: on 2024-01-31 the measured favourite mid was 0.005 (no two-sided book on the favourite at D-48h), so u = 0.995.
+Without that meeting t -1.89; also without u > 0.4, t -0.83. Nothing to reverse; recorded as note 2.3-note.

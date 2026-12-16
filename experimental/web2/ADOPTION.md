@@ -148,3 +148,7 @@ EFA-SPY was t 0.99 before 2016, so that pair carries less weight than the other 
 |---|---|---|
 | XLY minus XLP on FOMC decision days | +30.4 bp, t +3.86; beta-hedged t +3.10; 2016 on t +2.20 | FORWARD: candidate fifth leg of T-858 |
 | The rotation the day before, the day after, on minutes days; IJR-SPY | t +0.43, -0.97, +0.71, +1.25 | REJECT: the effect is the decision day only |
+
+Program 2, batch 2: all five rejected (rotation by SEP meeting, on other central banks' days, by Kalshi pre-meeting
+uncertainty, by VIX level, on cut days). The T-858 rotation does not grow with any of these; it is a plain Fed
+decision-day effect. 2.3's strong opposite sign came from one broken Kalshi book (see ideas2/batch02.md).

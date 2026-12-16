@@ -54,10 +54,76 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "2.1",
+   "idea": "T-858 basket: SEP FOMC meetings minus other meetings",
+   "stat": "difference -10.9 bp, t -1.00, 78 / 79",
+   "p": 0.8409812886164048,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.2",
+   "idea": "T-858 basket on ECB/BoE/BoJ/BoC/RBA decision days (Kalshi cache)",
+   "stat": "difference -10.7 bp, t -0.32, 21 / 1063",
+   "p": 0.6262961925861315,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.3",
+   "idea": "T-858 basket on FOMC days vs Kalshi pre-meeting uncertainty (1 - favourite mid at D-48h)",
+   "stat": "slope -115.6 bp per unit, t -4.32, 28 meetings",
+   "p": 0.9999920966430653,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.4",
+   "idea": "T-858 basket: FOMC days with high VIX minus low VIX",
+   "stat": "difference +16.2 bp, t +1.36, 110 / 111",
+   "p": 0.08681660827126822,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.5",
+   "idea": "T-858 basket: FOMC cut days minus other FOMC days",
+   "stat": "difference -42.0 bp, t -1.60, 29 / 192",
+   "p": 0.9450541582229903,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.3-note",
+   "idea": "2.3 opposite sign (t -4.32) is driven by one broken book: 2024-01-31, favourite mid 0.005 (u 0.995). Without it t -1.89; also without u > 0.4, t -0.83. No reversal is claimed or queued.",
+   "stat": "see batch02_check23.json",
+   "p": null,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 5,
+ "n_tests": 10,
  "bh_cutoff_rank": 1,
- "joint_n": 55,
+ "joint_n": 60,
  "joint_cutoff_rank": 12
 }
