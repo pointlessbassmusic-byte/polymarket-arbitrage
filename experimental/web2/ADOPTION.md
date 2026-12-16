@@ -192,3 +192,11 @@ Program 2, batch 9 (variations of Mandel's theories on new assets):
 | GLD overnight minus intraday (T-549 variation) | +4.3 bp a day, t +2.89; 2016 on t +3.10; overnight-only hold +2.4 bp a day net of 2 bp, t +2.19 | FORWARD (paper): GLD close to next open |
 | Sector SPDRs overnight minus intraday | t +2.88 overall, but 2013 on t +0.86 | PARK (faded) |
 | Halloween, pre-holiday on sectors; EFA vs AGG rebalancing | t +1.68, +1.85, -1.88 | REJECT (right direction, below the bar) |
+
+## Program 2 close (see experimental/ideas2/SUMMARY.md)
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| Precious-metals overnight: GLD + SLV, close to next open | GLD t +2.89, SLV t +3.26, both stronger since 2016; net of 2 bp, t +2.19 and +2.32; absent in TLT, USO, EFA | FORWARD (paper) as one rule |
+| IBIT overnight | t +2.02 on 681 days; second half t +0.76 | PARK |
+| Program 2 final list | FORWARD: XLY-XLP on FOMC days (candidate T-858 leg); GLD + SLV overnight. PARK: 3.4, 4.1, 5.3, 6.4, 8.1, 8.4, 8.5, 9.1, 10.4 | |
