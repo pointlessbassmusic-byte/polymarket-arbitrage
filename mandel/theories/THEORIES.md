@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `4612631e4573cbf2`). 779 theories. supported 61, not_supported 332, inconclusive 57, untested 48, blocked 259, parked 22.
+Rendered from `registry.json` (hash `0d18181fe6932232`). 779 theories. supported 61, not_supported 333, inconclusive 57, untested 47, blocked 259, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -980,7 +980,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2e6440e4: supported — 1862 feature x class x horizon triples; 604 discovered (BH q < 0.05), 604 judged on unseen periods, 225 confirmed in their sign (+37% vs 5% by chance); intraday 89/246, daily 136/358; strongest: r_sess inverse (crypto 15m x1, IC -0.090 -> -0.070), r_sess inverse (crypto 5m x1, IC -0.051 -> -0.047), r_sess inverse (crypto 30m x1, IC -0.120 -> -0.090), r_sess inverse (crypto 60m x1, IC -0.157 -> -0.122), r_sess inverse (crypto 45m x1, IC -0.139 -> -0.103), vwap_dist inverse (crypto 5m x1, IC -0.046 -> -0.038) — at least one discovered relationship holds out of sample; a correlation is not a trade
 - note: pre-registered before any model was fitted or correlation computed; lockbox 2026-10-01 onward sealed. | Independent refutation 2026-10-20 (verdict stands; mandel.ml.ic_refute): (1) a joint sign-flip null that flips each confirmation period's IC for all 604 triples together, keeping their dependence, gives 30 confirmations on average (95th percentile 79, max 164 in 2000 draws) against 225 observed, p = 0.0005; (2) with the target started one bar (or day) later 142 of 225 confirmed triples still confirm and 218 keep their sign in discovery, so the result is not stale prints or bid-ask bounce, except the intraday cross-asset leads (VIX, QQQ, SPY, BTC), which all die at a one-bar gap; (3) the 225 triples are a handful of effects, all reversals: daily: own past price (inverse) 52 (36 survive the gap); intraday: return since the session open / VWAP (inverse) 45 (37 survive the gap); intraday: own past price (inverse) 36 (22 survive the gap); daily: other asset QQQ (inverse) 24 (18 survive the gap); daily: other asset SPY (inverse) 23 (11 survive the gap); daily: other asset GLD (inverse) 8 (6 survive the gap). A correlation is not a trade: T-577's models carried these inputs and lost the taker cost; a trading successor must be registered on its own (maker or longer-hold execution).
 
-## Not Supported (332)
+## Not Supported (333)
 
 ### T-02 · longshot-bias
 
@@ -6155,6 +6155,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-0061ea37: not_supported — TLT 2002-07..2023-12, 20 start-day phases pooled (rule 10; per-phase mean range (i) -76.37 bp..+8.66 bp, (ii) -55.51 bp..+11.88 bp); IEF reported: (i) -12.53 bp p 0.9216 (MC +/-0.0053), (ii) -15.47 bp p 0.9477 (MC +/-0.0026); discovery family: the 2,254-triple IC scan, disclosed — failed: TLT pooled mean > 0 with one-sided studentized block-bootstrap p < 0.05 under BOTH readings (rule 11): (i) own 20-day reversal mean -36.16 bp per decision, p 0.9771 (MC +/-0.0029), 2176 active days; (ii) DGS10 20-day lead mean -32.49 bp, p 0.9608 (MC +/-0.0038), 2185 active days; studentized block bootstrap, blocks of 60 days; both halves positive under both readings (2002-07..2012-12 / 2013-01..2023-12): (i) -10.93 bp / -55.78 bp; (ii) -14.47 bp / -45.52 bp
 - note: pre-registered before any run on the 2002-2023 window; the 2024-2026 confirmation periods were seen and are excluded from the pass
 
+### T-837 · variance-risk-premium-eem-vxeem
+
+**Claim.** Over 2011-03 to 2026-11, VXEEM-implied variance (VXEEM/100)^2 exceeds the realised variance of EEM over the following 21 sessions (annualised) on average, with a mean 21-day VRP ratio 1 - RV/IV^2 above 0.15.
+
+- kind: volatility · origin: web sweep 2026-12-15 (vrpext): Emerging-market equity VRP (VXEEM vs EEM), https://afajof.org/management/viewp.php?n=41580, https://www.cboe.com/insights/posts/white-paper-shows-volatility-risk-premium-facilitated-higher-risk-adjusted-returns-for-put-index
+- statistic: Mean of (VXEEM_t/100)^2 - RV_fwd21 and mean VRP ratio over non-overlapping 21-session windows
+- null: Mean gap <= 0 (block bootstrap)
+- procedure: Entry every 21st session from 2011-03-16; RV from EEM adjusted-close log returns over sessions t+1..t+21, annualised x 252/21; no costs (existence test); robustness: RV from non-overlapping 2-day returns; then a model-priced 5%-OTM put spread at VXEEM as a secondary report only.
+- data: cboe-VXEEM-history (archive), daily-history-EEM (archive) · min n: 180
+- pass: Mean gap > 0 with block-bootstrap p < 0.01 and mean ratio > 0.15, holding in both halves (2011-2018, 2019-2026)
+- controls: Non-overlapping windows; dividend-adjusted returns; counted with T-48..T-67 in the VRP family
+- harness: b15_vrp_eem_vxeem
+- result X-d82083ed: not_supported — VXEEM^2 vs EEM 21-session RV, non-overlapping from 2011-03-16: full gap +0.0102, ratio +0.107, p 0.0004, n 188; 2011-2018 gap +0.0138, ratio +0.228, p 0.0001, n 94; 2019-2026 gap +0.0067, ratio -0.015, p 0.1002, n 94; 2-day RV robustness gap +0.0135 — fails in full, 2019-2026
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ## Inconclusive (57)
 
 ### T-01 · market-prices-beat-the-coin
@@ -7043,7 +7058,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-69cc44c3: inconclusive — RVX^2 minus 21-session realised IWM variance (sessions t+1..t+21, adjclose log returns), every entry day 2010-01-04..2026-09-14 (4194 entries, 357 treated), 17 years: treated mean g +205.2 vs untreated +112.7 vol-pt^2 (all days +120.5, the T-65 baseline); mean d_y +90.4 (bootstrap-t 95% CI [-6.3, +289.3]), 11 of 17 years positive, one-sided p 0.0375 (MC +/-0.0037) (p_less 0.9630 (MC +/-0.0037)); halves +35.8 / +138.9; opex-matched +138.2 (9 of 17 years positive; leave-one-year-out +2.3 (without 2020) to +165.5 (without 2016); the criterion is the registered point mean > 0); 42-day block alternative p 0.0494 (MC +/-0.0013) on the pre-run pooled reading (decisive), year-weighted reading (mean = mean d_y +90.4, reported only) p 0.0516 (MC +/-0.0016), decided >= 0.05; leave-one-year-out mean d_y +37.7 (without 2020) to +116.7 (without 2016); 2016 d -330.3, 2020 d +933.9. Recon dates = FTSE Russell's published calendar (identical to the fourth Friday in 2010-2026: True); RVX closes at 16:15 ET, 15 minutes after IWM, a small look-ahead only if read as a tradable entry IV; a statistic, not a trade (no costs); 5 IWM sessions without an RVX print are not entries — implemented criteria pass; not implemented: one-sided 95% lower bound of mean d_y > 0 (studentized bootstrap over 17 years: mean +90.4 vol-pt^2, bootstrap-t one-sided lower bound +7.2, p 0.0375 (MC +/-0.0037)) with the circular 42-day block bootstrap of the daily treated-minus-untreated contrast agreeing (pooled difference +92.6 vol-pt^2, p 0.0494 (MC +/-0.0013); rule 11: both must pass) (undecided: the rule-11/12 readings disagree or a Monte-Carlo band of p still straddles 0.05 at the escalation cap, so the criterion is computed but not decided)
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (48)
+## Untested (47)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -7615,19 +7630,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: cboe-VXTLT-history, daily-history-TLT, options-chain-TLT-2026-10-14/15 (for k), cboe-PTLT-history (archive, keyless) · min n: 240
 - pass: Call-side mean > 0 with 6-month block-bootstrap one-sided p < 0.05 AND call mean >= 0.5 x put mean, on 2004-2026 and on 2015-2026 separately, at the fixed k (the k = 1 run cannot pass on its own)
 - controls: Label MODEL-PRICED proxy; k fixed before any P&L is computed; one trial added to the VRP family DSR count with T-48..T-67, T-244, T-512; 2022 reported separately
-- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-837 · variance-risk-premium-eem-vxeem
-
-**Claim.** Over 2011-03 to 2026-11, VXEEM-implied variance (VXEEM/100)^2 exceeds the realised variance of EEM over the following 21 sessions (annualised) on average, with a mean 21-day VRP ratio 1 - RV/IV^2 above 0.15.
-
-- kind: volatility · origin: web sweep 2026-12-15 (vrpext): Emerging-market equity VRP (VXEEM vs EEM), https://afajof.org/management/viewp.php?n=41580, https://www.cboe.com/insights/posts/white-paper-shows-volatility-risk-premium-facilitated-higher-risk-adjusted-returns-for-put-index
-- statistic: Mean of (VXEEM_t/100)^2 - RV_fwd21 and mean VRP ratio over non-overlapping 21-session windows
-- null: Mean gap <= 0 (block bootstrap)
-- procedure: Entry every 21st session from 2011-03-16; RV from EEM adjusted-close log returns over sessions t+1..t+21, annualised x 252/21; no costs (existence test); robustness: RV from non-overlapping 2-day returns; then a model-priced 5%-OTM put spread at VXEEM as a secondary report only.
-- data: cboe-VXEEM-history (archive), daily-history-EEM (archive) · min n: 180
-- pass: Mean gap > 0 with block-bootstrap p < 0.01 and mean ratio > 0.15, holding in both halves (2011-2018, 2019-2026)
-- controls: Non-overlapping windows; dividend-adjusted returns; counted with T-48..T-67 in the VRP family
 - note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-839 · sector-etf-vrp-below-spy-dolthub

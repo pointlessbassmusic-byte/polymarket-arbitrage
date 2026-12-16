@@ -35603,11 +35603,15 @@
     "pass": "Mean gap > 0 with block-bootstrap p < 0.01 and mean ratio > 0.15, holding in both halves (2011-2018, 2019-2026)",
     "controls": "Non-overlapping windows; dividend-adjusted returns; counted with T-48..T-67 in the VRP family"
    },
-   "experiments": [],
+   "experiments": [
+    "b15_vrp_eem_vxeem"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-d82083ed"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "vrpext",
