@@ -502,6 +502,25 @@
    "decision": "quarter-end minus other < 0, one-sided p < 0.10 at 36 month-ends or 2029-12-31; no orders",
    "source": "child Guide intake 2026-12-16",
    "as_of": "2026-12-16"
+  },
+  {
+   "id": "T-860",
+   "owner": "Mandel (from Guide)",
+   "strategy": "GLD+SLV close-to-next-open, net 2 bp a side",
+   "venue": "none (record only, public prices)",
+   "mode": "forward",
+   "capital_usd": null,
+   "started": "2026-12-17",
+   "unit": "sessions",
+   "n_now": 0,
+   "n_target": 750,
+   "read_date": "2029-12-31",
+   "pnl_usd": null,
+   "status": "registered 2026-12-16",
+   "next_step": "score from archived daily bars",
+   "decision": "net mean > 0, one-sided p < 0.10 at 750 sessions or 2029-12-31; no orders",
+   "source": "child Guide intake 2026-12-16",
+   "as_of": "2026-12-16"
   }
  ]
 }

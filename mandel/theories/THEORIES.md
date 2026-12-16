@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `b251c19414277481`). 793 theories. supported 61, not_supported 335, inconclusive 57, untested 49, blocked 269, parked 22.
+Rendered from `registry.json` (hash `6354fcf4f2ea51fd`). 794 theories. supported 61, not_supported 335, inconclusive 57, untested 49, blocked 270, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7727,7 +7727,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Series list frozen before reading prices; outcomes clustered by event; report 30-90 and > 90 day buckets; compare with Le's 2025 slope as the pre-period.
 - note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (269)
+## Blocked (270)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -11475,6 +11475,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Forward only; the in-sample evidence is cross-asset over the same years, so it counts as one discovery; Guide's family disclosed.
 - blocked on: forward data: sessions after 2026-12-16
 - note: Mandel reproduction 2026-12-16: last session of month, quarter-end minus other: IEF -13.1bp t -2.83, TLT -29.7 t -2.92, AGG -4.9 t -1.62, MBB -7.0 t -2.31. Same years for every fund, so the TLT/AGG/MBB 'out of sample' is cross-asset, not out of time. If it holds, the supported Treasury month-end extension rule would skip quarter ends; nothing changes in that rule until this forward verdict.
+
+### T-860 · precious-metals-overnight-forward
+
+**Claim.** After 2026-12-16, an equal-weight GLD+SLV position held from the official close to the next official open earns a positive mean return per session net of 2 bp a side.
+
+- kind: underlying-strategy · origin: child Guide 2026-12-16, ideas program 2 (experimental/ideas2/SUMMARY.md on claude/experimental-predictive-guide)
+- statistic: Mean nightly net log return of the equal-weight GLD+SLV close-to-next-open position (open adjusted by the next session's adjclose/close ratio), Newey-West t
+- null: mean net return <= 0
+- procedure: Every session after 2026-12-16: buy both at the close, sell at the next open, 2 bp a side per leg; forward only.
+- data: daily-history-GLD, daily-history-SLV (Yahoo OHLC and adjclose, refetched) · min n: 750
+- pass: At 750 forward sessions (about three years) or 2029-12-31: net mean > 0 with one-sided p < 0.10. Power is low by design: the in-sample per-session Sharpe (~0.05) needs about 1,100 sessions for t 1.65.
+- controls: Forward only; Guide's two programs (99 tests, BH q 0.10) disclosed as the discovery family; TLT, USO and EFA reported as placebos (nothing in-sample).
+- blocked on: forward data: sessions after 2026-12-16
+- note: Mandel reproduction 2026-12-16, gross close-to-next-open log return: GLD +3.93bp t 3.53 (n 5551; pre-2016 t 1.71, 2016+ t 3.33); SLV +5.43bp t 2.48 (pre-2016 t 1.05, 2016+ t 2.40); TLT +0.23bp t 0.29. Guide: net of 2bp GLD t 2.19, SLV t 2.32. Not a duplicate: no prior overnight theory on metals (T-549 equity, T-761 IBIT).
 
 ## Parked (22)
 
