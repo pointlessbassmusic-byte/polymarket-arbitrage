@@ -184,3 +184,11 @@ Program 2, batch 8 (variations of Mandel's supported theories):
 | IBS < 0.2 reversal on sector SPDRs (T-332 variation) | +9.6 bp next day, t +3.23; mostly SPY's own signal; sector-only t +1.97; 2013 on t +1.76 | PARK (overlaps T-332) |
 | OVX/VIX and VXTLT/VIX ratio reversion (T-514 variations) | t -5.42 and -4.69, both halves hold | PARK: no approved venue; use as a regime feature |
 | IBS reversal on TLT and GLD | t +1.21, +0.34 | REJECT: equity-only effect |
+
+Program 2, batch 9 (variations of Mandel's theories on new assets):
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| GLD overnight minus intraday (T-549 variation) | +4.3 bp a day, t +2.89; 2016 on t +3.10; overnight-only hold +2.4 bp a day net of 2 bp, t +2.19 | FORWARD (paper): GLD close to next open |
+| Sector SPDRs overnight minus intraday | t +2.88 overall, but 2013 on t +0.86 | PARK (faded) |
+| Halloween, pre-holiday on sectors; EFA vs AGG rebalancing | t +1.68, +1.85, -1.88 | REJECT (right direction, below the bar) |

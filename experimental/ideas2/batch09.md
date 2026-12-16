@@ -18,3 +18,12 @@ SECTORS = XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY.
     months, 2004-2026, Welch t. Own bar t <= -2.
 9.5 (variation of T-549) Overnight minus intraday on GLD, 2005-2026, t. Own bar t >= 2.
 Before recording, the scorer asserts every group is non-empty and every p is finite.
+
+## After scoring (the registration above is unchanged)
+9.1 PASS: sector SPDRs earn 4.0 bp more overnight than intraday (t +2.88). Check (batch09_robustness.json, description
+only): 2000-2012 t +2.97 but 2013-2026 +1.4 bp, t +0.86: faded. Verdict PARK.
+9.5 PASS: GLD earns 4.3 bp more overnight than intraday (t +2.89). Check: 2005-2015 t +1.21, 2016-2026 +5.9 bp, t +3.10
+(stronger recently); holding only overnight nets +2.4 bp a day after a 2 bp round trip (t +2.19). Gold trades through
+Asian and European hours while the ETF is shut. Verdict FORWARD (paper): buy GLD at the close, sell at the next open.
+9.2 Halloween on sectors +0.78% a month, t +1.68; 9.3 pre-holiday on sectors +10.6 bp, t +1.85; 9.4 EFA vs AGG
+rebalancing -34.5 bp, t -1.88: all three point the registered way but miss the bar.
