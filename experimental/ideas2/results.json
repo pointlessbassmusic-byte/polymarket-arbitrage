@@ -285,10 +285,65 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "6.1",
+   "idea": "basket on press-conference FOMC meetings minus statement-only, 2011-2018",
+   "stat": "difference +7.4 bp, t +0.59, 31 / 33",
+   "p": 0.27913709808196774,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.2",
+   "idea": "basket FOMC-day excess, 2011-2026 minus 1999-2010",
+   "stat": "difference -3.8 bp, t -0.30, 125 / 96",
+   "p": 0.6189486492773837,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.3",
+   "idea": "basket on GDP release days (no FOMC) vs no-event days",
+   "stat": "difference +6.4 bp, t +1.17, 312 / 5786",
+   "p": 0.12045019843583324,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.4",
+   "idea": "RMW on FOMC days (lower)",
+   "stat": "difference -8.3 bp, t -2.73, 262 / 8001",
+   "p": 0.0032055445096844264,
+   "own_pass": true,
+   "batch": 6,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "6.5",
+   "idea": "XLY minus XLP on CPI and payroll days (no FOMC) vs no-event days",
+   "stat": "difference -5.6 bp, t -1.12, 660 / 5786",
+   "p": 0.8675940196017102,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 24,
- "bh_cutoff_rank": 4,
- "joint_n": 74,
- "joint_cutoff_rank": 15
+ "n_tests": 29,
+ "bh_cutoff_rank": 5,
+ "joint_n": 79,
+ "joint_cutoff_rank": 16
 }

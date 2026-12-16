@@ -15,3 +15,13 @@ Basket = T-858's four pairs (equal-weight mean of those available), as in batch 
     1994-2026, Welch t. Own bar t <= -2.
 6.5 The candidate pair's specificity: XLY minus XLP on CPI and payroll release days (no FOMC that day) against days with
     no event, 1999-2026, Welch t. Own bar t >= 2 (a pass would mean 1.1 is not Fed-specific).
+
+## After scoring (the registration above is unchanged)
+6.4 PASS: RMW (quality) loses 8.3 bp on FOMC days (t -2.73). Check (batch06_robustness.json, description only):
+1994-1998 t +0.29, 1999-2015 t -2.49, 2016-2026 t -1.47; without days of 100 bp or more, t -2.69. Same theme and same
+era pattern as BAB (5.3): a post-1999 risk-on, junk-over-quality move on decision days. Not a separate tradeable rule
+(stock-level factor): PARK as support.
+6.1 press-conference meetings vs statement-only t +0.59; 6.2 era 2011-2026 vs 1999-2010 t -0.30: the rotation did not
+grow with press conferences, so the 1999 start is not explained by communication changes after 2011.
+6.3 GDP days t +1.17 and 6.5 XLY-XLP on CPI/payroll days t -1.12: both fail, so the rotation and the candidate pair stay
+Fed-specific.

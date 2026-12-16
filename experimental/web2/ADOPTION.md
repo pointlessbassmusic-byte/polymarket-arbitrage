@@ -169,3 +169,7 @@ Program 2, batch 5 (fresh data): the FOMC rotation is absent in 1994-1998 (tech-
 staples t +0.23, BAB t -0.27, 40 meetings); BAB's FOMC-day loss holds from 1999 (t -2.82 overall). T-858 should be read
 as a post-1999 effect. The breakeven signal (3.4) reversed in its 2003-2005 fresh window (t -1.38): 3.4 moves from
 FORWARD to PARK.
+
+Program 2, batch 6: quality (RMW) loses on FOMC days from 1999 (t -2.73; 1994-98 t +0.29): support for the T-858 theme,
+not a separate rule (PARK). Press-conference meetings and the post-2011 era do not enlarge the rotation; GDP days and
+XLY-XLP on CPI/payroll days show nothing, so XLY-XLP stays a Fed-specific FORWARD candidate.
