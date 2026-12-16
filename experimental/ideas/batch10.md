@@ -15,7 +15,7 @@ and FOMC days, not SPHB minus SPLV or SLV minus GLD. Idea 2.5 is batch 2's regis
      the first market whose ask reaches >= 0.90 on a bar within D-168h..D-1h, bought at the ask plus taker fee. Wide
      book: ask - bid >= 0.05 on that bar, or no bid. Bar: wide fires lose more often, Fisher one-sided p < 0.05. Per
      the amendment, every event whose markets are all downloaded (the download finished: all of them).
-     Note: batch 2 wrote "mid >= 0.90" in one line and fires() in kalshi_cb.py (which 2.5 says it replicates) uses the
-     ask; the ask is used, as in P6.G5.
+     Correction before scoring (07:20 UTC): batch 2's registered trigger is the MID reaching >= 0.90 (bought at the
+     ask). That is what is scored. An ask-based trigger, as in kalshi_cb.fires(), is reported only as description.
 
 All p-values join the program's BH table (q 0.10). Then SUMMARY.md closes the program.
