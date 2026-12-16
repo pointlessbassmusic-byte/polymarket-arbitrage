@@ -106,3 +106,11 @@ failed (X-ef7cb82d, X-54b93ca1). Verdict changed from FORWARD to PARK, no paper 
 All five rejected: pre-FOMC dollar on Kalshi EUR/USD buckets (-48.5% a dollar), month-end 10Y on Kalshi buckets
 (-50.4%), quarter-start bond rebound, gold at quarter end, dollar into quarter end. 5.4c stays FORWARD on FX data, but
 Kalshi's daily EUR/USD buckets are not a workable way to trade it.
+
+## Fifty-idea program, batch 8
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| EFA minus SPY on FOMC decision days (the dollar channel of 5.4c in stocks) | +11.9 bp a meeting, t +2.74; both halves positive, holds without big days | FORWARD (paper), shares its thesis with 5.4c |
+| Inverted Kalshi bucket bets on fresh days (sell off-centre EUR/USD and 10Y buckets) | -2.9% and -5.2% a dollar | REJECT: both sides of these buckets lose to the spread |
+| Dollar after FOMC; dollar into CPI and payrolls | t -0.30, t +0.74 | REJECT |

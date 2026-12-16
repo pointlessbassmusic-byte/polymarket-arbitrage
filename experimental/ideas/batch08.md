@@ -30,3 +30,13 @@ equities after surprises, not the dollar. No theory on the dollar around CPI or 
 
 X6 (gold vs silver) and a fresh-day test of 6.2's reverse (S&P tails cheap on high-volatility days) wait for batch 9.
 All p-values join the program's BH table (q 0.10).
+
+## After scoring (the registration above is unchanged)
+8.1 and 8.2 fail: on fresh days, selling off-centre EUR/USD buckets returned -2.9% a dollar (4 losses in 30) and
+10Y buckets -5.2% (2 in 16). The inverted bets lose too, so the original losses were the spread, not a mispricing in
+the other direction. 8.4 (dollar reverses after the statement) and 8.5 (dollar into CPI and payrolls) show nothing.
+8.3 PASS: EFA beats SPY by 11.9 bp on FOMC decision days (t +2.74, 197 meetings). Check (batch08_robustness.json,
+description only): 2002-2013 t +1.57, 2014-2026 t +2.41; without the 21 days of a 100 bp or larger gap, +8.0 bp
+(t +2.37); median +10.7 bp, positive on 58% of meetings. It shares its thesis with 5.4c (the dollar weakens around FOMC),
+so the two are not independent evidence. Verdict for intake: FORWARD (paper): long EFA, short SPY, close to close on the
+decision day; both are Alpaca-tradeable ETFs.

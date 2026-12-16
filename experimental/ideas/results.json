@@ -781,8 +781,58 @@
    "batch": 7,
    "bh_survives": false,
    "recommend": false
+  },
+  {
+   "id": "8.1",
+   "idea": "inverse of 7.1 on fresh days: sell off-centre EUR/USD buckets (NO, book gate)",
+   "stat": "return -2.86% per $, t -0.47, 30 buys / 12 days, 4 losses; Jeffreys upper loss 0.259 vs breakeven 0.111",
+   "p": 0.682185434307985,
+   "own_pass": false,
+   "batch": 8,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "8.2",
+   "idea": "inverse of 7.2 on fresh weeks: sell off-centre 10Y buckets (NO, book gate)",
+   "stat": "return -5.18% per $, t -0.63, 16 buys / 7 days, 2 losses; Jeffreys upper loss 0.305 vs breakeven 0.071",
+   "p": 0.7371078634325019,
+   "own_pass": false,
+   "batch": 8,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "8.3",
+   "idea": "EFA minus SPY on FOMC decision days (dollar channel)",
+   "stat": "FOMC - other +11.9 bp, t +2.74, 197 meetings",
+   "p": 0.0030436657580219097,
+   "own_pass": true,
+   "batch": 8,
+   "bh_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "8.4",
+   "idea": "dollar after the FOMC statement (noon to next noon): reversal",
+   "stat": "post-FOMC - other -1.7 bp, t -0.30, 223 meetings",
+   "p": 0.38323887525887324,
+   "own_pass": false,
+   "batch": 8,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "8.5",
+   "idea": "dollar weaker into CPI and payroll releases (noon to noon)",
+   "stat": "release - quiet +1.6 bp, t +0.74, 692 releases",
+   "p": 0.22943857916791055,
+   "own_pass": false,
+   "batch": 8,
+   "bh_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 35,
- "bh_cutoff_rank": 7
+ "n_tests": 40,
+ "bh_cutoff_rank": 8
 }
