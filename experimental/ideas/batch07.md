@@ -26,3 +26,10 @@ sample with no losses is degenerate; then the verdict uses the Jeffreys 95% uppe
     Welch t. Own bar t <= -2 (dollar stronger at quarter end).
 
 All p-values join the program's BH table (q 0.10). Passes get a description-only check before any intake verdict.
+
+## After scoring (the registration above is unchanged)
+All five fail. 7.1: buying the two EUR/USD buckets above the noon rate the afternoon before FOMC lost 48.5% a dollar
+(3 of 31 buys won; 22 of 53 planned buys had no ask under 0.97 at entry). 5.4c's dollar drift does not show up in
+Kalshi's thin daily books, where bucket bets carry a large spread. 7.2: month-end 10Y buckets below lost 50.4% (2 of
+33 won). 7.3 (quarter-start bond rebound), 7.4 (gold at quarter end) and 7.5 (dollar into quarter end) show nothing;
+the quarter-end effect in 4.1 is specific to bonds' last session. 35 p-values; BH keeps the same 7.

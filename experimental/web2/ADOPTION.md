@@ -101,3 +101,8 @@ failed (X-ef7cb82d, X-54b93ca1). Verdict changed from FORWARD to PARK, no paper 
 |---|---|---|
 | Fed level ladder (KXFED) near-certain side 48 h before, with the book gate | 6 fires, 0 losses, +7.1% a dollar; loss-rate bound 0.27 against breakeven 0.075, so too few fires to tell | FORWARD (record forward), not ADOPT |
 | S&P daily buckets: VIX1D model against the Kalshi book; NO on S&P tail buckets | the model loses to the book (t +0.45); tail NO lost 13.9% a dollar | REJECT both |
+
+## Fifty-idea program, batch 7
+All five rejected: pre-FOMC dollar on Kalshi EUR/USD buckets (-48.5% a dollar), month-end 10Y on Kalshi buckets
+(-50.4%), quarter-start bond rebound, gold at quarter end, dollar into quarter end. 5.4c stays FORWARD on FX data, but
+Kalshi's daily EUR/USD buckets are not a workable way to trade it.

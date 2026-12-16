@@ -35,3 +35,4 @@ Q1 -> batch 4 (4.1).
 ## Found in batch 5
 X7. Pre-FOMC dollar weakness (5.4c) on Kalshi's daily EUR/USD markets: buy the "EUR/USD above strike" side nearest the
     money at the day-before close of each FOMC decision; score against the book with taker fees, small keyless sample.
+X7 -> batch 7 (7.1), X4 -> batch 7 (7.2). X2 dropped (too little power). X6 still open.
