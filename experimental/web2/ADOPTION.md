@@ -134,3 +134,10 @@ Kalshi's daily EUR/USD buckets are not a workable way to trade it.
 Note (2026-12-16, Mandel's discovery sweep): a futures-implied central-bank probability is a two-outcome mean and says
 nothing about non-modal buckets; designs that price non-modal buckets on it are rejected at intake. Checked: no test
 in this program used such a reference (all Kalshi central-bank tests scored against Kalshi's own book).
+
+## Intake outcome (Mandel, 2026-12-16)
+Mandel reproduced the FOMC pairs and the quarter-end bond effect on its own archive. Registered forward only:
+T-858 (equal-weight basket of EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU on FOMC decision days; read at 24 decision days or
+2029-12-31) and T-859 (quarter-end skip of the bond month-end rule; read at 36 month-ends). Not registered: 5.4c (fresh
+checks failed). P6.G5 and 6.3: reported column in Shannon's record. Parked: 4.2, 4.3, 5.1. Note from the reproduction:
+EFA-SPY was t 0.99 before 2016, so that pair carries less weight than the other three.
