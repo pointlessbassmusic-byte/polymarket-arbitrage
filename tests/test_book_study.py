@@ -50,3 +50,36 @@ def test_verdicts_after_thirty_days():
     assert B.passes(fake(31, 5.0, (1, 1), (2, 2)))[0] == "alive"
     assert B.passes(fake(31, 1.0, (-1, -2), (-1, -1)))[0] == "killed"
     assert B.passes(fake(31, 5.0, (-1, -2), (3, 3)))[0] == "inconclusive"
+
+
+def test_ols1_matches_the_general_newey_west_ols():
+    import random
+    from array import array
+    from cryptobot.crossasset_study import ols
+    rng = random.Random(7)
+    x, y, ex, ey = [], [], 0.0, 0.0
+    for _ in range(600):
+        ex = 0.6 * ex + rng.gauss(0, 1)
+        ey = 0.5 * ey + rng.gauss(0, 1)
+        x.append(ex)
+        y.append(0.3 * ex + ey)
+    ref = ols(y, [[v] for v in x], nw_lags=20)
+    got = B.ols1(array("d", y), array("d", x), nw_lags=20)
+    for k in ("beta", "t"):
+        for a, b in zip(ref[k], got[k]):
+            assert abs(a - b) < 1e-9 * max(1.0, abs(a)), (k, ref[k], got[k])
+    assert abs(ref["r2"] - got["r2"]) < 1e-12
+
+
+def test_tickers_reads_one_at_a_time_and_keeps_only_used_fields(tmp_path):
+    import json
+    for tk in ("KXAPERP", "KXBPERP"):
+        d = tmp_path / "books" / tk
+        d.mkdir(parents=True)
+        rows = [{"ts": 1.79e9 + 15 * i, "mid": 1.0 + i * 1e-6, "imb_10": 0.1, "imb_25": 0.2, "imb_50": 0.3,
+                 "levels": [25, 25], "bid_size": 9.0} for i in range(B.MIN_ROWS)]
+        (d / "2026-10-13.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    it = B.tickers(tmp_path)
+    tk, rows = next(it)
+    assert tk == "KXAPERP" and set(rows[0]) == set(B.KEEP) and len(rows) == B.MIN_ROWS
+    assert [t for t, _ in it] == ["KXBPERP"]

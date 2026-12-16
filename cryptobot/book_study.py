@@ -18,14 +18,15 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import json
 import math
 import statistics
+import sys
+from array import array
 from collections import defaultdict
+from operator import mul
 from pathlib import Path
-from typing import Optional
-
-from .crossasset_study import ols
-from .data.nasdaq import read_jsonl
+from typing import Iterable, Optional
 
 BANDS = (25, 10, 50)
 HORIZONS_MIN = (5, 1, 2)
@@ -35,17 +36,79 @@ NW_LAGS = 20
 MIN_ROWS = 2000
 
 
-def load(state_dir: Path) -> dict[str, list[dict]]:
+KEEP = ("ts", "mid") + tuple(f"imb_{b}" for b in BANDS)
+
+
+def _rows(d: Path) -> list[dict]:
+    """One ticker's rows, only the fields the study uses: a full row
+    carries depth and sizes, and 1.6 million of them (37 days, 8 tickers)
+    did not fit beside the running desk on a 4 GB server."""
+    rows = []
+    for p in sorted(d.glob("*.jsonl")):
+        with p.open(errors="replace") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if r.get("mid") and r.get("imb_25") is not None:
+                    rows.append({k: r.get(k) if r.get(k) is not None else 0.0 for k in KEEP})
+    rows.sort(key=lambda r: r["ts"])
+    return rows
+
+
+def tickers(state_dir: Path) -> Iterable[tuple[str, list[dict]]]:
+    """(ticker, rows) one at a time, so only one ticker is in memory."""
     root = Path(state_dir) / "books"
-    out = {}
     if not root.exists():
-        return out
+        return
     for d in sorted(p for p in root.iterdir() if p.is_dir()):
-        rows = [r for p in sorted(d.glob("*.jsonl")) for r in read_jsonl(p) if r.get("mid") and r.get("imb_25") is not None]
-        rows.sort(key=lambda r: r["ts"])
+        rows = _rows(d)
         if len(rows) >= MIN_ROWS:
-            out[d.name] = rows
-    return out
+            yield d.name, rows
+
+
+def load(state_dir: Path) -> dict[str, list[dict]]:
+    return dict(tickers(state_dir))
+
+
+def ols1(y, x, nw_lags: int = NW_LAGS) -> dict:
+    """OLS of y on an intercept and one regressor with Newey-West
+    (Bartlett) t: the same numbers as crossasset_study.ols for one
+    regressor, with the lag sums done in C (map/mul) on arrays."""
+    n = len(y)
+    sx, sy = math.fsum(x), math.fsum(y)
+    sxx, sxy = math.fsum(map(mul, x, x)), math.fsum(map(mul, x, y))
+    det = n * sxx - sx * sx
+    if n < 3 or det <= 0:
+        return {"beta": [0.0, 0.0], "t": [0.0, 0.0], "n": n, "r2": 0.0}
+    b1 = (n * sxy - sx * sy) / det
+    b0 = (sy - b1 * sx) / n
+    e = array("d", (yy - b0 - b1 * xx for yy, xx in zip(y, x)))
+    ex = array("d", map(mul, e, x))
+    s00 = s01 = s10 = s11 = 0.0
+    for lag in range(nw_lags + 1):
+        w = 1.0 - lag / (nw_lags + 1.0)
+        a = math.fsum(map(mul, e[lag:], e[:n - lag]))
+        b = math.fsum(map(mul, e[lag:], ex[:n - lag]))     # e_t e_{t-l} x_{t-l}
+        c = math.fsum(map(mul, ex[lag:], e[:n - lag]))     # e_t e_{t-l} x_t
+        d = math.fsum(map(mul, ex[lag:], ex[:n - lag]))
+        if lag:
+            s00 += 2 * w * a
+            s01 += w * (b + c)
+            s10 += w * (c + b)
+            s11 += 2 * w * d
+        else:
+            s00, s01, s10, s11 = a, b, c, d
+    i00, i01, i11 = sxx / det, -sx / det, n / det
+    # cov = inv S inv; only the slope's variance and the intercept's are needed
+    v11 = (i01 * (s00 * i01 + s01 * i11) + i11 * (s10 * i01 + s11 * i11))
+    v00 = (i00 * (s00 * i00 + s01 * i01) + i01 * (s10 * i00 + s11 * i01))
+    se0, se1 = math.sqrt(max(v00, 0.0)), math.sqrt(max(v11, 0.0))
+    ybar = sy / n
+    sst = math.fsum((v - ybar) ** 2 for v in y)
+    return {"beta": [b0, b1], "t": [b0 / se0 if se0 > 0 else 0.0, b1 / se1 if se1 > 0 else 0.0], "n": n,
+            "r2": 1.0 - math.fsum(map(mul, e, e)) / sst if sst > 0 else 0.0}
 
 
 def forward_changes(rows: list[dict], minutes: int) -> list[Optional[float]]:
@@ -62,11 +125,12 @@ def forward_changes(rows: list[dict], minutes: int) -> list[Optional[float]]:
 
 def regression(rows: list[dict], band: int, minutes: int) -> dict:
     fwd = forward_changes(rows, minutes)
-    pairs = [(r[f"imb_{band}"], f) for r, f in zip(rows, fwd) if f is not None]
-    if len(pairs) < 100:
-        return {"n": len(pairs)}
-    res = ols([f * 1e4 for _, f in pairs], [[x] for x, _ in pairs], nw_lags=NW_LAGS)
-    return {"n": len(pairs), "beta_bp": res["beta"][1], "t": res["t"][1], "r2": res.get("r2")}
+    xs = array("d", (r[f"imb_{band}"] for r, f in zip(rows, fwd) if f is not None))
+    ys = array("d", (f * 1e4 for f in fwd if f is not None))
+    if len(xs) < 100:
+        return {"n": len(xs)}
+    res = ols1(ys, xs, nw_lags=NW_LAGS)
+    return {"n": len(xs), "beta_bp": res["beta"][1], "t": res["t"][1], "r2": res.get("r2")}
 
 
 def rule_trades(rows: list[dict], band: int, hold_min: int, cuts: tuple[float, float], cost_bp: float) -> list[dict]:
@@ -107,11 +171,14 @@ def summarize(trades: list[dict]) -> dict:
             "first_half_bp": statistics.fmean(a) if a else None, "second_half_bp": statistics.fmean(b) if b else None}
 
 
-def run(data: dict[str, list[dict]]) -> dict:
+def run(data, progress: bool = False) -> dict:
+    """`data`: a {ticker: rows} dict or an iterable of (ticker, rows)."""
     out = {"tickers": {}, "days": 0, "trials": len(BANDS) * len(HORIZONS_MIN) * len(HOLDS_MIN)}
     pooled_trades: dict[tuple, list[dict]] = defaultdict(list)
-    pooled_pairs: dict[tuple, list] = defaultdict(list)
-    for tk, rows in data.items():
+    pooled_pairs: dict[tuple, tuple[array, array]] = defaultdict(lambda: (array("d"), array("d")))
+    for tk, rows in (data.items() if hasattr(data, "items") else data):
+        if progress:
+            print(f"  {tk}: {len(rows)} rows", file=sys.stderr, flush=True)
         # Days WITH rows, not the span: the desk's server was down about
         # 2026-11-17 to 2026-12-10, and the 30 days registered are days of
         # snapshots (clarified 2026-12-10, before the read). Returns never
@@ -125,7 +192,9 @@ def run(data: dict[str, list[dict]]) -> dict:
             for minutes in HORIZONS_MIN:
                 t["regress"][f"imb{band}->{minutes}m"] = regression(rows, band, minutes)
                 fwd = forward_changes(rows, minutes)
-                pooled_pairs[(band, minutes)].extend((r[f"imb_{band}"], f) for r, f in zip(rows, fwd) if f is not None)
+                px, py = pooled_pairs[(band, minutes)]
+                px.extend(r[f"imb_{band}"] for r, f in zip(rows, fwd) if f is not None)
+                py.extend(f * 1e4 for f in fwd if f is not None)
             cuts = tercile_cuts([r[f"imb_{band}"] for r in half_rows])
             for hold in HOLDS_MIN:
                 for label, cost in (("taker", TAKER_BP), ("maker", MAKER_BP)):
@@ -134,10 +203,10 @@ def run(data: dict[str, list[dict]]) -> dict:
                     pooled_trades[(band, hold, label)].extend(tr)
         out["tickers"][tk] = t
     out["pooled"] = {}
-    for (band, minutes), pairs in pooled_pairs.items():
-        if len(pairs) >= 100:
-            res = ols([f * 1e4 for _, f in pairs], [[x] for x, _ in pairs], nw_lags=NW_LAGS)
-            out["pooled"][f"imb{band}->{minutes}m"] = {"n": len(pairs), "beta_bp": res["beta"][1], "t": res["t"][1]}
+    for (band, minutes), (px, py) in pooled_pairs.items():
+        if len(px) >= 100:
+            res = ols1(py, px, nw_lags=NW_LAGS)
+            out["pooled"][f"imb{band}->{minutes}m"] = {"n": len(px), "beta_bp": res["beta"][1], "t": res["t"][1]}
     out["pooled_rules"] = {f"imb{b} hold{h}m {l}": summarize(sorted(tr, key=lambda x: x["ts"])) for (b, h, l), tr in pooled_trades.items()}
     out["verdict"] = passes(out)
     return out
@@ -187,11 +256,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--state", type=Path, default=Path("state"))
     a = ap.parse_args(argv)
-    data = load(a.state)
-    if not data:
+    print("reading the order books one ticker at a time (a few minutes) ...", file=sys.stderr, flush=True)
+    res = run(tickers(a.state), progress=True)
+    if not res["tickers"]:
         print(f"no ticker has {MIN_ROWS} order-book rows yet")
         return 1
-    print(render(run(data)))
+    print(render(res))
     return 0
 
 
