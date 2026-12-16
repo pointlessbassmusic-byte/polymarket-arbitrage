@@ -29,3 +29,14 @@ def test_block_bootstrap_p_is_small_for_a_clear_positive_mean_and_large_for_zero
     rng = np.random.default_rng(1)
     assert _boot_p_greater(rng.normal(1.0, 1.0, 200), 6, 2000) < 0.01
     assert _boot_p_greater(rng.normal(0.0, 1.0, 200) - 0.5, 6, 2000) > 0.5
+
+
+def test_sizing_compare_constant_arm_and_caps():
+    from mandel.experiments.batch15_discovery import sizing_compare
+    x = np.array([0.05] * 30 + [-1.0] + [0.05] * 30)
+    vix = np.array([10.0] * 61)                      # 20/10 = 2, capped at 1.5 (scaled) and 1.0 (scale-down-only)
+    exits = [f"{2000 + k // 12}-{1 + k % 12:02d}-20" for k in range(61)]
+    r = sizing_compare(x, vix, exits, years=61 / 12, draws=50)
+    assert abs(r["scaled"]["max_f"] - 0.03) < 1e-12 and abs(r["scale_down_only"]["max_f"] - 0.02) < 1e-12
+    assert abs(r["constant"]["max_dd"] - 0.02) < 1e-9 and abs(r["scaled"]["max_dd"] - 0.03) < 1e-9
+    assert r["scale_down_only"]["ratio"] == r["constant"]["ratio"]

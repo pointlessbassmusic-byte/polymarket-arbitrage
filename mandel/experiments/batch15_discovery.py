@@ -134,3 +134,123 @@ def b15_vrp_eem_vxeem(archive):
 
 HARNESSES = {"b15_vrp_eem_vxeem": b15_vrp_eem_vxeem}
 THEORY_MAP = {"T-837": "b15_vrp_eem_vxeem"}
+
+
+# ---------------------------------------------------------------------------------------------------------- T-844 --
+#  * T-844  VIX-scaled max-loss budget on model-priced monthly ^GSPC 5%/10%-OTM put spreads, 1990-2026 (the T-131
+#           engine: puts priced at flat VIX IV, standard monthly expiry calendar, collateral idle in both arms). Each cycle
+#           risks f of equity at max loss: constant f = 2%, scaled f = 2% x min(20/VIX, 1.5) at the entry close;
+#           scale-down-only min(20/VIX, 1.0) reported, not gated. Equity compounds per cycle. Statistic: CAGR / max
+#           drawdown, scaled vs constant. Pass: scaled ratio >= 1.2 x constant ratio with a paired block bootstrap
+#           (6-cycle blocks) p < 0.10, where p = share of draws with scaled < 1.2 x constant, AND the worst calendar year
+#           no worse than the constant budget's. min_n 400 cycles. No costs in either arm (identical). MODEL-PRICED.
+
+BUNDLES_844 = ("daily-history--GSPC", "cboe-VIX-history", "fred-DTB3")
+F0, CAP_UP, CAP_DOWN, BAR = 0.02, 1.5, 1.0, 1.2
+MIN_N_844 = 400
+
+
+def _days_closes(archive, name: str):
+    rows = {}
+    for r in archive.load(name):
+        v = r.get("value") or {}
+        c = v.get("close")
+        if c is not None and c > 0:
+            rows[r["observed_at"][:10]] = float(c)
+    days = sorted(rows)
+    return days, np.array([rows[d] for d in days])
+
+
+def _by_day(archive, name: str, field: str) -> dict:
+    out = {}
+    for r in archive.load(name):
+        v = r.get("value") or {}
+        if v.get(field) is not None and v.get("day"):
+            out[str(v["day"])[:10]] = float(v[field])
+    return out
+
+
+def _path(x: np.ndarray, f: np.ndarray) -> np.ndarray:
+    return np.cumprod(1.0 + f * x)
+
+
+def _cagr_dd(eq: np.ndarray, years: float) -> tuple[float, float, float]:
+    e = np.r_[1.0, eq]
+    cagr = e[-1] ** (1 / years) - 1 if e[-1] > 0 else -1.0
+    dd = float(np.max(1 - e / np.maximum.accumulate(e)))
+    return float(cagr), dd, (cagr / dd if dd > 0 else float("inf"))
+
+
+def _worst_year(x: np.ndarray, f: np.ndarray, exits: list) -> tuple[str, float]:
+    yr = {}
+    for xi, fi, d in zip(x, f, exits):
+        yr[d[:4]] = yr.get(d[:4], 1.0) * (1 + fi * xi)
+    y = min(yr, key=yr.get)
+    return y, yr[y] - 1
+
+
+def sizing_compare(x: np.ndarray, vix: np.ndarray, exits: list, years: float, draws: int = 5000, block: int = 6, seed: int = 0) -> dict:
+    fc = np.full(len(x), F0)
+    fs = F0 * np.minimum(20.0 / vix, CAP_UP)
+    fd = F0 * np.minimum(20.0 / vix, CAP_DOWN)
+    res = {}
+    for k, f in (("constant", fc), ("scaled", fs), ("scale_down_only", fd)):
+        c, dd, ratio = _cagr_dd(_path(x, f), years)
+        wy, wr = _worst_year(x, f, exits)
+        res[k] = {"cagr": c, "max_dd": dd, "ratio": ratio, "worst_year": wy, "worst_year_return": wr, "max_f": float(f.max()),
+                  "gap_stress_20pct_worst": -float(f.max())}       # a -20% one-day gap puts both legs in the money: the full budget
+    rng = np.random.default_rng(seed)
+    n = len(x); nb = math.ceil(n / block); below = 0; rel = []
+    for _ in range(draws):
+        idx = ((rng.integers(0, n, nb)[:, None] + np.arange(block)[None, :]) % n).ravel()[:n]
+        rc = _cagr_dd(_path(x[idx], fc[idx]), years)[2]
+        rs = _cagr_dd(_path(x[idx], fs[idx]), years)[2]
+        below += rs < BAR * rc
+        rel.append(rs / rc if rc not in (0, float("inf")) else np.nan)
+    res["p_scaled_below_bar"] = float((below + 1) / (draws + 1))
+    res["relative_ratio"] = res["scaled"]["ratio"] / res["constant"]["ratio"]
+    res["relative_ratio_boot_5_50_95"] = [float(np.nanpercentile(rel, q)) for q in (5, 50, 95)]
+    return res
+
+
+def b15_vix_scaled_sizing(archive):
+    """T-844: VIX-scaled max-loss budget vs a constant 2% budget on model-priced monthly ^GSPC put spreads."""
+    from mandel.experiments.structures import Q, metric, monthly_cycles, run_structure
+    missing = []
+    for b in BUNDLES_844:
+        try:
+            archive.get(b)
+        except KeyError:
+            missing.append(b)
+    if missing:
+        return _out({"missing": missing}, 0, "inconclusive", f"not archived: {', '.join(missing)} (rule 9)")
+    days, closes = _days_closes(archive, "daily-history--GSPC")
+    vix = _by_day(archive, "cboe-VIX-history", "close")
+    rates = _by_day(archive, "fred-DTB3", "value")
+    legs = [("put", "short", 1, 0.95), ("put", "long", 1, 0.90)]
+    res = run_structure(days, closes, vix, rates, legs, 30, 21, ("flat", 1.0), None, start="1990-01-01", q=Q,
+                        schedule=monthly_cycles(days))
+    x = metric(res, "per_max_loss")
+    n = len(x)
+    if n < MIN_N_844:
+        return _out({"n": n}, n, "inconclusive", f"{n} cycles < min_n {MIN_N_844}")
+    years = (np.datetime64(res["exit"][-1]) - np.datetime64(res["day"][0])).astype(int) / 365.25
+    cmp_ = sizing_compare(x, np.asarray(res["vix"], float), list(res["exit"]), float(years))
+    C, S = cmp_["constant"], cmp_["scaled"]
+    ok_ratio = cmp_["relative_ratio"] >= BAR and cmp_["p_scaled_below_bar"] < 0.10
+    ok_year = S["worst_year_return"] >= C["worst_year_return"]
+    verdict = "supported" if ok_ratio and ok_year else "not_supported"
+    stat = {**cmp_, "n": n, "first": res["day"][0], "last": res["exit"][-1], "years": float(years),
+            "mean_pnl_per_max_loss": float(x.mean()), "label": "MODEL-PRICED (flat VIX IV, no skew, no costs)"}
+    D = cmp_["scale_down_only"]
+    reason = (f"{n} monthly cycles {res['day'][0]}..{res['exit'][-1]}, model-priced: CAGR/maxDD constant "
+              f"{C['cagr']*100:.2f}%/{C['max_dd']*100:.1f}% = {C['ratio']:.3f}, scaled {S['cagr']*100:.2f}%/{S['max_dd']*100:.1f}% = "
+              f"{S['ratio']:.3f} (x{cmp_['relative_ratio']:.2f}, bar x{BAR}, p {cmp_['p_scaled_below_bar']:.3f}); worst year constant "
+              f"{C['worst_year']} {C['worst_year_return']*100:+.2f}%, scaled {S['worst_year']} {S['worst_year_return']*100:+.2f}%; "
+              f"scale-down-only {D['ratio']:.3f} (reported); -20% gap costs up to {S['max_f']*100:.1f}% scaled vs 2.0% constant — "
+              f"{'pass' if verdict == 'supported' else 'fails: ' + ', '.join(m for m, ok in (('ratio bar', ok_ratio), ('worst year', ok_year)) if not ok)}")
+    return _out(stat, n, verdict, reason)
+
+
+HARNESSES["b15_vix_scaled_sizing"] = b15_vix_scaled_sizing
+THEORY_MAP["T-844"] = "b15_vix_scaled_sizing"

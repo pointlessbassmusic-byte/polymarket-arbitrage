@@ -1009,6 +1009,7 @@ BATCH_MODULES = (batch4_fomc, batch4_fact, batch4_carry, batch4_ohlc, batch4_vx,
 BATCH_HARNESSES = {h: fn for m in BATCH_MODULES for h, fn in m.HARNESSES.items()}
 BATCH_THEORY = {h: tid for m in BATCH_MODULES for tid, h in m.THEORY_MAP.items()}
 BATCH_BUNDLES = {
+    "b15_vix_scaled_sizing": ["cboe-VIX-history", "daily-history--GSPC", "fred-DTB3"],
     "b15_vrp_eem_vxeem": ["cboe-VXEEM-history", "daily-history-EEM"],
     "b14_treasury_20d_reversal": ["daily-history-IEF", "daily-history-TLT", "fred-DGS10"],
     "carry_cme_brr_exit": ["coinbase-1m-BTC-USD-*", "daily-history-BTC-F", "deribit-funding-BTC-PERPETUAL", "fred-DTB3", "kraken-trades-1m-XBTUSD-*"],

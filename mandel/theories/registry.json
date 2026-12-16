@@ -35936,11 +35936,15 @@
     "pass": "Scaled ratio >= 1.2 x constant ratio with paired block-bootstrap p < 0.10 AND worst calendar year no worse than the constant budget's",
     "controls": "Rule fixed now, no grid; MODEL-PRICED proxy label; scale-down-only variant reported, not gated; one trial"
    },
-   "experiments": [],
+   "experiments": [
+    "b15_vix_scaled_sizing"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-59b0ff44"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "vrpext",
