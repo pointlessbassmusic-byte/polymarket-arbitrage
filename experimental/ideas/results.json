@@ -881,8 +881,58 @@
    "batch": 9,
    "bh_survives": false,
    "recommend": false
+  },
+  {
+   "id": "10.1",
+   "idea": "SPHB minus SPLV on FOMC days (fresh risk-on pair)",
+   "stat": "event - other +35.8 bp, t +2.83, 122 days",
+   "p": 0.0023635684537474206,
+   "own_pass": true,
+   "batch": 10,
+   "bh_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "10.2",
+   "idea": "XLK minus XLU on FOMC days (fresh risk-on pair)",
+   "stat": "event - other +31.9 bp, t +3.37, 221 days",
+   "p": 0.0003715077286972063,
+   "own_pass": true,
+   "batch": 10,
+   "bh_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "10.3",
+   "idea": "SLV minus GLD on CPI and payroll days (announcement premium without the Fed)",
+   "stat": "event - other +0.6 bp, t +0.11, 496 days",
+   "p": 0.457033364087553,
+   "own_pass": false,
+   "batch": 10,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "10.4",
+   "idea": "SPHB minus SPLV on CPI and payroll days",
+   "stat": "event - other +3.5 bp, t +0.44, 373 days",
+   "p": 0.32859411431854957,
+   "own_pass": false,
+   "batch": 10,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.5",
+   "idea": "book gate replicated on Kalshi CPI and payrolls (batch 2, mid trigger as registered)",
+   "stat": "wide lost 2/26, narrow 2/84; mean return wide -5.6%, narrow +0.4% per $",
+   "p": 0.23666312442785048,
+   "own_pass": false,
+   "batch": 10,
+   "bh_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 45,
- "bh_cutoff_rank": 9
+ "n_tests": 50,
+ "bh_cutoff_rank": 11
 }

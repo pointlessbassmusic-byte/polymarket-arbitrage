@@ -1,0 +1,10 @@
+{
+ "ask_trigger": {
+  "wide_lost": "3/27",
+  "narrow_lost": "3/84",
+  "fisher_p": 0.15323545482619735
+ },
+ "events": 120,
+ "mid_fires": 110,
+ "ask_fires": 111
+}

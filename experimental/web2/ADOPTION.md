@@ -122,3 +122,11 @@ Kalshi's daily EUR/USD buckets are not a workable way to trade it.
 | SLV minus GLD on FOMC decision days | +31.8 bp a meeting, t +3.08; both halves t > 2; holds without big days | FORWARD (paper) |
 | Fresh-data checks of the pre-FOMC dollar thesis (1994-1998 FX; DBC minus SPY) | t -0.56 and t +0.19 | REJECT; 5.4c and 8.3 stay FORWARD but with weaker support |
 | Buy S&P tail buckets on volatile days (reverse of 6.2, fresh days); quarter end in VNQ and XLU | -33.9% a dollar; t +1.08 (wrong sign) | REJECT |
+
+## Fifty-idea program, batch 10 and close (see experimental/ideas/SUMMARY.md)
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| FOMC-day risk-on rotation basket: EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU on decision days | each t +2.7 to +3.4; holds after removing market beta; stronger since 2016; absent on CPI and payroll days | FORWARD (paper) as one basket |
+| Book gate on Kalshi CPI and payrolls (2.5) | wide lost 2/26, narrow 2/84, p 0.24 | does not replicate at its bar; P6.G5 stays FORWARD |
+| Final program list | ADOPT: 4.1 quarter-end bond exception. FORWARD: FOMC rotation basket, 5.4c, P6.G5, 6.3. PARK: 4.2, 4.3, 5.1 | |

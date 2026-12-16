@@ -19,3 +19,12 @@ and FOMC days, not SPHB minus SPLV or SLV minus GLD. Idea 2.5 is batch 2's regis
      ask). That is what is scored. An ask-based trigger, as in kalshi_cb.fires(), is reported only as description.
 
 All p-values join the program's BH table (q 0.10). Then SUMMARY.md closes the program.
+
+## After scoring (the registration above is unchanged)
+10.1 SPHB-SPLV on FOMC days +35.8 bp, t +2.83 PASS; 10.2 XLK-XLU +31.9 bp, t +3.37 PASS; 10.3 SLV-GLD on CPI/payroll
+days t +0.11 fail; 10.4 SPHB-SPLV on CPI/payroll days t +0.44 fail; 2.5 wide lost 2/26, narrow 2/84, Fisher p 0.24 fail
+(ask-trigger description: 3/27 vs 3/84, p 0.15). 50 p-values; BH keeps 11.
+Check (batch10_robustness.json, description only): the four FOMC pair passes (8.3, 9.3, 10.1, 10.2) all stay
+positive after removing each pair's beta to SPY (t +2.99, +2.32, +3.14, +2.30) and are stronger from 2016 on. Since
+none appears on CPI or payroll days, this is a Fed-specific risk-on rotation. The pairs overlap; verdict FORWARD as one
+basket. See SUMMARY.md.
