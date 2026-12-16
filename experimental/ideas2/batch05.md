@@ -16,3 +16,13 @@ French's industry returns, and 2003-2005 for 3.4 (before DBC existed) through oi
     (a risk-on day favours recent losers).
 5.5 Fresh window for 3.4: breakeven change over month m against oil futures (CL=F) minus SPY over month m+1, months
     2003-01 to 2005-12 only (36 months, before DBC), HC1 slope. Own bar t >= 2. Low power is accepted.
+
+## After scoring (the registration above is unchanged)
+5.1 (tech minus utilities, 1994-98) +22.1 bp, t +0.88; 5.2 (discretionary minus staples, 1994-98) +3.1 bp, t +0.23:
+the FOMC rotation does not show in the 40 meetings before the sector ETFs existed. 5.3 PASS: BAB loses 14.2 bp on FOMC
+days (t -2.82, 1994-2026); check (batch05_robustness.json, description only): 1994-1998 t -0.27, 1999-2015 t -2.38,
+2016-2026 t -1.56. Same theme, same era pattern: the rotation is a post-1999 effect (statements released on the day,
+later press conferences), absent in 1994-98. 5.3 is not a separate tradeable rule (stock-level factor): PARK as support.
+5.4 momentum on FOMC days t +0.15. 5.5 FAIL with the wrong sign (slope -15.3% per point, t -1.38, 2003-2005): the
+breakeven signal's fresh window goes the other way. Verdict change for 3.4: FORWARD -> PARK (fresh window reversed,
+fresh assets weak, recent half t +1.55).

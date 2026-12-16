@@ -164,3 +164,8 @@ Program 2, batch 4: breakeven rise also leads USO over SPY (t +2.55) but that is
 0.80) and leans on 2008-2009 (t +1.54 without): PARK. Energy stocks (XLE) and gold show nothing, so 3.4 stays FORWARD
 with weak fresh-asset support. Kalshi CPI longshots are priced about right (t -0.04); payroll favourites never passed
 the book gate.
+
+Program 2, batch 5 (fresh data): the FOMC rotation is absent in 1994-1998 (tech-utilities t +0.88, discretionary-
+staples t +0.23, BAB t -0.27, 40 meetings); BAB's FOMC-day loss holds from 1999 (t -2.82 overall). T-858 should be read
+as a post-1999 effect. The breakeven signal (3.4) reversed in its 2003-2005 fresh window (t -1.38): 3.4 moves from
+FORWARD to PARK.

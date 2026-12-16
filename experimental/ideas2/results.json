@@ -230,10 +230,65 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "5.1",
+   "idea": "fresh era 1994-98: tech (Hardw, Chips) minus utilities on FOMC days",
+   "stat": "FOMC - other +22.1 bp, t +0.88, 40 meetings",
+   "p": 0.18906128528068517,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.2",
+   "idea": "fresh era 1994-98: discretionary minus staples industries on FOMC days",
+   "stat": "FOMC - other +3.1 bp, t +0.23, 40 meetings",
+   "p": 0.4088675996124404,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.3",
+   "idea": "BAB on FOMC days (lower)",
+   "stat": "FOMC - other -14.2 bp, t -2.82, 262 meetings",
+   "p": 0.0024153549365169124,
+   "own_pass": true,
+   "batch": 5,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "5.4",
+   "idea": "momentum factor on FOMC days (lower)",
+   "stat": "FOMC - other +1.0 bp, t +0.15, 262 meetings",
+   "p": 0.5610432937157025,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.5",
+   "idea": "fresh window 2003-05: breakeven rise leads oil futures minus SPY next month",
+   "stat": "slope -15.28% per 1 pt, t -1.38, 35 months",
+   "p": 0.916548826780732,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 19,
- "bh_cutoff_rank": 3,
- "joint_n": 69,
- "joint_cutoff_rank": 14
+ "n_tests": 24,
+ "bh_cutoff_rank": 4,
+ "joint_n": 74,
+ "joint_cutoff_rank": 15
 }
