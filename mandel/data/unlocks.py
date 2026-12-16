@@ -32,6 +32,32 @@ FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)}
 
 
+class _Kept:
+    """What a refused write returns: the stored bundle stays, and ``rows`` says so in the caller's report."""
+
+    def __init__(self, name: str, stored: Optional[int], got: int, why: str):
+        self.name, self.stored, self.got, self.refused = name, stored, got, why
+        self.rows = f"kept {stored if stored is not None else 'no'} stored rows; not written: {why}"
+
+
+def _write(store: ObservationStore, name: str, observations: Iterable[Observation], **kw):
+    """``store.write_bundle`` with the guard every scheduled fetcher already has, here for the hand-run unlock commands:
+    an empty answer never replaces a stored history, and neither does one shorter than the stored bundle (a refused or
+    throttled night that left a history partly filled). A bundle that is not stored here yet is written whatever its size,
+    except empty. Pass ``allow_shrink=True`` only when the source itself is known to have dropped rows."""
+    allow_shrink = kw.pop("allow_shrink", False)
+    obs = list(observations)
+    try:
+        stored = store.archive.get(name).rows
+    except KeyError:
+        stored = None
+    if not obs:
+        return _Kept(name, stored, 0, "the source answered no rows")
+    if stored is not None and len(obs) < stored and not allow_shrink:
+        return _Kept(name, stored, len(obs), f"the answer has {len(obs)} rows, fewer than the {stored} stored")
+    return store.write_bundle(name, obs, **kw)
+
+
 def _client():
     return httpx.Client(headers=UA, timeout=120, follow_redirects=True)
 
@@ -77,7 +103,7 @@ def fetch_french(store: ObservationStore, files: dict | None = None) -> dict:
             cols, rows = parse_french_daily(z.read(z.namelist()[0]).decode("latin-1"))
             def _ts(dd):
                 return dd + "T21:00:00+00:00" if len(dd) == 10 else dd + "-28T21:00:00+00:00"
-            e = store.write_bundle(f"french-{name}", (Observation("ken-french", "factor", name, observed_at=_ts(x["day"]),
+            e = _write(store, f"french-{name}", (Observation("ken-french", "factor", name, observed_at=_ts(x["day"]),
                                                                   available_at=_ts(x["day"]), value=x) for x in rows),
                                    recipe=f"{FRENCH}{f} (first daily block; percent returns; the library is revised monthly, so available_at is optimistic for recent rows)",
                                    tags=["factors", "fama-french", "history"], schema=f"value = {{day, {', '.join(cols[:8])}{'...' if len(cols) > 8 else ''}}} in percent")
@@ -161,7 +187,7 @@ def fetch_fomc(store: ObservationStore, first_year: int = 1994) -> dict:
             uniq.append(m)
         seen.add(m["decision_day"])
     today = now_iso()[:10]
-    e = store.write_bundle("fomc-meetings", (Observation("federalreserve.gov", "fomc", m["decision_day"], observed_at=m["decision_day"] + "T18:00:00+00:00",
+    e = _write(store, "fomc-meetings", (Observation("federalreserve.gov", "fomc", m["decision_day"], observed_at=m["decision_day"] + "T18:00:00+00:00",
                                                          available_at=(m["start"] if m["scheduled"] else m["decision_day"]) + "T00:00:00+00:00", value={**m, "future": m["decision_day"] > today})
                                              for m in uniq),
                            recipe="federalreserve.gov fomchistorical<year>.htm h5 headings (<= 2020) + fomccalendars.htm panels (2021+); conference calls and cancelled meetings excluded",
@@ -191,7 +217,7 @@ def fetch_deribit_history(store: ObservationStore, start_ms: int = 1_556_668_800
         for x in sorted(rows, key=lambda x: x["timestamp"]):
             if x["timestamp"] not in seen:
                 seen.add(x["timestamp"]); fund.append(x)
-        e = store.write_bundle("deribit-funding-BTC-PERPETUAL", (Observation("deribit", "funding", "BTC-PERPETUAL", observed_at=iso(x["timestamp"] / 1000), available_at=iso(x["timestamp"] / 1000), value=x) for x in fund),
+        e = _write(store, "deribit-funding-BTC-PERPETUAL", (Observation("deribit", "funding", "BTC-PERPETUAL", observed_at=iso(x["timestamp"] / 1000), available_at=iso(x["timestamp"] / 1000), value=x) for x in fund),
                                recipe="deribit /public/get_funding_rate_history BTC-PERPETUAL, 30-day pages from 2019-05", tags=["crypto", "funding", "history"], schema="value = {timestamp, index_price, prev_index_price, interest_1h, interest_8h}")
         out["funding_hours"] = e.rows
         deliv, off, total = [], 0, None
@@ -204,7 +230,7 @@ def fetch_deribit_history(store: ObservationStore, start_ms: int = 1_556_668_800
             if not data:
                 break
             deliv += data; off += len(data)
-        e = store.write_bundle("deribit-delivery-prices-btc", (Observation("deribit", "delivery", x["date"], observed_at=x["date"] + "T08:00:00+00:00", available_at=x["date"] + "T08:30:00+00:00", value=x) for x in deliv),
+        e = _write(store, "deribit-delivery-prices-btc", (Observation("deribit", "delivery", x["date"], observed_at=x["date"] + "T08:00:00+00:00", available_at=x["date"] + "T08:30:00+00:00", value=x) for x in deliv),
                                recipe="deribit /public/get_delivery_prices index_name=btc_usd (paged); settlement = 30-minute TWAP to 08:00 UTC", tags=["crypto", "settlement", "history"], schema="value = {date, delivery_price}")
         out["delivery_days"] = e.rows
         names = []
@@ -224,7 +250,7 @@ def fetch_deribit_history(store: ObservationStore, start_ms: int = 1_556_668_800
             res = (r.json().get("result") or {}) if r.status_code == 200 else {}
             for ts, cl in zip(res.get("ticks") or [], res.get("close") or []):
                 fut.append({"instrument": name, "expiry": exp.isoformat(), "ts_ms": ts, "close": cl})
-        e = store.write_bundle("deribit-quarterly-futures-btc", (Observation("deribit", "future", f"{x['instrument']}:{x['ts_ms']}", observed_at=iso(x["ts_ms"] / 1000), available_at=iso(x["ts_ms"] / 1000 + 86400), value=x) for x in fut),
+        e = _write(store, "deribit-quarterly-futures-btc", (Observation("deribit", "future", f"{x['instrument']}:{x['ts_ms']}", observed_at=iso(x["ts_ms"] / 1000), available_at=iso(x["ts_ms"] / 1000 + 86400), value=x) for x in fut),
                                recipe="deribit /public/get_tradingview_chart_data resolution=1D for quarterly names BTC-<last Friday of Mar/Jun/Sep/Dec> since 2019", tags=["crypto", "futures", "history"], schema="value = {instrument, expiry, ts_ms (bar open), close}")
         out["futures_rows"] = e.rows; out["futures_contracts"] = len({x["instrument"] for x in fut})
     return out
@@ -263,7 +289,7 @@ def fetch_vx(store: ObservationStore, first: date = date(2013, 1, 1)) -> dict:
                     ok = True; got += 1; break
             if not ok:
                 missing.append(exp.isoformat())
-    e = store.write_bundle("cboe-vx-futures", (Observation("cboe", "vx", f"{x['expiry']}:{x['day']}", observed_at=x["day"] + "T21:15:00+00:00", available_at=x["day"] + "T21:30:00+00:00", value=x) for x in rows),
+    e = _write(store, "cboe-vx-futures", (Observation("cboe", "vx", f"{x['expiry']}:{x['day']}", observed_at=x["day"] + "T21:15:00+00:00", available_at=x["day"] + "T21:30:00+00:00", value=x) for x in rows),
                            recipe="https://cdn.cboe.com/data/us/futures/market_statistics/historical_data/VX/VX_<expiry>.csv for each monthly expiry", tags=["volatility", "futures", "history"],
                            schema="value = {expiry, day, settle, close, volume, open_interest}")
     return {"contracts": got, "rows": e.rows, "missing": missing[-6:], "n_missing": len(missing)}
@@ -300,7 +326,7 @@ def fetch_aqr_bab(store: ObservationStore) -> dict:
         usa = row[header.index("USA")] if "USA" in header else None
         if isinstance(usa, (int, float)):
             rows.append({"day": d.isoformat(), "bab_usa": float(usa)})
-    e = store.write_bundle("aqr-bab-daily", (Observation("aqr", "factor", "BAB-USA", observed_at=x["day"] + "T21:00:00+00:00", available_at=x["day"] + "T21:00:00+00:00", value=x) for x in rows),
+    e = _write(store, "aqr-bab-daily", (Observation("aqr", "factor", "BAB-USA", observed_at=x["day"] + "T21:00:00+00:00", available_at=x["day"] + "T21:00:00+00:00", value=x) for x in rows),
                            recipe="AQR Betting-Against-Beta-Equity-Factors-Daily.xlsx, sheet 'BAB Factors', column USA (decimal daily returns; AQR reconstructs the full history at every update, so past values are revised: not point in time)",
                            tags=["factors", "aqr", "history"], schema="value = {day, bab_usa}")
     return {"rows": e.rows, "first": rows[0]["day"] if rows else None, "last": rows[-1]["day"] if rows else None, "sheets": wb.sheetnames[:6]}
@@ -322,7 +348,7 @@ def fetch_macro_releases(store: ObservationStore, series=(("CPIAUCSL", "cpi"), (
             for i, d in enumerate(dates):
                 gap = (date.fromisoformat(d) - date.fromisoformat(dates[i - 1])).days if i else None
                 rows.append({"day": d, "series": sid, "release": name, "days_since_previous": gap})
-            e = store.write_bundle(f"macro-release-{name}", (Observation("alfred", "release", f"{sid}:{x['day']}", observed_at=x["day"] + "T12:30:00+00:00", available_at=x["day"] + "T12:30:00+00:00", value=x) for x in rows),
+            e = _write(store, f"macro-release-{name}", (Observation("alfred", "release", f"{sid}:{x['day']}", observed_at=x["day"] + "T12:30:00+00:00", available_at=x["day"] + "T12:30:00+00:00", value=x) for x in rows),
                                    recipe=f"https://alfred.stlouisfed.org/series/downloaddata?seid={sid} vintage-date options (release days; 08:30 ET)", tags=["calendar", "macro", name],
                                    schema="value = {day, series, release, days_since_previous}")
             out[name] = {"rows": e.rows, "first": dates[0] if dates else None, "last": dates[-1] if dates else None}
@@ -353,10 +379,10 @@ def fetch_fx(store: ObservationStore) -> dict:
         for ccy, sid in FX_RATE3M.items():
             for r in fred_series(sid, c, th):
                 rate_rows.append({"month": r["day"][:7], "ccy": ccy, "rate3m": r["value"], "fred_id": sid})
-    e1 = store.write_bundle("fx-spot-g10",  # G10 plus MXN and ZAR; filter ccy for G10-only claims
+    e1 = _write(store, "fx-spot-g10",  # G10 plus MXN and ZAR; filter ccy for G10-only claims
                             (Observation("fred", "fx", f"{x['ccy']}:{x['day']}", observed_at=x["day"] + "T17:00:00+00:00", available_at=x["day"] + "T21:00:00+00:00", value=x) for x in spot_rows),
                             recipe="FRED " + ", ".join(s for s, _ in FX_SPOT.values()) + " (noon NY buying rates; inverted where FRED quotes foreign per USD)", tags=["fx", "history"], schema="value = {day, ccy, usd_per_unit, fred_id}")
-    e2 = store.write_bundle("fx-rates-3m", (Observation("fred", "rate", f"{x['ccy']}:{x['month']}", observed_at=x["month"] + "-01T00:00:00+00:00", available_at=x["month"] + "-28T00:00:00+00:00", value=x) for x in rate_rows),
+    e2 = _write(store, "fx-rates-3m", (Observation("fred", "rate", f"{x['ccy']}:{x['month']}", observed_at=x["month"] + "-01T00:00:00+00:00", available_at=x["month"] + "-28T00:00:00+00:00", value=x) for x in rate_rows),
                             recipe="FRED OECD " + ", ".join(FX_RATE3M.values()) + " (monthly averages; available_at conservatively at month end)", tags=["fx", "rates", "history"], schema="value = {month, ccy, rate3m (percent), fred_id}")
     out["spot_rows"] = e1.rows; out["rate_rows"] = e2.rows; out["currencies"] = sorted({x["ccy"] for x in spot_rows})
     return out
@@ -389,7 +415,7 @@ def fetch_hourly(store: ObservationStore, symbols=HOURLY) -> dict:
             except Exception:
                 pass
             rows = [new[k] for k in sorted(new)]
-            e = store.write_bundle(name, (Observation("yahoo", "bar1h", sym, observed_at=iso(x["t"]), available_at=iso(x["t"] + 3600), value=x) for x in rows),
+            e = _write(store, name, (Observation("yahoo", "bar1h", sym, observed_at=iso(x["t"]), available_at=iso(x["t"] + 3600), value=x) for x in rows),
                                    recipe=f"yahoo /v8/finance/chart/{sym}?range=730d&interval=1h, merged with earlier captures (bar time = bar start)", tags=["prices", "hourly"],
                                    schema="value = {symbol, t (bar start, unix), open, high, low, close, volume}")
             out[sym] = {"rows": e.rows, "first": iso(rows[0]["t"])[:10] if rows else None}
