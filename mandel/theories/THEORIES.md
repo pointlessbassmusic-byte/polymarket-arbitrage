@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `218a5a5863dcc420`). 678 theories. supported 61, not_supported 332, inconclusive 57, blocked 206, parked 22.
+Rendered from `registry.json` (hash `4612631e4573cbf2`). 779 theories. supported 61, not_supported 332, inconclusive 57, untested 48, blocked 259, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7043,7 +7043,633 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-69cc44c3: inconclusive — RVX^2 minus 21-session realised IWM variance (sessions t+1..t+21, adjclose log returns), every entry day 2010-01-04..2026-09-14 (4194 entries, 357 treated), 17 years: treated mean g +205.2 vs untreated +112.7 vol-pt^2 (all days +120.5, the T-65 baseline); mean d_y +90.4 (bootstrap-t 95% CI [-6.3, +289.3]), 11 of 17 years positive, one-sided p 0.0375 (MC +/-0.0037) (p_less 0.9630 (MC +/-0.0037)); halves +35.8 / +138.9; opex-matched +138.2 (9 of 17 years positive; leave-one-year-out +2.3 (without 2020) to +165.5 (without 2016); the criterion is the registered point mean > 0); 42-day block alternative p 0.0494 (MC +/-0.0013) on the pre-run pooled reading (decisive), year-weighted reading (mean = mean d_y +90.4, reported only) p 0.0516 (MC +/-0.0016), decided >= 0.05; leave-one-year-out mean d_y +37.7 (without 2020) to +116.7 (without 2016); 2016 d -330.3, 2020 d +933.9. Recon dates = FTSE Russell's published calendar (identical to the fourth Friday in 2010-2026: True); RVX closes at 16:15 ET, 15 minutes after IWM, a small look-ahead only if read as a tradable entry IV; a statistic, not a trade (no costs); 5 IWM sessions without an RVX print are not entries — implemented criteria pass; not implemented: one-sided 95% lower bound of mean d_y > 0 (studentized bootstrap over 17 years: mean +90.4 vol-pt^2, bootstrap-t one-sided lower bound +7.2, p 0.0375 (MC +/-0.0037)) with the circular 42-day block bootstrap of the daily treated-minus-untreated contrast agreeing (pooled difference +92.6 vol-pt^2, p 0.0494 (MC +/-0.0013); rule 11: both must pass) (undecided: the rule-11/12 readings disagree or a Monte-Carlo band of p still straddles 0.05 at the escalation cap, so the criterion is computed but not decided)
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (206)
+## Untested (48)
+
+### T-747 · logit-vs-linear-pool-deribit-pm-digitals
+
+**Claim.** On the archived BTC/ETH digitals at 1h with a Polymarket print under 10 minutes old, a two-weight logit pool of the Polymarket price and the DVOL-lognormal probability, fit on events ending before 2025-07-01, has lower out-of-sample log loss on events from 2025-07-01 than the linear pool fit the same way.
+
+- kind: volatility · origin: web sweep 2026-12-15 (aggregation): Logit pool beats linear pool on Deribit vs Polymarket digitals, https://econpapers.repec.org/RePEc:bla:jorssb:v:72:y:2010:i:1:p:71-91, https://arxiv.org/abs/1406.2148, https://faculty.wharton.upenn.edu/wp-content/uploads/2015/07/2015---two-reasons-to-make-aggregated-probability-forecasts_1.pdf
+- statistic: mean paired per-digital log-loss difference (logit minus linear) on the holdout, event-clustered t; Brier difference co-reported
+- null: difference >= 0
+- procedure: python -m src.crypto_study --analyse in polymarket-edge, then fit both pools by log loss on the training events (weights unconstrained in the logit pool; convex weights in the linear pool) and score the holdout once. Clip at [0.005, 0.995].
+- data: crypto_study archive: Polymarket price history (Data API v2, reference only), Deribit DVOL and index candles keyed by close, Polymarket settlement · min n: 5000
+- pass: event-clustered t <= -2 on log loss over >= 5,000 holdout digitals in >= 500 events, and the Brier difference not positive
+- controls: chronological split fixed now; fresh prints only; candles keyed by close; the same clip for both pools; market-only and DVOL-only reported
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-748 · equal-vs-fitted-weight-learning-curve
+
+**Claim.** On Mandel's three large archived model-vs-market datasets (Kalshi index ladders at 30 min, Deribit vs Polymarket digitals at 1h, ESPN-DK close vs Polymarket last pre-start print), a logit-pool weight fit on the most recent n events beats the market-only forecast out of sample at n = 3,000 but not at n = 300.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (aggregation): When do fitted weights beat equal weights: Mandel's learning curve, https://ideas.repec.org/a/bla/obuest/v71y2009i3p331-355.html, https://econpapers.repec.org/RePEc:eee:intfor:v:32:y:2016:i:3:p:754-762, https://arxiv.org/abs/2205.04216, https://theoryofcomputing.org/articles/v008a006/v008a006.pdf
+- statistic: per dataset and n in {300, 1000, 3000}: mean out-of-sample log-loss difference, fitted pool minus market-only (equal-weight pool reported as a second baseline), event-clustered over rolling origins
+- null: the fitted pool does not beat market-only at n = 3,000 on any dataset
+- procedure: Rolling origin: train on the n most recent events, score the next 100 events, step 100, in time order. One logit-pool form, clip [0.01, 0.99]. Small datasets (Results 2, 8, 9) are reported descriptively only.
+- data: index_hourly_study.py, crypto_study.py (v2), espn_line_study.py outputs; no new fetches beyond those scripts · min n: 3000
+- pass: fitted beats market-only with t <= -2 at n = 3,000 on at least 2 of 3 datasets, and is not better than market-only at n = 300 on at least 2 of 3 (the minimum-n rule is then set at the smallest n that passes)
+- controls: rolling origin only; identical scoring and clip; every dataset and n reported; event clustering
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-752 · kalshi-wti-weekly-tail-bins-calibration
+
+**Claim.** On settled Kalshi KXWTIW weekly events, one-dollar bins whose YES bid is between 0.02 and 0.10 at Wednesday 14:00 ET resolve YES less often than that bid, by more than Kalshi's taker fee. Buying NO at 1 - yes_bid nets a positive mean return to settlement.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (commodities): Kalshi WTI weekly range bins vs option-implied density, https://api.elections.kalshi.com/trade-api/v2/series?category=Commodities, https://mpra.ub.uni-muenchen.de/126350/, https://www.cmegroup.com/media-room/press-releases/2024/5/07/cme_group_to_expandexpiriesforitsfastestgrowingenergyproducts.html
+- statistic: Mean per contract of (yes_bid - outcome - taker fee) over qualifying bins, with t clustered by event.
+- null: The mean NO net return is <= 0.
+- procedure: Phase A (keyless, run now): for every settled KXWTIW and WTIW event with the same terms, take the hourly candle ending at or before Wed 14:00 ET. Qualifying bins are 'between' markets with 0.02 <= yes_bid <= 0.10 and a two-sided quote. NO cost = 1 - yes_bid + fee(0.07 x p x (1 - p), rounded up per Kalshi). Payout from the settled result. Placebo: bins with yes_bid in [0.40, 0.60]. Phase B (blocked): restrict to bins whose yes_bid exceeds the CME Breeden-Litzenberger bin probability by >= 0.03.
+- data: Kalshi /historical/markets, /markets, candlesticks (keyless); expiration_value for settlement. · min n: 100
+- pass: Phase A: mean NO net >= +1.0c per contract with t >= 2.0 clustered by event over >= 100 events, positive in both chronological halves, and still positive after Holm across the lane. A PASS goes to a minimum-size paper maker shadow, never straight to taker money.
+- controls: Event clustering. Same-week bins are not independent. Report by distance-from-mid bucket, all pre-declared. The placebo mid bins must show no comparable return.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-755 · aaa-monthly-gas-vs-rbob-pass-through
+
+**Claim.** Phase 0: on 2025-2026 data held out from a 2010-2024 fit, an asymmetric error-correction pass-through model on RBOB front-month settles forecasts the 7- and 12-day-ahead change in US retail regular gasoline with RMSE at most 0.9x a no-change forecast. Phase 1: on KXAAAGASM at 12 and 7 days before close, the model's P(AAA > K) scores a lower event-clustered Brier than the Kalshi mid.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (commodities): AAA monthly gas ladder vs RBOB futures pass-through, https://www.eia.gov/petroleum/archive/gaspassthrough2005.pdf, https://www.eia.gov/petroleum/articles/passthroughindex.php, https://api.elections.kalshi.com/trade-api/v2/series?category=Commodities
+- statistic: Phase 0: the RMSE ratio of the model to no-change, with a block-bootstrap CI. Phase 1: the event-clustered Brier difference and the taker net per contract at an edge >= 0.05.
+- null: Phase 0: the RMSE ratio >= 0.9. Phase 1: the model Brier >= the book Brier.
+- procedure: Phase 0 (now, keyless): fit on EIA weekly retail and weekly-averaged RBOB 2010-2024, then score 2025-2026 out of sample. Proceed to Phase 1 only if it passes. Phase 1 (forward, plus the 2 settled events as development only): at 22:00 ET 12 and 7 days before each KXAAAGASM close, take the AAA print known then, add the owed pass-through with a normal error from training residuals scaled to AAA (fitted on KXAAAGASD settlements before the event), and compare with the hourly-candle mid.
+- data: EIA weekly retail gasoline; RBOB daily settles; Kalshi KXAAAGASD and KXAAAGASM settlements and candles (all keyless; RBOB source to be confirmed). · min n: 24
+- pass: Phase 0 RMSE ratio <= 0.9 with the CI upper bound < 1. Phase 1: Brier difference < 0 with CI excluding zero over >= 24 events at the 7-day primary horizon, AND taker net >= +1c with t >= 2.0.
+- controls: Placebo: the same model with RBOB zeroed (the Result 28 analogue). Horizons fixed in advance. The 2 already-settled events are excluded from the judged sample.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-756 · gasoline-cpi-ladder-vs-retail-price-nowcast
+
+**Claim.** Phase 0: the first-print CPI 'Gasoline (all types)' index (the variant the KXUSGASCPI rules name) is predicted from that month's EIA weekly retail average, times a trailing-12-month ratio, with a residual sd below half of Kalshi's strike spacing. Phase 1: that nowcast, at 16:00 ET the day before release, scores a lower Brier than the Kalshi mid.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (commodities): Gasoline CPI ladder vs a retail-price nowcast, https://api.elections.kalshi.com/trade-api/v2/series?category=Commodities, https://www.eia.gov/petroleum/archive/gaspassthrough2005.pdf
+- statistic: Phase 0: residual sd of log(index / nowcast) on 2015-2026 first prints. Phase 1: event-clustered Brier difference and taker net.
+- null: Phase 0: residual sd >= half the strike spacing. Phase 1: nowcast Brier >= book Brier.
+- procedure: Read the KXUSGASCPI rules for NSA vs SA. Phase 0 offline. Phase 1: hourly candle ending at or before 16:00 ET the day before release; normal error from the Phase 0 residual sd; trade at ask or 1 - bid with the fee; hold to settlement.
+- data: EIA weekly retail; BLS CPI gasoline (first prints from archived releases); Kalshi markets and candles (keyless). · min n: 24
+- pass: Phase 0 must pass before Phase 1 is judged. Phase 1: Brier difference < 0 with CI excluding zero over >= 24 events AND taker net >= +2c with t >= 2.0.
+- controls: Placebo: last month's index plus zero change. No BLS value later than the snapshot. The 3 settled events are development only.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-758 · kalshi-spr-level-vs-doe-schedule
+
+**Claim.** On Kalshi KXSPRLVL at 16:00 ET Tuesday, P(level > X) from last week's EIA SPR level plus the DOE-scheduled weekly delivery or receipt scores a lower Brier than both the Kalshi mid and a naive 'last change continues' model.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (commodities): SPR level ladder vs the DOE schedule, https://api.elections.kalshi.com/trade-api/v2/series?category=Commodities, https://www.eia.gov/petroleum/supply/weekly/schedule.php
+- statistic: Event-clustered Brier differences (schedule minus book, and schedule minus naive); taker net per contract.
+- null: Schedule-model Brier >= book Brier.
+- procedure: Recorder from now on: build the schedule from DOE notices dated before each snapshot. Normal error from past schedule-vs-actual misses (fitted on 2022-2025 EIA data). Use the Kalshi hourly candle ending 16:00 ET Tuesday. Taker rule at edge >= 0.05 with the fee; hold to settlement.
+- data: EIA weekly SPR; DOE notices; Kalshi markets and candles (keyless). · min n: 40
+- pass: Brier difference vs the book < 0 with CI excluding zero over >= 40 weeks, the schedule model also beating the naive model, AND taker net >= +2c with t >= 2.0. Capacity is reported, and a PASS is research only.
+- controls: Naive-model placebo. Units normalised before scoring.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-760 · ercot-weekly-power-ladder-vs-observed-partial-average
+
+**Claim.** On Kalshi KXERCOTNORTHW at Thursday 15:00 CT, P(weekly all-hours average real-time North Hub price > K) from the real-time average already observed plus day-ahead prices for the remaining hours (normal error fitted on past real-time minus day-ahead misses) scores a lower Brier than the Kalshi mid.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (commodities): ERCOT and PJM weekly power ladders vs published day-ahead prices, https://api.elections.kalshi.com/trade-api/v2/series?category=Commodities, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/COMMODITYSETTLE.pdf
+- statistic: Week-clustered Brier difference; taker net per contract at an edge >= 0.05.
+- null: Partial-sum model Brier >= book Brier.
+- procedure: For each weekly event: elapsed-hours real-time average from 15-minute SPPs posted before the snapshot. Remaining hours valued at published day-ahead prices, or at the trailing-7-day real-time mean where none is published yet. Error sd from past weeks' real-time minus day-ahead residuals scaled by remaining hours. Use the Kalshi hourly candle ending at or before the snapshot. Taker rule with the fee; hold to settlement.
+- data: Kalshi markets and candles (keyless); ERCOT public SPP reports (NP6-905-CD real-time; day-ahead SPP report). · min n: 40
+- pass: Brier difference < 0 with CI excluding zero over >= 40 weeks AND taker net >= +1c with t >= 2.0 clustered by week. Capacity is reported; a PASS is research only.
+- controls: Placebo: the snapshot at event open (no observed hours). Strikes already decided (bounded by the observed sum) are reported apart.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-761 · ibit-overnight-session-drift
+
+**Claim.** On IBIT from 2024-01-18 to 2026-04-07 (pre-NGHT), holding from the official close to the next official open earns a positive mean net return per session, and its mean return per hour of BTC trading exceeds the session leg's (09:30-16:00 ET) mean return per hour; Coinbase BTC-USD from 2021-10-18 to 2024-01-10 agrees in sign on the per-hour comparison.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (cryptous): IBIT overnight session drift, https://www.thedailyupside.com/etf/thematics-sectors/morgan-stanleys-bitcoin-etf-launches-as-a-new-vampire-fund-rises-from-the-crypto, https://news.bgov.com/financial-accounting/new-bitcoin-etf-chases-gains-that-come-while-wall-street-sleeps, https://quantpedia.com/how-to-profitably-trade-bitcoins-overnight-sessions/
+- statistic: (1) mean net overnight return per session, HAC t; (2) per-hour difference d = mean(r_overnight / h_overnight) - mean(r_session / 6.5), h_overnight = 17.5 on weekday nights and the actual hours over weekends and holidays; block-bootstrap CI
+- null: (1) mean net overnight return <= 0; (2) d <= 0
+- procedure: Buy IBIT at the official close (MOC), sell at the next official open (MOO), 1 bp per side. Compute d on the same sessions. Replication: Coinbase 1-minute (or 5-minute) candles, overnight = 16:00 ET close to 09:30 ET open of the next NYSE session, session = 09:30-16:00 ET, DST-aware. Report 2018-01..2021-10-17 and the post-NGHT sample (2026-04-08 on) separately; neither is required to pass.
+- data: IBIT daily official open/close (Yahoo/Alpaca); Coinbase BTC-USD 1m/5m public candles; NYSE calendar. · min n: 500
+- pass: (1) mean net overnight > 0 with HAC t >= 2.0 and both halves positive; (2) d > 0 with bootstrap 95% lower bound > 0; (3) Coinbase 2021-10..2024-01 d > 0. All three required.
+- controls: Exclude the first 5 IBIT sessions; weekends and holidays reported separately; official auction prints only; counts as a trial in the calendar-sleeve DSR family (T-348, T-549, T-562, T-563).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-763 · kxbtcd-upside-longshot-maker-fade
+
+**Claim.** On Kalshi KXBTCD daily 17:00 ET ladders from 2025-05 onward, a resting NO bid one tick above the best NO bid on every strike above Coinbase spot whose YES ask is in [0.02, 0.35] at T-6h, cancelled at T-30m and held to settlement, earns a positive mean settled P&L per filled contract after Kalshi's maker fee, under strict trade-through fills.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (cryptous): KXBTCD upside longshot fade as maker, https://www.cfbenchmarks.com/blog/implied-weekly-bitcoin-2026-11-25, https://www2.gwu.edu/~forcpgm/2026-001.pdf, https://help.kalshi.com/en/articles/13823838-crypto-markets
+- statistic: mean over filled contracts of (outcome_NO - fill_price_NO - maker_fee), expiry-clustered t; secondary: CLV vs the T-30m NO mid
+- null: mean <= 0
+- procedure: Backtest on the archived tape: at T-6h take the book and Coinbase spot, post the bids; a bid fills only when a later trade prints through its price, for the printed size, before T-30m; unfilled remainder cancelled. Settlement from Kalshi's result field. Forward paper shadow afterwards on the same rule.
+- data: Kalshi public /markets, /trades and /historical endpoints for KXBTCD; Coinbase BTC-USD public candles for the T-6h spot; Kalshi fee schedule. · min n: 300
+- pass: Mean > 0 with expiry-clustered t >= 2.0 over >= 300 strict fills on >= 60 expiries, both halves positive, and mean CLV vs T-30m mid >= 0.
+- controls: No outcome-conditioned exclusions; strict fills only; DSR family includes H-btc-favourite, T-544 and T-411; report fill rate and P&L by distance-to-strike and by BTC move between T-6h and fill (adverse selection).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-771 · awards-favourite-extremizing-kalshi
+
+**Claim.** On Kalshi Oscars, Emmys, Grammys and Golden Globes category markets, favourites priced in [0.60, 0.92] at 18:00 ET on a pre-registered date after the last precursor win more often than their ask implies, so holding them to the ceremony earns a positive mean return net of the series' own fee.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (culture): Extremize awards prices after the last guild award, https://researchdmr.com/files/ForecastingOscar.pdf, https://www2.gwu.edu/~forcpgm/2026-001.pdf, https://casinobeats.com/2026/03/16/oscars-prediction-markets-over-200m-trading-volume/, https://help.kalshi.com/en/articles/13823805-fees.md
+- statistic: Mean (outcome - ask - fee) per $1; calibration slope of logit(win) on logit(ask) across all priced nominees at the same snapshot.
+- null: Mean net return <= 0 and slope <= 1.
+- procedure: Fix the entry date per show in advance (Oscars: the day after the last guild/BAFTA award; others: 7 days before the ceremony). Read yes_ask candle closes for every nominee at 18:00 ET. Buy the favourite if its ask is in [0.60, 0.92]. Hold to the result. Charge the fee from the series' fee_type. Run a cluster bootstrap by ceremony.
+- data: Kalshi public API awards series events, candlesticks (/historical for older) and results. · min n: 150
+- pass: Over >= 150 categories from >= 6 ceremonies: mean net return > 0 with a ceremony-cluster bootstrap 95% lower bound > 0, and calibration slope > 1 with the same bound; the Oscars alone reported, not separately gated.
+- controls: One band, one entry date per show; no band search; report the T-378 contrast (>= 0.95) on the same events; exclude categories with fewer than 3 two-sided nominees.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-773 · mention-market-maker-no-side
+
+**Claim.** In Kalshi earnings-call mention markets, a virtual resting YES ask at the prior hourly candle's closing yes_ask, live from T-24h to the scheduled call start and filled only by later trades printed strictly above it, earns a positive mean net return per filled contract at settlement after the maker fee.
+
+- kind: flow · origin: web sweep 2026-12-15 (equityevents): Maker NO quotes in mention markets (YES overbetting), https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://law.stanford.edu/2026/04/21/adverse-selection-in-prediction-markets-evidence-from-kalshi/, https://conference.nber.org/conf_papers/f243677.pdf, https://quantpedia.com/how-wise-is-the-crowd-in-prediction-markets/
+- statistic: Mean net return per filled contract (fill price - settlement - maker fee), SE clustered by call. Control: 5-minute and 60-minute markouts of the same fills against the next candle mid.
+- null: mean net return per filled contract <= 0
+- procedure: For each settled mention market: each hour from T-24h, set the quote q = closing yes_ask of the last fully closed hourly candle. Within the next hour, every taker-YES trade printed at a price > q fills at q for min(printed size, 1 contract per quote). Hold to settlement. Exclude trades at or after the scheduled call start.
+- data: Kalshi public API /series, /markets, /events, /historical/markets, candlesticks and /trades (keyless; reads must be paced because bursts are rate-limited) · min n: 500
+- pass: mean net return per filled contract > 0 with t >= 2.0 clustered by call, over >= 500 fills from >= 80 calls
+- controls: Strict through-fills only; one-contract fills cap capacity optimism; clustered by call; markouts reported; same rule run on the NO side (resting NO asks) as a placebo for generic maker spread capture
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-774 · ipo-by-date-contract-vs-edgar-15-day-rule
+
+**Claim.** On Kalshi 'IPO before D' markets for companies that could only list in the US through an SEC-registered IPO, when EDGAR shows no public S-1/F-1 (or public DRS) for the issuer at D-15 days, YES never settles. Buying NO at the ask there when yes_bid >= 0.03 has positive mean net return.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (equityevents): IPO-by-date contracts vs the SEC 15-day public filing rule, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://www.sec.gov/corpfin/voluntary-submission-draft-registration-statements-faqs
+- statistic: Count of YES settlements among qualifying company-dates; mean net return per NO contract, clustered by company
+- null: any YES settlement among qualifying company-dates, or mean net return <= 0
+- procedure: Universe: KXIPO* by-date markets whose YES needs S-1 effectiveness, pricing or ticker assignment. Exclude series that resolve on an 'announce' and issuers that are foreign-domiciled or have a stated non-US listing plan. At D-15 00:00 ET query EDGAR for any public S-1, F-1, DRS or 1-A by the issuer's CIK or name (acceptance time before the cut). If there is none and the last closed candle's yes_bid >= 0.03, buy 1 NO at 1 - yes_bid, charge the taker fee ceil(0.07*p*(1-p)) per order, and hold to settlement. Use one (the earliest qualifying) date strike per company per month.
+- data: Kalshi public API /series, /markets, /events, /historical/markets, candlesticks and /trades (keyless; reads must be paced because bursts are rate-limited); EDGAR full-text search and submissions JSON (keyless, User-Agent) · min n: 30
+- pass: zero YES settlements AND mean net return > 0 over >= 30 qualifying company-dates from >= 15 distinct companies
+- controls: Exclusion rules fixed before scoring; EDGAR acceptance timestamps; company clustering; report every YES settlement with its route (effectiveness / pricing / ticker) even after a pass
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-776 · mention-market-vs-transcript-base-rate
+
+**Claim.** On Kalshi earnings-call mention markets, the share of a company's earlier Kalshi-settled events in which the identical phrase strike settled YES (>= 2 prior events) carries information beyond the Kalshi mid at T-60 minutes.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (equityevents): Earnings-call mention markets vs the company's transcript base rate, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://news.kalshi.com/p/kalshi-public-companies-hub, https://quantpedia.com/how-wise-is-the-crowd-in-prediction-markets/, file:///home/user/pointless-repo/research_notes/Beating prediction market prices/prediction_market_inefficiencies.md
+- statistic: Encompassing regression outcome ~ a + b1*mid + b2*(base_rate - mid), SE clustered by call; secondary: paired Brier and the net return of taking the side the base rate favours by >= 15 points at the ask
+- null: b2 <= 0
+- procedure: For each settled mention strike with >= 2 earlier settled events of the same company and identical phrase/count rule: base_rate = (YES count + 1)/(n + 2) over the prior events. mid = (yes_bid+yes_ask)/2 from the last candle closed before T-60min. Fit the regression. Score the trade rule only if b2 passes: buy at the ask, taker fee ceil(0.07*p*(1-p)), hold to settlement.
+- data: Kalshi public API /series, /markets, /events, /historical/markets, candlesticks and /trades (keyless; reads must be paced because bursts are rate-limited) · min n: 300
+- pass: b2 > 0 with t >= 2.0 clustered by call over >= 300 strikes from >= 60 calls; the trade rule is reported but is not the pass criterion
+- controls: Exact phrase-rule matching fixed before scoring; only prior-settled events; clustered by call; strikes whose rule text changed between events excluded
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-779 · pre-refunding-announcement-treasury-gain
+
+**Claim.** Over 2010-02..2026-11, the synthetic 10-year Treasury total return (T-574's construction from FRED DGS10) on the session before each quarterly refunding policy statement exceeds what day-of-month position and the FOMC calendar predict by at least 3 bps, with the coefficient positive in both halves.
+
+- kind: flow · origin: web sweep 2026-12-15 (flowcal): Pre-refunding-announcement Treasury gain, https://sciety.org/articles/activity/10.31235/osf.io/xucf8_v2, https://www.hoover.org/research/does-government-debt-management-matter-high-frequency-identification-us-treasury-quarterly, https://finance.darden.virginia.edu/wp-content/uploads/2025/12/Somogyi_Wallen_Xu_2025_What_Treasury_Auctions_Reveal_About_Investor_Demand.pdf
+- statistic: OLS coefficient on a QRA-eve dummy in a daily regression of the synthetic 10y return on QRA-eve, last-session, second-to-last-session, first-session, FOMC-statement-day and FOMC-eve dummies; HAC (Newey-West, 5 lags) standard error. Secondary: the same for DGS30.
+- null: QRA-eve coefficient <= 0.
+- procedure: Date every refunding policy statement from Treasury's quarterly refunding archive. The eve is the last NYSE/SIFMA session before the statement date. Daily returns are y_{t-1}/252 minus modified duration x dy, as in T-574. Fit on 2010-02..2026-11. Halves: up to 2017-12 and from 2018-01. Report separately the events not adjacent to an FOMC meeting (more than 2 sessions apart) and those after 2024-03 (post-preprint). Tradable check, reported only: IEF close-to-close on the eve, minus 1 bp per round trip.
+- data: FRED DGS10, DGS30 (keyless); Treasury quarterly refunding archive (home.treasury.gov); FOMC statement dates (stored for T-341); IEF daily closes. · min n: 60
+- pass: QRA-eve coefficient >= 3 bps with one-sided HAC p < 0.05, positive in both halves, and positive in the non-FOMC-adjacent subset. Power note: with about 65 events the coefficient's SE is about 8 bps, so only a true effect of 13 bp or more passes reliably.
+- controls: Day-of-month and FOMC dummies absorb T-574 and pre-FOMC effects. Placebo: the same weekday one week earlier, with the same regression. One primary series (DGS10); DGS30 reported. Deflate with the Treasury-calendar family (T-442, T-574, T-589).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-783 · sp500-december-ytd-loser-pressure
+
+**Claim.** Among point-in-time S&P 500 members, the equal-weighted bottom-minus-top decile by year-to-date return at the last November close underperforms SPY-neutrally from that close to the last close on or before December 20, and outperforms from that close to the close of the 6th January session, by at least 50 bps each, over the archive's Decembers through 2025.
+
+- kind: flow · origin: web sweep 2026-12-15 (flowcal): S&P 500 year-to-date losers in December, https://www.nber.org/papers/w8745.pdf, https://www.nber.org/system/files/working_papers/w30716/w30716.pdf
+- statistic: Per-year spreads A (Dec window, expected < 0) and B (Dec-Jan window, expected > 0), net of 10 bps round trip per leg; mean over years with a t-test; count of years with the right sign.
+- null: Mean A >= 0, or mean B <= 0.
+- procedure: Rank members at the last November close by prior-year-end-to-November return. Deciles equal-weighted. Windows are contiguous and session-defined. Placebo 1: the same sort at the last June close, with the same window lengths. Placebo 2: replace the YTD sort with a July-to-November return sort (no tax-year meaning) and report the difference.
+- data: Point-in-time S&P 500 archive; delisting-aware daily closes; SPY. · min n: 13
+- pass: Mean A <= -50 bps and mean B >= +50 bps, each with one-sided p < 0.05 over years, each with the right sign in at least 70% of years, and each larger in magnitude than in the June placebo.
+- controls: Fixed windows declared here; two placebos; deflate with T-319 and the calendar family.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-784 · kalshi-kxinx-flow-day-close-dispersion
+
+**Claim.** On scheduled flow sessions (last session of each month; third Friday of Mar/Jun/Sep/Dec), the Kalshi S&P 500 daily-close bucket book at 15:50 ET under-states the dispersion of the official close: the ratio of realized squared error to book-implied variance is higher than on other sessions.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (flowcal): Kalshi S&P official-close markets on flow days, https://www.cftc.gov/filings/orgrules/rules11162653454.pdf, https://aeaweb.org/conference/2021/preliminary/paper/H9T4hef7, https://www.dimensional.com/chmedia/383623/source/measuring-the-costs-of-index-reconstitution-a-10-year-perspective.pdf, https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/
+- statistic: Ratio of mean (S - mu_book)^2 / sigma_book^2 on flow sessions to the same on non-flow sessions, where mu_book and sigma_book come from the bucket mid-prices normalized to sum to 1 at the 15:50 candle close. Bootstrap over sessions.
+- null: Ratio <= 1.
+- procedure: For every listed session, take bucket bid/ask from the 1-minute candle ending at or before 15:50 ET. Use mids, normalized, dropping buckets with no two-sided quote; if more than 20% of mass is unquoted, drop the session and count it. S = settlement value. Secondary: paired Brier on flow vs the 4 adjacent non-flow sessions. No trade test before a pass.
+- data: Kalshi public market, event and historical candlestick endpoints (keyless). · min n: 60
+- pass: Ratio >= 1.3 with one-sided bootstrap p < 0.05 over at least 60 flow sessions, and the flow-session ratio itself > 1 (the book is too narrow on those days, not just wide elsewhere). Only then register a maker or taker trade test with its own n.
+- controls: Flow tags from the calendar only; FOMC and CPI days excluded from both groups; session count and drops reported.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-787 · kalshi-gas-cpi-vs-eia-weekly
+
+**Claim.** At T-24h before the CPI release, a model mapping the reference month's EIA weekly US regular retail gasoline prices (and BLS seasonal factors) to Kalshi's gasoline CPI contracts scores a lower Brier than the ladder mid, on strikes with a two-sided book of spread <= 6c.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (macrodata): Gasoline CPI ladder vs a full month of EIA weekly retail prices, https://www.clevelandfed.org/-/media/project/clevelandfedtenant/clevelandfedsite/publications/working-papers/2024/wp2406.pdf, https://api.elections.kalshi.com/trade-api/v2/series?category=Economics
+- statistic: Release-clustered mean of Brier(model) - Brier(mid) over eligible strike-rows. Secondary: mean net P&L per contract of taker trades where |model - ask/bid| > fee + 3c.
+- null: Brier difference is 0 or above.
+- procedure: Regress the first-release NSA monthly log change of CPI gasoline on the log change of the month's mean EIA weekly price (expanding window, 2010 onward, first releases only). Residual sigma comes from past months only. KXUSGASCPI: convert to the SA level with the factor in force and compute P(level > K). Legacy KXCPIGAS/CPIGAS: compute P(SA MoM % > K) under each event's own rule. Snapshot at T-24h from candles stamped at or before then. Rows need spread <= 6c.
+- data: EIA weekly retail gasoline (keyless); ALFRED CUSR0000SETB01 / CUUR0000SETB01 vintages; BLS seasonal factor files; Kalshi KXUSGASCPI, KXCPIGAS, CPIGAS events, candles and settlements. · min n: 20
+- pass: Over at least 20 releases: the release-cluster bootstrap 95% upper bound of the Brier difference is below 0, AND the secondary taker P&L is not negative (point estimate > 0) on traded rows.
+- controls: Placebo: the model built with the previous month's EIA prices only, which tests whether the edge needs the observed month. Persistence baseline: last month's index. Legacy and new rules are reported separately. One spec is fixed in advance. Merge with the commodities lane's identical row.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-788 · kalshi-core-pce-after-cpi-ppi
+
+**Claim.** At T-24h before the BEA personal income release, a fixed translation of the already-published CPI and PPI components into core PCE MoM scores a lower Brier than the Kalshi KXPCECORE mid on the two strikes nearest the translation's point estimate.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (macrodata): Core PCE ladder after CPI and PPI are out, https://www.clevelandfed.org/-/media/project/clevelandfedtenant/clevelandfedsite/publications/working-papers/2024/wp2406.pdf, https://api.elections.kalshi.com/trade-api/v2/series?category=Economics
+- statistic: Release-clustered mean of Brier(translation) - Brier(mid) on the two strikes bracketing the point estimate. Secondary: taker net P&L beyond fee + 3c.
+- null: Brier difference is 0 or above.
+- procedure: Regress first-release core PCE MoM on first-release core CPI MoM and the PPI components BEA uses (airline passenger services, portfolio management, physician, hospital, home health). Use an expanding window and fix the spec in advance. Residual sigma comes from past releases only. Probability of the one-decimal print > K uses the rounding rule (> K iff unrounded >= K+0.05). Snapshot candles at or before T-24h, spread <= 6c.
+- data: ALFRED PCEPILFE and CPILFESL vintages; BLS PPI first releases; Kalshi KXPCECORE and legacy PCECORE events, candles and settlements. · min n: 24
+- pass: Over at least 24 releases: the release-cluster bootstrap 95% upper bound of the Brier difference is below 0, AND the taker P&L point estimate is above 0.
+- controls: Baseline: core CPI MoM alone, which tests whether PPI adds anything the crowd misses. One spec. First releases only. Months with a BEA comprehensive revision are flagged.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-789 · kalshi-claims-seasonal-factor-weeks
+
+**Claim.** At Wednesday 20:00 ET before each weekly claims release, a forecast of SA initial claims built from the prior week's first-print NSA claims, last year's same-week NSA ratio and the factor file in force scores a lower Brier than the Kalshi KXJOBLESSCLAIMS mid. The gain is concentrated in the pre-declared holiday and seasonal-turn weeks.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (macrodata): Weekly claims ladder and pre-published seasonal factors, https://www.bls.gov/lau/seasonal-adjustment-for-weekly-unemployment-insurance-claims.htm, https://www.federalreserve.gov/pubs/feds/2007/200712/200712abs.html, https://api.elections.kalshi.com/trade-api/v2/series?category=Economics
+- statistic: Week-clustered mean of Brier(model) - Brier(mid) over strike-rows with spread <= 6c. Holiday and other weeks are reported separately.
+- null: Brier difference is 0 or above.
+- procedure: NSA_hat(t) = NSA_first(t-1) * NSA(t-52)/NSA(t-53). SA_hat = NSA_hat / factor(t) from the file in force. Sigma is the past-weeks residual. P(SA >= K) is normal. Candles at or before Wednesday 20:00 ET. Holiday weeks (Thanksgiving, Christmas, New Year, July 4, Labor Day, Easter, January turn) are declared in advance.
+- data: DOL weekly release archive and seasonal factor files; ALFRED ICNSA/ICSA; Kalshi KXJOBLESSCLAIMS (+ legacy) events, candles and settlements. · min n: 100
+- pass: Over at least 100 weeks: the week-cluster bootstrap 95% upper bound of the Brier difference is below 0 pooled, AND the taker P&L point estimate beyond fee + 2c is above 0.
+- controls: Persistence baseline (last SA print). No same-release inputs. Shared holiday-week list with the publicclock lane's width row.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-790 · fed-bucket-maker-bid-fill-selection
+
+**Claim.** On Kalshi KXFEDDECISION and KXCBDECISION* buckets on which the children's recorder fires (two_venue, >= 0.90 within 7 days), a 100-contract YES bid one tick under the best bid from the fire until decision minus 10 minutes, filled only on later Kalshi prints strictly below it, is not adversely selected: its filled contracts mark out no worse than -0.5c at +60 minutes against the Kalshi mid, and its settlement net return per $1 is at least the first-price taker's on the same fires.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (pmmaker): Fed decision-bucket maker bid, held to settlement, https://www.ifo.de/DocDL/cesifo1_wp12122.pdf, https://help.kalshi.com/incentive-programs/liquidity-incentive-program, https://www.cftc.gov/filings/orgrules/rules09212628660.pdf, repo:pointless-repo/arb-scanner/src/fed_watch.py
+- statistic: Primary: mean +60 min markout per filled contract (Kalshi two-sided mid at fill + 60 min minus fill price), meeting-clustered. Secondary: fill share; settlement net return per $1 of filled cost, maker minus taker on the same fires; the same markout against the Polymarket mid (reference only).
+- null: Mean +60 min markout per filled contract <= -0.5c (fills arrive on bad news by more than the spread and fee they save).
+- procedure: Fire set = the recorder's two_venue fires (forward from 2026-10-13) plus reconstructed fires for 2024-2026 meetings using the same rule, fixed before any fill is read. At t0 post a virtual 100-contract YES bid at best_bid - 0.01 (best_bid from the live book when recorded, else the 1-minute candle whose END is at or before t0). Fill on prints strictly below the bid, up to printed size, after t0 and before decision - 10 min. Mark each fill to the Kalshi two-sided mid at fill + 60 min (drop if one-sided; never last trade). Hold to settlement; Kalshi maker fee on the trade date. Taker leg: ask at t0 plus taker fee. Every filled fire that settles NO is listed individually.
+- data: Kalshi public trades, historical trades, candlesticks and settlements; arb-scanner fed_watch / cb_watch SQLite fires; Polymarket mids (read-only reference). · min n: 20
+- pass: >= 20 filled fire-buckets across >= 8 decision meetings; mean +60 min markout >= -0.5c with meeting-clustered 95% CI lower bound > -1.5c, AND maker settlement net per $1 >= taker's on the same fires. A PASS is an execution choice for T-742, funds nothing alone, and stays 'short-vol, unproven' until T-742's forward record exists.
+- controls: t0 book from data at or before t0 only; candle end stamps; telegraphed vs contested meetings reported separately; one offset, one deadline; reconstructed fires flagged and reported apart from recorder fires; settlement losses listed, not averaged away.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-793 · kalshi-maker-toxicity-pull-filter
+
+**Claim.** On Kalshi single-name markets (fixed rule below), maker fills that arrive when the trailing 50-trade signed taker imbalance against the maker exceeds the market's own trailing 1,000-trade baseline by >= 0.4 mark out at least 1c worse at +30 min than fills within 0.1 of the baseline, and a touch maker that pulls on that rule has a higher mean strict-fill markout than one that does not.
+
+- kind: flow · origin: web sweep 2026-12-15 (pmmaker): One-sided-flow toxicity pull rule for a touch maker, https://law.stanford.edu/publications/adverse-selection-in-prediction-markets-evidence-from-kalshi/, https://conference.nber.org/conf_papers/f243677.pdf, https://arxiv.org/html/2606.04217v1
+- statistic: High-minus-low mean +30 min markout per maker fill, by maker side (maker sold YES / maker bought YES), market-clustered; pull minus no-pull strict-fill markout.
+- null: High-deviation fills mark out no worse than low-deviation fills (difference > -1c) in single-name markets.
+- procedure: Kalshi settled markets, pre-close, excluding the final hour, in-play windows (start_check, backoff 1200 s) and KXMVE combos. Maker side = opposite of taker_outcome_side. Imbalance and baseline from trades strictly before the fill. Markout = two-sided candle mid (candle ending at or after fill + 30 min, first such) minus fill price, signed to the maker; fills with no two-sided candle dropped. Single-name = series whose event names a person or a single company/team action; broad-based = index, weather, economic release, sports game; fixed now. Then a touch maker on strict fills with and without the pull rule.
+- data: Kalshi /historical/trades, /markets/trades, candlesticks, /series metadata (public). · min n: 5000
+- pass: Single-name: difference <= -1c with market-clustered 95% CI below zero in BOTH maker sides, and pull-rule strict-fill markout exceeds no-pull by >= 0.3c. Broad-based reported, not judged.
+- controls: Baseline-relative imbalance removes the structural YES-buy skew; results split by maker side; one window, one threshold; classification fixed before the read; in-play backoff.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-794 · maker-markout-by-time-to-resolution
+
+**Claim.** On Kalshi non-sports series with rule-fixed close times, maker fills in the last 10% of a market's scheduled life have a mean settlement-marked return per contract at least 1c lower than fills in the first 50% within the same 10c price band, so a touch maker that stops at 90% of life earns more per fill than one that runs to close.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (pmmaker): Maker fills decay toward resolution, https://arxiv.org/abs/2607.17991, https://www.ifo.de/DocDL/cesifo1_wp12122.pdf, https://arxiv.org/abs/2510.15205
+- statistic: Within-band (10c bands) difference in mean settlement-marked maker return per contract, late (90-100%) minus early (0-50%), band-weighted, market-clustered; stop-at-90% vs run-to-close strict-fill touch maker.
+- null: Band-adjusted late-minus-early >= -1c.
+- procedure: Universe: settled Kalshi markets in series whose close is fixed by rule (economic releases, daily weather, daily/weekly index and crypto, central-bank decisions), excluding sports, KXMVE and any 'by date' market. Life fraction from open_time to close_time. Maker fill = every print, maker opposite the taker flag; return = settlement minus price minus maker fee. Stratify by 10c band at fill. Then a strict-fill touch maker with and without the 90% stop.
+- data: Kalshi /historical/markets, /historical/trades, /markets/trades (public). · min n: 3000
+- pass: Band-adjusted late minus early <= -1c with market-clustered 95% CI below zero in at least 3 of the 4 largest categories, counting weather only if the result also holds in the 3 non-weather categories' pool.
+- controls: Price-band stratification; rule-fixed closes only; close_time never expiration_time; categories reported, not picked; weather reported separately because its late effect is a known post-realization mechanism.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-797 · kalshi-news-favourite-fade-forward
+
+**Claim.** On a frozen list of Kalshi World and news 'will X happen by <date>' series (excluding scheduled votes, elections, data releases and approval ratings), the favourite side quoted at an ask in [0.80, 0.95] at 72 h before the scheduled deadline resolves YES less often than its ask, and buying the other side at its ask, held to settlement, nets > 0 per $1 after Kalshi's taker fee, on markets settling after registration.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (politics): Fade news and geopolitics favourites forward on Kalshi, repo:/home/user/pointless-repo/docs/RESOLVED_MARKET_STUDY_2026-09-23.md, https://arxiv.org/html/2602.19520v1, https://econpapers.repec.org/RePEc:nbr:nberwo:35846, https://people.duke.edu/~clemen/bio/Published%20Papers/45.PredictionMarkets-Page&Clemen-EJ-2013.pdf
+- statistic: Primary: event-clustered mean of (favourite outcome - favourite ask). Secondary: mean net return per $1 on the non-favourite side, event-clustered.
+- null: Mean favourite gap >= 0, or non-favourite net return <= 0.
+- procedure: Freeze the series list and the scheduled-deadline parser before any data. For each market settling after registration, read the last two-sided quote with candle end_period_ts <= deadline - 72 h; if one side's ask is in [0.80, 0.95], record the favourite gap and buy the other side at its ask; fee ceil(0.07 x C x p x (1-p)) per order; hold to settlement. One market per event per deadline (ladders collapse to the market nearest 0.875). Report the 2024-2026 Kalshi historical run separately as replication.
+- data: Kalshi public /series, /events?with_nested_markets=true, /historical/markets, candlesticks (keyless); settlement result field. · min n: 300
+- pass: Favourite gap < 0 with event-clustered t <= -2 and non-favourite net return > 0 with t >= 2, on >= 300 markets from >= 100 events, same sign in both halves by settlement date.
+- controls: Scheduled deadline, never close_time; two-sided book; one band, one horizon; category list disjoint from kalshi-politics-underconfidence-oos and registered with it; event clustering; report Trump-related and non-Trump series separately.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-798 · pmus-politics-follows-kalshi-maker
+
+**Claim.** On hand-audited identical political contracts listed on Kalshi and Polymarket US, after a Kalshi mid move of >= 2c within 60 s the Polymarket US mid closes >= 20% of the cross-venue gap within 5 minutes, and a minimum-size Polymarket US maker order one tick inside on the side Kalshi moved has positive mean markout at 180 s on strict trade-through fills.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (politics): Polymarket US politics book follows Kalshi, repo:/home/user/pointless-repo/docs/PMUS_KALSHI_RESULT_2026-10-14.md, https://www.cftc.gov/filings/orgrules/rules12012660742.pdf, https://arxiv.org/html/2602.19520v1
+- statistic: Beta of next-5-min PMUS mid change on (Kalshi mid - PMUS mid) in event samples, pair-clustered; mean strict-fill markout per contract at 180 s (30 min secondary).
+- null: Beta <= 0.05, or markout <= 0.
+- procedure: Audit pairs (same resolution source and deadline) before data. Record both books every 20 s. Events = Kalshi mid move >= 2c in 60 s with both books two-sided. Regress as in PMUS_KALSHI. Maker leg in paper: rest one tick inside at the event, fill only when the PMUS tape prints through the price, no maker fee, mark at 180 s and 30 min against the PMUS mid.
+- data: Kalshi public orderbook; Polymarket US gateway book/bbo (keyless); PMUS tape from sportsbot us-tape for fills. · min n: 200
+- pass: Beta >= 0.20 with pair-clustered t >= 3 on >= 20 pairs and >= 200 events; then >= 200 strict fills with mean 180 s markout > 0 and t >= 2.
+- controls: Gaps > 5 points flagged suspect_match and excluded; no last-trade prints; strict fills judged, queue-front fills reported only; reverse direction (Kalshi follows PMUS) reported.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-800 · kalshi-politics-underconfidence-oos
+
+**Claim.** On a frozen list of Kalshi Elections and scheduled-vote Politics series settling after 2025-12-31, buying the favourite at its ask in [0.60, 0.85] at 14 days before the scheduled resolution date, held to settlement, earns a mean net return per $1 above zero after Kalshi's taker fee, and the logistic recalibration slope of outcome on logit(mid) at 1 week to 1 month exceeds 1.0.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (politics): Kalshi politics favourites underpriced at long horizons, https://arxiv.org/html/2602.19520v1, https://people.duke.edu/~clemen/bio/Published%20Papers/45.PredictionMarkets-Page&Clemen-EJ-2013.pdf, https://econpapers.repec.org/RePEc:nbr:nberwo:35846, https://ideas.repec.org/p/cpr/ceprdp/20631.html
+- statistic: Event-clustered mean net return per $1 on the favourite; recalibration slope with event-cluster bootstrap CI.
+- null: Net return <= 0, or slope <= 1.0.
+- procedure: Freeze the series list (disjoint from the news-fade list) before data. Last two-sided quote with candle end_period_ts <= scheduled date - 14 d; buy favourite at ask if in [0.60, 0.85]; fee ceil(0.07 x C x p x (1-p)); hold to settlement. Multi-bracket events contribute one market (the favourite). Report gross, net, and net minus (DTB3 - 3.5% APY) pro-rated.
+- data: Kalshi /historical/markets, /events, candlesticks (keyless). · min n: 300
+- pass: Net return > 0 with event-clustered t >= 2 on >= 300 markets from >= 80 events, and slope bootstrap CI lower bound > 1.0; the 2026-11-03 midterm night reported separately and the pass must hold without it.
+- controls: Scheduled date not close_time; one band, one horizon; two-sided books; event clustering; registered jointly with kalshi-news-favourite-fade-forward.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-801 · political-deadline-action-yes-premium
+
+**Claim.** On a frozen list of Kalshi political deadline series (confirmations, bills signed, executive actions, shutdown begins/ends), the side whose YES requires a change from the status quo by the deadline, quoted in [0.20, 0.60] at 7 days before the scheduled deadline, resolves YES less often than its price by more than a favourite-matched control, and buying its NO at the ask nets > 0 after the taker fee.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (politics): Action-YES premium on political deadline markets, https://www.legalsportsreport.com/?p=288803, https://history.house.gov/Institution/Shutdown/Government-Shutdowns/, https://www.everycrsreport.com/files/2026-09-16_R41759_26682efe34d7e1c5dee4c3abeed1da047c878f31.html, https://news.kalshi.com/p/kalshi-government-shutdown-market-forecast-record-high
+- statistic: Event-clustered mean of (action outcome - action ask) minus the same quantity for price-matched non-action Kalshi politics markets at the same horizon; secondary NO net return per $1.
+- null: Difference >= 0, or NO net return <= 0.
+- procedure: Classify each series' action side from the rules text before outcomes. Quote at deadline - 7 d (candle end_period_ts), two-sided; if the action side's ask is in [0.20, 0.60] record the gap and buy NO at its ask; fee charged; hold to settlement. Control: markets from the underconfidence list in the same price band and horizon. Ladders of the same deadline collapse to one.
+- data: Kalshi /historical/markets, rules_primary, candlesticks, settlement (keyless). · min n: 150
+- pass: Difference < 0 with event-clustered t <= -2 and NO net > 0 with t >= 2 on >= 150 markets from >= 50 events.
+- controls: Scheduled deadline; outcome-blind labelling; one band, one horizon; price-matched control removes the favourite-longshot effect.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-802 · discretionary-resolution-tail-risk
+
+**Claim.** On Kalshi, markets whose settlement source is discretionary (transcripts, media-outlet lists, 'announces') and whose favourite ask is >= 0.97 within 24 h of the scheduled close settle against the favourite more often than the ask plus fee implies, and more often than mechanically settled series (economic releases, index levels, official tallies) at the same price.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (politics): Near-certain prices on discretionary settlement sources, https://www.legalsportsreport.com/?p=288803, https://www.npr.org/2026/08/13/nx-s1-5930689/cftc-probe-mention-markets-prediction-markets-kalshi, https://lawreview.uchicago.edu/online-archive/when-market-watches-court
+- statistic: Reversal rate by group with event-clustered bootstrap CI; difference discretionary - mechanical; mean net return per $1 of buying the favourite at the ask.
+- null: Discretionary reversal rate <= mechanical rate, or favourite net return >= 0 in the discretionary group.
+- procedure: Classify every series by settlement_sources and rules text into discretionary / mechanical before outcomes. For each market take the first hourly candle in the final 24 h (end_period_ts) whose favourite ask is in [0.97, 0.99]; record settlement; fee charged on the hypothetical favourite buy.
+- data: Kalshi /series (settlement_sources), /historical/markets (rules_primary, result), candlesticks; keyless. · min n: 1000
+- pass: On >= 1,000 markets from >= 150 events per group: discretionary minus mechanical reversal rate > 0 with event-clustered CI lower bound > 0, and favourite net return < 0 in the discretionary group with t <= -2.
+- controls: Outcome-blind classification; asks not prints; event clustering; mention series reported separately from other discretionary series.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-804 · pmms-realized-window-vs-kalshi-mortgage
+
+**Claim.** On Kalshi weekly PMMS 30-year ladders (KX30YMORTW, plus legacy FRM events after the 2022-11-17 method change, pooled with an indicator), at 10:30 ET on release day a normal model centred on the mean of the Optimal Blue OBMMIC30YF values for the PMMS window (as published by then), plus the trailing bias, with sd from trailing out-of-sample residuals, scores a lower Brier than the book mid, and its taker side nets more than 0 after fees.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (publicclock): PMMS week already realized: Optimal Blue window mean vs Kalshi mortgage ladder, https://www.freddiemac.com/pmms/about-pmms, https://fred.stlouisfed.org/series/OBMMIC30YF, https://fred.stlouisfed.org/graph/fredgraph.csv?id=OBMMIC30YF,MORTGAGE30US, https://api.elections.kalshi.com/trade-api/v2/events/KX30YMORTW-26DEC10
+- statistic: Per event: mean over strikes of Brier(model) - Brier(mid); per traded contract: net PnL after fee. Both clustered by event (block bootstrap).
+- null: The book already contains the window mean: Brier difference >= 0, taker mean net <= 0.
+- procedure: For each release (Thursday, or Wednesday when Thursday is a holiday; window per Freddie Mac rules): model mean = mean of the window's OBMMI values, first-published where ALFRED has them, else a forward record + trailing-52-week mean residual; sd = trailing-52-week residual sd (out of sample). Snapshot each strike's yes_bid/yes_ask at 10:30 ET (or 2h before close on a Wednesday release) from candlesticks, after verifying the candle stamp convention against a finer series. Buy YES at the ask or NO at 1-bid when model edge >= 0.05 after fee; hold to settlement. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)) times the series fee multiplier read from /series/{ticker} (sportsbot/exchanges/kalshi.py FEE_RATE 0.07, per-series multipliers; assume 1.0 when unknown). Report the naive baseline (last PMMS print, same sd rule) alongside.
+- data: FRED/ALFRED OBMMIC30YF (keyless, copyrighted, citation required); Kalshi KX30YMORTW and legacy FRM candlesticks and expiration_value; FRED MORTGAGE30US as a cross-check only. · min n: 60
+- pass: Over >= 60 post-2022-11-17 events: Brier difference < 0 with 95% event-bootstrap CI excluding 0, AND taker mean net > 0 with t >= 2.0 clustered by event, AND both chronological halves positive, AND the model beats the naive last-print baseline on Brier.
+- controls: First-release inputs only; snapshot strictly before close and before noon; bias and sd fitted on prior weeks only; legacy FRM vs KX reported separately as well as pooled; pre-2022-11 survey-era events excluded; bid/ask only, never last price.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-807 · claims-ladder-width-holiday-seasonal-weeks
+
+**Claim.** On Kalshi KXJOBLESSCLAIMS the ladder-implied distribution at Wednesday 20:00 ET is too narrow in weeks whose pre-published seasonal factors expect an absolute NSA week-over-week change above 20%: the ratio of realized |first-release SA - implied mean| to implied sd is at least 1.25 times the same ratio in unflagged weeks.
+
+- kind: volatility · origin: web sweep 2026-12-15 (publicclock): Jobless claims ladder width in seasonal-factor-heavy weeks, https://www.dol.gov/ui/data.pdf, https://www.federalreserve.gov/econres/feds/files/2026010pap.pdf, https://www.chicagofed.org/publications/blogs/chicago-fed-insights/2023/ui-claims-google-trends, https://ideas.repec.org/a/eee/intfor/v38y2022i2p567-581.html
+- statistic: Ratio R = RMS(z) flagged / RMS(z) unflagged where z = (first-release SA - implied mean)/implied sd from bid/ask mids; secondary: PIT histogram tails by flag; tail-buy net after fee reported only.
+- null: R <= 1.0.
+- procedure: Flags from the DOL seasonal factor file published before each week, threshold 20% fixed now. Implied distribution from strike mids at Wednesday 20:00 ET (requires two-sided books on at least 4 strikes, else drop the week). Compute z per week; bootstrap R by week. Also report the tail strangle (YES below lowest, NO above highest strike with implied < 0.15, at the ask, Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)) times the series fee multiplier read from /series/{ticker} (sportsbot/exchanges/kalshi.py FEE_RATE 0.07, per-series multipliers; assume 1.0 when unknown)) as descriptive.
+- data: DOL weekly releases and seasonal factor files (keyless); Kalshi KXJOBLESSCLAIMS and legacy JOBLESS candlesticks and expiration_value; shared recorder with macrodata kalshi-claims-seasonal-factor-weeks. · min n: 100
+- pass: Over >= 100 weeks including >= 25 flagged: R >= 1.25 with week-bootstrap 95% CI lower bound > 1.0. A trading claim needs a separate pre-registration on a forward record.
+- controls: First-release SA only; snapshot before the 08:30 embargo; one flag threshold; weeks without two-sided books dropped before looking at outcomes.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-808 · biggest-quake-realized-max-poisson-tail
+
+**Claim.** On Kalshi biggest-earthquake ladders, P(bucket) from the realized maximum USGS magnitude as reported at the snapshot plus a Gutenberg-Richter Poisson tail (with an aftershock-clustering adjustment fitted on the prior 20 years) for the remaining period scores a lower Brier than the book mid; trading either side where model edge >= 0.05 after fee nets more than 0.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (publicclock): Biggest earthquake ladder: realized maximum plus Poisson tail, https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php, https://assets.kalshi.com/regulatory/product-certifications/BIGGESTQUAKE.pdf, https://api.elections.kalshi.com/trade-api/v2/series
+- statistic: Per event: Brier(model) - Brier(mid) across buckets; taker net per contract, both clustered by event.
+- null: Book Brier <= model Brier, or taker mean net <= 0.
+- procedure: Daily 12:00 UTC snapshot; realized max from USGS records as they stood at the snapshot (superseded versions, or a forward recorder); rates fitted only on data before each event; buy YES or NO at the ask side with edge >= 0.05 after fee, symmetric, hold to settlement. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)) times the series fee multiplier read from /series/{ticker} (sportsbot/exchanges/kalshi.py FEE_RATE 0.07, per-series multipliers; assume 1.0 when unknown). Report favourite-side (price >= 0.90) trades separately as the T-378 comparison.
+- data: USGS FDSN event API (keyless, includesuperseded for magnitude history), Kalshi candlesticks and expiration_value. · min n: 100
+- pass: Over >= 100 events: Brier difference < 0 with 95% CI excluding 0 AND taker mean net > 0 with t >= 2.0 clustered by event, both halves positive, and not driven solely by the favourite-side subset.
+- controls: Magnitude-as-of-snapshot only; events overlapping in period (daily inside monthly) clustered together; one rate model fixed before scoring.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-810 · fed-cb-rule-vs-generic-favourite-baseline
+
+**Claim.** On Kalshi, central-bank decision buckets whose ask first reaches [0.90, 0.99] within 7 days of the scheduled decision settle YES more often, relative to that ask, than structure-matched Kalshi economics favourites with no deep same-event reference market, and the reference rule's own mean net return per $1 after the taker fee is positive.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (refprice): Fed/G10 rule vs generic favourite baseline, https://www.karlwhelan.com/Papers/Kalshi.pdf, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/FED.pdf, https://api.elections.kalshi.com/trade-api/v2/series?category=Economics
+- statistic: Calibration excess E[Y - ask] for the reference rule minus the same for the matched baseline, and the reference rule's mean net return per $1; event-clustered bootstrap.
+- null: Excess difference <= 0, or reference mean net <= 0.
+- procedure: Reference set: every settled Kalshi KXFEDDECISION/FED and KXCBDECISION* event, 2022 to latest; entry = closing yes_ask of the first hourly candle ending at least 1 h before the scheduled decision time, within 7 days of it, with ask in [0.90, 0.99]; one entry per event (the highest-priced bucket); buy at ask plus Kalshi's published taker fee, hold to settlement. Baseline A: mutually-exclusive-bucket Kalshi events settling on a scheduled US release with no traded same-event derivative (payrolls, unemployment rate, GDP, jobless claims, CPI YoY range buckets), same entry rule. Baseline B: threshold ladders, using only the threshold whose ask is nearest 0.90 at entry. Match on ask decile and days-to-decision bucket (0-1, 1-3, 3-7). Report by year and by bank.
+- data: Kalshi public API (events, markets, /historical candlesticks, results); scheduled decision/release times from the central banks' and BLS/BEA calendars. · min n: 60
+- pass: Reference mean net > 0 and excess difference > 0 with one-sided event-bootstrap p < 0.05 against Baseline A (Baseline B reported). With about 60 reference events the expected outcome is inconclusive; record it as such rather than lowering the bar.
+- controls: First qualifying candle only; asks, not last trades; one row per event; baseline structure-matched (mutually exclusive buckets vs thresholds handled separately); Polymarket record not pooled (different venue); results feed T-742's weighting only, never sizing.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-811 · cb-rule-norges-riksbank-snb-kalshi
+
+**Claim.** From the registration date forward, a Kalshi KXCBDNORWAY, KXCBDSWEDEN or KXCBDSWISS decision bucket whose ask is >= 0.90 between 7 days and 1.5 days before the decision (single-venue rule) settles YES often enough that buying at the first ask seen nets a positive mean return per $1 after Kalshi's taker fee.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (refprice): CB rule on Norges Bank, Riksbank and SNB, https://api.elections.kalshi.com/trade-api/v2/series?category=Economics, https://www.federalreserve.gov/econres/feds/files/2026010pap.pdf
+- statistic: Mean net return per $1 across fires; Wilson upper bound on the loss rate; reported separately from T-742's two_venue read.
+- null: Mean net return <= 0.
+- procedure: Add the three series to the children's CB recorder with the existing single_venue rule; record the first ask seen in the window; settle from Kalshi results; a failed read skips the meeting.
+- data: Kalshi public API events/markets/results (keyless). · min n: 40
+- pass: Mean net > 0 with at most one loss in the first 40 fires; never pooled with two_venue rows for T-742's registered read.
+- controls: Forward only, no backfill; separate scoring from two_venue fires; generic-favourite baseline (row 1) reported alongside; minimum size only, no sizing input.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-813 · kalshi-cpi-ladder-tail-underdispersion
+
+**Claim.** At T-1h before each headline CPI release, buying YES at the ask on the highest Kalshi KXCPI 'above X' threshold whose YES ask is in [0.05, 0.20] (upper tail, primary) earns a positive mean net return per $1 after the taker fee; the lower tail (NO on the lowest threshold whose NO ask is in [0.05, 0.20]) is a pre-declared secondary.
+
+- kind: volatility · origin: web sweep 2026-12-15 (refprice): Kalshi CPI density too narrow: buy the tails, https://eprints.gla.ac.uk/390184/1/390184.pdf, https://arxiv.org/pdf/2606.30040, https://www.karlwhelan.com/Papers/Kalshi.pdf
+- statistic: Mean net return per $1 per release, release-clustered bootstrap; secondary: lower tail; Holm across the two.
+- null: Mean net <= 0.
+- procedure: All settled KXCPI (headline) releases, and KXCPICORE reported separately: snapshot = candle ending at or before T-1h with a live two-sided book on the chosen threshold; buy at ask plus Kalshi's taker fee for that date; settle on Kalshi's result. Report 2022-23, 2024-26 and post-publication (releases after Goel's IREF 2026 paper) separately.
+- data: Kalshi public API events, /historical candlesticks, results (keyless); BLS CPI for checking settlement. · min n: 45
+- pass: Upper-tail mean net > 0 with release-bootstrap lower bound > 0 (Holm-adjusted), positive in both 2022-23 and 2024-26, and not negative in the post-publication subset.
+- controls: Asks only; live-ask requirement; threshold chosen from the T-1h snapshot; one upper-tail trade per release; no pooling of headline and core; BDW longshot losses as the stated counter-prior.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-815 · booklines-dk-move-follow-pmus
+
+**Claim.** On Polymarket US NFL/NBA/NHL/MLB moneylines, when the de-vigged ESPN DraftKings current home probability changes by >= 2c between the T-60 and T-15 book_lines checkpoints and the Polymarket US mid changes by less than half as much in the same direction, buying the move side at the T-15 US ask nets > 0 per contract to settlement after the 0.0695 taker fee.
+
+- kind: flow · origin: web sweep 2026-12-15 (sportsline): Follow a DraftKings line move that Polymarket US has not matched, repo:/home/user/pointless-repo/docs/EDGE_VERDICT_2026-09-23.md#result-26, repo:/home/user/pointless-repo/sportsbot/signals/book_lines.py, https://ideas.repec.org/a/inm/ormnsc/v70y2024i12p8583-8611.html, https://oddspapi.io/blog/soft-book-lag-pinnacle/
+- statistic: Mean net cents per contract, game-clustered one-sided t.
+- null: Mean net <= 0.
+- procedure: From book_lines snaps: move = book_home(T-15) - book_home(T-60); us_move from two-sided mids. Trigger if |move| >= 0.02 and 0 <= sign(move)*us_move < |move|/2. Buy the move side at the T-15 ask, fee 0.0695 p(1-p), hold to settlement, one trade per game. Report separately (not eligible): opposite-sign US moves, the fade, and 1c/3c thresholds.
+- data: book_lines.sqlite rows with game start after the registration date; ESPN settlement. · min n: 100
+- pass: >= 100 post-registration trades, mean net > 0 with one-sided t >= 1.65 (the user's book-lines bar). Mean <= 0 at 100 trades kills it.
+- controls: Exclude games where the ESPN line is identical at T-60 and T-15 while the provider timestamp is stale; no threshold grid in the eligible test; overlap with the Result 26 level rule reported (trades triggered by both).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-821 · kalshi-post-final-settlement-lag-yield
+
+**Claim.** On Kalshi MLB/NBA/NHL/NFL single-game winner markets, buying the decided winner by lifting the ask between the league's official final + 120 s and Kalshi settlement earns a positive mean net return per contract after the direct-member taker fee, with a settled-loss rate whose 95% upper bound is below the breakeven loss rate.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (structure): Kalshi post-final settlement-lag yield, https://help.kalshi.com/navigating-the-exchange/your-portfolio/apy-on-kalshi, https://docs.kalshi.com/getting_started/fee_rounding.md, https://cftc.gov/filings/orgrules/rule091222kexdcm003.pdf, https://fred.stlouisfed.org/series/DTB3
+- statistic: Mean net return per contract (cents) over buyer-initiated winner-side prints in the window; one observation per game (the first qualifying print); count of settled losses with its exact binomial 95% upper bound, compared with the breakeven loss rate (mean gross margin / mean entry price).
+- null: Mean net return <= 0, or the 95% upper bound on the loss rate >= the breakeven loss rate.
+- procedure: Step 0 (gating, read before any outcome): count games with at least one buyer-initiated winner print in [final+120 s, settlement_ts) and report the median minutes from final to settlement; if fewer than 30% of games have one, stop and record 'not tradable'. Step 1: per game, entry = first such print (taker_side = winning side), price p in [0.95, 0.99]; exit $1 at settlement; fee 0.07 p(1-p) ceiled to 6 dp with direct-member $0.0001 alignment (FCM full-cent cost reported as a sensitivity). Date split 70/30.
+- data: Kalshi public trades and /historical (keyless, paced for 429s); Kalshi market objects (result, settlement_ts); MLB Stats API and ESPN official final timestamps. · min n: 3000
+- pass: Confirmation-half mean net >= 0.3c per contract with game-day-clustered t >= 2, discovery half same sign, and the exact 95% upper bound on the pooled loss rate below the breakeven loss rate (at a 0.99 entry about 0.9%, which needs roughly 3,000+ games with zero losses). Report median print size at entry; size is descriptive and is not part of the pass.
+- controls: Official league final, never Kalshi close_time; buyer-initiated prints only; one entry per game; no price-band search beyond the fixed [0.95, 0.99]; reversals and venue resettlements listed individually and counted as losses; no in-play logic (CLAUDE.md: no in-play taker code); a forward one-month book capture for depth before anything is sized.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-822 · kalshi-combo-legcount-markup-no-side
+
+**Claim.** On Kalshi cross-game sports combos (all legs game-winner markets in distinct games) with >= 5 legs and R = executed price / product of contemporaneous leg prices >= 1.05, the NO side at the executed price returns > 0 per $ net of the taker fee when held to settlement, on dates after 2026-10-02 that no earlier combo test read.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (structure): Kalshi long combos above the leg product: NO side, https://arxiv.org/html/2607.14430, file:///home/user/pointless-repo/docs/COMBO_2026-10-05.md, file:///home/user/pointless-repo/docs/COMBO_HOUSE_SIDE_PREREG_2026-10-14.md, https://docs.kalshi.com/getting_started/rfqs.md
+- statistic: Mean net NO return per $ ((p - y)/(1 - p) - 0.07 p(1-p)/(1 - p)) in the fixed cell, one observation per combo market; secondary: OLS slope of log R on leg count.
+- null: Mean net NO return per $ <= 0.
+- procedure: For each combo trade after 2026-10-02 with all legs sports game winners: each leg's last trade at or before the combo trade and within 300 s (drop otherwise); R = p / product. Keep the first qualifying trade per market. Cell: legs >= 5 and R >= 1.05, fixed. Bounce sensitivity: recompute with each leg price shifted half a tick against the cell. Cluster by slate date; first 70% of dates discovery, last 30% confirmation.
+- data: Kalshi public trades, combo market objects (legs, result) and leg trades, keyless; /historical for older dates. · min n: 500
+- pass: Confirmation half: mean > 0 with date-clustered bootstrap 95% lower bound > 0 on >= 500 combos over >= 15 dates; discovery same sign; result survives the half-tick bounce sensitivity; log-R slope > 0.01 per leg with t >= 2.
+- controls: Excludes Aug 17-30 and the Aug 20-Oct 2 maker-test windows; cross-game sports legs only; maker-fee regime noted; counts as the third trial in the combo DSR family; a PASS justifies only a paper RFQ responder.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-826 · kalshi-subcent-longshot-combo-overpricing
+
+**Claim.** Kalshi combos whose last print at or before their first leg's start is below $0.01 (sub-cent grid, from 2026-09-03) settle YES at less than half the sum of their prices.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (structure): Sub-cent longshot combos overpriced, https://docs.kalshi.com/changelog.md, https://arxiv.org/html/2607.14430, https://www2.gwu.edu/~forcpgm/2026-001.pdf, file:///home/user/pointless-repo/docs/COMBO_HOUSE_SIDE_PREREG_2026-10-14.md
+- statistic: Ratio R = YES count / sum of entry prices over the cell; slate-clustered bootstrap CI; NO net per $ reported.
+- null: R >= 0.5.
+- procedure: All settled KXMVE*/KXMVECROSSCATEGORY combos closing 2026-09-03 or later; entry = last trade at or before the earliest leg start, price in (0, 0.01); one observation per combo; cluster by slate date; first 70% of dates discovery, last 30% confirmation.
+- data: Kalshi public trades, combo market objects, leg market start times (keyless; *_dollars fields). · min n: 20000
+- pass: R < 0.5 with slate-clustered bootstrap 95% upper bound < 0.8, with the sum of entry prices >= 100 (about 100 expected hits) in total and >= 30 in the confirmation half, and both halves below 0.8.
+- controls: Voided legs excluded; entry before any leg starts; per-combo weighting; regime marks at Sep 17 (KXMVECROSSCATEGORY) and Dec 4 (allowed_leg_misses combos excluded).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-828 · kalshi-small-taker-markout-by-size
+
+**Claim.** On Kalshi pre-start sports and pre-release economics markets from 2026-07 to the latest settled data, makers filled by taker ORDERS in the bottom size decile (prints aggregated by market, taker side and timestamp; deciles set within series on data before 2026-07) earn a +5 min mid markout at least 0.5c per contract better than makers filled by top-decile orders. In stage 2, market-hours with a small-order share above the median give a strict-fill touch-maker markout above that of the other market-hours.
+
+- kind: flow · origin: web sweep 2026-12-15 (venues): Small taker trades are uninformed: maker markout by trade size, https://robinhood.com/us/en/support/articles/event-contracts-overview/, https://help.coinbase.com/es-us/coinbase/prediction-markets/intro, https://www.ifo.de/DocDL/cesifo1_wp12122.pdf, https://help.kalshi.com/en/articles/13823819-fees
+- statistic: Stage 1: the difference in mean maker markout, in cents per contract, between bottom- and top-decile taker orders. The markout is the maker's sign times (mid at t+5 min minus fill price). Stage 2: the difference in mean strict-fill touch markout between high and low small-share market-hours.
+- null: Stage 1 difference <= 0; stage 2 difference <= 0.
+- procedure: Pull /markets/trades and /historical/trades for settled series (KXMLBGAME, KXNHLGAME, KXNBAGAME, KXNFLGAME, ATP/WTA match series, CPI, payrolls, Fed). Aggregate prints into taker orders. The mid is the two-sided yes_bid/yes_ask close of the 1-minute candle ending at or before t+5 min and no earlier than t+3 min. Maker fee from each series' dated schedule. Stage 2 reuses the queue-adjusted touch replay (Result 24's method) on strict through-fills only, split by the market-hour's prior-hour small-order share (computed only from prints before the hour).
+- data: Kalshi public REST: trades (taker_outcome_side, yes_price_dollars, count_fp, created_time), candlesticks (end_period_ts), market metadata. Keyless. · min n: 2000
+- pass: Stage 1: difference >= +0.5c with market-clustered t >= 2.5 in both halves (by settlement date) and in at least 3 of the 5 sport/economics groups. Stage 2 counts only if stage 1 passes: difference > 0 with market-clustered t >= 2 on >= 300 strict fills.
+- controls: Placebo that shuffles order-size labels within market-day. Report +60 s and +30 min markouts without using them for the verdict. Deciles frozen on pre-period data. Unaggregated print-level results reported side by side to show the fragmentation effect. No re-selection of series after looking.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-829 · forecastex-ff-thin-crowd-gap
+
+**Claim.** Within 7 days before each FOMC decision from ForecastEx's first FF listing to the latest settled meeting, ForecastEx FF executed prints on the side Kalshi's matching KXFED threshold prices >= 0.90 sit at least 1.0c below Kalshi's contemporaneous mid for that side, i.e. more than the extra fee ForecastEx charges at those prices, so the Fed rule's entry is cheaper on the thinnest crowd.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (venues): Fed decision rule with ForecastEx as a third agreeing venue, https://www.cftc.gov/filings/orgrules/rules09082624298.pdf, https://forecastex.com/, https://www.interactivebrokers.com/en/trading/products-event-contracts.php, https://www.cftc.gov/filings/orgrules/rules10142633445.pdf
+- statistic: Per print: gap = Kalshi mid (favoured side, from the 1-minute or else 60-minute candle ending at or before the print) minus the ForecastEx print price. Mean gap per meeting, then the mean across meetings with a meeting-clustered t. Descriptive: settlement hit rate and mean net return per fire for the first qualifying ForecastEx print (cost = price + $0.01).
+- null: Mean meeting-level gap <= 1.0c.
+- procedure: 1) Before any outcome is read, hand-map FF strikes to KXFED strikes per meeting and freeze the map. 2) For each meeting take ForecastEx pairs files for decision day minus 7 to decision day. Keep prints on contracts whose Kalshi mid on the favoured side is >= 0.90 at print time, cut at decision time minus 10 min. 3) Compute gaps and aggregate per meeting. 4) Score settlements from Kalshi and ForecastEx, and report any settlement disagreement separately.
+- data: ForecastEx public CSVs (forecastex.com/data: pairs, prices, summary), Kalshi KXFED markets and candlesticks (public), FOMC calendar. All keyless. · min n: 15
+- pass: >= 15 meetings with >= 1 qualifying print each; mean meeting-level gap >= 1.0c with meeting-clustered t >= 2; positive in both halves of the meetings by date. Even on a pass this stays descriptive: never a sizing input, and funding stays with T-742's forward record.
+- controls: Print-size-weighted and unweighted versions. Exclude the 24 h before decision as a sensitivity. Placebo: the same gap on contracts the reference prices at 0.40-0.60, where no direction is implied. Report the share of meetings where ForecastEx had no qualifying print. Contested-cycle meetings (no bucket >= 0.90) are counted, not dropped.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-830 · predictit-capped-crowd-vs-deep-venues
+
+**Claim.** On political contracts listed on both PredictIt and Kalshi with a resolution date within 90 days, when PredictIt's two-sided mid differs from Kalshi's two-sided mid by more than 5c at least 7 days before resolution, Kalshi's mid has the lower Brier score at settlement.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (venues): PredictIt capped crowd vs deep venues on politics, https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizations/66541, https://www.predictit.org/api/marketdata/all/, https://www.globenewswire.com/news-release/2025/07/16/3116432/0/en/PredictIt-Announces-Regulatory-Agreement-Supporting-Broader-Public-Participation.html
+- statistic: Paired Brier difference (Kalshi mid minus PredictIt mid) per contract-day (the first gap > 5c snapshot per contract per day), averaged per market and then across markets.
+- null: Mean paired difference >= 0.
+- procedure: Every 10 minutes record PredictIt marketdata/all and Kalshi political markets' best bid and ask. Hand-audit matched contracts (same resolution source, date and wording) and freeze the match list before any outcome. Keep snapshots with both venues two-sided and dateEnd within 90 days. Score at settlement. Descriptive tradability: the net return of buying the Kalshi-favoured side at PredictIt's ask after PredictIt fees, once the fee schedule is pinned.
+- data: PredictIt keyless JSON; Kalshi public markets and orderbooks; settlements from both venues. · min n: 150
+- pass: Mean paired Brier difference < 0 with market-clustered t <= -2.0 on >= 150 contract-days from >= 30 markets, and negative in a leave-one-largest-market-out run.
+- controls: Contract-days per market capped at 10. Placebo on gaps of 1-3c. Polymarket US used as a second deep venue where it is listed. The international Polymarket book is a read-only reference only. No PredictIt trading proposed.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-831 · cross-venue-settlement-rule-divergence
+
+**Claim.** Across tennis matches listed on both Kalshi and Polymarket US from 2026-06 to the latest settled date, at least 0.5% settle at values differing by >= 0.10 between the two venues.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (venues): Settlement-rule divergence across venues on the same match, https://docs.polymarket.us/learn/markets/last-fair-market-price.md, https://docs.polymarket.us/learn/markets/contract-settlement.md, https://robinhood.com/us/en/prediction-markets/tennis/events/retelj-vs-riu-dec-09-2026/, https://help.crypto.com/en/articles/10208780-sports-event-contracts
+- statistic: Share of matched matches with |settle_Kalshi - settle_PMUS| >= 0.10 (Wilson CI); mean absolute settlement difference; counts by cause (walkover, retirement, postponement, other).
+- null: Share < 0.5%.
+- procedure: Join sportsbot's audited Kalshi/Polymarket US tennis matches to each venue's settlement value (Kalshi result and settlement_value_dollars; Polymarket US settlement endpoint). For every non-0/1 settlement on either venue, record the rule text invoked (Kalshi rules_secondary; the PMUS market rules). Matches that never started are counted separately from retirements.
+- data: Kalshi /markets (keyless), Polymarket US public settlement endpoint, sportsbot match table. · min n: 1000
+- pass: Share >= 0.5% with Wilson 95% CI lower bound >= 0.2% on >= 1,000 matched matches.
+- controls: Entity match audited (unmatched = skip); same-match identity checked by start time; a placebo pair of two Kalshi markets for the same match (YES and NO legs) must show 0 divergence.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-832 · kalshi-financial-ladder-interval-undercoverage
+
+**Claim.** Across settled Kalshi weekly and monthly financial range ladders (WTI, gold, silver, S&P 500, Nasdaq-100, 10Y, USD/JPY; whichever have settled history), the ladder's implied 10-90 interval measured 24 h before settlement contains the settled outcome less than 75% of the time (nominal 80%), measured by randomized PIT.
+
+- kind: volatility · origin: web sweep 2026-12-15 (volforecast): Kalshi financial range ladders are too narrow, https://eprints.gla.ac.uk/390184/1/390184.pdf, https://www.federalreserve.gov/econres/feds/files/2026010pap.pdf, https://api.elections.kalshi.com/trade-api/v2/series?category=Financials, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCMAXMON
+- statistic: Share of settled events whose randomized PIT lies in [0.1, 0.9]. Each CDF is built two ways: from bucket bids and from bucket asks, each renormalised to sum to 1. The bid-CDF is primary; the ask-CDF must agree in sign. Secondary: share of PIT below 0.1 and above 0.9 separately.
+- null: Coverage >= 0.75.
+- procedure: Step 0: count settled events per series through /historical and /markets?status=settled, one series at a time with no retry on 429; register the series list before computing anything. For each event, take the hourly candle ending at or before settlement minus 24 h (and minus 5 days as a secondary). Use its closing yes_bid and yes_ask per bucket, never price.close. Require every bucket to carry a bid or an ask. For threshold-style ladders, difference the 'above X' asks into buckets. Randomized PIT = F(lower edge of settled bucket) + U x p(settled bucket), with U uniform and a fixed seed. Pool across series; report per asset group (equity index, commodity, rates, FX) and per year.
+- data: Kalshi public series, /historical/markets, /markets?status=settled and /series/{s}/markets/{t}/candlesticks (keyless). The settled bucket comes from Kalshi result fields. · min n: 120
+- pass: Pooled coverage < 0.70 with a week-clustered bootstrap 95% upper bound < 0.75 under both the bid-CDF and the ask-CDF, and coverage below 0.75 in at least 3 asset groups. Overcoverage (> 0.85 with lower bound > 0.80) is reported as the opposite finding, not as a pass.
+- controls: Inference clusters by calendar week across assets. Events with an empty outer bucket are excluded and counted. Candles are quote-based, never last trade. Holm correction across asset groups. A placebo applies the same pipeline to KXHIGH* weather ladders, which Mandel already archives and where the book is known to be sharp. The two tails are reported separately.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-835 · mixture-density-reference-weekly-ladders
+
+**Claim.** For BTC (1- and 5-day horizons, daily marks) and the S&P 500 (5-day horizon, weekly marks), a mixture of a HAR/MSM historical density and a beta-transformed option density, with weights chosen only on past log scores, has a higher out-of-sample log score on realised closes than the better of its two components.
+
+- kind: volatility · origin: web sweep 2026-12-15 (volforecast): Short-horizon mixture density as the reference for ladder tests, https://eprints.lancs.ac.uk/id/eprint/45542/1/10.pdf, https://arxiv.org/html/2604.02743v2, https://hal.archives-ouvertes.fr/hal-00478472
+- statistic: Mean log score of the mixture minus the best single component (chosen ex ante on the same trailing window), Diebold-Mariano with HAC errors, per (asset, horizon) cell.
+- null: Mixture minus best component <= 0.
+- procedure: BTC: daily 16:00 UTC marks 2022-2026. Option density from the T-544 SmileBook (SVI on near-expiry Deribit trades stamped before the mark), interpolated in total variance to the horizon and beta-transformed on a trailing 365-day window. Historical density: SHAR and MSM(k=4) on Coinbase hourly returns up to the mark. S&P: from each week's last dolt-chain-SPY quote day, 2019-2026, SVI and Breeden-Litzenberger on SPY scaled to the index, beta-transformed on trailing 52 weeks; HAR on daily ^GSPC. Mixture weight from trailing 250 (BTC) or 52 (S&P) log scores. Burn-in excluded.
+- data: deribit-option-trades-near-BTC-YYYY-MM, coinbase-hourly-BTC-USD, dolt-chain-SPY, daily-history--GSPC, daily-history-SPY. · min n: 300
+- pass: Mixture minus best component > 0 with DM p < 0.05 in the BTC 1-day and BTC 5-day cells and in the S&P 5-day cell (Holm over the three).
+- controls: The same variance floor and tail treatment in every model. Weights come from past scores only. Option snapshots are timestamped before the forecast origin. Raw risk-neutral density is reported as a fourth model. Results are given by half-sample.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-836 · tlt-two-sided-vrp-call-spread
+
+**Claim.** Over 2004-2026, a model-priced 1-month TLT bear call credit spread (short strike at spot x (1 + 0.75 x sigma x sqrt(21/252)), long strike 5% of spot higher, both legs priced Black-Scholes at sigma = k x VXTLT/100 where k is the ATM-IV/VXTLT ratio measured once on the archived TLT chain captures and then held fixed) has a positive mean P&L per unit of max loss, and its mean is at least half the mirror-image put spread's.
+
+- kind: options-strategy · origin: web sweep 2026-12-15 (vrpext): Treasury VRP on both tails: TLT call-side credit spread, https://wrap.warwick.ac.uk/id/eprint/94008/1/WRAP-bond-variance-risk-premiums-Mueller-2017.pdf, https://afajof.org/management/viewp.php?n=41580, https://www.fmg.ac.uk/sites/default/files/publications/DP699.pdf
+- statistic: Mean P&L per unit max loss of the call spread and of the mirrored put spread, monthly non-overlapping cycles; ratio call-mean / put-mean
+- null: Call-side mean <= 0, or call-side mean < 0.5 x put-side mean
+- procedure: Entry at the close of the first session after each month's third Friday; strikes from the raw TLT close; sigma = k x VXTLT close that day; expiry value from the raw TLT close 21 sessions later; charge 0.03 per leg per share. Same rules for the put spread. Report a flat-VXTLT (k = 1) run as a sensitivity only, the PTLT index's return over the same months as a quoted-price check on the put side, and 2022 as its own year.
+- data: cboe-VXTLT-history, daily-history-TLT, options-chain-TLT-2026-10-14/15 (for k), cboe-PTLT-history (archive, keyless) · min n: 240
+- pass: Call-side mean > 0 with 6-month block-bootstrap one-sided p < 0.05 AND call mean >= 0.5 x put mean, on 2004-2026 and on 2015-2026 separately, at the fixed k (the k = 1 run cannot pass on its own)
+- controls: Label MODEL-PRICED proxy; k fixed before any P&L is computed; one trial added to the VRP family DSR count with T-48..T-67, T-244, T-512; 2022 reported separately
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-837 · variance-risk-premium-eem-vxeem
+
+**Claim.** Over 2011-03 to 2026-11, VXEEM-implied variance (VXEEM/100)^2 exceeds the realised variance of EEM over the following 21 sessions (annualised) on average, with a mean 21-day VRP ratio 1 - RV/IV^2 above 0.15.
+
+- kind: volatility · origin: web sweep 2026-12-15 (vrpext): Emerging-market equity VRP (VXEEM vs EEM), https://afajof.org/management/viewp.php?n=41580, https://www.cboe.com/insights/posts/white-paper-shows-volatility-risk-premium-facilitated-higher-risk-adjusted-returns-for-put-index
+- statistic: Mean of (VXEEM_t/100)^2 - RV_fwd21 and mean VRP ratio over non-overlapping 21-session windows
+- null: Mean gap <= 0 (block bootstrap)
+- procedure: Entry every 21st session from 2011-03-16; RV from EEM adjusted-close log returns over sessions t+1..t+21, annualised x 252/21; no costs (existence test); robustness: RV from non-overlapping 2-day returns; then a model-priced 5%-OTM put spread at VXEEM as a secondary report only.
+- data: cboe-VXEEM-history (archive), daily-history-EEM (archive) · min n: 180
+- pass: Mean gap > 0 with block-bootstrap p < 0.01 and mean ratio > 0.15, holding in both halves (2011-2018, 2019-2026)
+- controls: Non-overlapping windows; dividend-adjusted returns; counted with T-48..T-67 in the VRP family
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-839 · sector-etf-vrp-below-spy-dolthub
+
+**Claim.** Over 2019-02 to 2026-10, on matched dates, the pooled mean 21-session VRP ratio 1 - RV_fwd/IV^2 of the nine original SPDR sector ETFs is below SPY's, and at least 7 of 9 sectors have a point estimate below SPY's.
+
+- kind: volatility · origin: web sweep 2026-12-15 (vrpext): Sector ETF VRP is smaller than SPY's (correlation premium), https://repec.cepr.org/repec/cpr/ceprdp/DP8268.pdf, https://aaltodoc.aalto.fi/server/api/core/bitstreams/c58d299a-4e6a-4d63-8fe5-f33195678a78/content, https://afajof.org/management/viewp.php?n=41580
+- statistic: Pooled (equal-weight across sectors) mean of sector ratio minus SPY ratio on matched dates; per-sector differences; count below SPY
+- null: Pooled sector-minus-SPY difference >= 0
+- procedure: DoltHub iv_current at each quote_date close; forward RV from adjusted closes over the next 21 sessions; matched dates only; non-overlapping windows; date-clustered bootstrap for the pooled difference; Holm-corrected per-sector tests reported.
+- data: dolt-volhistory (archive), daily-history-SPY and XLB/XLE/XLF/XLI/XLK/XLP/XLU/XLV/XLY (archive) · min n: 80
+- pass: Pooled difference < 0 with date-clustered bootstrap one-sided p < 0.05 AND at least 7 of 9 sector point estimates below SPY's
+- controls: Stale/backfilled rows dropped; ATM-vs-variance-swap skew bias stated (against the claim); one trial
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-843 · putwrite-premium-post-2020-decay-cboe
+
+**Claim.** The monthly alpha of the Cboe PUT index against the S&P 500 (excess returns over 3-month T-bills, full-sample beta) is at least 50% lower over 2021-01..2026-11 than over 2007-06..2019-12, and the same direction holds for WPUT, CNDR and for PUT minus BXM.
+
+- kind: volatility · origin: web sweep 2026-12-15 (vrpext): Post-2020 decay of the S&P put-write premium, https://afajof.org/management/viewp.php?n=41580, https://fmai.memberclicks.net/assets/docs/Derivatives2025/Almeida.pdf, https://www.cboe.com/insights/posts/white-paper-shows-volatility-risk-premium-facilitated-higher-risk-adjusted-returns-for-put-index
+- statistic: Era difference in mean monthly alpha (pre minus post) for PUT; same for WPUT, CNDR and PUT-BXM excess-return difference
+- null: Post alpha >= 0.5 x pre alpha
+- procedure: Month-end index levels; excess over DTB3; regress each index's excess return on ^GSPC excess return over the full sample; era means of residual+intercept; block-bootstrap (6-month blocks) for the difference; report with and without 2020 and with era-specific betas.
+- data: cboe-PUT/WPUT/CNDR/BXM history (Cboe CDN, keyless), fred-DTB3, daily-history--GSPC (archive) · min n: 70
+- pass: Post alpha < 0.5 x pre alpha for PUT with one-sided p < 0.10, and the same direction for WPUT, CNDR and PUT-BXM
+- controls: Era split fixed before any look; 2020 excluded from both eras in the primary test; power stated up front (about 70 post months); one trial
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-844 · vix-scaled-max-loss-budget-sizing-xsp
+
+**Claim.** On model-priced monthly S&P 500 5%/10%-OTM put spreads 1990-2026 (T-131 engine on ^GSPC), sizing each position so max loss equals 2% x min(20/VIX, 1.5) of equity gives a CAGR / max drawdown ratio at least 20% higher than a constant 2% max-loss budget, with a worst calendar year no worse.
+
+- kind: options-strategy · origin: web sweep 2026-12-15 (vrpext): Crash-survival sizing for a short-vol book, https://arxiv.org/pdf/2508.16598v1, https://www.fernuni-hagen.de/bwlbuf/docs/how_to_harvest_variance_risk_premiums_for_the_long-term_investor_.pdf, https://www.aqr.com/Insights/Research/White-Papers/Understanding-the-Volatility-Risk-Premium?aqrPDF=1
+- statistic: CAGR / max drawdown, scaled vs constant; worst calendar year; same for a scale-down-only variant min(20/VIX, 1.0)
+- null: Scaled ratio <= 1.2 x constant ratio
+- procedure: Reuse the T-131 engine on ^GSPC; size contracts by the rule at the entry close; identical entries, exits and costs; compound monthly; report a hypothetical -20% one-day gap stress for each sizing.
+- data: daily-history--GSPC, cboe-VIX-history, fred-DTB3 (archive) · min n: 400
+- pass: Scaled ratio >= 1.2 x constant ratio with paired block-bootstrap p < 0.10 AND worst calendar year no worse than the constant budget's
+- controls: Rule fixed now, no grid; MODEL-PRICED proxy label; scale-down-only variant reported, not gated; one trial
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (259)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -9909,6 +10535,748 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: size is fixed at 1 share per symbol whatever the account holds (about $290 QQQM every night, $90 SPYM when a rule fires; at most ~$400 at risk); never borrows (a buy is skipped and journalled when cash is short); realised-loss halt at $40 cumulative (HALT file, user-removed); KILL file stops every order phase; the switch MANDEL_ALPACA_LIVE=I-UNDERSTAND exists only in /etc/mandel-live.env written by the user, and the client is read-only without it; IBS is read at 15:40 instead of the paper's 15:45 (the MOC cutoff), a registered deviation from T-332's close-defined IBS; the options sleeve (T-560) never runs live; the paper arm (T-559) continues unchanged beside it for the return criterion
 - blocked on: the user arming the switch on the Linode (deploy/live/install.sh, then the MANDEL_ALPACA_LIVE line), then 60 live sessions with a fill
 - note: pre-registered live execution test (parent T-559) on 2026-11-03 before any real order: T-559 criterion (a) is unpassable on the paper venue (no auctions; fills at 15:44 and 09:33 prints); only live auction orders measure the fill gap the rules are defined on. Sized so a total loss changes nothing: the test buys execution evidence, not return.
+
+### T-745 · dk-live-line-logit-pool-pmus-t15
+
+**Claim.** On sportsbot's book-lines forward record (NFL/NBA/NHL/MLB, from 2026-10-20), the equal-weight logit pool of ESPN's live de-vigged DraftKings probability and the Polymarket US two-sided mid, both stamped before T-15, has lower Brier than the Polymarket US mid.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (aggregation): DraftKings live line pooled with the Polymarket US mid at T-15, https://arxiv.org/abs/2612.08019, https://econpapers.repec.org/RePEc:bla:jorssb:v:72:y:2010:i:1:p:71-91, https://ideas.repec.org/a/bla/obuest/v71y2009i3p331-355.html
+- statistic: mean paired per-game Brier difference (pool minus PM US mid), game-level t, also by sport. Reported only: walk-forward logit weight on DK (log loss, earlier games only) and a three-input arm adding the Kalshi T-15 mid where recorded.
+- null: mean Brier difference >= 0
+- procedure: Read once at the first date the record holds 6,000 settled games with both inputs two-sided at T-15. Pool = logistic(0.5 logit(DK) + 0.5 logit(mid)), with probabilities clipped to [0.01, 0.99]. Interim counts may be shown, never decided on. This is secondary to the user's primary bar (>= 100 T-15 trades on Polymarket US at the ask net of the 0.0695 p(1-p) fee, mean > 0, t >= 1.65) and never a replacement for it.
+- data: sportsbot-booklines.service snapshots (ESPN core API live odds, Polymarket US public gateway), settled from ESPN · min n: 6000
+- pass: paired t <= -2 over >= 6,000 games, the same sign in at least 3 of 4 sports, and no single sport contributing more than half the total gap
+- controls: one pool form and one horizon fixed now; mid not last print; game-level clustering; PM-US-mid-only and DK-only Brier reported beside it
+- blocked on: About 6,000 settled forward games with a two-sided PM US book at T-15.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-746 · frozen-beta-shrinkage-kalshi-index-ladders
+
+**Claim.** On Kalshi KXINXU/KXNASDAQ100U hourly events settling after 2026-12-15, 30 minutes out, the frozen pool q = p + 0.14 (m - p) (p the book mid from the latest ended 1-minute candle, m Result 22's driftless lognormal, both unchanged) has lower Brier than p, and the residual slope of (outcome - p) on (m - p) stays positive.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (aggregation): Frozen residual-beta shrinkage on fresh Kalshi index ladders, https://ideas.repec.org/a/bla/obuest/v71y2009i3p331-355.html, https://econpapers.repec.org/RePEc:eee:intfor:v:32:y:2016:i:3:p:754-762, https://arxiv.org/abs/2612.08019
+- statistic: (a) mean paired Brier difference q minus p, event-clustered t. (b) OLS slope of (outcome - p) on (m - p), event-clustered t.
+- null: (a) difference >= 0 or (b) slope <= 0
+- procedure: Run kalshi-engine/src/index_hourly_study.py unchanged (strikes: 8 nearest within 0.6%; sigma from the previous 35 hourly bars) on events settling after 2026-12-15. Read once at 16,000 rows. No refit of the model or the 0.14.
+- data: Kalshi public API (markets, historical markets, candlesticks); Yahoo 60-minute index bars re-keyed to close · min n: 16000
+- pass: (a) t <= -2 AND (b) slope > 0 with t >= 2, over >= 16,000 rows in >= 2,500 events, same sign on both indices
+- controls: bars keyed by close; zero-length closing-print bar dropped; single horizon (the 90-minute arm needs its own registration per EDGE_VERDICT); maker-side input only, no taker rule
+- blocked on: Fresh settlements after 2026-12-15: about 16,000 rows at the study's rate (roughly 6 rows per event, 12 events a trading day), so about 9-12 months.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-749 · llm-child-market-shrinkage-alpha08-kalshi
+
+**Claim.** On Kalshi binaries opening after registration, the fixed logit pool logistic(0.8 logit(mid) + 0.2 logit(f)), with f a child's search-enabled forecast made with no price in the prompt, has lower Brier than the two-sided mid at 25% of scheduled life.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (aggregation): LLM child forecast shrunk toward the Kalshi price, https://arxiv.org/html/2602.21229v1, https://arxiv.org/html/2604.04220v1, https://arxiv.org/abs/2512.16030, https://arxiv.org/html/2409.19839v5
+- statistic: mean paired per-question Brier difference (pool minus mid), clustered by Kalshi series
+- null: difference >= 0
+- procedure: At 25% of each market's scheduled life, the child forecasts (date-filtered search, no price). The mid is from the two-sided book at the forecast timestamp (skip one-sided books). Pool with the weight fixed now. Score at settlement. At most 2 questions per series per week. Read once at 2,000 questions.
+- data: Kalshi public API (events with nested markets, orderbook, settlement); child forecast ledger · min n: 2000
+- pass: series-clustered t <= -2 over >= 2,000 questions in >= 150 series, and the child alone reported (expected worse than the mid)
+- controls: weight and form fixed now; forecast timestamp before the scored mid; no price in prompt; Brier of the child alone and of the mid reported; categories reported separately
+- blocked on: Forward ledger of about 2,000 child forecasts on Kalshi binaries
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-750 · llm-early-life-tossup-kalshi-selective
+
+**Claim.** On new Kalshi binaries whose two-sided mid is in [0.40, 0.60] within the first 10% of scheduled life, a child forecast at least 5c from that mid predicts the direction of the mid's move to 50% of scheduled life.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (aggregation): LLM forecasts on early-life toss-up Kalshi markets, https://arxiv.org/html/2604.04220v1, https://arxiv.org/abs/2612.08019, https://arxiv.org/html/2409.19839v5
+- statistic: mean of sign(f - mid0) x (mid50 - mid0) in cents, series-clustered t
+- null: mean <= 0
+- procedure: Scan Kalshi events hourly. At the first scan inside the window with a two-sided book and spread <= 4c, the pre-chosen child forecasts with no price in the prompt. Record mid0, then mid50 from the first two-sided book at or after 50% of scheduled life (if none within 2 h, drop the row and count the drops). One trigger per market.
+- data: Kalshi public API events, markets, orderbook · min n: 300
+- pass: mean > 0 with series-clustered t >= 2 over >= 300 triggers in >= 80 series, and dropped rows below 20%
+- controls: one child model fixed now; two-sided books only; scheduled life; also reported: the same statistic for a coin-flip direction (expected 0) and for markets outside the toss-up band
+- blocked on: Forward child forecasts and Kalshi book snapshots
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-751 · kalshi-wti-daily-settle-vs-cme-weekly-options
+
+**Claim.** For settled Kalshi KXWTI daily events, at 14:30 ET on the trading day before the event date, the CME settlement-price call-spread digital on the WTI option expiring on the event date scores a lower event-clustered Brier than the Kalshi YES mid. Buying the Kalshi side at least 4 points cheap against it, at the ask with Kalshi's taker fee, nets a positive mean return to settlement.
+
+- kind: options-strategy · origin: web sweep 2026-12-15 (commodities): Kalshi WTI daily settle ladder vs CME WTI weekly-option-implied digitals, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/WTIOIL.pdf, https://api.elections.kalshi.com/trade-api/v2/series?category=Commodities, https://dune.com/blog/kalshi-wti-self-calibrating-event-contracts, https://www.cmegroup.com/media-room/press-releases/2024/5/07/cme_group_to_expandexpiriesforitsfastestgrowingenergyproducts.html
+- statistic: Mean over events of [Brier(Kalshi mid) - Brier(option digital)] across strikes with two-sided quotes. Mean net return per contract of the taker rule, clustered by event.
+- null: The Brier difference is <= 0 (the book is at least as good), and the taker rule's mean net return is <= 0.
+- procedure: For each settled KXWTI event with a CME WTI option expiring on its date, take the Kalshi 1-minute candle ending at or before 14:30 ET on the prior trading day. Use strikes with yes_bid > 0 and yes_ask < 1. Reference digital = (C(K1) - C(K2)) / (K2 - K1) from that day's CME settlement prices on the strikes bracketing K, with the strike shifted by the trailing-20-day mean ICE-minus-NYMEX settle difference. Taker rule: buy YES at the ask or NO at 1 - bid when the reference beats the executable price plus the fee by >= 0.04. Hold to the Kalshi expiration_value. Score Brier on settled outcomes, not against the option price.
+- data: Kalshi /markets, /historical/markets and candlesticks (keyless). CME WTI option daily settlements (licensed). ICE and NYMEX front-month settles for the basis. · min n: 150
+- pass: Brier difference < 0 with an event-block-bootstrap 95% CI excluding zero over >= 150 events, AND taker mean net >= +1.0c per contract with t >= 2.0 clustered by event, AND the same sign in both chronological halves, after Holm correction across the lane.
+- controls: Roll-window events reported apart. Phase 0, judged first and not a pass: a Black-76 version with OVX as the volatility (the Result 22 design), so any gain is attributable to the option surface. Events without an option expiring on the event date are skipped, not substituted.
+- blocked on: CME WTI option settlement history for options expiring on each event day (paid DataMine or another licensed source).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-753 · commodity-touch-contracts-vs-option-implied-touch
+
+**Claim.** On Kalshi WTI and metals touch contracts not yet touched, whose level is more than 1.5 option-implied sd from the underlying at a 14:00 ET daily snapshot, the YES ask exceeds a discretely monitored option-implied touch probability by >= 0.03. A NO maker bid one tick inside, filled only on trade-through prints, earns a positive mean net return to settlement.
+
+- kind: options-strategy · origin: web sweep 2026-12-15 (commodities): Commodity touch contracts vs option-implied one-touch, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/WTIMINMAX.pdf, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/COMMODITYSETTLE.pdf, https://api.elections.kalshi.com/trade-api/v2/series?category=Commodities, https://mpra.ub.uni-muenchen.de/126350/
+- statistic: Mean net NO return per filled contract, clustered by underlying-month. Settled YES frequency vs mean YES price on qualifying strikes.
+- null: The mean NO net return is <= 0.
+- procedure: Daily 14:00 ET snapshot from Kalshi hourly candles. Reference: a one-touch from the CME option expiring at or after the period end, Black-76 reflection with skew-adjusted IV, corrected for daily-settle monitoring. Exclude strikes already crossed. Maker fill only when a later trade prints through the bid. Kalshi maker fee charged where the series has one. Hold to settlement.
+- data: Kalshi markets, historical markets, trades and candles (keyless). CME/COMEX option settlements (licensed). Pyth index history for Pyth-settled series. · min n: 40
+- pass: Mean NO net >= +0.5c per contract with t >= 2.0 clustered by underlying-month over >= 40 underlying-months, AND settled YES frequency below the option reference on the same strikes, both halves positive.
+- controls: ICE-settled and Pyth-settled series reported apart. One snapshot time fixed. A queue-front fill rate is reported only as an upper bound.
+- blocked on: CME WTI and COMEX gold/silver option settlements at the period end; Kalshi historical touch events beyond the 2 in the live listing (not counted).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-754 · polymarket-us-wti-maker-toward-kalshi
+
+**Claim.** On Polymarket US CPWTIF 'WTI above $K at 2:30 PM ET' contracts, a virtual post-only bid one tick inside the best bid, placed only when the Kalshi KXWTI ladder's interpolated probability for the same strike exceeds Polymarket US's best bid by >= 0.03, earns a positive mean markout at +5 min and a positive mean P&L to settlement on strict fills, with zero maker fee.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (commodities): Polymarket US WTI maker bid toward Kalshi and the futures screen, https://www.cftc.gov/filings/ptc/ptc11172654231.pdf, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/WTIOIL.pdf, https://api.elections.kalshi.com/trade-api/v2/series?category=Commodities
+- statistic: Mean markout of strict fills against the Polymarket US mid at +60 s, +5 min and +30 min. Mean settlement P&L per fill, t clustered by day.
+- null: The mean +5 min markout is <= 0 and the settlement P&L per fill is <= 0.
+- procedure: Forward paper only: poll the Polymarket US book and /bbo and the Kalshi KXWTI book every 5 s, both stamped on receipt. Place virtual bids by the rule. A fill counts only when a later print trades through the bid. Mark each fill. No live orders.
+- data: Polymarket US public gateway; Kalshi public API (both keyless). · min n: 200
+- pass: Mean +5 min markout > 0 AND settlement P&L >= +1c per fill with t >= 2.0 over >= 200 strict fills on >= 30 trading days.
+- controls: Queue-front fills reported apart as an upper bound. Roll days and marketStatus-closed periods excluded. Placebo: the same bid placed with no Kalshi condition.
+- blocked on: A forward recorder for CPWTIF books and trade prints. Whether CPWTIF is actively listed was not checked in this run.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-757 · eia-crude-inventory-ladder-after-api-print
+
+**Claim.** On Kalshi KXEIACRUDEW at 10:00 ET Wednesday, P(level > X) from last week's EIA level plus a regression of the EIA change on the API change and the consensus scores a lower Brier than the Kalshi mid.
+
+- kind: flow · origin: web sweep 2026-12-15 (commodities): EIA crude inventory ladder after the API print, https://www.eia.gov/petroleum/supply/weekly/schedule.php, https://openscholar.uga.edu/record/7887/files/ye_shiyu_201612_phd.pdf, https://ideas.repec.org/a/aen/journl/ej44-5-xu.html, https://cmegroup.com/openmarkets/energy/2025/What-API-and-EIA-Data-Reveal-About-Crude-Oil-Markets.html
+- statistic: Event-clustered Brier difference; taker net per contract at an edge >= 0.05.
+- null: Model Brier >= book Brier.
+- procedure: Fit on 2015-2024 weeks. Use the Kalshi hourly candle ending 10:00 ET. Normal error from residuals. Taker rule with the fee, held to the EIA first print.
+- data: EIA WPSR (keyless); API and consensus (licensed); Kalshi (keyless). · min n: 80
+- pass: Brier difference < 0 with CI excluding zero over >= 80 weeks AND taker net >= +1c, t >= 2.0.
+- controls: Placebo: a model without API. First prints only. Holiday weeks flagged.
+- blocked on: A licensed API weekly series and a consensus archive.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-759 · natgas-ladder-storage-report-day-variance
+
+**Claim.** On Kalshi KXNATGASD, the ratio of the ladder-implied variance at 09:30 ET to the realised squared log move of the Pyth NATGAS close is lower on Thursday EIA storage-report days than on other days.
+
+- kind: volatility · origin: web sweep 2026-12-15 (commodities): Natural gas daily ladder on storage-report days vs NG option event variance, https://ideas.repec.org/a/wly/jfutmk/v29y2009i5p451-477.html, https://api.elections.kalshi.com/trade-api/v2/series?category=Commodities, https://openscholar.uga.edu/record/7887/files/ye_shiyu_201612_phd.pdf
+- statistic: The difference in mean log variance ratio (report vs non-report days), with a block bootstrap by week. Secondary: the mean net return of buying YES 1.5-3 implied sd out at the ask on report days.
+- null: The variance ratio on report days is >= that on non-report days.
+- procedure: For each settled event, fit a normal (and, separately, a nonparametric) density to strike mids from the hourly candle ending 09:30 ET. Realised move = log(Pyth settle / Pyth price at the snapshot). Compare the ratio distributions. Secondary wing rule with the Kalshi fee.
+- data: Kalshi KXNATGASD markets and candles; Pyth NATGAS history; EIA storage release calendar (holiday shifts). · min n: 60
+- pass: The report-day ratio is below the non-report ratio by >= 20% with t >= 2.0 over >= 60 report days. The wing rule is reported, not judged, unless net >= +1c with t >= 2.0.
+- controls: Non-report days as placebo. Holiday-shifted releases follow the actual release date. Holm across the lane.
+- blocked on: Pyth NATGAS historical closes; KXNATGASD history length (only 2 events seen).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-762 · ibit-weekend-variance-trading-day-clock
+
+**Claim.** For the nearest IBIT expiry beyond the following Tuesday, the ATM implied total variance consumed from Friday 15:55 ET to Monday 15:55 ET is less than 1.5 times that consumed from Monday 15:55 to Tuesday 15:55 ET, while IBIT's realised Friday-to-Monday close variance is at least 2.0 times its realised Monday-to-Tuesday variance; i.e. the option market decays weekends on a trading-day clock while the underlying moves in calendar time.
+
+- kind: volatility · origin: web sweep 2026-12-15 (cryptous): IBIT weekend variance vs trading-day clock, https://www.blackrock.com/us/individual/literature/fact-sheet/ibit-ishares-bitcoin-trust-etf-fund-fact-sheet-en-us.pdf, https://research.glassnode.com/ibit-options-metrics-live-on-glassnode/
+- statistic: C_wk = sigma_F^2 T_F - sigma_M^2 T_M; C_wd = sigma_M^2 T_M - sigma_T^2 T_T (same expiry, ATM via fitted smile at fixed log-moneyness 0); ratio R_imp = mean C_wk / mean C_wd; R_real = mean r_FM^2 / mean r_MT^2
+- null: R_imp >= 2.0 (the market already prices calendar time) or R_real < 2.0
+- procedure: Each regular weekend, read the three same-time snapshots, fit ATM IV per expiry, compute C_wk and C_wd for the same expiry. Realised from official closes. Block-bootstrap by weekend. A traded version (long weekend variance via a straddle) is only registered if this passes.
+- data: IBIT chain snapshots at 15:55 ET Fri/Mon/Tue (H-ibit-ladder server rows or forward capture); IBIT daily closes. · min n: 40
+- pass: R_imp < 1.5 with bootstrap 90% upper bound < 2.0, and R_real >= 2.0, over >= 40 regular weekends.
+- controls: Holiday weekends and weeks with an expiry inside the window excluded; same expiry both intervals; report with and without weekends where |BTC weekend move| > 5%.
+- blocked on: Friday and Monday same-time IBIT chain snapshots (server rows from H-ibit-ladder if their timing fits; otherwise forward capture).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-764 · kalshi-4pm-btc-ladder-vs-ibit-options
+
+**Claim.** On Fridays, for Kalshi BTC above/below strikes settling at 16:00 ET, the digital implied by same-day IBIT option verticals (strikes scaled by the synchronous BTC-per-share ratio) at 15:00 ET has a lower Brier score on settled outcomes than the Kalshi mid at the same time.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (cryptous): Kalshi 4 pm BTC ladder vs IBIT weekly options, https://www.blackrock.com/us/individual/literature/fact-sheet/ibit-ishares-bitcoin-trust-etf-fund-fact-sheet-en-us.pdf, https://help.kalshi.com/en/articles/13823838-crypto-markets, https://www.cfbenchmarks.com/blog/implied-weekly-bitcoin-2026-11-25, https://research.glassnode.com/ibit-options-metrics-live-on-glassnode/
+- statistic: paired Brier difference (IBIT-implied minus Kalshi mid) per strike, clustered by Friday; secondary: regression of (outcome - mid) on (IBIT digital - mid)
+- null: Brier difference >= 0
+- procedure: Recorder: each Friday at 15:00 ET (quote-time stamped, both venues within 60 s), compute the vertical-spread digital at each Kalshi strike from IBIT same-day mids; record the Kalshi mid and ask. Score on Kalshi settlement. Only if this passes, register the taker rule (buy the side >= 4 points cheap at the ask, fee 0.07P(1-P)).
+- data: Kalshi public market data for the 16:00 ET BTC hourly event; IBIT same-day option chain snapshots stamped by quote time; Coinbase BTC spot for the ratio. · min n: 300
+- pass: Brier difference < 0 with Friday-clustered t <= -2.0 over >= 300 strike-observations on >= 30 Fridays, and regression slope > 0 with t >= 2.
+- controls: Strikes with Kalshi mid outside 0.05-0.95 excluded; holiday Fridays excluded; vertical-implied and smile-implied digitals reported separately; DSR counts T-544 and T-337.
+- blocked on: Friday 14:00-15:00 ET IBIT same-day chain snapshots stamped by quote time; confirmation of Friday 16:00 ET Kalshi BTC strike sets.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-765 · ibit-put-skew-excess-vs-deribit
+
+**Claim.** The delta-hedged P&L per unit vega of a short 30-DTE 25-delta IBIT put is higher when IBIT's 25-delta put-minus-call skew exceeds Deribit BTC's (same tenor, same timestamp, exercise-adjusted) by more than 10 vol points than when it does not.
+
+- kind: options-strategy · origin: web sweep 2026-12-15 (cryptous): IBIT put skew excess vs Deribit, https://research.glassnode.com/ibit-options-metrics-live-on-glassnode/, https://research.kaiko.com/insights/why-ibit-options-traders-paid-a-premium-for-protection
+- statistic: slope of P&L/vega on the skew gap (and high-gap minus low-gap mean), non-overlapping monthly entries; weekly-entry HAC version reported
+- null: slope <= 0
+- procedure: First trading Wednesday of each month at 15:55 ET: sell the 30-35 DTE 25-delta IBIT put at mid minus half-spread, delta-hedge daily at the close with IBIT, buy back at 5 DTE at mid plus half-spread, $0.65 per contract. Gap measured from same-time IBIT and Deribit fitted smiles at the entry snapshot.
+- data: IBIT chains (Mandel captures); Deribit option trade prints (T-257 SmileBook); IBIT daily closes. · min n: 24
+- pass: Slope > 0 with t >= 2.0 on >= 24 non-overlapping monthly entries, and the weekly HAC version agrees in sign.
+- controls: Exercise-style adjustment; drop entries where Deribit 25-delta has no trade within 2 h; DSR counts T-257, T-616 and T-265.
+- blocked on: At least 24 months of month-start IBIT chain snapshots (forward capture) with same-time Deribit smiles.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-766 · token-unlock-pre-event-underperformance
+
+**Claim.** Coinbase-listed tokens with a first-seen scheduled team or investor cliff unlock of at least 1% of circulating supply underperform a beta-adjusted BTC benchmark from the close of day -31 to the close of day -1.
+
+- kind: flow · origin: web sweep 2026-12-15 (cryptous): Token unlock pre-event underperformance, https://keyrock.com/from-locked-to-liquidity-what-16000-token-unlocks-teach-us/, https://tokenomist.ai/research/do-token-unlocks-crash-prices, https://hotfix.coindesk.com/markets/2023/07/21/large-crypto-token-unlocks-drive-prices-lower-within-two-weeks-new-research-suggests, https://oanor.com/api/tokenunlocks-api
+- statistic: mean abnormal log return (token minus beta x BTC, beta from days -180..-61) over [-31, -1], token-clustered t
+- null: mean >= 0
+- procedure: Snapshot the DefiLlama emissions dataset (or another keyless schedule source) weekly from now; an event qualifies only if it appeared in a snapshot at least 31 days before the unlock. Compute abnormal returns from Coinbase daily candles. Tradable subset: tokens with a Kalshi or Coinbase US perp, short at day -31 close, cover day -1 close, funding paid and 10 bp per side charged.
+- data: Weekly first-seen emissions snapshots; Coinbase daily candles; Kalshi/Coinbase perp funding for the tradable subset. · min n: 250
+- pass: Mean abnormal return < -3% with token-clustered t <= -2.0 over >= 250 events on >= 25 tokens; the tradable subset agrees in sign net of funding and fees.
+- controls: Tokens listed < 90 days excluded; events overlapping another qualifying unlock within 30 days merged; DSR counts T-546 and T-607.
+- blocked on: First-seen unlock schedules (capture from now; about 12-18 months to 250 events).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-767 · netflix-daily-top10-vs-kalshi-weekly-rank
+
+**Claim.** On Kalshi KXNETFLIXRANKSHOW and KXNETFLIXRANKMOVIE, at the first hourly snapshot at least 2 hours after a new FlixPatrol US daily list is fetched (Wednesday-Saturday of the measured week), the title with the most daily #1s so far wins more often than its Kalshi ask implies, net of the taker fee, when the ask is in [0.30, 0.90].
+
+- kind: market-structure · origin: web sweep 2026-12-15 (culture): Netflix daily Top 10 vs Kalshi weekly #1 show/movie, https://api.elections.kalshi.com/trade-api/v2/events/KXNETFLIXRANKSHOW-26NOV30?with_nested_markets=true, https://api.elections.kalshi.com/trade-api/v2/series?category=Entertainment, https://www.netflix.com/tudum/top10, https://flixpatrol.com/title/day-shift/rankings/
+- statistic: Mean (outcome - ask - fee) per $1, one entry per event (first qualifying snapshot); secondary: Brier of a pre-registered daily-count logistic vs the Kalshi mid at the same snapshot.
+- null: Mean net return <= 0.
+- procedure: Recorder fetches FlixPatrol US Netflix Top 10 hourly and stores fetch time. For each weekly event, take the first snapshot >= 2h after a list fetch that changes the leader count, Wed-Sat; read the Kalshi yes_ask candle close at that hour; buy the leader if the ask is in [0.30, 0.90]; ties skip; hold to settlement. Fee ceil(0.07 x C x p(1-p)) per 100 contracts. Also report the same rule at +0h, +1h, +6h after the fetch to show the decay of any lag.
+- data: Kalshi public API events/candlesticks (keyless); FlixPatrol forward recorder; settlement from Kalshi result. · min n: 100
+- pass: Mean net return > 0 with t >= 2.0 over >= 100 events (show and movie pooled), clustered by week, and positive at +2h in both halves of the sample.
+- controls: Only lists fetched before the price hour; ask not last trade; two-sided book within 2h; one band, one horizon rule; report holidays and weeks with a new-season release on Thu/Fri separately.
+- blocked on: Forward FlixPatrol US daily Top 10 recorder (hourly fetch, stamped); about a year to reach n.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-768 · billboard200-no1-vs-hits-projection
+
+**Claim.** On Kalshi KXTOPALBUM, the album at #1 in the last HITS Daily Double building chart fetched before Friday 18:00 ET wins more often than its Kalshi ask at Friday 18:00 ET implies, net of fees, when the ask is in [0.30, 0.90].
+
+- kind: market-structure · origin: web sweep 2026-12-15 (culture): Billboard 200 #1 vs HITS building chart, https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=KXTOPALBUM&status=settled, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/TOPSONG.pdf, https://hitsdailydouble.com/news/charts/midweek-projections-carti-2025-03-18, https://support.luminatedata.com/portal/en/kb/articles/equivalent-weighting
+- statistic: Mean (outcome - ask - fee) per $1; hit rate of the HITS #1 vs mean ask.
+- null: Mean net return <= 0.
+- procedure: Recorder fetches HITS chart news hourly Mon-Sat, storing fetch time and the projected #1. At Friday 18:00 ET read the KXTOPALBUM yes_ask candle close for that album; buy if in [0.30, 0.90]; hold to settlement; Kalshi taker fee. Skip weeks where HITS names no #1 or revises it after Friday 18:00 ET (report those separately, unscored).
+- data: Kalshi public API KXTOPALBUM events/candles; HITS Daily Double pages (forward); settlement from Kalshi result. · min n: 60
+- pass: Mean net return > 0 with t >= 2.0 over >= 60 weeks.
+- controls: Entry strictly before any Billboard Sunday reveal; ask not last trade; book two-sided within 2h; one entry time, one band.
+- blocked on: Timestamped HITS building-chart archive (forward recorder).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-769 · spotify-daily-sum-vs-kalshi-hot100-no1
+
+**Claim.** On Kalshi's weekly Hot 100 #1 market, the song with the most Spotify US streams summed over the Fri-Thu tracking week (all days fetched before Saturday 18:00 ET) wins more often than its Kalshi ask at Saturday 18:00 ET implies, net of fees, when the ask is in [0.30, 0.90].
+
+- kind: market-structure · origin: web sweep 2026-12-15 (culture): Spotify US daily streams vs Kalshi Hot 100 #1, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/TOPSONG.pdf, https://kworb.net/spotify/country/us_daily.html, https://pmc.ncbi.nlm.nih.gov/articles/PMC2955127, https://www.musicbusinessworldwide.com/on-demand-streams-to-count-more-under-billboards-new-method-for-measuring-chart-hits
+- statistic: Mean (outcome - ask - fee) per $1; logistic of win on logit(ask) and the Spotify-sum share.
+- null: Mean net return <= 0 and the share coefficient <= 0 given price.
+- procedure: Daily fetch of kworb's US daily chart with fetch time; at Saturday 18:00 ET sum the 7 tracking-week days per song; buy the top song's Yes at the yes_ask candle close if in [0.30, 0.90]; hold to Billboard; Kalshi taker fee.
+- data: kworb forward capture; Kalshi public API for the located series; settlement from Kalshi result. · min n: 50
+- pass: Mean net return > 0 with t >= 2.0 over >= 50 chart weeks; holiday weeks reported separately.
+- controls: Fetch-time stamps; flag weeks with later stream removals; one entry time; ask not last trade.
+- blocked on: Locate the live weekly Hot 100 #1 Kalshi series; forward kworb capture.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-770 · tomatometer-snapshot-binomial-vs-kalshi
+
+**Claim.** On Kalshi KXRT markets, a beta-binomial path forecast of the Monday 10:00 ET All Critics Tomatometer, made from the fresh count k of n at Friday 12:00 ET and the film's own review-arrival rate, is better calibrated than the Kalshi strike ladder, and buying strikes where model - ask >= 0.10 earns a positive mean net return.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (culture): Tomatometer snapshot drift from current score and review count, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/RT.pdf, https://www.oddsshopper.com/articles/prediction-markets/kalshi-rotten-tomatoes-markets, https://api.elections.kalshi.com/trade-api/v2/series?category=Entertainment, https://kalshi.com/culture/rotten-tomatoes-scores
+- statistic: Paired Brier (model - mid) per film, averaged over strikes; mean (outcome - ask - fee) per $1 of the >=0.10 rule.
+- null: Model Brier >= mid Brier; mean net return <= 0.
+- procedure: Hourly recorder of RT score and review count from first review. At Friday 12:00 ET: Beta(1,1) posterior on the fresh rate from the film's reviews, Poisson arrivals at the film's trailing-24h rate to Monday 10:00, simulate the integer score with strict-above settlement; compare to the Kalshi bid/ask mid at the same hour; buy at the ask where model - ask >= 0.10; hold; Kalshi taker fee.
+- data: Rotten Tomatoes title pages (forward, fetch-stamped); Kalshi public API KXRT* candles and results. · min n: 60
+- pass: Over >= 60 films: paired Brier difference < 0 with t <= -2 (one row per film), and rule mean net return > 0 with t >= 1.65 clustered by film.
+- controls: One threshold, one entry time; films as clusters; no use of settled scores in fitting; report limited releases separately.
+- blocked on: Forward hourly Tomatometer recorder.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-772 · ma-completion-contract-vs-arb-spread
+
+**Claim.** For Kalshi deal-completion and deal-approval markets on US-listed all-cash targets, the target's share-implied completion probability carries information about settlement that the Kalshi mid lacks: in a deal-clustered regression of outcome on both, the spread coefficient is positive.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (equityevents): M&A completion contracts vs the target's merger-arb spread, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr761.pdf, https://rpc.cfainstitute.org/en/research/financial-analysts-journal/2010/the-shrinking-merger-arbitrage-spread-reasons-and-implications, https://www.nber.org/papers/w18914
+- statistic: Encompassing regression outcome ~ a + b1*kalshi_mid + b2*(p_s - kalshi_mid) on 'closes before the agreement outside date' strikes at T-7d, SE clustered by deal. Secondary: paired Brier (p_s minus mid) by deal.
+- null: b2 <= 0 (the spread adds nothing beyond the Kalshi mid)
+- procedure: Forward recorder from registration. For each new Kalshi deal market on a US-listed cash target, store the Kalshi yes bid/ask/mid daily at the 16:00 ET candle close (stamp verified), the target close, O (cash offer, adjusted for any special dividend or ticking fee in the agreement) and F (the 'unaffected' price named in the proxy, else the close 5 trading days before announcement). p_s = clip((P - F)/(O - F), 0, 1). Score only strikes dated on or after the agreement's outside date (completion-ever). Report earlier-dated timing strikes separately, unscored. No trading rule is scored before b2 passes.
+- data: Kalshi public API /series, /markets, /events, /historical/markets, candlesticks and /trades (keyless; reads must be paced because bursts are rate-limited); EDGAR 8-K/DEFM14A (keyless, User-Agent); target daily closes from a public source used within its terms · min n: 20
+- pass: b2 > 0 with one-sided t >= 1.65, deal-clustered, over >= 20 distinct deals (one completion-ever strike per deal)
+- controls: F and O fixed from filings accepted before entry; one strike per deal; stock or mixed-consideration deals excluded before scoring; report the deal-risk-premium direction (p_s below the mid) as expected, not as an edge
+- blocked on: Only one settled cash-completion deal series (EA) found. Needs a forward record of deal-completion markets with US-listed cash targets, probably 2027-2028 for 20 deals.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-775 · sp500-addition-contract-vs-eligibility-screen
+
+**Claim.** On Kalshi S&P 500 addition markets for a period, names that would still fail S&P's published addition screen after one more quarter of earnings and a 25% price rise lose on YES. Buying NO at the ask on those trading at yes_bid >= 0.05 has positive mean net return.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (equityevents): S&P 500 quarterly-addition contracts vs a rule-based eligibility screen, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://press.spglobal.com/2025-07-01-S-P-Dow-Jones-Indices-Announces-Update-to-S-P-Composite-1500-Market-Cap-Guidelines, https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260604-1483731/1483731_spdji-us-indices-megacaps-results-20260604.pdf, https://arxiv.org/abs/2412.12539
+- statistic: Mean net return per NO contract on robust screen-fail names, clustered by period; count of YES settlements
+- null: mean net return <= 0
+- procedure: At each market's first candle in the period (or the period start if listed earlier), compute from XBRL filed before then: trailing-4Q GAAP net income, the most recent quarter's, and market cap = shares outstanding x close. Robust fail = fails the S&P market-cap minimum even at 1.25x the close, OR the trailing-4Q GAAP sum stays negative when the oldest quarter is replaced by the company's best quarter of the last 8. Use the exact rule text from the S&P methodology, confirmed before registration. If robust fail and yes_bid >= 0.05, buy NO at 1 - yes_bid, charge the taker fee, and hold to settlement.
+- data: Kalshi public API /series, /markets, /events, /historical/markets, candlesticks and /trades (keyless; reads must be paced because bursts are rate-limited); SEC XBRL companyfacts (keyless, User-Agent); daily closes from a public source within its terms; S&P methodology PDF · min n: 40
+- pass: mean net return > 0 with one-sided t >= 1.65 clustered by period, over >= 40 robust screen-fail contracts from >= 4 periods, and zero YES settlements among them
+- controls: One screen, written from the methodology before scoring; no tuning of the 1.25x or best-quarter margins; every YES settlement reported with its route (special addition or regular)
+- blocked on: S&P methodology text (exact GAAP viability and market-cap rules). KXSP500ADDQ markets were not reproduced. Only a few quarters of history exist, so a forward record is needed.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-777 · kalshi-gaap-eps-ladder-basis-mismatch
+
+**Claim.** For companies whose GAAP diluted EPS ran more than 10% below adjusted EPS in at least 6 of the prior 8 quarters, the Kalshi EPS-ladder implied median at T-1 day sits above the realised GAAP EPS more often than not, and NO on the strike nearest the adjusted consensus has positive mean net return.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (equityevents): GAAP-basis mismatch in Kalshi EPS ladders, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111326.pdf
+- statistic: Sign of (ladder median - realised GAAP EPS) across company-quarters; mean net return per NO contract at the consensus-nearest strike, clustered by company
+- null: P(median > realised) <= 0.5 and mean net return <= 0
+- procedure: Forward from registration: capture each company's adjusted consensus before the print. At the T-1 day close, compute the ladder median by interpolating yes prices across strikes. Buy 1 NO at 1 - yes_bid on the strike nearest the consensus, charge the taker fee, and hold to settlement. Run the same rule on companies with GAAP close to adjusted as a placebo.
+- data: Kalshi public API /series, /markets, /events, /historical/markets, candlesticks and /trades (keyless; reads must be paced because bursts are rate-limited); EDGAR XBRL and 8-K exhibits (keyless, User-Agent); consensus recorded forward from a public source within its terms · min n: 60
+- pass: sign test p < 0.05 AND mean net return > 0 with t >= 1.65, clustered by company, over >= 60 company-quarters, AND the placebo group shows no such effect (its t < 1)
+- controls: Placebo group; one strike per company-quarter; classification before entry; consensus never back-filled
+- blocked on: Archived pre-print consensus; enough settled EPS company-quarters (the hub dates from 2026-08)
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-778 · kalshi-revenue-ladder-vs-own-guidance
+
+**Claim.** On Kalshi quarterly revenue ladders, the YES price at T-1 day of the strike nearest the company's own prior numeric revenue-guidance midpoint is below the realised frequency of revenue beating that strike.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (equityevents): Revenue and KPI ladders vs the company's own guidance, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111326.pdf, https://news.kalshi.com/p/kalshi-public-companies-hub
+- statistic: Realised YES frequency minus mean T-1 ask at the guide-nearest strike, with a company-clustered CI; secondary: mean net return of 1 YES at the ask
+- null: realised frequency - mean ask <= fee-equivalent (ceil(0.07*p*(1-p)) at the ask)
+- procedure: For each settled revenue ladder whose company gave a numeric revenue guide in an 8-K accepted before entry: take the strike nearest the guide midpoint and its yes_ask at the last candle closed before T-1 day 16:00 ET. Compare with the settlement. One strike per company-quarter.
+- data: Kalshi public API /series, /markets, /events, /historical/markets, candlesticks and /trades (keyless; reads must be paced because bursts are rate-limited); EDGAR 8-K Ex 99.1 (keyless, User-Agent) · min n: 60
+- pass: realised frequency exceeds mean ask plus fee with one-sided t >= 1.65, company-clustered, over >= 60 company-quarters
+- controls: Guidance only from filings before entry; companies guiding only verbally excluded before scoring; one strike per company-quarter; report the ask distribution (if most asks are >= 0.95, the test is T-378 in disguise and reads inconclusive)
+- blocked on: Settled revenue company-quarters with a numeric 8-K guide; likely < 60 until late 2027
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-780 · tdf-ownership-macro-contrarian-xs
+
+**Claim.** Among point-in-time S&P 500 members from the first N-PORT quarter (about 2019Q4) to 2026Q3, the cross-sectional slope of next-quarter return on (TDF ownership share x prior-quarter SPY-minus-AGG return) is negative, as Parker-Schoar-Sun found on 2008-2018.
+
+- kind: flow · origin: web sweep 2026-12-15 (flowcal): Target-date fund ownership predicts macro-contrarian return pressure, https://www.nber.org/system/files/working_papers/w28028/w28028.pdf, https://rpc.cfainstitute.org/index%2ephp/blogs/enterprising-investor/2025/rebalancings-hidden-cost-how-predictable-trades-cost-pension-funds-billions
+- statistic: Fama-MacBeth time-series mean of quarterly cross-sectional slopes on ownership_i x relperf_q (ownership standardized each quarter; controls: ownership alone, log size, index-fund ownership share, prior-quarter stock return). Newey-West (2 lags) over quarters.
+- null: Mean slope >= 0.
+- procedure: Ownership = shares held by funds classified as TDFs / shares outstanding, from N-PORT filings accepted before the decision date (first session after quarter end + 60 days). relperf = SPY minus AGG total return over the quarter just ended. Hold one quarter from the decision date. Secondary: top-minus-bottom quintile spread in quarters with relperf above its median, net of 10 bps round trip.
+- data: SEC Form N-PORT data sets; SEC shares outstanding; point-in-time S&P 500 archive; Yahoo/Alpaca daily prices; SPY and AGG. · min n: 24
+- pass: Mean slope negative with one-sided NW p < 0.05 over at least 24 quarters, and the secondary spread negative. Report the minimum detectable effect, given the few quarters.
+- controls: Filings-lag rule; size, index ownership and reversal controls; placebo using non-TDF balanced-fund ownership; one primary specification.
+- blocked on: N-PORT parser and TDF fund classification; delisting-aware prices.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-781 · recon-day-auction-overnight-reversal-sp1500
+
+**Claim.** Over 2015-2026, stocks exiting the S&P Composite 1500 for reasons other than M&A, bought at the official close of the last session before the effective date and sold at the next official open, earn a mean return of at least +30 bps net, adjusted for the index ETF (IJR/IJH/SPY by source index).
+
+- kind: flow · origin: web sweep 2026-12-15 (flowcal): Index reconstitution-day close-to-open reversal, https://www.dimensional.com/chmedia/383623/source/measuring-the-costs-of-index-reconstitution-a-10-year-perspective.pdf, https://aeaweb.org/conference/2021/preliminary/paper/H9T4hef7, https://academicweb.nd.edu/~zda/EOD.pdf
+- statistic: Mean ETF-adjusted close(last pre-effective session)-to-open(effective date) return per event, net of 5 bps per side; bootstrap clustered by rebalance date.
+- null: Mean <= 0.
+- procedure: Event list from S&P DJI change releases: keep exits from the 1500, and drop migrations (500 to 400 or 600, 400 to 600) and acquisitions or spin-offs. Trade date = the last NYSE session before the stated effective date. Secondary arms, each reported: non-migrating 1500 entrants short at the same close; S&P migrations (expected about 0); Russell 2000 deletions on the June recon day. Report 2015-2023 and 2024-2026 separately.
+- data: S&P DJI change releases; Yahoo/Alpaca daily open and close; IJR, IJH and SPY opens and closes. · min n: 100
+- pass: Net mean >= +30 bps with one-sided p < 0.05, positive in 2015-2020 and 2021-2026, and the migration arm not significantly positive (it is the placebo that has no net flow).
+- controls: Migration arm as placebo; the same stocks 60 sessions later as a second placebo; missing opens counted; no window search.
+- blocked on: S&P 400/600 change lists with migration and M&A tags 2015-2026 (T-738's blocker); a Russell 2000 deletion list for the secondary arm (T-734's blocker).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-782 · sr1-coupon-settlement-turn-premium
+
+**Claim.** In delivery months with no policy-rate surprise, (realized month-average SOFR minus IORB) minus (SR1-implied rate at the prior month-end minus IORB) rises with the month's scheduled net coupon settlement by at least 1 bp per $100bn, meaning SR1 underprices a published flow.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (flowcal): Coupon-settlement repo bumps priced in one-month SOFR futures, https://www.federalreserve.gov/econres/notes/feds-notes/repo-rate-sensitivity-to-treasury-issuance-and-quantitative-tightening-20250212.html, https://tellerwindow.newyorkfed.org/2025/01/16/monitoring-money-market-dynamics-around-year-end, https://www.cmegroup.com/education/articles-and-reports/cme-sofr-futures-and-quarter-end-volatility-in-treasury-repo-rates.html
+- statistic: OLS slope (bps per $100bn) of the gap on net coupon settlement in the delivery month; HAC SE. Controls: a quarter-end-month dummy and reserves/GDP.
+- null: Slope <= 0.
+- procedure: Entry = the last session of month m-1; implied = 100 - SR1 settlement for month m. Exclude months with an FOMC rate change unless priced above 0.9 at entry. Exclude 2019-09 and 2020-03. Net coupon settlement = sum of coupon settlement amounts in m minus maturing coupons (TreasuryDirect).
+- data: CME SR1 settlements (licensed or forward capture); FRED SOFR, IORB; TreasuryDirect auction results; Kalshi KXFEDDECISION or the fed funds futures history for the surprise filter. · min n: 60
+- pass: Slope >= 1 bp per $100bn with one-sided p < 0.05 over at least 60 qualifying months, and the mean gap in the top settlement tercile exceeds 0.5 bp (one SR1 tick is 0.25 bp in price; costs charged as 0.5 bp).
+- controls: Policy-surprise filter; reserves interaction; quarter-end months reported separately; no trade simulated before a pass.
+- blocked on: CME SR1 daily settlement history.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-785 · kalshi-cpindex-vs-cpiyoy-bracket
+
+**Claim.** At T-24h and T-1h before each CPI release, the Kalshi KXCPINDEX NSA index ladder's executable price lies outside the bound implied by the same-month KXCPIYOY ladder by more than the index-leg taker fee. The mean of (bound violation minus fee) at executable depth is positive across releases.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (macrodata): CPI index-level ladder vs YoY ladder (same event, 100x thinner), https://api.elections.kalshi.com/trade-api/v2/series?category=Economics, https://www.ecb.europa.eu/press/conferences/shared/pdf/20261005_monpolconf/Wright_paper.pdf, https://eprints.gla.ac.uk/390184/1/390184.pdf
+- statistic: Per release, the mean over index strikes of max(0, LB - ask - fee) and max(0, bid - UB - fee), in cents, at the size available at that price. LB is the YoY bid on the smallest x with x+0.05 > implied YoY of K. UB is the YoY ask on the largest x with x+0.05 <= implied YoY of K. Report the release-cluster mean and the share of strike-snapshots violating. Secondary: hedged locked profit (index leg + opposite YoY leg, both taker fees); forward settled P&L of directional trades.
+- null: No executable violation net of fee: the release-cluster mean net violation is 0 or below.
+- procedure: Recorder: snapshot both ladders' order books (depth 5) every 15 min from T-48h to close. Implied YoY of K = K / I(t-12) - 1, with I(t-12) from FRED CPIAUCNS. Map bounds by the rounding rule above, excluding strikes within 0.005pp of a rounding boundary. Fee = 0.07*p*(1-p) on the index leg, rounded up per order at 10-contract size. Pre-declared readings at T-24h (primary) and T-1h. Hedged variant: buy index YES and YoY NO (or the reverse); profit = 1 - cost - both fees, zero settlement risk. Directional trades are logged with 10 contracts per qualifying strike and settled on the BLS print.
+- data: Kalshi public API (events, orderbooks, historical candles) for KXCPINDEX and KXCPIYOY; FRED CPIAUCNS; Kalshi settlement results. · min n: 12
+- pass: Over at least 12 releases: the release-cluster bootstrap 95% lower bound of the mean net violation is above 0 at T-24h, AND violations of at least 10 contracts occur in at least 6 releases. Settled P&L of the directional trades is reported and is not a pass condition until 300 contracts. A hedged locked profit above 0 in 6 or more releases is reported as the zero-risk finding.
+- controls: Placebo: the same bound computed with the YoY ladder shifted by one strike must show no violations beyond noise. Exclude strikes with no two-sided book on either leg. Check the KXCPIYOY rule for every month (one decimal, first release). Shutdown-delayed releases are flagged and kept. One threshold (fee only) is fixed in advance.
+- blocked on: Forward order-book recorder for KXCPINDEX and KXCPIYOY (and KXCPICORE/KXCPI for row 2) from now. About 12 monthly releases means about one year.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-786 · kalshi-cpicombo-frechet-bounds
+
+**Claim.** At T-24h before CPI releases, Kalshi KXCPICOREHEADMOM and KXCPICOMBO executable prices lie outside the model-free Fréchet bounds implied by the same-snapshot marginal ladders (KXCPI, KXCPICORE, and payroll/Fed ladders for combo legs) by more than the taker fee. The mean net violation is positive.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (macrodata): CPI combo and core-vs-headline contracts against the deep marginal ladders, https://api.elections.kalshi.com/trade-api/v2/series?category=Economics, https://www.ecb.europa.eu/press/conferences/shared/pdf/20261005_monpolconf/Wright_paper.pdf
+- statistic: Per release, the mean of max(0, LB - ask - fee) and max(0, bid - UB - fee) over combo and core-vs-headline contracts, in cents at executable size. Bounds use the marginal ladders' bid/ask conservatively: LB from bids, UB from asks.
+- null: Mean net violation is 0 or below.
+- procedure: Core-vs-headline: LB = max_x [P(C>=x+0.1) + P(H<=x) - 1]; UB = min_x [P(C>x) + P(H<x)] over one-decimal x. Combos with legs A, B: max(0, P(A)+P(B)-1) <= P(A and B) <= min(P(A), P(B)), extended to k legs. Fee 0.07*p*(1-p) per order. Readings at T-24h (primary) and T-1h. Violating trades are logged at 10 contracts and settled.
+- data: Kalshi public API order books and settlements for KXCPI, KXCPICORE, KXCPICOMBO, KXCPICOREHEADMOM and the referenced payroll/Fed ladders. · min n: 12
+- pass: Over at least 12 releases: the release-cluster bootstrap 95% lower bound of the mean net violation is above 0, with violations of at least 10 contracts in at least 4 releases.
+- controls: Use conservative bounds (marginal bids/asks, not mids). Drop a combo whose legs lack a matching marginal ladder. Same-timestamp legs only. Report the share of releases with any violation.
+- blocked on: Forward books for KXCPI, KXCPICORE, KXCPICOMBO, KXCPICOREHEADMOM (plus payroll/Fed ladders for combos with those legs).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-791 · kalshi-improve-only-touch-maker
+
+**Claim.** On Kalshi pre-game game moneylines, a $1-equivalent order posted one tick inside the spread only when the spread is >= 2 ticks earns mean net CLV per fill >= +0.3c after the Kalshi maker fee under a conservative queue rule.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (pmmaker): Improve-only touch maker on Kalshi, https://www.ifo.de/DocDL/cesifo1_wp12122.pdf, https://law.stanford.edu/publications/adverse-selection-in-prediction-markets-evidence-from-kalshi/, repo:pointless-repo/docs/QUEUE_ADJUSTED_TOUCH_RESULT_2026-10-19.md
+- statistic: Mean net CLV per fill (last pre-start two-sided mid minus fill price, signed, minus maker fee), game-clustered 95% CI; fill rate; FRONT bound reported alongside.
+- null: Mean net CLV per fill <= 0.
+- procedure: Forward from queue-log. At each 30 s snapshot with spread >= 2 ticks and start - 5 min not passed, post at snapshot + 1 s at best_bid + 0.01 or best_ask - 0.01 (sides alternate by snapshot), only if no print at or inside that price occurred between snapshot and posting. Cancel at 120 s or when the touch moves past it. Queue rule (single, conservative): any displayed size at our price in the first snapshot after posting counts ahead of us; size first displayed later is behind. Fill when cumulative prints at or through our price exceed the size ahead. Pre-start cut from bot/start_check.py with backoff_s = 1200.
+- data: data/queue_forward.sqlite (Kalshi public books and tape); start times from bot/start_check.py. · min n: 200
+- pass: >= 200 fills on >= 15 games; mean net CLV per fill >= +0.3c with game-clustered 95% CI lower bound > 0. Per-sport rows reported, none selected after the read.
+- controls: One offset, one TTL, one queue rule; FRONT bound reported, never judged; staleness guard; in-play backoff; sport mix reported.
+- blocked on: 30 days of the forward queue log.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-792 · pmus-maker-quote-on-follower-kalshi-move
+
+**Claim.** On Polymarket US pre-game game moneylines, after Kalshi's mid moves >= 1 tick within 30 s while the Polymarket US touch is unchanged, a 1-contract order one tick inside the Polymarket US spread on the side Kalshi moved toward, filled only on strict prints, marks out at +5 min >= +0.3c per fill.
+
+- kind: flow · origin: web sweep 2026-12-15 (pmmaker): Quote on the follower: Polymarket US maker in Kalshi's direction, https://www.cftc.gov/filings/orgrules/rules09212628660.pdf, https://rg.org/news/prediction-markets/polymarket-us-taker-fee-tiers-cftc-filing-public-fee-page, https://arxiv.org/html/2606.04217v1, repo:pointless-repo/docs/research_ledger.json
+- statistic: Mean +5 min markout per strict fill against the Polymarket US two-sided mid, game-clustered; fill rate per signal; signals per game-hour.
+- null: Mean +5 min markout per fill <= 0.
+- procedure: Signals from paired <= 2 s snapshots of Kalshi books and Polymarket US /bbo, pre-game only (gameStartTime minus 20 min cut). Post at signal + 1 s one tick inside the spread if spread >= 2 ticks, else join with the JOIN-QUEUE rule. Cancel at 90 s or when the touch passes the order. Fill only on us-tape prints strictly through the price. No maker fee; rebate 0 (below $10M monthly). Stop and report if fewer than 300 signals arise in 30 days. In-play reported as a descriptive row only.
+- data: Kalshi public books/tape (queue-log); Polymarket US /bbo plus the us-tape record; gameStartTime. · min n: 300
+- pass: >= 300 strict pre-game fills on >= 30 games; mean +5 min markout >= +0.3c with game-clustered 95% CI above zero.
+- controls: Books only, never last-trade prints, for signals; TapeGap windows excluded not imputed; one threshold, one TTL; quiet/active session labels fixed by trade count before the read; in-play is not a second chance.
+- blocked on: us-tape record overlapping with <= 2 s Kalshi books.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-795 · gemini-rebate-band-touch-maker
+
+**Claim.** On Gemini Predictions sports contracts priced $0.20-$0.80, a touch maker on queue-counted fills earns mean net CLV per fill > 0 after the published maker fee and maker rebate (about +0.08c a contract net at p = 0.5).
+
+- kind: market-structure · origin: web sweep 2026-12-15 (pmmaker): Gemini maker rebate band touch maker, https://developer.gemini.com/prediction-markets/maker-rebate-program, https://developer.gemini.com/prediction-markets/liquidity-rewards-program, https://www.cftc.gov/filings/orgrules/rules09212628660.pdf, https://docs.polymarket.com/market-makers/maker-rebates.md
+- statistic: Mean per-fill (CLV + rebate - maker fee), game-clustered; rebate and fee shown as separate columns; secondary: LRP reward share s_obs vs break-even s*.
+- null: Mean net per fill <= 0.
+- procedure: Forward capture of Gemini sports books and trades every 30 s from listing to start. Virtual $1 order at the touch with the JOIN-QUEUE rule. Rebate only for fills priced 0.20-0.80 at the category rate on the fill date; maker fee from the schedule on the fill date. CLV against the last pre-start two-sided mid. Reward share scored at the fixed-minute snapshots for a continuously resting virtual quote (no snapshot-timed quoting).
+- data: Gemini Predictions public books, trades, settlements and pool list (access to be verified before capture). · min n: 200
+- pass: >= 200 queue-counted fills on >= 15 games after any fee-free promo; mean net >= +0.3c with game-clustered 95% CI above zero.
+- controls: Promo fills separate; rates as of fill date; one band, one offset; JOIN-QUEUE rule; reward column never added to the headline.
+- blocked on: Gemini books and trades archive; post-promo maker fee date.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-796 · fee-change-maker-realised-spread-response
+
+**Claim.** After a Polymarket US or Kalshi taker-fee change, the +5 min realised spread on that venue's maker fills changes in the direction of the fee change by >= 0.2c within 30 days relative to the other venue on the same games.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (pmmaker): Fee changes move maker spreads, https://www.cftc.gov/filings/orgrules/rules09212628660.pdf, https://rg.org/news/prediction-markets/polymarket-us-taker-fee-tiers-cftc-filing-public-fee-page, https://arxiv.org/html/2606.04217v1
+- statistic: DiD of mean +5 min realised spread per fill (2 x maker sign x (price - two-sided mid at +5 min)), changed venue minus other venue, after minus before, game-clustered.
+- null: |DiD| < 0.2c or opposite sign.
+- procedure: Event = the first fee-schedule change in the CFTC weekly notifications dated >= 30 days after both venues' tapes are recorded. Matched NFL/NBA/NHL/MLB pre-game prints 30 days either side, change day excluded. Pre-registered per event before its post window ends.
+- data: us-tape record (Polymarket US), Kalshi public tape and books (queue-log), CFTC filings. · min n: 200
+- pass: >= 200 matched games; DiD >= 0.2c in the fee's direction with game-clustered 95% CI excluding zero; placebo date 30 days earlier with CI spanning zero.
+- controls: Placebo date; pre-trend check; matched games; aggressor side from venue flags only (tick rule is 49.83% on Polymarket).
+- blocked on: Pre-event tape for both venues.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-799 · approval-average-replication-vs-kalshi
+
+**Claim.** On Kalshi approval-rating bracket markets settling on an aggregator whose poll list can be retrieved within its terms (VoteHub or Silver Bulletin, not RealClearPolitics), a replication of the aggregator's average from polls released by T-24 h, with error sigma fitted on earlier settlements, scores a lower Brier than the bracket mid at T-24 h, and buying a bracket whose ask is >= 5 points plus fee below the replicated probability nets > 0.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (politics): Polling-average markets vs a replicated average, https://econpapers.repec.org/RePEc:nbr:nberwo:35846, https://arxiv.org/html/2602.19520v1
+- statistic: Paired Brier difference (replication - mid) per bracket, clustered by settlement date; taker net per $1.
+- null: Brier difference >= 0, or taker net <= 0.
+- procedure: Freeze the aggregator method and series before data. For each settlement date compute the average from polls with release timestamp <= T-24 h; fit sigma on the first half of dates, score the second half; mid from two-sided quotes at T-24 h; taker fee charged.
+- data: Kalshi /historical/markets and candlesticks for the chosen series; aggregator poll list with release timestamps (or Wikipedia revision history). · min n: 200
+- pass: Brier improvement with date-clustered t <= -2 on >= 200 bracket markets across >= 40 dates, and taker net > 0 with t >= 1.65.
+- controls: Release-timestamp availability only; sigma out of sample; one threshold; the aggregator's own last published value scored as a baseline (the AAA-gas control).
+- blocked on: Timestamped poll-release archive for an aggregator whose site allows it (VoteHub to be checked); RCP is refused.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-803 · mention-transcript-base-rate-reference
+
+**Claim.** On settled Kalshi Trump mention markets, the word's frequency in the speaker's previous 20 same-format transcripts published before the event, shrunk to the series mean, scores a lower Brier than the mid at event start - 1 h, and buying the side it favours by >= 10 points nets > 0 after the taker fee.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (politics): Speaker transcript base rate as a mention reference, https://www.legalsportsreport.com/?p=288803, https://www.legalsportsreport.com/?p=288803, https://rooseveltinstitute.org/blog/since-kalshis-launch-ordinary-users-have-lost-half-a-billion-dollars/, repo:/home/user/pointless-repo/docs/LIP_HIST_2026-10-03.md
+- statistic: Paired Brier (base rate - mid), event-clustered; taker net per $1.
+- null: Brier difference >= 0, or taker net <= 0.
+- procedure: Fit shrinkage on events before 2026-03-01; score after. Mid from two-sided quotes in the candle ending <= event start - 1 h. One threshold.
+- data: Kalshi /historical/markets for KXTRUMPMENTION, KXTRUMPMENTIONB, KXTRUMPSAY; official transcripts with publication dates. · min n: 1000
+- pass: Brier improvement with event-clustered t <= -2 on >= 1,000 markets from >= 60 events after 2026-03-01, and taker net > 0 with t >= 1.65; no trade unless the series are relisted.
+- controls: Transcripts dated before the event only; outcome-blind format labels; event clustering; report by format (rally, press conference, interview).
+- blocked on: Dated transcript archive with usable terms; mention markets relisted for any forward record.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-805 · tga-scheduled-flows-vs-kalshi-tga
+
+**Claim.** On Kalshi KXTGAW (DTS TGA closing balance for a named date, 25bn strikes), a model = last DTS close published before the snapshot + net marketable debt cash scheduled through the target date (announced auction settlements minus maturing principal) + a day-of-month / tax-date / benefit-date profile of other net flows fitted on prior years scores a lower Brier than the book mid at 09:00 ET on the target date, and its taker side nets more than 0 after fees.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (publicclock): TGA balance from scheduled Treasury flows vs Kalshi weekly TGA ladder, https://api.elections.kalshi.com/trade-api/v2/events/KXTGAW-26DEC14, https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance, https://api.elections.kalshi.com/trade-api/v2/series, https://files.stlouisfed.org/files/htdocs/wp/2001/2001-004.pdf
+- statistic: Per event: Brier(model) - Brier(mid) over strikes; taker net per contract; both clustered by event.
+- null: Model Brier >= book Brier, or taker mean net <= 0.
+- procedure: Stage 1 (now, DTS only): backtest the model's out-of-sample residual sd for 2023-2026 against a naive last-close model and record the sd ratio. Stage 2 (forward): record KXTGAW books at 09:00 ET on the target date and 1h before close; buy the side with edge >= 0.05 after fee at the ask; hold to settlement. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)) times the series fee multiplier read from /series/{ticker} (sportsbot/exchanges/kalshi.py FEE_RATE 0.07, per-series multipliers; assume 1.0 when unknown).
+- data: Treasury Fiscal Data DTS (operating_cash_balance, public_debt_transactions, deposits/withdrawals tables), auction announcements/results (keyless); Kalshi KXTGAW book recorder and expiration_value. · min n: 60
+- pass: Stage 1: model residual sd <= 0.8 x naive sd out of sample (else stop). Stage 2: over >= 60 events, Brier difference < 0 with 95% CI excluding 0 AND taker mean net > 0 with t >= 2.0 clustered by event.
+- controls: Only flows announced before the snapshot; DTS publication times recorded; tax-date and month-start subgroups pre-declared; profile fitted on years before the test year only.
+- blocked on: Forward record of KXTGAW books (about 10 settled events); historical auction settlement and maturity schedule as known before each date.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-806 · tsa-weekly-partial-week-known
+
+**Claim.** On Kalshi KXTSAW, at Friday 12:00 ET a model = (posted Mon-Thu counts + Fri-Sun forecast from last year's weekday-aligned counts x trailing 7-day YoY ratio)/7 scores a lower Brier than the book mid and its taker side nets more than 0 after fees.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (publicclock): TSA weekly average with four days already published, https://www.tsa.gov/travel/passenger-volumes, https://assets.kalshi.com/regulatory/product-certifications/TSAW.pdf, https://api.elections.kalshi.com/trade-api/v2/series
+- statistic: Brier(model) - Brier(mid) per event; taker net per contract; clustered by event.
+- null: Book Brier <= model Brier, or taker mean net <= 0.
+- procedure: Friday 12:00 ET snapshot of bid/ask per strike; model as in claim with sd from prior 52 weeks' out-of-sample residuals; edge >= 0.05 after fee, hold to settlement. Holiday weeks reported separately. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)) times the series fee multiplier read from /series/{ticker} (sportsbot/exchanges/kalshi.py FEE_RATE 0.07, per-series multipliers; assume 1.0 when unknown).
+- data: Daily TSA counts only from a permitted source with posting times (forward recorder or Kalshi daily settlements); KXTSAW candlesticks and expiration_value. · min n: 100
+- pass: Over >= 100 events: Brier difference < 0 with 95% CI excluding 0 AND taker mean net > 0 with t >= 2.0, both halves positive.
+- controls: Only days posted before the snapshot; first-posted values; fixed holiday calendar; no scraping of tsa.gov.
+- blocked on: A permitted daily TSA series with posting times; KXTSAW settled count and candles.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-809 · filing-date-lag-history-vs-kalshi-10qk
+
+**Claim.** On Kalshi 10-Q/10-K filing-date markets, a distribution over filing dates from the company's last eight earnings-to-filing lags (EDGAR acceptance times, one-day kernel) scores a lower Brier than the book mid at 16:30 ET on the earnings release day, and buying the model's modal date at the ask nets more than 0 after fees.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (publicclock): Company 10-Q/10-K filing date from its own lag history, https://www.sec.gov/about/webmaster-frequently-asked-questions, https://api.elections.kalshi.com/trade-api/v2/series
+- statistic: Brier difference per event; modal-date buy net per contract; clustered by company.
+- null: Book Brier <= model; mean net <= 0.
+- procedure: At 16:30 ET on the earnings day snapshot the ladder; build the lag distribution from filings accepted before the snapshot; buy the modal date when edge >= 0.05 after fee; hold. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)) times the series fee multiplier read from /series/{ticker} (sportsbot/exchanges/kalshi.py FEE_RATE 0.07, per-series multipliers; assume 1.0 when unknown). Skip events whose market closes before the snapshot or where the filing has already appeared.
+- data: data.sec.gov submissions (keyless, operator-declared User-Agent, <= 10 req/s); Kalshi 10QK candlesticks and expiration_value. · min n: 80
+- pass: Over >= 80 events: Brier difference < 0 with 95% CI excluding 0 AND modal-date mean net > 0 with t >= 2.0 clustered by company.
+- controls: EDGAR 17:30 ET cutoff mapped to each market's rules; lags only from earlier filings; companies with < 4 prior filings excluded beforehand.
+- blocked on: Kalshi 10QK series rules, close times, settled counts.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-812 · cpi-fixings-vs-kalshi-cpi-ladder
+
+**Claim.** At T-24h before each headline CPI release, the CPI-fixing-implied probabilities on the Kalshi KXCPI threshold ladder (fixing mapped NSA to SA with factors published before the release, error sd fitted on prior releases only) have a lower Brier score than the Kalshi mids; only if so, buying toward the fixing when the implied mean gap is >= 0.05 pp earns a positive mean net return per $1 at the ask.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (refprice): CPI fixings vs Kalshi CPI ladder, https://www.federalreserve.gov/econres/feds/files/2026010pap.pdf, https://www.federalreserve.gov/econres/feds/files/2023061pap.pdf, https://eprints.gla.ac.uk/390184/1/390184.pdf, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/CPI.pdf
+- statistic: Paired Brier difference (fixing minus Kalshi) per release, release-clustered; then mean net return per $1 on fired releases.
+- null: Brier difference >= 0.
+- procedure: For each release with both sources: fixing level and timestamp at T-24h; Kalshi closing mid and ask from the candle ending at or before the same timestamp; score both against the settled print; trade stage only after a Brier pass, at ask plus Kalshi's published taker fee for that date.
+- data: CPI fixings (paid, institutional); Kalshi KXCPI candles and results (keyless); BLS CPI and seasonal factors. · min n: 80
+- pass: Brier lower with release-bootstrap 95% CI excluding 0 over >= 80 releases, then trade mean net > 0 with lower bound > 0.
+- controls: Out-of-sample error sd; pre-release seasonal factors; one trade per release; same timestamp for both sources; blocked until fixing data is lawfully available.
+- blocked on: CPI fixing history (paid).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-814 · booklines-pmus-maker-bid-toward-dk
+
+**Claim.** On Polymarket US NFL/NBA/NHL/MLB moneylines, a paper post-only bid placed at each book_lines checkpoint (T-60, T-30, T-15) at best bid + 1 tick on the side whose de-vigged ESPN DraftKings current line exceeds that side's ask by >= 2c, filled only by recorded tape prints strictly through the bid before the start, has positive mean closing-line value per filled contract against the Polymarket US mid at the start.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (sportsline): Maker bid toward the DraftKings line on Polymarket US, repo:/home/user/pointless-repo/docs/EDGE_VERDICT_2026-09-23.md#result-26, repo:/home/user/pointless-repo/sportsbot/signals/book_lines.py, https://docs.polymarket.us/fees.md, https://docs.polymarket.us/incentives/liquidity.md
+- statistic: Mean (US mid at start - fill price) in cents per filled contract, standard errors clustered by game; secondary: mean settlement P&L per filled contract and fill share (filled / placed).
+- null: Mean CLV per strict fill <= 0.
+- procedure: For each game snapshot in book_lines with a 2c gap: virtual bid at min(bid + 0.01, ask - 0.01) for 1 contract, live until the next checkpoint or the start, whichever is first, one live order per game, re-priced only at checkpoints; skip if spread is one tick (would cross) or the tape has a TapeGap in the window. Fill = a print at a price strictly below the bid (buy side) after placement, size capped at printed size. Maker fee 0, no rebate. Mark to the US mid at the start (two-sided book only) and to settlement.
+- data: book_lines.sqlite (ESPN current DK line, US bid/ask at checkpoints, ESPN settlement); us_tape.sqlite (Polymarket US prints, sessions, gaps). Both recorded on the server; read-only. · min n: 150
+- pass: >= 150 strictly-through fills across >= 100 games registered after this row, mean CLV > 0 with game-clustered one-sided t >= 1.65, AND mean settlement P&L per fill >= 0; then paper shadow, then the pre-live gate. Never sized from the touch-front bound.
+- controls: Placebo: same bids on the side the DK line does NOT favour, and on random games with no gap; report fills split by T-60/30/15; ESPN staleness (unchanged line across checkpoints) logged; games with a TapeGap excluded, never counted as no-fill.
+- blocked on: Overlapping book_lines and us_tape records with tape sessions covering T-60..start; count of triggered games unknown from this checkout.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-816 · booklines-college-thin-crowd-pmus
+
+**Claim.** On US-legal exchange markets for college football and men's college basketball games, buying at T-15 the side whose de-vigged ESPN sportsbook current moneyline probability exceeds the venue ask by >= 2c, with the venue spread <= 4c, nets > 0 per contract to settlement after the taker fee.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (sportsline): Sportsbook line as reference on thinner college markets, repo:/home/user/pointless-repo/docs/EDGE_VERDICT_2026-09-23.md#result-26, repo:/home/user/pointless-repo/sportsbot/signals/book_lines.py, https://www.oddsshopper.com/articles/prediction-markets/kalshi-fee-schedule-by-market, https://arxiv.org/abs/1710.02824
+- statistic: Mean net cents per contract, game-clustered one-sided t; secondary Brier(book) - Brier(venue mid) at T-15 on all matched games.
+- null: Mean net <= 0.
+- procedure: Extend book_lines to ESPN college paths with checkpoints T-60/30/15. Eligible venue fixed before scoring: Polymarket US if it lists >= 50% of ESPN-odds games in the first 14 recording days, else Kalshi. Trade at T-15, fee 0.0695 p(1-p) (Polymarket US) or ceil-to-cent 0.07 p(1-p) (Kalshi); one trade per game; hold to settlement.
+- data: ESPN core API odds and scoreboard (keyless); Polymarket US gateway; Kalshi public markets and settlements. · min n: 100
+- pass: >= 100 trades on the pre-fixed venue, mean net > 0 with one-sided t >= 1.65; the other venue reported only.
+- controls: Team matching ambiguity = skip, match rate reported; spread cap fixed; results split by conference tier (power vs other) as report only; ESPN staleness logged.
+- blocked on: Recorder extension and a college team matcher; Polymarket US college basketball listing coverage.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-817 · kalshi-spread-total-vs-dk-line
+
+**Claim.** On Kalshi NFL, NBA and college football spread and total markets, at T-15, on the strike equal to DraftKings' current posted spread or total, buying the side whose de-vigged DraftKings price exceeds the Kalshi ask by >= 2c nets > 0 per contract to settlement after the taker fee.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (sportsline): Kalshi spreads and totals against the sportsbook line, repo:/home/user/pointless-repo/docs/EDGE_VERDICT_2026-09-23.md#result-26, https://www.oddsshopper.com/articles/prediction-markets/kalshi-fee-schedule-by-market, https://defirate.com/news/patriots-seahawks-prediction-market-volume-jumps-from-5-8m-to-105-5m-in-24-hours/, https://www.rotowire.com/article/kalshi-tops-sportsbooks-nfl-week-4-pricing-134248
+- statistic: Mean net cents per contract, game-clustered one-sided t.
+- null: Mean net <= 0.
+- procedure: Record ESPN current spread/total with both sides' prices and the Kalshi book of the matching strike at T-60/30/15. De-vig DK's two prices proportionally. At T-15 buy if DK prob - ask >= 0.02, fee ceil(0.07 C p(1-p)) to the cent; at most one spread and one total trade per game; hold to settlement. Skip when no Kalshi strike equals DK's line (no interpolation).
+- data: ESPN core API odds (keyless); Kalshi public markets and settlement. · min n: 100
+- pass: >= 100 forward trades, mean net > 0 with game-clustered one-sided t >= 1.65.
+- controls: No model mapping; spread and total on the same game clustered; staleness logged; push outcomes (if Kalshi's rules allow) treated per the contract's settlement.
+- blocked on: Forward recorder of ESPN spread/total lines with prices alongside Kalshi spread/total books.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-818 · circa-vs-dk-reference-split
+
+**Claim.** On NFL and NBA games, the Polymarket US T-15 taker toward the de-vigged Circa moneyline (>= 2c over the ask) nets more per contract than the same rule toward DraftKings, and nets > 0 after the 0.0695 fee.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (sportsline): Circa versus DraftKings as the reference, repo:/home/user/pointless-repo/docs/EDGE_VERDICT_2026-09-23.md#result-26, https://the-odds-api.com/sports-odds-data/bookmaker-apis.html, https://the-odds-api.com/liveapi/guides/v4/, https://github.com/pinnacleapi/pinnacleapi-documentation
+- statistic: Mean net cents per contract for the Circa rule; paired per-game difference (Circa rule - DK rule) where either fires; secondary paired Brier difference over all games.
+- null: Circa rule mean net <= 0, or Circa minus DK difference <= 0.
+- procedure: One Odds API us-region call per sport at T-15 (circasports, draftkings) logged with the Polymarket US book in the same minute; de-vig each; apply the book_lines rule to each reference; hold to settlement.
+- data: The Odds API (paid key, credits budgeted in advance); Polymarket US gateway; ESPN settlement. · min n: 100
+- pass: >= 100 Circa-rule trades, mean net > 0 with one-sided t >= 1.65 AND the paired Circa-DK difference > 0.
+- controls: Same-minute snapshots; fixed credit budget; no historical closes; DK rule computed from the same call, not from ESPN.
+- blocked on: Paid The Odds API plan with Circa.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-819 · nba-injury-report-window-gap
+
+**Claim.** On Polymarket US NBA moneylines, 30 minutes after each official injury report file first appears on game day, buying the side whose de-vigged DraftKings current line exceeds the US ask by >= 2c, when the DK line changed in the preceding 30 minutes, nets > 0 per contract to settlement after the 0.0695 taker fee.
+
+- kind: flow · origin: web sweep 2026-12-15 (sportsline): NBA injury report window, https://econpapers.repec.org/RePEc:eee:finlet:v:13:y:2015:i:c:p:130-136, https://www.thescore.com/nba/news/3432280, https://official.nba.com/nba-injury-report-2025-26/, repo:/home/user/pointless-repo/docs/EDGE_VERDICT_2026-09-23.md#result-26
+- statistic: Mean net cents per contract, game-clustered one-sided t.
+- null: Mean net <= 0.
+- procedure: Poll the official report index, ESPN current line and the Polymarket US book every 2 min on game days; at first observation of a new report file + 30 min, trade if the gap >= 2c and DK's line differs from its value 30 min earlier; fee 0.0695 p(1-p); one trade per game; hold to settlement.
+- data: Official NBA injury report PDFs (keyless), ESPN core odds and scoreboard, Polymarket US gateway; all forward. · min n: 150
+- pass: >= 150 trades, mean net > 0 with one-sided t >= 1.65.
+- controls: Placebo: same rule at random game-day times with a DK change; games overlapping the Result 26 T-15 trade reported; staleness logged.
+- blocked on: Intraday ESPN/Polymarket US snapshots on NBA game days.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-820 · pmus-liquidity-reward-touch-maker
+
+**Claim.** On Polymarket US NFL/NBA/NHL moneylines in the Day-of period (6 h before start), a minimum-size two-sided quote at the best bid and ask earns a reward share of the published pool larger than the break-even share s* = (fill loss per market-day) / (pool per market-day).
+
+- kind: market-structure · origin: web sweep 2026-12-15 (sportsline): Liquidity rewards on the touch-maker, https://docs.polymarket.us/incentives/liquidity.md, https://docs.polymarket.us/fees.md
+- statistic: Stage 1: median achievable share (own score / total score from recorded books, per-second samples) vs s* taken from the touch-maker's measured adverse markout; Stage 2: net per market-day = rewards + fill P&L at 60-min markout, day-clustered t.
+- null: Achievable share <= s* (stage 1); net per market-day <= 0 (stage 2).
+- procedure: Stage 1 (keyless): record US books every 10 s for Day-of windows and the pool per market from polymarket.us/rewards; compute own score share for a minimum-size order at the touch using the discount formula, zero when Target Size or Max Spread fails; s* from the existing markout records. Stage 2 only if stage 1 passes: paper quotes, fills from strictly-through tape prints, rewards modelled with the $1 floor.
+- data: Polymarket US gateway books (keyless), rewards page, markout.py records; us_tape.sqlite for stage 2. · min n: 200
+- pass: Stage 1: achievable share > s* in >= 60% of >= 200 market-days. Stage 2: >= 200 market-days, net > 0 with day-clustered t >= 2. Paper only before the pre-live gate; subsidy reported apart from information edge.
+- controls: Rewards assumed to end at any period; cancelled games earn none; LIP_HIST method reused so the two venues compare.
+- blocked on: Archived per-period pool sizes and recorded books for the share; tape for fill losses.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-823 · kalshi-bracket-ask-overround-asymmetry
+
+**Claim.** On Kalshi exhaustive crypto and index range-bracket events, a simulated resting YES offer one tick inside the best ask on the leg contributing most to ask-side overround earns a positive +30 min markout under strict through-fills, net of the maker fee.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (structure): Ask-side overround exceeds bid-side underround on Kalshi bracket events, https://researchdmr.com/files/PriceMisalignment.pdf, file:///home/user/pointless-repo/docs/SURVEY_2026-10-01.md, https://cftc.gov/filings/orgrules/rule091222kexdcm003.pdf
+- statistic: Mean +30 min markout per strict fill (cents, net of maker fee); secondary: share of event-snapshots with (sum asks - 1) > (1 - sum bids).
+- null: Mean markout <= 0.
+- procedure: Snapshot every open exhaustive crypto/index bracket event every 60 s for 30 days. At each snapshot, rest a simulated offer at best ask - 1 tick on the max-overround leg (one live simulated order per event); fill only when a public trade prints strictly through it; mark to mid at +5 and +30 min; charge the series maker fee.
+- data: Kalshi public /events?with_nested_markets=true, /markets/{t}/orderbook, /markets/trades (keyless). · min n: 200
+- pass: >= 200 strict fills over >= 20 days with mean +30 min markout > 0.3c and day-clustered t >= 2; the share statistic is reported but is not part of the pass.
+- controls: Exhaustiveness checked per event; no weather; exclude the final 10 minutes before close; same simulator applied to the min-overround leg as a placebo.
+- blocked on: 30-day forward book capture of Kalshi crypto/index bracket events.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-824 · kalshi-threshold-range-ladder-consistency
+
+**Claim.** For Kalshi above-threshold and range-bracket families on the same underlying and close time, executable violations of P(above K1) - P(above K2) = sum of ranges in [K1, K2), net of taker fees on every leg, occur with >= 1c net size and persist across two consecutive 60 s snapshots in at least 0.5% of pair-snapshots.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (structure): Kalshi threshold vs range ladder consistency, https://researchdmr.com/files/PriceMisalignment.pdf, https://arxiv.org/html/2508.03474v1, https://cftc.gov/filings/orgrules/rule091222kexdcm003.pdf
+- statistic: Share of pair-snapshots with a persistent net violation >= 1c with $20 depth per leg; median net size and lifetime.
+- null: Share < 0.1%.
+- procedure: Confirm pairs from /series rules text (same source, same close, aligned strikes). Poll both families in one pass every 60 s for 30 days; compute buy-side and sell-side violations at best ask/bid with 0.07 p(1-p) per leg; require $20 depth on each leg and persistence over two snapshots.
+- data: Kalshi public /series, /events, /markets/{t}/orderbook (keyless). · min n: 5000
+- pass: Share >= 0.5% with Wilson 95% lower bound > 0.1%, median net >= 1c, median lifetime >= 120 s, across >= 10 distinct days.
+- controls: Settlement source and close time verified per pair; no weather; same-poll snapshots; exclude the final 10 minutes before close.
+- blocked on: Verified pair list; 30-day forward capture.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-825 · by-date-calendar-monotonicity-violations
+
+**Claim.** On Kalshi (and Polymarket US where listed) families of 'by date' contracts on the same event with identical rules apart from the deadline, ask(later YES) + ask(earlier NO) + taker fees < 1 with $20 depth persists across two consecutive snapshots in at least 0.5% of pair-snapshots, with an annualised yield to the earlier deadline above DTB3 minus the venue APY.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (structure): Nested by-date calendar violations, https://arxiv.org/html/2508.03474v1, https://researchdmr.com/files/PriceMisalignment.pdf
+- statistic: Share of pair-snapshots with a persistent executable violation; median net size and annualised yield to the earlier deadline.
+- null: Share < 0.1%.
+- procedure: List ordered-deadline families from Kalshi events; check rules text; snapshot every 60 s for 30 days; test every adjacent pair; record persistence and yield.
+- data: Kalshi public events/orderbooks; Polymarket US public gateway; FRED DTB3. · min n: 200
+- pass: Share >= 0.5% over >= 200 families with median net >= 1c and median annualised yield > DTB3 - APY + 2%.
+- controls: Rules-text identity; two-snapshot persistence; adjacent pairs only (no search over pairs); run inside T-335's collector.
+- blocked on: Family list and forward books.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-827 · kalshi-allowed-leg-misses-pricing-bound
+
+**Claim.** Kalshi cross-game sports combos with allowed_leg_misses >= 1 are priced further from their Poisson-binomial fair value (from contemporaneous leg prices) than all-legs combos are from their leg product, at the same leg count and date, and the side favoured by the excess gap returns > 0 per $ net of fees.
+
+- kind: market-structure · origin: web sweep 2026-12-15 (structure): Allowed-leg-misses combos vs their Poisson-binomial bound, https://docs.kalshi.com/changelog.md, https://docs.kalshi.com/getting_started/rfqs.md, https://arxiv.org/html/2607.14430
+- statistic: Difference in mean log(price / fair) between k-of-n and all-legs combos (leg-count and date fixed effects); mean net return per $ of the favoured side in k-of-n combos.
+- null: No excess gap, or favoured-side mean net return <= 0.
+- procedure: Leg matcher as in kalshi-combo-legcount-markup-no-side; fair = P(misses <= m) under independence (Poisson-binomial). Regress log(price/fair) on a k-of-n indicator with leg-count x date fixed effects; favoured side = NO if the excess is positive. Settle; taker fees. First 60% of dates discovery, last 40% confirmation.
+- data: Kalshi public trades, combo market objects with allowed_leg_misses, leg trades and settlements (keyless). · min n: 500
+- pass: Excess-gap coefficient with date-clustered t >= 2 and favoured-side confirmation mean > 0 with date-clustered 95% lower bound > 0 on >= 500 k-of-n combos.
+- controls: Cross-game sports legs only; 300 s leg staleness; all-legs combos from the same dates as the control; one observation per combo.
+- blocked on: About 90 days of settled k-of-n combos (earliest verdict around March 2027).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-833 · kalshi-weekly-ladder-event-variance-gap
+
+**Claim.** On Kalshi weekly range ladders, the ratio of implied 25-75 width in weeks containing a scheduled FOMC or CPI release to the width in adjacent non-event weeks is smaller than the underlying's realised ratio, so event-week ladders are too narrow against settled outcomes.
+
+- kind: volatility · origin: web sweep 2026-12-15 (volforecast): Event-week variance bump missing from Kalshi weekly S&P ladders, https://www.federalreserve.gov/econres/ifdp/files/ifdp1376.pdf, https://www.federalreserve.gov/econres/notes/feds-notes/which-days-matter-for-global-equity-markets-using-options-to-price-events-in-the-global-calendar-20251003.html, https://eprints.gla.ac.uk/390184/1/390184.pdf, https://www.nber.org/system/files/working_papers/w28306/w28306.pdf
+- statistic: (a) Mean over event weeks of log(ladder width_event / median ladder width of the 4 surrounding non-event weeks) minus log(sqrt(realised variance ratio, event/non-event weeks)), with the ratio estimated from the underlying's daily history 2000 to the year before; week-clustered bootstrap. (b) Randomized-PIT 10-90 coverage in event weeks vs non-event weeks.
+- null: Mean gap in (a) >= 0, or event-week coverage >= non-event coverage.
+- procedure: Monday 16:00 ET quote-bracket CDF (bucket bids and asks, renormalised) from the hourly candle ending at or before the mark; widths interpolated from the CDF. Classify weeks from the archived FOMC and CPI calendars as known on the prior Friday. Pool series (S&P/Nasdaq if any, gold, WTI, USD/JPY) with a series fixed effect; report each series. Secondary: SPX daily-expiry option width ratio where chains exist (2026-10 onward).
+- data: Kalshi public weekly ladders, candlesticks and results; daily-history--GSPC, daily-history-GC-F, daily-history-CL-F; FX daily from a public source; fomc-meetings and CPI release dates; options-chain-SPX for the secondary. · min n: 40
+- pass: (a) gap < 0 with week-clustered one-sided 95% upper bound < 0 over >= 40 event weeks, and (b) event-week coverage lower than non-event coverage by >= 8 points. Both must hold.
+- controls: Placebo: NFP-only weeks and random non-event weeks labelled as events. Holiday weeks dropped. Each series reported alone, Holm across series. The option-width comparison is reported, never used as the pass.
+- blocked on: Settled weekly ladder history (to be counted); about 20 event weeks a year per series.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-834 · kalshi-10y-weekly-ladder-vs-cme-density
+
+**Claim.** On Kalshi KXNOTE10W weekly 10-year yield ladders, a density built from CME 10-year note futures and weekly option settlements, mapped to the Treasury par-curve 10Y yield, has a higher mean log score on the settled bucket than the Kalshi quote-bracket CDF taken at the same time.
+
+- kind: volatility · origin: web sweep 2026-12-15 (volforecast): Weekly 10-year yield ladders vs Treasury options and futures, https://www.cftc.gov/filings/orgrules/rules07312613569.pdf, https://api.elections.kalshi.com/trade-api/v2/series?category=Financials, https://www.federalreserve.gov/econres/feds/files/2026010pap.pdf
+- statistic: Mean per-event log score difference (reference minus Kalshi bid-CDF, buckets renormalised), event-clustered one-sided test. Secondary, reported only: net P&L of buying buckets 4+ points cheap at the ask plus fee.
+- null: Log score difference <= 0.
+- procedure: Step 0: confirm KXNOTE10W lists active weekly events with two-sided books; if not, park. Daily at 14:30 ET (after the 14:00 CT CME settle): futures-implied 10Y yield plus a basis (rolling 60-day mean of the Treasury par 10Y minus the futures-implied yield, frozen at t-1). Dispersion comes from the weekly ZN option settlement IV converted to yield vol through the CTD's modified duration. Integrate over Kalshi buckets; compare with Kalshi bid- and ask-CDFs from the candle ending at or before 14:30 ET. One score per event (the Monday mark), all marks as a secondary.
+- data: Kalshi public KXNOTE10W events, candles and results; Treasury daily par yield curve (keyless) and fred-DGS10; CME ZN futures and weekly option settlements, forward capture only if CME's terms permit. · min n: 60
+- pass: Log score difference > 0 with event-clustered one-sided p < 0.05 over >= 60 settled weekly events, positive in both halves, under both bid-CDF and ask-CDF.
+- controls: Placebo reference: a normal centred on the 14:30 live yield with trailing 20-day realised yield vol (the reference must beat this as well). FOMC, CPI and NFP weeks reported apart. Basis frozen before each event.
+- blocked on: Active Kalshi 10Y weekly ladder; forward CME weekly ZN option settlements; confirmation that capture is within CME's terms.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-838 · zn-futures-option-short-variance-forward
+
+**Claim.** A 1-month 10-year T-note futures option iron condor (short ~25-delta strangle, long ~10-delta wings), opened monthly on CME ZN options, has positive mean P&L per unit max loss after paying the quoted bid/ask over a 36-cycle forward paper record.
+
+- kind: options-strategy · origin: web sweep 2026-12-15 (vrpext): Treasury futures option VRP (ZN) forward record, https://afajof.org/management/viewp.php?n=41580, https://wrap.warwick.ac.uk/id/eprint/94008/1/WRAP-bond-variance-risk-premiums-Mueller-2017.pdf, https://www.cmegroup.com/market-data/cme-group-benchmark-administration/cme-group-volatility-indexes.html
+- statistic: Mean P&L per unit max loss per cycle, entries and exits at quoted touch
+- null: Mean <= 0
+- procedure: Paper only. At 15:00 ET on the first session after the monthly ZN option expiry, sell the condor in the next serial at the quoted bid/ask with strikes chosen by delta from that snapshot; hold to expiry; settle from the exchange settlement price recorded that day.
+- data: Broker paper quotes for ZN options at entry; CME (or broker) daily settlement for exit; no backfill · min n: 36
+- pass: Mean P&L per unit max loss > 0 with t >= 1.65 over 36 cycles; worst cycle and maximum drawdown reported, and the record is void for promotion if cumulative drawdown exceeds 3 max losses
+- controls: Forward only, costs at quoted touch, delta rule fixed now, one trial in the VRP family
+- blocked on: Futures-options paper account (user decision) and a quote/settlement source; CME history is paid.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-840 · single-stock-vrp-ex-earnings-vxapl
+
+**Claim.** For AAPL, GOOG(L) and AMZN, 2011-2026, the 21-session variance gap (VX/100)^2 - RV_fwd is positive in windows whose 30-calendar-day horizon contains an 8-K Item 2.02 release, and in windows without one the pooled mean gap is less than one quarter of the earnings-window mean.
+
+- kind: volatility · origin: web sweep 2026-12-15 (vrpext): Single-stock VRP lives in earnings windows, https://repec.cepr.org/repec/cpr/ceprdp/DP8268.pdf, https://papers.ssrn.com/abstract=4806038, https://afajof.org/management/viewp.php?n=41580
+- statistic: Pooled mean gap in earnings and non-earnings windows; ratio non-earnings / earnings with bootstrap CI
+- null: Non-earnings mean >= 0.25 x earnings mean, or earnings-window mean <= 0
+- procedure: Entries every 21 sessions from 2011-01-07; a window is 'earnings' if an 8-K Item 2.02 acceptance falls within 30 calendar days after the entry close; RV from adjusted closes over t+1..t+21; no costs; name-clustered bootstrap.
+- data: cboe-VXAPL/VXGOG/VXAZN-history, daily-history-AAPL/GOOGL/AMZN (archive), SEC EDGAR submissions JSON · min n: 150
+- pass: Earnings-window mean gap > 0 with p < 0.05 AND the upper 90% bootstrap bound of (non-earnings mean / earnings mean) < 0.25
+- controls: Acceptance timestamps; three names pooled with name-clustered bootstrap; shares the T-623 fetch
+- blocked on: 8-K Item 2.02 acceptance times 2011-2019 for AAPL, GOOG(L), AMZN (shared with T-623).
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-841 · ung-natgas-condor-paper-forward
+
+**Claim.** A paper 30-45 DTE UNG iron condor (short strikes the listed strikes nearest 90% and 110% of spot, each wing 2 strikes wide, closed at 50% of credit or 5 DTE) earns positive mean P&L per unit max loss at quoted bid/ask over 24 cycles; the put and call sides are each reported.
+
+- kind: options-strategy · origin: web sweep 2026-12-15 (vrpext): Natural gas VRP via UNG options (forward), https://centaur.reading.ac.uk/70494/1/Variance%20risk%20in%20Commodity%20Markets%20MArch%202017.pdf, https://afajof.org/management/viewp.php?n=41580, https://infoscience.epfl.ch/record/148475
+- statistic: Mean P&L per unit max loss per closed condor, at quoted prices; per-side means
+- null: Mean <= 0
+- procedure: T-568 runner on Alpaca paper; one condor per monthly cycle; entry and exit at quoted bid/ask; record per-side P&L and UNG's return over each cycle.
+- data: Alpaca UNG option quotes (paper), daily-history-UNG · min n: 24
+- pass: Condor mean P&L per unit max loss > 0 with t >= 1.65 over 24 closed cycles; per-side results reported, not gated
+- controls: Forward only; no model backfill; seasonal split (Nov-Mar vs Apr-Oct) and UNG drift over cycles reported; one trial
+- blocked on: Forward UNG chain capture via the T-568 runner.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-842 · grain-futures-option-vrp-forward
+
+**Claim.** Over a 36-month forward record, the 1-month implied variance of CBOT corn, soybean and wheat options (settlement-implied ATM IV squared at each monthly entry) exceeds the realised variance of the option's underlying future to expiry for at least two of the three grains.
+
+- kind: volatility · origin: web sweep 2026-12-15 (vrpext): Grain futures option VRP (corn, soybeans, wheat), https://afajof.org/management/viewp.php?n=41580, https://centaur.reading.ac.uk/70494/1/Variance%20risk%20in%20Commodity%20Markets%20MArch%202017.pdf, https://www.cmegroup.com/market-data/cme-group-benchmark-administration/cme-group-volatility-indexes.html
+- statistic: Per-grain mean of IV^2 - RV over the option's life
+- null: Mean <= 0 for a grain
+- procedure: Forward capture of end-of-day settlement option prices for the next serial of ZC, ZS, ZW at each monthly entry from a broker feed; Black-76 ATM IV; RV from the underlying future's daily settlements to expiry; a defined-risk condor arm priced at settlement plus a half-spread from a broker snapshot is reported.
+- data: Broker feed of CBOT grain option settlements and futures settlements (forward, timestamped) · min n: 36
+- pass: Mean IV^2 - RV > 0 with t >= 1.65 (Holm-corrected across three grains) for at least two of three grains
+- controls: Forward-only capture; Holm correction; condor arm reported, not gated
+- blocked on: Futures-options quote/settlement source and account.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-845 · vix-futures-option-bound-deviation-forward
+
+**Claim.** When the front VIX future trades more than 0.5 vol points below its SPX-option-implied upper bound, its return to final settlement in excess of the matched SPX variance-swap forward (both from the same snapshot) is higher than when the gap is under 0.2 points, over a 36-expiry forward record, controlling for the VX basis (F1 minus spot VIX).
+
+- kind: market-structure · origin: web sweep 2026-12-15 (vrpext): VIX futures versus their option-implied upper bound, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr953.pdf, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr867.pdf, https://publikationen.ub.uni-frankfurt.de/files/46676/SSRN-id3183610.pdf
+- statistic: Slope of (VX return to settlement minus variance-swap-forward return) on the deviation, with VX basis as a control; top-vs-bottom bucket difference reported
+- null: Slope on the deviation >= 0 (more negative deviation does not predict higher relative return)
+- procedure: Daily at 15:45 ET capture the SPX chain and VX futures; compute the variance-swap forward and the upper bound for the front future's 30-day window with a fixed truncation rule; record one observation per expiry (first capture with 15-25 sessions to settlement); score against the final SOQ settlement; no trading.
+- data: SPX option chain captures (forward), cboe-vx-futures (archive) for settlement · min n: 36
+- pass: Negative slope (cheaper futures, higher relative return) with t <= -1.65 over 36 expiries with VX basis in the regression
+- controls: Forward only; truncation rule fixed; one expiry per observation
+- blocked on: 36 months of SPX strip captures at the VX futures window.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (22)
 

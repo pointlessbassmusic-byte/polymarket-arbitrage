@@ -121,7 +121,7 @@ LEXICON: dict[str, tuple[str, str, list[str]]] = {
 CONCEPT_GROUP_LABELS = {
     "information": "Information", "prediction": "Prediction", "framing": "Framing", "validation": "Validation",
     "learning": "Learning", "mathematics": "Mathematics", "fractal": "Fractals", "markets": "Markets", "substrate": "Substrate",
-    "variables": "Market variables",
+    "variables": "Market variables", "sweep": "Web sweep 2026-12-15+",
 }
 
 # Principles from MANDEL.md section 2, with the concepts that feed them and the centres they govern.

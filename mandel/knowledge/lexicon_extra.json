@@ -1,0 +1,926 @@
+{
+ "forecast_combination": {
+  "label": "Forecast combination puzzle",
+  "group": "sweep",
+  "patterns": [
+   "\\bforecast combination\\b",
+   "\\bcombination puzzle\\b",
+   "\\bbates[- ]granger\\b",
+   "\\b(fitted|estimated|learned|combining) weights?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (aggregation)"
+ },
+ "extremizing": {
+  "label": "Extremizing aggregates",
+  "group": "sweep",
+  "patterns": [
+   "\\bextremiz(e|ed|ing|ation)\\b",
+   "\\binformation overlap\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (aggregation)"
+ },
+ "opinion_pool": {
+  "label": "Opinion pools (linear vs logit)",
+  "group": "sweep",
+  "patterns": [
+   "\\blogit pool(s|ing)?\\b",
+   "\\blinear pool(s|ing)?\\b",
+   "\\blog(arithmic)? opinion pool\\b",
+   "\\bshrinkage toward the market\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (aggregation)"
+ },
+ "online_expert_weights": {
+  "label": "Online expert weights / regret",
+  "group": "sweep",
+  "patterns": [
+   "\\bmultiplicative weights\\b",
+   "\\bhedge (algorithm|pool|weights)\\b",
+   "\\bregret bound\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (aggregation)"
+ },
+ "llm_forecasting": {
+  "label": "LLM forecasting benchmarks",
+  "group": "sweep",
+  "patterns": [
+   "\\bllm forecasts?\\b",
+   "\\bforecastbench\\b",
+   "\\bkalshibench\\b",
+   "\\btimeseek\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (aggregation)"
+ },
+ "inventory_surprise": {
+  "label": "Inventory report surprises",
+  "group": "sweep",
+  "patterns": [
+   "\\binventory surprises?\\b",
+   "\\bweekly petroleum status report\\b",
+   "\\bapi (print|report|survey)\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (commodities)"
+ },
+ "crop_report": {
+  "label": "USDA crop reports",
+  "group": "sweep",
+  "patterns": [
+   "\\bwasde\\b",
+   "\\bending[- ]stocks\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (commodities)"
+ },
+ "retail_pass_through": {
+  "label": "Wholesale to retail pass-through",
+  "group": "sweep",
+  "patterns": [
+   "\\bpass[- ]through\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (commodities)"
+ },
+ "option_implied_digital": {
+  "label": "Option-implied digitals and touches",
+  "group": "sweep",
+  "patterns": [
+   "\\boption[- ]implied (digital|distribution|density|one[- ]touch)\\b",
+   "\\bone[- ]touch\\b",
+   "\\bbreeden[- ]litzenberger\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (commodities)"
+ },
+ "settlement_source_basis": {
+  "label": "Settlement-source basis (oracle settles)",
+  "group": "sweep",
+  "patterns": [
+   "\\bpyth\\b",
+   "\\bchainlink\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (commodities)"
+ },
+ "observed_partial_outcome": {
+  "label": "Observed partial outcome (partial-sum reference)",
+  "group": "sweep",
+  "patterns": [
+   "\\bpartial[- ]sum\\b",
+   "\\balready observed\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (commodities)"
+ },
+ "perpetual_futures": {
+  "label": "Perpetual futures",
+  "group": "sweep",
+  "patterns": [
+   "\\bperpetuals?\\b",
+   "\\bperps?\\b",
+   "\\bperpetual[- ]style\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (cryptous)"
+ },
+ "token_unlock": {
+  "label": "Token unlocks & vesting",
+  "group": "sweep",
+  "patterns": [
+   "\\btoken unlocks?\\b",
+   "\\bunlock schedules?\\b",
+   "\\bvesting\\b",
+   "\\bcliff unlocks?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (cryptous)"
+ },
+ "touch_barrier": {
+  "label": "Touch & barrier contracts",
+  "group": "sweep",
+  "patterns": [
+   "\\btouch (contracts?|markets?)\\b",
+   "\\bbarrier (options?|model|probability|formula)\\b",
+   "\\bcontinuous barrier\\b",
+   "\\breflection[- ]principle\\b",
+   "\\bone[- ]touch\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (cryptous)"
+ },
+ "spot_crypto_etf": {
+  "label": "Spot crypto ETFs",
+  "group": "sweep",
+  "patterns": [
+   "\\bibit\\b",
+   "\\betha\\b",
+   "\\bspot (bitcoin|btc) etfs?\\b",
+   "\\bnght\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (cryptous)"
+ },
+ "settlement_fixing": {
+  "label": "Settlement index & fixing window",
+  "group": "sweep",
+  "patterns": [
+   "\\bbrti\\b",
+   "\\bbrr\\b",
+   "\\bcf benchmarks\\b",
+   "\\bfixing (windows?|prices?|times?)\\b",
+   "\\bsettlement and fixing\\b",
+   "\\bfix(es|ing) at \\d{2}:\\d{2} utc\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (cryptous)"
+ },
+ "trading_clock": {
+  "label": "Trading-day vs calendar clock",
+  "group": "sweep",
+  "patterns": [
+   "\\btrading[- ]day clock\\b",
+   "\\bcalendar[- ]time\\b",
+   "\\b24/7\\b",
+   "\\bwrapper clock\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (cryptous)"
+ },
+ "publication_lag": {
+  "label": "Publication lag after the measured window",
+  "group": "sweep",
+  "patterns": [
+   "\\bpublication lag\\b",
+   "\\bmeasured week\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (culture)"
+ },
+ "settlement_snapshot": {
+  "label": "Settlement snapshot rule",
+  "group": "sweep",
+  "patterns": [
+   "\\bsettlement snapshot\\b",
+   "\\bsnapshot rule\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (culture)"
+ },
+ "precursor_awards": {
+  "label": "Precursor awards",
+  "group": "sweep",
+  "patterns": [
+   "\\bprecursor awards?\\b",
+   "\\bguild awards?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (culture)"
+ },
+ "consumption_charts": {
+  "label": "Consumption charts as underlyings",
+  "group": "sweep",
+  "patterns": [
+   "\\bconsumption charts?\\b",
+   "\\bstreaming charts?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (culture)"
+ },
+ "source_manipulation": {
+  "label": "Settlement-source manipulation",
+  "group": "sweep",
+  "patterns": [
+   "\\bsource manipulation\\b",
+   "\\bstream removal\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (culture)"
+ },
+ "merger_arbitrage": {
+  "label": "Merger-arb spread as a reference",
+  "group": "sweep",
+  "patterns": [
+   "\\bmerger[- ]arb(itrage)?\\b",
+   "\\barb spread\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (equityevents)"
+ },
+ "fda_decision": {
+  "label": "FDA decision contracts",
+  "group": "sweep",
+  "patterns": [
+   "\\bpdufa\\b",
+   "\\bfda approval\\b",
+   "\\bcomplete response\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (equityevents)"
+ },
+ "spoken_word_contract": {
+  "label": "Spoken-word mention contracts",
+  "group": "sweep",
+  "patterns": [
+   "\\bmention markets?\\b",
+   "\\bearnings[- ]call mention\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (equityevents)"
+ },
+ "settlement_basis": {
+  "label": "Settlement-basis mismatch",
+  "group": "sweep",
+  "patterns": [
+   "\\bgaap\\b",
+   "\\bsettlement basis\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (equityevents)"
+ },
+ "filing_rule_calendar": {
+  "label": "Regulatory filing calendar",
+  "group": "sweep",
+  "patterns": [
+   "\\b15[- ]day\\b",
+   "\\bedgar\\b",
+   "\\bs-1\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (equityevents)"
+ },
+ "company_kpi_contract": {
+  "label": "Company KPI contracts",
+  "group": "sweep",
+  "patterns": [
+   "\\bkpi (markets?|ladders?|contracts?)\\b",
+   "\\bown guidance\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (equityevents)"
+ },
+ "index_reconstitution": {
+  "label": "Index reconstitution flow",
+  "group": "sweep",
+  "patterns": [
+   "\\bindex reconstitutions?\\b",
+   "\\breconstitution days?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (flowcal)"
+ },
+ "treasury_supply": {
+  "label": "Treasury supply calendar",
+  "group": "sweep",
+  "patterns": [
+   "\\brefunding (months?|announcements?|statements?)\\b",
+   "\\bduration extension\\b",
+   "\\bcoupon settlement\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (flowcal)"
+ },
+ "funding_turn": {
+  "label": "Funding turns and repo pressure",
+  "group": "sweep",
+  "patterns": [
+   "\\bsofr\\b",
+   "\\brepo spreads?\\b",
+   "\\bone[- ]month sofr futures\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (flowcal)"
+ },
+ "tax_loss_selling": {
+  "label": "Tax-loss selling",
+  "group": "sweep",
+  "patterns": [
+   "\\btax[- ]loss (selling|harvesting)\\b",
+   "\\bwash[- ]sale\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (flowcal)"
+ },
+ "target_date_funds": {
+  "label": "Target-date fund rebalancing",
+  "group": "sweep",
+  "patterns": [
+   "\\btarget[- ]date funds?\\b",
+   "\\bglide path\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (flowcal)"
+ },
+ "consensus_anchoring": {
+  "label": "Consensus anchoring and strategic bias",
+  "group": "sweep",
+  "patterns": [
+   "\\banchoring\\b",
+   "\\banchor(ed|s)? (toward|to) the previous release\\b",
+   "\\bconsensus (forecasts? )?anchor",
+   "\\bstrategic bias\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (macrodata)"
+ },
+ "component_build": {
+  "label": "Component-level release builds",
+  "group": "sweep",
+  "patterns": [
+   "\\bcomponent (cpi|ladders?|contracts?)\\b",
+   "\\bused[- ]cars?\\b",
+   "\\bshelter cpi\\b",
+   "\\bgasoline cpi\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (macrodata)"
+ },
+ "same_venue_identity": {
+  "label": "Same-venue identical-event ladders",
+  "group": "sweep",
+  "patterns": [
+   "\\bidentical event\\b",
+   "\\bfr[e\u00e9]chet bounds?\\b",
+   "\\bbracket violations?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (macrodata)"
+ },
+ "implied_dispersion": {
+  "label": "Market-implied release dispersion",
+  "group": "sweep",
+  "patterns": [
+   "\\bimplied iqr\\b",
+   "\\bforecaster (skewness|dispersion|disagreement)\\b",
+   "\\bsurprise magnitude\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (macrodata)"
+ },
+ "alt_labor_data": {
+  "label": "Private labour-market data",
+  "group": "sweep",
+  "patterns": [
+   "\\badp\\b",
+   "\\brevelio\\b",
+   "\\bpayroll processor\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (macrodata)"
+ },
+ "liquidity_rewards": {
+  "label": "Liquidity reward pools",
+  "group": "sweep",
+  "patterns": [
+   "\\bliquidity (rewards?|incentives?)\\b",
+   "\\bpool share\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (pmmaker)"
+ },
+ "maker_rebate": {
+  "label": "Maker rebates",
+  "group": "sweep",
+  "patterns": [
+   "\\bmaker rebates?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (pmmaker)"
+ },
+ "order_flow_toxicity": {
+  "label": "Order-flow toxicity",
+  "group": "sweep",
+  "patterns": [
+   "\\bvpin\\b",
+   "\\btoxic(ity)?\\b",
+   "\\bone-sided flow\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (pmmaker)"
+ },
+ "settlement_inventory": {
+  "label": "Settlement-risk inventory",
+  "group": "sweep",
+  "patterns": [
+   "\\bsettlement risk\\b",
+   "\\binventory risk\\b",
+   "\\btime to resolution\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (pmmaker)"
+ },
+ "quote_on_follower": {
+  "label": "Quote on the follower venue",
+  "group": "sweep",
+  "patterns": [
+   "\\bquote on the follower\\b",
+   "\\bfollower venue\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (pmmaker)"
+ },
+ "favourite_longshot": {
+  "label": "Favourite-longshot bias",
+  "group": "sweep",
+  "patterns": [
+   "\\bfavou?rite[- ]longshot\\b",
+   "\\blongshot bias\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (politics)"
+ },
+ "time_value_discount": {
+  "label": "Time value and capital lock",
+  "group": "sweep",
+  "patterns": [
+   "\\bcapital[- ]lock\\b",
+   "\\bholding[- ]rewards?\\b",
+   "\\binterest on (open )?positions\\b",
+   "\\btime value mechanism\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (politics)"
+ },
+ "mention_markets": {
+  "label": "Mention markets",
+  "group": "sweep",
+  "patterns": [
+   "\\bmention markets?\\b",
+   "\\bwill x say\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (politics)"
+ },
+ "resolution_rule_risk": {
+  "label": "Resolution-rule risk",
+  "group": "sweep",
+  "patterns": [
+   "\\bresolution[- ]rule\\b",
+   "\\bsettlement source\\b",
+   "\\bdiscretionary settlement\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (politics)"
+ },
+ "polls_models": {
+  "label": "Polls and forecast models",
+  "group": "sweep",
+  "patterns": [
+   "\\bpolling averages?\\b",
+   "\\bpolls?[- ]plus\\b",
+   "\\bsilver bulletin\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (politics)"
+ },
+ "political_calendar": {
+  "label": "Legislative and court calendars",
+  "group": "sweep",
+  "patterns": [
+   "\\bshutdowns?\\b",
+   "\\bopinion days?\\b",
+   "\\bfunding gaps?\\b",
+   "\\bcontinuing resolutions?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (politics)"
+ },
+ "realized_window": {
+  "label": "Realized averaging window",
+  "group": "sweep",
+  "patterns": [
+   "\\brealized (averaging )?window\\b",
+   "\\bwindow mean\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (publicclock)"
+ },
+ "scheduled_cash_flows": {
+  "label": "Scheduled cash flows",
+  "group": "sweep",
+  "patterns": [
+   "\\bscheduled (cash )?flows?\\b",
+   "\\bauction settlements?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (publicclock)"
+ },
+ "poisson_tail": {
+  "label": "Poisson base-rate tail",
+  "group": "sweep",
+  "patterns": [
+   "\\bgutenberg[- ]richter\\b",
+   "\\bpoisson tail\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (publicclock)"
+ },
+ "terms_gate": {
+  "label": "Data terms-of-use gate",
+  "group": "sweep",
+  "patterns": [
+   "\\bterms of use\\b",
+   "\\bscraping\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (publicclock)"
+ },
+ "publication_lag_window": {
+  "label": "Fixed-before-close settlement window",
+  "group": "sweep",
+  "patterns": [
+   "\\bpublication[- ]lag\\b",
+   "\\bfixed[- ]value windows?\\b",
+   "\\bfixed before (trading stops|the event contract stops|close)\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (refprice)"
+ },
+ "inflation_fixings": {
+  "label": "CPI fixings / inflation swaps",
+  "group": "sweep",
+  "patterns": [
+   "\\bcpi fixings?\\b",
+   "\\binflation fixings?\\b",
+   "\\binflation swaps?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (refprice)"
+ },
+ "short_rate_derivatives": {
+  "label": "SOFR / OIS short-rate derivatives",
+  "group": "sweep",
+  "patterns": [
+   "\\bsofr (futures|options)\\b",
+   "\\bois\\b",
+   "\\bsofr-effr\\b",
+   "\\bmarket probability tracker\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (refprice)"
+ },
+ "risk_neutral_density": {
+  "label": "Risk-neutral density vs event ladder",
+  "group": "sweep",
+  "patterns": [
+   "\\brisk-neutral (density|digitals?)\\b",
+   "\\bbreeden-litzenberger\\b",
+   "\\boption densit(y|ies)\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (refprice)"
+ },
+ "density_calibration": {
+  "label": "Ladder density calibration (PIT, coverage)",
+  "group": "sweep",
+  "patterns": [
+   "\\binterval coverage\\b",
+   "\\bmean pit\\b",
+   "\\bunder-coverage\\b",
+   "\\b10-90 coverage\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (refprice)"
+ },
+ "generic_favourite_baseline": {
+  "label": "Generic favourite baseline / favourite-longshot",
+  "group": "sweep",
+  "patterns": [
+   "\\bgeneric favou?rite (baseline|premium)\\b",
+   "\\bfavou?rite[- ]longshot\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (refprice)"
+ },
+ "sharp_origination": {
+  "label": "Sharp-book origination",
+  "group": "sweep",
+  "patterns": [
+   "\\bsharp[- ]books?\\b",
+   "\\bcirca\\b",
+   "\\borigination\\b",
+   "\\bsoft[- ]books?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (sportsline)"
+ },
+ "steam_move": {
+  "label": "Steam and line-move timing",
+  "group": "sweep",
+  "patterns": [
+   "\\bsteam\\b",
+   "\\bline[- ]moves?\\b",
+   "\\boverreact(s|ion)?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (sportsline)"
+ },
+ "injury_lineup_news": {
+  "label": "Injury and lineup news windows",
+  "group": "sweep",
+  "patterns": [
+   "\\binjury reports?\\b",
+   "\\binactives?\\b",
+   "\\blineups?\\b",
+   "\\bstarting goalies?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (sportsline)"
+ },
+ "venue_incentives": {
+  "label": "Venue liquidity rewards and maker rebates",
+  "group": "sweep",
+  "patterns": [
+   "\\bliquidity incentive\\b",
+   "\\bliquidity rewards?\\b",
+   "\\bmaker rebates?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (sportsline)"
+ },
+ "spreads_totals": {
+  "label": "Spreads, totals and props",
+  "group": "sweep",
+  "patterns": [
+   "\\bspreads? and totals?\\b",
+   "\\btotals? markets?\\b",
+   "\\bplayer props?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (sportsline)"
+ },
+ "combo_parlay": {
+  "label": "Combos & parlays",
+  "group": "sweep",
+  "patterns": [
+   "\\bparlays?\\b",
+   "\\bmultivariate\\b",
+   "\\bKXMVE",
+   "\\bcombo (markets?|RFQs?|legs?|trades?|maker|tests?|record|buyers?|mechanics|ticks)\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (structure)"
+ },
+ "mutex_overround": {
+  "label": "Mutually exclusive sums & overround",
+  "group": "sweep",
+  "patterns": [
+   "\\boverround\\b",
+   "\\bmutually exclusive\\b",
+   "\\bsum of (all |best )?(yes )?asks\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (structure)"
+ },
+ "ladder_monotonicity": {
+  "label": "Ladder & calendar monotonicity",
+  "group": "sweep",
+  "patterns": [
+   "\\bmonoton(e|icity)\\b",
+   "\\bby[- ]date\\b",
+   "\\bthreshold (vs|and|against) range\\b",
+   "\\bladder identit(y|ies)\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (structure)"
+ },
+ "settlement_lag": {
+  "label": "Settlement lag & post-outcome yield",
+  "group": "sweep",
+  "patterns": [
+   "\\bsettlement[- ]lag\\b",
+   "\\bpost[- ](final|outcome)\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (structure)"
+ },
+ "tick_rounding": {
+  "label": "Tick grid & fee rounding",
+  "group": "sweep",
+  "patterns": [
+   "\\bsub[- ]cent\\b",
+   "\\bfee rounding\\b",
+   "\\brounding fee\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (structure)"
+ },
+ "collateral_interest": {
+  "label": "Interest on collateral",
+  "group": "sweep",
+  "patterns": [
+   "\\bapy\\b",
+   "\\bincentive coupons?\\b",
+   "\\binterest on (cash|collateral|positions)\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (structure)"
+ },
+ "settlement_rule_divergence": {
+  "label": "Settlement-rule divergence",
+  "group": "sweep",
+  "patterns": [
+   "\\bsettlement[- ]rule divergence\\b",
+   "\\bwalkovers?\\b",
+   "\\blast fair market price\\b",
+   "\\bscalar\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (venues)"
+ },
+ "broker_routed_flow": {
+  "label": "Broker-routed retail flow",
+  "group": "sweep",
+  "patterns": [
+   "\\bbroker[- ]app flow\\b",
+   "\\brobinhood\\b",
+   "\\bbroker flow\\b",
+   "\\brout(es|ed|ing) (event contracts|to)\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (venues)"
+ },
+ "fee_regime": {
+  "label": "Dated fee regimes and rebate tiers",
+  "group": "sweep",
+  "patterns": [
+   "\\btaker rebates?\\b",
+   "\\brebate tiers?\\b",
+   "\\bfee regimes?\\b",
+   "\\bfee schedules?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (venues)"
+ },
+ "tick_size": {
+  "label": "Tick size and queue",
+  "group": "sweep",
+  "patterns": [
+   "\\bsmall-tick\\b",
+   "\\bsub-cent ticks?\\b",
+   "\\btick size\\b",
+   "\\blinear_cent\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (venues)"
+ },
+ "futures_settled_event": {
+  "label": "Futures-settled event contracts",
+  "group": "sweep",
+  "patterns": [
+   "\\bcme event contracts?\\b",
+   "\\bhourly event contracts?\\b",
+   "\\bfutures vwap\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (venues)"
+ },
+ "capped_crowd": {
+  "label": "Capped or thin crowd",
+  "group": "sweep",
+  "patterns": [
+   "\\bpredictit\\b",
+   "\\bcapped crowd\\b",
+   "\\bforecastex\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (venues)"
+ },
+ "risk_transformation": {
+  "label": "Risk-neutral to real-world density transform",
+  "group": "sweep",
+  "patterns": [
+   "\\brisk[- ]transform",
+   "\\breal[- ]world densit",
+   "\\bbeta (calibration )?transform"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (volforecast)"
+ },
+ "density_forecast": {
+  "label": "Density forecasts scored by log score",
+  "group": "sweep",
+  "patterns": [
+   "\\bdensity forecasts?\\b",
+   "\\blog score\\b",
+   "\\bdensity store\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (volforecast)"
+ },
+ "event_variance": {
+  "label": "Scheduled-event variance (event weeks, daily expiries)",
+  "group": "sweep",
+  "patterns": [
+   "\\bevent[- ]weeks?\\b",
+   "\\bevent variance\\b",
+   "\\bdaily expir(y|ies|ations?)\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (volforecast)"
+ },
+ "range_ladder": {
+  "label": "Range / bucket ladders as a market class",
+  "group": "sweep",
+  "patterns": [
+   "\\brange ladders?\\b",
+   "\\bbucket ladders?\\b",
+   "\\brange contracts?\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (volforecast)"
+ },
+ "correlation_risk_premium": {
+  "label": "Correlation risk premium",
+  "group": "sweep",
+  "patterns": [
+   "\\bcorrelation (risk )?premium\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (vrpext)"
+ },
+ "futures_options_vrp": {
+  "label": "Futures-option variance premium",
+  "group": "sweep",
+  "patterns": [
+   "\\bfutures[- ]options?\\b",
+   "\\bcvol\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (vrpext)"
+ },
+ "vol_of_vol": {
+  "label": "Volatility of volatility",
+  "group": "sweep",
+  "patterns": [
+   "\\bvol(atility)?[- ]of[- ]vol(atility)?\\b",
+   "\\bvvix\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (vrpext)"
+ },
+ "short_vol_sizing": {
+  "label": "Crash-survival sizing",
+  "group": "sweep",
+  "patterns": [
+   "\\bcrash[- ]survival\\b",
+   "\\bvix[- ]scaled\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (vrpext)"
+ },
+ "single_stock_vrp": {
+  "label": "Single-stock variance premium",
+  "group": "sweep",
+  "patterns": [
+   "\\bsingle[- ]stock (variance|vol)",
+   "\\bvx(apl|gog|azn)\\b"
+  ],
+  "added": "2026-12-15",
+  "from": "web sweep 2026-12-15 (vrpext)"
+ }
+}
