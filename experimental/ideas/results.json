@@ -831,8 +831,58 @@
    "batch": 8,
    "bh_survives": false,
    "recommend": false
+  },
+  {
+   "id": "9.1",
+   "idea": "fresh data for 5.4c: dollar into FOMC, 1994-1998 meetings",
+   "stat": "FOMC - other -3.3 bp, t -0.56, 40 meetings",
+   "p": 0.7131006280303641,
+   "own_pass": false,
+   "batch": 9,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "9.2",
+   "idea": "DBC minus SPY on FOMC days (fresh asset for the dollar thesis)",
+   "stat": "FOMC - other +2.2 bp, t +0.19, 164 meetings",
+   "p": 0.42299841447105485,
+   "own_pass": false,
+   "batch": 9,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "9.3",
+   "idea": "SLV minus GLD on FOMC days (fresh asset for the dollar thesis)",
+   "stat": "FOMC - other +31.8 bp, t +3.08, 163 meetings",
+   "p": 0.001047161487013526,
+   "own_pass": true,
+   "batch": 9,
+   "bh_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "9.4",
+   "idea": "reverse of 6.2 on fresh volatile days: buy S&P tail buckets (book gate)",
+   "stat": "return -33.9% per $, t -0.88, 29 buys / 21 days, 3 won",
+   "p": 0.8101195597699067,
+   "own_pass": false,
+   "batch": 9,
+   "bh_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "9.5",
+   "idea": "quarter-end last session weaker in bond-like stocks (VNQ, XLU)",
+   "stat": "quarter end - other +15.6 bp, t +1.08, 86 / 174",
+   "p": 0.8598185211467395,
+   "own_pass": false,
+   "batch": 9,
+   "bh_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 40,
- "bh_cutoff_rank": 8
+ "n_tests": 45,
+ "bh_cutoff_rank": 9
 }

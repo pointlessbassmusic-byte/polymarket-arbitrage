@@ -114,3 +114,11 @@ Kalshi's daily EUR/USD buckets are not a workable way to trade it.
 | EFA minus SPY on FOMC decision days (the dollar channel of 5.4c in stocks) | +11.9 bp a meeting, t +2.74; both halves positive, holds without big days | FORWARD (paper), shares its thesis with 5.4c |
 | Inverted Kalshi bucket bets on fresh days (sell off-centre EUR/USD and 10Y buckets) | -2.9% and -5.2% a dollar | REJECT: both sides of these buckets lose to the spread |
 | Dollar after FOMC; dollar into CPI and payrolls | t -0.30, t +0.74 | REJECT |
+
+## Fifty-idea program, batch 9
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| SLV minus GLD on FOMC decision days | +31.8 bp a meeting, t +3.08; both halves t > 2; holds without big days | FORWARD (paper) |
+| Fresh-data checks of the pre-FOMC dollar thesis (1994-1998 FX; DBC minus SPY) | t -0.56 and t +0.19 | REJECT; 5.4c and 8.3 stay FORWARD but with weaker support |
+| Buy S&P tail buckets on volatile days (reverse of 6.2, fresh days); quarter end in VNQ and XLU | -33.9% a dollar; t +1.08 (wrong sign) | REJECT |
