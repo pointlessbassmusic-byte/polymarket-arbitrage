@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `2e24078771e624de`). 791 theories. supported 61, not_supported 333, inconclusive 57, untested 51, blocked 267, parked 22.
+Rendered from `registry.json` (hash `fc466eb00396a32d`). 793 theories. supported 61, not_supported 333, inconclusive 57, untested 51, blocked 269, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7723,7 +7723,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Series list frozen before reading prices; outcomes clustered by event; report 30-90 and > 90 day buckets; compare with Le's 2025 slope as the pre-period.
 - note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (267)
+## Blocked (269)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -11443,6 +11443,34 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Same-minute reads; books unchanged for 7 days reported separately; cross-venue pairs only after a settlement-rule audit; gaps above 0.10 gross flagged as suspect matches, not opportunities.
 - blocked on: A season of snapshots.
 - note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-858 · fomc-day-risk-on-basket-forward
+
+**Claim.** On scheduled FOMC decision days after 2026-12-16, an equal-weight basket of four long-short pairs (EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU) earns more close-to-close than on other days.
+
+- kind: flow · origin: child Guide 2026-12-16: tests 8.3, 9.3, 10.1, 10.2 (experimental/ideas/SUMMARY.md on claude/experimental-predictive-guide)
+- statistic: Mean basket log return on decision days minus mean on all other sessions in the same window (event minus other), Welch t
+- null: event minus other <= 0
+- procedure: Basket return = mean of the four pairs' daily log-return differences, close (t-1) to close (t), entered at the prior close since the schedule is public. Decision days = scheduled meetings from the Fed calendar archived before the meeting; unscheduled meetings excluded. Forward sample only: decision days after 2026-12-16. No costs in the existence test; a cost line of 2 bp a side per leg reported beside it.
+- data: daily-history-{EFA,SPY,SLV,GLD,SPHB,SPLV,XLK,XLU} (Yahoo adjusted closes, refetched after each meeting), fomc-meetings · min n: 24
+- pass: At 24 forward decision days (about three years) or on 2029-12-31, whichever first: event minus other > 0 with one-sided p < 0.05; also positive after 2 bp a side per leg.
+- controls: Forward only, never backfilled; one basket not four rules; discovery family disclosed (Guide's 50 tests, BH q 0.10 kept 11); CPI and payroll days reported as a placebo.
+- blocked on: forward data: sessions after 2026-12-16
+- note: Mandel reproduction 2026-12-16 on archived adjusted closes, scheduled decision days, close-to-close log difference, Welch t: EFA-SPY +11.1bp t 2.62 (n 202), SLV-GLD +32.8 t 3.22 (165), SPHB-SPLV +39.5 t 3.12 (124), XLK-XLU +33.4 t 3.56 (223); EFA-SPY pre-2016 t 0.99 only. Matches Guide's 8.3/9.3/10.1/10.2. Power: at roughly 1% daily sd and 33 bp mean, about 25 meetings for t 1.65.
+
+### T-859 · bond-month-end-skip-quarter-ends-forward
+
+**Claim.** After 2026-12-16, the last session of a quarter-end month returns less in long Treasury funds (IEF, TLT) than the last session of other months.
+
+- kind: flow · origin: child Guide 2026-12-16: tests 3.3 (reversed) and 4.1
+- statistic: Mean last-session log return in Mar/Jun/Sep/Dec minus mean in other months, pooled IEF and TLT (average of the two funds per month), Welch t
+- null: quarter-end minus other >= 0
+- procedure: Last trading session of each month, close to close; forward months after 2026-12 only. AGG and MBB reported beside it.
+- data: daily-history-{IEF,TLT,AGG,MBB} (Yahoo adjusted closes) · min n: 36
+- pass: At 36 forward month-ends (12 quarter-ends) or 2029-12-31: quarter-end minus other < 0 with one-sided p < 0.10.
+- controls: Forward only; the in-sample evidence is cross-asset over the same years, so it counts as one discovery; Guide's family disclosed.
+- blocked on: forward data: sessions after 2026-12-16
+- note: Mandel reproduction 2026-12-16: last session of month, quarter-end minus other: IEF -13.1bp t -2.83, TLT -29.7 t -2.92, AGG -4.9 t -1.62, MBB -7.0 t -2.31. Same years for every fund, so the TLT/AGG/MBB 'out of sample' is cross-asset, not out of time. If it holds, the supported Treasury month-end extension rule would skip quarter ends; nothing changes in that rule until this forward verdict.
 
 ## Parked (22)
 

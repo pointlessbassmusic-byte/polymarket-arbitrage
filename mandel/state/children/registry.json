@@ -281,7 +281,7 @@
       "last_recorder_commit": "2026-12-12T12:53:09Z"
     },
     "report_count": 6,
-    "guidance_count": 3
+    "guidance_count": 4
   },
   "Guide": {
     "name": "Guide",
@@ -294,6 +294,6 @@
     "tags": [],
     "metrics": {},
     "report_count": 1,
-    "guidance_count": 1
+    "guidance_count": 2
   }
 }

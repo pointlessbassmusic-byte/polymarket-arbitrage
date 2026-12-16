@@ -1,6 +1,6 @@
 {
  "note": "Paper, live and forward tests run by the children, as their own records state them. Read-only transcription from the first-contact reports of 2026-10-20 (state/children/*/reports.jsonl); every figure is the child's own and unverified by Mandel unless 'mandel_check' names a theory. Update 'as_of' and the counts when a child reports again.",
- "as_of": "2026-12-14",
+ "as_of": "2026-12-16",
  "tests": [
   {
    "id": "H-bounce-short",
@@ -464,6 +464,44 @@
    "decision": ">= 100 T-15 trades; mean > 0 with t >= 1.65 goes to the pre-live gate",
    "source": "telemetry 2026-12-10",
    "as_of": "2026-12-14"
+  },
+  {
+   "id": "T-858",
+   "owner": "Mandel (from Guide)",
+   "strategy": "FOMC-day risk-on basket (EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU), event minus other",
+   "venue": "none (record only, public closes)",
+   "mode": "forward",
+   "capital_usd": null,
+   "started": "2026-12-16",
+   "unit": "scheduled FOMC decision days",
+   "n_now": 0,
+   "n_target": 24,
+   "read_date": "2029-12-31",
+   "pnl_usd": null,
+   "status": "registered 2026-12-16; first event: FOMC 2027-01-27 / month-end 2027-01-29",
+   "next_step": "score after each event from archived closes",
+   "decision": "event minus other > 0, one-sided p < 0.05 at 24 days or 2029-12-31; scored from public daily closes, no orders",
+   "source": "child Guide intake 2026-12-16",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "T-859",
+   "owner": "Mandel (from Guide)",
+   "strategy": "Bond month-end: quarter-end last session weaker in IEF/TLT",
+   "venue": "none (record only, public closes)",
+   "mode": "forward",
+   "capital_usd": null,
+   "started": "2026-12-16",
+   "unit": "forward month-ends",
+   "n_now": 0,
+   "n_target": 36,
+   "read_date": "2029-12-31",
+   "pnl_usd": null,
+   "status": "registered 2026-12-16; first event: FOMC 2027-01-27 / month-end 2027-01-29",
+   "next_step": "score after each event from archived closes",
+   "decision": "quarter-end minus other < 0, one-sided p < 0.10 at 36 month-ends or 2029-12-31; no orders",
+   "source": "child Guide intake 2026-12-16",
+   "as_of": "2026-12-16"
   }
  ]
 }

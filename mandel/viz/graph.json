@@ -3,7 +3,7 @@
 "theories_unmatched": [],
 "stats": {
 "nodes": 247,
-"edges": 3052,
+"edges": 3055,
 "documents": 53,
 "layers": {
 "substrate": 62,
@@ -1717,7 +1717,7 @@
 "Mandel's tested theories": {
 "supported": 10,
 "not_supported": 54,
-"blocked": 33,
+"blocked": 35,
 "inconclusive": 7,
 "untested": 8
 }
@@ -3677,7 +3677,8 @@
 "Mandel's tested theories": {
 "not_supported": 10,
 "inconclusive": 2,
-"supported": 1
+"supported": 1,
+"blocked": 1
 },
 "Children's research ledger": {
 "FAIL": 1
@@ -4690,7 +4691,7 @@
 "Mandel's tested theories": {
 "parked": 5,
 "supported": 4,
-"blocked": 8,
+"blocked": 9,
 "inconclusive": 1,
 "not_supported": 21,
 "untested": 4
@@ -7174,7 +7175,7 @@
 "meta": {
 "status": "active",
 "report_count": 6,
-"guidance_count": 3
+"guidance_count": 4
 }
 },
 {
@@ -7187,8 +7188,8 @@
 "detail": "experimental structures for prediction",
 "meta": {
 "status": "active",
-"report_count": 0,
-"guidance_count": 1
+"report_count": 1,
+"guidance_count": 2
 }
 },
 {
@@ -7220,7 +7221,7 @@
 "group": "streams",
 "detail": "pre-registered theories and their verdicts (theories/registry.json)",
 "meta": {
-"rows": 791
+"rows": 793
 }
 },
 {
@@ -30338,8 +30339,8 @@
 "t": "k:shannon",
 "type": "evidence",
 "sign": 1,
-"w": 3.772588722239781,
-"label": "the child's reports mention it 15 times"
+"w": 3.833213344056216,
+"label": "the child's reports mention it 16 times"
 },
 {
 "s": "child:Shannon",
@@ -30362,8 +30363,8 @@
 "t": "k:replication",
 "type": "evidence",
 "sign": 1,
-"w": 2.9459101490553135,
-"label": "the child's reports mention it 6 times"
+"w": 3.0794415416798357,
+"label": "the child's reports mention it 7 times"
 },
 {
 "s": "child:Shannon",
@@ -30490,8 +30491,8 @@
 "t": "k:calendar",
 "type": "evidence",
 "sign": 1,
-"w": 2.9459101490553135,
-"label": "the child's reports mention it 6 times"
+"w": 3.1972245773362196,
+"label": "the child's reports mention it 8 times"
 },
 {
 "s": "child:Shannon",
@@ -30622,6 +30623,30 @@
 "label": "the child's reports mention it 1 time"
 },
 {
+"s": "child:Guide",
+"t": "k:shannon",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:Guide",
+"t": "k:prediction_market",
+"type": "evidence",
+"sign": 1,
+"w": 2.0986122886681096,
+"label": "the child's reports mention it 2 times"
+},
+{
+"s": "child:Guide",
+"t": "k:calendar",
+"type": "evidence",
+"sign": 1,
+"w": 2.6094379124341005,
+"label": "the child's reports mention it 4 times"
+},
+{
 "s": "stream:theories",
 "t": "k:information",
 "type": "evidence",
@@ -30690,8 +30715,8 @@
 "t": "k:overfitting",
 "type": "evidence",
 "sign": -1,
-"w": 4.7841896339182615,
-"label": "21 not supported, 8 blocked, 5 parked, 4 supported, 4 untested, 1 inconclusive (4 of 25 decided passed)"
+"w": 4.80666248977032,
+"label": "21 not supported, 9 blocked, 5 parked, 4 supported, 4 untested, 1 inconclusive (4 of 25 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -30922,16 +30947,16 @@
 "t": "k:calendar",
 "type": "evidence",
 "sign": -1,
-"w": 5.727387818712341,
-"label": "54 not supported, 33 blocked, 10 supported, 8 untested, 7 inconclusive (10 of 64 decided passed)"
+"w": 5.74493212836325,
+"label": "54 not supported, 35 blocked, 10 supported, 8 untested, 7 inconclusive (10 of 64 decided passed)"
 },
 {
 "s": "stream:theories",
 "t": "k:lead_lag",
 "type": "evidence",
 "sign": -1,
-"w": 3.639057329615259,
-"label": "10 not supported, 2 inconclusive, 1 supported (1 of 11 decided passed)"
+"w": 3.70805020110221,
+"label": "10 not supported, 2 inconclusive, 1 supported, 1 blocked (1 of 11 decided passed)"
 },
 {
 "s": "stream:theories",
