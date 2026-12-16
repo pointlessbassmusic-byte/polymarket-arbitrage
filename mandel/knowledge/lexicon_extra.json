@@ -384,7 +384,7 @@
   "group": "sweep",
   "patterns": [
    "\\bidentical event\\b",
-   "\\bfr[e\u00e9]chet bounds?\\b",
+   "\\bfr[eé]chet bounds?\\b",
    "\\bbracket violations?\\b"
   ],
   "added": "2026-12-15",
@@ -922,5 +922,177 @@
   ],
   "added": "2026-12-15",
   "from": "web sweep 2026-12-15 (vrpext)"
+ },
+ "futures_term_premium": {
+  "label": "Futures term premium",
+  "group": "sweep",
+  "patterns": [
+   "\\bterm premi(um|a)\\b",
+   "\\bexcess returns? on fed funds futures\\b",
+   "\\bfront[- ]end premi(um|a)\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (cbregime)"
+ },
+ "two_outcome_tree": {
+  "label": "Two-outcome probability tree",
+  "group": "sweep",
+  "patterns": [
+   "\\btwo[- ]outcome (binomial )?tree\\b",
+   "\\bbinomial tree\\b",
+   "\\btwo[- ]outcome limitation\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (cbregime)"
+ },
+ "meeting_dated_futures": {
+  "label": "Meeting-dated rate futures",
+  "group": "sweep",
+  "patterns": [
+   "\\bmeeting[- ]dated\\b",
+   "\\becb[- ]dated\\b",
+   "\\bmeeting[- ]by[- ]meeting\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (cbregime)"
+ },
+ "overnight_rate_spread": {
+  "label": "Overnight rate vs policy target spread",
+  "group": "sweep",
+  "patterns": [
+   "\\bcash[- ]rate spread\\b",
+   "\\btarget[- ]vs[- ](actual|overnight)\\b",
+   "\\bsofr-effr (basis|spread)\\b",
+   "\\bovernight[- ]rate spread\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (cbregime)"
+ },
+ "rate_tracker_tools": {
+  "label": "Venue rate-probability trackers",
+  "group": "sweep",
+  "patterns": [
+   "\\bfedwatch\\b",
+   "\\basx tracker\\b",
+   "€strwatch\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (cbregime)"
+ },
+ "pre_decision_exit": {
+  "label": "Exit before the announcement",
+  "group": "sweep",
+  "patterns": [
+   "\\bannouncement jump\\b",
+   "\\bdecision minus (one hour|60 min)",
+   "\\bexit[- ]before[- ](the[- ])?(decision|announcement)\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (cbregime)"
+ },
+ "fee_multiplier": {
+  "label": "Per-series fee multiplier",
+  "group": "sweep",
+  "patterns": [
+   "\\bfee[ _]multipliers?\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (kalshifees)"
+ },
+ "promotional_fee_window": {
+  "label": "Promotional fee window",
+  "group": "sweep",
+  "patterns": [
+   "\\bpromotion(al)? window\\b",
+   "\\bfee holidays?\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (kalshifees)"
+ },
+ "in_play_reward_pool": {
+  "label": "In-play reward pools",
+  "group": "sweep",
+  "patterns": [
+   "\\blive[- ]period pools?\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (kalshifees)"
+ },
+ "program_sunset": {
+  "label": "Incentive program sunset",
+  "group": "sweep",
+  "patterns": [
+   "\\bprogram sunset\\b",
+   "\\bsunset date\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (kalshifees)"
+ },
+ "season_futures": {
+  "label": "Season-long futures",
+  "group": "sweep",
+  "patterns": [
+   "\\bseason[- ]long futures?\\b",
+   "\\bchampionship futures?\\b",
+   "\\boutrights?\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (seasonfutures)"
+ },
+ "win_total_ladder": {
+  "label": "Season win-total ladders",
+  "group": "sweep",
+  "patterns": [
+   "\\bwin[- ]totals?\\b",
+   "\\bexact wins\\b",
+   "\\bwin thresholds?\\b",
+   "\\bwin ladders?\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (seasonfutures)"
+ },
+ "schedule_composition": {
+  "label": "Composition from remaining games",
+  "group": "sweep",
+  "patterns": [
+   "\\bremaining[- ]schedule\\b",
+   "\\bseries path\\b",
+   "\\bgame[- ]line composition\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (seasonfutures)"
+ },
+ "award_voting": {
+  "label": "Award voting and straw polls",
+  "group": "sweep",
+  "patterns": [
+   "\\bstraw polls?\\b",
+   "\\blocked ballots?\\b",
+   "\\baward voters?\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (seasonfutures)"
+ },
+ "projection_system": {
+  "label": "Public projection systems",
+  "group": "sweep",
+  "patterns": [
+   "\\bprojection systems?\\b",
+   "\\bplayoff odds\\b",
+   "\\bfangraphs\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (seasonfutures)"
+ },
+ "horizon_compression": {
+  "label": "Long-horizon price compression",
+  "group": "sweep",
+  "patterns": [
+   "\\bhorizon compression\\b",
+   "\\btime[- ]to[- ]expiry\\b",
+   "\\blong[- ]horizon\\b"
+  ],
+  "added": "2026-12-16",
+  "from": "discovery sweep 2026-12-16 (seasonfutures)"
  }
 }

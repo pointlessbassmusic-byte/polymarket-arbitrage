@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `0d18181fe6932232`). 779 theories. supported 61, not_supported 333, inconclusive 57, untested 47, blocked 259, parked 22.
+Rendered from `registry.json` (hash `2e24078771e624de`). 791 theories. supported 61, not_supported 333, inconclusive 57, untested 51, blocked 267, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7058,7 +7058,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-69cc44c3: inconclusive — RVX^2 minus 21-session realised IWM variance (sessions t+1..t+21, adjclose log returns), every entry day 2010-01-04..2026-09-14 (4194 entries, 357 treated), 17 years: treated mean g +205.2 vs untreated +112.7 vol-pt^2 (all days +120.5, the T-65 baseline); mean d_y +90.4 (bootstrap-t 95% CI [-6.3, +289.3]), 11 of 17 years positive, one-sided p 0.0375 (MC +/-0.0037) (p_less 0.9630 (MC +/-0.0037)); halves +35.8 / +138.9; opex-matched +138.2 (9 of 17 years positive; leave-one-year-out +2.3 (without 2020) to +165.5 (without 2016); the criterion is the registered point mean > 0); 42-day block alternative p 0.0494 (MC +/-0.0013) on the pre-run pooled reading (decisive), year-weighted reading (mean = mean d_y +90.4, reported only) p 0.0516 (MC +/-0.0016), decided >= 0.05; leave-one-year-out mean d_y +37.7 (without 2020) to +116.7 (without 2016); 2016 d -330.3, 2020 d +933.9. Recon dates = FTSE Russell's published calendar (identical to the fourth Friday in 2010-2026: True); RVX closes at 16:15 ET, 15 minutes after IWM, a small look-ahead only if read as a tradable entry IV; a statistic, not a trade (no costs); 5 IWM sessions without an RVX print are not entries — implemented criteria pass; not implemented: one-sided 95% lower bound of mean d_y > 0 (studentized bootstrap over 17 years: mean +90.4 vol-pt^2, bootstrap-t one-sided lower bound +7.2, p 0.0375 (MC +/-0.0037)) with the circular 42-day block bootstrap of the daily treated-minus-untreated contrast agreeing (pooled difference +92.6 vol-pt^2, p 0.0494 (MC +/-0.0013); rule 11: both must pass) (undecided: the rule-11/12 readings disagree or a Monte-Carlo band of p still straddles 0.05 at the escalation cap, so the criterion is computed but not decided)
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (47)
+## Untested (51)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -7671,7 +7671,59 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Rule fixed now, no grid; MODEL-PRICED proxy label; scale-down-only variant reported, not gated; one trial
 - note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (259)
+### T-846 · fed-rule-exit-before-decision
+
+**Claim.** On Kalshi Fed decision buckets (FEDDECISION/KXFEDDECISION, mid-2023 onward), buying the bucket at the close ask of the first hourly candle within 7 days of the decision whose ask is in [0.90, 0.99), and selling at the close bid of the last hourly candle ending at or before decision minus 60 minutes, nets a positive mean return per $1 after two Kalshi taker fees.
+
+- kind: market-structure · origin: web sweep 2026-12-16 (cbregime): Exit the Fed rule before the announcement, https://dune.com/blog/pricing-the-fed-kalshi-polymarket-cme-fedwatch, https://www.federalreserve.gov/econres/feds/files/2026010pap.pdf, https://api.elections.kalshi.com/trade-api/v2/series/KXFEDDECISION, file:///home/user/pointless-repo/arb-scanner/src/fed_watch.py
+- statistic: Mean per-fire net return per $1, (exit_bid - entry_ask - fee(entry) - fee(exit)) / entry_ask, with fee = 0.07 p(1-p) per contract rounded up to the cent as Kalshi does. One fire per meeting (the highest-priced qualifying bucket). Meeting-clustered bootstrap.
+- null: Mean net <= 0.
+- procedure: Use the 14:00 ET decision times from the Fed calendar. For each meeting, scan hourly candles from decision - 7 d to decision - 2 h. Fire on the first candle (by end_period_ts) whose close yes_ask is in [0.90, 0.99) and whose yes_bid is non-empty. Exit at the close yes_bid of the last candle ending at or before decision - 60 min. If that candle is one-sided, step back to the previous two-sided candle within 3 h; otherwise the fire is void and listed. On the same fires compute hold-to-settlement net for comparison. Placebo: the same entry and exit on any bucket whose ask first enters [0.40, 0.60] in the window. Secondary, reported apart: the two-venue gate using the recorder's Polymarket agreement where it exists, and the KXCBDECISION* G10 series.
+- data: Kalshi public API: events, markets, candlesticks, historical candlesticks, results (keyless). The Federal Reserve FOMC calendar. · min n: 25
+- pass: At least 25 meeting fires. Mean net >= +0.5c per $1 with a one-sided 95% meeting-bootstrap lower bound > 0. Positive in both halves by date (2023-24 and 2025-26). Placebo mean not above the rule's mean. Worst single fire better than -15%. Even a PASS funds nothing: it is an exit choice for T-742's recorder, and the Fed record stays 'short vol, unproven'.
+- controls: Asks and bids from candles, never last trade or mid. Candle end stamps. Telegraphed and contested meetings (no bucket >= 0.90) are counted and reported, not dropped. One offset (60 min) fixed now, with no sweep over exit times. Void fires listed individually.
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-853 · win-ladder-vs-remaining-game-lines
+
+**Claim.** On Kalshi NFL season win ladders (KXNFLWINS-*, KXNFLEXACTWINS*), at checkpoints where every remaining regular-season game has a two-sided Kalshi game book, the win-count distribution convolved from the de-vigged game mids (independence) scores a lower Brier than the ladder mid on the strikes still open, and a strict-fill maker bid on the side the composition favours by >= 4c earns positive mean net CLV at settlement.
+
+- kind: market-structure · origin: web sweep 2026-12-16 (seasonfutures): Season win-total ladders vs the venue's own remaining game lines, https://api.elections.kalshi.com/trade-api/v2/series?category=Sports, https://gateway.polymarket.us/v1/events?seriesId=4, https://www.actionnetwork.com/nfl/history-of-betting-double-digit-nfl-win-totals-determining-the-value-on-the-overs-2, file:///home/user/pointless-repo/CLAUDE.md
+- statistic: Paired per-strike Brier difference (ladder mid minus composition), clustered by team-season; mean (settlement - fill - maker fee) per strict fill.
+- null: Mean Brier difference <= 0, or mean net maker CLV <= 0.
+- procedure: Checkpoints: every Tuesday 12:00 ET from Week 15 on. Universe: ladder events whose settled strike results are monotone in the strike (drops superseded events such as KXNFLWINS-DET-25); strikes open at the checkpoint with a two-sided ladder book and mid in [0.03, 0.97]. Composition: realized wins to date plus the convolution of remaining games, each p = de-vigged mid of the latest ended game candle; skip the team-week if any remaining game lacks a two-sided book. NFL ties: use the ladder's rule. Maker leg: bid one tick inside on the favoured side when |gap| >= 0.04, cancelled at the next checkpoint, filled only when a later print trades through, held to settlement; Kalshi maker fee where the series charges one; carry DTB3 minus 3.50% APY. MLB (KXMLBWINS-*) reported separately as secondary.
+- data: Kalshi /historical/markets and /historical/markets/{t}/candlesticks for KXNFLWINS-*, KXNFLEXACTWINS*, KXNFLGAME (MLB: KXMLBWINS-*, KXMLBGAME); settlement from Kalshi results; DTB3 from FRED. · min n: 150
+- pass: Brier difference > 0 with one-sided t >= 2.0 clustered by team-season on >= 150 strike-checkpoints, AND (when >= 100 strict maker fills exist) mean net CLV > 0 with t >= 1.65; the Brier leg alone earns 'supported-descriptive' only.
+- controls: Prices strictly before the checkpoint; one checkpoint per team-week; superseded/non-monotone events excluded before any scoring; report the gap distribution and a shuffled-team placebo (composition from another team's games) that must not pass.
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-855 · sports-award-ballot-window-favourite
+
+**Claim.** On Kalshi sports award markets (MVP, Cy Young, ROY, DPOY, Hart, NFL MVP/OROY/DROY), the single favourite with ask in [0.60, 0.95] at 12:00 ET seven days after the league's last regular-season game wins more often than its ask implies, so holding it to settlement earns a positive mean return net of Kalshi's fee, with APY credited and DTB3 charged.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-16 (seasonfutures): Locked-ballot sports award favourites underpriced, https://people.duke.edu/~clemen/bio/Published%20Papers/45.PredictionMarkets-Page&Clemen-EJ-2013.pdf, https://arxiv.org/html/2602.19520v2, https://help.kalshi.com/en/articles/13823847-apy-on-kalshi, https://thef5.substack.com/p/the-espn-bontemps-straw-poll
+- statistic: Pooled mean (outcome - ask - fee) per award-season; annualised net return; secondary: the same pooled with T-771's entertainment awards.
+- null: Mean (outcome - ask - fee) <= 0.
+- procedure: Entry: 12:00 ET on (last regular-season game + 7 days), from the latest yes_ask candle ended at or before it. Buy the favourite if its ask is in [0.60, 0.95]; hold to settlement. Fee 0.07*p*(1-p) (or the series' maker-fee schedule where taker differs), APY 3.50% on position value at last price, DTB3 on capital. Covariate (reported, not used for entry): whether the favourite led the final ESPN straw poll where one exists.
+- data: Kalshi /historical/markets and candlesticks for the award series above; league calendars for entry dates; settlement from Kalshi. · min n: 30
+- pass: Mean net (outcome - ask) >= +0.03 with a one-sided exact/bootstrap p <= 0.05 clustered by award-season on >= 30 entries, AND positive annualised return net of carry; descriptive only below 30.
+- controls: Entry rule frozen before any data is read; one entry per award-season; announced-finalist awards treated identically; report the 0.60-0.80 and 0.80-0.95 bands separately.
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-856 · sports-futures-horizon-compression-oos
+
+**Claim.** On Kalshi sports futures and award events settling after 2025-12-31, the logistic recalibration slope of outcome on logit(mid) for snapshots more than 30 days before the scheduled close exceeds 1.0, and a strict-fill maker bid on whichever side has its mid in [0.55, 0.85] more than 60 days out, held to settlement, returns more than DTB3 after fees with Kalshi's APY credited.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-16 (seasonfutures): Long-horizon underconfidence in sports futures out of sample, https://people.duke.edu/~clemen/bio/Published%20Papers/45.PredictionMarkets-Page&Clemen-EJ-2013.pdf, https://arxiv.org/html/2602.19520v2, https://arxiv.org/abs/2602.21091, https://help.kalshi.com/en/articles/13823847-apy-on-kalshi
+- statistic: Slope b in outcome ~ a + b*logit(mid), event-clustered bootstrap CI; mean annualised net return of the maker leg minus DTB3.
+- null: b <= 1.0, or mean net return <= DTB3.
+- procedure: Weekly Monday 12:00 ET snapshots of every market active at that time in a frozen list of Kalshi sports futures/award series (champion, conference, division, awards, win ladders), two-sided books only, > 30 days to the event's scheduled settlement. Fit b pooled (primary) and per league. Maker leg: bid one tick under best bid on the side with mid in [0.55, 0.85] at > 60 days, fill only on a later print through the price, hold to settlement or early finalization; maker fee where charged; APY on position value; DTB3 charged.
+- data: Kalshi /historical/markets and candlesticks; settlement from Kalshi; DTB3 from FRED. · min n: 40
+- pass: Slope 95% CI lower bound > 1.0 on >= 40 settled events, AND maker-leg mean net return > DTB3 with t >= 1.65 clustered by event.
+- controls: Series list frozen before reading prices; outcomes clustered by event; report 30-90 and > 90 day buckets; compare with Le's 2025 slope as the pre-period.
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (267)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -11279,6 +11331,118 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Forward only; truncation rule fixed; one expiry per observation
 - blocked on: 36 months of SPX strip captures at the VX futures window.
 - note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-847 · g10-deep-reference-vs-kalshi-hold-brier-forward
+
+**Claim.** Pooled over Kalshi Bank of England, Bank of Canada, RBA, ECB and BoJ decisions from registration forward, the probability of 'policy rate unchanged' implied by each bank's free deep rates reference, read at decision minus 1 day, has a lower Brier score on the settled outcome than the Kalshi HOLD bucket's two-sided mid at the same moment. The references are the BoE daily OIS forward curve, MX one-month CORRA futures, ASX 30-day cash-rate futures, and Eurex ECB-dated €STR futures where public.
+
+- kind: market-structure · origin: web sweep 2026-12-16 (cbregime): G10 rule gated by each bank's own free reference, https://www.asx.com.au/data/trt/rate_tracker_calc.htm, https://www.firstlinks.com.au/article/asx-tool-for-interest-rates-bets-needs-an-overhaul, https://www.m-x.ca/en/trading/tools/canadian-interest-rate-expectations, https://www.bankofengland.co.uk/bank-insights/2026/bank-rate-expectations-uk-curve-following-the-war-in-iran
+- statistic: Mean paired Brier difference (reference minus Kalshi) per meeting, pooled across banks; meeting-level bootstrap.
+- null: Mean difference >= 0 (Kalshi as sharp or sharper).
+- procedure: A daily recorder stamps each reference at read time. One converter, frozen now: p(move) = (implied rate for the period after the decision - current overnight rate) / 25 bp, with the overnight-minus-target spread from the trailing 20 published sessions applied to both legs; p(hold) = 1 - |p(move)|, clipped to [0.01, 0.99]. At decision - 24 h, pair the latest published reference with the Kalshi HOLD bucket mid from the candle ending at or before that time (two-sided only). Score both against the settled HOLD result. Banks or days with no reference read are missing, not imputed. The 8 settled Kalshi BoE events, backfilled from the BoE OIS archive, are a labelled development sample used only to debug the converter, never scored.
+- data: BoE OIS daily zip (keyless); MX COA and ASX cash-rate futures recorded forward from the public tools; Eurex ECB-dated settlements if public; each central bank's published overnight rate; Kalshi KXCBDECISION{ENGLAND,CANADA,AUSTRALIA,EU,JAPAN} candles and results (keyless). · min n: 60
+- pass: At least 60 scored meetings across at least 3 banks. Mean paired Brier difference < 0 with a one-sided 95% meeting-bootstrap upper bound < 0, and the same sign in every bank with >= 8 meetings. A PASS licenses registering a separate gap-entry rule (reference p(hold) - ask - fee >= 3c); it never funds or sizes anything by itself.
+- controls: Freeze the converter and spread rule before reading any outcome. Flag the BoE curve-method change (Dec 2026) and report it apart. Report each bank. Count moves of 50 bp or more as 'not unchanged' (binary only). Placebo: the same race at decision - 7 d, which should be weaker if the reference leads late. Exclude RBNZ (no free reference). Never pool with the Fed.
+- blocked on: A forward archive of the MX COA, ASX and (if public) Eurex ECB-dated references. BoE OIS history exists, but Kalshi BoE has only 8 settled events.
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-848 · kalshi-mlb-touch-net-at-restored-fee-2027
+
+**Claim.** On Kalshi KXMLBGAME pre-start books in the 2027 regular season (fee_multiplier 1 since 2026-12-14T01:16Z), a $1 touch maker filled under Result 15 addendum 3's queue-counted 'first at a new best price' rule earns a game-clustered mean CLV per fill > 0, net of the maker fee 0.0175 x mult(fill date) x p(1-p).
+
+- kind: market-structure · origin: web sweep 2026-12-16 (kalshifees): Result 24 under the restored full MLB maker fee, https://api.elections.kalshi.com/trade-api/v2/series/fee_changes?show_historical=true, https://api.elections.kalshi.com/trade-api/v2/series/KXMLBGAME, /home/user/pointless-repo/docs/EDGE_VERDICT_2026-09-23.md#result-24, https://kalshi.com/docs/kalshi-fee-schedule.pdf
+- statistic: game-clustered mean net CLV per fill (cents), queue-counted first-at-new-price rule, 120 s deadline; join-queue, front-of-queue and strict-through rows reported as bounds
+- null: mean net CLV per fill <= 0
+- procedure: From the forward queue-log (Kalshi public books + /markets/trades) for every 2027 regular-season KXMLBGAME game: for each sampled pre-start taker print, rest one tick behind on the taker's side. Fill under addendum 3's rule, with the size already queued counted from the last book snapshot. CLV = the last pre-start print (start = earlier of ticker and MLB schedule; refuse closes outside 0.03-0.97) minus the rest price. Subtract 0.0175 x mult x p(1-p), with mult looked up for the fill timestamp from /series/fee_changes, never from KNOWN_FEE_MULTIPLIERS. Run once at the frozen n.
+- data: sportsbot queue-log records (keyless), MLB Stats API schedule, Kalshi /series/fee_changes · min n: 300
+- pass: queue-counted net CLV lower 95% bound > 0 over >= 300 games with >= 200 fills; MLB stays a Kalshi touch arm only if this passes. Front and strict rows never decide.
+- controls: fee by fill date; start-time anchor rule; one pre-registered deadline (120 s); a fee change inside the window splits the sample and both halves are reported; queue-log uptime gaps excluded whole-game
+- blocked on: 2027 MLB regular-season books and tape; the forward queue-log must cover KXMLBGAME.
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-849 · kalshi-fee-rounding-min-size-maker
+
+**Claim.** On a direct-member Kalshi account a single-contract maker fill at price p is charged 0.0175 x mult x p(1-p) rounded to $0.0001 (at most $0.0044 at p = 0.5, mult 1), not a whole cent; an FCM-cleared account is charged $0.01 for the same fill.
+
+- kind: market-structure · origin: web sweep 2026-12-16 (kalshifees): Kalshi fee rounding for minimum-size makers, https://docs.kalshi.com/getting_started/fee_rounding.md, https://kalshi.com/docs/kalshi-fee-schedule.pdf, /home/user/pointless-repo/docs/EDGE_VERDICT_2026-09-23.md#result-24
+- statistic: per-fill absolute difference between the charged fee and the $0.0001-precision model
+- null: charged fee per one-contract maker fill is a whole cent
+- procedure: On the first live Kalshi maker fills, if the user enables them, read each fill's fee from the portfolio fills endpoint. Compare it with the model at $0.0001 and at $0.01 precision, using the fee multiplier for the fill date from /series/fee_changes.
+- data: the user's Kalshi fills (private); /series/fee_changes · min n: 20
+- pass: all >= 20 one-contract maker fills match the $0.0001 model within $0.0001
+- controls: exclude fills on orders that also took liquidity (shared accumulator); record account type
+- blocked on: first live Kalshi maker fills on a direct account
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-850 · pmus-api-rebate-promo-flow-diff
+
+**Claim.** Pre-game NBA and NHL moneyline trade counts per market-hour (T-6h to start) on Polymarket US fall by >= 20% from 2026-12-10..12-30 (70% API taker rebate in force) to 2027-01-02..01-22, relative to Kalshi's counts on the same games.
+
+- kind: flow · origin: web sweep 2026-12-16 (kalshifees): Polymarket US trade intensity across the API rebate on and off dates, https://docs.polymarket.us/fees, https://api.elections.kalshi.com/trade-api/v2/series/KXMLBGAME, https://api.elections.kalshi.com/trade-api/v2/series/fee_changes?show_historical=true
+- statistic: difference-in-differences of game-level log(trades per market-hour), Polymarket US minus Kalshi, December minus January, game-clustered bootstrap
+- null: DiD < log(1.25)
+- procedure: Match each game across venues (teams.py canonical names). Take counts from the queue-log's Polymarket US /bbo trade counter and Kalshi public trades, T-6h to scheduled start. Exclude Dec 24-25 and Dec 31-Jan 1, and any game with a recorder gap. Placebo: the same DiD for Dec 10-20 vs Dec 21-30 is reported and must lie within +-log(1.1) for a pass to count.
+- data: sportsbot queue-log records (keyless public reads); Kalshi public trades · min n: 150
+- pass: DiD >= log(1.25) with game-clustered 95% lower bound > 0 on >= 150 matched games per window, and the placebo within +-log(1.1)
+- controls: same games on both venues; NBA/NHL only; holidays excluded; app+API mix noted as dilution
+- blocked on: January records; queue-log uptime on both windows
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-851 · kalshi-lip-sunset-touch-spread
+
+**Claim.** When Kalshi's Liquidity Incentive Program ends on 2027-01-01, the time-averaged quoted touch spread in series that carried series_lip programs in December 2026 widens by >= 0.5c relative to matched series in the same categories that carried none.
+
+- kind: market-structure · origin: web sweep 2026-12-16 (kalshifees): Kalshi LIP sunset and touch spreads, https://help.kalshi.com/incentive-programs/liquidity-incentive-program, https://api.elections.kalshi.com/trade-api/v2/incentive_programs, /home/user/pointless-repo/docs/LIP_HIST_2026-10-03.md
+- statistic: series-level DiD of time-averaged quoted spread (cents), Jan 2-31 2027 minus Dec 17-30 2026, treated minus control; secondary: DiD of displayed size at best bid + best ask
+- null: DiD < 0.5c
+- procedure: Freeze on 2026-12-16 the treated list (series with series_lip rows in /incentive_programs) and a control list: same-category series with no program in Dec 2026 (status=all read). In each series pick up to 3 open markets nearest the series' median days-to-close and record public orderbook tops every 10 min, rolling to the successor market on close. Exclude one-sided snapshots from the spread and report their share separately. The test is void if /incentive_programs lists any liquidity program starting after 2027-01-01.
+- data: Kalshi public /markets/{t}/orderbook and /incentive_programs (keyless) · min n: 60
+- pass: DiD >= 0.5c with series-clustered 95% CI above 0 across >= 30 treated and >= 30 control series
+- controls: treatment frozen before data; category and days-to-close matching; Dec 24-25 and Dec 31-Jan 1 excluded; void on LIP extension
+- blocked on: the recorder must start before 2027-01-01; no archived books
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-852 · pmus-live-reward-vs-inplay-pickoff
+
+**Claim.** On Polymarket US NHL regular-season moneylines in the Live period, a minimum-size two-sided quote at the best bid and ask earns more reward per game (after the $1 per-period payout floor) than it loses on strict through-fills marked at +60 s.
+
+- kind: market-structure · origin: web sweep 2026-12-16 (kalshifees): In-play reward pools vs in-play pick-off, https://polymarket.us/rewards, https://www.cftc.gov/filings/orgrules/rules11032642173.pdf
+- statistic: per-game reward income minus fill loss (dollars), game-clustered mean
+- null: mean <= 0
+- procedure: Record public in-play books every second for each game. At each second compute the quote's score share (discount^ticks x size within Target Size) against the recorded book. Reward = share x the program's pool / number of program markets / Live seconds, summed per period and set to 0 if under $1. Fills: every us-tape print strictly through the quote, marked against the Polymarket US mid at +60 s, quote assumed to stay resting (no cancel credit). Stress row: all touch size on the scored-against side fills at the pre-goal price on every goal.
+- data: Polymarket US public gateway books (recorded), sportsbot us-tape record, polymarket.us/rewards snapshot saved before data, NHL public play-by-play · min n: 60
+- pass: mean > 0 with game-clustered 95% lower bound > 0 over >= 60 games, also > 0 under the equal-split sensitivity; stress row reported
+- controls: reward parameters frozen from the saved snapshot; no cancel-speed credit; pre-game seconds excluded
+- blocked on: recorded in-play books; pool allocation rule across markets
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-854 · pmus-win-threshold-maker-at-kalshi-ladder
+
+**Claim.** On Polymarket US NBA 'X+ regular season wins' and win-total markets, a minimum-size post-only bid at (Kalshi KXNBAWINS fair - 0.03) and ask at (fair + 0.03), where fair is the Kalshi ladder mid at the same count, earns a positive mean markout per strict fill against the Kalshi fair 24 h later, and positive mean settlement CLV.
+
+- kind: market-structure · origin: web sweep 2026-12-16 (seasonfutures): Thin win-threshold markets quoted at the sportsbook win total, https://gateway.polymarket.us/v1/events?seriesId=4, https://ideas.repec.org/a/jsf/intjsf/v10y2015i2p160-174.html, https://www.actionnetwork.com/nfl/history-of-betting-double-digit-nfl-win-totals-determining-the-value-on-the-overs-2, file:///home/user/polymarket-arbitrage/mandel/knowledge/adjacent/A30-web-sweep-sportsline.md
+- statistic: Mean (Kalshi fair at fill+24h - fill price) signed by side, per strict fill; secondary: mean (settlement - fill) net of DTB3 carry.
+- null: Mean 24 h markout <= 0.
+- procedure: Every 15 minutes from 09:00 to 23:00 ET, read Kalshi KXNBAWINS-27 strikes (two-sided, spread <= 0.05) and Polymarket US bbo for the matching team markets. Fair = Kalshi mid at the identical count (30+/40+/50+/60+), else logit-linear interpolation between adjacent strikes for win-total lines. Rest 1-contract virtual quotes at fair +/- 0.03 only when they would not cross the Polymarket US book; requote when fair moves >= 0.01. A fill counts only when the us-tape record prints through the price. Polymarket US maker fee 0.
+- data: Kalshi public market endpoints (keyless); Polymarket US gateway /v1/events?seriesId=4 and /v1/markets/{slug}/bbo (keyless); Polymarket US trade tape from sportsbot us-tape (keyed, data only). · min n: 80
+- pass: >= 80 strict fills over the 2026-27 season, mean 24 h markout > 0 with one-sided t >= 1.65 clustered by team, and mean settlement CLV not below zero.
+- controls: No backfill; quotes never cross; a 'no-reference' control quoting at the Polymarket US mid must do worse; report fills on exact-strike vs interpolated markets separately; TapeGap windows excluded, never counted as no-fill.
+- blocked on: Polymarket US tape (keyed recorder) for strict fills; a forward season of paired snapshots.
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-857 · pmus-win-threshold-ladder-monotonicity
+
+**Claim.** On Polymarket US NBA win-count markets (30+/40+/50+/60+ and the team win-total line), and between them and Kalshi KXNBAWINS strikes at the identical count, executable monotonicity or identical-event violations (cost of a payoff->=1 box below 1 after taker fees, with depth for >= 10 contracts on every leg) occur in >= 2% of team-day snapshots.
+
+- kind: market-structure · origin: web sweep 2026-12-16 (seasonfutures): Polymarket US win-threshold ladder monotonicity, https://gateway.polymarket.us/v1/events?seriesId=4, file:///home/user/polymarket-arbitrage/mandel/knowledge/adjacent/A30-web-sweep-sportsline.md
+- statistic: Share of team-day snapshots with an executable violation after fees; mean net box surplus when present.
+- null: Violation share < 2%.
+- procedure: Daily 12:00 ET (and 21:00 ET) same-minute reads of Polymarket US bbo/book for every threshold and win-total market per team and Kalshi KXNBAWINS strikes. Within venue: for counts a < b, cost = ask_YES(a) + (1 - bid_YES(b)) + taker fees (Polymarket US 0.0695*p*(1-p) per leg). Cross venue, identical count c: cost = ask_YES(c on one venue) + (1 - bid_YES(c on the other)) + both venues' taker fees (Kalshi 0.07*p*(1-p)). Record depth on each leg. Detect only.
+- data: Polymarket US gateway /v1/events?seriesId=4, /v1/markets/{slug}/bbo and /book; Kalshi /markets?event_ticker=KXNBAWINS-27*. · min n: 900
+- pass: Violation share >= 2% of >= 900 team-day snapshots with >= 10 contracts of depth on every leg, persisting across two consecutive reads.
+- controls: Same-minute reads; books unchanged for 7 days reported separately; cross-venue pairs only after a settlement-rule audit; gaps above 0.10 gross flagged as suspect matches, not opportunities.
+- blocked on: A season of snapshots.
+- note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (22)
 
