@@ -1,7 +1,7 @@
 """Program 2 batch 4 scorer (batch04.md)."""
 import sys
 import numpy as np
-src = open("batch03.py").read(); exec(src.split("# 3.1")[0]); exec(src[src.index("def monthly_last"):src.index("d10, d2, r10")])
+_b3 = open("batch03.py").read(); exec(_b3.split("# 3.1")[0]); exec(_b3[_b3.index("def monthly_last"):_b3.index("d10, d2, r10")])
 rows = []
 d10, r10 = monthly_last("fred-DGS10"), monthly_last("fred-DFII10")
 be = {k: d10[k] - r10[k] for k in d10 if k in r10}
