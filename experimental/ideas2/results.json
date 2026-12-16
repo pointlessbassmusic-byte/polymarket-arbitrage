@@ -175,10 +175,65 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "4.1",
+   "idea": "breakeven rise leads USO minus SPY next month",
+   "stat": "slope +13.28% per 1 pt, t +2.55, 244 months",
+   "p": 0.005322101224850902,
+   "own_pass": true,
+   "batch": 4,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "4.2",
+   "idea": "breakeven rise leads XLE minus SPY next month",
+   "stat": "slope -2.09% per 1 pt, t -0.93, 282 months",
+   "p": 0.8227531938099149,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.3",
+   "idea": "breakeven rise leads GLD minus SPY next month",
+   "stat": "slope +0.43% per 1 pt, t +0.13, 259 months",
+   "p": 0.4483733738186234,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.4",
+   "idea": "Kalshi CPI longshots (mid 0.05-0.20 at D-24h, book gate): buy NO",
+   "stat": "return -0.11% per $, t -0.04, 88 buys / 70 clusters, 7 losses",
+   "p": 0.5142334353018216,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.5",
+   "idea": "Kalshi payroll favourite (mid 0.60-0.90 at D-24h, book gate): buy YES",
+   "stat": "0 buys",
+   "p": null,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 15,
- "bh_cutoff_rank": 2,
- "joint_n": 65,
- "joint_cutoff_rank": 13
+ "n_tests": 19,
+ "bh_cutoff_rank": 3,
+ "joint_n": 69,
+ "joint_cutoff_rank": 14
 }

@@ -159,3 +159,8 @@ Program 2, batch 3:
 |---|---|---|
 | Breakeven rise leads DBC over SPY next month | slope +6.3% per point, t +3.30; 2016 on t +1.55; without 2008-09 t +2.22 | FORWARD (paper), monthly sign rule |
 | Industry and sector momentum, curve leading XLF, Polymarket sports favourites | t +1.57, +0.30, +0.02, n = 7 | REJECT |
+
+Program 2, batch 4: breakeven rise also leads USO over SPY (t +2.55) but that is mostly the same bet as 3.4 (correlation
+0.80) and leans on 2008-2009 (t +1.54 without): PARK. Energy stocks (XLE) and gold show nothing, so 3.4 stays FORWARD
+with weak fresh-asset support. Kalshi CPI longshots are priced about right (t -0.04); payroll favourites never passed
+the book gate.
