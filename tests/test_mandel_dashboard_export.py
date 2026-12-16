@@ -76,7 +76,11 @@ def test_capture_health_and_registry_timeline():
     runs = [{"ts": "2026-10-20T22:30:00+00:00", "steps": [{"step": "a", "rc": 0}, {"step": "b", "rc": 0}]},
             {"ts": "2026-10-21T22:30:00+00:00", "steps": [{"step": "a", "rc": 1, "tail": ["x", "ModuleNotFoundError: pandas"]}, {"step": "b", "rc": 0}]}]
     h = X.capture_health(runs)
-    assert h[0]["ok"] and h[1] == {"day": "2026-10-21", "steps": 2, "failed": 1, "ok": False, "first_error": "ModuleNotFoundError: pandas"}
+    assert h[0]["ok"] and h[1] == {"day": "2026-10-21", "steps": 2, "failed": 1, "ok": False, "refused": [], "refused_unknown": [],
+                                   "first_error": "ModuleNotFoundError: pandas"}
+    r = X.capture_health([{"ts": "2026-12-15T23:30:00+00:00", "steps": [{"step": "a", "rc": 0}], "refused": ["www.cboe.com"],
+                           "refused_unknown": ["x.example"]}])[0]
+    assert not r["ok"] and r["failed"] == 0 and r["first_error"] == "refused: www.cboe.com, x.example (unknown)"
     led = [{"ts": "2026-10-14T01:00:00", "kind": "theory.preregistered"},
            {"ts": "2026-10-14T02:00:00", "kind": "experiment.recorded", "payload": {"verdict": "supported"}},
            {"ts": "2026-10-15T02:00:00", "kind": "experiment.recorded", "payload": {"verdict": "not_supported"}},

@@ -210,8 +210,13 @@ def capture_health(runs: list[dict]) -> list[dict]:
         steps = r.get("steps") or []
         bad = [s for s in steps if s.get("rc") != 0]
         first = str((bad[0].get("tail") or [""])[-1]).strip() if bad else ""
-        out.append({"day": str(r.get("ts"))[:10], "steps": len(steps), "failed": len(bad), "ok": not bad and bool(steps),
-                    "first_error": first[:160]})
+        refused = [str(x) for x in (r.get("refused") or [])]                 # hosts that refused this client: a run that
+        unknown = [str(x) for x in (r.get("refused_unknown") or [])]         # exits 0 is still not clean (the bar's check d)
+        if not first and (refused or unknown):
+            first = "refused: " + ", ".join(refused + [f"{u} (unknown)" for u in unknown])
+        out.append({"day": str(r.get("ts"))[:10], "steps": len(steps), "failed": len(bad),
+                    "ok": not bad and bool(steps) and not refused and not unknown,
+                    "refused": refused, "refused_unknown": unknown, "first_error": first[:160]})
     return out
 
 
