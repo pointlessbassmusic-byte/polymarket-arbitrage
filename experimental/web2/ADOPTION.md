@@ -176,3 +176,11 @@ XLY-XLP on CPI/payroll days show nothing, so XLY-XLP stays a Fed-specific FORWAR
 
 Program 2, batch 7: all five rejected (dispersion-timed sector momentum, implied or realised; BTC and GLD drift on CPI
 days; USO on EIA Wednesdays). Two rows were rescored after a code bug (7.1c, 7.2c).
+
+Program 2, batch 8 (variations of Mandel's supported theories):
+
+| Candidate | Result | Verdict |
+|---|---|---|
+| IBS < 0.2 reversal on sector SPDRs (T-332 variation) | +9.6 bp next day, t +3.23; mostly SPY's own signal; sector-only t +1.97; 2013 on t +1.76 | PARK (overlaps T-332) |
+| OVX/VIX and VXTLT/VIX ratio reversion (T-514 variations) | t -5.42 and -4.69, both halves hold | PARK: no approved venue; use as a regime feature |
+| IBS reversal on TLT and GLD | t +1.21, +0.34 | REJECT: equity-only effect |

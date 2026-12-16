@@ -1,0 +1,44 @@
+{
+ "all": [
+  9.6,
+  3.23,
+  12460
+ ],
+ "2000-2012": [
+  12.44,
+  2.73,
+  6329
+ ],
+ "2013-2026": [
+  6.67,
+  1.76,
+  6131
+ ],
+ "SPY IBS >= 0.2 that day (sector-specific signal)": [
+  5.69,
+  1.97,
+  4952
+ ],
+ "SPY IBS < 0.2 that day": [
+  12.18,
+  2.67,
+  7508
+ ],
+ "net of 2 bp round trip, all": 7.6,
+ "cboe-OVX-history first half": [
+  -0.062,
+  -2.922
+ ],
+ "cboe-OVX-history second half": [
+  -0.107,
+  -5.39
+ ],
+ "cboe-VXTLT-history first half": [
+  -0.065,
+  -3.949
+ ],
+ "cboe-VXTLT-history second half": [
+  -0.042,
+  -2.923
+ ]
+}
