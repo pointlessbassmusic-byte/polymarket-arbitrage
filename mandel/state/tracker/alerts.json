@@ -24,7 +24,7 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:finra-short-interest",
-  "message": "finra-short-interest: no data since 2026-09-30 (77 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
+  "message": "finra-short-interest: no data since 2026-09-30 (78 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -46,12 +46,25 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:coinbase-products",
-  "message": "coinbase-products: no data since 2026-10-16 (61 days); it also holds back 1 blocked theory (T-609)",
+  "message": "coinbase-products: no data since 2026-10-16 (62 days); it also holds back 1 blocked theory (T-609)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
   "latest": "2026-10-16",
   "theories_held": 1
+ },
+ {
+  "id": "closed:stream:options-chain-SPX",
+  "severity": "info",
+  "kind": "closed",
+  "node": "stream:options-chain-SPX",
+  "message": "options-chain-SPX: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 5 blocked theories (T-111, T-112, T-117, T-640, T-833)",
+  "affected": "T-542",
+  "n_affected": 1,
+  "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
+  "latest": "2026-11-16",
+  "source_closed": "cboe-delayed-chains",
+  "theories_held": 5
  },
  {
   "id": "closed:stream:options-chain-SPY",
@@ -75,19 +88,6 @@
   "affected": "H-2s10s-xlf, H-orb-qqq, T-559, T-560, T-567, T-744",
   "n_affected": 6,
   "action": "within the cap; they move together"
- },
- {
-  "id": "closed:stream:options-chain-SPX",
-  "severity": "info",
-  "kind": "closed",
-  "node": "stream:options-chain-SPX",
-  "message": "options-chain-SPX: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 4 blocked theories (T-111, T-112, T-117, T-640)",
-  "affected": "T-542",
-  "n_affected": 1,
-  "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
-  "latest": "2026-11-16",
-  "source_closed": "cboe-delayed-chains",
-  "theories_held": 4
  },
  {
   "id": "closed:stream:options-surface",
