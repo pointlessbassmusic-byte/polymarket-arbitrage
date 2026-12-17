@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `97a249958a9eaa18`). 794 theories. supported 61, not_supported 336, inconclusive 57, untested 48, blocked 270, parked 22.
+Rendered from `registry.json` (hash `6c270a411da8c984`). 813 theories. supported 61, not_supported 336, inconclusive 57, untested 56, blocked 281, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7103,7 +7103,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-69cc44c3: inconclusive — RVX^2 minus 21-session realised IWM variance (sessions t+1..t+21, adjclose log returns), every entry day 2010-01-04..2026-09-14 (4194 entries, 357 treated), 17 years: treated mean g +205.2 vs untreated +112.7 vol-pt^2 (all days +120.5, the T-65 baseline); mean d_y +90.4 (bootstrap-t 95% CI [-6.3, +289.3]), 11 of 17 years positive, one-sided p 0.0375 (MC +/-0.0037) (p_less 0.9630 (MC +/-0.0037)); halves +35.8 / +138.9; opex-matched +138.2 (9 of 17 years positive; leave-one-year-out +2.3 (without 2020) to +165.5 (without 2016); the criterion is the registered point mean > 0); 42-day block alternative p 0.0494 (MC +/-0.0013) on the pre-run pooled reading (decisive), year-weighted reading (mean = mean d_y +90.4, reported only) p 0.0516 (MC +/-0.0016), decided >= 0.05; leave-one-year-out mean d_y +37.7 (without 2020) to +116.7 (without 2016); 2016 d -330.3, 2020 d +933.9. Recon dates = FTSE Russell's published calendar (identical to the fourth Friday in 2010-2026: True); RVX closes at 16:15 ET, 15 minutes after IWM, a small look-ahead only if read as a tradable entry IV; a statistic, not a trade (no costs); 5 IWM sessions without an RVX print are not entries — implemented criteria pass; not implemented: one-sided 95% lower bound of mean d_y > 0 (studentized bootstrap over 17 years: mean +90.4 vol-pt^2, bootstrap-t one-sided lower bound +7.2, p 0.0375 (MC +/-0.0037)) with the circular 42-day block bootstrap of the daily treated-minus-untreated contrast agreeing (pooled difference +92.6 vol-pt^2, p 0.0494 (MC +/-0.0013); rule 11: both must pass) (undecided: the rule-11/12 readings disagree or a Monte-Carlo band of p still straddles 0.05 at the escalation cap, so the criterion is computed but not decided)
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (48)
+## Untested (56)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -7729,7 +7729,111 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Series list frozen before reading prices; outcomes clustered by event; report 30-90 and > 90 day buckets; compare with Le's 2025 slope as the pre-period.
 - note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (270)
+### T-862 · fomc-riskon-fresh-pairs-basket
+
+**Claim.** Over 2007-04..2026-11, an equal-weight basket of four high-minus-low beta pairs never examined on FOMC days (IWM-SPY, HYG-IEF, FXA-FXY, CPER-GLD, each joining when both legs trade) earns more close-to-close on scheduled FOMC decision days than on other sessions.
+
+- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): Risk-on pairs on a frozen fresh list (IWM-SPY, HYG-IEF, FXA-FXY, copper-gold), https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf, https://ideas.repec.org/a/oup/revfin/v24y2020i2p263-304..html, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf
+- statistic: Mean basket log return on decision days minus mean on other sessions, Welch t. Per-pair results and a studentized block bootstrap (block 10) are reported.
+- null: Event minus other <= 0.
+- procedure: The pair list is frozen before any return is read. Each day the basket return is the mean of the daily log-return differences (close t-1 to close t) of the pairs that have both legs. The cost line is 2 bp a side per ETF leg, reported beside the existence test. Halves split at 2016-12-31.
+- data: Yahoo adjusted daily closes for IWM, SPY, HYG, IEF, FXA, FXY, CPER, GLD; fomc-meetings (scheduled only). · min n: 150
+- pass: Event minus other > 0 with one-sided p < 0.05 over the full window AND positive in both halves AND at least 3 of 4 pairs positive.
+- controls: No substitutions after freezing. Placebo: CPI and payroll days. Each pair's SPY beta removed and reported. Counts as one trial in Guide's FOMC family, with T-858's BH discovery set disclosed. The FXA-FXY leg is reported with T-583's prior failure noted.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-863 · efa-hefa-fomc-currency-equity-split
+
+**Claim.** Over 2014-02..2026-11, the decision-day excess of EFA-SPY (if present) is carried mainly by the currency leg EFA-minus-HEFA rather than the equity leg HEFA-minus-SPY.
+
+- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): EFA-SPY split into currency and equity legs with HEFA, https://ideas.repec.org/a/oup/revfin/v24y2020i2p263-304..html, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf, https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf
+- statistic: Event-minus-other mean of EFA-HEFA and of HEFA-SPY daily log differences (these sum to EFA-SPY), each with Welch t. Share of EFA-SPY's event excess explained by the currency leg, with a bootstrap CI.
+- null: Currency-leg event-minus-other <= 0.
+- procedure: Close-to-close adjusted log differences. Step 1: if EFA-SPY's event-minus-other is not > 0 at one-sided p < 0.10 in this window, record 'no effect to split' and stop. Step 2: test each leg. Month-end sessions dummied. The cost line is 2 bp a side per leg.
+- data: Yahoo adjusted closes for EFA, HEFA, SPY; fomc-meetings (scheduled). · min n: 100
+- pass: Step 1 holds AND currency-leg difference > 0 with one-sided p < 0.05 AND the bootstrap CI of the share lies above 0.5. The equity leg is named the carrier if instead its difference > 0 with p < 0.05 and the currency leg's is not.
+- controls: Labelled in-sample for existence (overlaps Guide 8.3). HEFA price-minus-NAV on event days reported. Hedge-roll days dummied. Halves 2014-2019 and 2020-2026 reported.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-864 · europe-tech-utilities-fomc-timezone-split
+
+**Claim.** Over 2008-01..2026-11, the EXV3.DE-minus-EXH9.DE close-to-close log return on the US FOMC decision day t (Xetra close before the 14:00 ET statement) exceeds its mean on other sessions, while day t+1 shows no excess.
+
+- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): European tech-minus-utilities on the US decision day (time-zone split), https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf, https://ideas.repec.org/a/oup/revfin/v24y2020i2p263-304..html, https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf
+- statistic: Event-minus-other mean of the pair's daily log difference on day t, and separately on day t+1; Welch t and a block bootstrap.
+- null: Day-t difference <= 0.
+- procedure: Yahoo adjusted daily closes of the two Xetra ETFs. Day t is the US decision date and t+1 the next Xetra session. Tickers and start date are fixed now from metadata. No costs (diagnostic). Halves split at 2016-12-31 reported.
+- data: Yahoo daily EXV3.DE, EXH9.DE; fomc-meetings (scheduled). · min n: 120
+- pass: Day-t difference > 0 with one-sided p < 0.05 AND day-t+1 difference not significantly positive. The reverse pattern is recorded as 'statement response'.
+- controls: European holidays dropped. ECB decision days dummied. Days when XLK-XLU's leg is excluded are not used; the European series stands alone. Reported beside T-858 as a mechanism diagnostic, never a trade.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-865 · french-hitec-utils-fomc-pre1994
+
+**Claim.** Over 1980-01..1993-12, the Ken French 12-industry BusEq-minus-Utils daily return on the last day of each scheduled FOMC meeting exceeds its mean on other days.
+
+- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): Hi-tech minus utilities on FOMC meeting days before 1994 (Ken French industries), https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf, https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf, https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+- statistic: Event-minus-other mean of BusEq minus Utils (bp), Welch t and a block bootstrap (block 10). Secondary: HiTec minus Utils in the 10-industry file. The SPX-matching market excess from FF3 daily is reported for scale.
+- null: Event minus other <= 0.
+- procedure: Scheduled meeting dates (last day) frozen from the Fed's historical materials before any return is read. French value-weighted daily returns. No costs.
+- data: Ken French 12 and 10 Industry Portfolios daily; FOMC historical meeting dates 1980-1993. · min n: 100
+- pass: Event minus other > 0 with one-sided p < 0.05 over 1980-1993, positive in both 1980-1986 and 1987-1993, and robust to dropping October 1987.
+- controls: Conference calls and unscheduled meetings excluded. A fail is labelled 'uninformative for the statement era', not a refutation of T-858. Reported as one trial in the FOMC family.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-866 · nfp-overnight-premium-post-2018
+
+**Claim.** Over 2018-06..2026-11, SPY's close(t-1)-to-open(t) log return on Employment Situation release days exceeds its mean close-to-open return on other sessions.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-17 (fomcpremium): Overnight premium before payrolls after Hu-Pan-Wang-Zhu's sample, https://www.mit.edu/~zhuh/HuPanWangZhu_preannouncement.pdf, https://people.duke.edu/~rb7/bio/announcement_premium_econometrica.pdf, https://resolve.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/how-much-do-investors-care-about-macroeconomic-risk-evidence-from-scheduled-economic-announcements/C6A48B33065D93550C87FEB53C029A0B
+- statistic: Event-minus-other mean overnight log return (dividends added back on ex-dates), studentized block bootstrap (block 10).
+- null: Difference <= 0.
+- procedure: Raw SPY official open and prior official close, with the dividend added back on ex-dates. Release days come from the stored release calendar (actual dates). FOMC-week and CPI-same-day releases dummied. Cost line 1 bp a side. GDP-advance and ISM secondaries only if date lists are archived first, Holm over 3.
+- data: daily-history-SPY (raw open, close, adjclose); macro-release-employment-situation; fomc-meetings. · min n: 90
+- pass: Difference > 0 with one-sided p < 0.05 AND point estimate >= 5 bp AND positive in both 2018-06..2022-06 and 2022-07..2026-11; also > 0 after 1 bp a side.
+- controls: Other-session overnight mean computed over the same window, so the general overnight drift (T-549) cancels. 2020-03 flagged. Delayed releases flagged and reported with and without.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-869 · zhvi-smoothed-momentum-vs-kalshi-metro-ladder
+
+**Claim.** Phase 0: for ZHVI series with ALFRED vintages, the first print of month m is predicted by ZHVI(m-1) + [ZHVI(m-1) - ZHVI(m-2)] taken from the vintage published with m-1, with RMSE at least 30% below a random walk on that same vintage. Phase 1 (only if Phase 0 passes): on Kalshi Zillow home-value ladders, that model at 1 h after Zillow publishes m-1 scores a lower Brier than the ladder mid for month m and its taker side nets > 0 after fees.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-17 (housing): Zillow ZHVI is smoothed: next month's metro value is mostly last month's trend, https://fred.stlouisfed.org/series/USAUCSFRCONDOSMSAMID, https://alfred.stlouisfed.org/release/downloaddates?rid=503, https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=KXCHIHOME&with_nested_markets=true, https://www.zillow.com/research/zhvi-user-guide/
+- statistic: Phase 0: RMSE ratio (momentum / random walk) on first prints, with restatement included; Phase 1: pooled event-strike Brier difference and per-contract net PnL, clustered by region-month.
+- null: Phase 0: RMSE ratio >= 0.7. Phase 1: Brier difference >= 0 or mean net <= 0.
+- procedure: Phase 0 on ALFRED vintages 2022-2026 for every ZHVI series ALFRED carries: forecast first print of m from the m-1 vintage; record the restatement of m-1 separately. Phase 1 forward: archive Zillow city/metro CSVs at each publication; record which vintage each Kalshi settlement matches; snapshot quotes 1 h after publication; trade edge >= 0.05 after fee; hold to settlement. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)); housing series are fee_type quadratic, multiplier 1 (verified on KXNHSALES), so resting orders pay nothing.
+- data: ALFRED ZHVI vintages (keyless); Zillow Research CSVs archived forward (terms to confirm); Kalshi quotes, /historical candles and settlements. · min n: 60
+- pass: Phase 0: RMSE ratio < 0.7 with bootstrap upper bound < 0.8 over >= 40 series-months. Phase 1: over >= 60 region-months, Brier difference < 0 with clustered upper bound < 0 and taker mean net > 0 with t >= 1.65.
+- controls: First-published vintages only; settlement-vintage audit; exclude post-print markets; one model, no window search.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-871 · housing-starts-from-permits-sampling-floor
+
+**Claim.** Phase 0: a starts(m) model on first-print permits(m-1), permits(m-2) and starts(m-1) has out-of-sample RMSE on first-print starts at least 10% below a random walk over 2000-2025 ALFRED vintages. Phase 1: at T-24h that model, with sd = sqrt(residual variance + Census level sampling variance), scores a lower Brier than the KXHOUSINGSTART mid and its taker side nets > 0 after fees.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-17 (housing): Housing starts from permits, with the sampling floor, https://www.census.gov/construction/nrc/pdf/newresconst_202609.pdf, https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=KXHOUSINGSTART&with_nested_markets=true, https://www.interactivebrokers.com/campus/traders-insight/housing-starts-permits-expected-above-1-4-million/
+- statistic: Phase 0 RMSE ratio; Phase 1 per-event Brier difference and taker net PnL.
+- null: Phase 0 ratio >= 0.9; Phase 1 Brier difference >= 0 or mean net <= 0.
+- procedure: Phase 0: expanding-window OLS on first-print vintages, forecast each month's first print. Phase 1: bid/ask candles at T-24h; trade edge >= 0.05 after fee; hold to settlement. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)); housing series are fee_type quadratic, multiplier 1 (verified on KXNHSALES), so resting orders pay nothing.
+- data: ALFRED HOUST and PERMIT vintages; Census NRC releases; Kalshi /markets and /historical candles. · min n: 30
+- pass: Phase 0 ratio < 0.9 with bootstrap upper bound < 1; Phase 1 over >= 30 events Brier difference < 0 with upper bound < 0 and taker mean net > 0 with t >= 1.65.
+- controls: First prints only; same family as nhs-ladder-underdispersed-vs-census-sampling-error.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-879 · quarter-hour-opening-imbalance-8h-oos
+
+**Claim.** On Coinbase BTC-USD and ETH-USD from 2024-11-01, the signed-volume imbalance over [boundary, boundary+60 s) at the 00:00, 08:00 and 16:00 UTC quarter-hour boundaries has a positive slope on the next 8-hour log return (Newey-West t >= 2 on each), and the top/bottom-quintile rule nets > 0 after a round trip at the Kalshi crypto taker fee of the account (report the break-even fee).
+
+- kind: flow · origin: web sweep 2026-12-17 (perpsmicro): Quarter-hour opening imbalance, held 8 hours, after the published sample, https://arxiv.org/html/2607.09426, https://www.cftc.gov/filings/orgrules/rules10182634487.pdf
+- statistic: Slope of the 8 h forward return on opening imbalance (non-overlapping windows); mean net return per trade and break-even fee per side.
+- null: Slope <= 0 or net mean <= 0.
+- procedure: Only boundaries at 00:00, 08:00, 16:00 UTC (non-overlapping 8 h holds). Imbalance = signed volume / total volume in the first 60 s from Coinbase public trades. Entry at the Coinbase mid at boundary + 61 s, exit at boundary + 8 h + 61 s. Quintile cuts fixed on 2024-11..2025-04, scored on 2025-05 onward. Charge 2 x the account's Kalshi crypto taker fee plus a half-spread each way.
+- data: Coinbase Exchange public trades and best bid/ask (keyless). · min n: 2000
+- pass: Slope t >= 2 on BTC and on ETH separately over >= 2000 non-overlapping windows pooled, and quintile-rule net mean > 0 with t >= 2 on the scored period.
+- controls: Window, hold and boundary set fixed before reading; side convention checked on a known day; Kim-Hansen's own reversal controls (prior 15 min return) included.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (281)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -11491,6 +11595,160 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Forward only; Guide's two programs (99 tests, BH q 0.10) disclosed as the discovery family; TLT, USO and EFA reported as placebos (nothing in-sample).
 - blocked on: forward data: sessions after 2026-12-16
 - note: Mandel reproduction 2026-12-16, gross close-to-next-open log return: GLD +3.93bp t 3.53 (n 5551; pre-2016 t 1.71, 2016+ t 3.33); SLV +5.43bp t 2.48 (pre-2016 t 1.05, 2016+ t 2.40); TLT +0.23bp t 0.29. Guide: net of 2bp GLD t 2.19, SLV t 2.32. Not a duplicate: no prior overnight theory on metals (T-549 equity, T-761 IBIT).
+
+### T-861 · fomc-riskon-basket-intraday-split-forward
+
+**Claim.** On scheduled FOMC decision days after 2026-12-17, T-858's equal-weight basket (EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU) earns its event-day excess mainly before the statement: the close(t-1) to pre-statement-cut basket return, minus the same clock window on non-FOMC sessions, is positive and larger than the statement-to-close excess.
+
+- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): FOMC risk-on basket: pre-statement versus post-statement split (forward), https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf, https://libertystreeteconomics.newyorkfed.org/2018/11/the-pre-fomc-announcement-drift-more-recent-evidence.html, https://people.duke.edu/~rb7/bio/announcement_premium_econometrica.pdf, https://www.skidmore.edu/economics/documents/GKW_ReliefRalliesAfterFOMCAnnouncements-July2019.pdf
+- statistic: Two event-minus-other differences in mean basket log return: pre window (official close t-1 to the last 5-minute bar whose CLOSE is at or before 5 minutes before the scheduled statement time) and post window (that cut to the official close). Welch t on each, plus a paired difference (pre minus post) on event days.
+- null: Pre-window event-minus-other difference <= 0.
+- procedure: Capture 5-minute bars from 09:30 to 16:00 ET on every session from 2026-12-17. Convert each bar stamp to its close time before cutting. Per window, the basket return is the mean of the four pair log-return differences. The comparison uses the same clock windows on all other full sessions. Unscheduled meetings and early closes are excluded. Statement time comes from the calendar archived before the meeting. The cost line is 2 bp a side per leg, charged twice for a position split at the cut, and is reported beside the existence test.
+- data: Forward 5-minute bars (Alpaca IEX with the user's own key, or a keyless Yahoo 5m capture at least every 50 days). Last-trade age recorded per leg at the cut. fomc-meetings with a statement-time field. · min n: 16
+- pass: Label only, at 16 forward decision days: 'pre-statement' if the pre difference > 0 with one-sided p < 0.10 and the pre-minus-post paired mean > 0; 'post-statement' if the post difference > 0 with p < 0.10 and the pre difference <= 0; otherwise inconclusive. Rerun at 24 days alongside T-858; only that rerun can support a theory.
+- controls: Forward only, never backfilled. The sum of the two windows equals T-858's statistic, so this is not independent confirmation. Days with CPI or payrolls are dummied. Holm over 2 windows. Trades older than 10 minutes at the cut are flagged and the result reported without those days.
+- blocked on: Forward intraday bars from 2026-12-17; no archived 5m history for the eight legs.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-867 · nar-ehs-vs-redfin-weekly-closed-sales
+
+**Claim.** On Kalshi KXEHSALES, at T-24h before the NAR release a pre-registered model from point-in-time Redfin closed-sales data for the reference month (Redfin's monthly SAAR estimate if published before the snapshot, otherwise its rolling 4-week closed-sales counts scaled by the prior month's NAR/Redfin ratio) scores a lower Brier than the book mid, and its taker side nets more than 0 per contract after fees.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-17 (housing): Existing home sales: the closed-sales window is mostly observed before NAR prints, https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=KXEHSALES&with_nested_markets=true, https://www.nar.realtor/research-and-statistics/housing-statistics/pending-home-sales/methodology, https://www.redfin.com/news/data-center/methodology/, https://www.zillow.com/research/existing-home-sales-nowcast-34313
+- statistic: Per event: mean over strikes of Brier(model) - Brier(mid) at T-24h; per traded contract net PnL after fee; event-clustered bootstrap.
+- null: Brier difference >= 0, or taker mean net <= 0.
+- procedure: Archive Redfin weekly and monthly files every Thursday from now, with download timestamps. Before the first event, log whether Redfin's monthly existing-sales number is published before NAR's release; that fixes which input is primary (no switching later). Model mean as in the claim; sd = trailing out-of-sample residual sd against NAR first prints, fitted only on earlier releases. Snapshot yes_bid/yes_ask per strike from Kalshi candles at T-24h. Buy the model side at the ask when edge >= 0.05 after fee; hold to settlement. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)); housing series are fee_type quadratic, multiplier 1 (verified on KXNHSALES), so resting orders pay nothing.
+- data: Redfin Data Center files (forward archive; terms to confirm before use); NAR first prints via Trading Economics/press release; Kalshi /markets and /historical/markets candles. · min n: 30
+- pass: Over >= 30 forward events: Brier difference < 0 with event-bootstrap 95% upper bound < 0, and taker mean net > 0 with t >= 1.65.
+- controls: Point-in-time vintages only; one pre-registered model; no-skill baseline = prior NAR print; shares a multiple-comparison family with T-804. Any pass goes to a minimum-size maker paper record first.
+- blocked on: Point-in-time Redfin weekly/monthly vintages (forward archive from now); Redfin release-time calendar vs NAR; 30 events = about 2.5 years forward.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-868 · fhfa-state-quarterly-from-monthly-division
+
+**Claim.** On Kalshi state FHFA purchase-only YoY contracts whose mid is in [0.10, 0.90] one hour after the FHFA monthly release that carries the second month of the quarter, a model from the census-division monthly index and the prior quarter's state-minus-division gap scores a lower Brier than the mid, and buying the model side nets > 0 after fees.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-17 (housing): FHFA state quarterly YoY is mostly realized by the monthly division index, https://www.fhfa.gov/data/hpi, https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=KXILHPIYOY&with_nested_markets=true
+- statistic: Per contract Brier(model) - Brier(mid) at the snapshot; net PnL per contract; clustered by division-quarter.
+- null: Brier difference >= 0 or mean net <= 0.
+- procedure: Snapshot 1 h after the monthly release (e.g. Jan 26, 2027, 10:00 ET + 1 h), always before the quarterly release (Feb 23, 2027). Keep only contracts with mid in [0.10, 0.90]. Model: division quarter-to-date YoY + prior-quarter state-division gap; sd from real-time gap errors where first vintages exist, else revised data inflated by a pre-set factor 1.5. Trade edge >= 0.05 after fee, hold to settlement. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)); housing series are fee_type quadratic, multiplier 1 (verified on KXNHSALES), so resting orders pay nothing.
+- data: FHFA HPI monthly division and quarterly state files (keyless, archived at each release from now); Kalshi quotes and settlement. · min n: 40
+- pass: Over >= 40 in-range state-quarter contracts: Brier difference < 0 with division-clustered bootstrap upper bound < 0, and mean net > 0.
+- controls: No snapshots after the quarterly release; cluster by division-quarter; contracts outside [0.10, 0.90] reported but not scored.
+- blocked on: Settled state-quarter contracts (none yet); archived first-vintage FHFA files.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-870 · nhs-ladder-underdispersed-vs-census-sampling-error
+
+**Claim.** On Kalshi ladders that settle on Census sample-survey first prints (KXNHSALES, KXHOUSINGSTART, KXUSHOME), the T-24h book-implied sd is below the release's published level sampling SE (level RSE x prior level) in a majority of events, and first prints' standardized errors under the book have mean square above 1; buying outer strikes at ask <= 0.20 lying more than one book sd from the book median nets > 0 per contract after fees. KXBUILDPERMS (non-probability sample, no sampling error) is the control that should not show it.
+
+- kind: volatility · origin: web sweep 2026-12-17 (housing): New home sales ladder is narrower than Census's own sampling error, https://www.census.gov/construction/nrs/pdf/newressales.pdf, https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=KXNHSALES&with_nested_markets=true
+- statistic: R = mean squared standardized error of first prints under a normal fit to T-24h bid/ask mids; share of events with book sd < published level SE; tail-buy net PnL per contract.
+- null: R <= 1, or tail-buy mean net <= 0.
+- procedure: For each event: take yes_bid/yes_ask per strike from Kalshi candles (/historical for pre-cutoff events) at T-24h; fit a normal to mids by least squares on the CDF; record book sd and the level SE from the most recent Census release (Average RSE x latest level). Compute the first print's standardized error. Buy YES on upper-tail and NO on lower-tail strikes meeting the rule at the ask; hold to settlement. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)); housing series are fee_type quadratic, multiplier 1 (verified on KXNHSALES), so resting orders pay nothing.
+- data: Census NRS and NRC release PDFs (keyless) for first prints and RSEs; Kalshi /markets and /historical/markets candles; settlement per rules. · min n: 30
+- pass: Pooled over >= 30 sample-survey events: R >= 1.3 with bootstrap lower bound > 1, tail-buy mean net > 0 with t >= 1.65, and the permits control shows R with bootstrap interval including 1.
+- controls: Regime indicator for the Jan 2027 sample redesign; bid/ask at a fixed time only, never last prints; one multiple-comparison family with T-813 and T-807.
+- blocked on: About 12 sample-survey events with volume now (NHS + starts) plus KXUSHOME; need >= 30, about a year forward; Jan 2027 sample redesign is a regime break.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-872 · list-price-index-leads-zhvi-metro
+
+**Claim.** Adding the latest first-published monthly change in the region's Realtor.com median listing price to the ZHVI momentum model lowers its first-print RMSE (Phase 0) and its Brier on Kalshi Zillow ladders (Phase 1) by a pre-set margin, and the combined model's taker side nets > 0.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-17 (housing): Listing-price index leads the transaction index on Kalshi metro ladders, https://www.federalreserve.gov/pubs/feds/2014/201416/index.html, https://crawford.anu.edu.au/sites/default/files/2025-08/45_2025_Trojanek_Hartigan_Pfeifer_Steurer_1.pdf, https://www.nber.org/system/files/chapters/c12994/c12994.pdf
+- statistic: RMSE and Brier differences, combined minus momentum-only; then combined vs mid.
+- null: No improvement over the momentum model, or combined Brier >= mid.
+- procedure: Run only after zhvi-smoothed-momentum-vs-kalshi-metro-ladder Phase 0 passes. One regressor, coefficient fitted on prior data only. Kalshi taker fee ceil-to-cent(0.07 x C x P x (1-P)); housing series are fee_type quadratic, multiplier 1 (verified on KXNHSALES), so resting orders pay nothing.
+- data: FRED/ALFRED Realtor.com metro median listing price; ZHVI vintages; Kalshi. · min n: 60
+- pass: Phase 0 RMSE at least 10% below momentum-only (bootstrap upper bound < 1); Phase 1 Brier at least 0.005 below momentum-only and below the mid with clustered upper bounds < 0, and taker mean net > 0.
+- controls: Point-in-time listing data only; no window search; same family as the ZHVI candidate.
+- blocked on: Depends on ZHVI Phase 0 and the forward Zillow archive.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-873 · kalshi-us500-perp-follows-es-globex
+
+**Claim.** While CME ES trades, the Kalshi US500 perp's two-sided mid return over minute t+1 has a slope of at least 0.2 on ES's return over minute t, after subtracting the mechanical slope implied by the perp sampling offset, with Newey-West t >= 3 in each half of the sample; ES's slope on the lagged perp return is below 0.05.
+
+- kind: market-structure · origin: web sweep 2026-12-17 (perpsmicro): Kalshi US500 index perp follows CME ES during Globex hours, https://docs.kalshi.com/margin/price-banding, https://www.cftc.gov/filings/orgrules/rules10182634487.pdf, https://arxiv.org/abs/2112.13213, https://arxiv.org/abs/2506.08718v1
+- statistic: b1 = OLS slope of perp mid log return (t, t+1] on ES return (t-1, t], minus the offset correction c = mean(ES bar close time - perp sample time)/60 s; b2 = reverse slope. Also the lag-2 slope (ES minute t-1 on perp minute t+1), which the offset cannot reach.
+- null: b1 - c <= 0.05.
+- procedure: Record the Kalshi US500 perp book at >= 1 Hz and ES=F 1-minute bars (Yahoo, re-keyed to bar CLOSE time) forward on one clock. For each ES bar close take the last two-sided perp book at or before that instant; compute c from the actual offsets. Regress as above; report strata RTH (09:30-16:00 ET), other Globex hours, and the first 30 minutes after the 18:00 ET reopen (reported, not a pass condition). Report the share of minutes with no perp book change. One pre-registered lag set (1 and 2 minutes); no trading.
+- data: Kalshi perps public orderbook (forward record, >= 1 Hz) or Hurst's archive if it is pulled; Yahoo ES=F interval=1m captured weekly within its ~30-day window. · min n: 6000
+- pass: b1 - c >= 0.2 with Newey-West t >= 3 in each half, b2 < 0.05, and the lag-2 slope reported (a lag-2 slope >= 0.05 with t >= 2 is the strongest support).
+- controls: Offset correction computed from data, not assumed; ES roll days dropped; one-sided perp books dropped; minute grid keyed by ES bar close; placebo: the same regression with ES shifted forward one minute (should be ~0 after correction).
+- blocked on: A >= 1 Hz Kalshi US500 book record on Mandel's clock (or Hurst's archive pulled from the server) overlapping ES 1-minute bars captured within Yahoo's 30-day window.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-874 · kalshi-us500-perp-maker-follow-es
+
+**Claim.** On the Kalshi US500 perp while ES trades, a paper 1-contract post-only order at the touch on the side ES's last completed minute moved toward (|ES move| >= 3 bp, perp mid moved less than a third of it) earns a mean +60 s markout per strict through-fill, net of the account's index maker fee, that is > 0 and at least 0.5 bp above an unconditional touch maker on the same minutes.
+
+- kind: flow · origin: web sweep 2026-12-17 (perpsmicro): Kalshi US500 perp maker quote on the follower after an ES move, https://www.cftc.gov/filings/orgrules/rules10182634487.pdf, https://arxiv.org/abs/2108.09750, https://econpapers.repec.org/RePEc:taf:apmtfi:v:25:y:2018:i:1:p:1-35, https://docs.kalshi.com/margin/price-banding
+- statistic: Mean +60 s markout per strict fill in bp of notional, net of maker fee; paired difference versus the unconditional touch maker, block bootstrap by trading day.
+- null: Mean net markout <= 0, or difference <= 0.5 bp.
+- procedure: At each ES bar close + 2 s, if the signal fires place a virtual order at the Kalshi best bid (ask) for an up (down) ES move; cancel after 60 s. A fill counts only when a public trade prints strictly through the order's price while it rests. Mark at +5 s, +60 s, +5 min against the two-sided mid. Charge the maker fee from the fee-tier endpoint for the account (fall back to the filed index tier-0 0.0012% and report both).
+- data: Kalshi US500 perp book (>= 1 Hz forward record) and public trades tape; Yahoo ES=F 1-minute bars by close time. · min n: 200
+- pass: Mean net +60 s markout > 0 with bootstrap t >= 2 on >= 200 strict fills, and >= 0.5 bp above the unconditional arm.
+- controls: Strict prints only; one threshold (3 bp); signal from completed bars; markouts reported by wait time; unconditional arm run on the same minutes.
+- blocked on: US500 book record at >= 1 Hz overlapping ES 1-minute capture; Hurst's US500 tape length (8 days at his read).
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-875 · kalshi-btc-perp-follows-coinbase-spot
+
+**Claim.** Kalshi's BTC perp two-sided mid (per BTC) closes at least 30% of a gap opened by a Coinbase BTC-USD mid move within 60 s: slope of the perp mid return over (t, t+L] on the Coinbase mid return over (t-10 s, t] is >= 0.2 at L = 10, 30 or 60 s with t >= 3 after Bonferroni over 5 lags, in each half; Coinbase's slope on the lagged perp return is < 0.05.
+
+- kind: market-structure · origin: web sweep 2026-12-17 (perpsmicro): Kalshi BTC perp follows Coinbase spot, https://arxiv.org/abs/2108.09750, https://arxiv.org/abs/2506.08718v1, https://docs.kalshi.com/margin, https://link.springer.com/doi/10.1007/s42521-019-00007-w
+- statistic: Slopes at L in {1, 5, 10, 30, 60} s with Newey-West t; reverse slopes; gap half-life.
+- null: Forward slope <= 0.05 at every lag.
+- procedure: Forward-record Kalshi BTC perp books (>= 1 Hz) and Coinbase BTC-USD best bid/ask (public websocket or ticker) on one receive clock; build a 1 s grid with LOCF and a per-second staleness flag; drop seconds where either book is one-sided or older than 2 s. Run the fixed regressions. Report exchange-stamp and receive-stamp versions. No trading.
+- data: Kalshi perps public orderbook (forward); Coinbase Exchange public market data (forward). · min n: 1000000
+- pass: Slope >= 0.2 with Bonferroni t >= 3 at the 10, 30 or 60 s lag in each half of a >= 14-day record; reverse slope < 0.05.
+- controls: Books only, never prints; staleness filter fixed in advance; five lags only; report by hour of day (active vs quiet sessions, as PRs #36-#39 found).
+- blocked on: 14 days of simultaneous >= 1 Hz Kalshi BTC perp books and Coinbase BTC-USD ticker on one clock.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-876 · kalshi-perp-imbalance-skip-maker
+
+**Claim.** On Kalshi perps, a 1-contract touch maker that withdraws the side the L1 queue imbalance points against (|I| > 0.6, I = (Qb-Qa)/(Qb+Qa) from the last book strictly before the decision) earns a mean +60 s strict-fill markout at least 1 bp higher than the same maker without the filter, and its own mean net markout is >= 0.
+
+- kind: flow · origin: web sweep 2026-12-17 (perpsmicro): Imbalance-skipping maker on Kalshi perps, https://econpapers.repec.org/RePEc:taf:apmtfi:v:25:y:2018:i:1:p:1-35, https://arxiv.org/abs/1512.03492, https://arxiv.org/abs/2108.09750, https://www.cftc.gov/filings/orgrules/rules10182634487.pdf
+- statistic: Paired difference in mean +60 s markout per strict fill (filtered minus unconditional), block bootstrap by hour; per-perp and per-fee-class (crypto vs index/metals) reporting.
+- null: Difference <= 0.
+- procedure: Two virtual 1-contract touch makers per perp, identical except the filter; a fill counts only on a public print strictly through the price while resting; markouts at +5 s, +60 s, +5 min against two-sided mids; maker fee per fee class from the account's fee tier (report filed tier-0 rates too). Report the age of the book used for I.
+- data: Kalshi perps books (Hurst's 15 s archive or a >= 1 Hz forward record) and the keyless public trades tape. · min n: 300
+- pass: Difference >= 1 bp with bootstrap t >= 2 on >= 300 strict fills of the filtered arm, and the filtered arm's mean net markout >= 0; reported separately for crypto and index/metals.
+- controls: Threshold 0.6 fixed; no threshold search; strict prints only; books strictly before decisions.
+- blocked on: Hurst's book archive (server) or a forward >= 1 Hz record; enough strict fills on the index/metals perps.
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-877 · kalshi-perp-queue-imbalance-next-move
+
+**Claim.** On at least 6 of the 8 recorded Kalshi perps, L1 queue imbalance I = (Qb-Qa)/(Qb+Qa) on a book snapshot predicts the sign of the next nonzero snapshot-to-snapshot mid change with out-of-sample logistic AUC >= 0.55.
+
+- kind: market-structure · origin: web sweep 2026-12-17 (perpsmicro): Queue imbalance predicts the next mid move on Kalshi perps, https://arxiv.org/abs/1512.03492, https://ideas.repec.org/a/taf/quantf/v18y2018i12p1959-1966.html, https://papers.ssrn.com/abstract=3900141, https://arxiv.org/abs/1011.6402
+- statistic: Out-of-sample AUC per perp; median mid changes per snapshot interval and spread in ticks per perp.
+- null: AUC <= 0.52.
+- procedure: On the snapshot grid, each snapshot whose next nonzero mid change is observed is one observation; I from that snapshot only. Fit on the first 60% of days, score on the last 40%.
+- data: Hurst's recorded Kalshi perp books (15 s) or a forward record. · min n: 2000
+- pass: AUC >= 0.55 out of sample on >= 6 of 8 perps, each with >= 2000 scored observations.
+- controls: No features beyond I; report separately for perps averaging > 1 mid change per interval; date split fixed in advance.
+- blocked on: Hurst's book archive (on the desk server).
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-878 · kalshi-perp-own-flow-vs-outside-price
+
+**Claim.** On the Kalshi BTC and US500 perps at 1-minute resolution, the perp's own signed trade flow (taker_side volume) over minute t explains the change in basis (perp mid minus Coinbase BTC-USD mid, or minus ES) over minute t with incremental R^2 >= 0.05 and t >= 3, after controlling for the outside price change.
+
+- kind: market-structure · origin: web sweep 2026-12-17 (perpsmicro): Own flow versus outside price in Kalshi perp moves, https://arxiv.org/abs/1011.6402, https://link.springer.com/doi/10.1007/s42521-019-00007-w, https://arxiv.org/abs/2607.09230, https://docs.kalshi.com/margin/price-banding
+- statistic: Incremental R^2 and Newey-West t of own trade-flow imbalance in a regression of basis change on outside change plus own TFI (and snapshot OFI as a reported secondary).
+- null: Incremental R^2 < 0.05 or t < 3 (own flow does not move the basis: the perp is a price-taker).
+- procedure: Same-clock 1-minute grid from forward-recorded books; TFI from the public tape; regress per perp, per half, on- and off-session.
+- data: Kalshi perps books (forward) and public trades; Coinbase public data; Yahoo ES=F 1m by close time. · min n: 6000
+- pass: Incremental R^2 >= 0.05 with t >= 3 in each half on both perps (own book matters); otherwise imbalance tests should read the leader's book.
+- controls: No lag search; staleness filter; same grid for all series.
+- blocked on: Simultaneous >= 1 Hz books (see the lag tests).
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (22)
 

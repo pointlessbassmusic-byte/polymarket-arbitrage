@@ -61,7 +61,7 @@
       "real_fills": 0.0
     },
     "report_count": 6,
-    "guidance_count": 3
+    "guidance_count": 4
   },
   "Brier": {
     "name": "Brier",

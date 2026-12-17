@@ -1094,5 +1094,162 @@
   ],
   "added": "2026-12-16",
   "from": "discovery sweep 2026-12-16 (seasonfutures)"
+ },
+ "announcement_day_sml": {
+  "label": "Announcement-day security market line",
+  "group": "sweep",
+  "patterns": [
+   "\\bsecurity market line\\b",
+   "\\bsml\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (fomcpremium)"
+ },
+ "impact_uncertainty": {
+  "label": "Impact uncertainty before releases",
+  "group": "sweep",
+  "patterns": [
+   "\\bimpact uncertainty\\b",
+   "\\bheightened uncertainty\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (fomcpremium)"
+ },
+ "risk_on_pairs": {
+  "label": "Risk-on long-short pairs",
+  "group": "sweep",
+  "patterns": [
+   "\\brisk[- ]on pairs?\\b",
+   "\\brisk[- ]on basket\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (fomcpremium)"
+ },
+ "time_zone_split": {
+  "label": "Time-zone split of event windows",
+  "group": "sweep",
+  "patterns": [
+   "\\btime[- ]zone split\\b",
+   "\\bcloses? before the statement\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (fomcpremium)"
+ },
+ "currency_hedged_twin": {
+  "label": "Currency-hedged twin decomposition",
+  "group": "sweep",
+  "patterns": [
+   "\\bcurrency[- ]hedged\\b",
+   "\\bhedged twin\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (fomcpremium)"
+ },
+ "sampling_error_floor": {
+  "label": "Survey sampling-error floor",
+  "group": "sweep",
+  "patterns": [
+   "\\bsampling[- ]error floor\\b",
+   "\\bnoise floor\\b",
+   "\\bsampling (error|variability)\\b",
+   "\\blevel RSE\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (housing)"
+ },
+ "repeat_sales_index": {
+  "label": "Repeat-sales house price index",
+  "group": "sweep",
+  "patterns": [
+   "\\brepeat[- ]sales\\b",
+   "\\bcase[- ]shiller\\b",
+   "\\bfhfa\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (housing)"
+ },
+ "contract_to_closing_pipeline": {
+  "label": "Contract-to-closing pipeline",
+  "group": "sweep",
+  "patterns": [
+   "\\bpending (home )?sales\\b",
+   "\\bclosed[- ]sales\\b",
+   "\\bsettle within two months\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (housing)"
+ },
+ "smoothed_index_momentum": {
+  "label": "Smoothed-index momentum",
+  "group": "sweep",
+  "patterns": [
+   "\\bsmoothed,? (seasonally adjusted|index|zhvi)\\b",
+   "\\bzhvi\\b",
+   "\\bthree[- ]month moving average\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (housing)"
+ },
+ "list_price_lead": {
+  "label": "List-price lead over transaction prices",
+  "group": "sweep",
+  "patterns": [
+   "\\blist[- ]prices?\\b",
+   "\\blisting[- ]price\\b",
+   "\\basking rents?\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (housing)"
+ },
+ "first_print_vintage": {
+  "label": "First-print vintage settlement",
+  "group": "sweep",
+  "patterns": [
+   "\\bfirst[- ](print|published|publication)\\b",
+   "\\bvintages?\\b",
+   "\\balfred\\b",
+   "\\brestate(s|d|ment)?\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (housing)"
+ },
+ "order_flow_imbalance": {
+  "label": "Order flow imbalance (OFI)",
+  "group": "sweep",
+  "patterns": [
+   "\\border[- ]flow imbalance\\b",
+   "\\bofi\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (perpsmicro)"
+ },
+ "queue_imbalance": {
+  "label": "Queue / book imbalance",
+  "group": "sweep",
+  "patterns": [
+   "\\bqueue imbalance\\b",
+   "\\bbook imbalance\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (perpsmicro)"
+ },
+ "microprice": {
+  "label": "Microprice",
+  "group": "sweep",
+  "patterns": [
+   "\\bmicro-?price\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (perpsmicro)"
+ },
+ "clock_phase_flow": {
+  "label": "Clock-phase order flow",
+  "group": "sweep",
+  "patterns": [
+   "\\bquarter[- ]hour (opening|boundar(y|ies))\\b",
+   "\\bclock[- ]phase\\b"
+  ],
+  "added": "2026-12-17",
+  "from": "discovery sweep 2026-12-17 (perpsmicro)"
  }
 }
