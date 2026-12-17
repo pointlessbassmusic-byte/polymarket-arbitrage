@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15T23:32:55+00:00",
+ "as_of": "2026-12-16T23:32:49+00:00",
  "families": {
   "social-reddit": {
    "latest": "2026-11-16",
@@ -7,24 +7,24 @@
    "bytes": 4294345
   },
   "social-stocktwits": {
-   "latest": "2026-12-15",
-   "count": 17,
-   "bytes": 672926
+   "latest": "2026-12-16",
+   "count": 18,
+   "bytes": 711378
   },
   "social-crypto": {
-   "latest": "2026-12-15",
-   "count": 17,
-   "bytes": 127384
+   "latest": "2026-12-16",
+   "count": 18,
+   "bytes": 134874
   },
   "social-prices": {
-   "latest": "2026-12-15",
-   "count": 17,
-   "bytes": 375977
+   "latest": "2026-12-16",
+   "count": 18,
+   "bytes": 397985
   },
   "social-house-ptr": {
-   "latest": "2026-12-15",
-   "count": 17,
-   "bytes": 177334
+   "latest": "2026-12-16",
+   "count": 18,
+   "bytes": 188828
   },
   "social-derived": {
    "latest": "2026-12-14",
@@ -107,29 +107,29 @@
    "bytes": 435968
   },
   "deribit-book-BTC": {
-   "latest": "2026-12-15",
-   "count": 17,
-   "bytes": 563365
+   "latest": "2026-12-16",
+   "count": 18,
+   "bytes": 600798
   },
   "deribit-surface-BTC": {
-   "latest": "2026-12-15",
-   "count": 17,
-   "bytes": 10129
+   "latest": "2026-12-16",
+   "count": 18,
+   "bytes": 10701
   },
   "deribit-book-ETH": {
-   "latest": "2026-12-15",
-   "count": 17,
-   "bytes": 430694
+   "latest": "2026-12-16",
+   "count": 18,
+   "bytes": 456486
   },
   "deribit-surface-ETH": {
-   "latest": "2026-12-15",
-   "count": 17,
-   "bytes": 9750
+   "latest": "2026-12-16",
+   "count": 18,
+   "bytes": 10313
   },
   "polymarket-books": {
-   "latest": "2026-12-15",
-   "count": 16,
-   "bytes": 4339540
+   "latest": "2026-12-16",
+   "count": 17,
+   "bytes": 4625573
   },
   "spy-smile": {
    "latest": "2026-11-16",
@@ -162,9 +162,9 @@
    "bytes": 2483541
   },
   "stocktwits-derived": {
-   "latest": "2026-12-15",
-   "count": 1,
-   "bytes": 1695
+   "latest": "2026-12-16",
+   "count": 2,
+   "bytes": 3684
   }
  },
  "undated": {
@@ -3426,40 +3426,40 @@
   "hourly--VIX": "2026-12-13T12:38:12",
   "cboe-PUT-history": "2026-12-13T12:38:13",
   "cboe-BXM-history": "2026-12-13T12:38:14",
-  "cboe-VIX-history": "2026-12-15T23:30:14",
-  "cboe-VIX9D-history": "2026-12-15T23:30:15",
-  "cboe-VIX3M-history": "2026-12-15T23:30:16",
-  "cboe-VIX6M-history": "2026-12-15T23:30:16",
-  "cboe-VIX1D-history": "2026-12-15T23:30:17",
-  "cboe-VVIX-history": "2026-12-15T23:30:18",
-  "cboe-SKEW-history": "2026-12-15T23:30:19",
-  "cboe-GVZ-history": "2026-12-15T23:30:19",
-  "cboe-OVX-history": "2026-12-15T23:30:20",
-  "cboe-VXN-history": "2026-12-15T23:30:21",
-  "cboe-RVX-history": "2026-12-15T23:30:21",
-  "cboe-VXD-history": "2026-12-15T23:30:22",
-  "cboe-VXTLT-history": "2026-12-15T23:30:23",
-  "cboe-VXEEM-history": "2026-12-15T23:30:23",
-  "cboe-COR1M-history": "2026-12-15T23:30:24",
-  "cboe-DSPX-history": "2026-12-15T23:30:25",
-  "cboe-VXAPL-history": "2026-12-15T23:30:25",
-  "cboe-VXGOG-history": "2026-12-15T23:30:26",
-  "cboe-VXAZN-history": "2026-12-15T23:30:27",
-  "fred-DTB3": "2026-12-15T23:30:36",
-  "fred-DGS10": "2026-12-15T23:30:44",
-  "fred-DGS2": "2026-12-15T23:30:54",
-  "fred-DFF": "2026-12-15T23:31:03",
-  "deribit-dvol-BTC-history": "2026-12-15T23:31:06",
-  "deribit-dvol-ETH-history": "2026-12-15T23:31:10"
+  "cboe-VIX-history": "2026-12-16T23:30:10",
+  "cboe-VIX9D-history": "2026-12-16T23:30:10",
+  "cboe-VIX3M-history": "2026-12-16T23:30:11",
+  "cboe-VIX6M-history": "2026-12-16T23:30:12",
+  "cboe-VIX1D-history": "2026-12-16T23:30:12",
+  "cboe-VVIX-history": "2026-12-16T23:30:13",
+  "cboe-SKEW-history": "2026-12-16T23:30:14",
+  "cboe-GVZ-history": "2026-12-16T23:30:14",
+  "cboe-OVX-history": "2026-12-16T23:30:15",
+  "cboe-VXN-history": "2026-12-16T23:30:16",
+  "cboe-RVX-history": "2026-12-16T23:30:16",
+  "cboe-VXD-history": "2026-12-16T23:30:17",
+  "cboe-VXTLT-history": "2026-12-16T23:30:18",
+  "cboe-VXEEM-history": "2026-12-16T23:30:19",
+  "cboe-COR1M-history": "2026-12-16T23:30:19",
+  "cboe-DSPX-history": "2026-12-16T23:30:20",
+  "cboe-VXAPL-history": "2026-12-16T23:30:21",
+  "cboe-VXGOG-history": "2026-12-16T23:30:21",
+  "cboe-VXAZN-history": "2026-12-16T23:30:22",
+  "fred-DTB3": "2026-12-16T23:30:31",
+  "fred-DGS10": "2026-12-16T23:30:40",
+  "fred-DGS2": "2026-12-16T23:30:48",
+  "fred-DFF": "2026-12-16T23:30:59",
+  "deribit-dvol-BTC-history": "2026-12-16T23:31:01",
+  "deribit-dvol-ETH-history": "2026-12-16T23:31:05"
  },
  "last_runs": {
   "daily": {
-   "ts": "2026-12-15T23:32:55+00:00",
+   "ts": "2026-12-16T23:32:49+00:00",
    "steps": [
     {
      "step": "options-fetch",
      "rc": 0,
-     "seconds": 3.3,
+     "seconds": 2.8,
      "tail": [
       "  },",
       "  \"chain_source\": \"closed: Cboe's delayed-quote endpoint has answered this client 403 since 2026-11-19 and Cboe's terms prohibit automated extraction; not requested (MANDEL_CHAIN_SOURCES does not name cboe)\"",
@@ -3471,7 +3471,7 @@
     {
      "step": "options-fetch --smile",
      "rc": 0,
-     "seconds": 4.9,
+     "seconds": 3.5,
      "tail": [
       "  \"2026-11-13\": \"skipped\",",
       "  \"2026-11-16\": \"skipped\"",
@@ -3483,10 +3483,10 @@
     {
      "step": "options-fetch --history",
      "rc": 0,
-     "seconds": 56.7,
+     "seconds": 56.9,
      "tail": [
-      "  \"DVOL-BTC\": 2093,",
-      "  \"DVOL-ETH\": 2093",
+      "  \"DVOL-BTC\": 2094,",
+      "  \"DVOL-ETH\": 2094",
       "}"
      ],
      "http_failures": [],
@@ -3495,10 +3495,10 @@
     {
      "step": "social-fetch",
      "rc": 0,
-     "seconds": 30.0,
+     "seconds": 29.8,
      "tail": [
       "  ],",
-      "  \"wall_seconds\": 29.2",
+      "  \"wall_seconds\": 29.1",
       "}"
      ],
      "http_failures": [],
@@ -3507,9 +3507,9 @@
     {
      "step": "book-snapshot",
      "rc": 0,
-     "seconds": 74.4,
+     "seconds": 74.0,
      "tail": [
-      "  \"markets\": 298,",
+      "  \"markets\": 297,",
       "  \"api_calls\": 600",
       "}"
      ],
@@ -3517,7 +3517,7 @@
       {
        "host": "clob.polymarket.com",
        "status": 404,
-       "n": 4,
+       "n": 6,
        "also_ok": true
       }
      ],
