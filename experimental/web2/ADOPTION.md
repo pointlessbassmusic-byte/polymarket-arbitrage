@@ -200,3 +200,7 @@ Program 2, batch 9 (variations of Mandel's theories on new assets):
 | Precious-metals overnight: GLD + SLV, close to next open | GLD t +2.89, SLV t +3.26, both stronger since 2016; net of 2 bp, t +2.19 and +2.32; absent in TLT, USO, EFA | FORWARD (paper) as one rule |
 | IBIT overnight | t +2.02 on 681 days; second half t +0.76 | PARK |
 | Program 2 final list | FORWARD: XLY-XLP on FOMC days (candidate T-858 leg); GLD + SLV overnight. PARK: 3.4, 4.1, 5.3, 6.4, 8.1, 8.4, 8.5, 9.1, 10.4 | |
+
+Forward record for program 2's candidates (experimental/forward/p2_forward.py, frozen 2026-12-17, append-only, reads
+Mandel's archive read-only): metals_overnight (GLD + SLV close to next open, net of 2 bp; read at 250 sessions) and
+fomc_xly_xlp (XLY minus XLP on FOMC decision days; read at 16 decision days). Runs in the daily recorder task.
