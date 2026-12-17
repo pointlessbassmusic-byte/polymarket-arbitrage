@@ -35701,11 +35701,15 @@
     "pass": "Pooled difference < 0 with date-clustered bootstrap one-sided p < 0.05 AND at least 7 of 9 sector point estimates below SPY's",
     "controls": "Stale/backfilled rows dropped; ATM-vs-variance-swap skew bias stated (against the claim); one trial"
    },
-   "experiments": [],
+   "experiments": [
+    "b15_sector_vrp_below_spy"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-8482c4b3"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "vrpext",

@@ -373,3 +373,87 @@ def b15_putwrite_decay(archive):
 
 HARNESSES["b15_putwrite_decay"] = b15_putwrite_decay
 THEORY_MAP["T-843"] = "b15_putwrite_decay"
+
+
+# ---------------------------------------------------------------------------------------------------------- T-839 --
+#  * T-839  Sector SPDR VRP below SPY's, 2019-02..2026-10, DoltHub iv_current. Snapshots from batch6b_volh.snapshots
+#           (every symbol present on one quote date; stale snapshots and vendor IV glitches dropped). Entry dates are
+#           taken greedily so consecutive entries are at least 21 sessions apart (non-overlapping windows). Ratio per
+#           symbol = 1 - RV_fwd21 / IV^2, RV from adjusted-close log returns over sessions t+1..t+21 x 252/21.
+#           Statistic: per date, the equal-weight mean over the nine sectors of (sector ratio - SPY ratio); pooled mean
+#           over dates; date-clustered bootstrap (dates resampled, 20,000 draws). Pass: pooled difference < 0 with
+#           one-sided p < 0.05 AND at least 7 of 9 sector point estimates below SPY's. Holm per-sector p reported.
+
+def b15_sector_vrp_below_spy(archive):
+    """T-839: the nine original sector SPDRs carry a smaller VRP ratio than SPY on matched dates."""
+    from mandel.experiments import batch6b_volh as VH
+    need = ("dolt-volhistory", "daily-history-SPY") + tuple(f"daily-history-{s}" for s in VH.SECTORS)
+    missing = []
+    for b in need:
+        try:
+            archive.get(b)
+        except KeyError:
+            missing.append(b)
+    if missing:
+        return _out({"missing": missing}, 0, "inconclusive", f"not archived: {', '.join(missing)} (rule 9)")
+    syms = (VH.INDEX,) + tuple(VH.SECTORS)
+    snaps, info = VH.snapshots(list(archive.load("dolt-volhistory")), syms=syms)
+    snaps = {q: e for q, e in snaps.items() if not e["stale"]}
+    px = {}
+    for s in syms:
+        d, a = _closes(archive, f"daily-history-{s}", "adjclose")
+        px[s] = (d, {x: i for i, x in enumerate(d)}, a)
+    days = px[VH.INDEX][0]
+    pos = {d: i for i, d in enumerate(days)}
+    entries, last = [], -10 ** 9
+    for q in sorted(snaps):
+        i = pos.get(q)
+        if i is None or i - last < 21 or i + 21 >= len(days):
+            continue
+        entries.append(q); last = i
+    diffs, per = [], {s: [] for s in VH.SECTORS}
+    for q in entries:
+        e = snaps[q]; ratio = {}
+        ok = True
+        for k, s in enumerate(syms):
+            d, ix, a = px[s]
+            j = ix.get(q)
+            if j is None or j + 21 >= len(a):
+                ok = False; break
+            r = np.diff(np.log(a[j:j + 22]))
+            rv = float(np.sum(r ** 2) * 252 / 21)
+            ratio[s] = 1 - rv / float(e["iv"][k]) ** 2
+        if not ok:
+            continue
+        dd = [ratio[s] - ratio[VH.INDEX] for s in VH.SECTORS]
+        diffs.append(float(np.mean(dd)))
+        for s, x in zip(VH.SECTORS, dd):
+            per[s].append(x)
+    x = np.array(diffs); n = len(x)
+    if n < 80:
+        return _out({"n": n, "info": {k: v for k, v in info.items() if k != "iv_glitches"}}, n, "inconclusive", f"{n} windows < min_n 80")
+    rng = np.random.default_rng(0)
+    boot = x[rng.integers(0, n, (20000, n))].mean(axis=1)
+    p = float((np.sum(boot >= 0) + 1) / 20001)
+    sec = {}
+    for s in VH.SECTORS:
+        y = np.array(per[s]); b = y[rng.integers(0, n, (20000, n))].mean(axis=1)
+        sec[s] = {"mean": float(y.mean()), "p_below": float((np.sum(b >= 0) + 1) / 20001)}
+    order = sorted(VH.SECTORS, key=lambda s: sec[s]["p_below"])
+    for k, s in enumerate(order):                                  # Holm step-down, reported only
+        sec[s]["holm_p"] = float(min(1.0, max(sec[o]["p_below"] * (len(order) - m) for m, o in enumerate(order[:k + 1]))))
+    below = sum(1 for s in VH.SECTORS if sec[s]["mean"] < 0)
+    verdict = "supported" if x.mean() < 0 and p < 0.05 and below >= 7 else "not_supported"
+    stat = {"n": n, "pooled_mean_diff": float(x.mean()), "p_one_sided": p, "sectors_below_spy": below, "sectors": sec,
+            "first": entries[0], "last": entries[-1], "snapshot_info": {k: v for k, v in info.items() if k != "iv_glitches"},
+            "note": "ATM iv_current vs realised variance understates the variance-swap level (skew); bias runs against the claim for SPY, whose skew is steeper"}
+    reason = (f"{n} non-overlapping 21-session windows {entries[0]}..{entries[-1]}: pooled sector-minus-SPY VRP ratio "
+              f"{x.mean():+.3f} (one-sided p {p:.4f}); {below} of 9 sectors below SPY ("
+              + ", ".join(f"{s} {sec[s]['mean']:+.3f}" for s in VH.SECTORS) + ") — "
+              + ("pass" if verdict == "supported" else "fails: " + ", ".join(
+                  (["pooled not below 0 at p < 0.05"] if not (x.mean() < 0 and p < 0.05) else []) + ([f"only {below} of 9 below"] if below < 7 else []))))
+    return _out(stat, n, verdict, reason)
+
+
+HARNESSES["b15_sector_vrp_below_spy"] = b15_sector_vrp_below_spy
+THEORY_MAP["T-839"] = "b15_sector_vrp_below_spy"
