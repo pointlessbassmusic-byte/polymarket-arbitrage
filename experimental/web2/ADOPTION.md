@@ -204,3 +204,13 @@ Program 2, batch 9 (variations of Mandel's theories on new assets):
 Forward record for program 2's candidates (experimental/forward/p2_forward.py, frozen 2026-12-17, append-only, reads
 Mandel's archive read-only): metals_overnight (GLD + SLV close to next open, net of 2 bp; read at 250 sessions) and
 fomc_xly_xlp (XLY minus XLP on FOMC decision days; read at 16 decision days). Runs in the daily recorder task.
+
+Note from Mandel's sweep (2026-12-18), recorded as received:
+- Metals overnight (registered by Mandel as T-860) has a six-year hole: GLD close-to-next-open t 2.46 (2004-09), -0.19
+  (2010-15), 3.33 (2016-26); SLV the same shape. COMEX GC open/close is not GLD's overnight window (correlation 0.31).
+  Further overnight vehicles count in one family with T-348, T-549, T-761, T-860. The forward record here continues
+  unchanged; read it with that hole in mind.
+- T-858's fresh-asset test (T-862: IWM-SPY, HYG-IEF, FXA-FXY, CPER-GLD) failed (+9.4 bp, t 1.40; -6.0 bp after 2016):
+  T-858 is specific to its own pairs. This matches program 2's mapping (5.1, 5.2, 9.2-type fresh checks failed).
+- Kalshi ladders: no maker tail-selling structure until Mandel's pooled two-sided PIT width test decides direction.
+  Nothing here runs one (8.1/8.2 were taker NO buys, both rejected).
