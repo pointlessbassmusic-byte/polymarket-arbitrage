@@ -36734,11 +36734,15 @@
     "pass": "Event minus other > 0 with one-sided p < 0.05 over the full window AND positive in both halves AND at least 3 of 4 pairs positive.",
     "controls": "No substitutions after freezing. Placebo: CPI and payroll days. Each pair's SPY beta removed and reported. Counts as one trial in Guide's FOMC family, with T-858's BH discovery set disclosed. The FXA-FXY leg is reported with T-583's prior failure noted."
    },
-   "experiments": [],
+   "experiments": [
+    "b15_fomc_fresh_pairs"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-acdb0f0f"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fomcpremium",

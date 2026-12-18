@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `6c270a411da8c984`). 813 theories. supported 61, not_supported 336, inconclusive 57, untested 56, blocked 281, parked 22.
+Rendered from `registry.json` (hash `07959bbb381e0692`). 813 theories. supported 61, not_supported 337, inconclusive 57, untested 55, blocked 281, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -980,7 +980,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2e6440e4: supported — 1862 feature x class x horizon triples; 604 discovered (BH q < 0.05), 604 judged on unseen periods, 225 confirmed in their sign (+37% vs 5% by chance); intraday 89/246, daily 136/358; strongest: r_sess inverse (crypto 15m x1, IC -0.090 -> -0.070), r_sess inverse (crypto 5m x1, IC -0.051 -> -0.047), r_sess inverse (crypto 30m x1, IC -0.120 -> -0.090), r_sess inverse (crypto 60m x1, IC -0.157 -> -0.122), r_sess inverse (crypto 45m x1, IC -0.139 -> -0.103), vwap_dist inverse (crypto 5m x1, IC -0.046 -> -0.038) — at least one discovered relationship holds out of sample; a correlation is not a trade
 - note: pre-registered before any model was fitted or correlation computed; lockbox 2026-10-01 onward sealed. | Independent refutation 2026-10-20 (verdict stands; mandel.ml.ic_refute): (1) a joint sign-flip null that flips each confirmation period's IC for all 604 triples together, keeping their dependence, gives 30 confirmations on average (95th percentile 79, max 164 in 2000 draws) against 225 observed, p = 0.0005; (2) with the target started one bar (or day) later 142 of 225 confirmed triples still confirm and 218 keep their sign in discovery, so the result is not stale prints or bid-ask bounce, except the intraday cross-asset leads (VIX, QQQ, SPY, BTC), which all die at a one-bar gap; (3) the 225 triples are a handful of effects, all reversals: daily: own past price (inverse) 52 (36 survive the gap); intraday: return since the session open / VWAP (inverse) 45 (37 survive the gap); intraday: own past price (inverse) 36 (22 survive the gap); daily: other asset QQQ (inverse) 24 (18 survive the gap); daily: other asset SPY (inverse) 23 (11 survive the gap); daily: other asset GLD (inverse) 8 (6 survive the gap). A correlation is not a trade: T-577's models carried these inputs and lost the taker cost; a trading successor must be registered on its own (maker or longer-hold execution).
 
-## Not Supported (336)
+## Not Supported (337)
 
 ### T-02 · longshot-bias
 
@@ -6215,6 +6215,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-59b0ff44: not_supported — 442 monthly cycles 1990-01-19..2026-11-20, model-priced: CAGR/maxDD constant 1.10%/4.8% = 0.231, scaled 0.91%/4.8% = 0.188 (x0.81, bar x1.2, p 0.901); worst year constant 2008 -3.46%, scaled 2008 -2.91%; scale-down-only 0.180 (reported); -20% gap costs up to 3.0% scaled vs 2.0% constant — fails: ratio bar
 - note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-862 · fomc-riskon-fresh-pairs-basket
+
+**Claim.** Over 2007-04..2026-11, an equal-weight basket of four high-minus-low beta pairs never examined on FOMC days (IWM-SPY, HYG-IEF, FXA-FXY, CPER-GLD, each joining when both legs trade) earns more close-to-close on scheduled FOMC decision days than on other sessions.
+
+- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): Risk-on pairs on a frozen fresh list (IWM-SPY, HYG-IEF, FXA-FXY, copper-gold), https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf, https://ideas.repec.org/a/oup/revfin/v24y2020i2p263-304..html, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf
+- statistic: Mean basket log return on decision days minus mean on other sessions, Welch t. Per-pair results and a studentized block bootstrap (block 10) are reported.
+- null: Event minus other <= 0.
+- procedure: The pair list is frozen before any return is read. Each day the basket return is the mean of the daily log-return differences (close t-1 to close t) of the pairs that have both legs. The cost line is 2 bp a side per ETF leg, reported beside the existence test. Halves split at 2016-12-31.
+- data: Yahoo adjusted daily closes for IWM, SPY, HYG, IEF, FXA, FXY, CPER, GLD; fomc-meetings (scheduled only). · min n: 150
+- pass: Event minus other > 0 with one-sided p < 0.05 over the full window AND positive in both halves AND at least 3 of 4 pairs positive.
+- controls: No substitutions after freezing. Placebo: CPI and payroll days. Each pair's SPY beta removed and reported. Counts as one trial in Guide's FOMC family, with T-858's BH discovery set disclosed. The FXA-FXY leg is reported with T-583's prior failure noted.
+- harness: b15_fomc_fresh_pairs
+- result X-acdb0f0f: not_supported — 156 scheduled decision days 2007-04-02..2026-11-30: basket event minus other +9.4 bp, t +1.40, one-sided p 0.0804; halves +24.7 / -6.0 bp; pairs IWM-SPY +4.8 bp (t +0.77, beta-removed t +0.37), HYG-IEF +15.9 bp (t +2.30, beta-removed t +1.01), FXA-FXY +16.8 bp (t +2.13, beta-removed t +0.89), CPER-GLD -13.5 bp (t -0.63, beta-removed t -0.71); placebo CPI/payroll t +1.65 — fails: not > 0 at p < 0.05, a half not positive
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ## Inconclusive (57)
 
 ### T-01 · market-prices-beat-the-coin
@@ -7103,7 +7118,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-69cc44c3: inconclusive — RVX^2 minus 21-session realised IWM variance (sessions t+1..t+21, adjclose log returns), every entry day 2010-01-04..2026-09-14 (4194 entries, 357 treated), 17 years: treated mean g +205.2 vs untreated +112.7 vol-pt^2 (all days +120.5, the T-65 baseline); mean d_y +90.4 (bootstrap-t 95% CI [-6.3, +289.3]), 11 of 17 years positive, one-sided p 0.0375 (MC +/-0.0037) (p_less 0.9630 (MC +/-0.0037)); halves +35.8 / +138.9; opex-matched +138.2 (9 of 17 years positive; leave-one-year-out +2.3 (without 2020) to +165.5 (without 2016); the criterion is the registered point mean > 0); 42-day block alternative p 0.0494 (MC +/-0.0013) on the pre-run pooled reading (decisive), year-weighted reading (mean = mean d_y +90.4, reported only) p 0.0516 (MC +/-0.0016), decided >= 0.05; leave-one-year-out mean d_y +37.7 (without 2020) to +116.7 (without 2016); 2016 d -330.3, 2020 d +933.9. Recon dates = FTSE Russell's published calendar (identical to the fourth Friday in 2010-2026: True); RVX closes at 16:15 ET, 15 minutes after IWM, a small look-ahead only if read as a tradable entry IV; a statistic, not a trade (no costs); 5 IWM sessions without an RVX print are not entries — implemented criteria pass; not implemented: one-sided 95% lower bound of mean d_y > 0 (studentized bootstrap over 17 years: mean +90.4 vol-pt^2, bootstrap-t one-sided lower bound +7.2, p 0.0375 (MC +/-0.0037)) with the circular 42-day block bootstrap of the daily treated-minus-untreated contrast agreeing (pooled difference +92.6 vol-pt^2, p 0.0494 (MC +/-0.0013); rule 11: both must pass) (undecided: the rule-11/12 readings disagree or a Monte-Carlo band of p still straddles 0.05 at the escalation cap, so the criterion is computed but not decided)
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (56)
+## Untested (55)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -7728,19 +7743,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Slope 95% CI lower bound > 1.0 on >= 40 settled events, AND maker-leg mean net return > DTB3 with t >= 1.65 clustered by event.
 - controls: Series list frozen before reading prices; outcomes clustered by event; report 30-90 and > 90 day buckets; compare with Le's 2025 slope as the pre-period.
 - note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-862 · fomc-riskon-fresh-pairs-basket
-
-**Claim.** Over 2007-04..2026-11, an equal-weight basket of four high-minus-low beta pairs never examined on FOMC days (IWM-SPY, HYG-IEF, FXA-FXY, CPER-GLD, each joining when both legs trade) earns more close-to-close on scheduled FOMC decision days than on other sessions.
-
-- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): Risk-on pairs on a frozen fresh list (IWM-SPY, HYG-IEF, FXA-FXY, copper-gold), https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf, https://ideas.repec.org/a/oup/revfin/v24y2020i2p263-304..html, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf
-- statistic: Mean basket log return on decision days minus mean on other sessions, Welch t. Per-pair results and a studentized block bootstrap (block 10) are reported.
-- null: Event minus other <= 0.
-- procedure: The pair list is frozen before any return is read. Each day the basket return is the mean of the daily log-return differences (close t-1 to close t) of the pairs that have both legs. The cost line is 2 bp a side per ETF leg, reported beside the existence test. Halves split at 2016-12-31.
-- data: Yahoo adjusted daily closes for IWM, SPY, HYG, IEF, FXA, FXY, CPER, GLD; fomc-meetings (scheduled only). · min n: 150
-- pass: Event minus other > 0 with one-sided p < 0.05 over the full window AND positive in both halves AND at least 3 of 4 pairs positive.
-- controls: No substitutions after freezing. Placebo: CPI and payroll days. Each pair's SPY beta removed and reported. Counts as one trial in Guide's FOMC family, with T-858's BH discovery set disclosed. The FXA-FXY leg is reported with T-583's prior failure noted.
-- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-863 · efa-hefa-fomc-currency-equity-split
 

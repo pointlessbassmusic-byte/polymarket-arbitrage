@@ -457,3 +457,105 @@ def b15_sector_vrp_below_spy(archive):
 
 HARNESSES["b15_sector_vrp_below_spy"] = b15_sector_vrp_below_spy
 THEORY_MAP["T-839"] = "b15_sector_vrp_below_spy"
+
+
+# ---------------------------------------------------------------------------------------------------------- T-862 --
+#  * T-862  Fresh risk-on pairs on FOMC decision days, 2007-04..2026-11: IWM-SPY, HYG-IEF, FXA-FXY, CPER-GLD (frozen
+#           before reading returns), each joining when both legs trade. Daily basket = mean of the available pairs'
+#           close-to-close adjusted log differences. Statistic: mean on scheduled decision days minus mean on other
+#           sessions, Welch t (normal tail). Pass: event minus other > 0 with one-sided p < 0.05, positive in both halves
+#           (split 2016-12-31), and at least 3 of 4 pairs positive; min_n 150 decision days. Reported: per pair, a
+#           studentized circular block bootstrap (block 10), SPY-beta-removed pairs, a cost line of 2 bp a side per ETF
+#           leg (8 bp a pair-day round trip), CPI and payroll days as a placebo.
+
+PAIRS_862 = (("IWM", "SPY"), ("HYG", "IEF"), ("FXA", "FXY"), ("CPER", "GLD"))
+WINDOW_862 = ("2007-04-01", "2026-11-30")
+
+
+def _welch(x: np.ndarray, y: np.ndarray) -> tuple[float, float, float]:
+    from math import erf, sqrt
+    d = float(x.mean() - y.mean())
+    se = math.sqrt(x.var(ddof=1) / len(x) + y.var(ddof=1) / len(y))
+    t = d / se if se > 0 else float("nan")
+    p = 0.5 * (1 - erf(t / sqrt(2))) if np.isfinite(t) else float("nan")
+    return d, t, p
+
+
+def _logret(archive, sym: str) -> dict:
+    d, a = _closes(archive, f"daily-history-{sym}", "adjclose")
+    return {d[i]: float(np.log(a[i] / a[i - 1])) for i in range(1, len(d))}
+
+
+def _event_days(archive, bundle: str, field: str = "decision_day", scheduled_only: bool = True) -> set:
+    out = set()
+    for r in archive.load(bundle):
+        v = r.get("value") or {}
+        if scheduled_only and v.get("scheduled") is False:
+            continue
+        if v.get("future"):
+            continue
+        day = v.get(field) or v.get("day")
+        if day:
+            out.add(str(day)[:10])
+    return out
+
+
+def b15_fomc_fresh_pairs(archive):
+    """T-862: a frozen basket of four untested high-minus-low beta pairs earns more on FOMC decision days."""
+    need = ["fomc-meetings"] + sorted({f"daily-history-{s}" for p in PAIRS_862 for s in p})
+    missing = []
+    for b in need:
+        try:
+            archive.get(b)
+        except KeyError:
+            missing.append(b)
+    if missing:
+        return _out({"missing": missing}, 0, "inconclusive", f"not archived: {', '.join(missing)} (rule 9)")
+    lr = {s: _logret(archive, s) for p in PAIRS_862 for s in p}
+    lo, hi = WINDOW_862
+    days = sorted(d for d in lr["SPY"] if lo <= d <= hi)
+    fomc = _event_days(archive, "fomc-meetings")
+    pair = {f"{a}-{b}": {d: lr[a][d] - lr[b][d] for d in days if d in lr[a] and d in lr[b]} for a, b in PAIRS_862}
+    basket = {d: float(np.mean([pair[k][d] for k in pair if d in pair[k]])) for d in days if any(d in pair[k] for k in pair)}
+    bd = sorted(basket)
+    x = np.array([basket[d] for d in bd]); ev = np.array([d in fomc for d in bd])
+    n = int(ev.sum())
+    if n < 150:
+        return _out({"n": n}, n, "inconclusive", f"{n} decision days < min_n 150")
+    diff, t, p = _welch(x[ev], x[~ev])
+    halves = {}
+    for lab, m in (("2007-2016", np.array([d <= "2016-12-31" for d in bd])), ("2017-2026", np.array([d > "2016-12-31" for d in bd]))):
+        halves[lab] = _welch(x[ev & m], x[~ev & m])[:2]
+    spy = np.array([lr["SPY"].get(d, np.nan) for d in bd])
+    per = {}
+    for k, s in pair.items():
+        ks = sorted(s); y = np.array([s[d] for d in ks]); e = np.array([d in fomc for d in ks])
+        sp = np.array([lr["SPY"][d] for d in ks]); b = np.polyfit(sp, y, 1)[0]; res = y - b * sp
+        per[k] = {"diff": _welch(y[e], y[~e])[0], "t": _welch(y[e], y[~e])[1], "n_event": int(e.sum()), "first": ks[0],
+                  "beta_spy": float(b), "diff_beta_removed": _welch(res[e], res[~e])[0], "t_beta_removed": _welch(res[e], res[~e])[1]}
+    pos = sum(1 for v in per.values() if v["diff"] > 0)
+    placebo_days = set()
+    for bname in ("macro-release-cpi", "macro-release-employment-situation"):
+        try:
+            placebo_days |= _event_days(archive, bname, field="day", scheduled_only=False)
+        except KeyError:
+            pass
+    pl = np.array([d in placebo_days and d not in fomc for d in bd])
+    placebo = _welch(x[pl], x[~ev & ~pl])[:2] if pl.sum() > 10 else (None, None)
+    ok = diff > 0 and p < 0.05 and all(h[0] > 0 for h in halves.values()) and pos >= 3
+    verdict = "supported" if ok else "not_supported"
+    stat = {"n_event": n, "n_other": int((~ev).sum()), "diff": diff, "t": t, "p_one_sided": p, "halves": halves, "pairs": per,
+            "pairs_positive": pos, "cost_line_net_event_mean": float(x[ev].mean() - 0.0008), "placebo_cpi_payroll": placebo,
+            "note": "FXA-FXY reported with T-583's prior failure; one trial in Guide's FOMC family (T-858's discovery set disclosed)"}
+    reason = (f"{n} scheduled decision days {bd[0]}..{bd[-1]}: basket event minus other {diff*1e4:+.1f} bp, t {t:+.2f}, one-sided p {p:.4f}; "
+              f"halves {halves['2007-2016'][0]*1e4:+.1f} / {halves['2017-2026'][0]*1e4:+.1f} bp; pairs "
+              + ", ".join(f"{k} {v['diff']*1e4:+.1f} bp (t {v['t']:+.2f}, beta-removed t {v['t_beta_removed']:+.2f})" for k, v in per.items())
+              + (f"; placebo CPI/payroll t {placebo[1]:+.2f}" if placebo[1] is not None else "; no placebo days archived"))
+    reason += " — " + ("pass" if ok else "fails: " + ", ".join(
+        (["not > 0 at p < 0.05"] if not (diff > 0 and p < 0.05) else []) + (["a half not positive"] if not all(h[0] > 0 for h in halves.values()) else [])
+        + ([f"only {pos} of 4 pairs positive"] if pos < 3 else [])))
+    return _out(stat, n, verdict, reason)
+
+
+HARNESSES["b15_fomc_fresh_pairs"] = b15_fomc_fresh_pairs
+THEORY_MAP["T-862"] = "b15_fomc_fresh_pairs"

@@ -4633,10 +4633,10 @@
    "name": "daily-history-CPER",
    "kind": "data",
    "path": "mandel/archive/data/daily-history-CPER.jsonl.gz",
-   "created_at": "2026-10-15T22:57:17.802863+00:00",
-   "rows": 3749,
-   "bytes": 109562,
-   "sha256": "47c71d0aa7686d3e1e0ee2872414fd88d2a8d431e309e9f896c0c71e51034acf",
+   "created_at": "2026-12-18T03:24:16.061772+00:00",
+   "rows": 3793,
+   "bytes": 111022,
+   "sha256": "dab831d4b569316444cbfae592740dcf514bba0573836c58474fd9067732f864",
    "tags": [
     "daily",
     "history",
@@ -4651,7 +4651,7 @@
    "name": "daily-events-CPER",
    "kind": "data",
    "path": "mandel/archive/data/daily-events-CPER.jsonl.gz",
-   "created_at": "2026-10-15T22:57:17.812537+00:00",
+   "created_at": "2026-12-18T03:24:16.363715+00:00",
    "rows": 0,
    "bytes": 60,
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -5621,10 +5621,10 @@
    "name": "daily-history-HYG",
    "kind": "data",
    "path": "mandel/archive/data/daily-history-HYG.jsonl.gz",
-   "created_at": "2026-10-15T22:58:09.961294+00:00",
-   "rows": 4910,
-   "bytes": 187447,
-   "sha256": "37808f7b1b8a58ee213139b02e4784e4304df068a08a6b6c14cb8196f242ba8a",
+   "created_at": "2026-12-18T03:24:10.420090+00:00",
+   "rows": 4954,
+   "bytes": 189193,
+   "sha256": "3c8e78e0e526e1a05e9f80a5df5b9830dfb04dc67cb207b3500348c80c4fad79",
    "tags": [
     "daily",
     "history",
@@ -5639,10 +5639,10 @@
    "name": "daily-events-HYG",
    "kind": "data",
    "path": "mandel/archive/data/daily-events-HYG.jsonl.gz",
-   "created_at": "2026-10-15T22:58:09.974633+00:00",
-   "rows": 233,
-   "bytes": 4238,
-   "sha256": "3ff983c7f138ad245caf536e3782efcc991f7416644af912c235a8ce38e71ede",
+   "created_at": "2026-12-18T03:24:10.643571+00:00",
+   "rows": 235,
+   "bytes": 4271,
+   "sha256": "5c6a582fe81dc59d6a3368c0135d204422c202c71a011c54e3aa6e2b6725a01b",
    "tags": [
     "daily",
     "dividends",
@@ -72368,6 +72368,82 @@
    "parked_reason": "",
    "in_git": true,
    "schema": "value = {source, ticker, day, mentions, unique_authors, mean_score, bullish, bearish}"
+  },
+  "daily-history-FXA": {
+   "name": "daily-history-FXA",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-FXA.jsonl.gz",
+   "created_at": "2026-12-18T03:24:12.174575+00:00",
+   "rows": 5152,
+   "bytes": 193812,
+   "sha256": "d25a24612ce97a444864b439c73efbeeba65879c84c454b3e0b48fb8f5e15496",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/FXA?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-FXA; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1151328600, \"instrumentType\": \"ETF\", \"longName\": \"Invesco CurrencyShares Australian Dollar Trust\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-FXA": {
+   "name": "daily-events-FXA",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-FXA.jsonl.gz",
+   "created_at": "2026-12-18T03:24:12.267385+00:00",
+   "rows": 210,
+   "bytes": 3828,
+   "sha256": "8014a55ee41a12d42c5bffcac5b75e6f80ba8524b7e584af09d04a9c409b5780",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/FXA?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-FXA); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1151328600, \"instrumentType\": \"ETF\", \"longName\": \"Invesco CurrencyShares Australian Dollar Trust\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-FXY": {
+   "name": "daily-history-FXY",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-FXY.jsonl.gz",
+   "created_at": "2026-12-18T03:24:14.094125+00:00",
+   "rows": 4993,
+   "bytes": 160475,
+   "sha256": "2c22321ed1b9247728dea82d694144cd85474455a50d3b82391cac84738b8d11",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/FXY?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-FXY; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1171377000, \"instrumentType\": \"ETF\", \"longName\": \"Invesco CurrencyShares Japanese Yen Trust\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-FXY": {
+   "name": "daily-events-FXY",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-FXY.jsonl.gz",
+   "created_at": "2026-12-18T03:24:14.186624+00:00",
+   "rows": 0,
+   "bytes": 59,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/FXY?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-FXY); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1171377000, \"instrumentType\": \"ETF\", \"longName\": \"Invesco CurrencyShares Japanese Yen Trust\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
   }
  }
 }

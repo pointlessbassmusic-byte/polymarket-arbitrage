@@ -1010,6 +1010,7 @@ BATCH_HARNESSES = {h: fn for m in BATCH_MODULES for h, fn in m.HARNESSES.items()
 BATCH_THEORY = {h: tid for m in BATCH_MODULES for tid, h in m.THEORY_MAP.items()}
 BATCH_BUNDLES = {
     "b15_sector_vrp_below_spy": ["daily-history-SPY", "daily-history-XLB", "daily-history-XLE", "daily-history-XLF", "daily-history-XLI", "daily-history-XLK", "daily-history-XLP", "daily-history-XLU", "daily-history-XLV", "daily-history-XLY", "dolt-volhistory"],
+    "b15_fomc_fresh_pairs": ["daily-history-CPER", "daily-history-FXA", "daily-history-FXY", "daily-history-GLD", "daily-history-HYG", "daily-history-IEF", "daily-history-IWM", "daily-history-SPY", "fomc-meetings", "macro-release-cpi", "macro-release-employment-situation"],
     "b15_putwrite_decay": ["cboe-BXM-history", "cboe-CNDR-history", "cboe-PUT-history", "cboe-WPUT-history", "daily-history--GSPC", "fred-DTB3"],
     "b15_vix_scaled_sizing": ["cboe-VIX-history", "daily-history--GSPC", "fred-DTB3"],
     "b15_vrp_eem_vxeem": ["cboe-VXEEM-history", "daily-history-EEM"],
