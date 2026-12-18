@@ -1251,5 +1251,185 @@
   ],
   "added": "2026-12-17",
   "from": "discovery sweep 2026-12-17 (perpsmicro)"
+ },
+ "asian_session_demand": {
+  "label": "Asian-session demand",
+  "group": "sweep",
+  "patterns": [
+   "\\basian[- ]session\\b",
+   "\\bshanghai gold exchange\\b",
+   "\\beastern (physical )?(buyers|demand|hours)\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (metalsnight)"
+ },
+ "benchmark_fix_window": {
+  "label": "Precious-metals benchmark fix",
+  "group": "sweep",
+  "patterns": [
+   "\\blondon (pm |am )?fix(es|ing)?\\b",
+   "\\blbma (gold |silver )?price\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (metalsnight)"
+ },
+ "session_decomposition": {
+  "label": "Session decomposition of returns",
+  "group": "sweep",
+  "patterns": [
+   "\\bhat[- ]shaped?\\b",
+   "\\bsession split\\b",
+   "\\b(asia|london|tokyo)[- ](window|hours)\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (metalsnight)"
+ },
+ "venue_closure_experiment": {
+  "label": "Venue-closure natural experiment",
+  "group": "sweep",
+  "patterns": [
+   "\\bnatural experiment\\b",
+   "\\bgolden week\\b",
+   "\\blunar new year\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (metalsnight)"
+ },
+ "wrapper_dispersion": {
+  "label": "Same-underlying wrapper dispersion",
+  "group": "sweep",
+  "patterns": [
+   "\\bwrapper (effect|flow|gap)s?\\b",
+   "\\bsame[- ]metal trusts?\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (metalsnight)"
+ },
+ "local_physical_premium": {
+  "label": "Local physical premium",
+  "group": "sweep",
+  "patterns": [
+   "\\bshanghai premium\\b",
+   "\\blocal premium\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (metalsnight)"
+ },
+ "advisory_committee_vote": {
+  "label": "FDA advisory committee vote",
+  "group": "sweep",
+  "patterns": [
+   "\\badvisory committees?\\b",
+   "\\badcom\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (fdaevents)"
+ },
+ "phase_transition_base_rate": {
+  "label": "Clinical phase-transition base rates",
+  "group": "sweep",
+  "patterns": [
+   "\\bphase[- ]transition (success )?rates?\\b",
+   "\\blikelihood of approval\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (fdaevents)"
+ },
+ "review_clock": {
+  "label": "Regulatory review clock",
+  "group": "sweep",
+  "patterns": [
+   "\\bgoal[- ]dates?\\b",
+   "\\breview clock\\b",
+   "\\bmajor amendment\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (fdaevents)"
+ },
+ "two_point_mixture": {
+  "label": "Two-point event mixture from options",
+  "group": "sweep",
+  "patterns": [
+   "\\btwo[- ]point mixture\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (fdaevents)"
+ },
+ "endpoint_wording": {
+  "label": "Trial endpoint settlement wording",
+  "group": "sweep",
+  "patterns": [
+   "\\bprimary endpoints?\\b",
+   "\\bco-primary\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (fdaevents)"
+ },
+ "zero_beta_event_risk": {
+  "label": "Zero-beta event risk",
+  "group": "sweep",
+  "patterns": [
+   "\\bzero[- ]beta\\b",
+   "\\b(approval|event|fda hedge) risk is (largely |mostly )?idiosyncratic\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (fdaevents)"
+ },
+ "pit_histogram": {
+  "label": "PIT histogram / probit PIT",
+  "group": "sweep",
+  "patterns": [
+   "\\bpit histograms?\\b",
+   "\\bprobit[- ]pit\\b",
+   "\\brandomi[sz]ed pit\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (ladderwidth)"
+ },
+ "tail_selling_maker": {
+  "label": "Maker tail selling",
+  "group": "sweep",
+  "patterns": [
+   "\\btail[- ]selling\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (ladderwidth)"
+ },
+ "trailing_error_floor": {
+  "label": "Trailing-error width floor",
+  "group": "sweep",
+  "patterns": [
+   "\\btrailing[- ]rmse floor\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (ladderwidth)"
+ },
+ "horizon_overconfidence": {
+  "label": "Horizon-dependent overconfidence",
+  "group": "sweep",
+  "patterns": [
+   "\\bhorizon[- ]dependent\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (ladderwidth)"
+ },
+ "neglected_tail_risk": {
+  "label": "Neglected tail risk / thin-tailed densities",
+  "group": "sweep",
+  "patterns": [
+   "\\bneglected (tail )?risks?\\b",
+   "\\bnegative excess kurtosis\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (ladderwidth)"
+ },
+ "depth_moderated_bias": {
+  "label": "Depth-moderated bias sign",
+  "group": "sweep",
+  "patterns": [
+   "\\bdepth[- ]moderated\\b"
+  ],
+  "added": "2026-12-18",
+  "from": "discovery sweep 2026-12-18 (ladderwidth)"
  }
 }

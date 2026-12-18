@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `07959bbb381e0692`). 813 theories. supported 61, not_supported 337, inconclusive 57, untested 55, blocked 281, parked 22.
+Rendered from `registry.json` (hash `efa5bed57fd37088`). 829 theories. supported 61, not_supported 337, inconclusive 57, untested 66, blocked 286, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7118,7 +7118,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-69cc44c3: inconclusive — RVX^2 minus 21-session realised IWM variance (sessions t+1..t+21, adjclose log returns), every entry day 2010-01-04..2026-09-14 (4194 entries, 357 treated), 17 years: treated mean g +205.2 vs untreated +112.7 vol-pt^2 (all days +120.5, the T-65 baseline); mean d_y +90.4 (bootstrap-t 95% CI [-6.3, +289.3]), 11 of 17 years positive, one-sided p 0.0375 (MC +/-0.0037) (p_less 0.9630 (MC +/-0.0037)); halves +35.8 / +138.9; opex-matched +138.2 (9 of 17 years positive; leave-one-year-out +2.3 (without 2020) to +165.5 (without 2016); the criterion is the registered point mean > 0); 42-day block alternative p 0.0494 (MC +/-0.0013) on the pre-run pooled reading (decisive), year-weighted reading (mean = mean d_y +90.4, reported only) p 0.0516 (MC +/-0.0016), decided >= 0.05; leave-one-year-out mean d_y +37.7 (without 2020) to +116.7 (without 2016); 2016 d -330.3, 2020 d +933.9. Recon dates = FTSE Russell's published calendar (identical to the fourth Friday in 2010-2026: True); RVX closes at 16:15 ET, 15 minutes after IWM, a small look-ahead only if read as a tradable entry IV; a statistic, not a trade (no costs); 5 IWM sessions without an RVX print are not entries — implemented criteria pass; not implemented: one-sided 95% lower bound of mean d_y > 0 (studentized bootstrap over 17 years: mean +90.4 vol-pt^2, bootstrap-t one-sided lower bound +7.2, p 0.0375 (MC +/-0.0037)) with the circular 42-day block bootstrap of the daily treated-minus-untreated contrast agreeing (pooled difference +92.6 vol-pt^2, p 0.0494 (MC +/-0.0013); rule 11: both must pass) (undecided: the rule-11/12 readings disagree or a Monte-Carlo band of p still straddles 0.05 at the escalation cap, so the criterion is computed but not decided)
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (55)
+## Untested (66)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -7835,7 +7835,150 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Window, hold and boundary set fixed before reading; side convention checked on a known day; Kim-Hansen's own reversal controls (prior 15 min return) included.
 - note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (281)
+### T-881 · fda-decision-contract-calibration-vs-cder-strata
+
+**Claim.** On settled Kalshi single-drug FDA decision contracts, the two-sided mid at T-3 days scores a lower Brier than the CDER first-cycle approval rate for the application's stratum, and the stratum rate adds nothing to the mid in a logistic regression.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (fdaevents): Pooled calibration of FDA decision contracts against CDER first-cycle rates, https://www.fda.gov/media/194858/download, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://gamma-api.polymarket.com/events?tag_slug=fda&closed=true, https://www.cphi-online.com/46/resourcefile/11/36/30/2021%20Clinical%20Development%20Success%20Rates%202011-2020%20v17.pdf
+- statistic: Drug-clustered Brier difference (mid minus stratum rate); coefficient on logit(stratum rate) with logit(mid) as control; calibration table by mid bin.
+- null: Mid Brier >= stratum Brier, or stratum coefficient t >= 1.65 (the base rate carries information the price lacks).
+- procedure: Universe frozen at registration: every settled Kalshi FDA decision market from 2026 on (one per drug-decision). Mid = midpoint of the T-3 daily candle's closing yes_bid and yes_ask, both present, spread <= 10c. Stratum rate = CDER first-cycle approval rate (1 - CR rate) for the latest cohort before the decision, by NME/new BLA vs other and NDA vs BLA; where an advisory committee voted on the application, the stratum is the Daval one-year rate (85% after a positive vote, 12% after a negative vote). Outcome per the contract's own rule. International Polymarket markets scored the same way in a separate read-only table. No trade.
+- data: Kalshi markets, historical markets and candlesticks (keyless); CDER first-cycle CR analysis FY2008-2024; Daval et al. 2023; Drugs@FDA and openFDA CRL API; Polymarket Gamma/CLOB read-only for the sensitivity table. · min n: 40
+- pass: Report only. The base-rate overlay is built only if the stratum coefficient is positive with t >= 1.65 on >= 40 Kalshi drug-decisions; otherwise it is dropped and the result logged.
+- controls: Two-sided books only; exclude decisions public before T-3; stratum rates frozen from documents dated before each decision; drug-level clustering; Polymarket rows never pooled with Kalshi in the primary statistic.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-885 · kalshi-ladder-pooled-probit-pit-dispersion
+
+**Claim.** Pooled over settled Kalshi range and threshold ladders on one published number (macro releases, housing, weekly financial closes, TSA, daily S&P close; hourly index ladders excluded), the clipped randomized probit-PIT under the T-24h book CDF has a family-equal-weighted mean z^2 different from 1. Above 1.15 = too narrow, below 0.87 = too wide. Two-sided descriptive verdict, no trade.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (ladderwidth): One pooled probit-PIT dispersion test across every Kalshi ladder family, https://www.frbsf.org/wp-content/uploads/wp05-26bk.pdf, https://www.karlwhelan.com/Papers/Kalshi.pdf, https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1446.pdf, https://libertystreeteconomics.newyorkfed.org/2024/09/are-professional-forecasters-overconfident/
+- statistic: D = family-equal-weighted mean of z^2, z = Phi^-1(clip(u, 0.005, 0.995)), u = randomized PIT. Family log D combined by DerSimonian-Laird. Secondaries: outer-tail share (u<0.05 or >0.95, nominal 0.10) and centre share (0.25-0.75, nominal 0.50); Czado nonrandomized PIT histogram.
+- null: D = 1.
+- procedure: Step 0, before any outcome is read: census the series (one /series read each, no retry on 429), register the list, family groups and fee_type. For each settled event take the hourly candle whose end_period_ts is at or before the scheduled release/settlement time minus 24 h (daily ladders: minus 2 h). Build bid-CDF and ask-CDF per bucket; difference thresholds into buckets; u clipped to [0.005, 0.995]; each bucket's mass floored at half a tick (0.005) before renormalising, so a settled bucket with zero bid mass cannot give z = -inf. Drop an event if more than 20% of mass is unquoted, and count the drops. Fixed seed. Weather KXHIGH* run as a calibrated control.
+- data: Kalshi public /series, /markets?status=settled, /historical/markets, candlesticks (keyless). Settled value from Kalshi result fields, spot-checked against BLS/Census/DOL/TSA/index closes. · min n: 400
+- pass: Narrow verdict: D >= 1.15 with week-clustered bootstrap 95% lower bound > 1.0 under BOTH bid- and ask-CDF, point estimate > 1 in >= 3 of 5 non-control families, weather control interval containing 1. Wide verdict: D <= 0.87 with upper bound < 1.0 under both. Otherwise inconclusive. Holm family with T-832, T-813, T-807, T-870, T-784.
+- controls: Family-equal weights; week clustering; bid and ask CDFs must agree; weather control; split by year and pre/post Goel; hourly index ladders excluded (Result 22, T-746); no family may contribute more than 40% of events.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-886 · ladder-sd-below-publisher-se-floor-pooled
+
+**Claim.** On Kalshi ladders settling on a sample-survey first print (PAYROLLS, KXU3, KXNHSALES, KXHOUSINGSTART), events whose T-24h book sd is below the agency's published sampling SE for the settled quantity (monthly change for payrolls and U3, level for Census series), taken from the prior release, have mean clipped z^2 above that of unflagged events. Non-sample controls (KXJOBLESSCLAIMS, KXBUILDPERMS) carry no SE and serve as the placebo.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (ladderwidth): Publisher sampling SE as a logical width floor, pooled across BLS and Census ladders, https://www.bls.gov/news.release/empsit.tn.htm, https://www.bls.gov/cpi/tables/variance-estimates, https://www.frbsf.org/wp-content/uploads/wp05-26bk.pdf, https://api.elections.kalshi.com/trade-api/v2/series/KXCPICORE
+- statistic: Flagged mean z^2 minus unflagged mean z^2 (clipped probit-PIT as in the pooled test); flagged mean z^2; flag rate per series.
+- null: Flagged mean z^2 <= unflagged mean z^2.
+- procedure: SE per event from the release before it: payrolls 90% interval / 1.645; U3 change interval rescaled from the 6.0% reference by sqrt(p(1-p)) at the prior month's rate, or the CPS table where one is published; Census average RSE x prior level. Book sd from a normal fit to bid/ask mids on the CDF at T-24h. Flag if book sd < SE. u clipped to [0.005, 0.995]; each bucket's mass floored at half a tick (0.005) before renormalising, so a settled bucket with zero bid mass cannot give z = -inf. Descriptive only.
+- data: BLS Employment Situation technical notes (archived vintages), CPS reliability pages, Census NRS/NRC PDFs, Kalshi candles and results (keyless). · min n: 30
+- pass: >= 30 flagged events: flagged mean z^2 >= 1.4 with bootstrap lower bound > 1.0, AND flagged minus unflagged > 0 with one-sided p < 0.05. Read once Step 0 shows >= 30 flags. Holm with T-870.
+- controls: Unit check (change vs level, SA vs NSA); SE from the prior release only; CPI excluded (SE 0.03% cannot bind); Jan 2027 Census redesign as a regime flag; series fixed effects.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-887 · ladder-width-below-own-trailing-rmse
+
+**Claim.** Across Kalshi ladder families (hourly index ladders excluded), events whose T-24h book sd is below 0.8 x the RMS error of that series' book-implied mean over its previous 12 settled events have a different mean clipped z^2 from events above the floor. Predicted direction: higher (book ignores its own misses). The opposite, volatility normalising, is reported as its own finding.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (ladderwidth): Book's own trailing error as a width floor, https://people.duke.edu/~charvey/Research/Published_Papers/P110_Managerial_miscalibration.pdf, https://www.frbsf.org/wp-content/uploads/wp05-26bk.pdf, https://libertystreeteconomics.newyorkfed.org/2024/09/are-professional-forecasters-overconfident/
+- statistic: Family-equal-weighted difference in mean clipped z^2, flagged minus unflagged, with series fixed effects.
+- null: Difference = 0 (two-sided).
+- procedure: For event k in series s: RMSE of (settled - implied mean) over events k-12..k-1, each at its own T-24h snapshot and each settled before event k's snapshot. Flag if book sd < 0.8 x RMSE. u clipped to [0.005, 0.995]; each bucket's mass floored at half a tick (0.005) before renormalising, so a settled bucket with zero bid mass cannot give z = -inf.
+- data: Kalshi candles and results (keyless). · min n: 200
+- pass: Flagged minus unflagged > 0 with series-clustered bootstrap 95% lower bound > 0 and flagged mean z^2 >= 1.3, over >= 200 events with >= 40 flagged in >= 3 families. Holm with the pooled family.
+- controls: 12-event burn-in; threshold 0.8 and window 12 frozen; no re-tuning; hourly index ladders excluded; weather control.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-888 · ladder-width-term-structure-overconfidence
+
+**Claim.** On the same settled Kalshi ladder events, mean clipped z^2 at the early snapshot (T-5d; weekly ladders T-4d) exceeds mean clipped z^2 at the late snapshot (T-1h before a release; T-2h for daily closes) by at least 20%.
+
+- kind: volatility · origin: web sweep 2026-12-18 (ladderwidth): Horizon-dependent overconfidence in ladder width, https://libertystreeteconomics.newyorkfed.org/2024/09/are-professional-forecasters-overconfident/, https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1446.pdf, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1025.pdf
+- statistic: Paired log of family-equal-weighted D(early) / D(late).
+- null: Ratio <= 1.
+- procedure: Two candles per event, keyed by end_period_ts, at or before each snapshot; same CDF, clipping and PIT as the pooled test; only events with <= 20% unquoted mass at both times.
+- data: Kalshi candles and results (keyless). · min n: 150
+- pass: Paired ratio >= 1.2 with event-bootstrap lower bound > 1.0 over >= 150 events, same sign in >= 3 families.
+- controls: Events listed < 5 days before settlement excluded before outcomes; drop counts reported by snapshot; weather control; Holm with the pooled family.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-889 · ladder-dispersion-depth-moderated-sign
+
+**Claim.** Within Kalshi ladder families, clipped mean z^2 differs between the lowest and highest tercile of contracts traded up to the T-24h snapshot. BDW predicts thin terciles are WIDER (D lower); the GW claims case predicts narrower. Two-sided.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (ladderwidth): Sign of the width error depends on book depth, https://www.karlwhelan.com/Papers/Kalshi.pdf, https://www.frbsf.org/wp-content/uploads/wp05-26bk.pdf, https://eprints.gla.ac.uk/390184/1/390184.pdf
+- statistic: Family-equal-weighted log D(low tercile) - log D(high tercile).
+- null: Difference = 0.
+- procedure: Terciles within family on cumulative volume to the snapshot; PIT and clipping as in the pooled test.
+- data: Kalshi candles and results (keyless). · min n: 400
+- pass: |difference| with week-clustered bootstrap 95% interval excluding 0, same sign in >= 3 families; the sign is the finding.
+- controls: Pre-snapshot volume only; family fixed effects; Holm with the pooled family; exploratory label.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-890 · pgm-etf-overnight-drift
+
+**Claim.** After 2026-12-18, an equal-weight PPLT+PALL position bought at the official close and sold at the next session's 09:31 ET bid earns a positive mean net return per session.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-18 (metalsnight): Platinum and palladium ETF overnight drift, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://www.econ.kobe-u.ac.jp/wp/wp-content/uploads/2023/06/1715.pdf, https://ideas.repec.org/a/spr/jecfin/v42y2018i3d10.1007_s12197-017-9403-0.html, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b
+- statistic: Mean nightly log(bid_09:31 / official close) of the 50/50 basket, Newey-West t (5 lags); each leg reported. In-sample 2010-2026 (Yahoo first-trade open) reported as description only, already seen.
+- null: Mean net return <= 0.
+- procedure: Forward only: each session record the official close and the NBBO at 09:31 ET; return = sell at the bid; also report mid-based and first-trade-based returns to size the print bias. Placebos CPER and TLT with the same construction.
+- data: Alpaca quotes and official closes for PPLT, PALL, CPER, TLT; Yahoo daily OHLC for the descriptive in-sample. · min n: 750
+- pass: At 750 forward sessions: basket net-of-bid mean > 0 with one-sided p < 0.10, and the mid-based mean > 0 in both forward halves. In-sample numbers cannot pass anything.
+- controls: Verifier saw the in-sample raw result (disclosed). Bid exit removes the half-spread bounce. Counts in the calendar-sleeve overnight family (T-348, T-549, T-761, T-860). CPER/TLT placebos.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-891 · gold-miners-cef-overnight-post-2018
+
+**Claim.** From 2018-01 to 2026-12, an equal-weight GDX+GDXJ+SIL basket's close-to-next-open return minus beta x SPY's same-night return exceeds the same beta-adjusted excess of an equal-weight non-metal sector placebo basket (XLE, XLU, XLB).
+
+- kind: underlying-strategy · origin: web sweep 2026-12-18 (metalsnight): Gold miners and bullion funds overnight drift after publication, https://ideas.repec.org/a/spr/jecfin/v42y2018i3d10.1007_s12197-017-9403-0.html, https://ideas.repec.org/a/taf/apeclt/v21y2014i18p1269-1272.html, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b
+- statistic: Mean nightly difference (miners excess - placebo excess), NW t; PHYS raw overnight reported separately.
+- null: Difference <= 0.
+- procedure: Overnight = open_t/close_{t-1} with dividends added on ex-dates; beta per ETF from 2010-2017 overnight returns on SPY overnight; 2 bp a side net reported.
+- data: Yahoo daily OHLC + dividends: GDX, GDXJ, SIL, PHYS, SPY, XLE, XLU, XLB (keyless). · min n: 2000
+- pass: Difference > 0 with NW t >= 2.0 and positive in 2018-2022 and 2023-2026.
+- controls: Out-of-sample beta; placebo sector ETFs absorb the generic ETF retail overnight effect; Holm if single funds are tested; calendar-sleeve family deflation.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-892 · gold-silver-asia-window-futures-long
+
+**Claim.** On CME gold front-month futures, the mean log return per hour over 18:00-02:00 ET exceeds the mean per hour over 02:00-17:00 ET, on Yahoo 60m GC=F from 2024-07-28 and on forward sessions after 2026-12-18.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-18 (metalsnight): Asian-window long in gold and silver futures, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://en.sge.com.cn/h5_trading_matchingMarket_PhysicalTrading, https://www.forex.com/en/news-and-analysis/gold-outlook-asia-buys-the-dip-us-hammers-the-rip/, https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf
+- statistic: d = r(18:00->02:00)/8 - r(02:00->17:00)/15 per session, from bar opens; NW t. Secondary: net Asia-window long at 1 tick + commission per round trip; SI=F replication.
+- null: d <= 0.
+- procedure: ET with DST; Sunday reopen and CME holiday sessions excluded; sessions whose window contains a contract change in the continuous series excluded; all prices are 60m bar opens.
+- data: Yahoo 60m GC=F, SI=F (keyless), archived daily forward. · min n: 600
+- pass: Historical: d > 0 with NW t >= 2.0 for gold. Forward (first 250 sessions after 2026-12-18): d > 0 with one-sided p < 0.10. Silver same sign. Both required; net Asia long reported, not required.
+- controls: Per-hour difference neutralises the trend; window fixed from the thesis before looking; overlap with a published 2026 practitioner note disclosed; Holm over two metals.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-893 · gold-futures-vs-gld-same-window-overnight
+
+**Claim.** On nights from 2024-07-28, the COMEX gold front-month log return from the 16:00 ET bar open to the next NYSE session's 09:00 ET bar open has a positive mean, and GLD's official-close-to-open return exceeds it by less than 2 bp on average.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (metalsnight): Same-window overnight test on gold futures vs GLD, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf, https://www.cmegroup.com/content/dam/cmegroup/market-regulation/files/gold-futures-and-options-fact-card.pdf
+- statistic: m_fut = mean r_fut(16:00->09:00); d = mean[r_GLD(close->open) - r_fut(16:00->09:00)]; block bootstrap 90% CIs (block 5). Forward: r_fut(16:00->09:30) from 5m bars against the GLD opening mid.
+- null: m_fut <= 0 (drift not in the underlying before New York opens).
+- procedure: Same nights only; exclude nights containing a continuous-contract change, CME holidays and NYSE half days; ET with DST; SI=F vs SLV reported the same way.
+- data: Yahoo 60m GC=F, SI=F (keyless); Mandel hourly-GLD and daily GLD/SLV; forward 5m GC=F and Alpaca GLD opening quotes. · min n: 550
+- pass: Recorded either way: m_fut > 0 with bootstrap 90% lower bound > 0 supports the metal story; d inside +-4 bp at 90% supports 'GLD adds nothing'; d > 0 with lower bound > 0 supports a wrapper/opening story.
+- controls: Same-night pairing; roll nights dropped; the 09:00-09:30 gap disclosed and closed forward; no forward-filled bars.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-895 · gold-silver-wrapper-overnight-dispersion
+
+**Claim.** Over each trust's life after its first 60 sessions to 2026-12, every same-metal trust (IAU, SGOL, GLDM, BAR, AAAU vs GLD; SIVR vs SLV) has a paired mean close-to-next-open return within 1 bp of its reference on identical nights.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (metalsnight): Wrapper dispersion as a retail-demand test, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://www.sec.gov/Archives/edgar/data/1222333/000119312522257655/d236982d424b3.htm
+- statistic: Paired mean of r_trust - r_ref per night with block-bootstrap 95% CI; share of the reference's overnight mean reproduced by each trust.
+- null: Some trust's paired mean lies outside +-1 bp.
+- procedure: T-348 construction per trust; identical sessions; Holm across trusts.
+- data: Yahoo daily OHLC (keyless). · min n: 1700
+- pass: Recorded either way: all CIs inside +-1 bp says the drift is common to the metal across wrappers; any Holm-significant gap outside +-1 bp flags wrapper flow for that trust.
+- controls: Expense-ratio differences subtracted; launch periods dropped; print noise checked against hourly bars on overlap.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (286)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -11751,6 +11894,76 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: No lag search; staleness filter; same grid for all series.
 - blocked on: Simultaneous >= 1 Hz books (see the lag tests).
 - note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-880 · pdufa-contract-vs-option-implied-approval-prob
+
+**Claim.** For Kalshi single-drug FDA decision contracts whose sponsor has listed US options expiring after the goal date and a market cap under $10B, the approval weight p_options of a two-point lognormal mixture fitted to the sponsor's chain at 15:55 ET two trading days before the goal date carries information about settlement that the Kalshi mid at the same minute lacks.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (fdaevents): PDUFA contract vs sponsor option-implied approval probability, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://carlsonschool-d8.prd.umn.edu/sites/carlsonschool.umn.edu/files/2021-11/FDAHedge_RCFS.pdf, https://ideas.repec.org/a/bla/jbfnac/v49y2022i7-8p1211-1236.html, https://repositories.lib.utexas.edu/handle/2152/ETD-UT-2010-12-2058?show=full
+- statistic: b2 in logit(outcome) = a + b1*logit(kalshi_mid) + b2*logit(p_options), sponsor-clustered; Brier of mid, p_options and the 50/50 logit blend; secondary (Holm-adjusted, report only): b3 on a pre-registered option-flow score (z of T-5..T-1 call-minus-put volume and ATM call-put IV spread against T-20..T-6).
+- null: b2 <= 0, or the blend Brier is not below the Kalshi mid Brier.
+- procedure: Forward only. At T-2 trading days 15:55 ET record the full chain of the first expiry after the goal date and the Kalshi best bid/ask in the same minute. Fit the frozen two-point mixture to OTM mid prices; record fit failure (fewer than 4 OTM strikes with bids on either side, or non-convergence) and keep failed events out of the regression but in the failure count. Score at settlement. Trade check only: buy the Kalshi side toward p_options at the ask when |p_options - mid| exceeds half-spread + 0.07*p*(1-p) + 2c; report mean net per contract.
+- data: Sponsor option chains from a feed the user is entitled to (none keyless; Cboe delayed quotes closed); Kalshi orderbook and trades (keyless, recorded forward); goal dates and announcements from EDGAR 8-Ks with acceptance timestamps; outcomes from Drugs@FDA and openFDA CRLs. · min n: 60
+- pass: b2 > 0 with sponsor-clustered t >= 2.0 AND blend Brier below Kalshi mid Brier by >= 0.005 AND fit failures <= 30% of qualifying events; the trade check is reported, not required.
+- controls: Same-minute stamps; exclude events with any public decision, early action, 8-K or CRL letter_date before capture; one observation per drug-decision (multi-outcome buckets collapsed to P(approval under the contract's rule)); exclude sponsors where the drug is under ~20% of market cap; mixture code and flow score frozen before the first outcome; contract-rule mismatches (full vs accelerated) mapped from the rules text at listing.
+- blocked on: A permitted option-chain feed; a forward recorder for Kalshi FDA books and for sponsor chains at T-5..T-1; an 8-K goal-date parser. Expect 3+ years to reach 60 qualifying events.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-882 · fda-decision-book-maker-strict-fills
+
+**Claim.** On Kalshi FDA decision contracts with free maker fills, a paper one-lot quote one tick inside a touch at least 5c wide, live only until 24 hours before the goal date or any advisory committee meeting, earns a positive mean markout per strict through-fill at the pull-time mid.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (fdaevents): Resting maker quotes on thin FDA decision books, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://appliedxl.com/research/biopharma-public-probability-report, https://kalshi.com/docs/kalshi-fee-schedule.pdf
+- statistic: Mean markout per filled contract at the pull-time mid, market-clustered; secondary: settlement markout.
+- null: Mean pull-time markout <= 0.
+- procedure: Paper only. Quote when spread >= 5c; a fill counts only when a later print trades through the quote price after the recorded queue ahead is exhausted; cancel all at T-24h before the goal date or an advisory committee meeting, and immediately on any sponsor 8-K or press release; mark at the recorded mid at pull and at settlement; fee read from /series at test time.
+- data: Kalshi orderbook snapshots and trade tape recorded forward (keyless); goal dates and 8-Ks from EDGAR; settlement from Kalshi. · min n: 150
+- pass: Mean pull-time markout >= +1.0c per contract with market-clustered t >= 2.0 over >= 150 strict fills in >= 25 markets, and settlement markout not negative.
+- controls: Strict fills only; queue counted; early-action events kept in settlement P&L but out of the pull-time statistic; fee type checked per series.
+- blocked on: Forward recorder of Kalshi FDA books and trades.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-883 · fda-approval-date-ladder-vs-review-clock
+
+**Claim.** On Kalshi 'FDA approves X by date D' ladders with a disclosed PDUFA goal date, strikes dated after the goal date are priced below the clock-implied cumulative probability P(approval) x F(D), where P(approval) is the ladder's farthest strike and F is the goal-date clock with a 3-month extension mass fitted before registration, by more than costs.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (fdaevents): Approval-by-date ladders vs the PDUFA review clock, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://www.fda.gov/media/194858/download, https://www.beckershospitalreview.com/pharmacy/fda-drug-delays-rise-in-q3-5-things-to-know, https://www.zerohedge.com/sponsored-post/pill-mill
+- statistic: Mean net return per drug of buying YES on the strike with the largest clock-implied underpricing; count of ladder monotonicity violations beyond the spread.
+- null: Mean net return per drug <= 0.
+- procedure: At the 8-K disclosure of the goal date and at T-30 days, compute F(D) from the goal date with extension mass e (fraction of 8-K-disclosed goal dates extended or missed in 2020-2026, fitted once before registration); clock value = farthest-strike mid x F(D). Buy YES on at most one strike per drug where ask < clock value - 0.07*p*(1-p) - 1c; hold to settlement.
+- data: Kalshi approval-date ladders (keyless); EDGAR 8-K full-text search for goal dates and extensions; Drugs@FDA for decisions. · min n: 20
+- pass: Mean net return per drug > 0 with drug-clustered t >= 2.0 over >= 20 drugs; below that, report only.
+- controls: Clock parameters frozen at registration; one position per drug; exclude ladders without a disclosed goal date; 8-K acceptance timestamps, never later revisions.
+- blocked on: Forward ladder record; an 8-K goal-date parser; a pre-registration-period extension rate.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-884 · trial-readout-contract-all-endpoints-wording-no
+
+**Claim.** On Kalshi Phase 3 readout contracts, those requiring two or more primary (or co-primary) endpoints to be met resolve YES less often than their T-7 day mid implies, by more than single-endpoint readout contracts do.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (fdaevents): Strict primary-endpoint wording on trial readout contracts, https://www.cphi-online.com/46/resourcefile/11/36/30/2021%20Clinical%20Development%20Success%20Rates%202011-2020%20v17.pdf, https://appliedxl.com/research/biopharma-public-probability-report, https://api.elections.kalshi.com/trade-api/v2/series?category=Companies, https://doaj.org/article/ed3a1714c6464b5eb9d68a3d0f203de9
+- statistic: Difference in mean (outcome - mid) between multi-endpoint and single-endpoint contracts, trial-clustered; report NO net return at the ask for the multi-endpoint group.
+- null: Multi-endpoint mean (outcome - mid) >= single-endpoint mean (outcome - mid).
+- procedure: Freeze the endpoint count from a ClinicalTrials.gov snapshot taken at listing. Mid = two-sided T-7 days before the guided readout window. Score at settlement under Kalshi's rule. Report NO at the ask with fee 0.07*p*(1-p) as a trade check.
+- data: Kalshi readout markets and candles (keyless); ClinicalTrials.gov API v2 listing-time snapshots; Kalshi settlement. · min n: 30
+- pass: Report-only below 30 trials. At >= 30 trials (>= 10 in each group): difference < 0 with t <= -2.0.
+- controls: Endpoint count frozen at listing; one contract per trial; 'no result by date' outcomes kept and flagged.
+- blocked on: Settled readout contracts (a handful); listing-time ClinicalTrials.gov snapshots.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-894 · shanghai-premium-conditions-gold-overnight
+
+**Claim.** Over 2016-2026, GLD's close-to-next-open return after days when the SGE Au99.99 close's USD premium over COMEX gold at the same instant is in its trailing-year top tercile exceeds the return after bottom-tercile days by at least 10 bp.
+
+- kind: flow · origin: web sweep 2026-12-18 (metalsnight): Shanghai premium conditions the next overnight, https://en.sge.com.cn/upload/file/202001/17/RnByn7qMIWiZca3s.pdf, https://en.sge.com.cn/h5_trading_matchingMarket_PhysicalTrading, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf
+- statistic: Top minus bottom tercile mean overnight GLD return, HAC t.
+- null: Difference <= 10 bp.
+- procedure: Premium = SGE close (yuan/g) x 31.1035 / previous-day DEXCHUS minus GC=F at the 15:30 Beijing instant (60m bar open where available, else prior-day GC=F close, flagged); trailing 250-day terciles.
+- data: SGE daily report (keyless; terms checked first), FRED DEXCHUS, Yahoo GC=F, Mandel daily GLD. · min n: 1500
+- pass: Difference > 10 bp with HAC t >= 2.0 and both 2016-2020 and 2021-2026 halves positive.
+- controls: Minimum detectable effect disclosed; previous-day FX; one tercile cut, no grid.
+- blocked on: SGE daily Au99.99 history; terms check.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (22)
 
