@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-17T01:10:52+00:00",
+ "checked_at": "2026-12-18T01:10:48+00:00",
  "paths": {
-  "paper/journal": "2026-12-16T22:00:07+00:00",
-  "capture/status": "2026-12-17T00:30:06+00:00",
+  "paper/journal": "2026-12-17T22:00:07+00:00",
+  "capture/status": "2026-12-18T00:30:07+00:00",
   "live/journal": null,
-  "sports/telemetry": "2026-12-15T20:30:50+00:00"
+  "sports/telemetry": "2026-12-16T22:59:05+00:00"
  }
 }

@@ -1,57 +1,57 @@
 {
- "as_of": "2026-12-16T16:35:08-05:00",
+ "as_of": "2026-12-17T16:35:08-05:00",
  "models": {
   "spx_hmm": {
-   "scored_days": 24,
-   "ratio_mean_all": 1.8499894397535377,
-   "ratio_mean_60": 1.8499894397535377,
-   "exceed_2sd_rate": 0.125,
-   "loss_diff_mean": -0.004043334209218282,
-   "loss_diff_t": -1.11040676803394,
+   "scored_days": 25,
+   "ratio_mean_all": 1.9174433037809764,
+   "ratio_mean_60": 1.9174433037809764,
+   "exceed_2sd_rate": 0.12,
+   "loss_diff_mean": -0.0039937013607250545,
+   "loss_diff_t": -1.1433528665393986,
    "flags": [],
    "challenger_drift": {
     "daily_vol": [
-     -4.413226533331142e-06,
-     -1.9439510685531625e-05
+     -4.129724625858734e-06,
+     -1.0622290138342233e-05
     ],
-    "stay_high": 0.00021178982105174438
+    "stay_high": 0.00026778713400377185
    }
   },
   "qqq_hmm": {
-   "scored_days": 24,
-   "ratio_mean_all": 1.4719545869204016,
-   "ratio_mean_60": 1.4719545869204016,
-   "exceed_2sd_rate": 0.125,
-   "loss_diff_mean": -0.0023991499703065466,
-   "loss_diff_t": -0.7777161421498052,
+   "scored_days": 25,
+   "ratio_mean_all": 1.528290014591485,
+   "ratio_mean_60": 1.528290014591485,
+   "exceed_2sd_rate": 0.12,
+   "loss_diff_mean": -0.002546216823984082,
+   "loss_diff_t": -0.8594673934812205,
    "flags": [],
    "challenger_drift": {
     "daily_vol": [
-     -1.73900542037482e-06,
-     -6.423411020322484e-05
+     -1.3020019248785597e-06,
+     -5.228669461842736e-05
     ],
-    "stay_high": 0.00025247538747985576
+    "stay_high": 0.00030208169309164923
    }
   },
   "qqq_msm": {
-   "scored_days": 24,
-   "ratio_mean_all": 1.6726088723770578,
-   "ratio_mean_60": 1.6726088723770578,
-   "exceed_2sd_rate": 0.125,
+   "scored_days": 25,
+   "ratio_mean_all": 1.806106855228566,
+   "ratio_mean_60": 1.806106855228566,
+   "exceed_2sd_rate": 0.16,
    "flags": []
   },
   "spx_ewma": {
-   "scored_days": 24,
-   "ratio_mean_all": 2.7450859942636203,
-   "ratio_mean_60": 2.7450859942636203,
-   "exceed_2sd_rate": 0.16666666666666666,
+   "scored_days": 25,
+   "ratio_mean_all": 2.823953315811809,
+   "ratio_mean_60": 2.823953315811809,
+   "exceed_2sd_rate": 0.2,
    "flags": []
   },
   "qqq_ewma": {
-   "scored_days": 24,
-   "ratio_mean_all": 2.206695262932213,
-   "ratio_mean_60": 2.206695262932213,
-   "exceed_2sd_rate": 0.125,
+   "scored_days": 25,
+   "ratio_mean_all": 2.275267339474401,
+   "ratio_mean_60": 2.275267339474401,
+   "exceed_2sd_rate": 0.12,
    "flags": []
   }
  }
