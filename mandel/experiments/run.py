@@ -45,6 +45,7 @@ from mandel.experiments import batch6c_pmcal, batch6c_pmmicro, batch6c_pmxv
 from mandel.experiments import batch6c_kraken, batch6c_stocktwits
 from mandel.experiments import batch14_review
 from mandel.experiments import batch15_discovery
+from mandel.experiments import batch16_discovery
 from mandel.experiments import batch7_cal, batch7_crypto, batch7_pm, batch7_vol
 from mandel.experiments import batch8_markov
 from mandel.experiments import batch9_signal
@@ -1005,11 +1006,14 @@ BATCH_MODULES = (batch4_fomc, batch4_fact, batch4_carry, batch4_ohlc, batch4_vx,
                  batch9_signal, batch10_calib, batch11_xasset, batch12_ml, batch13_calendar_a, batch13_calendar_b, batch13_crossasset_a,
                  batch13_crossasset_b, batch13_cryptoderiv_a, batch13_cryptoderiv_b, batch13_earnings, batch13_flow, batch13_gaps_fx, batch13_gaps_russell,
                  batch13_implied_a, batch13_implied_b, batch13_intraday_a, batch13_intraday_b, batch13_intraday_c, batch13_short_a, batch13_short_b,
-                 batch13_volregime_a, batch13_volregime_b, batch13_volume_a, batch13_volume_b, batch14_review, batch15_discovery)
+                 batch13_volregime_a, batch13_volregime_b, batch13_volume_a, batch13_volume_b, batch14_review, batch15_discovery, batch16_discovery)
 BATCH_HARNESSES = {h: fn for m in BATCH_MODULES for h, fn in m.HARNESSES.items()}
 BATCH_THEORY = {h: tid for m in BATCH_MODULES for tid, h in m.THEORY_MAP.items()}
 BATCH_BUNDLES = {
     "b15_sector_vrp_below_spy": ["daily-history-SPY", "daily-history-XLB", "daily-history-XLE", "daily-history-XLF", "daily-history-XLI", "daily-history-XLK", "daily-history-XLP", "daily-history-XLU", "daily-history-XLV", "daily-history-XLY", "dolt-volhistory"],
+    "b16_nfp_overnight": ["daily-history-SPY", "fomc-meetings", "macro-release-cpi", "macro-release-employment-situation"],
+    "b16_efa_hefa_fomc_split": ["daily-history-EFA", "daily-history-HEFA", "daily-history-SPY", "fomc-meetings"],
+    "b16_miners_overnight": ["daily-history-GDX", "daily-history-GDXJ", "daily-history-PHYS", "daily-history-SIL", "daily-history-SPY", "daily-history-XLB", "daily-history-XLE", "daily-history-XLU"],
     "b15_fomc_fresh_pairs": ["daily-history-CPER", "daily-history-FXA", "daily-history-FXY", "daily-history-GLD", "daily-history-HYG", "daily-history-IEF", "daily-history-IWM", "daily-history-SPY", "fomc-meetings", "macro-release-cpi", "macro-release-employment-situation"],
     "b15_putwrite_decay": ["cboe-BXM-history", "cboe-CNDR-history", "cboe-PUT-history", "cboe-WPUT-history", "daily-history--GSPC", "fred-DTB3"],
     "b15_vix_scaled_sizing": ["cboe-VIX-history", "daily-history--GSPC", "fred-DTB3"],

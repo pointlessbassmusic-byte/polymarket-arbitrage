@@ -1,0 +1,38 @@
+import math
+
+import numpy as np
+
+from mandel.experiments import batch16_discovery as b
+
+
+def test_overnight_adds_dividend_back():
+    # day 2 goes ex a 1.00 dividend: Yahoo scales the earlier adjclose down, so f rises on the ex-date
+    bars = {"2020-01-02": (100.0, 100.0, 99.0), "2020-01-03": (99.5, 99.0, 99.0)}
+    r = b.overnight(bars)["2020-01-03"]
+    raw = math.log(99.5 / 100.0)
+    assert r > raw
+    assert abs(r - (raw + math.log(1.0 / 0.99))) < 1e-12
+
+
+def test_reg_recovers_event_shift():
+    rng = np.random.default_rng(1)
+    n = 2000
+    ev = np.zeros(n)
+    ev[::20] = 1
+    other = (rng.random(n) < 0.1).astype(float)
+    y = 0.001 * ev + 0.0005 * other + rng.normal(0, 0.0001, n)
+    out = b._reg(y, np.column_stack([ev, other]))
+    assert abs(out["coef_bp"] - 10.0) < 0.5
+    assert out["n_event"] == 100
+    assert out["p"] < 0.001
+
+
+def test_nw_t_sign():
+    x = np.full(500, 0.001) + np.random.default_rng(0).normal(0, 0.001, 500)
+    assert b._nw_t(x) > 2
+    assert b._nw_t(-x) < -2
+
+
+def test_registered_ids():
+    assert set(b.THEORY_MAP) == {"T-866", "T-863", "T-891"}
+    assert set(b.THEORY_MAP.values()) == set(b.HARNESSES)

@@ -36785,11 +36785,15 @@
     "pass": "Step 1 holds AND currency-leg difference > 0 with one-sided p < 0.05 AND the bootstrap CI of the share lies above 0.5. The equity leg is named the carrier if instead its difference > 0 with p < 0.05 and the currency leg's is not.",
     "controls": "Labelled in-sample for existence (overlaps Guide 8.3). HEFA price-minus-NAV on event days reported. Hedge-roll days dummied. Halves 2014-2019 and 2020-2026 reported."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_efa_hefa_fomc_split"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-40fb245e"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fomcpremium",
@@ -36926,11 +36930,15 @@
     "pass": "Difference > 0 with one-sided p < 0.05 AND point estimate >= 5 bp AND positive in both 2018-06..2022-06 and 2022-07..2026-11; also > 0 after 1 bp a side.",
     "controls": "Other-session overnight mean computed over the same window, so the general overnight drift (T-549) cancels. 2020-03 flagged. Delayed releases flagged and reported with and without."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_nfp_overnight"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-8817e971"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fomcpremium",
@@ -38114,11 +38122,15 @@
     "pass": "Difference > 0 with NW t >= 2.0 and positive in 2018-2022 and 2023-2026.",
     "controls": "Out-of-sample beta; placebo sector ETFs absorb the generic ETF retail overnight effect; Holm if single funds are tested; calendar-sleeve family deflation."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_miners_overnight"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-655571fb"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "metalsnight",

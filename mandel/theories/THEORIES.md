@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `efa5bed57fd37088`). 829 theories. supported 61, not_supported 337, inconclusive 57, untested 66, blocked 286, parked 22.
+Rendered from `registry.json` (hash `81742ac0a6809f97`). 829 theories. supported 62, not_supported 339, inconclusive 57, untested 63, blocked 286, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (61)
+## Supported (62)
 
 ### T-06 · price-series-are-multifractal
 
@@ -980,7 +980,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2e6440e4: supported — 1862 feature x class x horizon triples; 604 discovered (BH q < 0.05), 604 judged on unseen periods, 225 confirmed in their sign (+37% vs 5% by chance); intraday 89/246, daily 136/358; strongest: r_sess inverse (crypto 15m x1, IC -0.090 -> -0.070), r_sess inverse (crypto 5m x1, IC -0.051 -> -0.047), r_sess inverse (crypto 30m x1, IC -0.120 -> -0.090), r_sess inverse (crypto 60m x1, IC -0.157 -> -0.122), r_sess inverse (crypto 45m x1, IC -0.139 -> -0.103), vwap_dist inverse (crypto 5m x1, IC -0.046 -> -0.038) — at least one discovered relationship holds out of sample; a correlation is not a trade
 - note: pre-registered before any model was fitted or correlation computed; lockbox 2026-10-01 onward sealed. | Independent refutation 2026-10-20 (verdict stands; mandel.ml.ic_refute): (1) a joint sign-flip null that flips each confirmation period's IC for all 604 triples together, keeping their dependence, gives 30 confirmations on average (95th percentile 79, max 164 in 2000 draws) against 225 observed, p = 0.0005; (2) with the target started one bar (or day) later 142 of 225 confirmed triples still confirm and 218 keep their sign in discovery, so the result is not stale prints or bid-ask bounce, except the intraday cross-asset leads (VIX, QQQ, SPY, BTC), which all die at a one-bar gap; (3) the 225 triples are a handful of effects, all reversals: daily: own past price (inverse) 52 (36 survive the gap); intraday: return since the session open / VWAP (inverse) 45 (37 survive the gap); intraday: own past price (inverse) 36 (22 survive the gap); daily: other asset QQQ (inverse) 24 (18 survive the gap); daily: other asset SPY (inverse) 23 (11 survive the gap); daily: other asset GLD (inverse) 8 (6 survive the gap). A correlation is not a trade: T-577's models carried these inputs and lost the taker cost; a trading successor must be registered on its own (maker or longer-hold execution).
 
-## Not Supported (337)
+### T-891 · gold-miners-cef-overnight-post-2018
+
+**Claim.** From 2018-01 to 2026-12, an equal-weight GDX+GDXJ+SIL basket's close-to-next-open return minus beta x SPY's same-night return exceeds the same beta-adjusted excess of an equal-weight non-metal sector placebo basket (XLE, XLU, XLB).
+
+- kind: underlying-strategy · origin: web sweep 2026-12-18 (metalsnight): Gold miners and bullion funds overnight drift after publication, https://ideas.repec.org/a/spr/jecfin/v42y2018i3d10.1007_s12197-017-9403-0.html, https://ideas.repec.org/a/taf/apeclt/v21y2014i18p1269-1272.html, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b
+- statistic: Mean nightly difference (miners excess - placebo excess), NW t; PHYS raw overnight reported separately.
+- null: Difference <= 0.
+- procedure: Overnight = open_t/close_{t-1} with dividends added on ex-dates; beta per ETF from 2010-2017 overnight returns on SPY overnight; 2 bp a side net reported.
+- data: Yahoo daily OHLC + dividends: GDX, GDXJ, SIL, PHYS, SPY, XLE, XLU, XLB (keyless). · min n: 2000
+- pass: Difference > 0 with NW t >= 2.0 and positive in 2018-2022 and 2023-2026.
+- controls: Out-of-sample beta; placebo sector ETFs absorb the generic ETF retail overnight effect; Holm if single funds are tested; calendar-sleeve family deflation.
+- harness: b16_miners_overnight
+- result X-655571fb: supported — miners minus placebo, beta-adjusted overnight +7.82 bp a night, NW t 2.54, n 2250; halves +6.43 / +9.58 bp; miners raw +9.94 bp (+5.94 net of 2 bp a side); PHYS raw +7.92 bp; bar: t >= 2.0 and both halves > 0
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Not Supported (339)
 
 ### T-02 · longshot-bias
 
@@ -6230,6 +6245,36 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-acdb0f0f: not_supported — 156 scheduled decision days 2007-04-02..2026-11-30: basket event minus other +9.4 bp, t +1.40, one-sided p 0.0804; halves +24.7 / -6.0 bp; pairs IWM-SPY +4.8 bp (t +0.77, beta-removed t +0.37), HYG-IEF +15.9 bp (t +2.30, beta-removed t +1.01), FXA-FXY +16.8 bp (t +2.13, beta-removed t +0.89), CPER-GLD -13.5 bp (t -0.63, beta-removed t -0.71); placebo CPI/payroll t +1.65 — fails: not > 0 at p < 0.05, a half not positive
 - note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-863 · efa-hefa-fomc-currency-equity-split
+
+**Claim.** Over 2014-02..2026-11, the decision-day excess of EFA-SPY (if present) is carried mainly by the currency leg EFA-minus-HEFA rather than the equity leg HEFA-minus-SPY.
+
+- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): EFA-SPY split into currency and equity legs with HEFA, https://ideas.repec.org/a/oup/revfin/v24y2020i2p263-304..html, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf, https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf
+- statistic: Event-minus-other mean of EFA-HEFA and of HEFA-SPY daily log differences (these sum to EFA-SPY), each with Welch t. Share of EFA-SPY's event excess explained by the currency leg, with a bootstrap CI.
+- null: Currency-leg event-minus-other <= 0.
+- procedure: Close-to-close adjusted log differences. Step 1: if EFA-SPY's event-minus-other is not > 0 at one-sided p < 0.10 in this window, record 'no effect to split' and stop. Step 2: test each leg. Month-end sessions dummied. The cost line is 2 bp a side per leg.
+- data: Yahoo adjusted closes for EFA, HEFA, SPY; fomc-meetings (scheduled). · min n: 100
+- pass: Step 1 holds AND currency-leg difference > 0 with one-sided p < 0.05 AND the bootstrap CI of the share lies above 0.5. The equity leg is named the carrier if instead its difference > 0 with p < 0.05 and the currency leg's is not.
+- controls: Labelled in-sample for existence (overlaps Guide 8.3). HEFA price-minus-NAV on event days reported. Hedge-roll days dummied. Halves 2014-2019 and 2020-2026 reported.
+- harness: b16_efa_hefa_fomc_split
+- result X-40fb245e: not_supported — EFA-SPY +12.7 bp (p 0.009); currency leg +7.5 bp (p 0.101), equity leg +5.2 bp (p 0.200); currency share 0.59 [-0.19, 1.61]; carrier: neither
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-866 · nfp-overnight-premium-post-2018
+
+**Claim.** Over 2018-06..2026-11, SPY's close(t-1)-to-open(t) log return on Employment Situation release days exceeds its mean close-to-open return on other sessions.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-17 (fomcpremium): Overnight premium before payrolls after Hu-Pan-Wang-Zhu's sample, https://www.mit.edu/~zhuh/HuPanWangZhu_preannouncement.pdf, https://people.duke.edu/~rb7/bio/announcement_premium_econometrica.pdf, https://resolve.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/how-much-do-investors-care-about-macroeconomic-risk-evidence-from-scheduled-economic-announcements/C6A48B33065D93550C87FEB53C029A0B
+- statistic: Event-minus-other mean overnight log return (dividends added back on ex-dates), studentized block bootstrap (block 10).
+- null: Difference <= 0.
+- procedure: Raw SPY official open and prior official close, with the dividend added back on ex-dates. Release days come from the stored release calendar (actual dates). FOMC-week and CPI-same-day releases dummied. Cost line 1 bp a side. GDP-advance and ISM secondaries only if date lists are archived first, Holm over 3.
+- data: daily-history-SPY (raw open, close, adjclose); macro-release-employment-situation; fomc-meetings. · min n: 90
+- pass: Difference > 0 with one-sided p < 0.05 AND point estimate >= 5 bp AND positive in both 2018-06..2022-06 and 2022-07..2026-11; also > 0 after 1 bp a side.
+- controls: Other-session overnight mean computed over the same window, so the general overnight drift (T-549) cancels. 2020-03 flagged. Delayed releases flagged and reported with and without.
+- harness: b16_nfp_overnight
+- result X-8817e971: not_supported — payrolls-day overnight minus other sessions +1.9 bp with FOMC-week and CPI dummies (raw event +5.5, other +3.9), n 99, HC t 0.23, bootstrap p 0.406; halves +1.5 / +2.2 bp; net of 1 bp a side -0.1 bp; bar: p < 0.05, >= 5 bp, both halves > 0
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ## Inconclusive (57)
 
 ### T-01 · market-prices-beat-the-coin
@@ -7118,7 +7163,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-69cc44c3: inconclusive — RVX^2 minus 21-session realised IWM variance (sessions t+1..t+21, adjclose log returns), every entry day 2010-01-04..2026-09-14 (4194 entries, 357 treated), 17 years: treated mean g +205.2 vs untreated +112.7 vol-pt^2 (all days +120.5, the T-65 baseline); mean d_y +90.4 (bootstrap-t 95% CI [-6.3, +289.3]), 11 of 17 years positive, one-sided p 0.0375 (MC +/-0.0037) (p_less 0.9630 (MC +/-0.0037)); halves +35.8 / +138.9; opex-matched +138.2 (9 of 17 years positive; leave-one-year-out +2.3 (without 2020) to +165.5 (without 2016); the criterion is the registered point mean > 0); 42-day block alternative p 0.0494 (MC +/-0.0013) on the pre-run pooled reading (decisive), year-weighted reading (mean = mean d_y +90.4, reported only) p 0.0516 (MC +/-0.0016), decided >= 0.05; leave-one-year-out mean d_y +37.7 (without 2020) to +116.7 (without 2016); 2016 d -330.3, 2020 d +933.9. Recon dates = FTSE Russell's published calendar (identical to the fourth Friday in 2010-2026: True); RVX closes at 16:15 ET, 15 minutes after IWM, a small look-ahead only if read as a tradable entry IV; a statistic, not a trade (no costs); 5 IWM sessions without an RVX print are not entries — implemented criteria pass; not implemented: one-sided 95% lower bound of mean d_y > 0 (studentized bootstrap over 17 years: mean +90.4 vol-pt^2, bootstrap-t one-sided lower bound +7.2, p 0.0375 (MC +/-0.0037)) with the circular 42-day block bootstrap of the daily treated-minus-untreated contrast agreeing (pooled difference +92.6 vol-pt^2, p 0.0494 (MC +/-0.0013); rule 11: both must pass) (undecided: the rule-11/12 readings disagree or a Monte-Carlo band of p still straddles 0.05 at the escalation cap, so the criterion is computed but not decided)
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (66)
+## Untested (63)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -7744,19 +7789,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Series list frozen before reading prices; outcomes clustered by event; report 30-90 and > 90 day buckets; compare with Le's 2025 slope as the pre-period.
 - note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-863 · efa-hefa-fomc-currency-equity-split
-
-**Claim.** Over 2014-02..2026-11, the decision-day excess of EFA-SPY (if present) is carried mainly by the currency leg EFA-minus-HEFA rather than the equity leg HEFA-minus-SPY.
-
-- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): EFA-SPY split into currency and equity legs with HEFA, https://ideas.repec.org/a/oup/revfin/v24y2020i2p263-304..html, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf, https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf
-- statistic: Event-minus-other mean of EFA-HEFA and of HEFA-SPY daily log differences (these sum to EFA-SPY), each with Welch t. Share of EFA-SPY's event excess explained by the currency leg, with a bootstrap CI.
-- null: Currency-leg event-minus-other <= 0.
-- procedure: Close-to-close adjusted log differences. Step 1: if EFA-SPY's event-minus-other is not > 0 at one-sided p < 0.10 in this window, record 'no effect to split' and stop. Step 2: test each leg. Month-end sessions dummied. The cost line is 2 bp a side per leg.
-- data: Yahoo adjusted closes for EFA, HEFA, SPY; fomc-meetings (scheduled). · min n: 100
-- pass: Step 1 holds AND currency-leg difference > 0 with one-sided p < 0.05 AND the bootstrap CI of the share lies above 0.5. The equity leg is named the carrier if instead its difference > 0 with p < 0.05 and the currency leg's is not.
-- controls: Labelled in-sample for existence (overlaps Guide 8.3). HEFA price-minus-NAV on event days reported. Hedge-roll days dummied. Halves 2014-2019 and 2020-2026 reported.
-- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-864 · europe-tech-utilities-fomc-timezone-split
 
 **Claim.** Over 2008-01..2026-11, the EXV3.DE-minus-EXH9.DE close-to-close log return on the US FOMC decision day t (Xetra close before the 14:00 ET statement) exceeds its mean on other sessions, while day t+1 shows no excess.
@@ -7781,19 +7813,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Ken French 12 and 10 Industry Portfolios daily; FOMC historical meeting dates 1980-1993. · min n: 100
 - pass: Event minus other > 0 with one-sided p < 0.05 over 1980-1993, positive in both 1980-1986 and 1987-1993, and robust to dropping October 1987.
 - controls: Conference calls and unscheduled meetings excluded. A fail is labelled 'uninformative for the statement era', not a refutation of T-858. Reported as one trial in the FOMC family.
-- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-866 · nfp-overnight-premium-post-2018
-
-**Claim.** Over 2018-06..2026-11, SPY's close(t-1)-to-open(t) log return on Employment Situation release days exceeds its mean close-to-open return on other sessions.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-17 (fomcpremium): Overnight premium before payrolls after Hu-Pan-Wang-Zhu's sample, https://www.mit.edu/~zhuh/HuPanWangZhu_preannouncement.pdf, https://people.duke.edu/~rb7/bio/announcement_premium_econometrica.pdf, https://resolve.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/how-much-do-investors-care-about-macroeconomic-risk-evidence-from-scheduled-economic-announcements/C6A48B33065D93550C87FEB53C029A0B
-- statistic: Event-minus-other mean overnight log return (dividends added back on ex-dates), studentized block bootstrap (block 10).
-- null: Difference <= 0.
-- procedure: Raw SPY official open and prior official close, with the dividend added back on ex-dates. Release days come from the stored release calendar (actual dates). FOMC-week and CPI-same-day releases dummied. Cost line 1 bp a side. GDP-advance and ISM secondaries only if date lists are archived first, Holm over 3.
-- data: daily-history-SPY (raw open, close, adjclose); macro-release-employment-situation; fomc-meetings. · min n: 90
-- pass: Difference > 0 with one-sided p < 0.05 AND point estimate >= 5 bp AND positive in both 2018-06..2022-06 and 2022-07..2026-11; also > 0 after 1 bp a side.
-- controls: Other-session overnight mean computed over the same window, so the general overnight drift (T-549) cancels. 2020-03 flagged. Delayed releases flagged and reported with and without.
 - note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-869 · zhvi-smoothed-momentum-vs-kalshi-metro-ladder
@@ -7924,19 +7943,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Alpaca quotes and official closes for PPLT, PALL, CPER, TLT; Yahoo daily OHLC for the descriptive in-sample. · min n: 750
 - pass: At 750 forward sessions: basket net-of-bid mean > 0 with one-sided p < 0.10, and the mid-based mean > 0 in both forward halves. In-sample numbers cannot pass anything.
 - controls: Verifier saw the in-sample raw result (disclosed). Bid exit removes the half-spread bounce. Counts in the calendar-sleeve overnight family (T-348, T-549, T-761, T-860). CPER/TLT placebos.
-- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-891 · gold-miners-cef-overnight-post-2018
-
-**Claim.** From 2018-01 to 2026-12, an equal-weight GDX+GDXJ+SIL basket's close-to-next-open return minus beta x SPY's same-night return exceeds the same beta-adjusted excess of an equal-weight non-metal sector placebo basket (XLE, XLU, XLB).
-
-- kind: underlying-strategy · origin: web sweep 2026-12-18 (metalsnight): Gold miners and bullion funds overnight drift after publication, https://ideas.repec.org/a/spr/jecfin/v42y2018i3d10.1007_s12197-017-9403-0.html, https://ideas.repec.org/a/taf/apeclt/v21y2014i18p1269-1272.html, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b
-- statistic: Mean nightly difference (miners excess - placebo excess), NW t; PHYS raw overnight reported separately.
-- null: Difference <= 0.
-- procedure: Overnight = open_t/close_{t-1} with dividends added on ex-dates; beta per ETF from 2010-2017 overnight returns on SPY overnight; 2 bp a side net reported.
-- data: Yahoo daily OHLC + dividends: GDX, GDXJ, SIL, PHYS, SPY, XLE, XLU, XLB (keyless). · min n: 2000
-- pass: Difference > 0 with NW t >= 2.0 and positive in 2018-2022 and 2023-2026.
-- controls: Out-of-sample beta; placebo sector ETFs absorb the generic ETF retail overnight effect; Holm if single funds are tested; calendar-sleeve family deflation.
 - note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-892 · gold-silver-asia-window-futures-long
