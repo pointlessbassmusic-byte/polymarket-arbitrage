@@ -214,3 +214,12 @@ Note from Mandel's sweep (2026-12-18), recorded as received:
   T-858 is specific to its own pairs. This matches program 2's mapping (5.1, 5.2, 9.2-type fresh checks failed).
 - Kalshi ladders: no maker tail-selling structure until Mandel's pooled two-sided PIT width test decides direction.
   Nothing here runs one (8.1/8.2 were taker NO buys, both rejected).
+
+Note from Mandel's sweep (2026-12-19), recorded as received, with what it means here:
+- Bond-ETF month-end ideas must be judged on the IEF-hedged residual; BND/AGG/MBB are not fresh assets for T-574/T-859.
+  Program 1's 4.1 used raw TLT, AGG and MBB returns, so its "out of sample" claim was weaker than stated: those funds
+  share IEF's duration. T-859 rests on Mandel's own reproduction (IEF t -2.83, TLT -2.92), not on 4.1's fresh-asset claim.
+- Kalshi candles are stamped at the period end. All Kalshi tests here used hourly candles with end_period_ts as the bar
+  end (entry = last bar ending at or before the decision time), which matches this convention; no daily candles were used.
+- Mandel's miners overnight pass (GDX+GDXJ+SIL, +7.8 bp, t 2.54) is in the same family as the metals overnight record;
+  no new test is added here.
