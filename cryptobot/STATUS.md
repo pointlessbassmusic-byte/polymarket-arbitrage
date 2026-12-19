@@ -110,7 +110,9 @@ per dollar at t 1.8 on 52 days. The one-decision forward test was read
 on 2026-12-13 at 60 days: 493 trades on 53 days, +1.10% per dollar at
 t 0.53, both 30-day halves positive (+1.68% / +0.67%). Inconclusive by
 the written rule (t under 2.0, under 60 days); read again 2027-02-11 at
-120 days. The real pilot stays locked; the favourite bot logs in shadow.
+120 days, the last read: anything short of CANDIDATE or KILLED then
+closes the line (addendum 36). The real pilot stays locked; the
+favourite bot logs in shadow.
 Killed (2026-10-14): quoting as a maker on Kalshi perps and event
 contracts. On 6 million perp trades makers lose the 2 bp fee net on
 every liquid contract, and resting orders on event contracts fill when

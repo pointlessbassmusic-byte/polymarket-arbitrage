@@ -1914,3 +1914,38 @@ meant to measure anyway.
 **For the ten-day plan.** The only strategy with a live go is the
 bounce-short on Kalshi perps. It needs the perps balance funded
 (it read $0.77 on 2026-12-10) and `./desk.sh real`.
+
+## Addendum, 2026-12-19 (36): 120 days is the favourite's last read
+
+Written before the 120-day read. No contract settling after 2026-12-13
+has been looked at, from the public pull, the desk's collector or the
+shadow log.
+
+**The problem.** The registration says what happens at 60 days and
+that an inconclusive line is read again at 120. It does not say what
+happens after 120. The 60-day figures already show that 120 days will
+very likely be inconclusive again. Every strike on a day settles on one
+BTC close, so the day is the observation, and the per-day sd is 15.1%
+(se 2.08% on 53 days). About 106 days give an se near 1.5%, so t 2.0
+needs a net near +2.9% per dollar. If the true edge is the +1.1% seen,
+the 120-day read reaches CANDIDATE about 11% of the time, KILLED about
+23%, and inconclusive about 67%. With no last read the line would never
+end.
+
+**The amendment.** 120 days (contracts to 2027-02-10, read 2027-02-11)
+is the last read. CANDIDATE and KILLED stay as written. Anything else
+closes the line as inconclusive, with no further reads, and the shadow
+logger is switched off. The halves split at 2026-12-14 00:00 UTC, so
+the first half is exactly what the 60-day read saw and the second is the
+days it did not. A finding on later data would be a new registration
+with its own trial count.
+
+A peer research session suggested a futility bound: stop if the
+one-sided 90% upper bound is below +1% per dollar. At this sample that
+bound sits about 1.9 points above the net, so it fires only below a net
+of about -0.9%, which is already KILLED. It was not added as a rule.
+The read prints the bound, the cluster se and the net t 2.0 would need,
+as description only.
+
+`python -m cryptobot.favourite_read --read 120` is the read;
+`--read 60` reproduces the 2026-12-13 one.
