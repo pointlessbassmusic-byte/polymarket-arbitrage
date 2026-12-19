@@ -38343,6 +38343,859 @@
     }
    },
    "notes": "pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-896",
+   "slug": "measles-us-venues-follow-deep-intl-book",
+   "kind": "market-structure",
+   "claim": "On the Kalshi KXMEASLES and Polymarket US 2027 measles ladders, in the 6 hours after each weekly CDC counter update the US-venue mid closes at least 20% of its gap to the same-threshold international Polymarket mid within 30 minutes, and a minimum-size US-venue maker quote one tick inside the touch on the side the international mid moved, filled only on strict trade-through prints, has positive mean markout at +60 min.",
+   "origin": [
+    "web sweep 2026-12-19 (diseasecounts): Kalshi and Polymarket US measles strikes follow the deep international book after each CDC update",
+    "https://gamma-api.polymarket.com/events?slug=measles-cases-in-us-in-2026",
+    "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXMEASLES",
+    "https://gateway.polymarket.us/v1/search?query=measles",
+    "file:///home/user/pointless-repo/CLAUDE.md"
+   ],
+   "trial": {
+    "statistic": "(1) beta of the 30-min change in the US mid on the gap (international mid minus US mid) at the update, pooled and clustered by update week; (2) mean +60-min markout per strict fill in cents against the US-venue mid",
+    "null": "beta <= 0 and markout <= 0",
+    "procedure": "Record the three books every 60 s from Tuesday 12:00 to Friday 12:00 ET. Mark an update when the CDC counter changes (forward page snapshots where reachable, else the first international-mid jump of >= 3c on the strike nearest the count, timestamped from our own record). For each matched threshold with both books two-sided and mids in [0.05, 0.95], compute the gap at update + 1 min. Regress the 30-min US mid change on the gap. For |gap| >= 2c, simulate a 1-contract resting order one tick inside the US touch in the gap direction, filled only when that venue's tape prints through the price. Mark at +5 min, +60 min (registered) and +24 h. Charge the Kalshi maker fee as published; Polymarket US makers pay 0.",
+    "data": "Kalshi /markets, /markets/{t}/orderbook and /markets/trades (keyless); Polymarket US gateway books and /bbo trade counter (keyless); international Polymarket CLOB /book (read-only reference, no orders).",
+    "min_n": 60,
+    "pass": "beta >= 0.2 with t >= 2.0 clustered by update week, AND mean +60-min markout > +0.5c on >= 60 strict fills from >= 8 distinct update weeks with t >= 2.0 clustered by week",
+    "controls": "Exact strike mapping (>= vs >). Exclude strikes already touched or within 2c of the rail (Kalshi closes touched strikes late). One registered horizon. Report Kalshi and Polymarket US separately. Report a placebo with non-update days at the same clock time."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "diseasecounts",
+    "evidence_quality": "anecdotal",
+    "replication": "No published study. A single snapshot on 2026-12-19 showed the Polymarket US >10000 strike quoted 0.73/0.81 while the international >=10k strike was 0.837/0.871; the meaning of the US outcomePrices pair was not verified.",
+    "extends": "worked",
+    "venue": "Kalshi KXMEASLES; Polymarket US measles-us-2027-12-31 (international Polymarket is a read-only reference)",
+    "prior": 0.12,
+    "consistency": "mixed",
+    "priority": 1,
+    "learnings": "Polymarket book follows Kalshi (t 5.3, taker loses, maker unmeasured). Fed buckets (deep identical market vs thin crowd). Touch-maker +0.8c at queue front, 0 on strict fills: strict fills are mandatory.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (Gamma event, Kalshi events and historical API, Polymarket US gateway, all re-fetched); the US outcomePrices pair semantics remain unverified",
+     "replication_concerns": "No study exists. The analogue, Result PRs #33-39, found that Polymarket followed Kalshi only in busy sessions and that the taker lost 1.9-2.2 pt. Here the CDC print is public and lands on both venues at once, so any lag is maker refresh on a weekly clock. That gives about one event a week, and fills on the thin US books may be few.",
+     "data_notes": "Keyless: Kalshi /markets and /markets/trades; Polymarket US gateway books and /bbo trade counter; international CLOB /book as a read-only reference. Forward recording only. The 2026 ladder is nearly settled (8k-9.5k decided or at the rail), so the test rides the 2027 ladders. Those are thin today: Kalshi's 2027 strikes have 0-553 contracts traded and 9-10c spreads.",
+     "lookahead_risks": "Update detection must use recorded timestamps, not Kalshi close_time, which lags. Use no last-trade prints as mids. Match strike wording exactly: international '>=', Kalshi 'above', PMUS 'greater than'.",
+     "reason": "The mechanism stands. Volumes were re-checked: the international event has $8.71M traded, $6.61M of it on the 10k strike. The depth figure was wrong: Kalshi's busiest live 2026 strike (10,000) has about 305,000 contracts, not about 53,500, which is the 9,000 strike's figure. The markdown is corrected. The international book is still roughly 10-20x deeper in dollars. Three fixes to the design. First, it never tests that the international book LEADS, so a registered lead-lag statistic is added and must hold before markouts count. Second, the pass bar was set without a fill-count floor, so one is added. Third, Kalshi's one-touch strikes close at irregular, lagged times: 7,500 closed Dec 13 after the Dec 10 count, and 8,000 and 9,000 were still active at 0.99 on Dec 19 after the international book resolved them. Strikes within 2c of the rail are excluded for that reason. Closest registry neighbours are T-798 (PMUS follows Kalshi, politics, maker) and T-792 (sports). The leader venue and the event class differ, so it is not a duplicate."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-897",
+   "slug": "measles-yearend-settlement-vintage-race",
+   "kind": "underlying-strategy",
+   "claim": "Between Dec 15 and Dec 31, for Kalshi and Polymarket US measles strikes within 10% above the latest CDC count, a model counting the remaining scheduled CDC updates (holiday shifts explicit) and drawing their increments from a negative binomial on the prior 8 weekly increments scores a lower Brier than the strike's mid at 16:00 ET daily.",
+   "origin": [
+    "web sweep 2026-12-19 (diseasecounts): Year-end measles strikes priced off the final count instead of the settlement vintage",
+    "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXMEASLES",
+    "https://assets.kalshi.com/contract_terms/MEASLES.pdf",
+    "https://abc7.com/post/2k-measles-cases-reported-us-2025-ongoing-outbreaks-threaten-elimination-status/18339323/",
+    "https://www.cdc.gov/measles/data-research/"
+   ],
+   "trial": {
+    "statistic": "per-year mean of Brier(model) - Brier(mid) over strike-days; the sign count across years",
+    "null": "model Brier >= mid Brier in a majority of years",
+    "procedure": "Each year from 2023 (retrospective, descriptive) and from 2026 forward (registered): at 16:00 ET daily take the last CDC count published before 16:00 (dated report or our own recorder), the remaining update dates announced before Dec 15, and an NB fit on the prior 8 increments. Compute P(count > strike at the last pre-January update). Mid from the last hourly candle whose END stamp is <= 16:00 ET, two-sided books only. Report the per-year table. Taker return on gaps >= 8c at the ask, net of 0.07 p(1-p) per contract, is secondary.",
+    "data": "Kalshi /historical/markets and hourly candlesticks (keyless); Polymarket US gateway (forward); dated CDC counts from news reports (retrospective) and a forward weekly recorder.",
+    "min_n": 4,
+    "pass": "model Brier lower than mid Brier in every year from 2026 forward, with >= 3 forward years before any money; retrospective years reported only",
+    "controls": "Only counts published before the decision. Exclude strikes already touched. Cluster by year. Record the settlement rule ambiguity and any January-release settlement as a separate outcome."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "diseasecounts",
+    "evidence_quality": "anecdotal",
+    "replication": "No study. One clear case (2025 year end) and partial cases in 2023, 2024 and 2026. Markets this thin are not followed by any published premium literature.",
+    "extends": "near-miss",
+    "venue": "Kalshi KXMEASLES; Polymarket US measles ladders",
+    "prior": 0.12,
+    "consistency": "no evidence",
+    "priority": 2,
+    "learnings": "AAA gas (Result 28: a published daily number did not lead the crowd). The first-print vintage family (T-756, T-789) and the candle-stamp landmine in CLAUDE.md.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (Kalshi terms, historical markets and candles re-fetched; the 2,065 and 2,289 counts are news or search snippets; CDC page 403, not opened)",
+     "replication_concerns": "One clear episode (2025). No literature. The terms say expiration is the first 10:00 ET after 'the release of the data for all of <year>', which is ambiguous between the last December update and a January release. The 2025 outcome implies the December vintage, but this is a settlement-rule risk.",
+     "data_notes": "Kalshi /historical/markets and candlesticks keyless (stamp = period end). CDC weekly counter vintages are not machine-archived (cdc.gov 403; Wayback not reached), so pre-2026 vintages come from dated news reports only. A forward recorder of the CDC page (if reachable) or of dated reports is needed.",
+     "lookahead_risks": "Candle end stamps: a candle stamped Dec 31 05:00 UTC is the Dec 30 session. Decisions at 16:00 ET need hourly candles keyed by end time. Count vintages must be published before the decision. Do not use the later 2,289 total.",
+     "reason": "The settlement facts check out. KXMEASLES-2531-2050 settled Yes and 2100 settled No, with 265,510 contracts on the 2,100 strike. The terms ignore revisions after expiration. The daily candle prices were right but the dates were shifted a day: Kalshi stamps candles at period end, so the '0.91 on Dec 31' close is the Dec 30 ET session, the day of the 2,065 update. The markdown is corrected. That shift is exactly the decision-time look-ahead this test must avoid. The swing from 0.30 to 0.91 is consistent with information arriving, so it is not by itself evidence of mispricing. The 'Kalshi closing timestamps' proxy for vintages is unreliable (7,500 closed three days after the crossing). With 4-5 independent years, a clustered t is meaningless. The fix makes it a forward record with a descriptive retrospective, and the pass needs years of data."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-898",
+   "slug": "flusurv-cumulative-bracket-vintage-nowcast",
+   "kind": "underlying-strategy",
+   "claim": "For the 2026 weekly FluSurv-NET cumulative-rate bracket events (international Polymarket, read-only price record), the latest published cumulative rate plus a one-week increment nowcast from first-release vintages has a lower Brier than the bracket mid 24 hours before each FluView release.",
+   "origin": [
+    "web sweep 2026-12-19 (diseasecounts): FluSurv-NET cumulative-rate bracket nowcast from first-release vintages",
+    "https://gamma-api.polymarket.com/events?slug=flu-hospitalization-rate-week-15-2026",
+    "https://api.elections.kalshi.com/trade-api/v2/markets/KXCDCSTATFLU-26-80",
+    "https://api.delphi.cmu.edu/epidata/flusurv/",
+    "https://data.cdc.gov/api/views/ua7e-t2fy.json"
+   ],
+   "trial": {
+    "statistic": "mean Brier(model) - Brier(mid) over brackets, clustered by event",
+    "null": "difference >= 0",
+    "procedure": "For each of the 23 weekly events (weeks 12-34 of 2026), at FluView release - 24 h take the latest Delphi issue published before that time. Cumulative = the sum of issued weekly rates (verified against each event's resolution value; events where it fails are dropped and listed). Increment ~ normal(last first-release weekly rate x trailing 2-week ratio, sigma fitted on 2023-24 and 2024-25 first-release increments). Price brackets with the higher-bracket tie rule. Mid from prices-history keyed by bucket END stamp, two-sided only. Descriptive; no trading on the international book.",
+    "data": "Delphi Epidata flusurv with issues (keyless); Polymarket v2 prices-history and Gamma events (read-only reference).",
+    "min_n": 60,
+    "pass": "Brier improvement > 0.02 with t >= 2.0 clustered by event over >= 20 events; a pass only justifies a forward recorder on Kalshi KXCDCSTATFLU if it relists with volume",
+    "controls": "Vintages before decision only. Prices-history stamp convention checked against the trade tape before scoring. Report the events dropped by the cumulative-sum check."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "diseasecounts",
+    "evidence_quality": "anecdotal",
+    "replication": "None. One market observed. The international weekly series ran weeks 12-34 of 2026 with $225k total volume and has stopped; Kalshi's KXCDCSTATFLU week-11 ladder traded zero.",
+    "extends": "new-market",
+    "venue": "Kalshi KXCDCSTATFLU (listed, dormant); international Polymarket used only as a price record",
+    "prior": 0.12,
+    "consistency": "no evidence",
+    "priority": 3,
+    "learnings": "AAA gas (Result 28), NWS weather (the book usually wins once-a-week arithmetic races), first-print vintage tests T-789.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (Delphi and Kalshi rules verified; the Polymarket flu events were seen only via the research download; Mathis PMC hit a captcha, not opened)",
+     "replication_concerns": "One anecdote (week 15 traded 0.235 and resolved Yes). Late-season increments are tiny (0.5 per 100k in week 15), so the bracket often sits a fraction of a point from the boundary. That is arithmetic that a careful crowd also does.",
+     "data_notes": "Delphi flusurv with issues (keyless). Published cumulative rates are not archived, so summed weekly rates are a proxy and must be checked against each resolution. Polymarket v2 prices-history is keyless but its bucket stamp convention is unverified.",
+     "lookahead_risks": "Delphi issue W contains data through W-1 and is published at FluView release; decisions must precede it. The prices-history bucket may be stamped at open (the Deribit landmine): key prices by bucket end.",
+     "reason": "The Delphi vintages were re-queried and agree: week 202611 was issued at 1.1, then 1.3, then 1.4, and the issue-202616 sum of weekly rates is 85.2. KXCDCSTATFLU is closed with zero volume. So no US-legal venue trades this today, and the only price record is the international weekly series (23 events, stopped), which is a read-only reference. A pass cannot be traded. It can only justify a Kalshi recorder if Kalshi relists with volume. The fix makes the retrospective a descriptive Brier comparison clustered by the 23 events. It drops the taker-return pass on a venue Mandel may not trade, and it adds the stamp check for v2 prices-history."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-899",
+   "slug": "measles-wastewater-new-site-lead",
+   "kind": "underlying-strategy",
+   "claim": "The weekly count of NWSS sites with a first wild-type measles detection in the prior two sample weeks, as posted each Friday, predicts the next four weeks of CDC national measles case increments beyond the trailing four-week increment.",
+   "origin": [
+    "web sweep 2026-12-19 (diseasecounts): Wastewater measles detections in case-free sewersheds lead national count increments",
+    "https://data.cdc.gov/resource/akvg-8vrb.json",
+    "https://www.cdc.gov/mmwr/volumes/75/wr/mm7502a1.htm",
+    "https://www.cdc.gov/mmwr/volumes/75/wr/mm7527a1.htm",
+    "https://wwwnc.cdc.gov/eid/article/32/13/26-0306_article"
+   ],
+   "trial": {
+    "statistic": "coefficient on the new-site count in a regression of the sum of the next 4 weekly national increments on the new-site count and the trailing 4-week increment; HAC t",
+    "null": "coefficient <= 0",
+    "procedure": "From the first Friday after registration, snapshot akvg-8vrb weekly and record the CDC national count each update. Compute the new-site count from the snapshot only. Fit an expanding regression once 26 weeks exist; register the final test at 52 weeks. An exploratory retrospective from 2025-04 assumes posting at sample_collect_date + 14 days and is reported separately, never as the pass. No trading until a pass, and then only a separate registered ladder test.",
+    "data": "CDC Wastewater Data for Measles (data.cdc.gov akvg-8vrb, keyless, weekly snapshots); CDC national measles count (forward recorder or dated reports).",
+    "min_n": 52,
+    "pass": "coefficient > 0 with HAC t >= 2.0 over >= 52 forward weeks and an out-of-sample RMSE at least 10% below the trailing-pace-only model",
+    "controls": "Snapshot-only features (no revised rows). Record assay and lab-method changes. One registered lag window. Report results with and without the largest single outbreak state."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Weekly NWSS snapshots and CDC national increment vintages, both forward.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "diseasecounts",
+    "evidence_quality": "mixed",
+    "replication": "Lead-time evidence is single-outbreak (Oregon) and assay-dependent (the Wisconsin assay missed genotype B3). No national lead-time study found.",
+    "extends": "new-market",
+    "venue": "Kalshi KXMEASLES; Polymarket US",
+    "prior": 0.08,
+    "consistency": "mixed",
+    "priority": 4,
+    "learnings": "NWS vs weather and the in-play feed races (public signals the book absorbed); the obscure-data angle is untested.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (NWSS Socrata and Burnor EID verified in full; the Oregon and Wisconsin MMWR notes are snippets)",
+     "replication_concerns": "The 10-week lead is a single Oregon outbreak. Assays missed genotype B3 in Wisconsin. Influenza A showed no consistent lead.",
+     "data_notes": "NWSS akvg-8vrb is keyless and refreshed weekly. Archive a snapshot every Friday from now on to get posting vintages. National weekly CDC increments need a forward recorder (cdc.gov 403 to both passes).",
+     "lookahead_risks": "Without vintages, back-tests would use lab results posted weeks after the sample date; the retrospective must assume a posting lag of >= 14 days after sample_collect_date and is exploratory only.",
+     "reason": "Data were re-checked: 90,907 rows, and 785 positive wild-type detections with sample dates from 2025-04-01 to 2026-12-11. One correction to the markdown, which said there is no posting-date column: the table has a date_updated field, but it is identical on every row (2026-12-18T11:00), so it gives no per-row posting date. The markdown is corrected. A taker-return phase on year-end ladders is badly designed: every trade settles on one or two year-end events, so 20 trades would be 1-2 independent outcomes. The fix restricts the test to Phase 0, the forecasting relation, on a forward record, and makes any trade test wait for a pass. The Burnor null (no consistent flu-A lead in 18 California plants) was verified and is a real warning."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-900",
+   "slug": "kalshi-favourite-band-excess-post-bdw",
+   "kind": "market-structure",
+   "claim": "On Kalshi non-hourly series with rule-fixed scheduled close times (daily/weekly financial, crypto 17:00 ET, KXHIGH*, economics release ladders), events settling 2025-05-01 to 2026-12-18, the contract-level mean of (Y - yes_ask) for contracts whose two-sided yes_ask is in [0.85, 0.97] at the pre-registered snapshot (T-60m before scheduled close; weeklies and release ladders T-24h; KXHIGH* 10:00 station-local) is at least +0.5c, with an event-clustered 95% lower bound above 0.",
+   "origin": [
+    "web sweep 2026-12-19 (kalshifavourite): Burgi-Deng-Whelan regression replicated after April 2025",
+    "https://www.karlwhelan.com/Papers/Kalshi.pdf",
+    "https://arxiv.org/html/2602.19520v1",
+    "https://api.elections.kalshi.com/trade-api/v2/historical/cutoff",
+    "repo:/home/user/pointless-repo/docs/SURVEY_2026-10-01.md"
+   ],
+   "trial": {
+    "statistic": "Mean (Y - ask) in cents in the 85-97c band, event- and day-clustered SE; secondaries: the BDW linear a + 95b on the same rows, by category, by half-year (decay slope).",
+    "null": "Band mean (Y - ask) <= 0.",
+    "procedure": "Freeze series list and snapshot rule; per market read the last 1-minute (or hourly for T-24h) candle ending at or before the snapshot; keep two-sided books with spread <= 10c; Y from Kalshi result; drop markets whose close_time precedes the scheduled close (early closes). Report count- and volume-weighted.",
+    "data": "Kalshi public /series, /historical/markets, /historical/markets/{t}/candlesticks before the historical cutoff, /markets and candlesticks after; keyless.",
+    "min_n": 5000,
+    "pass": "Band mean >= +0.5c with event-clustered 95% lower bound > 0 pooled. If the band mean is < +0.5c with upper bound < +1.0c, the lane's favourite trading rows are parked.",
+    "controls": "Asks, never last prints; scheduled-close anchoring; one row per contract, clustered by event and calendar day; Hurst's crypto windows (addenda 19, 28 and the OOS days) and the 20 SURVEY days reported separately, not pooled."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "kalshifavourite",
+    "evidence_quality": "rigorous",
+    "replication": "BDW year table: b 0.041 (2021), 0.023, 0.036, 0.048 (2024), 0.021 (2025, Jan-Apr, 10% level). Le finds Crypto and Finance slopes near 1 on trades to Dec 2025 but excludes prices above 95c.",
+    "extends": "method",
+    "venue": "Kalshi",
+    "prior": 0.25,
+    "consistency": "consistent",
+    "priority": 1,
+    "learnings": "SURVEY_2026-10-01 (favourites >=85c settle 1.5-4c above mid, toll 2-4c); Hurst kalshi-btc-daily-favourite-oos and crypto-binaries-all-horizons; T-378 not_supported; Kalshi tennis favourites ROI -0.4% (Result 6).",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (PDF text extracted and Tables 6, 8, 9 and the return section read; Le slopes checked in full HTML first 100k chars)",
+     "replication_concerns": "BDW is one working paper; 2025 slope SE 0.011 so the 'decay' at +0.14c is imprecise. Le (to Dec 2025) excludes >95c and gives slopes, not returns. Hurst's crypto favourite reads decayed from +4.6% (t 3.7, first 29 days) to t 0.5-1.8. SURVEY 2026-10-01 confirmation half: no taker favourite cell.",
+     "data_notes": "Kalshi /historical/markets and /historical/markets/{t}/candlesticks (pre-cutoff; candles carry yes_bid/yes_ask with `close` not `close_dollars`, as kalshi-engine gas_daily_study/index_hourly_study read them) and live /markets candles after. Keyless. My /historical/cutoff and /historical/markets reads got 429 and were left alone; the cutoff date 2026-10-21 is the researcher's read.",
+     "lookahead_risks": "Last trade before close on early-closing markets (outcome-conditioned); stale last prints; candle must end at or before the snapshot.",
+     "reason": "Coefficients verified in the PDF (full -1.736/0.034, 2025 -1.851/0.021 at 10%, Crypto 0.058, Financials, Climate, Economics; my arithmetic matches +1.49c/+0.14c/+3.57c). Two design flaws fixed: (1) a + 95b extrapolates a straight line fitted over all prices and is driven by the longshot end; the primary statistic is now the local mean (Y - ask) in the 85-97c band; (2) BDW's last trade before close conditions on the outcome for markets that close when the event happens (the CLAUDE.md closedTime landmine) and is a stale print; restricted to series with rule-fixed scheduled close and a two-sided ask at a fixed horizon from the scheduled close. Run first: it gates the trading rows."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-901",
+   "slug": "kalshi-daily-favourite-pooled-holdout",
+   "kind": "market-structure",
+   "claim": "On Kalshi KXETHD (17:00 ET event), KXINX, KXNASDAQ100, KXHIGH* (city daily highs), KXINXW, KXNASDAQ100W, KXWTIW and KXGOLDW, buying per event the single highest-priced contract whose two-sided YES ask is in [0.85, 0.97] at the snapshot (dailies T-60m before scheduled close; KXHIGH* 10:00 station-local on the target date; weeklies T-24h), at the ask plus the per-order ceil fee on 10 contracts, held to settlement, earns a mean net return above +0.5% per dollar on events settling 2025-05-01 onward, excluding KXBTCD, the 20 SURVEY days and Hurst's crypto test windows.",
+   "origin": [
+    "web sweep 2026-12-19 (kalshifavourite): Pooled favourite taker test on a disjoint holdout",
+    "https://www.karlwhelan.com/Papers/Kalshi.pdf",
+    "repo:/home/user/polymarket-arbitrage/mandel/state/children/registry.json",
+    "repo:/home/user/pointless-repo/docs/SURVEY_2026-10-01.md",
+    "https://api.elections.kalshi.com/trade-api/v2/series/KXBTCD"
+   ],
+   "trial": {
+    "statistic": "Calendar-day-clustered mean net return per dollar (all families on one day = one cluster); secondary family random-effects estimate; count- and volume-weighted side by side.",
+    "null": "Mean net return per dollar <= 0.",
+    "procedure": "Freeze families, band, snapshots, exclusions before any read. Last 1-minute candle ending at or before the snapshot; fee ceil(0.07 x mult x 10 x p x (1-p)) from /series fee_type and multiplier; drop events closing before schedule; hold to Kalshi result. Group-sequential looks at 150, 300, 450 day-clusters, O'Brien-Fleming spending, futility if estimate < 0 at look 2. Run only if kalshi-favourite-band-excess-post-bdw does not park it.",
+    "data": "Kalshi public /series, /historical/markets and candlesticks, /markets and candlesticks; keyless.",
+    "min_n": 450,
+    "pass": "At the final look: mean >= +0.5% per dollar with OBF-adjusted day-clustered t >= 2.0, both chronological halves positive, >= 5 of 8 families with positive point estimates, no family > 40% of P&L, volume-weighted mean also > 0, Holm across the lane's kept rows. A pass goes to a minimum-size paper record and the pre-live gate only.",
+    "controls": "Disjoint from Hurst and SURVEY days; one entry per event; asks only; station-local weather snapshot (CLAUDE.md invariant); crypto pair counts as one family and index pair as one family in the power claim."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "kalshifavourite",
+    "evidence_quality": "mixed",
+    "replication": "BDW is one working paper to April 2025; its 2025 coefficient (b 0.021) implies +0.14c at 95c, i.e. near-complete decay. Cardozo et al. report +0.83c/$ at >=90c on Polymarket (abstract). No post-2025 Kalshi replication found.",
+    "extends": "near-miss",
+    "venue": "Kalshi",
+    "prior": 0.1,
+    "consistency": "mixed",
+    "priority": 2,
+    "learnings": "Hurst kalshi-btc-daily-favourite-oos (inconclusive), kalshi-btc-hourly-tails (+0.63% t 1.0), crypto-binaries-all-horizons; Result 22 (index hourly: book beats lognormal; no favourite read); T-378 not_supported; T-885/T-832 width tests on the weeklies.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (BDW and SURVEY verified; Hurst metrics verified in children registry; /series fee_type quadratic multiplier 1 re-read for KXETHD, KXHIGHNY, KXINX; cutoff not re-opened, 429)",
+     "replication_concerns": "Hurst daily BTC+SHIB: first 29 days +4.6% t 3.7, then t 0.7-1.8; OOS +1.10% t 0.53. SURVEY: favourite excess below the 2-4c taker toll. Kampakis (abstract): favourite gap sign flips with weighting on Polymarket.",
+     "data_notes": "Keyless Kalshi candles with yes_bid/yes_ask; KXETHD is an hourly-frequency series, the 17:00 ET event must be selected by ticker time. Weeklies KXWTIW/KXGOLDW at T-24h overlap T-832/T-885 dispersion tests (same events, different statistic).",
+     "lookahead_risks": "Candle end <= entry; asks not prints; early-closing markets dropped; fee_type read as of entry date.",
+     "reason": "Power arithmetic checks (5,118 trades; Hurst SE 2.08%, design effect ~3.7; 913/1,792 days) and the fee arithmetic (ceil 4c on 10 contracts at 95c = 0.42%/$). Fixes: (a) the holdout is not disjoint: Hurst's addendum 19/28 crypto reads (14 series, Sept-Oct 2026, daily SHIB and hourly ladders) also cover KXETHD-type days, so those windows are excluded too; (b) 'T-60m before close' on KXHIGH* lands after the daily peak where the outcome is mostly observed, mixing a different mechanism (row 8); weather snapshot moved to 10:00 station-local; (c) run only if the band-excess replication does not park it. Price-only on fairly liquid books, so negative base rate; Hurst's own crypto favourite reads decayed."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-902",
+   "slug": "kalshi-favourite-one-tick-spread-taker",
+   "kind": "market-structure",
+   "claim": "Within kalshi-daily-favourite-pooled-holdout's entry set, entries whose entry-candle spread is one tick earn a mean net return per dollar > 0 and above entries with wider spreads, within matched 3c price bands.",
+   "origin": [
+    "web sweep 2026-12-19 (kalshifavourite): Favourites only where the spread is one tick",
+    "repo:/home/user/pointless-repo/docs/SURVEY_2026-10-01.md",
+    "https://www.karlwhelan.com/Papers/Kalshi.pdf"
+   ],
+   "trial": {
+    "statistic": "Day-clustered mean net per dollar in the one-tick subset; band-matched difference vs wider-spread entries.",
+    "null": "Subset mean <= 0.",
+    "procedure": "As the pooled holdout; split at entry by spread from the same candle; stratify by 3c ask band and family; no depth condition on historical data.",
+    "data": "As the pooled holdout.",
+    "min_n": 300,
+    "pass": "Subset mean > 0 with day-clustered t >= 2.0 over >= 300 day-clusters and band-matched difference > 0, under the pooled test's Holm family.",
+    "controls": "Split fixed before data; price-band and family stratification; read only at the pooled test's looks."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "kalshifavourite",
+    "evidence_quality": "mixed",
+    "replication": "BDW Table 6: slope 0.032 in the highest-volume quintile vs 0.045 in the lowest, so the bias is smaller but present where books are deep.",
+    "extends": "near-miss",
+    "venue": "Kalshi",
+    "prior": 0.08,
+    "consistency": "mixed",
+    "priority": 3,
+    "learnings": "SURVEY toll 2-4c vs 1.5-4c excess; T-791 (improve-only touch maker, conditions on spread width as maker).",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (SURVEY toll and BDW Table 6 checked)",
+     "replication_concerns": "No source on spread-conditioned favourite returns.",
+     "data_notes": "Spread and ask depth from the same candle/orderbook; candle data carry bid/ask but not depth at the ask before the cutoff, so the >=10 contracts condition is forward-only or dropped for the historical part.",
+     "lookahead_risks": "Spread must be measured on the entry candle; depth unavailable historically.",
+     "reason": "Not an independent test: a subset split of the pooled holdout. Kept only as a pre-registered secondary of that test, read at the same looks under the same Holm family. Added confound control: one-tick spreads at 85-97c concentrate where the outcome is nearly determined, so compare within price band and time-to-close. BDW Table 6 quintile slopes (0.045 to 0.032) verified."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-903",
+   "slug": "kalshi-favourite-excess-thin-vs-deep-volume",
+   "kind": "market-structure",
+   "claim": "In kalshi-daily-favourite-pooled-holdout's entry set, the favourite settle-minus-ask excess per dollar in the lowest within-family tercile of contracts traded before entry exceeds the highest tercile's by >= 1 percentage point.",
+   "origin": [
+    "web sweep 2026-12-19 (kalshifavourite): Favourite excess lives in thin events",
+    "https://arxiv.org/abs/2612.15568",
+    "https://www.karlwhelan.com/Papers/Kalshi.pdf",
+    "https://arxiv.org/abs/2609.12878"
+   ],
+   "trial": {
+    "statistic": "Tercile difference of mean excess, day-clustered; reported beside it the volume-weighted mean net per dollar (weights = contracts at the ask up to $500).",
+    "null": "Difference <= 0.",
+    "procedure": "Terciles of pre-entry traded contracts within family, cut points from the first 25% of days; otherwise as the pooled holdout.",
+    "data": "As the pooled holdout, plus /markets/trades or /historical/trades counts before entry.",
+    "min_n": 450,
+    "pass": "Difference >= 1pp with day-clustered 95% lower bound > 0. A pass is evidence against funding any count-weighted favourite rule.",
+    "controls": "Volume counted only before entry; within-family terciles; cut points frozen early."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "kalshifavourite",
+    "evidence_quality": "mixed",
+    "replication": "Only BDW on Kalshi; the volume-weighting result is Polymarket and read as an abstract.",
+    "extends": "method",
+    "venue": "Kalshi",
+    "prior": 0.3,
+    "consistency": "consistent",
+    "priority": 2,
+    "learnings": "CLAUDE.md: liquid Polymarket calibrated within noise; T-889; Kampakis.",
+    "verifier": {
+     "decision": "keep",
+     "source_verified": "partly (BDW full; Kampakis and Cardozo abstracts only)",
+     "replication_concerns": "Volume-weighting result is Polymarket, abstract only; BDW finds the slope only modestly lower in deep quintiles.",
+     "data_notes": "Pre-entry traded contracts from /markets/trades (min_ts/max_ts, count_fp; docs page verified), keyless per the spec (security []).",
+     "lookahead_risks": "Volume counted strictly before entry; final volume must never be used (BDW's quintiles are on final volume).",
+     "reason": "Decision-useful descriptive test whose pass argues against funding; Kampakis abstract verified (-12.3pp count-weighted vs +6.3pp volume-weighted in 0.90-0.95, taker -14% to -53%); Cardozo abstract verified (+0.83c/$ at >=90c, absent in Sports). Pass bar is the tercile difference; the volume-weighted mean is a report. Near T-889 (depth moderation of ladder dispersion) but a different statistic."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-904",
+   "slug": "kalshi-favourite-excess-horizon-sign-map",
+   "kind": "market-structure",
+   "claim": "On Kalshi KXHIGH* daily-high ladders settling before 2025-05-01, the favourite bucket's (mid >= 0.70) mean (Y - mid) is lower at T-6h before scheduled close than at T-24h before scheduled close.",
+   "origin": [
+    "web sweep 2026-12-19 (kalshifavourite): Sign map of weather favourite excess by horizon",
+    "https://arxiv.org/html/2602.19520v1",
+    "https://arxiv.org/abs/2610.13593",
+    "repo:/home/user/pointless-repo/docs/SURVEY_2026-10-01.md"
+   ],
+   "trial": {
+    "statistic": "City-day-clustered mean (Y - mid) at each horizon; difference T-24h minus T-6h; peak-relative version reported.",
+    "null": "Difference <= 0.",
+    "procedure": "Horizons from each market's scheduled close_time; station-local times reported; mids from two-sided candles; no trades.",
+    "data": "Kalshi /historical KXHIGH* candles and results; station UTC offsets.",
+    "min_n": 400,
+    "pass": "Difference > 0 with city-day-clustered 95% lower bound > 0 over >= 400 city-days, and T-6h excess < 0.",
+    "controls": "Pre-holdout events only; local-time invariant; Holm with the lane."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "kalshifavourite",
+    "evidence_quality": "mixed",
+    "replication": "Le (full) and Qiu (abstract) agree on short-horizon favourite overpricing; SURVEY pools horizons.",
+    "extends": "method",
+    "venue": "Kalshi",
+    "prior": 0.2,
+    "consistency": "consistent",
+    "priority": 4,
+    "learnings": "CLAUDE.md weather: book beats NWS (Results 7) and Hurst's Open-Meteo forecast lost 23%/$; T-885 uses KXHIGH* as its calibrated control.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (Le full to 100k chars; Qiu abstract; SURVEY full)",
+     "replication_concerns": "Le and Qiu are horizon calibrations on prints; Le excludes >95c.",
+     "data_notes": "KXHIGH* candles before 2025-05-01 via /historical; station UTC offsets from settlement stations.",
+     "lookahead_risks": "UTC vs station-local (CLAUDE.md invariant); mids only from two-sided books.",
+     "reason": "Le's weather slopes verified (0.69-0.97 within 48h, 1.20-1.37 beyond), but Le's horizons count to close, not to the 16:00 peak, and Qiu's abstract does not anchor its 1-12h on the peak (md corrected). As written it would also choose the pooled test's weather horizon by reading the holdout's own days, which is snooping. Fixed: horizons from scheduled close_time (peak-relative reported), and run only on events settling before 2025-05-01 so it cannot touch the holdout. Weather is already out of trading and the book beats every forecast tried, so this is a diagnostic only."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-905",
+   "slug": "kalshi-favourite-after-longshot-taker-flow",
+   "kind": "flow",
+   "claim": "In kalshi-daily-favourite-pooled-holdout's entry set, the settle-minus-ask excess differs between favourites whose prior-60-minute taker volume is >= 70% on the longshot side and those with >= 70% on the favourite side.",
+   "origin": [
+    "web sweep 2026-12-19 (kalshifavourite): Favourites after longshot-side taker flow",
+    "https://www.karlwhelan.com/Papers/Kalshi.pdf",
+    "https://docs.kalshi.com/api-reference/market/get-trades",
+    "https://arxiv.org/abs/2609.12878"
+   ],
+   "trial": {
+    "statistic": "Difference in mean excess (longshot-flow minus favourite-flow), day-clustered, two-sided.",
+    "null": "Difference = 0.",
+    "procedure": "Sum count_fp by taker_outcome_side over [entry-60m, entry), block trades excluded; classify; otherwise as the pooled holdout.",
+    "data": "Kalshi /markets/trades and /historical/trades, candles, results; keyless.",
+    "min_n": 300,
+    "pass": "|Difference| >= 1pp with day-clustered two-sided p < 0.05 and >= 300 entries per subset; only a positive difference with the longshot-flow subset netting > 0 after fee goes to paper.",
+    "controls": "Trades strictly before entry; 70% threshold fixed; Holm with the lane."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "kalshifavourite",
+    "evidence_quality": "anecdotal",
+    "replication": "None; the flow split is new.",
+    "extends": "new-market",
+    "venue": "Kalshi",
+    "prior": 0.1,
+    "consistency": "mixed",
+    "priority": 4,
+    "learnings": "Hurst kalshi-perps-maker-taker (taker flow informative); T-793 maker toxicity filter; Result 18 informed wallets.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (Kalshi trades doc full; BDW full; Cardozo abstract)",
+     "replication_concerns": "No source; flow split new.",
+     "data_notes": "Keyless /markets/trades and /historical/trades; exclude is_block_trade.",
+     "lookahead_risks": "Trades strictly before entry; created_time in seconds.",
+     "reason": "Mechanism is anecdotal and the measured evidence points the other way: Hurst's 6.0M-trade Kalshi perp tape shows taker flow predicts price (makers lose -1.6 to -3.7 bp at 5 min), so longshot-side taker flow may be informed and the favourite worse. Made two-sided; trades taker_outcome_side field verified in Kalshi docs (taker_side deprecated)."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-906",
+   "slug": "kxhigh-post-peak-observed-bucket-favourite",
+   "kind": "market-structure",
+   "claim": "On Kalshi KXHIGH* daily-high markets at 19:00 station-local standard time on the target date, the bucket containing the running maximum of routine METAR temperatures valid at or before 18:40 local, with >= 1F margin to both edges, when its two-sided YES ask is in [0.85, 0.98], earns > 0 per dollar bought at the ask plus the 10-contract ceil fee, held to settlement.",
+   "origin": [
+    "web sweep 2026-12-19 (kalshifavourite): Weather favourite after the daily peak is observed",
+    "https://mesonet.agron.iastate.edu/request/asos/1min.phtml",
+    "https://api.elections.kalshi.com/trade-api/v2/series/KXBTCD",
+    "https://arxiv.org/abs/2610.13593"
+   ],
+   "trial": {
+    "statistic": "City-day-clustered mean net per dollar; settle rate vs mean ask.",
+    "null": "Mean <= 0.",
+    "procedure": "Running max from IEM routine METAR rows only; bucket edges from the market; candle ask at or before 19:00 local; hold to Kalshi result; report the rate at which the observed bucket is not the settled bucket.",
+    "data": "Kalshi KXHIGH* candles, /series and results (keyless); IEM ASOS routine hourly download (keyless).",
+    "min_n": 300,
+    "pass": "Mean > 0 with city-day-clustered t >= 2.0 over >= 300 city-days and no city > 25% of P&L; any pass goes to a paper record only.",
+    "controls": "Only observations public before the snapshot; station-local standard time; settlement source per city; one-minute archive used only as a check."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "kalshifavourite",
+    "evidence_quality": "anecdotal",
+    "replication": "None found.",
+    "extends": "new-market",
+    "venue": "Kalshi",
+    "prior": 0.08,
+    "consistency": "mixed",
+    "priority": 3,
+    "learnings": "T-378 not_supported; T-821 (sports post-final lag, untested); CLAUDE.md weather invariant (forecasts abstain after 17:00 local); Hurst weather forecast killed.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (/series settlement source verified; IEM download page opened; Qiu abstract does not concern post-peak)",
+     "replication_concerns": "None found.",
+     "data_notes": "IEM ASOS/METAR routine hourly archive keyless with request limits; one-minute archive as a check only.",
+     "lookahead_risks": "METAR publication lag; 6-hour max groups arrive after their period; CLI climate day uses local standard time.",
+     "reason": "Plausible residual-risk structure but closest to measured failures of near-certain carry (T-378 not_supported) and CLAUDE.md's rule that past the peak the market prices an observed value; the [0.85, 0.98] band selects exactly the days the book doubts (fronts, rounding, station mismatch), so adverse selection is the default. Data fix: decision-time observations from IEM's routine hourly METAR download (opened: keyless, 1,000 station-year limit), using only obs valid at least 20 minutes before the snapshot; settlement-source basis checked (KXHIGHNY lists The Weather Company, verified)."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-907",
+   "slug": "tip-month-end-extension-auction-dose",
+   "kind": "flow",
+   "claim": "On TIP (2003-12..2026-11, adjusted closes), the last-NYSE-session return exceeds the mean of other sessions by at least 3 bp net of 1 bp a side, positive in both halves. Reported alongside: the residual TIP minus beta x IEF on that session exceeds its other-session mean, and the last-session residual rises with the month's TIPS supply dose.",
+   "origin": [
+    "web sweep 2026-12-19 (rebalanceflow): TIPS month-end index extension with an auction-supply dose",
+    "https://www.betashares.com.au/wp-content/uploads/2023/09/UTIP-methodology.pdf",
+    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query",
+    "https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf",
+    "https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf"
+   ],
+   "trial": {
+    "statistic": "Primary: mean last-session TIP log return minus mean on other sessions (bp). Secondary: the same difference for r_TIP - b*r_IEF, with b the OLS beta over the 252 sessions ending T-1. Tertiary: HAC slope of the last-session residual on standardized D_m = sum over TIPS issues with issue_date in (previous month's last business day, this month's last business day] of offering_amt x original term in years (D_m = 0 if none).",
+    "null": "Primary difference <= 0; residual difference <= 0; slope <= 0.",
+    "procedure": "Month-end = last NYSE session in daily-history-TIP. Hold TIP close(T-1) to close(T). Studentized circular block bootstrap (21-session blocks) for both differences. Halves 2003-12..2014-12 / 2015-01..2026-11. Report splits at 2021-01-14 (index pricing 3 pm to 4 pm) and 2023-02-01 (TIP moved to the ICE index). Dose slope with and without calendar-month dummies. Diagnostics only: mean T-2..T and T+1..T+2 excess. Synthetic TIPS return from fred-DFII10 as a check. Ex-dividend sessions flagged.",
+    "data": "daily-history-TIP, daily-events-TIP, daily-history-IEF, fred-DFII10 (archived); Treasury Fiscal Data auctions_query, TIPS records 1997-2026 (keyless).",
+    "min_n": 275,
+    "pass": "Primary difference >= 3 bp net, one-sided bootstrap p < 0.05, both halves > 0. Call it a TIPS-index flow only if the residual difference is > 0 with one-sided p < 0.10. Otherwise record the pass as T-574's nominal premium carried into TIP, adding no independent weight. The dose slope is reported, not required.",
+    "controls": "Holm across this lane's pass-bearing family (this row, LQD residual, bond-leg sign, quarter-end gap, Friday dose). FOMC and pre-holiday overlaps reported. MDE stated before the run: last-session SE is about 2-3 bp on roughly 275 month-ends."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "rebalanceflow",
+    "evidence_quality": "mixed",
+    "replication": "No study of TIPS month-end returns found. Hartley-Schwarz cover nominal Treasuries only (1990-2018), with their 2015-2019 window insignificant. Decay since publication is expected.",
+    "extends": "worked",
+    "venue": "TIP on any US broker (Alpaca); CME ZN as a duration hedge if used",
+    "prior": 0.18,
+    "consistency": "no evidence",
+    "priority": 1,
+    "learnings": "CLAUDE.md's edge section covers prediction markets, not ETF calendar flows. The standing lessons that apply: published premia decay, and T-574 (supported, decayed) is the parent. This is a flow premium, not a reference-price edge.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: the Bloomberg TIPS methodology (Betashares PDF) was opened in full and confirms the Returns/Projected Universe, last-business-day rebalance, TIPS excluded from the nominal and Agg indices, and the 3 pm to 4 pm move on 2021-01-14. Fiscal Data auctions confirm $8-26bn month-end issues for 2024-2026. Partly wrong on history (see reason).",
+     "replication_concerns": "No TIPS month-end study found. Hartley-Schwarz is nominal only. Its 2015-2019 window is smaller but the last day is still significant (0.13***), so the research's 'insignificant' was wrong. T-574's review saw decay since 2022.",
+     "data_notes": "daily-history-TIP, daily-events-TIP, daily-history-IEF and fred-DFII10 are in mandel/archive INDEX.json. Fiscal Data auctions_query is keyless (filter inflation_index_security:eq:Yes). The dose is identified mostly by pre-2011 zero months and by growth in issue size, because the post-2011 rotation is fixed by calendar month.",
+     "lookahead_risks": "None in the calendar primary. The dose uses auction sizes announced before month-end. Yahoo adjusted closes are fine, but TIP's lumpy inflation distributions fall near month turns, so ex-dates are flagged. ICE vs Bloomberg snapshot timing after 2023-02 was not opened.",
+     "reason": "The mechanism checks out but three facts were wrong or missing. (1) The TIP ETF tracked Bloomberg Series-L only until 2023-01-31; since 2023-02-01 it tracks the ICE US Treasury Inflation Linked Bond Index (iShares fund page, opened). (2) The research says a TIPS issue settles at every month-end. Fiscal Data (all 270 TIPS records, opened) shows that pattern only from 2011. Before that, issues were mid-month (the 15th) a few times a year, plus month-end reopenings in Jan/Apr/Jul/Oct from 2004-07. So the dose must sum every issue dated since the previous rebalance, with zero in months without one. (3) TIPS co-move with nominals, so raw TIP can pass only because of T-574's nominal premium. A residual over beta-matched IEF is needed before the result is called TIPS-specific. Also folded in: the T-2..T and T+1..T+2 day profile from the dropped day-count row, as diagnostics. md corrected (TIP index switch, issue history)."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-908",
+   "slug": "ig-corporate-etf-month-end-extension",
+   "kind": "flow",
+   "claim": "Over 2002-07..2026-11, the duration-hedged residual r_LQD - b*r_IEF on the last NYSE session of the month exceeds its mean on other sessions by at least 2 bp, positive in both halves. Raw LQD and VCIT's residual (2009-11..) are reported.",
+   "origin": [
+    "web sweep 2026-12-19 (rebalanceflow): Investment-grade corporate ETF month-end extension, beyond Treasuries",
+    "https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf",
+    "https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf",
+    "https://www.spglobal.com/spdji/en/documents/methodologies/iBoxx iShares $ Investment Grade Corporate Bond Index Guide (last updated May 2023).pdf",
+    "https://ideas.repec.org/a/oup/rfinst/v32y2019i1p1-41..html"
+   ],
+   "trial": {
+    "statistic": "Mean last-session residual minus mean other-session residual (bp); b = OLS beta of LQD on IEF over the 252 sessions ending T-1.",
+    "null": "Residual difference <= 0.",
+    "procedure": "Adjusted closes, close(T-1) to close(T). Circular block bootstrap (21 sessions). Halves 2002-07..2014-06 / 2014-07..2026-11. Net figure after 1 bp a side on each leg reported. Raw LQD difference reported (expected to inherit T-574). HYG reported as an equity-sensitive comparison. VCIT minus b*IEF reported for sign.",
+    "data": "daily-history-LQD, daily-events-LQD, daily-history-IEF, daily-history-HYG (archived); VCIT Yahoo daily (fetch).",
+    "min_n": 280,
+    "pass": "Residual difference >= 2 bp gross with one-sided p < 0.05 and both halves > 0. VCIT same sign reported, not required.",
+    "controls": "Ex-dividend sessions flagged; 2008-09..2009-03 and 2020-03 excluded in a robustness arm. Holm with the lane family."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "rebalanceflow",
+    "evidence_quality": "mixed",
+    "replication": "Etula et al. find corporate yields behave like a mix of stocks and Treasuries around month-end (1995-2013). No direct ETF replication found. Expect the spread part to be small.",
+    "extends": "worked",
+    "venue": "LQD, VCIT on Alpaca",
+    "prior": 0.12,
+    "consistency": "no evidence",
+    "priority": 2,
+    "learnings": "T-574 (parent, decayed); T-430 (LQD-IEF credit timing failed); Etula's hybrid corporate pattern.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: Hartley-Schwarz and Etula opened in full (Etula: corporate yields behave like a hybrid of stocks and Treasuries, 1995-2013). The index rebalance rule was not opened (403). Dick-Nielsen-Rossi was snippet only.",
+     "replication_concerns": "No ETF-level replication. Etula's hybrid result implies the credit residual takes part of the equity month-end reversal, so its sign is ambiguous a priori. T-430 (LQD-minus-IEF timing) failed, though as a level rule.",
+     "data_notes": "LQD, IEF and HYG are archived; VCIT needs a Yahoo daily fetch, which is keyless (personal-use terms; Mandel already archives Yahoo dailies).",
+     "lookahead_risks": "Beta must use sessions ending T-1. LQD's price-to-NAV gaps in 2008 and 2020-03 are flagged; ex-dividend sessions flagged.",
+     "reason": "Raw LQD carries about 8 years of Treasury duration, so a raw pass mostly re-finds T-574. The only new information is the credit residual. The fix makes the residual LQD minus beta x IEF the primary and reports raw LQD. Also corrected: LQD's benchmark is the iBoxx USD Liquid Investment Grade Index (iShares page, opened). The cited 'iBoxx iShares $ IG corporate' guide is a different document that was not opened (403), so the last-business-day rebalance for LQD's index is unverified. md annotated."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-909",
+   "slug": "bond-leg-sign-by-mtd-stock-bond-gap",
+   "kind": "flow",
+   "claim": "Over 2003-12..2026-11, the equal-weight TIP+IEF return from close(T-2) to close(T) is higher in months where SPY beat TLT month-to-date by more than 2 pp at the T-3 close than in months where TLT beat SPY by more than 2 pp, by at least 5 bp.",
+   "origin": [
+    "web sweep 2026-12-19 (rebalanceflow): Bond leg of the stock-bond rebalancing sign on fresh bond ETFs",
+    "https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf",
+    "https://www.nber.org/papers/w33554",
+    "https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf"
+   ],
+   "trial": {
+    "statistic": "Mean pooled TIP+IEF two-session return in stock-over-bond months minus in bond-over-stock months (bp).",
+    "null": "Difference <= 0.",
+    "procedure": "T-345's signal construction. Middle months dropped. 10,000-draw month-label permutation plus a 3-month block bootstrap. Halves split at 2015-01. Costs 1 bp a side. TIP alone and IEF alone reported.",
+    "data": "daily-history-SPY, TLT, TIP, IEF (archived).",
+    "min_n": 120,
+    "pass": "Difference >= 5 bp with one-sided p < 0.05 under both nulls and the same sign in both halves.",
+    "controls": "Threshold fixed at 2 pp, no grid. Holm with the lane family. MDE (about 13 bp at 80% power, from about 60 months per arm at about 50 bp two-day sd) stated before the run."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "rebalanceflow",
+    "evidence_quality": "mixed",
+    "replication": "In-sample only (1997-2023) for 10-year futures. A footnote says results strengthen through 2025. No ETF replication found.",
+    "extends": "worked",
+    "venue": "TIP, LQD, BND on Alpaca",
+    "prior": 0.1,
+    "consistency": "no evidence",
+    "priority": 3,
+    "learnings": "T-345 (supported, -45.6 bps); X-a500a4a7 secondary spread -54.9 bps in signal months; T-450 and T-586 failed.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: HMM PDF opened in full. Table 3: a one-sd Calendar decrease raises equity returns about 16.9 bps and lowers bond returns about 2.3 bps (Threshold 15.9 / 4.1); the week4 dummy is 0.0004*** on 10y futures; the footnote extends the sample through 2025 with stronger results.",
+     "replication_concerns": "HMM is in-sample (1997-2023). T-450 (slope on SPY-AGG) and T-586 (threshold, post-sample) failed. The bond leg is about a seventh of the equity leg.",
+     "data_notes": "SPY, TLT, TIP and IEF are archived.",
+     "lookahead_risks": "Signal at the T-3 close; the hold runs close(T-2) to close(T). No overlap.",
+     "reason": "The design pooled LQD and BND. LQD's credit leg moves with SPY's month-end reversal, the opposite sign to the bond buying it is meant to detect. BND tracks the Bloomberg US Aggregate Float Adjusted Index (Vanguard page, opened), AGG's twin, so it is not fresh. Fix: pool TIP and IEF, pure rate assets. T-345's secondary only reported the SPY-minus-TLT spread in signal months, never an IEF bond-leg sign split. Power is stated: an MDE of about 13 bp against a 5 bp bar means an effect near HMM's size passes only by luck."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-910",
+   "slug": "quarter-end-bond-weakness-by-qtd-gap-sign",
+   "kind": "flow",
+   "claim": "On the last session of quarter-end months, the pooled return of TIP (2003-12..) and the synthetic 10-year (1990-01..2026-11) is lower when the bond leg beat equities quarter-to-date at the T-3 close than when equities beat bonds, by at least 5 bp.",
+   "origin": [
+    "web sweep 2026-12-19 (rebalanceflow): Quarter-end bond weakness conditioned on the quarter's stock-bond gap",
+    "https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf",
+    "https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf",
+    "https://investing.com/news/economy/us-pension-rebalancing-could-boost-bonds-international-stocks-banks-say-2902228"
+   ],
+   "trial": {
+    "statistic": "Mean last-session return in bond-over-stock quarters minus in stock-over-bond quarters (bp), pooled and per asset.",
+    "null": "Difference >= 0.",
+    "procedure": "QTD gap from ^GSPC/SPY minus TLT (the synthetic 10y before TLT exists) at the T-3 close. Welch t plus a permutation over quarters. Pre-2003 synthetic subsample reported separately. LQD reported, not pooled.",
+    "data": "daily-history-TIP, SPY, TLT, -GSPC; fred-DGS10 (archived).",
+    "min_n": 90,
+    "pass": "Pooled difference <= -5 bp with one-sided p < 0.10, and the same sign in the 1990-2002 synthetic subsample.",
+    "controls": "Does not alter T-859's forward test. MDE (about 11 bp) reported. Holm with the lane family."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "rebalanceflow",
+    "evidence_quality": "mixed",
+    "replication": "No study conditions quarter-end bond returns on the gap sign. HMM's equity quarter-month split is in-sample.",
+    "extends": "worked",
+    "venue": "LQD, TIP, IEF on Alpaca",
+    "prior": 0.08,
+    "consistency": "no evidence",
+    "priority": 4,
+    "learnings": "T-859 (blocked forward; IEF -13.1 bp t -2.83 in-sample); T-345 quarter-end grid row; T-574 'weak at quarter-ends'.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: Hartley-Schwarz Table 5 quarter-end panel checked. HMM says predictability rises toward quarter-end (Panel B of Table 2 described in the text).",
+     "replication_concerns": "In-sample only; few quarters.",
+     "data_notes": "fred-DGS10 synthetic, ^GSPC, SPY, TLT, TIP archived.",
+     "lookahead_risks": "The gap must be read at the T-3 close; the synthetic 10y uses DGS10 daily closes (no stamp issue).",
+     "reason": "The conditioner is new and does not duplicate T-859's unconditional forward test. But LQD again mixes in an equity-credit sign, and on about 46 quarters a side the MDE is about 11 bp. Fix: use TIP plus T-574's synthetic 10-year over 1990-01..2026-11, so the pre-2003 quarters are out-of-time relative to T-859's ETF reproduction. LQD is reported only. Note: the 2026-12-15 verifier dropped the quarter-end equity dose because T-345's quarter-end grid row is weaker (-37.5 vs -49.6 bps). Hartley-Schwarz Table 5 (opened) has the quarter-end last-day 10y mean at 0.07, not significant, against 0.14 for all month-ends, which agrees with T-859."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-911",
+   "slug": "bond-month-end-post-publication-decay",
+   "kind": "market-structure",
+   "claim": "Pooled over IEF, TLT, TIP and LQD, the last-session excess return (last session minus other-session mean) after 2019-12-01 is less than half its 2003-01..2019-11 value.",
+   "origin": [
+    "web sweep 2026-12-19 (rebalanceflow): Post-publication decay of the bond month-end premium",
+    "https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf",
+    "https://libertystreeteconomics.newyorkfed.org/2024/09/end-of-month-liquidity-in-the-treasury-market/",
+    "https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf",
+    "https://www.cxoadvisory.com/bonds/term-premium-end-of-month-effect/"
+   ],
+   "trial": {
+    "statistic": "D = mean post-2019-12 pooled excess - 0.5 x mean pre excess (bp), month-level; secondary: post-2025-03-01 mean with CI.",
+    "null": "D >= 0 (no decay beyond half).",
+    "procedure": "Equal-weight pooled panel, adjusted closes. Month-level block bootstrap (3-month blocks) for D. Per-asset D reported, with TIP and LQD flagged as the unseen assets. Also report 'persistence shown' if the lower 90% bound of D > 0.",
+    "data": "daily-history-IEF, TLT, TIP, LQD (archived).",
+    "min_n": 84,
+    "pass": "Upper 90% bound of D < 0: decay confirmed, and T-576's prior is cut to the post-period estimate. If neither bound excludes 0, record 'decay not resolved' and leave T-574's weight unchanged.",
+    "controls": "Break dates fixed in advance. Outside the lane's Holm family (method test). 2022 split reported."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "rebalanceflow",
+    "evidence_quality": "mixed",
+    "replication": "Hartley-Schwarz 2015-2019 window insignificant; NY Fed finds growing volume; CXO says TLT since 2002 does not corroborate.",
+    "extends": "method",
+    "venue": "n/a (a method test feeding T-576 and the sleeve)",
+    "prior": 0.25,
+    "consistency": "consistent",
+    "priority": 2,
+    "learnings": "CLAUDE.md standing lesson that published premia decay; T-574 review; T-576 paper record.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: Hartley-Schwarz Table 4 (2015-2019: last day 0.13***, last two 0.08, last three 0.27***) and the NY Fed post (last-day volume +46% vs same weekday 2020-2024, essentially absent before 2015, price impact about 28% lower since 2020), both opened. The CXO snippet was not opened.",
+     "replication_concerns": "T-574's review already saw 2023-26 synthetic +2.7 bp (t 0.5) and IEF since 2022 +7.0 bp. Part of the post window has been seen, so this is not a clean pre-registration for IEF/TLT. TIP and LQD are unseen.",
+     "data_notes": "All archived.",
+     "lookahead_risks": "Break dates are fixed by publication, not searched. 2022 is reported separately (bond bear market).",
+     "reason": "A useful method test, but two flaws. The ratio statistic is unstable when the pre-period mean is small. And the break date 2019-11-22 is not verified: the Rodney White PDF path says 2019/12. Fix: use D = post - 0.5 x pre with a fixed break at 2019-12-01, and a second at 2025-03-01 (the HMM title page reads 'Fisher College WP 2025-03-001'; NBER returned 403, not opened). Drop BND (AGG's twin) and keep IEF, TLT, TIP and LQD. The bar is honest but strict: at about 84 post months, 'decay confirmed' needs a post-2019 mean near zero or below. The research's claim that Hartley-Schwarz's 2015-2019 window is insignificant was wrong (last day 0.13***), which lowers the case for decay already being visible by 2019."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-912",
+   "slug": "friday-month-end-bond-dose",
+   "kind": "flow",
+   "claim": "Pooled over IEF and TIP (2003-01..2026-11), the last-session excess return is larger when the last trading day is a Friday than on other weekdays, by at least 5 bp, net of the ordinary Friday effect.",
+   "origin": [
+    "web sweep 2026-12-19 (rebalanceflow): Friday month-end payment-cycle dose in bond ETFs",
+    "https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf",
+    "https://libertystreeteconomics.newyorkfed.org/2024/09/end-of-month-liquidity-in-the-treasury-market/"
+   ],
+   "trial": {
+    "statistic": "(Mean last-session excess on Friday month-ends - on other month-ends) minus (mean Friday return - mean other-weekday return on non-month-end weeks), bp.",
+    "null": "Difference <= 0.",
+    "procedure": "Adjusted closes. Welch t and a 10,000-draw permutation of the Friday label among month-ends (about 43% Fridays). Settlement-regime splits reported.",
+    "data": "daily-history-IEF, daily-history-TIP (archived).",
+    "min_n": 270,
+    "pass": "Difference >= 5 bp with one-sided p < 0.05.",
+    "controls": "Placebo subtraction built in. MDE about 12 bp stated. Holm with the lane family."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "rebalanceflow",
+    "evidence_quality": "mixed",
+    "replication": "Etula et al. 1995-2013 only; no later replication found. NY Fed notes Friday month-end volume is about 4% below average in the day-of-week adjustment.",
+    "extends": "near-miss",
+    "venue": "IEF, TIP, LQD on Alpaca",
+    "prior": 0.06,
+    "consistency": "no evidence",
+    "priority": 4,
+    "learnings": "T-585 failed; T-574 parent.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: Etula et al. opened (reversals 2-3x larger when the last trading day is a Friday, footnote 7, 1995-2013); NY Fed opened.",
+     "replication_concerns": "No replication after 2013. T-585 (settlement-shift timing) not supported.",
+     "data_notes": "Archived.",
+     "lookahead_risks": "None (weekday known in advance).",
+     "reason": "Two factual errors in the research row. (1) Friday is the last trading day about three times more often than other weekdays (NY Fed post, opened; months ending on Saturday or Sunday), so about 3/7 of month-ends, not 1 in 5. (2) The NY Fed's 'about 4% lower' volume is Fridays in general, not Friday month-ends. Fix: pool IEF and TIP only (LQD's credit leg loads on Etula's equity reversal, the same sign, and inflates the effect), add a non-month-end Friday placebo, and report the settlement regimes (T+3 / T+2 from 2017-09 / T+1 from 2024-05-28), since T-585 failed on Etula's timing mechanism."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-913",
+   "slug": "bndx-hedged-international-month-end",
+   "kind": "flow",
+   "claim": "BNDX (2013-06..2026-11) earns at least 2 bp more over the last US session of the month plus the next session than over other two-session windows, positive in both halves.",
+   "origin": [
+    "web sweep 2026-12-19 (rebalanceflow): Hedged international aggregate month-end extension through BNDX",
+    "https://www.itcmarkets.com/?p=948",
+    "https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf",
+    "https://www.cxoadvisory.com/calendar-effects/seasonal-effects-in-government-bonds-worldwide"
+   ],
+   "trial": {
+    "statistic": "Mean BNDX close(T-1)-to-close(T+1) return minus the mean of other non-overlapping two-session returns (bp).",
+    "null": "Difference <= 0.",
+    "procedure": "Adjusted closes, 2 bp a side, circular block bootstrap, halves split at 2020-01. T alone and T+1 alone reported.",
+    "data": "BNDX Yahoo daily history (fetch).",
+    "min_n": 150,
+    "pass": "Difference >= 2 bp net with one-sided p < 0.05 and both halves > 0 (report-only; outside the lane's Holm family).",
+    "controls": "Ex-dividend sessions flagged."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "rebalanceflow",
+    "evidence_quality": "anecdotal",
+    "replication": "None found. Zaremba-Schabek find minimal monthly seasonality in 25 government bond markets (monthly data, no turn-of-month test seen).",
+    "extends": "new-market",
+    "venue": "BNDX on Alpaca",
+    "prior": 0.05,
+    "consistency": "no evidence",
+    "priority": 5,
+    "learnings": "T-574 (US), T-575 (USD month-end failed).",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "not opened (ITC snippet only; CXO at abstract level)",
+     "replication_concerns": "Zaremba-Schabek report minimal seasonality in 25 government bond markets (monthly data).",
+     "data_notes": "BNDX needs a Yahoo daily fetch (keyless).",
+     "lookahead_risks": "Stale foreign close: the US close prices futures moves after Europe, so the effect can land at T+1.",
+     "reason": "The evidence is thin (an undated ITC snippet that was not opened, plus a contrary Zaremba-Schabek summary at abstract level), but it is a cheap test of the same mechanism in a new index. Fix: keep it outside the lane's Holm family as report-only, so it cannot dilute the TIP and LQD tests. Use the T and T+1 sessions together, because European cash bonds close before the US close and the flow may print in the ETF the next day."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep."
   }
  ]
 }

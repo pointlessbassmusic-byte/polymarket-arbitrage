@@ -1431,5 +1431,181 @@
   ],
   "added": "2026-12-18",
   "from": "discovery sweep 2026-12-18 (ladderwidth)"
+ },
+ "index_extension": {
+  "label": "Bond index month-end extension",
+  "group": "sweep",
+  "patterns": [
+   "\\bindex extension\\b",
+   "\\bmonth[- ]end extensions?\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (rebalanceflow)"
+ },
+ "returns_universe_snapshot": {
+  "label": "Index returns-universe snapshot",
+  "group": "sweep",
+  "patterns": [
+   "\\breturns universe\\b",
+   "\\bprojected universe\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (rebalanceflow)"
+ },
+ "inflation_linked_bonds": {
+  "label": "Inflation-linked bonds (TIPS)",
+  "group": "sweep",
+  "patterns": [
+   "\\btips[- ]benchmarked\\b",
+   "\\binflation[- ]linked\\b",
+   "\\btips (issue|auction)s?\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (rebalanceflow)"
+ },
+ "corporate_bond_index_flow": {
+  "label": "Corporate bond index flow",
+  "group": "sweep",
+  "patterns": [
+   "\\bcorporate (bond )?ind(ex|ices)\\b",
+   "\\bcorporate guide\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (rebalanceflow)"
+ },
+ "stock_bond_gap_sign": {
+  "label": "Stock-bond gap sign",
+  "group": "sweep",
+  "patterns": [
+   "\\bstock[- ]bond gap\\b",
+   "\\bstock[- ]over[- ]bond months?\\b",
+   "\\bbond[- ]over[- ]stock (month|quarter)s?\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (rebalanceflow)"
+ },
+ "payment_cycle_dose": {
+  "label": "Payment-cycle dose (Friday month-ends)",
+  "group": "sweep",
+  "patterns": [
+   "\\bfriday month[- ]ends?\\b",
+   "\\bpayment[- ]cycle\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (rebalanceflow)"
+ },
+ "disease_case_count": {
+  "label": "Disease case-count contracts",
+  "group": "sweep",
+  "patterns": [
+   "\\bmeasles\\b",
+   "\\bcase[- ]counts?\\b",
+   "\\bdengue\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (diseasecounts)"
+ },
+ "reporting_backfill": {
+  "label": "Reporting backfill and late reports",
+  "group": "sweep",
+  "patterns": [
+   "\\bbackfill(?:ed|ing)?\\b",
+   "\\blate reports?\\b",
+   "\\bbackdated\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (diseasecounts)"
+ },
+ "forecast_hub_ensemble": {
+  "label": "Public forecast hub ensembles",
+  "group": "sweep",
+  "patterns": [
+   "\\bflusight\\b",
+   "\\bforecast hubs?\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (diseasecounts)"
+ },
+ "interval_score": {
+  "label": "Weighted interval score",
+  "group": "sweep",
+  "patterns": [
+   "\\bweighted interval scores?\\b",
+   "\\brelative wis\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (diseasecounts)"
+ },
+ "wastewater_signal": {
+  "label": "Wastewater surveillance signal",
+  "group": "sweep",
+  "patterns": [
+   "\\bwastewater\\b",
+   "\\bnwss\\b",
+   "\\bsewersheds?\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (diseasecounts)"
+ },
+ "remaining_update_count": {
+  "label": "Remaining scheduled updates",
+  "group": "sweep",
+  "patterns": [
+   "\\bremaining (?:scheduled )?updates?\\b",
+   "\\bupdate calendar\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (diseasecounts)"
+ },
+ "power_calculation": {
+  "label": "Power calculation",
+  "group": "sweep",
+  "patterns": [
+   "\\bpower calculation\\b",
+   "\\bminimum detectable (effect|edge)\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (kalshifavourite)"
+ },
+ "group_sequential": {
+  "label": "Group-sequential reads",
+  "group": "sweep",
+  "patterns": [
+   "\\bgroup[- ]sequential\\b",
+   "\\bo'brien[- ]fleming\\b",
+   "\\balpha spending\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (kalshifavourite)"
+ },
+ "effective_sample_size": {
+  "label": "Design effect / effective n",
+  "group": "sweep",
+  "patterns": [
+   "\\bdesign effect\\b",
+   "\\beffective sample size\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (kalshifavourite)"
+ },
+ "volume_weighting": {
+  "label": "Count vs volume weighting",
+  "group": "sweep",
+  "patterns": [
+   "\\bvolume[- ]weighted\\b",
+   "\\bcount[- ]weighted\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (kalshifavourite)"
+ },
+ "holdout_partition": {
+  "label": "Disjoint holdout partition",
+  "group": "sweep",
+  "patterns": [
+   "\\bdisjoint holdout\\b",
+   "\\bin-sample days\\b"
+  ],
+  "added": "2026-12-19",
+  "from": "web sweep 2026-12-19 (kalshifavourite)"
  }
 }
