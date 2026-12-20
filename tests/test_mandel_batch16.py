@@ -34,7 +34,7 @@ def test_nw_t_sign():
 
 
 def test_registered_ids():
-    assert set(b.THEORY_MAP) == {"T-866", "T-863", "T-891", "T-911", "T-908", "T-909"}
+    assert set(b.THEORY_MAP) == {"T-866", "T-863", "T-891", "T-911", "T-908", "T-909", "T-918", "T-919"}
     assert set(b.THEORY_MAP.values()) == set(b.HARNESSES)
 
 
@@ -45,3 +45,17 @@ def test_month_excess_and_last_flags():
     ex = b.month_excess(r, "2020-01-01", "2020-01-31")
     assert abs(ex["2020-01"] - 0.01) < 1e-12
     assert b._last_flags(days)[19] and not b._last_flags(days)[18] and b._last_flags(days)[20]
+
+
+def test_on_simple_and_flat_days():
+    bars = {"2020-01-02": (10.0, 10.5, 9.5, 10.0, 10.0), "2020-01-03": (10.2, 10.4, 10.0, 10.2, 10.2)}
+    on, intra, flat = b.on_simple(bars)
+    assert abs(on["2020-01-03"] - 0.02) < 1e-12
+    assert intra["2020-01-03"] == 0.0
+    assert flat == {"2020-01-03"}
+
+
+def test_corwin_schultz_non_negative():
+    bars = {f"2015-01-{d:02d}": (10.0, 10.1 + 0.01 * d, 9.9, 10.0, 10.0) for d in range(2, 12)}
+    s = b.corwin_schultz(bars, "2015-01-01", "2015-12-31")
+    assert s >= 0 and s < 0.05

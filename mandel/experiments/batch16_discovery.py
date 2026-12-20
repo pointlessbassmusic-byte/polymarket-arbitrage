@@ -499,3 +499,209 @@ HARNESSES.update({
     "b16_bond_leg_by_gap": b16_bond_leg_by_gap,
 })
 THEORY_MAP.update({"T-911": "b16_bond_month_end_decay", "T-908": "b16_ig_month_end", "T-909": "b16_bond_leg_by_gap"})
+
+
+# ============================================ follow-up 2026-12-20: is T-891 a metals or a volatility effect ==
+
+POOL_918 = ("XBI", "XOP", "OIH", "KRE", "KBE", "SMH", "IBB", "ITB", "XHB", "XRT", "FXI", "EWZ", "EWW", "TAN", "EEM", "SPHB")
+
+
+def _bars_full(archive, sym: str) -> dict:
+    out = {}
+    for r in archive.load(f"daily-history-{sym}"):
+        v = r.get("value") or {}
+        day = v.get("day") or r["observed_at"][:10]
+        o, h, lo, c, a = (v.get(k) for k in ("open", "high", "low", "close", "adjclose"))
+        if o and c and a and h and lo and min(o, c, a, h, lo) > 0:
+            out[day] = (float(o), float(h), float(lo), float(c), float(a))
+    return out
+
+
+def on_simple(bars: dict) -> tuple[dict, dict, set]:
+    """(overnight simple return with the dividend added, intraday simple return, open == close days)."""
+    days = sorted(bars)
+    on, intra, flat = {}, {}, set()
+    for i in range(1, len(days)):
+        o, _, _, c, a = bars[days[i]]
+        _, _, _, c0, a0 = bars[days[i - 1]]
+        on[days[i]] = o * ((a / c) / (a0 / c0)) / c0 - 1
+        intra[days[i]] = c / o - 1
+        if o == c:
+            flat.add(days[i])
+    return on, intra, flat
+
+
+def _log_sd(on: dict, lo: str, hi: str) -> float:
+    x = np.array([math.log1p(v) for d, v in on.items() if lo <= d <= hi])
+    return float(x.std(ddof=1)) if len(x) > 50 else float("nan")
+
+
+def _first_full_year(bars: dict) -> str:
+    first = min(bars)
+    return first if first[5:] <= "01-05" else f"{int(first[:4]) + 1}-01-01"
+
+
+def b16_miners_vol_placebo(archive):
+    """T-918: T-891 against a placebo of the three pool ETFs closest to the miners' 2010-2017 overnight SD."""
+    syms = MINERS + POOL_918 + ("SPY", "GLD")
+    miss = _need(archive, [f"daily-history-{s}" for s in syms])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    data = {s: on_simple(_bars_full(archive, s)) for s in syms}
+    on = {s: data[s][0] for s in syms}
+    sd = {s: _log_sd(on[s], "2010-01-01", "2017-12-31") for s in MINERS + POOL_918}
+    target = float(np.mean([sd[s] for s in MINERS]))
+    first = {s: min(on[s]) for s in POOL_918}
+    ranked = sorted((s for s in POOL_918 if np.isfinite(sd[s])), key=lambda s: (abs(sd[s] - target), first[s]))
+    placebo = tuple(ranked[:3])
+    robust = ("EEM", "SPHB", "XBI")
+    funds = MINERS + placebo + robust + ("GLD",)
+    betas = {}
+    for s in funds:
+        ds = [d for d in on[s] if "2010-01-01" <= d <= "2017-12-31" and d in on["SPY"]]
+        x, y = np.array([on["SPY"][d] for d in ds]), np.array([on[s][d] for d in ds])
+        betas[s] = float(np.cov(x, y)[0, 1] / np.var(x, ddof=1))
+    gds = [d for d in on["GLD"] if "2010-01-01" <= d <= "2017-12-31" and all(d in on[m] for m in MINERS)]
+    mb = np.array([np.mean([on[m][d] for m in MINERS]) for d in gds])
+    gx = np.array([on["GLD"][d] for d in gds])
+    beta_gld = float(np.cov(gx, mb)[0, 1] / np.var(gx, ddof=1))
+    allf = funds + ("SPY",)
+    cand = [d for d in sorted(on["SPY"]) if "2018-01-01" <= d <= "2026-12-31" and all(d in on[s] for s in allf)]
+    flat = [d for d in cand if any(d in data[s][2] for s in allf)]
+    days = [d for d in cand if d not in set(flat)]
+
+    def ex(s, d):
+        return on[s][d] - betas[s] * on["SPY"][d]
+    mex = np.array([np.mean([ex(s, d) for s in MINERS]) for d in days])
+    pex = np.array([np.mean([ex(s, d) for s in placebo]) for d in days])
+    rex = np.array([np.mean([ex(s, d) for s in robust]) for d in days])
+    diff = mex - pex
+    gold = np.array([np.mean([on[m][d] for m in MINERS]) - beta_gld * on["GLD"][d] for d in days])
+    halves = {}
+    for name, lo, hi in (("2018-2022", "2018-01-01", "2022-12-31"), ("2023-2026", "2023-01-01", "2026-12-31")):
+        m = np.array([lo <= d <= hi for d in days])
+        halves[name] = {"n": int(m.sum()), "mean_bp": float(diff[m].mean() * 1e4), "nw_t": _nw_t(diff[m])}
+    t = _nw_t(diff)
+    stat = {"n": len(days), "flat_nights_dropped": len(flat), "miners_sd_2010_2017": {s: sd[s] for s in MINERS},
+            "target_sd": target, "pool_sd": {s: sd[s] for s in POOL_918}, "placebo": list(placebo), "betas": betas,
+            "mean_diff_bp": float(diff.mean() * 1e4), "nw_t": t, "halves": halves,
+            "secondary_gold_trend": {"beta_gld": beta_gld, "mean_bp": float(gold.mean() * 1e4), "nw_t": _nw_t(gold)},
+            "secondary_robust_placebo_EEM_SPHB_XBI": {"mean_diff_bp": float((mex - rex).mean() * 1e4), "nw_t": _nw_t(mex - rex)},
+            "placebo_own_excess_bp": float(pex.mean() * 1e4), "placebo_own_nw_t": _nw_t(pex),
+            "miners_excess_bp": float(mex.mean() * 1e4), "cost_line": "2 bp a side, reported not judged"}
+    if len(days) < 2000:
+        return _out(stat, len(days), "inconclusive", f"{len(days)} nights < min_n 2000")
+    ok = diff.mean() > 0 and t >= 2.0 and all(h["mean_bp"] > 0 for h in halves.values())
+    hv = list(halves.values())
+    reason = (f"miners minus a volatility-matched placebo ({'+'.join(placebo)}, 2010-2017 overnight SD nearest the "
+              f"miners' {target * 1e4:.0f} bp), beta-adjusted simple overnight {diff.mean() * 1e4:+.2f} bp a night, "
+              f"NW t {t:.2f}, n {len(days)}; halves {hv[0]['mean_bp']:+.2f} / {hv[1]['mean_bp']:+.2f} bp; placebo's own "
+              f"excess {pex.mean() * 1e4:+.2f} bp; bar: t >= 2.0 and both halves > 0")
+    if not ok:
+        reason += "; T-891 not distinguishable from a volatility effect"
+    return _out(stat, len(days), "supported" if ok else "not_supported", reason)
+
+
+UNIVERSE_919 = ("AGG", "DBC", "EEM", "EFA", "FXA", "FXY", "GDX", "GDXJ", "GLD", "HYG", "IEF", "IJR", "IVV", "IWD", "IWF",
+                "IWM", "LQD", "MBB", "PKW", "QQQ", "SIL", "SLV", "SPY", "TIP", "TLT", "USO", "VNQ", "VCIT",
+                "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY", "PHYS", "SPHB", "SPLV", "USMV")
+METALS_919 = {"GLD", "SLV", "GDX", "GDXJ", "SIL", "PHYS"}
+
+
+def corwin_schultz(bars: dict, lo: str, hi: str) -> float:
+    """Mean Corwin-Schultz (2012) two-day high-low spread estimate over [lo, hi], negatives set to zero."""
+    days = [d for d in sorted(bars) if lo <= d <= hi]
+    k = 3 - 2 * math.sqrt(2)
+    out = []
+    for i in range(1, len(days)):
+        _, h1, l1, _, _ = bars[days[i - 1]]
+        _, h2, l2, _, _ = bars[days[i]]
+        beta = math.log(h1 / l1) ** 2 + math.log(h2 / l2) ** 2
+        gamma = math.log(max(h1, h2) / min(l1, l2)) ** 2
+        alpha = (math.sqrt(2 * beta) - math.sqrt(beta)) / k - math.sqrt(gamma / k)
+        s = 2 * (math.exp(alpha) - 1) / (1 + math.exp(alpha))
+        out.append(max(s, 0.0))
+    return float(np.mean(out)) if out else float("nan")
+
+
+def _xs_fit(gaps: dict, sd: dict, metal: dict, spr: dict, funds, with_metal=True) -> float:
+    y = np.array([gaps[f] for f in funds])
+    cols = [np.log([sd[f] for f in funds])]
+    if with_metal:
+        cols.append([metal[f] for f in funds])
+    cols.append([spr[f] for f in funds])
+    b, _ = ols(y, np.column_stack(cols))
+    return b
+
+
+def b16_etf_gap_vs_vol(archive):
+    """T-919: across ~41 ETFs the 2018-2026 overnight-minus-intraday gap rises with 2010-2017 overnight SD."""
+    miss = _need(archive, [f"daily-history-{s}" for s in UNIVERSE_919])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    sd, spr, metal, ser, flat_n = {}, {}, {}, {}, {}
+    for f in UNIVERSE_919:
+        bars = _bars_full(archive, f)
+        on, intra, flat = on_simple(bars)
+        lo = max("2010-01-01", _first_full_year(bars))
+        sd[f] = _log_sd(on, lo, "2017-12-31")
+        spr[f] = corwin_schultz(bars, lo, "2017-12-31")
+        metal[f] = 1.0 if f in METALS_919 else 0.0
+        ds = [d for d in sorted(on) if "2018-01-01" <= d <= "2026-12-31" and d not in flat]
+        flat_n[f] = sum(1 for d in flat if d >= "2018-01-01")
+        ser[f] = {d: (on[d], intra[d]) for d in ds}
+    funds = [f for f in UNIVERSE_919 if np.isfinite(sd[f]) and np.isfinite(spr[f]) and ser[f]]
+    gaps = {f: float(np.mean([v[0] for v in ser[f].values()]) - np.mean([v[1] for v in ser[f].values()])) for f in funds}
+    lgaps = {f: float(np.mean([math.log1p(v[0]) for v in ser[f].values()]) - np.mean([math.log1p(v[1]) for v in ser[f].values()]))
+             for f in funds}
+    b = _xs_fit(gaps, sd, metal, spr, funds)
+    nm = [f for f in funds if not metal[f]]
+    b_nm = _xs_fit(gaps, sd, metal, spr, nm, with_metal=False)
+    b_log = _xs_fit(lgaps, sd, metal, spr, funds)
+    alld = sorted(set().union(*[set(ser[f]) for f in funds]))
+    n = len(alld)
+    pos = {d: i for i, d in enumerate(alld)}
+    G = np.zeros((n, len(funds)))
+    M = np.zeros((n, len(funds)))
+    for j, f in enumerate(funds):
+        for d, v in ser[f].items():
+            G[pos[d], j] = v[0] - v[1]
+            M[pos[d], j] = 1.0
+    rng = np.random.default_rng(0)
+    nb = math.ceil(n / 20)
+    b1s, b2s, nms = [], [], []
+    for _ in range(10000):
+        idx = ((rng.integers(0, n, nb)[:, None] + np.arange(20)[None, :]) % n).ravel()[:n]
+        c = np.bincount(idx, minlength=n).astype(float)
+        w = c @ M
+        gv = np.where(w > 0, (c @ G) / np.where(w > 0, w, 1), [gaps[f] for f in funds])
+        g = dict(zip(funds, gv))
+        bb = _xs_fit(g, sd, metal, spr, funds)
+        b1s.append(bb[1])
+        b2s.append(bb[2])
+        nms.append(_xs_fit(g, sd, metal, spr, nm, with_metal=False)[1])
+    b1s, b2s, nms = np.array(b1s), np.array(b2s), np.array(nms)
+    p = float((np.sum(b1s - b[1] >= b[1]) + 1) / (len(b1s) + 1))
+    p_nm = float((np.sum(nms - b_nm[1] >= b_nm[1]) + 1) / (len(nms) + 1))
+    b2_ci = [float(np.percentile(b2s, 2.5)), float(np.percentile(b2s, 97.5))]
+    stat = {"n_funds": len(funds), "funds": funds, "b1_bp_per_log_sd": float(b[1] * 1e4), "p_one_sided": p,
+            "b2_metal_bp": float(b[2] * 1e4), "b2_ci95_bp": [x * 1e4 for x in b2_ci], "b3_spread": float(b[3]),
+            "b1_no_metals_bp": float(b_nm[1] * 1e4), "p_no_metals": p_nm, "b1_log_returns_bp": float(b_log[1] * 1e4),
+            "gaps_bp": {f: gaps[f] * 1e4 for f in funds}, "sd_2010_2017": sd, "cs_spread": spr,
+            "flat_days_dropped": flat_n}
+    if len(funds) < 35:
+        return _out(stat, len(funds), "inconclusive", f"{len(funds)} funds < min_n 35")
+    ok = b[1] > 0 and p < 0.025 and b_nm[1] > 0
+    vol_class = ok and b2_ci[0] <= 0 <= b2_ci[1]
+    stat["metals_premium_classed_as_volatility"] = bool(vol_class)
+    reason = (f"slope of the 2018-2026 overnight-minus-intraday gap on log 2010-2017 overnight SD {b[1] * 1e4:+.1f} bp per "
+              f"log unit, n {len(funds)} ETFs, bootstrap p {p:.4f}; without metal funds {b_nm[1] * 1e4:+.1f} bp (p {p_nm:.4f}); "
+              f"metal dummy {b[2] * 1e4:+.2f} bp, 95% CI [{b2_ci[0] * 1e4:+.2f}, {b2_ci[1] * 1e4:+.2f}]; in log returns "
+              f"{b_log[1] * 1e4:+.1f} bp; bar: p < 0.025 and the no-metals slope > 0")
+    if vol_class:
+        reason += "; the metals premium is classed as a volatility effect"
+    return _out(stat, len(funds), "supported" if ok else "not_supported", reason)
+
+
+HARNESSES.update({"b16_miners_vol_placebo": b16_miners_vol_placebo, "b16_etf_gap_vs_vol": b16_etf_gap_vs_vol})
+THEORY_MAP.update({"T-918": "b16_miners_vol_placebo", "T-919": "b16_etf_gap_vs_vol"})

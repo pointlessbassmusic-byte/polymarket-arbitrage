@@ -39421,11 +39421,15 @@
     "pass": "Difference > 0 with NW t >= 2.0, and positive in 2018-2022 and in 2023-2026. A fail is recorded as 'T-891 not distinguishable from a volatility effect'.",
     "controls": "Placebo chosen on pre-period SD only; nights with open == close in any fund dropped and counted; same nights across all funds. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_miners_vol_placebo"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-a9ee5f92"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "overnightvol",
@@ -39469,11 +39473,15 @@
     "pass": "b1 > 0 with bootstrap one-sided p < 0.025, and b1 > 0 in the no-metals re-estimate. If b1 passes and b2's 95% interval spans zero, the metals premium is classed as a volatility effect.",
     "controls": "Regressors use pre-2018 data only; open == close days dropped and counted; simple returns, not log. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_etf_gap_vs_vol"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-c82323e3"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "overnightvol",

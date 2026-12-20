@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `43e00ba9ce3a6ab2`). 864 theories. supported 62, not_supported 341, inconclusive 58, untested 91, blocked 290, parked 22.
+Rendered from `registry.json` (hash `9fb68ceb117e599a`). 864 theories. supported 63, not_supported 342, inconclusive 58, untested 89, blocked 290, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (62)
+## Supported (63)
 
 ### T-06 · price-series-are-multifractal
 
@@ -995,7 +995,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-655571fb: supported — miners minus placebo, beta-adjusted overnight +7.82 bp a night, NW t 2.54, n 2250; halves +6.43 / +9.58 bp; miners raw +9.94 bp (+5.94 net of 2 bp a side); PHYS raw +7.92 bp; bar: t >= 2.0 and both halves > 0
 - note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (341)
+### T-918 · miners-overnight-vol-matched-placebo
+
+**Claim.** From 2018-01 to 2026-12, the equal-weight GDX+GDXJ+SIL close-to-next-open return minus beta x SPY's same-night return exceeds the same beta-adjusted excess of an equal-weight placebo of the three non-metal, non-futures ETFs whose 2010-2017 overnight log-return SD is closest to the miners basket's mean.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-20 (overnightvol): Miners overnight vs a volatility-matched non-metal placebo, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://ideas.repec.org/a/cup/jfinqa/v47y2012i04p715-741_00.html
+- statistic: Mean nightly difference (miners excess minus placebo excess), simple returns, Newey-West t (5 lags). Secondaries, reported and not judged: (i) miners minus beta_GLD x GLD overnight (gold-trend control); (ii) robustness placebo EEM+SPHB+XBI; (iii) placebo's own beta-adjusted mean.
+- null: Difference <= 0.
+- procedure: Pool fixed now, before any post-2018 mean is computed: XBI, XOP, OIH, KRE, KBE, SMH, IBB, ITB, XHB, XRT, FXI, EWZ, EWW, TAN, EEM, SPHB (from 2011-05). No futures-based ETPs. Pick the 3 whose 2010-2017 overnight log SD is closest to the miners' mean SD; ties go to the longer history. Betas: 2010-2017 overnight returns on SPY overnight, as in T-891. Overnight = open_t/close_{t-1} - 1, with the dividend added on ex-date nights. Costs of 2 bp a side are reported, not judged.
+- data: Yahoo chart daily OHLC and dividends (keyless) for GDX, GDXJ, SIL, SPY, GLD and the pool. · min n: 2000
+- pass: Difference > 0 with NW t >= 2.0, and positive in 2018-2022 and in 2023-2026. A fail is recorded as 'T-891 not distinguishable from a volatility effect'.
+- controls: Placebo chosen on pre-period SD only; nights with open == close in any fund dropped and counted; same nights across all funds. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
+- harness: b16_miners_vol_placebo
+- result X-a9ee5f92: supported — miners minus a volatility-matched placebo (EWZ+TAN+FXI, 2010-2017 overnight SD nearest the miners' 141 bp), beta-adjusted simple overnight +11.58 bp a night, NW t 3.48, n 2050; halves +7.34 / +16.92 bp; placebo's own excess -1.96 bp; bar: t >= 2.0 and both halves > 0
+- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Not Supported (342)
 
 ### T-02 · longshot-bias
 
@@ -6305,6 +6320,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-f0ec83f0: not_supported — TIP+IEF over the last two sessions -4.1 bp higher after stock-over-bond months (122) than bond-over-stock (74); permutation p 0.695, block p 0.704, Holm (6) 1.000; halves +3.9 / -11.3 bp; TIP +0.2, IEF -8.3 bp; bar: >= 5 bp, p < 0.05 both, same sign both halves
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-919 · etf-overnight-gap-vs-prior-vol-xs
+
+**Claim.** Across about 40 unlevered US-listed ETFs with Yahoo opens from 2010, the 2018-2026 mean overnight-minus-intraday simple-return gap rises with 2010-2017 overnight SD.
+
+- kind: market-structure · origin: web sweep 2026-12-20 (overnightvol): Cross-sectional ETF overnight gap vs pre-period volatility, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://www.etfstream.com/articles/hidden-costs-for-investors-in-us-etfs-revealed-in-new-study, https://anderson-review.ucla.edu/wp-content/uploads/2021/03/Aboody-et-al_overnight_returns_and_firmspecific_investor_sentiment_JFQA2018.pdf
+- statistic: Slope b1 in gap_i = b0 + b1 log(SD_i,2010-2017) + b2 metal_i + b3 spread_i + e_i, where gap_i = mean(open_t/close_{t-1} - 1, dividend added) - mean(close_t/open_t - 1) over 2018-2026, and spread_i is the 2010-2017 mean Corwin-Schultz high-low spread estimate.
+- null: b1 <= 0.
+- procedure: Universe fixed now: AGG, DBC, EEM, EFA, FXA, FXY, GDX, GDXJ, GLD, HYG, IEF, IJR, IVV, IWD, IWF, IWM, LQD, MBB, PKW, QQQ, SIL, SLV, SPY, TIP, TLT, USO, VNQ, VCIT, the 9 original sector SPDRs, plus PHYS, SPHB, SPLV and USMV from their first full year. CPER is excluded. Leveraged, inverse, volatility and crypto products are excluded. metal_i = 1 for GLD, SLV, GDX, GDXJ, SIL, PHYS. Bootstrap: 20-session date blocks resampled jointly across funds, 10,000 draws. Reported: b1 without the metal funds; b1 in log returns, to show the Jensen term.
+- data: Mandel archive daily-history bundles (Yahoo OHLC and adjclose for dividends). · min n: 35
+- pass: b1 > 0 with bootstrap one-sided p < 0.025, and b1 > 0 in the no-metals re-estimate. If b1 passes and b2's 95% interval spans zero, the metals premium is classed as a volatility effect.
+- controls: Regressors use pre-2018 data only; open == close days dropped and counted; simple returns, not log. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
+- harness: b16_etf_gap_vs_vol
+- result X-c82323e3: not_supported — slope of the 2018-2026 overnight-minus-intraday gap on log 2010-2017 overnight SD -1.0 bp per log unit, n 41 ETFs, bootstrap p 0.7654; without metal funds -2.1 bp (p 0.9823); metal dummy +6.50 bp, 95% CI [-0.62, +13.93]; in log returns -1.3 bp; bar: p < 0.025 and the no-metals slope > 0
+- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ## Inconclusive (58)
 
 ### T-01 · market-prices-beat-the-coin
@@ -7208,7 +7238,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (91)
+## Untested (89)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8261,32 +8291,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi /markets/trades, /historical/trades, market candlesticks (keyless); league schedules for scheduled start. · min n: 2000
 - pass: Supported if h > 5 min with the game-block bootstrap 90% lower bound above 5 min on the evaluation set; then every short-horizon follow-maker bar (T-792, T-798, T-874) is re-stated at max(own horizon, h).
 - controls: Fit/evaluate split by date; candle end-stamp checked against prints; scheduled start, never closedTime; per-sport reporting; markouts net of nothing (a horizon, not a P&L).
-- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-918 · miners-overnight-vol-matched-placebo
-
-**Claim.** From 2018-01 to 2026-12, the equal-weight GDX+GDXJ+SIL close-to-next-open return minus beta x SPY's same-night return exceeds the same beta-adjusted excess of an equal-weight placebo of the three non-metal, non-futures ETFs whose 2010-2017 overnight log-return SD is closest to the miners basket's mean.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-20 (overnightvol): Miners overnight vs a volatility-matched non-metal placebo, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://ideas.repec.org/a/cup/jfinqa/v47y2012i04p715-741_00.html
-- statistic: Mean nightly difference (miners excess minus placebo excess), simple returns, Newey-West t (5 lags). Secondaries, reported and not judged: (i) miners minus beta_GLD x GLD overnight (gold-trend control); (ii) robustness placebo EEM+SPHB+XBI; (iii) placebo's own beta-adjusted mean.
-- null: Difference <= 0.
-- procedure: Pool fixed now, before any post-2018 mean is computed: XBI, XOP, OIH, KRE, KBE, SMH, IBB, ITB, XHB, XRT, FXI, EWZ, EWW, TAN, EEM, SPHB (from 2011-05). No futures-based ETPs. Pick the 3 whose 2010-2017 overnight log SD is closest to the miners' mean SD; ties go to the longer history. Betas: 2010-2017 overnight returns on SPY overnight, as in T-891. Overnight = open_t/close_{t-1} - 1, with the dividend added on ex-date nights. Costs of 2 bp a side are reported, not judged.
-- data: Yahoo chart daily OHLC and dividends (keyless) for GDX, GDXJ, SIL, SPY, GLD and the pool. · min n: 2000
-- pass: Difference > 0 with NW t >= 2.0, and positive in 2018-2022 and in 2023-2026. A fail is recorded as 'T-891 not distinguishable from a volatility effect'.
-- controls: Placebo chosen on pre-period SD only; nights with open == close in any fund dropped and counted; same nights across all funds. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
-- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-919 · etf-overnight-gap-vs-prior-vol-xs
-
-**Claim.** Across about 40 unlevered US-listed ETFs with Yahoo opens from 2010, the 2018-2026 mean overnight-minus-intraday simple-return gap rises with 2010-2017 overnight SD.
-
-- kind: market-structure · origin: web sweep 2026-12-20 (overnightvol): Cross-sectional ETF overnight gap vs pre-period volatility, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://www.etfstream.com/articles/hidden-costs-for-investors-in-us-etfs-revealed-in-new-study, https://anderson-review.ucla.edu/wp-content/uploads/2021/03/Aboody-et-al_overnight_returns_and_firmspecific_investor_sentiment_JFQA2018.pdf
-- statistic: Slope b1 in gap_i = b0 + b1 log(SD_i,2010-2017) + b2 metal_i + b3 spread_i + e_i, where gap_i = mean(open_t/close_{t-1} - 1, dividend added) - mean(close_t/open_t - 1) over 2018-2026, and spread_i is the 2010-2017 mean Corwin-Schultz high-low spread estimate.
-- null: b1 <= 0.
-- procedure: Universe fixed now: AGG, DBC, EEM, EFA, FXA, FXY, GDX, GDXJ, GLD, HYG, IEF, IJR, IVV, IWD, IWF, IWM, LQD, MBB, PKW, QQQ, SIL, SLV, SPY, TIP, TLT, USO, VNQ, VCIT, the 9 original sector SPDRs, plus PHYS, SPHB, SPLV and USMV from their first full year. CPER is excluded. Leveraged, inverse, volatility and crypto products are excluded. metal_i = 1 for GLD, SLV, GDX, GDXJ, SIL, PHYS. Bootstrap: 20-session date blocks resampled jointly across funds, 10,000 draws. Reported: b1 without the metal funds; b1 in log returns, to show the Jensen term.
-- data: Mandel archive daily-history bundles (Yahoo OHLC and adjclose for dividends). · min n: 35
-- pass: b1 > 0 with bootstrap one-sided p < 0.025, and b1 > 0 in the no-metals re-estimate. If b1 passes and b2's 95% interval spans zero, the metals premium is classed as a volatility effect.
-- controls: Regressors use pre-2018 data only; open == close days dropped and counted; simple returns, not log. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-921 · letf-open-nav-residual-tqqq-sqqq
