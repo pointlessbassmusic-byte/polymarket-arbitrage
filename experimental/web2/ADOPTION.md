@@ -223,3 +223,9 @@ Note from Mandel's sweep (2026-12-19), recorded as received, with what it means 
   end (entry = last bar ending at or before the decision time), which matches this convention; no daily candles were used.
 - Mandel's miners overnight pass (GDX+GDXJ+SIL, +7.8 bp, t 2.54) is in the same family as the metals overnight record;
   no new test is added here.
+
+Note from Mandel's sweep (2026-12-20): overnight screens need placebos matched on pre-period volatility, and gaps in
+simple returns (log gaps add a variance term). Program 2's GLD/SLV/IBIT/sector overnight tests used simple returns
+(open / previous close, dividend-adjusted, minus 1) but had no volatility-matched placebo; silver's larger gap than
+gold's (10.1) may partly be volatility. Mandel counts the overnight family at 31 tests with BH q 0.10 across it. The
+frozen GLD + SLV forward record continues unchanged.
