@@ -34,5 +34,14 @@ def test_nw_t_sign():
 
 
 def test_registered_ids():
-    assert set(b.THEORY_MAP) == {"T-866", "T-863", "T-891"}
+    assert set(b.THEORY_MAP) == {"T-866", "T-863", "T-891", "T-911", "T-908", "T-909"}
     assert set(b.THEORY_MAP.values()) == set(b.HARNESSES)
+
+
+def test_month_excess_and_last_flags():
+    days = [f"2020-01-{d:02d}" for d in range(1, 21)] + ["2020-02-03"]
+    r = {d: 0.0 for d in days}
+    r["2020-01-20"] = 0.01
+    ex = b.month_excess(r, "2020-01-01", "2020-01-31")
+    assert abs(ex["2020-01"] - 0.01) < 1e-12
+    assert b._last_flags(days)[19] and not b._last_flags(days)[18] and b._last_flags(days)[20]

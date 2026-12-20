@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `37de5d250288e4de`). 847 theories. supported 62, not_supported 339, inconclusive 57, untested 80, blocked 287, parked 22.
+Rendered from `registry.json` (hash `c9db139540bc171f`). 847 theories. supported 62, not_supported 341, inconclusive 58, untested 77, blocked 287, parked 22.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -995,7 +995,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-655571fb: supported — miners minus placebo, beta-adjusted overnight +7.82 bp a night, NW t 2.54, n 2250; halves +6.43 / +9.58 bp; miners raw +9.94 bp (+5.94 net of 2 bp a side); PHYS raw +7.92 bp; bar: t >= 2.0 and both halves > 0
 - note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (339)
+## Not Supported (341)
 
 ### T-02 · longshot-bias
 
@@ -6275,7 +6275,37 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-8817e971: not_supported — payrolls-day overnight minus other sessions +1.9 bp with FOMC-week and CPI dummies (raw event +5.5, other +3.9), n 99, HC t 0.23, bootstrap p 0.406; halves +1.5 / +2.2 bp; net of 1 bp a side -0.1 bp; bar: p < 0.05, >= 5 bp, both halves > 0
 - note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (57)
+### T-908 · ig-corporate-etf-month-end-extension
+
+**Claim.** Over 2002-07..2026-11, the duration-hedged residual r_LQD - b*r_IEF on the last NYSE session of the month exceeds its mean on other sessions by at least 2 bp, positive in both halves. Raw LQD and VCIT's residual (2009-11..) are reported.
+
+- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): Investment-grade corporate ETF month-end extension, beyond Treasuries, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf, https://www.spglobal.com/spdji/en/documents/methodologies/iBoxx iShares $ Investment Grade Corporate Bond Index Guide (last updated May 2023).pdf, https://ideas.repec.org/a/oup/rfinst/v32y2019i1p1-41..html
+- statistic: Mean last-session residual minus mean other-session residual (bp); b = OLS beta of LQD on IEF over the 252 sessions ending T-1.
+- null: Residual difference <= 0.
+- procedure: Adjusted closes, close(T-1) to close(T). Circular block bootstrap (21 sessions). Halves 2002-07..2014-06 / 2014-07..2026-11. Net figure after 1 bp a side on each leg reported. Raw LQD difference reported (expected to inherit T-574). HYG reported as an equity-sensitive comparison. VCIT minus b*IEF reported for sign.
+- data: daily-history-LQD, daily-events-LQD, daily-history-IEF, daily-history-HYG (archived); VCIT Yahoo daily (fetch). · min n: 280
+- pass: Residual difference >= 2 bp gross with one-sided p < 0.05 and both halves > 0. VCIT same sign reported, not required.
+- controls: Ex-dividend sessions flagged; 2008-09..2009-03 and 2020-03 excluded in a robustness arm. Holm with the lane family.
+- harness: b16_ig_month_end
+- result X-8b47ad9c: not_supported — LQD minus beta x IEF on the last session +5.19 bp vs other sessions, n 281, block-bootstrap p 0.034 (Holm over the 6-test lane family 0.204); halves +12.83 / -1.57 bp; raw LQD +12.86 bp, VCIT residual +2.45 bp; bar: >= 2 bp, p < 0.05, both halves > 0
+- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-909 · bond-leg-sign-by-mtd-stock-bond-gap
+
+**Claim.** Over 2003-12..2026-11, the equal-weight TIP+IEF return from close(T-2) to close(T) is higher in months where SPY beat TLT month-to-date by more than 2 pp at the T-3 close than in months where TLT beat SPY by more than 2 pp, by at least 5 bp.
+
+- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): Bond leg of the stock-bond rebalancing sign on fresh bond ETFs, https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf, https://www.nber.org/papers/w33554, https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf
+- statistic: Mean pooled TIP+IEF two-session return in stock-over-bond months minus in bond-over-stock months (bp).
+- null: Difference <= 0.
+- procedure: T-345's signal construction. Middle months dropped. 10,000-draw month-label permutation plus a 3-month block bootstrap. Halves split at 2015-01. Costs 1 bp a side. TIP alone and IEF alone reported.
+- data: daily-history-SPY, TLT, TIP, IEF (archived). · min n: 120
+- pass: Difference >= 5 bp with one-sided p < 0.05 under both nulls and the same sign in both halves.
+- controls: Threshold fixed at 2 pp, no grid. Holm with the lane family. MDE (about 13 bp at 80% power, from about 60 months per arm at about 50 bp two-day sd) stated before the run.
+- harness: b16_bond_leg_by_gap
+- result X-f0ec83f0: not_supported — TIP+IEF over the last two sessions -4.1 bp higher after stock-over-bond months (122) than bond-over-stock (74); permutation p 0.695, block p 0.704, Holm (6) 1.000; halves +3.9 / -11.3 bp; TIP +0.2, IEF -8.3 bp; bar: >= 5 bp, p < 0.05 both, same sign both halves
+- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Inconclusive (58)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -7163,7 +7193,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-69cc44c3: inconclusive — RVX^2 minus 21-session realised IWM variance (sessions t+1..t+21, adjclose log returns), every entry day 2010-01-04..2026-09-14 (4194 entries, 357 treated), 17 years: treated mean g +205.2 vs untreated +112.7 vol-pt^2 (all days +120.5, the T-65 baseline); mean d_y +90.4 (bootstrap-t 95% CI [-6.3, +289.3]), 11 of 17 years positive, one-sided p 0.0375 (MC +/-0.0037) (p_less 0.9630 (MC +/-0.0037)); halves +35.8 / +138.9; opex-matched +138.2 (9 of 17 years positive; leave-one-year-out +2.3 (without 2020) to +165.5 (without 2016); the criterion is the registered point mean > 0); 42-day block alternative p 0.0494 (MC +/-0.0013) on the pre-run pooled reading (decisive), year-weighted reading (mean = mean d_y +90.4, reported only) p 0.0516 (MC +/-0.0016), decided >= 0.05; leave-one-year-out mean d_y +37.7 (without 2020) to +116.7 (without 2016); 2016 d -330.3, 2020 d +933.9. Recon dates = FTSE Russell's published calendar (identical to the fourth Friday in 2010-2026: True); RVX closes at 16:15 ET, 15 minutes after IWM, a small look-ahead only if read as a tradable entry IV; a statistic, not a trade (no costs); 5 IWM sessions without an RVX print are not entries — implemented criteria pass; not implemented: one-sided 95% lower bound of mean d_y > 0 (studentized bootstrap over 17 years: mean +90.4 vol-pt^2, bootstrap-t one-sided lower bound +7.2, p 0.0375 (MC +/-0.0037)) with the circular 42-day block bootstrap of the daily treated-minus-untreated contrast agreeing (pooled difference +92.6 vol-pt^2, p 0.0494 (MC +/-0.0013); rule 11: both must pass) (undecided: the rule-11/12 readings disagree or a Monte-Carlo band of p still straddles 0.05 at the escalation cap, so the criterion is computed but not decided)
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (80)
+### T-911 · bond-month-end-post-publication-decay
+
+**Claim.** Pooled over IEF, TLT, TIP and LQD, the last-session excess return (last session minus other-session mean) after 2019-12-01 is less than half its 2003-01..2019-11 value.
+
+- kind: market-structure · origin: web sweep 2026-12-19 (rebalanceflow): Post-publication decay of the bond month-end premium, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://libertystreeteconomics.newyorkfed.org/2024/09/end-of-month-liquidity-in-the-treasury-market/, https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf, https://www.cxoadvisory.com/bonds/term-premium-end-of-month-effect/
+- statistic: D = mean post-2019-12 pooled excess - 0.5 x mean pre excess (bp), month-level; secondary: post-2025-03-01 mean with CI.
+- null: D >= 0 (no decay beyond half).
+- procedure: Equal-weight pooled panel, adjusted closes. Month-level block bootstrap (3-month blocks) for D. Per-asset D reported, with TIP and LQD flagged as the unseen assets. Also report 'persistence shown' if the lower 90% bound of D > 0.
+- data: daily-history-IEF, TLT, TIP, LQD (archived). · min n: 84
+- pass: Upper 90% bound of D < 0: decay confirmed, and T-576's prior is cut to the post-period estimate. If neither bound excludes 0, record 'decay not resolved' and leave T-574's weight unchanged.
+- controls: Break dates fixed in advance. Outside the lane's Holm family (method test). 2022 split reported.
+- harness: b16_bond_month_end_decay
+- result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
+- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (77)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8127,32 +8172,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Holm across this lane's pass-bearing family (this row, LQD residual, bond-leg sign, quarter-end gap, Friday dose). FOMC and pre-holiday overlaps reported. MDE stated before the run: last-session SE is about 2-3 bp on roughly 275 month-ends.
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-908 · ig-corporate-etf-month-end-extension
-
-**Claim.** Over 2002-07..2026-11, the duration-hedged residual r_LQD - b*r_IEF on the last NYSE session of the month exceeds its mean on other sessions by at least 2 bp, positive in both halves. Raw LQD and VCIT's residual (2009-11..) are reported.
-
-- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): Investment-grade corporate ETF month-end extension, beyond Treasuries, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf, https://www.spglobal.com/spdji/en/documents/methodologies/iBoxx iShares $ Investment Grade Corporate Bond Index Guide (last updated May 2023).pdf, https://ideas.repec.org/a/oup/rfinst/v32y2019i1p1-41..html
-- statistic: Mean last-session residual minus mean other-session residual (bp); b = OLS beta of LQD on IEF over the 252 sessions ending T-1.
-- null: Residual difference <= 0.
-- procedure: Adjusted closes, close(T-1) to close(T). Circular block bootstrap (21 sessions). Halves 2002-07..2014-06 / 2014-07..2026-11. Net figure after 1 bp a side on each leg reported. Raw LQD difference reported (expected to inherit T-574). HYG reported as an equity-sensitive comparison. VCIT minus b*IEF reported for sign.
-- data: daily-history-LQD, daily-events-LQD, daily-history-IEF, daily-history-HYG (archived); VCIT Yahoo daily (fetch). · min n: 280
-- pass: Residual difference >= 2 bp gross with one-sided p < 0.05 and both halves > 0. VCIT same sign reported, not required.
-- controls: Ex-dividend sessions flagged; 2008-09..2009-03 and 2020-03 excluded in a robustness arm. Holm with the lane family.
-- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-909 · bond-leg-sign-by-mtd-stock-bond-gap
-
-**Claim.** Over 2003-12..2026-11, the equal-weight TIP+IEF return from close(T-2) to close(T) is higher in months where SPY beat TLT month-to-date by more than 2 pp at the T-3 close than in months where TLT beat SPY by more than 2 pp, by at least 5 bp.
-
-- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): Bond leg of the stock-bond rebalancing sign on fresh bond ETFs, https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf, https://www.nber.org/papers/w33554, https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf
-- statistic: Mean pooled TIP+IEF two-session return in stock-over-bond months minus in bond-over-stock months (bp).
-- null: Difference <= 0.
-- procedure: T-345's signal construction. Middle months dropped. 10,000-draw month-label permutation plus a 3-month block bootstrap. Halves split at 2015-01. Costs 1 bp a side. TIP alone and IEF alone reported.
-- data: daily-history-SPY, TLT, TIP, IEF (archived). · min n: 120
-- pass: Difference >= 5 bp with one-sided p < 0.05 under both nulls and the same sign in both halves.
-- controls: Threshold fixed at 2 pp, no grid. Holm with the lane family. MDE (about 13 bp at 80% power, from about 60 months per arm at about 50 bp two-day sd) stated before the run.
-- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-910 · quarter-end-bond-weakness-by-qtd-gap-sign
 
 **Claim.** On the last session of quarter-end months, the pooled return of TIP (2003-12..) and the synthetic 10-year (1990-01..2026-11) is lower when the bond leg beat equities quarter-to-date at the T-3 close than when equities beat bonds, by at least 5 bp.
@@ -8164,19 +8183,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: daily-history-TIP, SPY, TLT, -GSPC; fred-DGS10 (archived). · min n: 90
 - pass: Pooled difference <= -5 bp with one-sided p < 0.10, and the same sign in the 1990-2002 synthetic subsample.
 - controls: Does not alter T-859's forward test. MDE (about 11 bp) reported. Holm with the lane family.
-- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-911 · bond-month-end-post-publication-decay
-
-**Claim.** Pooled over IEF, TLT, TIP and LQD, the last-session excess return (last session minus other-session mean) after 2019-12-01 is less than half its 2003-01..2019-11 value.
-
-- kind: market-structure · origin: web sweep 2026-12-19 (rebalanceflow): Post-publication decay of the bond month-end premium, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://libertystreeteconomics.newyorkfed.org/2024/09/end-of-month-liquidity-in-the-treasury-market/, https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf, https://www.cxoadvisory.com/bonds/term-premium-end-of-month-effect/
-- statistic: D = mean post-2019-12 pooled excess - 0.5 x mean pre excess (bp), month-level; secondary: post-2025-03-01 mean with CI.
-- null: D >= 0 (no decay beyond half).
-- procedure: Equal-weight pooled panel, adjusted closes. Month-level block bootstrap (3-month blocks) for D. Per-asset D reported, with TIP and LQD flagged as the unseen assets. Also report 'persistence shown' if the lower 90% bound of D > 0.
-- data: daily-history-IEF, TLT, TIP, LQD (archived). · min n: 84
-- pass: Upper 90% bound of D < 0: decay confirmed, and T-576's prior is cut to the post-period estimate. If neither bound excludes 0, record 'decay not resolved' and leave T-574's weight unchanged.
-- controls: Break dates fixed in advance. Outside the lane's Holm family (method test). 2022 split reported.
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-912 · friday-month-end-bond-dose

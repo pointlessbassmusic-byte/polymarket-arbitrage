@@ -1011,6 +1011,9 @@ BATCH_HARNESSES = {h: fn for m in BATCH_MODULES for h, fn in m.HARNESSES.items()
 BATCH_THEORY = {h: tid for m in BATCH_MODULES for tid, h in m.THEORY_MAP.items()}
 BATCH_BUNDLES = {
     "b15_sector_vrp_below_spy": ["daily-history-SPY", "daily-history-XLB", "daily-history-XLE", "daily-history-XLF", "daily-history-XLI", "daily-history-XLK", "daily-history-XLP", "daily-history-XLU", "daily-history-XLV", "daily-history-XLY", "dolt-volhistory"],
+    "b16_bond_month_end_decay": ["daily-history-IEF", "daily-history-LQD", "daily-history-TIP", "daily-history-TLT"],
+    "b16_ig_month_end": ["daily-history-HYG", "daily-history-IEF", "daily-history-LQD", "daily-history-VCIT"],
+    "b16_bond_leg_by_gap": ["daily-history-IEF", "daily-history-SPY", "daily-history-TIP", "daily-history-TLT"],
     "b16_nfp_overnight": ["daily-history-SPY", "fomc-meetings", "macro-release-cpi", "macro-release-employment-situation"],
     "b16_efa_hefa_fomc_split": ["daily-history-EFA", "daily-history-HEFA", "daily-history-SPY", "fomc-meetings"],
     "b16_miners_overnight": ["daily-history-GDX", "daily-history-GDXJ", "daily-history-PHYS", "daily-history-SIL", "daily-history-SPY", "daily-history-XLB", "daily-history-XLE", "daily-history-XLU"],

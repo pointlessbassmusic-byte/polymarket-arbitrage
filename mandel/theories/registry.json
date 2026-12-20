@@ -38935,11 +38935,15 @@
     "pass": "Residual difference >= 2 bp gross with one-sided p < 0.05 and both halves > 0. VCIT same sign reported, not required.",
     "controls": "Ex-dividend sessions flagged; 2008-09..2009-03 and 2020-03 excluded in a robustness arm. Holm with the lane family."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_ig_month_end"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-8b47ad9c"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "rebalanceflow",
@@ -38982,11 +38986,15 @@
     "pass": "Difference >= 5 bp with one-sided p < 0.05 under both nulls and the same sign in both halves.",
     "controls": "Threshold fixed at 2 pp, no grid. Holm with the lane family. MDE (about 13 bp at 80% power, from about 60 months per arm at about 50 bp two-day sd) stated before the run."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_bond_leg_by_gap"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-f0ec83f0"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "rebalanceflow",
@@ -39077,11 +39085,15 @@
     "pass": "Upper 90% bound of D < 0: decay confirmed, and T-576's prior is cut to the post-period estimate. If neither bound excludes 0, record 'decay not resolved' and leave T-574's weight unchanged.",
     "controls": "Break dates fixed in advance. Outside the lane's Holm family (method test). 2022 split reported."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_bond_month_end_decay"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-d45c113e"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "rebalanceflow",

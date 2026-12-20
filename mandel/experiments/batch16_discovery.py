@@ -276,3 +276,226 @@ HARNESSES = {
     "b16_miners_overnight": b16_miners_overnight,
 }
 THEORY_MAP = {"T-866": "b16_nfp_overnight", "T-863": "b16_efa_hefa_fomc_split", "T-891": "b16_miners_overnight"}
+
+
+# ================================================================ discovery 2026-12-20: month-end bond flow ==
+
+FAMILY_REBAL = 6          # T-907..T-910, T-912, T-913 (T-911 is a method test outside the family)
+
+
+def _adj(archive, sym: str) -> dict:
+    return {d: v[2] for d, v in _ohlc(archive, sym).items()}
+
+
+def _rets(adj: dict) -> dict:
+    d = sorted(adj)
+    return {d[i]: math.log(adj[d[i]] / adj[d[i - 1]]) for i in range(1, len(d))}
+
+
+def _month_blocks_ci(x: np.ndarray, block: int = 3, draws: int = 10000, seed: int = 0) -> np.ndarray:
+    """Circular month-block bootstrap draws of the mean."""
+    n = len(x)
+    rng = np.random.default_rng(seed)
+    nb = math.ceil(n / block)
+    idx = ((rng.integers(0, n, (draws, nb))[:, :, None] + np.arange(block)[None, None, :]) % n).reshape(draws, -1)[:, :n]
+    return x[idx].mean(axis=1)
+
+
+BUNDLES_911 = tuple(f"daily-history-{s}" for s in ("IEF", "TLT", "TIP", "LQD"))
+
+
+def month_excess(r: dict, lo: str, hi: str) -> dict:
+    """month -> last-session return minus the mean of the month's other sessions."""
+    by = {}
+    for d in sorted(r):
+        if lo <= d <= hi:
+            by.setdefault(d[:7], []).append(r[d])
+    return {m: v[-1] - float(np.mean(v[:-1])) for m, v in by.items() if len(v) >= 10}
+
+
+def b16_bond_month_end_decay(archive):
+    """T-911: the pooled bond last-session excess after 2019-12 is under half its 2003-2019 value."""
+    miss = _need(archive, BUNDLES_911)
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    assets = ("IEF", "TLT", "TIP", "LQD")
+    ex = {s: month_excess(_rets(_adj(archive, s)), "2003-01-01", "2026-11-30") for s in assets}
+    months = sorted(set().union(*[set(v) for v in ex.values()]))
+    pooled = {m: float(np.mean([ex[s][m] for s in assets if m in ex[s]])) for m in months}
+    pre = np.array([pooled[m] for m in months if m < "2019-12"])
+    post = np.array([pooled[m] for m in months if m >= "2019-12"])
+    d_pt = post.mean() - 0.5 * pre.mean()
+    dd = _month_blocks_ci(post, seed=1) - 0.5 * _month_blocks_ci(pre, seed=2)
+    lo90, hi90 = (float(np.percentile(dd, q)) for q in (5, 95))
+    per = {}
+    for s in assets:
+        a = np.array([v for m, v in ex[s].items() if m < "2019-12"])
+        b = np.array([v for m, v in ex[s].items() if m >= "2019-12"])
+        per[s] = {"pre_bp": float(a.mean() * 1e4), "post_bp": float(b.mean() * 1e4),
+                  "D_bp": float((b.mean() - 0.5 * a.mean()) * 1e4), "n_pre": len(a), "n_post": len(b),
+                  "unseen_asset": s in ("TIP", "LQD")}
+    late = np.array([pooled[m] for m in months if m >= "2025-03"])
+    lb = _month_blocks_ci(late, seed=3) if len(late) > 3 else np.array([np.nan])
+    y22 = {"pre_2022": float(np.mean([pooled[m] for m in months if "2019-12" <= m < "2022-01"]) * 1e4),
+           "2022_on": float(np.mean([pooled[m] for m in months if m >= "2022-01"]) * 1e4)}
+    stat = {"pre_mean_bp": float(pre.mean() * 1e4), "post_mean_bp": float(post.mean() * 1e4), "n_pre": len(pre),
+            "n_post": len(post), "D_bp": float(d_pt * 1e4), "D_ci90_bp": [lo90 * 1e4, hi90 * 1e4], "per_asset": per,
+            "post_2025_03": {"n": len(late), "mean_bp": float(late.mean() * 1e4) if len(late) else None,
+                             "ci90_bp": [float(np.nanpercentile(lb, 5) * 1e4), float(np.nanpercentile(lb, 95) * 1e4)]},
+            "split_2022": y22, "persistence_shown": bool(lo90 > 0)}
+    n = len(post)
+    if n < 84:
+        return _out(stat, n, "inconclusive", f"{n} post-break months < min_n 84")
+    base = (f"pooled last-session excess {pre.mean() * 1e4:+.1f} bp before 2019-12 (n {len(pre)}), "
+            f"{post.mean() * 1e4:+.1f} bp after (n {len(post)}); D = post - half of pre {d_pt * 1e4:+.1f} bp, "
+            f"90% CI [{lo90 * 1e4:+.1f}, {hi90 * 1e4:+.1f}]")
+    if hi90 < 0:
+        return _out(stat, n, "supported", base + "; decay confirmed (upper bound < 0)")
+    if lo90 > 0:
+        return _out(stat, n, "not_supported", base + "; persistence shown (lower bound > 0): no decay beyond half")
+    return _out(stat, n, "inconclusive", base + "; decay not resolved (CI spans 0), T-574's weight unchanged")
+
+
+BUNDLES_908 = tuple(f"daily-history-{s}" for s in ("LQD", "IEF", "HYG", "VCIT"))
+
+
+def _resid_series(rx: dict, ri: dict, lo: str, hi: str):
+    days = sorted(d for d in rx if d in ri)
+    out = {}
+    for k in range(252, len(days)):
+        d = days[k]
+        if not (lo <= d <= hi):
+            continue
+        w = days[k - 252:k]
+        x = np.array([ri[t] for t in w])
+        y = np.array([rx[t] for t in w])
+        b = float(np.cov(x, y)[0, 1] / np.var(x, ddof=1))
+        out[d] = (rx[d] - b * ri[d], b)
+    return out
+
+
+def _last_flags(days: list) -> list:
+    return [i == len(days) - 1 or days[i][:7] != days[i + 1][:7] for i in range(len(days))]
+
+
+def b16_ig_month_end(archive):
+    """T-908: LQD's IEF-hedged residual is higher on the last session of the month (2002-07..2026-11)."""
+    miss = _need(archive, BUNDLES_908)
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    lo, hi = "2002-07-01", "2026-11-30"
+    r = {s: _rets(_adj(archive, s)) for s in ("LQD", "IEF", "HYG", "VCIT")}
+    res = _resid_series(r["LQD"], r["IEF"], lo, hi)
+    days = sorted(res)
+    last = np.array(_last_flags(days), dtype=float)
+    y = np.array([res[d][0] for d in days])
+    full = _reg(y, last[:, None], boot=True, block=21)
+    holm = min(1.0, full["boot_p"] * FAMILY_REBAL)
+    halves = {}
+    for name, a, b in (("2002-07..2014-06", lo, "2014-06-30"), ("2014-07..2026-11", "2014-07-01", hi)):
+        m = np.array([a <= d <= b for d in days])
+        halves[name] = _reg(y[m], last[m][:, None])
+    crisis = np.array([not ("2008-09" <= d[:7] <= "2009-03" or d.startswith("2020-03")) for d in days])
+    beta = float(np.mean([res[d][1] for d in days]))
+
+    def raw(sym, lo_=lo):
+        ds = [d for d in sorted(r[sym]) if lo_ <= d <= hi]
+        f = np.array(_last_flags(ds), dtype=float)
+        return _reg(np.array([r[sym][d] for d in ds]), f[:, None])
+    vres = _resid_series(r["VCIT"], r["IEF"], "2009-11-01", hi)
+    vd = sorted(vres)
+    vcit = _reg(np.array([vres[d][0] for d in vd]), np.array(_last_flags(vd), dtype=float)[:, None])
+    net = full["coef_bp"] - 2 * (1 + abs(beta))
+    stat = {"full": full, "holm_p_family6": holm, "halves": halves, "mean_beta": beta, "net_1bp_a_side_each_leg_bp": net,
+            "ex_crises": _reg(y[crisis], last[crisis][:, None]), "raw_LQD": raw("LQD"), "raw_HYG": raw("HYG"),
+            "VCIT_resid": vcit}
+    n = full["n_event"]
+    if n < 280:
+        return _out(stat, n, "inconclusive", f"{n} month-ends < min_n 280")
+    ok = (full["coef_bp"] >= 2.0 and full["boot_p"] < 0.05 and holm < 0.05
+          and all(h["coef_bp"] > 0 for h in halves.values()))
+    h = list(halves.values())
+    reason = (f"LQD minus beta x IEF on the last session {full['coef_bp']:+.2f} bp vs other sessions, n {n}, block-bootstrap "
+              f"p {full['boot_p']:.3f} (Holm over the 6-test lane family {holm:.3f}); halves {h[0]['coef_bp']:+.2f} / "
+              f"{h[1]['coef_bp']:+.2f} bp; raw LQD {stat['raw_LQD']['coef_bp']:+.2f} bp, VCIT residual "
+              f"{vcit['coef_bp']:+.2f} bp; bar: >= 2 bp, p < 0.05, both halves > 0")
+    return _out(stat, n, "supported" if ok else "not_supported", reason)
+
+
+BUNDLES_909 = tuple(f"daily-history-{s}" for s in ("SPY", "TLT", "TIP", "IEF"))
+
+
+def b16_bond_leg_by_gap(archive):
+    """T-909: TIP+IEF over the last two sessions is higher after stock-over-bond months than bond-over-stock ones."""
+    miss = _need(archive, BUNDLES_909)
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    adj = {s: _adj(archive, s) for s in ("SPY", "TLT", "TIP", "IEF")}
+    days = sorted(set.intersection(*[set(v) for v in adj.values()]))
+    days = [d for d in days if "2003-11-01" <= d <= "2026-11-30"]
+    by = {}
+    for d in days:
+        by.setdefault(d[:7], []).append(d)
+    ms = sorted(by)
+    rows = []
+    for k in range(1, len(ms)):
+        m, prev = ms[k], ms[k - 1]
+        if m < "2003-12" or len(by[m]) < 5:
+            continue
+        p0, t3, t2, t = by[prev][-1], by[m][-4], by[m][-3], by[m][-1]
+        gap = (adj["SPY"][t3] / adj["SPY"][p0] - 1) - (adj["TLT"][t3] / adj["TLT"][p0] - 1)
+        out = 0.5 * (math.log(adj["TIP"][t] / adj["TIP"][t2]) + math.log(adj["IEF"][t] / adj["IEF"][t2]))
+        tip = math.log(adj["TIP"][t] / adj["TIP"][t2])
+        ief = math.log(adj["IEF"][t] / adj["IEF"][t2])
+        if gap > 0.02:
+            rows.append((m, 1, out, tip, ief))
+        elif gap < -0.02:
+            rows.append((m, 0, out, tip, ief))
+    lab = np.array([x[1] for x in rows], dtype=bool)
+    y = np.array([x[2] for x in rows])
+    diff = float(y[lab].mean() - y[~lab].mean())
+    rng = np.random.default_rng(0)
+    perm = np.empty(10000)
+    for i in range(10000):
+        pl = rng.permutation(lab)
+        perm[i] = y[pl].mean() - y[~pl].mean()
+    p_perm = float((np.sum(perm >= diff) + 1) / 10001)
+    n = len(rows)
+    nb = math.ceil(n / 3)
+    bd = []
+    for _ in range(10000):
+        idx = ((rng.integers(0, n, nb)[:, None] + np.arange(3)[None, :]) % n).ravel()[:n]
+        ll, yy = lab[idx], y[idx]
+        if ll.sum() and (~ll).sum():
+            bd.append(yy[ll].mean() - yy[~ll].mean())
+    bd = np.array(bd)
+    p_boot = float((np.sum(bd - diff >= diff) + 1) / (len(bd) + 1))
+    holm = min(1.0, max(p_perm, p_boot) * FAMILY_REBAL)
+    halves = {}
+    for name, a, b in (("2003-12..2014-12", "2003-12", "2014-12"), ("2015-01..2026-11", "2015-01", "2026-11")):
+        m = np.array([a <= x[0] <= b for x in rows])
+        halves[name] = {"n_stock": int((lab & m).sum()), "n_bond": int((~lab & m).sum()),
+                        "diff_bp": float((y[lab & m].mean() - y[~lab & m].mean()) * 1e4)}
+    sep = {nm: float((np.array([x[j] for x in rows])[lab].mean() - np.array([x[j] for x in rows])[~lab].mean()) * 1e4)
+           for nm, j in (("TIP", 3), ("IEF", 4))}
+    stat = {"n_stock_over_bond": int(lab.sum()), "n_bond_over_stock": int((~lab).sum()), "diff_bp": diff * 1e4,
+            "p_permutation": p_perm, "p_block_bootstrap": p_boot, "holm_p_family6": holm, "halves": halves,
+            "separate": sep, "mde_stated_bp": 13, "net_1bp_a_side_bp": diff * 1e4 - 2}
+    if n < 120:
+        return _out(stat, n, "inconclusive", f"{n} signal months < min_n 120")
+    ok = (diff * 1e4 >= 5 and p_perm < 0.05 and p_boot < 0.05 and holm < 0.05
+          and all(h["diff_bp"] > 0 for h in halves.values()))
+    hv = list(halves.values())
+    reason = (f"TIP+IEF over the last two sessions {diff * 1e4:+.1f} bp higher after stock-over-bond months "
+              f"({int(lab.sum())}) than bond-over-stock ({int((~lab).sum())}); permutation p {p_perm:.3f}, block p {p_boot:.3f}, "
+              f"Holm (6) {holm:.3f}; halves {hv[0]['diff_bp']:+.1f} / {hv[1]['diff_bp']:+.1f} bp; TIP {sep['TIP']:+.1f}, "
+              f"IEF {sep['IEF']:+.1f} bp; bar: >= 5 bp, p < 0.05 both, same sign both halves")
+    return _out(stat, n, "supported" if ok else "not_supported", reason)
+
+
+HARNESSES.update({
+    "b16_bond_month_end_decay": b16_bond_month_end_decay,
+    "b16_ig_month_end": b16_ig_month_end,
+    "b16_bond_leg_by_gap": b16_bond_leg_by_gap,
+})
+THEORY_MAP.update({"T-911": "b16_bond_month_end_decay", "T-908": "b16_ig_month_end", "T-909": "b16_bond_leg_by_gap"})
