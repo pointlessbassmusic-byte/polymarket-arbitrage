@@ -1,0 +1,238 @@
+<title>Predictive web v2.3</title>
+<meta name="claude:search" content="A research page showing a rebuilt evidence network for prediction-market and ETF trading rules. Every link is weighted by measured edge over the market price, discounted for out-of-sample decay, recency and replication. It shows new links tested on Kalshi central-bank history, rechecks of current links, and a list of overlooked improvements. Also called an evidence graph or signal map.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#11100d);--ink:light-dark(#1c1a16,#eee8de);--mute:light-dark(#6b655b,#a59e92);
+--soil:light-dark(#3f2d21,#241a13);--leaf:light-dark(#2e7d4f,#5bb57d);--petal:light-dark(#d6336c,#f06595);--sun:light-dark(#e0a21a,#f5c451);
+--grey:light-dark(#b3ab9f,#5f5950);--line:light-dark(#e4dfd5,#2c2924);--panel:light-dark(#ffffff,#1a1814);--warn:light-dark(#b8461f,#ef8354);--alt:light-dark(#f2efe8,#171511)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.1;font-weight:800;margin:0 0 10px}
+h3{font-size:18px;margin:18px 0 6px}
+p{max-width:70ch;margin:0 0 12px}
+.hero{background:var(--soil);color:#f4ede2;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.hero p{color:#e2d6c6}.lead{font-size:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.kpi{border-top:3px solid #f5c451;padding-top:8px}.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.1}.kpi span{font-size:14px;color:#cdbfae}
+.alt{background:var(--alt)}
+svg{display:block;width:100%;height:auto}svg text{font-family:Figtree,system-ui,sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:8px 0}
+.key span::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px;background:var(--c)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.ok{background:light-dark(#e3efe7,#18301f);color:var(--leaf)}.no{background:light-dark(#efece6,#26231e);color:var(--mute)}.bad{background:light-dark(#f6e4dc,#3a2219);color:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card b{font-size:15px}.card .big{font-size:26px;font-weight:800;display:block;margin:4px 0}
+.note{font-size:14px;color:var(--mute);max-width:70ch}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:12em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.track{background:var(--line);border-radius:3px;height:14px;position:relative}.track i{position:absolute;top:0;bottom:0;left:0;border-radius:3px;background:var(--leaf)}
+ol{padding-left:1.3em;max-width:72ch}li{margin:8px 0}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:8em minmax(0,1fr) 4.5em}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="band hero"><div class="in">
+<h1>Five changes earned a place in the original model; four lost</h1>
+<p class="lead" id="lead">HERO_LEAD</p>
+<p>Mandel's original web is unchanged. Version 2 keeps every link but weighs each one only by what it has been measured to add beyond the price, discounted for out-of-sample decay, age and lack of replication.</p>
+<div class="kpis" id="kpis"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Every link now points at the price it must beat</h2>
+<p>Left hub: prediction-market prices. Right hub: ETF and index prices, where the benchmark is zero excess return. Line thickness is the link's weight after points 1 to 7; colour says whether it is ready for paper trading.</p>
+<div class="key"><span style="--c:var(--leaf)">paper-ready</span><span style="--c:var(--sun)">positive, not ready</span><span style="--c:var(--grey)">zero</span><span style="--c:var(--warn)">negative</span></div>
+<svg id="net" viewBox="-150 -30 1580 760" role="img" aria-label="Two price hubs with weighted links from each input"></svg>
+<p class="note">Weights shown are v2.2: only parts that won a head-to-head test. Thickness is capped so the smallest links stay visible.</p>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>What changed from the original web</h2>
+<div class="bars" id="oldnew"></div>
+<p>In the original web, the strongest positive "evidence" links were mention counts: "the child's reports mention prediction markets 89 times". In v2 those links stay as background with zero predictive weight.</p>
+<div class="cards">
+<div class="card"><b>1. Measured weight only</b><p class="note">A link with no measurement against the price weighs 0.</p></div>
+<div class="card"><b>2. Price hubs</b><p class="note">Every predictive link ends at the price it must beat.</p></div>
+<div class="card"><b>3. Out-of-sample discount</b><p class="note">v2.2: in-sample strength x 0.44 (estimated, tested), prior scaled to certainty (A1).</p></div>
+<div class="card"><b>4. Depth gate</b><p class="note">No deeper market pricing the same event: capped at 0.</p></div>
+<div class="card"><b>5. Recency</b><p class="note">Tested and rejected (P3 T3: 50% worse). Not in v2.2.</p></div>
+<div class="card"><b>6. Replication</b><p class="note">x1 replicated, x0.5 untested, x0.25 failed.</p></div>
+<div class="card"><b>7. Soil screen</b><p class="note">E1's triage third shown on theory links; never moves a weight.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>New links tested on Kalshi central-bank history</h2>
+<p>Pre-registered (commit 2dcc4e4) before any price was fetched. Keyless reads of Kalshi's settled central-bank decision markets, hourly candles stamped at the bar's end (checked against 1-minute bars), taker fee included.</p>
+<div class="cards" id="ncards"></div>
+<p class="note" id="nnote"></p>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Current links rechecked</h2>
+<h3>R1: recency, last ten years against the whole history</h3>
+<div class="bars" id="r1"></div>
+<h3>Correction to this morning's E3</h3>
+<p id="e3c"></p>
+<h3>Amendment A1 to the weighting rule</h3>
+<p>Under the registered rule, the in-sample history counts as 30 forward observations whatever its length, so 52 noisy nights pushed the overnight QQQ link below zero despite 27 years of data. A1 sets the prior's strength from how uncertain the carry-over is: n0 = max(30, 1 / (0.66 x |d|)^2). It is post hoc and needs Mandel's approval; both weights are in the table and in <code>graph_v2.json</code>.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Scorecard: what goes into Mandel's original model</h2>
+<p>Each change was tested against the original on data it was not fitted to (pre-registered: P3 commit 67ba211, P4 f7617a8). Ratio is the new rule's prediction error over the original's; below 1 is better.</p>
+<div class="tw"><table class="stack" id="score"><thead><tr><th>Change</th><th>Test</th><th>Result</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Full list with proposed edits: experimental/web2/ADOPTION.md.</p>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>The ten overlooked items: what held up</h2>
+<p>Each item was pre-registered (commit 88e0eda), built into v2.1 and tested on past data where data exists. Items whose test went against them are changed or dropped, with the reason.</p>
+<div class="tw"><table class="stack" id="items"><thead><tr><th>Item</th><th>Outcome</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Old against new, on past data</h2>
+<div class="cards" id="cmp"></div>
+<h3>Second-half strength predicted from the first half</h3>
+<p>Each rule's history is split at its midpoint. The old rule predicts the second half as 0.31 x the first; the new rule uses its family's carry-over, estimated from the other rules in the family only.</p>
+<div class="tw"><table class="stack" id="disc"><thead><tr><th>Rule</th><th>First half d</th><th>Second half d</th><th>Old prediction</th><th>New prediction</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Going forward: the independent recorder</h2>
+<p>A keyless recorder now logs every central-bank bucket at 0.80 or above within a week of its decision, with our probability, the regime and both rules' decisions. It runs apart from the Linode box. Rows below are the latest run; settlements follow as banks decide.</p>
+<div class="tw"><table class="stack" id="fw"><thead><tr><th>Bank</th><th>Bucket</th><th>Decision</th><th>Kalshi ask</th><th>Polymarket ask</th><th>Regime</th><th>Our p</th><th>Old rule</th><th>New rule</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What two ideas programs added</h2>
+<p>Two pre-registered programs ran 99 tests (50 in program 1, 49 in program 2), with a false-discovery control across all of them, then fresh-data checks and Mandel's own reproduction. Each row below is where an idea stands now.</p>
+<div class="kpis" id="pkpis" style="--k:var(--ink)"></div>
+<div class="tw"><table class="stack" id="progs"><thead><tr><th>Idea</th><th>Evidence</th><th>Caveats</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<h3>Lessons built into the method</h3>
+<ol id="lessons"></ol>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Forward records: what is accruing now</h2>
+<p>Nothing here is backfilled. Each record started on a fixed date and only adds rows as events happen; each has a pre-set reading point.</p>
+<div class="cards" id="fwd"></div>
+<div class="tw" style="margin-top:14px"><table class="stack" id="fires"><thead><tr><th>Rule</th><th>Fires</th><th>Settled</th><th>Won</th><th>Lost</th><th>Return per $ (settled)</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="firenote"></p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>All links</h2>
+<div class="tw"><table class="stack" id="tbl"><thead><tr><th>Input</th><th>Predicts</th><th>v2 weight</th><th>v2.2 weight</th><th>Paper v2 → v2.2</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+<p class="note">ETF links "ready" means the theory is supported and its weight positive. Several are variance-premium measures that need options to trade; the paper sleeves already trade the ones Alpaca can hold.</p>
+</div></section>
+
+
+
+<script>
+{
+const D=/*DATA*/null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=v=>v==null?'–':(v*100).toFixed(1)+'%';
+const L=D.links,S=D.summary;
+const ready=L.filter(l=>l.ready_v21);
+document.getElementById('lead').textContent=LEAD;
+const kp=[[L.length,'measured links'],[L.filter(l=>l.paper_ready_amended).length+' → '+ready.length,'paper-ready, v2 → v2.2'],[L.filter(l=>l.w_v21<0).length,'negative weight'],[D.old.talk_edges_weight_zero_in_v2.toLocaleString(),'talk links set to 0']];
+document.getElementById('kpis').innerHTML=kp.map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+
+/* network */
+const svg=document.getElementById('net');
+const col=l=>l.ready_v21?'var(--leaf)':l.w_v21>0?'var(--sun)':l.w_v21<0?'var(--warn)':'var(--grey)';
+const pm=L.filter(l=>l.to==='hub:pm').sort((a,b)=>b.w_v21-a.w_v21),etf=L.filter(l=>l.to==='hub:etf').sort((a,b)=>b.w_v21-a.w_v21);
+const H=[{x:400,y:350,ls:pm,lab:'Prediction-market price',side:-1},{x:880,y:350,ls:etf,lab:'ETF / index price',side:1}];
+let s='';
+for(const h of H){const n=h.ls.length;h.ls.forEach((l,i)=>{const a=(-0.44+0.88*(n>1?i/(n-1):0.5))*Math.PI;const r=300;const x=h.x+h.side*r*Math.cos(a),y=h.y+r*Math.sin(a)*1.12;
+const w=Math.min(14,1+Math.abs(l.w_v21)*60);
+s+=`<line x1="${h.x}" y1="${h.y}" x2="${x}" y2="${y}" stroke="${col(l)}" stroke-width="${w}" stroke-linecap="round" ${l.d_is==null&&!l.n_fw?'stroke-dasharray="6 6"':''} opacity=".9"/>`;
+const lab=(l.to==='hub:pm'?l.from:l.from)+'';const anc=h.side<0?'end':'start';const dx=h.side*10;
+s+=`<circle cx="${x}" cy="${y}" r="6" fill="${col(l)}"/><text x="${x+dx}" y="${y+4}" text-anchor="${anc}" font-size="14" fill="var(--ink)">${esc(lab.length>30?lab.slice(0,29)+'…':lab)}</text>`});
+s+=`<circle cx="${h.x}" cy="${h.y}" r="52" fill="var(--sun)"/>`;const words=h.lab.split(' ');const w1=words.slice(0,words.length-1).join(' '),w2=words[words.length-1];s+=`<text x="${h.x}" y="${h.y-4}" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1a16">${esc(w1)}</text><text x="${h.x}" y="${h.y+13}" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1a16">${esc(w2)}</text>`}
+svg.innerHTML=s;
+
+/* old vs new */
+const O=D.old;const rows=[['Original web links',O.edges,O.edges],['  talk and co-occurrence',O.talk_edges_weight_zero_in_v2,O.edges],['  "evidence" (mention-weighted)',O.evidence_edges,O.edges],['v2 measured links',L.length,O.edges],['v2 paper-ready',ready.length,O.edges]];
+document.getElementById('oldnew').innerHTML=rows.map(([a,b,m])=>`<div class="bar"><span>${esc(a)}</span><div class="track"><i style="width:${Math.max(.5,b/m*100)}%"></i></div><span>${b.toLocaleString()}</span></div>`).join('');
+
+/* N cards */
+const N=D.res.N1_N3;
+if(N){const c=(t,s,v)=>s&&s.n?`<div class="card"><b>${esc(t)}</b><span class="big">${s.mean_r>=0?'+':''}${(s.mean_r*100).toFixed(2)}% a fire</span><span class="note">${s.n} fires, ${s.losses} lost; lower bound ${(s.lower_95_one_sided*100).toFixed(2)}%; mean entry ${s.mean_ask.toFixed(3)}</span><p style="margin-top:8px">${v?`<span class="tag ${v==='PASS'?'ok':'bad'}">${esc(v)}</span>`:'<span class="tag no">description</span>'}</p></div>`:`<div class="card"><b>${esc(t)}</b><span class="note">no fires</span></div>`;
+document.getElementById('ncards').innerHTML=[c('N1a Fed, ask >= 0.90',N.N1a_Fed),c('N1b other G10',N.N1b_G10_other),c('N1 Fed + G10 pooled',N.N1_Fed_plus_G10,N.N1_verdict),c('N1c non-G10',N.N1c_non_G10),c('N2 band 0.80-0.90, Fed + G10',N.N2_band_080_090_Fed_plus_G10,N.N2_verdict),c('N3 entry 1-24 h before',N.N3_description['1_to_24h']),c('N3 entry more than 24 h before',N.N3_description.over_24h)].join('');
+const dc=N.depth_contrast;document.getElementById('nnote').textContent=`Meetings settled on Kalshi: Fed ${N.meetings_settled.Fed}, other G10 ${N.meetings_settled['G10 other']}, non-G10 ${N.meetings_settled['non-G10']}. Depth contrast (point 4): non-G10 loss rate ${pct(dc.non_G10_loss_rate)} against ${pct(dc.G10_loss_rate)} for Fed + G10, one-sided Fisher p ${dc.fisher_one_sided_p==null?'–':dc.fisher_one_sided_p.toFixed(3)}: ${dc.verdict}. These are backtests on the same meetings Polymarket priced, so they replicate the venue, not the events, and enter v2 at the in-sample discount.`}
+
+/* R1 */
+const R=D.res.R1||{};const rk=Object.keys(R).filter(k=>typeof R[k]==='object'&&R[k].d_full!=null);
+document.getElementById('r1').innerHTML=rk.map(k=>{const r=R[k];const f=Math.min(2,r.d_recent/r.d_full);return `<div class="bar"><span>${esc(k)}</span><div class="track"><i style="width:${Math.max(1,f/2*100)}%;background:${f<1?'var(--sun)':'var(--leaf)'}"></i></div><span>${(f*100).toFixed(0)}%</span></div>`}).join('')+'<p class="note">Bar: recent strength per observation as a share of the full history (half the track is 100%). Only IEF month end has faded; its weight carries the factor.</p>';
+
+/* E3 correction */
+const e=D.e3c;document.getElementById('e3c').textContent=`E3 pooled two trackers that are not tradeable returns (a variance ratio, T-515, and the VIX index, T-53). Without them, the share of in-sample edge that survives is ${e.beta.toFixed(2)} with a 95% interval of ${e.ci95[0].toFixed(2)} to ${e.ci95[1].toFixed(2)}, on 18 trackers. The earlier +0.31 was carried by one mis-typed tracker. Our forward windows (1 to 52 observations each) are too short to measure the discount, so v2 keeps 0.31 as a judgement, close to the published finding that anomaly returns shrink out of sample and shrink further after publication. The original E3 file is unchanged; the correction is a new file.`;
+
+/* table */
+const tb=document.querySelector('#tbl tbody');
+const tg=r=>r?'<span class="tag ok">ready</span>':'<span class="tag no">no</span>';
+tb.innerHTML=L.slice().sort((a,b)=>b.w_v21-a.w_v21).map(l=>`<tr><td>${esc(l.from)}</td><td>${esc((l.target||'').slice(0,100))}</td><td class="n">${l.w_amended>=0?'+':''}${l.w_amended.toFixed(3)}</td><td class="n">${l.w_v21>=0?'+':''}${l.w_v21.toFixed(3)}</td><td>${tg(l.paper_ready_amended)} → ${tg(l.ready_v21)}</td><td class="note">${esc((l.why_not_v21||[]).filter(x=>x!=='not ready in v2').join('; ')||(l.ready_v21?'':'not ready in v2'))}${l.soil?` · soil ${esc(l.soil.third)}`:''}</td></tr>`).join('');
+
+
+
+const P3=D.res.P3&&D.res.P3.T123,P4=D.res.P4,NN=D.res.N1_N3,T4=D.res.P3&&D.res.P3.T4;
+const SC=[];
+if(P3){SC.push(['Estimated discount (k '+P4.k_global.toFixed(2)+') vs flat 0.31','P3 T1, 39 rules, next third','ratio '+P3.T1_discount.ratio.toFixed(2)+' (95th pct '+P3.T1_discount.ratio_p95.toFixed(2)+')','ADOPT']);
+SC.push(['Prior scaled to certainty (A1)','P3 T2','ratio '+P3.T2_prior_strength.ratio.toFixed(2)+' (95th pct '+P3.T2_prior_strength.ratio_p95.toFixed(2)+')','ADOPT']);
+SC.push(['Recency factor','P3 T3','ratio '+P3.T3_recency.ratio.toFixed(2),'REJECT']);
+SC.push(['Family discounts vs one discount','P4','ratio '+P4.ratio.toFixed(2)+' (95th pct '+P4.ratio_p95.toFixed(2)+')','FORWARD']);}
+const P5=D.res.P5;if(P5){const m=P5.mean_dollars_per_100_per_year,sh=P5.yearly_sharpe;SC.push(['Sizing by v2.2 weights vs v2','P5, walk-forward 2008-2025','per $100 a year: v2 $'+m.v2.toFixed(2)+', v2.2 $'+m.v22.toFixed(2)+', equal $'+m.equal.toFixed(2)+'; risk-adjusted '+sh.v2.toFixed(2)+' → '+sh.v22.toFixed(2),P5.verdict]);}
+const P6=D.res.P6;if(P6){SC.push(['Book-quality gate (new node)','P6 G5, non-G10 Kalshi fires','wide books lost '+P6.G5.wide.losses+' of '+P6.G5.wide.n+', narrow '+P6.G5.narrow.losses+' of '+P6.G5.narrow.n+', p '+P6.G5.fisher_p.toFixed(3),'ADOPT']);
+SC.push(['Risk-parity sizing','P6 G1','$'+P6.G1.mean.risk_parity.toFixed(2)+' a year per $100 (equal $'+P6.G1.mean.equal.toFixed(2)+'); risk-adjusted '+P6.G1.sharpe.risk_parity.toFixed(2)+' (equal '+P6.G1.sharpe.equal.toFixed(2)+')','REJECT']);
+SC.push(['Change-point stop rule','P6 G2, 39 rules','stopped '+P6.G2.stopped+' rules, cut good return','REJECT']);
+SC.push(['Top-3 variance premiums','P6 G3, 194 entries','+'+P6.G3.mean_top3_minus_all.toFixed(2)+' sd an entry, t '+P6.G3.t.toFixed(2),'FORWARD']);
+SC.push(['ETF selection for overnight','P6 G4','worse than fixed QQQ + IWM','REJECT']);
+SC.push(['Late entry (final 48 h)','P6 G6, exploratory',P6.G6.n+' fires, '+P6.G6.losses+' loss, '+(P6.G6.mean_r*100).toFixed(1)+'% a fire','FORWARD']);}
+if(T4)SC.push(['Loss-rate funding gate','P3 T4, 2026 fires','original $'+T4.orig.dollars.toFixed(2)+' on '+T4.orig.fires+' fires; gate $0','REJECT']);
+if(NN&&NN.depth_contrast.non_G10_loss_rate!=null)SC.push(['Depth gate','N1, Kalshi 139 fires','non-G10 lost '+(NN.depth_contrast.non_G10_loss_rate*100).toFixed(0)+'% vs '+(NN.depth_contrast.G10_loss_rate*100).toFixed(1)+'%, p '+NN.depth_contrast.fisher_one_sided_p.toFixed(4),'ADOPT']);
+SC.push(['Typed units','E3 re-run','+0.31 untyped vs -0.74 typed: the untyped pool had the sign wrong','ADOPT']);
+SC.push(['Price-hub weights','old web audit','strongest old "evidence" links were mention counts','ADOPT']);
+SC.push(['Venue pooling','PV1, 45 meetings','no Brier gain','REJECT']);
+SC.push(['t >= 3 gate','F1','all 6 rules under t 3 held up','REJECT']);
+document.querySelector('#score tbody').innerHTML=SC.map(([a,b,c,v])=>`<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td><td>${esc(c)}</td><td><span class="tag ${v==='ADOPT'?'ok':v==='REJECT'?'bad':'no'}">${v}</span></td></tr>`).join('');
+/* items, comparison, forward */
+const IT=D.items||{};document.querySelector('#items tbody').innerHTML=Object.entries(IT).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('');
+const C=D.cmp;if(C){const d=C.discount,r=C.ready_oos,cb=C.short_vol_member;
+document.getElementById('cmp').innerHTML=[
+['Discount error, old → new',(d.weighted_mse_old_k031*1000).toFixed(2)+' → '+(d.weighted_mse_new_family*1000).toFixed(2),'weighted squared error x 1000 predicting second-half d; no discount: '+(d.weighted_mse_no_discount*1000).toFixed(2)],
+['Central-bank backtest','d '+cb.old_score_backtest_d.toFixed(2)+' → '+cb.new_verdict_backtest,`loss-rate bound ${(cb.new_q95*100).toFixed(1)}% vs breakeven ${(cb.breakeven*100).toFixed(1)}%. Forward since: ${cb.forward_after}`],
+['Ready links since their windows',`d ${r.v2.oos_d.toFixed(3)} → ${r.v21.oos_d.toFixed(3)}`,`v2 ${r.v2.links} links, v2.1 ${r.v21.links}; the one dropped link with data (${r.dropped.keys.join(', ')}) did +${r.dropped.oos_d.toFixed(2)} on ${r.dropped.obs} observations: noise-sized, but against item 1`]
+].map(([t,b,n])=>`<div class="card"><b>${esc(t)}</b><span class="big">${esc(b)}</span><span class="note">${esc(n)}</span></div>`).join('');
+document.querySelector('#disc tbody').innerHTML=d.rules.map(x=>`<tr><td>${esc(x.rule)}</td><td class="n">${x.d1.toFixed(3)}</td><td class="n">${x.d2.toFixed(3)}</td><td class="n">${x.old_pred.toFixed(3)}</td><td class="n">${x.new_pred.toFixed(3)}</td></tr>`).join('');
+document.querySelector('#fw tbody').innerHTML=(C.forward_latest||[]).map(x=>`<tr><td>${esc(x.bank)}</td><td>${esc(x.bucket)}</td><td>${esc((x.decision||'').slice(0,10))}</td><td class="n">${x.kalshi_ask??'–'}</td><td class="n">${x.poly_ask??'–'}</td><td>${esc(x.regime)}</td><td class="n">${x.our_p}</td><td>${x.old_rule_fire?'fire':'no'}</td><td>${x.new_rule_fire?'fire':'no'}</td></tr>`).join('')}
+/* v2.3: programs and forward records */
+const PG=D.progs;if(PG){
+const cnt=s=>PG.rows.filter(r=>r.status===s).length;
+document.getElementById('pkpis').innerHTML=[[PG.n_tests,'tests registered'],[PG.passed,'passed their own bar'],[PG.joint,'survived the false-discovery control'],[cnt('REGISTERED'),'registered forward by Mandel'],[cnt('FORWARD'),'on forward record or reported']].map(([a,b])=>`<div class="kpi" style="border-top-color:var(--sun)"><b style="color:var(--ink)">${esc(a)}</b><span style="color:var(--mute)">${esc(b)}</span></div>`).join('');
+const cls=s=>s==='ADOPT'||s==='REGISTERED'?'ok':s==='REJECT'?'bad':'no';
+document.querySelector('#progs tbody').innerHTML=PG.rows.map(r=>`<tr><td><b>${esc(r.idea)}</b></td><td>${esc(r.evidence)}</td><td class="note">${esc(r.caveat)}</td><td><span class="tag ${cls(r.status)}">${esc(r.status_label)}</span></td></tr>`).join('');
+document.getElementById('lessons').innerHTML=PG.lessons.map(x=>`<li>${esc(x)}</li>`).join('');}
+const FW=D.fwd;if(FW){
+document.getElementById('fwd').innerHTML=FW.cards.map(c=>`<div class="card"><b>${esc(c.t)}</b><span class="big">${esc(c.big)}</span><span class="note">${esc(c.note)}</span></div>`).join('');
+document.querySelector('#fires tbody').innerHTML=FW.fires.map(f=>`<tr><td><b>${esc(f.rule)}</b></td><td class="n">${f.fires}</td><td class="n">${f.settled}</td><td class="n">${f.won}</td><td class="n">${f.lost}</td><td class="n">${f.ret==null?'–':(f.ret>=0?'+':'')+(f.ret*100).toFixed(1)+'%'}</td></tr>`).join('');
+document.getElementById('firenote').textContent=FW.note;}
+
+}
+</script>
