@@ -1607,5 +1607,192 @@
   ],
   "added": "2026-12-19",
   "from": "web sweep 2026-12-19 (kalshifavourite)"
+ },
+ "vol_matched_placebo": {
+  "label": "Volatility-matched placebo",
+  "group": "sweep",
+  "patterns": [
+   "\\bvol(atility)?[- ]matched placebos?\\b",
+   "\\bvol-matched\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (overnightvol)"
+ },
+ "quote_based_open": {
+  "label": "Quote-based open",
+  "group": "sweep",
+  "patterns": [
+   "\\bquote[- ]based open\\b",
+   "\\bnbbo mid(point)?\\b",
+   "\\bmid[- ]quotes?\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (overnightvol)"
+ },
+ "night_beta_pricing": {
+  "label": "Night-time beta pricing",
+  "group": "sweep",
+  "patterns": [
+   "\\bnight[- ]time (beta pricing|security market line)\\b",
+   "\\bnight[- ]sml\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (overnightvol)"
+ },
+ "nocturnal_session": {
+  "label": "Nocturnal trading session",
+  "group": "sweep",
+  "patterns": [
+   "\\bnocturnal (trading|session|price discovery)\\b",
+   "\\bblue ocean\\b",
+   "\\bboats[- ]outage\\b|\\(boats\\)"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (overnightvol)"
+ },
+ "lottery_demand": {
+  "label": "Lottery demand",
+  "group": "sweep",
+  "patterns": [
+   "\\blottery[- ](demand|ness)\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (overnightvol)"
+ },
+ "letf_open_residual": {
+  "label": "Leveraged-ETF open NAV residual",
+  "group": "sweep",
+  "patterns": [
+   "\\bnav[- ]residual\\b",
+   "\\bopen residual\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (overnightvol)"
+ },
+ "off_exchange_share": {
+  "label": "Off-exchange share (retail proxy)",
+  "group": "sweep",
+  "patterns": [
+   "\\boff[- ]exchange (share|volume)\\b",
+   "\\bretail internali[sz]ation\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (overnightvol)"
+ },
+ "precipitation_contract": {
+  "label": "Precipitation contracts",
+  "group": "sweep",
+  "patterns": [
+   "\\bprecipitation (contracts?|ladders?|markets?)\\b",
+   "\\brain(fall)? (contracts?|ladders?|markets?)\\b",
+   "\\bsnow(fall)? (contracts?|ladders?|markets?)\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (precipitation)"
+ },
+ "remaining_days_climatology": {
+  "label": "Remaining-days climatology nowcast",
+  "group": "sweep",
+  "patterns": [
+   "\\bremaining[- ]days?\\b",
+   "\\bclimatology of the rest\\b",
+   "\\bmonth[- ]to[- ]date\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (precipitation)"
+ },
+ "wet_bias": {
+  "label": "Consumer forecast wet bias",
+  "group": "sweep",
+  "patterns": [
+   "\\bwet bias\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (precipitation)"
+ },
+ "measurement_practice": {
+  "label": "Observer measurement practice",
+  "group": "sweep",
+  "patterns": [
+   "\\bmeasurement practice\\b",
+   "\\bsnowboard (readings?|measurements?|clearings?)\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (precipitation)"
+ },
+ "early_determination": {
+  "label": "Early determination on a published running total",
+  "group": "sweep",
+  "patterns": [
+   "\\bearly[- ]determination\\b",
+   "\\bexpires? early\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (precipitation)"
+ },
+ "stale_quote_sniping": {
+  "label": "Stale-quote sniping",
+  "group": "sweep",
+  "patterns": [
+   "\\bstale[- ]quotes?\\b",
+   "\\bsnip(e|ed|ing|ers?)\\b",
+   "\\blatency arbitrage\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (followmaker)"
+ },
+ "gap_termination": {
+  "label": "How a cross-venue gap ends",
+  "group": "sweep",
+  "patterns": [
+   "\\bgap termination\\b",
+   "\\bend in an arbitrageur's trade\\b",
+   "\\btrade[- ]terminated\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (followmaker)"
+ },
+ "quote_fade": {
+  "label": "Quote fade on other-venue activity",
+  "group": "sweep",
+  "patterns": [
+   "\\bquote fade\\b",
+   "\\bfade rule\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (followmaker)"
+ },
+ "price_signature": {
+  "label": "Markout horizon by price signature",
+  "group": "sweep",
+  "patterns": [
+   "\\bprice[- ]signatures?\\b",
+   "\\bmarkout horizon\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (followmaker)"
+ },
+ "fill_bounds": {
+  "label": "Strict vs at-or-through fill bounds",
+  "group": "sweep",
+  "patterns": [
+   "\\bstrict[- ]fills?\\b",
+   "\\bat-or-through\\b",
+   "\\bstrict trade-through\\b",
+   "\\bstrict sweeps?\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (followmaker)"
+ },
+ "new_price_join": {
+  "label": "First at a new best price",
+  "group": "sweep",
+  "patterns": [
+   "\\bfirst at (a|each) new best price\\b",
+   "\\bnew[- ]price[- ]joins?\\b",
+   "\\bfirst-at-new-price\\b"
+  ],
+  "added": "2026-12-20",
+  "from": "discovery sweep 2026-12-20 (followmaker)"
  }
 }

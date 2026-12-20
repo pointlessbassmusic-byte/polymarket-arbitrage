@@ -61,7 +61,7 @@
       "real_fills": 0.0
     },
     "report_count": 6,
-    "guidance_count": 5
+    "guidance_count": 6
   },
   "Brier": {
     "name": "Brier",
@@ -140,7 +140,7 @@
       "server_head": "c681e74"
     },
     "report_count": 6,
-    "guidance_count": 4
+    "guidance_count": 5
   },
   "Kelly": {
     "name": "Kelly",
@@ -198,7 +198,7 @@
       "kalshi_mlb_fee_multiplier": 1.0
     },
     "report_count": 6,
-    "guidance_count": 4
+    "guidance_count": 5
   },
   "Shannon": {
     "name": "Shannon",
@@ -294,6 +294,6 @@
     "tags": [],
     "metrics": {},
     "report_count": 1,
-    "guidance_count": 4
+    "guidance_count": 5
   }
 }
