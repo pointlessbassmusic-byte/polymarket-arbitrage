@@ -129,10 +129,75 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "3.1",
+   "idea": "quad-witching Monday reverses Friday",
+   "stat": "A -0.067 t -0.24 n 85 | B -0.397 t -1.77 n 44 | C -0.064 t -0.29 n 85",
+   "p": 0.40531574624056727,
+   "p_B": 0.038189869578661766,
+   "p_C": 0.38405999849301853,
+   "own_pass": false,
+   "batch": 3,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "3.2",
+   "idea": "Treasury net cash days (15th, month end) lift IEF",
+   "stat": "A -0.871 t -0.50 n 570 | B -0.278 t +0.98 n 309 | C -1.983 t -0.52 n 570",
+   "p": 0.6898752301418605,
+   "p_B": 0.16271892717054226,
+   "p_C": 0.6986694082251531,
+   "own_pass": false,
+   "batch": 3,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "3.3",
+   "idea": "oil roll window (business days 5-9) weaker for USO",
+   "stat": "A +1.280 t +0.17 n 1230 | B +17.335 t +1.17 n 300 | C +4.848 t +1.24 n 1240",
+   "p": 0.5666778457798423,
+   "p_B": 0.8791394454662989,
+   "p_C": 0.8921085105002655,
+   "own_pass": false,
+   "batch": 3,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "3.4",
+   "idea": "gold festival season (Aug-Nov) stronger for GLD",
+   "stat": "A +0.052 t +0.08 n 85 | B +1.584 t +1.45 n 16 | C -0.073 t -0.06 n 81",
+   "p": 0.46984464330549963,
+   "p_B": 0.07331005704216818,
+   "p_C": 0.5220214322177851,
+   "own_pass": false,
+   "batch": 3,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "3.5",
+   "idea": "crypto hourly volume shocks reverse over the next 24 h",
+   "stat": "A +12.992 t +1.22 n 1039 | B +24.735 t +1.29 n 661 | C +31.463 t +1.74 n 569",
+   "p": 0.8891858441045483,
+   "p_B": 0.9019629091602972,
+   "p_C": 0.9592888456443378,
+   "own_pass": false,
+   "batch": 3,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 10,
+ "n_tests": 15,
  "bh_cutoff_rank": 0,
- "joint_n": 109,
+ "joint_n": 114,
  "joint_cutoff_rank": 22
 }

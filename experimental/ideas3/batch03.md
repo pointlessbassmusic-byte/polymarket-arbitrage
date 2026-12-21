@@ -23,3 +23,10 @@ Three-part bar (PROGRAM.md). Archived ETF prices end 2026-09-30. No result is pr
 3.5 (variation of b13_volume_b_rvol_momentum) Crypto volume shocks reverse: an hour whose Coinbase BTC-USD volume is more
     than 3 sd above its trailing 168-hour mean; the next 24 hours' return signed by that hour's return (positive = it
     continued). A: 2022-2026, t <= -2 (reversal). B: 2019-2021, t <= -1. C: ETH-USD 2024-2026, t <= -1.
+
+## After scoring (the registration above is unchanged)
+All five fail. 3.1 witching Monday reversal: none in 2005-2026 (slope -0.07, t -0.24; 1994-2004 t -1.77). 3.2 Treasury
+cash days: no lift in IEF (t -0.50). 3.3 oil roll window: USO not weaker (t +0.17). 3.4 gold festival season: GLD flat
+(t +0.08). 3.5 crypto volume shocks: they CONTINUE rather than reverse, in every part (BTC 2022-26 +13 bp, t +1.22;
+BTC 2019-21 +25 bp, t +1.29; ETH +31 bp, t +1.74); each part is under 2 alone. Queued for a fresh reversed test
+(continuation) on a new asset and era: SOL-USD and BTC 2016-2018 from Coinbase.

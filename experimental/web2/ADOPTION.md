@@ -238,3 +238,7 @@ all followed by slightly higher prices). New keyless data in experimental/ideas3
 Program 3, batch 2: all five rejected (reversed ETF short volume on 2019-21, crypto funding-settlement hours, CME bitcoin
 weekend gap fill, bill-auction concessions, withheld taxes as a payroll nowcast). Bill-auction concessions came closest
 (SPY t -1.63, QQQ t -1.80) but reversed in 1994-2007.
+
+Program 3, batch 3: all five rejected (quad-witching Monday reversal, Treasury net-cash days, oil roll window, gold
+festival season, crypto volume-shock reversal). Crypto volume shocks continued in every part (t +1.2 to +1.7); a fresh
+continuation test on SOL and BTC 2016-18 is queued.
