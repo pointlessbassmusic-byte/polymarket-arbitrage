@@ -158,6 +158,27 @@ def plan_spread(underlying: str, today: date, spot: float, book: dict, budget: f
     return Plan(underlying, exp, ks, kl, credit, max_loss), "open"
 
 
+def quoted_sides(short_q, long_q, opening: bool) -> dict:
+    """Record-only columns for T-568's read (decision 2026-12-21): the two legs' bid and ask as seen at the decision and
+    the spread priced on the side a taker would get. Opening: credit at the short leg's bid minus the long leg's ask.
+    Closing: debit at the short leg's ask minus the long leg's bid. The order itself still goes at the mid; these columns
+    change no order. The feed is Alpaca's indicative option feed. A missing or one-sided leg gives None, never a guess."""
+    try:
+        (sb, sa), (lb, la) = (float(short_q[0]), float(short_q[1])), (float(long_q[0]), float(long_q[1]))
+    except (TypeError, ValueError, IndexError):
+        return {"quotes": None, "quoted_width": None, ("credit_bid_side" if opening else "buyback_ask_side"): None}
+    if min(sb, sa, la) <= 0 or lb < 0 or sa < sb or la < lb:
+        return {"quotes": None, "quoted_width": None, ("credit_bid_side" if opening else "buyback_ask_side"): None}
+    out = {"quotes": {"short": [sb, sa], "long": [lb, la], "feed": "indicative"}, "quoted_width": round((sa - sb) + (la - lb), 2)}
+    out["credit_bid_side" if opening else "buyback_ask_side"] = round(sb - la, 2) if opening else round(sa - lb, 2)
+    return out
+
+
+def _leg_quote(snapshots: dict, sym: str):
+    q = ((snapshots or {}).get(sym) or {}).get("latestQuote") or {}
+    return (q.get("bp"), q.get("ap")) if q else None
+
+
 # -------------------------------------------------------------------------------------------------- runner --
 
 _DRY_ROWS: list = []                           # what this dry run has printed in place of journaling it (see _seen)
@@ -520,6 +541,7 @@ def phase_options(api, dry: bool, now: Optional[datetime] = None) -> None:
                 mid = None
             why = S.spread_exit(today, exp, st["credit"], mid)
             row = {"underlying": u, "day": today, "state": st, "buyback_mid": mid, "exit": why}
+            row.update(quoted_sides(_leg_quote(sn, st["short"]), _leg_quote(sn, st["long"]), opening=False))
             if why and mid is None:
                 # No order is priced without a quote. Until 2026-12-15 the limit fell back to the spread's full width
                 # (5.00 on GLD: the most the spread can ever cost, offered as a debit) the first time the 21-day rule
@@ -540,8 +562,10 @@ def phase_options(api, dry: bool, now: Optional[datetime] = None) -> None:
         spot = api.stock_snapshots([u])[u]["latestTrade"]["p"]
         book, sym = _book(api, u, today)
         plan, why = plan_spread(u, today, spot, book, CAPITAL * SPREAD_BUDGET)
-        _journal("spread.plan", {"underlying": u, "day": today, "spot": spot, "plan": plan.__dict__ if plan else None,
-                                 "reason": why}, dry)
+        prow = {"underlying": u, "day": today, "spot": spot, "plan": plan.__dict__ if plan else None, "reason": why}
+        if plan:
+            prow.update(quoted_sides(book[plan.expiry].get(plan.short_strike), book[plan.expiry].get(plan.long_strike), opening=True))
+        _journal("spread.plan", prow, dry)
         if plan:
             s_sym, l_sym = sym[(plan.expiry, plan.short_strike)], sym[(plan.expiry, plan.long_strike)]
             _send(api, spread_order(s_sym, l_sym, 1, plan.credit_mid, True, f"w-{u}-open-{today}"), dry)

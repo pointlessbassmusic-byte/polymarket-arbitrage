@@ -530,6 +530,17 @@ def ibs_two_session_shadow(journal: list[dict], sym: str = "SPYM") -> dict:
     return out
 
 
+def _bid_side(wide: list) -> dict:
+    rows = [r for r in wide if r.get("kind") == "spread.plan" and r.get("plan") and r.get("credit_bid_side") is not None and not r.get("dry_run")]
+    mids = [float(r["plan"]["credit_mid"]) for r in rows]
+    bids = [float(r["credit_bid_side"]) for r in rows]
+    return {"plans_with_quotes": len(rows),
+            "mean_credit_mid": round(sum(mids) / len(mids), 3) if rows else None,
+            "mean_credit_bid_side": round(sum(bids) / len(bids), 3) if rows else None,
+            "bid_side_share_of_mid": round(sum(bids) / sum(mids), 3) if rows and sum(mids) > 0 else None,
+            "plans_no_credit_at_bid": sum(1 for b in bids if b <= 0)}
+
+
 def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
     """The capture box's own records: shadow lines per test, the wide sleeve's decisions and fills, chain capture days."""
     shadow = _jsonl(base / "shadow.jsonl")
@@ -556,6 +567,9 @@ def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
     out["T-568"] = {"filled": len({str(r.get("client_order_id")) for r in fills if r.get("status") == "filled"}),
                     "expired": len({str(r.get("client_order_id")) for r in fills if r.get("status") == "expired"}),
                     "gone": sum(1 for r in wide if r.get("kind") == "spread.gone"),
+                    # Bid-side columns (wide.quoted_sides, from the pin that carries them): opening plans priced at the
+                    # short bid minus the long ask, and how much of the mid credit the quoted width takes. Record only.
+                    **_bid_side(wide),
                     "outage_closed": outage,                 # closed late after the outage: reported apart (seq 6985)
                     # spreads the account held with no state naming them: brought back from the journal, or left alone
                     "restored": sum(1 for r in wide if r.get("kind") == "spread.restored"),

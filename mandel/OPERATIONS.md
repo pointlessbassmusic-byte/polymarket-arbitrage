@@ -494,3 +494,11 @@ Only `summary.json` leaves the box, on branch `rec/<name>`. The contract and the
 - **T-958, 14:00 ET mark.** On a decision day the pairs reconcile journals one `pairs.mark1400` row: each leg's last
   IEX one-minute bar that closed at or before 14:00 ET. A failed read is one `mark.failed` row and is never filled
   in later. The tracker row counts the marks. It gates nothing.
+
+## T-568 bid-side columns (2026-12-21)
+
+From the pin that carries `wide.quoted_sides`, each `spread.plan` row with a plan also stores the two legs' bid and
+ask, `quoted_width` and `credit_bid_side` (short bid minus long ask), and each `spread.check` row stores
+`buyback_ask_side` (short ask minus long bid). The order still goes at the mid; nothing about an order changes. The
+tracker's T-568 row reports how many plans carry quotes and the bid-side credit as a share of the mid credit. T-568's
+read uses the bid-side column, never the mid alone: on DIA, XBI and KRE a put spread that paid at mids lost at quotes.
