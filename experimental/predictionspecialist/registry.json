@@ -106,6 +106,48 @@
      "summary": "Scored once on the first 190 seeded blocks (2,048 close times, 10,240 markets, 2026-10-28..2026-12-15). Primary cell (five 15-minute crypto series, 3 minutes left, favourite ask 0.95-0.99, held to settlement, 100-lot fee): n 2,222 over 1,278 close times, average ask 0.975, loss rate 2.21% against a break-even of 2.33%, net +0.12c a contract, SE 0.39, t +0.32 (bar 3.0). First half -0.22c, second half +0.50c; DOGE negative alone. With the one-contract fee ceiling: -0.70c, t -1.8. The market is calibrated to within the fee at this point. Other cells (15 reported, reports/PS-004_output.txt): best is 5 minutes left, +0.78c, t +2.29, n 2,196, which does not clear the deflated bar and is not a result; 2 and 1 minutes left are negative (-0.08c, -0.34c), and the 0.97-0.99 band with 1 minute left loses 2.29% of the time against a 1.69% break-even. No size or fill information in any row. Group B (hourly ladders) not run."
     }
    ]
+  },
+  {
+   "id": "PS-005",
+   "slug": "late-window-5-minutes-left-holdout",
+   "brief_item": 6,
+   "parent": "PS-004 (its best secondary cell); approved by Mandel 2026-12-21 as one out-of-sample read",
+   "family": "favourite (the single cell chosen from PS-004's 15)",
+   "registered_at": "2026-12-21",
+   "prior": 0.2,
+   "status": "registered",
+   "claim": "The one cell of PS-004 that looked positive (favourite ask 0.95-0.99 with 5 minutes left, five Kalshi 15-minute crypto series, held to settlement, 100-lot taker fee: +0.78c, t +2.29 in-sample) is positive on the blocks PS-004 never read.",
+   "trial": {
+    "statistic": "mean net return per contract in cents, exactly as PS-004, for m = 5 minutes and ask in [0.95, 0.99] only; SE clustered by close time.",
+    "null": "mean <= 0 or clustered t < 3.0",
+    "procedure": "Blocks 190 onward of the PS-004 seeded shuffle (237 blocks, about 2,600 close times), same pull, same code path. Scored once when all are read; no other cell is computed on these blocks before the verdict is written.",
+    "min_n": "2,000 entries and 500 close-time clusters",
+    "pass": "mean > 0 with clustered t >= 3.0 and positive in both date halves. A pass has no size or fill information and only unlocks a forward recorder of quote size. A fail closes the late-window favourite on these series.",
+    "controls": "one cell, one read. The in-sample estimate is not pooled into the verdict. If the pull cannot finish, the verdict is deferred, not scored on a prefix.",
+    "data": "Kalshi public /markets/candlesticks (keyless), at the shared budget's pace"
+   }
+  },
+  {
+   "id": "PS-006",
+   "slug": "kalshi-vs-polymarket-us-same-window",
+   "brief_item": 9,
+   "parent": "OVERLOOKED.md item 1; approved by Mandel 2026-12-21",
+   "family": "cross-venue (2 directions x 5 coins, pooled)",
+   "registered_at": "2026-12-21",
+   "prior": 0.07,
+   "status": "registered",
+   "claim": "The 15-minute crypto Up/Down windows on Kalshi and on Polymarket US are the same contract, and their books stay within fees of each other: a fee-clearing locked gap of at least 1c (YES on one venue plus NO on the other costing less than 1 after both taker fees) appears in fewer than 1% of window-minutes. The usable-edge claim under test is the opposite: such gaps appear in >= 1% of window-minutes, last >= 2 consecutive minute-end snapshots and have >= 100 contracts at the Polymarket US quote.",
+   "trial": {
+    "precondition": "Same-contract check, scored first and reported whatever it shows: for every recorded window, Polymarket US priceToBeat against Kalshi floor_strike, Polymarket US settlementPrice against Kalshi expiration_value, and the two outcomes. The gap statistic is computed only on windows where the strikes agree to 0.01 (2 decimals of the coin's quote); if strikes agree in fewer than 99% of windows or any outcome differs with equal strikes, the verdict is 'different contracts' and no gap is reported as an edge.",
+    "statistic": "per window-minute (minute ends 1 to 14 of each window): g = 1 - [ask(YES, venue A) + ask(NO, venue B) + fee_A + fee_B], best of the two directions. Kalshi quotes = yes_bid and yes_ask close of the 1-minute candle ending at that minute; Polymarket US quotes = top of the full-depth book polled within 3 s after the minute end. Reported: share of window-minutes with g > 0 and g >= 1c, size at the Polymarket US quote, run length in consecutive minute ends, by coin, and the mid difference (Polymarket US mid minus Kalshi mid) with its standard deviation.",
+    "fees": "Kalshi 0.07 p(1-p) on a 100-lot. Polymarket US primary = the market's own feeCoefficient field (0.11 read 2026-12-21 on the gateway event object) x p(1-p); sensitivity rows at 0.0695 (docs.polymarket.us/fees, API trades) and at 0.0695 with the 70% rebate that ends 2026-12-31.",
+    "null": "the usable-edge claim is rejected unless every pass condition holds",
+    "procedure": "Forward recorder, Polymarket US side only while it runs: BTC, ETH, SOL, XRP, DOGE 15-minute windows; at every minute end one book read per coin from gateway.polymarket.us (keyless, 5 calls a minute against a 25 a second allowance); after each window one event read for priceToBeat and settlementPrice. Kalshi quotes and strikes are pulled afterwards in batches (one candle call per 11 close times, one listing call per series). No Kalshi polling. Recording starts after this registration is pushed; nothing recorded earlier is used.",
+    "min_n": "2,000 window-minutes with two-sided quotes on both venues over >= 28 close times",
+    "pass": "precondition holds AND g >= 1c in >= 1% of window-minutes AND median run length >= 2 minute ends AND median Polymarket US size at the quote >= 100 contracts, in both halves of the recording by time. Kalshi size is not in the candles, so a pass is an upper bound and only unlocks a two-sided size recorder; it goes to Mandel as a candidate for that, not for an arm.",
+    "controls": "a gap is a suspect match first (Mandel): the precondition is scored before any gap. Books only; no last-trade prints. A one-snapshot gap is treated as asynchrony between a candle close and a poll up to 3 s later (hence the run-length bar). The first minute and the final minute of each window are excluded (opening strike not yet published; the averaging window). 28 close times is a few hours of one day: a pass or a fail here is a first read, stated as such.",
+    "data": "gateway.polymarket.us (keyless) events and books; Kalshi public /markets and /markets/candlesticks (keyless)"
+   }
   }
  ]
 }
