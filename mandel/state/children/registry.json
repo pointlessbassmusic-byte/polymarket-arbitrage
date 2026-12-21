@@ -281,7 +281,7 @@
       "last_recorder_commit": "2026-12-12T12:53:09Z"
     },
     "report_count": 6,
-    "guidance_count": 5
+    "guidance_count": 6
   },
   "Guide": {
     "name": "Guide",
@@ -294,7 +294,7 @@
     "tags": [],
     "metrics": {},
     "report_count": 2,
-    "guidance_count": 6
+    "guidance_count": 7
   },
   "daytrader": {
     "name": "daytrader",
@@ -309,6 +309,6 @@
     ],
     "metrics": {},
     "report_count": 4,
-    "guidance_count": 0
+    "guidance_count": 1
   }
 }

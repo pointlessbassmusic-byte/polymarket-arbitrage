@@ -1,0 +1,243 @@
+<title>Mandel desk control</title>
+<meta name="claude:search" content="Control center for the Mandel trading research desk. It grades every paper, forward and live strategy arm, lists the commands to halt or resume paper and live trading and to arm live trading, shows each child session, the predictive web's link weights and the feedback sent back into research. A dashboard with a grade bar, a filterable table and copyable command cards.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a run sheet. Summary strip, then controls, then the graded table, then who and why. One column, dense rows. */
+:root {
+  --bg: #f5f7f8; --panel: #ffffff; --ink: #16222a; --muted: #5b6b75; --line: #d9e0e4; --accent: #0b6e75; --accent-ink: #ffffff;
+  --code-bg: #eef2f4;
+  --gA: #1f7a4d; --gB: #4f8f2f; --gC: #a67c00; --gD: #c2571a; --gF: #b3261e; --gN: #8794a0;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f161a; --panel: #172026; --ink: #e4ecf0; --muted: #94a5b0; --line: #2a3840; --accent: #4fc3c9; --accent-ink: #06282b;
+  --code-bg: #0b1114;
+  --gA: #4cc487; --gB: #93c75c; --gC: #e0b63a; --gD: #f08a4b; --gF: #f2726a; --gN: #7b8a95; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f161a; --panel: #172026; --ink: #e4ecf0; --muted: #94a5b0; --line: #2a3840; --accent: #4fc3c9; --accent-ink: #06282b;
+  --code-bg: #0b1114;
+  --gA: #4cc487; --gB: #93c75c; --gC: #e0b63a; --gD: #f08a4b; --gF: #f2726a; --gN: #7b8a95; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 36px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 18px; font-weight: 600; margin: 0; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.num, td.n { font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 13px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+header { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+.summary { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: end; }
+.bar { display: flex; height: 28px; border-radius: 4px; overflow: hidden; background: var(--line); }
+.bar span { display: block; min-width: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.figs { display: flex; gap: 24px; flex-wrap: wrap; }
+.fig b { display: block; font-family: var(--mono); font-size: 28px; font-weight: 500; line-height: 1.1; }
+.fig span { font-size: 13px; color: var(--muted); }
+
+.switch { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.state { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.lamp { width: 10px; height: 10px; border-radius: 50%; background: var(--gA); }
+.lamp.halt { background: var(--gF); }
+.cmds { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.cmd { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.cmd.danger { border-color: var(--gF); }
+.cmd .who { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+pre { margin: 0; padding: 10px; background: var(--code-bg); border-radius: 4px; font-family: var(--mono); font-size: 12.5px; overflow-x: auto; white-space: pre; }
+button { font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 4px; padding: 6px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+button:hover { border-color: var(--accent); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.copy { align-self: flex-start; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th { text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.what { min-width: 220px; } td.next { min-width: 240px; color: var(--muted); }
+.grade { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 4px; font-family: var(--mono); font-weight: 500; color: #fff; }
+:root .grade { color: var(--panel); }
+.gA { background: var(--gA); } .gB { background: var(--gB); } .gC { background: var(--gC); } .gD { background: var(--gD); } .gF { background: var(--gF); } .gN { background: var(--gN); }
+.pill { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 10px; white-space: nowrap; }
+.pill.live { border-color: var(--gF); color: var(--gF); }
+.prog { width: 90px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 5px; }
+.prog i { display: block; height: 100%; background: var(--accent); }
+
+.kids { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.kid { display: flex; flex-direction: column; gap: 6px; padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.mini { display: flex; gap: 4px; flex-wrap: wrap; }
+.mini span { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 3px; color: var(--panel); }
+
+.wrow { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr) 64px; gap: 10px; align-items: center; font-size: 13.5px; padding: 3px 0; }
+.wbar { position: relative; height: 12px; }
+.wbar::before { content: ""; position: absolute; left: 25%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); }
+.wbar i { position: absolute; top: 0; height: 100%; border-radius: 2px; }
+.learn { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 640px) { .summary { grid-template-columns: 1fr; } .wrow { grid-template-columns: 1fr 64px; } .wbar { display: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow" id="asof"></span>
+    <h1>Mandel desk control</h1>
+    <p class="muted">Every arm graded on its own record, the switches that stop or start trading, and what the results send back into research. This page changes nothing by itself. Commands run on your box, by your hand.</p>
+  </header>
+
+  <section>
+    <div class="summary">
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <div class="bar" id="bar" role="img" aria-label="Arms by grade"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="figs" id="figs"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Controls</h2>
+    <div class="switch" id="switch"></div>
+    <p class="small muted">To have Mandel stop trading for you, say “halt paper” or “halt live” in the chat. The box picks it up within two minutes once the remote stop is installed. Mandel can only stop. Resuming and going live are yours.</p>
+    <div class="cmds" id="cmds"></div>
+  </section>
+
+  <section>
+    <h2>Arms</h2>
+    <div class="filters" id="filters"></div>
+    <div class="scroll"><table><thead><tr><th>Grade</th><th>Arm</th><th>Strategy</th><th>Record</th><th>Weight</th><th>Why this grade</th><th>Next step</th></tr></thead><tbody id="arms"></tbody></table></div>
+    <p class="small muted">A counts cleanly. B counts with gaps. C runs with nothing counted yet. D needs a person or has a read due. F failed its registered read or is halted. A dash is a proposal. Weight is the predictive web's shrunk weight for the arm's link. Zero or negative means the web would not fund it.</p>
+  </section>
+
+  <section>
+    <h2>Sessions</h2>
+    <div class="kids" id="kids"></div>
+  </section>
+
+  <section>
+    <h2>Link weights</h2>
+    <p class="small muted" id="wsrc"></p>
+    <div id="weights"></div>
+  </section>
+
+  <section>
+    <h2>What the weights taught, and where it is applied</h2>
+    <div class="learn" id="learn"></div>
+    <p class="small muted" id="rejected"></p>
+  </section>
+
+  <section>
+    <h2>Fed back into research</h2>
+    <div class="two">
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><h3>Needs attention</h3><ul id="attn"></ul></div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><h3>Supported results with no forward arm yet</h3><p class="small" id="backlog"></p></div>
+    </div>
+    <h3>Supported theories and how their arms are doing</h3>
+    <div class="scroll"><table><thead><tr><th>Theory</th><th>Result</th><th>Arms</th><th>Weakest</th></tr></thead><tbody id="lineage"></tbody></table></div>
+  </section>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const GR = ["A", "B", "C", "D", "F", "-"], gcls = g => "g" + (g === "-" ? "N" : g);
+const NAMES = { A: "counting", B: "counting with gaps", C: "running, nothing counted", D: "needs a person", F: "failed or halted", "-": "proposed" };
+
+$("asof").textContent = "Graded " + (D.day || "") + " · commit " + D.pin;
+
+// summary
+const counts = D.feedback.grades || {}, total = GR.reduce((s, g) => s + (counts[g] || 0), 0) || 1;
+GR.forEach(g => { const n = counts[g] || 0; if (!n) return;
+  const s = el("span", gcls(g)); s.style.width = (100 * n / total) + "%"; s.title = g + " " + n; $("bar").append(s);
+  const l = el("span"); l.append(el("i", "dot " + gcls(g)), document.createTextNode((g === "-" ? "Proposed" : g) + " " + n + " · " + NAMES[g])); $("legend").append(l); });
+[[D.feedback.supported, "supported results"], [D.feedback.converted, "turned into an arm"], [D.feedback.reaching_live, "reach a live arm"]].forEach(([v, t]) => {
+  const f = el("div", "fig"); f.append(el("b", null, v == null ? "–" : v), el("span", null, t)); $("figs").append(f); });
+
+// controls
+const sw = D.switch || {};
+[["Paper", sw.halt_paper], ["Live", sw.halt_live]].forEach(([n, h]) => { const s = el("span", "state"); s.append(el("i", "lamp" + (h ? " halt" : "")), document.createTextNode(n + ": " + (h ? "remote stop requested" : "no remote stop"))); $("switch").append(s); });
+if (sw.reason && (sw.halt_paper || sw.halt_live)) $("switch").append(el("span", "muted small", "Reason: " + sw.reason));
+$("switch").append(el("span", "muted small", "Read when this page was built. The box itself is the truth: a KILL file there stops order phases."));
+const inst = dir => 'curl -fsSL "' + D.raw + "/claude/mandel-genesis/deploy/" + dir + '/install.sh?v=1" | PIN=' + D.pin + " bash";
+const CMDS = [
+  ["Stop paper trading now", "Stops every paper order phase. Open positions stay until you close them.", "touch ~/mandel-paper-state/KILL", 1],
+  ["Stop live trading now", "Stops every live order phase at once. Then close any open position in the Alpaca app.", "touch ~/mandel-live-state/KILL", 1],
+  ["Resume paper trading", "Only you can do this. A remote stop never clears itself.", "rm ~/mandel-paper-state/KILL"],
+  ["Resume live trading", "Check why it stopped first. Then remove the file.", "rm ~/mandel-live-state/KILL"],
+  ["Install the remote stop", "Once. Lets Mandel stop paper or live from the chat. It can write a KILL file and nothing else.", inst("control")],
+  ["Go live, step 1: install", "Asks for your live keys once and runs dry runs against the live account. Nothing can be placed yet.", inst("live")],
+  ["Go live, step 2: arm", "After you have read the dry run. First real orders go in the next close window.", "echo MANDEL_ALPACA_LIVE=I-UNDERSTAND | sudo tee -a /etc/mandel-live.env"],
+  ["Disarm live", "Removes the arming line. Live runs fall back to dry runs.", "sudo sed -i '/^MANDEL_ALPACA_LIVE=/d' /etc/mandel-live.env"],
+  ["Size step, after a passed read", "Registered ramp: 1 share and a $40 halt, then 3 and $100, then 10 and $250. Change both values in one edit, only after Mandel reports the step passed.", "sudoedit /etc/mandel-live.env\n# MANDEL_LIVE_SHARES=3\n# MANDEL_LIVE_MAX_LOSS_USD=100"],
+  ["Check the remote stop", "Shows the last runs of the stop switch on the box.", "journalctl -u mandel-control.service -n 20 --no-pager"],
+];
+CMDS.forEach(([t, why, code, danger], i) => { const c = el("div", "cmd" + (danger ? " danger" : ""));
+  const pre = el("pre", null, code); pre.id = "cmd" + i; const b = el("button", "copy", "Copy"); b.id = "copy" + i; b.type = "button";
+  b.addEventListener("click", () => { const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); };
+    const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected, press copy"; };
+    try { navigator.clipboard.writeText(code).then(done, sel); } catch (e) { sel(); } });
+  c.append(el("span", "who", "On your box"), el("h3", null, t), el("p", "small muted", why), pre, b); $("cmds").append(c); });
+
+// arms
+let fG = "all", fO = "all";
+const owners = [...new Set(D.arms.map(r => r.owner.replace(" (from Guide)", "")))];
+function drawFilters() { $("filters").textContent = "";
+  const mk = (label, on, fn) => { const b = el("button", null, label); b.type = "button"; b.setAttribute("aria-pressed", on); b.addEventListener("click", fn); $("filters").append(b); };
+  mk("All grades", fG === "all", () => { fG = "all"; draw(); });
+  GR.forEach(g => mk(g === "-" ? "Proposed" : g, fG === g, () => { fG = g; draw(); }));
+  $("filters").append(el("span", "muted", "·"));
+  mk("Everyone", fO === "all", () => { fO = "all"; draw(); });
+  owners.forEach(o => mk(o, fO === o, () => { fO = o; draw(); })); }
+function draw() { drawFilters(); const tb = $("arms"); tb.textContent = "";
+  const rows = D.arms.filter(r => (fG === "all" || r.grade === fG) && (fO === "all" || r.owner.startsWith(fO)))
+    .sort((a, b) => GR.indexOf(a.grade) - GR.indexOf(b.grade)).sort((a, b) => (["F", "D", "C", "B", "A", "-"].indexOf(a.grade)) - (["F", "D", "C", "B", "A", "-"].indexOf(b.grade)));
+  rows.forEach(r => { const tr = el("tr");
+    const g = el("td"); g.append(el("span", "grade " + gcls(r.grade), r.grade));
+    const a = el("td"); a.append(el("div", "num", r.id), el("div", "small muted", r.owner)); const p = el("span", "pill" + (r.mode === "live" ? " live" : ""), r.mode); a.append(p);
+    const s = el("td", "what"); s.append(el("div", null, r.strategy), el("div", "small muted", r.venue || ""));
+    const n = el("td", "n"); n.append(document.createTextNode((r.n_now == null ? "–" : r.n_now) + " / " + (r.n_target == null ? "–" : r.n_target)));
+    if (r.progress != null) { const pr = el("div", "prog"), i = el("i"); i.style.width = Math.min(100, 100 * r.progress) + "%"; pr.append(i); n.append(pr); }
+    const w = el("td", "n", r.weight == null ? "–" : (r.weight > 0 ? "+" : "") + r.weight.toFixed(3));
+    tr.append(g, a, s, n, w, el("td", "small", r.why || ""), el("td", "next small", r.next_step || "")); tb.append(tr); });
+  if (!rows.length) { const tr = el("tr"), td = el("td", "muted", "No arm matches this filter."); td.colSpan = 7; tr.append(td); tb.append(tr); } }
+draw();
+
+// sessions
+D.children.forEach(c => { const k = el("div", "kid"); k.append(el("h3", null, c.name), el("p", "small muted", c.role));
+  k.append(el("div", "small", c.arms + " arm" + (c.arms === 1 ? "" : "s") + (c.live ? ", " + c.live + " live" : "")));
+  const m = el("div", "mini"); GR.forEach(g => { if (c.grades[g]) m.append(el("span", gcls(g), (g === "-" ? "new" : g) + " " + c.grades[g])); }); k.append(m);
+  if (c.attention.length) k.append(el("div", "small", "Attention: " + c.attention.join(", ")));
+  if (!c.arms) k.append(el("div", "small muted", "Research only. No arm on the tracker yet."));
+  $("kids").append(k); });
+
+// weights
+const links = (D.weights.links || []).slice().sort((a, b) => b.w - a.w);
+$("wsrc").textContent = "From the predictive web (" + (D.weights.source || "not imported") + "). Each weight is an in-sample result shrunk by " + (D.weights.k ? D.weights.k.toFixed(2) : "–") + " and blended with forward evidence. The marker is zero.";
+const wmax = Math.max(0.001, ...links.map(l => Math.abs(l.w)));
+links.forEach(l => { const r = el("div", "wrow"); const b = el("div", "wbar"), i = el("i");
+  const frac = Math.abs(l.w) / wmax; i.style.background = l.w > 0 ? "var(--gA)" : l.w < 0 ? "var(--gF)" : "var(--gN)";
+  if (l.w >= 0) { i.style.left = "25%"; i.style.width = Math.max(0.5, 75 * frac) + "%"; } else { i.style.width = (25 * Math.min(1, frac * 3)) + "%"; i.style.left = (25 - 25 * Math.min(1, frac * 3)) + "%"; }
+  b.append(i); const name = el("div"); name.append(document.createTextNode(l.from)); if (l.depth_gated) name.append(document.createTextNode(" "), el("span", "pill", "capped: no deep market"));
+  r.append(name, b, el("div", "num", (l.w > 0 ? "+" : "") + l.w.toFixed(3))); $("weights").append(r); });
+
+// learnings
+(D.learnings.learnings || []).forEach(l => { const c = el("div", "cmd"); c.append(el("span", "who", l.status + " · " + l.where), el("h3", null, l.rule), el("p", "small muted", l.evidence)); $("learn").append(c); });
+if ((D.learnings.rejected || []).length) $("rejected").textContent = "Tested and not supported: " + D.learnings.rejected.join(", ") + ".";
+
+// feedback
+(D.feedback.attention || []).forEach(a => $("attn").append(el("li", null, a.id + " (" + a.owner + ", " + a.grade + "): " + a.why)));
+if (!(D.feedback.attention || []).length) $("attn").append(el("li", "muted", "Nothing needs a person today."));
+$("backlog").textContent = (D.feedback.backlog_underlying || []).join(", ") + ". Another " + (D.feedback.backlog_options || 0) + " need options approval. The nightly sweep keeps one lane for turning one of these into a forward arm.";
+(D.feedback.lineage || []).forEach(t => { const tr = el("tr"); const w = el("td"); w.append(el("span", "grade " + gcls(t.weakest), t.weakest));
+  tr.append(el("td", "n", t.theory), el("td", null, (t.slug || "").replace(/-/g, " ")), el("td", "small", t.arms.map(a => a.id + " " + a.grade + " (" + a.mode + ")").join(", ")), w); $("lineage").append(tr); });
+</script>

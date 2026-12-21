@@ -437,3 +437,24 @@ older image; pushing it would replace the record. Nothing is lost while it refus
   disk, for a disk that breaks or a mistake on a living box. They are deleted with the Linode
   (techdocs.akamai.com/cloud-computing/docs/backup-service, read 2026-12-10), so they do not protect against a deleted
   Linode: the branches do, and for the raw chains nothing does yet.
+
+### Control center, grades and the feedback loop
+
+Nightly, after the tracker and evidence graph are rebuilt:
+
+```
+python3 -m mandel grades --record          # grades every arm; writes state/tracker/{grades,feedback}.json, one live.feedback ledger row a day
+python3 -m mandel.live.control_center      # rebuilds mandel/viz/control.html
+```
+
+Then republish `mandel/viz/control.html` to the "Mandel desk control" artifact
+(https://claude.ai/artifact/M1b2ywcnPGJmBAu8kuCA4Y). The discovery sweep reads the newest `live.feedback` row: its
+attention list and conversion backlog choose the influence lane, and one lane a week turns a backlog result into a
+forward arm. Guide reads `feedback.json` as forward evidence for its link weights; `guide_weights.json` is re-imported
+by `grades.import_guide_weights()` when Guide publishes a new graph.
+
+Remote stop: `python3 -m mandel.live.control halt paper|live --reason "..."` writes `control.json` on branch
+`control/desk`; `deploy/control/poll.sh` on the box (installed once by the user) reads it every two minutes and can only
+create KILL files. Mandel uses it when the user says so in chat, or when the watchdog finds the account does not match
+the records. Clearing the flag resumes nothing: the user removes the KILL file on the box. Going live, sizes and loss
+halts are never set from here.

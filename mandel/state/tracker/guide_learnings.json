@@ -1,0 +1,23 @@
+{"source": "Guide web v2.2 and its out-of-sample weight tests, reviewed 2026-12-21",
+ "learnings": [
+  {"id": "book-quality-gate", "status": "applied", "where": "Shannon's Fed and G10 recorders, as a recorded column",
+   "rule": "Count a reference-price fire only when the book is two-sided and under 5c wide.",
+   "evidence": "Wide books lost 10 of 29 fires, narrow books 3 of 32 (Fisher p 0.018). The replication on Kalshi CPI and payrolls missed (p 0.24), so it is a recorded gate, not a proven one."},
+  {"id": "depth-gate", "status": "applied", "where": "Central-bank rule: G10 only",
+   "rule": "Do not count or fund a bank whose decision no deep rates market prices.",
+   "evidence": "Non-G10 fires lost 21% against 6.4% for G10 (p 0.0095). At 0.90 the Kalshi Fed and G10 rule lost 5 of 78 fires, minus 3.8% a fire, so it stays information at minimum size."},
+  {"id": "shrink-before-sizing", "status": "applied", "where": "Mandel's sizing rule and this page's weight column",
+   "rule": "Multiply an in-sample Sharpe by 0.44, then blend in forward evidence as it arrives.",
+   "evidence": "Tested out of sample: the shrunk weight had twice the accuracy of a flat one (error ratio 0.62 against 0.31)."},
+  {"id": "equal-size-calendar", "status": "applied", "where": "The calendar sleeve keeps one share per symbol",
+   "rule": "Size the calendar arms equally, not by link weight.",
+   "evidence": "Equal sizing earned $4.62 per $100 a year against $2.89 weighted. Weighting only cut drawdown."},
+  {"id": "no-decay-or-stop-overlay", "status": "applied", "where": "No decay factor in weights; daytrader told the stop layer needs its own test",
+   "rule": "Do not add a recency decay or a stop overlay to a rule that passed.",
+   "evidence": "The recency factor made weights worse (error ratio 1.50). A CUSUM stop cut more good periods than bad, and a Kalman filter failed."},
+  {"id": "ief-quarter-end-skip", "status": "forward test", "where": "T-859, not traded",
+   "rule": "Skip month-end IEF in March, June, September and December.",
+   "evidence": "Minus 12.0 bp in those months (t minus 2.29). Found in sample, so it waits for a forward record."}
+ ],
+ "rejected": ["same-day signal ensembles", "regime gates", "family-specific shrinkage", "replication factors beyond 1, 0.5, 0.25",
+              "final-48-hour entries", "any directional bet on a Kalshi ladder"]}
