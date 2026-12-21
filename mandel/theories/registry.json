@@ -41421,11 +41421,15 @@
     "pass": "a cell passes with hold-out accuracy >= 0.52, Holm-adjusted one-sided p < 0.05, and accuracy >= 0.51 in each half of the hold-out by date. The theory is supported if any cell passes. A pass says the underlying is predictable at the open; whether a venue's quote leaves any of it after spread and fee is a separate registered test",
     "controls": "registered 2026-12-21 before these candles were fetched; the six predictors and their features are fixed here; no threshold, feature or model setting is chosen on the hold-out; the venue's settlement is a 60-second index average, so minute closes are a proxy and that is stated in the result; PS-009 (Kalshi, previous-window continuation 49.6%) is the prior for cell 1"
    },
-   "experiments": [],
+   "experiments": [
+    "b17_updown15_direction"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-a101e6bf"
+   ],
    "notes": "pre-registered 2026-12-21: the user asked to assume a 52% predictor can be found and to start building; this measures whether one exists at the window open, where the venue's price is near 0.50 and about 2c of cost sets the 52% bar"
   }
  ]

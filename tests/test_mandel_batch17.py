@@ -65,3 +65,33 @@ def test_macro_cells_sign_direction_cost_and_early_close_drop():
     marks[1]["value"]["last_bar"] = "12:59"                                 # SPY's event day has no bar to the close: dropped
     c2 = b.macro_cells(arch)
     assert c2["cells"]["cpi-follow:SPY"] == [] and c2["dropped"]["cpi-follow:SPY"] == 1
+
+
+def _walk(seed, drift=0.0):
+    rng = np.random.default_rng(seed)
+    op, cl, p = {}, {}, 100.0
+    for t in range(b.LO_964 - 7200, b.LO_964 + 86400 * 20, 60):
+        q = p * float(np.exp(rng.normal(drift, 0.0005)))
+        op[t], cl[t], p = p, q, q
+    return op, cl
+
+
+def test_updown15_panel_uses_only_bars_before_the_open():
+    minute = {c: _walk(i) for i, c in enumerate(b.COINS_964)}
+    rows = b.updown15_panel(minute)
+    r = next(x for x in rows if x["coin"] == "ETH-USD")
+    op, cl = minute["ETH-USD"]
+    t = r["t"]
+    assert r["y"] == (1 if cl[t + 840] > op[t] else 0)
+    assert abs(r["raw1"] - np.log(cl[t - 60] / op[t - 900])) < 1e-12        # the previous window ends the minute before the open
+    assert abs(r["rawm3"] - np.log(cl[t - 60] / op[t - 180])) < 1e-12
+    op2 = dict(op); cl2 = dict(cl); cl2[t + 840] *= 2                          # changing the window's own close moves only y
+    r2 = next(x for x in b.updown15_panel({**minute, "ETH-USD": (op2, cl2)}) if x["coin"] == "ETH-USD" and x["t"] == t)
+    assert all(r2[k] == r[k] for k in b.FEATS_964) and r2["y"] == 1
+
+
+def test_updown15_family_finds_nothing_in_a_random_walk():
+    rows = b.updown15_panel({c: _walk(10 + i) for i, c in enumerate(b.COINS_964)})
+    fam = b.updown15_family(rows)
+    assert not any(v.get("passes") for v in fam["cells"].values())
+    assert abs(fam["cells"]["1 momentum"]["accuracy"] - 0.5) < 0.05

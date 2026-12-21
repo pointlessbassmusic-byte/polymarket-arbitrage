@@ -464,3 +464,128 @@ def b17_fomc_next_day(archive):
 
 HARNESSES.update({"b17_macro_gap_follow": b17_macro_gap_follow, "b17_fomc_fade": b17_fomc_fade, "b17_fomc_next_day": b17_fomc_next_day})
 THEORY_MAP.update({"T-960": "b17_macro_gap_follow", "T-961": "b17_fomc_fade", "T-962": "b17_fomc_next_day"})
+
+
+# ------------------------------------------------------------------------------- T-964: 15-minute Up/Down direction at the open
+COINS_964 = ("BTC-USD", "ETH-USD", "SOL-USD", "XRP-USD", "DOGE-USD")
+MONTHS_964 = ("2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12")
+LO_964, HI_964 = 1780272000, 1797811200          # 2026-06-01T00:00Z .. 2026-12-21T00:00Z (exclusive): windows through 2026-12-20
+FEATS_964 = ("r1", "r2", "r3", "r4", "btc1", "xmean1", "m3", "vol4", "hsin", "hcos")
+
+
+def _minute_closes(archive, coin: str) -> tuple[dict, dict]:
+    op, cl = {}, {}
+    for ym in MONTHS_964:
+        for r in archive.load(f"coinbase-1m-{coin}-{ym}"):
+            v = r.get("value") or {}
+            t = int(v.get("t") or 0)
+            if LO_964 - 7200 <= t < HI_964 and v.get("open") and v.get("close"):
+                op[t], cl[t] = float(v["open"]), float(v["close"])
+    return op, cl
+
+
+def updown15_panel(minute: dict) -> list:
+    """minute: {coin: (opens, closes)} keyed by minute start. One row per coin and window whose own bars and the bars its
+    features need all exist. Features use only minutes that closed before the window's open."""
+    rets = {}
+    for coin, (op, cl) in minute.items():
+        w = {}
+        for t in range(LO_964 - 3600, HI_964, 900):
+            if t in op and (t + 840) in cl:
+                w[t] = math.log(cl[t + 840] / op[t])
+        rets[coin] = w
+    rows = []
+    for t in range(LO_964, HI_964, 900):
+        prev1 = {c: rets[c].get(t - 900) for c in minute}
+        have = [x for x in prev1.values() if x is not None]
+        if len(have) < len(minute):
+            continue
+        xmean = float(np.mean(have))
+        for coin, (op, cl) in minute.items():
+            y = rets[coin].get(t)
+            lag = [rets[coin].get(t - 900 * k) for k in (1, 2, 3, 4)]
+            if y is None or y == 0 or any(x is None for x in lag) or (t - 60) not in cl or (t - 180) not in op:
+                continue
+            vol = float(np.sqrt(np.mean(np.square(lag)))) or 1e-6
+            hr = (t % 86400) / 3600.0
+            rows.append({"t": t, "coin": coin, "y": 1 if y > 0 else 0, "raw1": lag[0], "rawbtc": prev1["BTC-USD"],
+                         "rawm3": math.log(cl[t - 60] / op[t - 180]),
+                         "r1": lag[0] / vol, "r2": lag[1] / vol, "r3": lag[2] / vol, "r4": lag[3] / vol, "btc1": prev1["BTC-USD"] / vol,
+                         "xmean1": xmean / vol, "m3": math.log(cl[t - 60] / op[t - 180]) / vol, "vol4": math.log(vol),
+                         "hsin": math.sin(2 * math.pi * hr / 24), "hcos": math.cos(2 * math.pi * hr / 24)})
+    return rows
+
+
+def _acc_by_time(rows: list, pred: list) -> dict:
+    """Accuracy as the mean over window times of the share of coins called right; rows with no call (None) are skipped."""
+    by = {}
+    for r, p in zip(rows, pred):
+        if p is None:
+            continue
+        by.setdefault(r["t"], []).append(1.0 if p == r["y"] else 0.0)
+    ts = sorted(by)
+    x = np.array([np.mean(by[t]) for t in ts])
+    n = len(x)
+    if n < 30:
+        return {"n_times": n, "n_calls": int(sum(len(v) for v in by.values()))}
+    t = float((x.mean() - 0.5) / (x.std(ddof=1) / math.sqrt(n)))
+    h = n // 2
+    return {"n_times": n, "n_calls": int(sum(len(v) for v in by.values())), "accuracy": float(x.mean()), "t": t,
+            "p_one": 0.5 * math.erfc(t / math.sqrt(2)), "halves": [float(x[:h].mean()), float(x[h:].mean())]}
+
+
+def updown15_family(rows: list) -> dict:
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from sklearn.linear_model import LogisticRegression
+    days = sorted({r["t"] // 86400 for r in rows})
+    cut = days[int(len(days) * 0.6)] * 86400
+    fit, hold = [r for r in rows if r["t"] < cut], [r for r in rows if r["t"] >= cut]
+    Xf, yf = np.array([[r[k] for k in FEATS_964] for r in fit]), np.array([r["y"] for r in fit])
+    Xh = np.array([[r[k] for k in FEATS_964] for r in hold])
+    mu, sd = Xf.mean(axis=0), Xf.std(axis=0) + 1e-12
+    lr = LogisticRegression(max_iter=1000).fit((Xf - mu) / sd, yf)
+    pf, ph = lr.predict_proba((Xf - mu) / sd)[:, 1], lr.predict_proba((Xh - mu) / sd)[:, 1]
+    gb = HistGradientBoostingClassifier(max_iter=200, random_state=0).fit(Xf, yf)
+    pg = gb.predict_proba(Xh)[:, 1]
+    conf_cut = float(np.quantile(np.abs(pf - 0.5), 0.8))                    # from the fit sample only
+
+    def sgn(x):
+        return None if x == 0 else (1 if x > 0 else 0)
+    cells = {"1 momentum": _acc_by_time(hold, [sgn(r["raw1"]) for r in hold]),
+             "2 last three minutes": _acc_by_time(hold, [sgn(r["rawm3"]) for r in hold]),
+             "3 BTC lead (other coins)": _acc_by_time(hold, [None if r["coin"] == "BTC-USD" else sgn(r["rawbtc"]) for r in hold]),
+             "4 logistic": _acc_by_time(hold, [1 if p > 0.5 else 0 for p in ph]),
+             "5 boosted trees": _acc_by_time(hold, [1 if p > 0.5 else 0 for p in pg]),
+             "6 logistic, most confident fifth": _acc_by_time(hold, [(1 if p > 0.5 else 0) if abs(p - 0.5) >= conf_cut else None for p in ph])}
+    ranked = sorted((v["p_one"], k) for k, v in cells.items() if "p_one" in v)
+    m, run = len(ranked), 0.0
+    for i, (p, k) in enumerate(ranked):
+        run = max(run, min(1.0, p * (m - i)))
+        cells[k]["holm_p"] = run
+        cells[k]["passes"] = bool(cells[k]["accuracy"] >= 0.52 and run < 0.05 and min(cells[k]["halves"]) >= 0.51)
+    return {"cells": cells, "fit_rows": len(fit), "hold_rows": len(hold), "base_rate_up_hold": float(np.mean([r["y"] for r in hold])),
+            "fit_accuracy_logistic": float(np.mean((pf > 0.5) == (yf == 1))),
+            "logistic_coef": {k: float(c) for k, c in zip(FEATS_964, lr.coef_[0])},
+            "hold_starts": dt.datetime.fromtimestamp(cut, dt.timezone.utc).date().isoformat()}
+
+
+def b17_updown15_direction(archive):
+    """T-964: can the next 15-minute window's direction be called >= 52% right at its open, out of sample."""
+    need = [f"coinbase-1m-{c}-{m}" for c in COINS_964 for m in MONTHS_964]
+    miss = _need(archive, need)
+    if miss:
+        return _out({"missing": miss[:5], "n_missing": len(miss)}, 0, "inconclusive", f"not archived: {len(miss)} one-minute bundles (rule 9)")
+    rows = updown15_panel({c: _minute_closes(archive, c) for c in COINS_964})
+    fam = updown15_family(rows)
+    n = fam["hold_rows"]
+    if n < 5000:
+        return _out(fam, n, "inconclusive", f"{n} hold-out coin-windows < min_n 5000")
+    passed = [k for k, v in fam["cells"].items() if v.get("passes")]
+    txt = "; ".join(f"{k} {v['accuracy'] * 100:.2f}% (t {v['t']:.1f})" for k, v in fam["cells"].items() if "accuracy" in v)
+    return _out(fam, n, "supported" if passed else "not_supported",
+                f"hold-out from {fam['hold_starts']}, {n} coin-windows on minute closes (a proxy for the 60-second settlement average): {txt}. "
+                + (f"Passing the 52% bar: {', '.join(passed)}" if passed else "No predictor reaches 52% with both halves at 51%"))
+
+
+HARNESSES.update({"b17_updown15_direction": b17_updown15_direction})
+THEORY_MAP.update({"T-964": "b17_updown15_direction"})

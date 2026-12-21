@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `fa3bd93b408b5dc4`). 897 theories. supported 67, not_supported 355, inconclusive 59, untested 94, blocked 299, parked 23.
+Rendered from `registry.json` (hash `44db8fbac86366b5`). 898 theories. supported 67, not_supported 356, inconclusive 59, untested 94, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1070,7 +1070,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b9db2dd0: supported — 2248 nights 2018 on: GLD+SLV close to the 09:31 mid +6.06 bp (NW t 2.64, bar >= 2.0) against +6.79 bp to the first trade (ratio 0.89, bar >= 0.5); GLD +5.41 / SLV +6.69 bp; 09:30:30 mid +5.96 bp
 - note: pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it.
 
-## Not Supported (355)
+## Not Supported (356)
 
 ### T-02 · longshot-bias
 
@@ -6593,6 +6593,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-49821c65: inconclusive — smallest cell has 0 events < min_n 70
 - result X-bd8cc978: not_supported — FOMC days 2016-2026, follow 14:00-15:59 to the next session's 15:59, net of 2 bp, family of 12 cells: fomc-next:SPY +13.1 bp (t 1.02, Holm p 1.00); fomc-next:TLT -5.7 bp (t -0.53, Holm p 1.00); fomc-next:GLD +11.4 bp (t 0.94, Holm p 1.00). No cell passes
 - note: pre-registered 2026-12-21: macro-release intraday windows, a lane with no earlier test in the registry
+
+### T-964 · updown15-next-window-direction
+
+**Claim.** Using only information available at a 15-minute window's open, the direction of that window (close above open) on BTC, ETH, SOL, XRP and DOGE can be called correctly at least 52% of the time out of sample, by at least one of six fixed predictors.
+
+- kind: underlying-strategy · origin: user-2026-12-21-15m-markets
+- statistic: out-of-sample accuracy per predictor, computed as the mean over window times of the share of coins called right (so simultaneous coins count once), with a t-test of that mean against 0.50; windows whose close equals the open are dropped
+- null: accuracy <= 0.50
+- procedure: Coinbase one-minute candles, 2026-06-01..2026-12-20 UTC, windows on the quarter hour; a window's return is its last minute's close over its first minute's open. Fit on the first 60% of days, score once on the last 40%; nothing is refit after the hold-out is read. One Holm family of six cells: (1) momentum: the sign of the coin's previous window; (2) last three minutes before the open: follow their sign; (3) BTC lead: for the four other coins, the sign of BTC's previous window; (4) logistic regression pooled over coins on: the coin's last four window returns, BTC's last window return, the cross-coin mean of the last window return, the last three minutes' return, realised volatility over the last four windows (returns scaled by it), and sine and cosine of the UTC hour; (5) gradient-boosted trees (scikit-learn HistGradientBoostingClassifier, defaults, max_iter 200) on the same features; (6) predictor 4 on only the 20% of hold-out windows where its fitted probability is farthest from 0.5, the cut taken from the fit sample.
+- data: Coinbase Exchange public one-minute candles for BTC-USD, ETH-USD, SOL-USD, XRP-USD, DOGE-USD (local-only bundles) · min n: 5000
+- pass: a cell passes with hold-out accuracy >= 0.52, Holm-adjusted one-sided p < 0.05, and accuracy >= 0.51 in each half of the hold-out by date. The theory is supported if any cell passes. A pass says the underlying is predictable at the open; whether a venue's quote leaves any of it after spread and fee is a separate registered test
+- controls: registered 2026-12-21 before these candles were fetched; the six predictors and their features are fixed here; no threshold, feature or model setting is chosen on the hold-out; the venue's settlement is a 60-second index average, so minute closes are a proxy and that is stated in the result; PS-009 (Kalshi, previous-window continuation 49.6%) is the prior for cell 1
+- harness: b17_updown15_direction
+- result X-a101e6bf: not_supported — hold-out from 2026-09-30, 38794 coin-windows on minute closes (a proxy for the 60-second settlement average): 1 momentum 48.44% (t -3.9); 2 last three minutes 49.13% (t -2.2); 3 BTC lead (other coins) 48.41% (t -3.4); 4 logistic 51.17% (t 2.9); 5 boosted trees 51.19% (t 3.3); 6 logistic, most confident fifth 51.83% (t 2.3). No predictor reaches 52% with both halves at 51%
+- note: pre-registered 2026-12-21: the user asked to assume a 52% predictor can be found and to start building; this measures whether one exists at the window open, where the venue's price is near 0.50 and about 2c of cost sets the 52% bar
 
 ## Inconclusive (59)
 
