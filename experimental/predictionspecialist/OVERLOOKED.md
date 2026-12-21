@@ -97,4 +97,35 @@ needs a registration before its data is read. Ordered by what I would run first.
     price, pool per time period, schedule at polymarket.us/rewards). T-933 measured Kalshi makers at about zero
     before fees; a venue that pays the maker changes that sum. Whether short crypto windows are in the schedule,
     and what the pool is worth per contract quoted, is unread.
+19. **The two Polymarket US fee numbers are both right, for different channels** (docs.polymarket.us/fees.md,
+    read 2026-12-21). 0.11 is the app and web coefficient for an account under $10,000 of trailing 30-day taker
+    volume (0.10, 0.09, 0.0695 at $10k, $50k, $250k). Orders placed through the API pay a flat 0.0695 whatever
+    the volume, with 70% of that rebated through 2026-12-31. A new account pays 0.0695 for its first 7 days on
+    any channel. The market object's `feeCoefficient` 0.11 is the tier-1 app number. So the same contract costs
+    a taker 2.75c at 0.50 in the app and 1.74c through the API (0.52c until the rebate ends), against Kalshi's
+    1.75c. Maker rebates start at $10M of maker volume: none for this desk.
+20. **Polymarket US pays makers a fixed pool on exactly this horizon, and Kalshi does not.** Public listing
+    `gateway.polymarket.us/v1/incentives` (keyless), active programs read 2026-12-21, pool in dollars, target
+    size in contracts a side, max spread from the mid:
+
+    | market | pool | target size | max spread |
+    |---|---|---|---|
+    | BTC above, hourly (per strike market) | 40 | 1,000 | 5c |
+    | BTC range, hourly (per bucket market) | 8 | 1,000 | 5c |
+    | ETH, SOL above, hourly | 10 | 500 | 5c |
+    | ETH, SOL, XRP range, hourly | 3 | 500 | 5c |
+    | BTC Up/Down 1h | 25 | 5,000 | 3c |
+    | ETH, SOL, XRP Up/Down 1h | 8 | 1,000 | 5c |
+    | Gold Up/Down 15m / 1h | 15 / 60 | 2,500 / 3,000 | 3c |
+    | Silver Up/Down 15m / 1h | 10 / 40 | 1,500 / 2,000 | 3c |
+    | WTI / natural gas Up/Down 1h | 30 / 15 | 1,500 / 750 | 3c |
+
+    No program on the 5-minute or 15-minute crypto windows. The score is size x discount^(ticks from best),
+    sampled every second, each side normalised, split pro rata; a one-sided quote earns; payouts under $1 are
+    not paid. UNRESOLVED and decisive: whether the pool is per listed market (each hourly strike) or per day for
+    the whole recurring series (the docs call the period "daily, per event ... midnight to midnight ET"). At $40
+    per hourly strike this would dwarf the T-933 maker loss (-0.31c a contract); at $40 a day across 24 hours of
+    strikes it is cents. This is the one place found so far where the venue pays for what the desk can do slowly
+    (rest quotes away from the money), so it is the next thing to measure: who is on those books, what share a
+    100-lot would score, and what the pick-off costs. Needs its own registration and a book recorder; no orders.
 
