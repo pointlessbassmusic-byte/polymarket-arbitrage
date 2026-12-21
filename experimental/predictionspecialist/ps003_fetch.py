@@ -31,7 +31,7 @@ def tickers(coin, tag, spot):
         lo = j * c["step"]
         th.append((f"{c['d']}-{tag}-T{lo - 0.01:.2f}", lo - 0.01))
         mid = lo + c["step"] / 2
-        bk.append((f"{c['r']}-{tag}-B{mid:.0f}" if c["dec"] == 0 else f"{c['r']}-{tag}-B{mid:g}", lo))
+        bk.append((f"{c['r']}-{tag}-B{int(mid)}", lo))  # bucket named by its midpoint, truncated (B45850, B1502)
     return th, bk
 
 
