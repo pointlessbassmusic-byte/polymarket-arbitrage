@@ -336,5 +336,31 @@
     "metrics": {},
     "report_count": 6,
     "guidance_count": 1
+  },
+  "optionsdesk": {
+    "name": "optionsdesk",
+    "session_id": "session_01CisMpo1LApiHk9Kq3C6MFb",
+    "domain": "Listed options on US stocks and ETFs: spreads, volatility premium, event structures, options expressions of supported effects",
+    "description": "Created 2026-12-21 at the user's request. Branch claude/options-desk, work in experimental/optionsdesk/. Findings that improve a sibling's model go to that sibling and to Mandel; new strategies go to Mandel, which decides execution. Research and records only.",
+    "status": "active",
+    "registered_at": "2026-12-21T22:40:01.136379+00:00",
+    "last_contact": null,
+    "tags": [],
+    "metrics": {},
+    "report_count": 0,
+    "guidance_count": 0
+  },
+  "combospecialist": {
+    "name": "combospecialist",
+    "session_id": "session_01CisMpq9BGiqVjVuauwjuLp",
+    "domain": "Combos and parlays on Polymarket US and Kalshi: sports, prediction markets and 15-minute crypto",
+    "description": "Created 2026-12-21 at the user's request. Branch claude/combo-specialist, work in experimental/combospecialist/. Findings that improve a sibling's model go to that sibling and to Mandel; new strategies go to Mandel, which decides execution. Research and records only.",
+    "status": "active",
+    "registered_at": "2026-12-21T22:40:01.572662+00:00",
+    "last_contact": null,
+    "tags": [],
+    "metrics": {},
+    "report_count": 0,
+    "guidance_count": 0
   }
 }
