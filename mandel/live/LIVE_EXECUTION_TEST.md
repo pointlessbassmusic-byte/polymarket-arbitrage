@@ -270,3 +270,23 @@ Honest caveat, recorded at registration: T-576's month-end excess has shrunk tow
 (T-911) is inconclusive. T-931 measures execution, not return; the return claims stay on paper.
 
 Mandel's part is done when the code is pushed and T-744 is registered. Mandel does not and cannot arm it.
+
+## Size ramp after the 60-session read (T-956, registered before arming)
+
+The steps are fixed now, before any live fill exists, so the first read cannot shape the next size.
+
+| Step | Shares per symbol | Sessions with a fill | Loss halt (cumulative) | To step up |
+|---|---|---|---|---|
+| 0 | 1 | 60 (T-744) | $40 | T-744 passes |
+| 1 | 3 | 40 | $100 | mean gap <= 1.5 bp, upper <= 2.5 bp, fills >= 95% |
+| 2 | 10 | 60 | $250 | same bars; then hold at 10 |
+
+- Only the user changes the size, by editing `MANDEL_LIVE_SHARES` in `/etc/mandel-live.env`. Mandel reports each read
+  and never edits it.
+- A step that fails its bars goes back down one step at once.
+- Size never rises because of profit and never after a loss. It never goes above 10 shares until the paper arm's
+  250-session return criterion (T-559) has passed.
+- The whole ramp passes if every step passes and the mean fill gap at 10 shares is within 0.5 bp of the gap at 1 share.
+  That is an execution result. It says nothing about return.
+- The halt is `MANDEL_LIVE_MAX_LOSS_USD` in the same env file (default 40). The user sets it to the step's figure in
+  the same edit as the size; a larger halt than the table is outside this registration.

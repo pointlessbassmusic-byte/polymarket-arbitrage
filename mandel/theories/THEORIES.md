@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `c7d83a54108ddb54`). 889 theories. supported 64, not_supported 347, inconclusive 59, untested 97, blocked 299, parked 23.
+Rendered from `registry.json` (hash `fc3c4059fe3127f5`). 890 theories. supported 64, not_supported 347, inconclusive 59, untested 97, blocked 300, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -8607,7 +8607,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: price_ranges confirmed per market; bandwidth fixed now; realized-spread row reported, not judged
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (299)
+## Blocked (300)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -12775,6 +12775,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: registered before any GLD or SLV quote is fetched; T-934's frozen betas and T-935's NAV night are the reasons, not inputs; the 09:31 mid is a minute after the opening cross
 - blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; GLD and SLV added to its symbols 2026-12-21 before the run)
 - note: pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it.
+
+### T-956 · live-calendar-size-ramp
+
+**Claim.** The live calendar sleeve's auction fill quality does not degrade as size steps from 1 to 3 to 10 shares per symbol: at each step the mean |fill - official auction print| stays <= 1.5 bp per side with a 95% upper bound <= 2.5 bp and at least 95% of auction orders fill, and the mean gap at 10 shares is no more than 0.5 bp above the mean gap at 1 share.
+
+- kind: execution · origin: T-744, T-559, research-to-live plan 2026-12-21
+- statistic: per step: mean |fill - official print| in bp per side with its 95% upper bound, and the share of auction orders filled (tracker.calendar_progress on that step's sessions); across steps: mean gap at 10 shares minus mean gap at 1 share
+- null: any step's mean gap > 1.5 bp, upper bound > 2.5 bp or fill share < 95%; or the 10-share gap exceeds the 1-share gap by more than 0.5 bp
+- procedure: Step 0: MANDEL_LIVE_SHARES=1 until T-744 passes at 60 sessions with a fill. Step 1: 3 shares for the next 40 sessions with a fill. Step 2: 10 shares for the next 60. A step up needs the prior step's pass AND the user editing MANDEL_LIVE_SHARES in /etc/mandel-live.env themselves; Mandel reports the read and never changes the size. A step that fails its bars goes back down one step at once and stays there until re-read over the same count. The realised-loss halt scales with size but tighter than linear: $40 at 1 share, $100 at 3, $250 at 10 (cumulative, HALT file, user-removed). Size never rises because of profit, never after a loss, and never above 10 shares until the paper arm's 250-session return criterion (T-559) has passed.
+- data: the live journal (live/journal branch) and print.official rows, as in T-744 · min n: 160
+- pass: all three steps pass their bars and the 10-share minus 1-share gap is <= 0.5 bp. A pass says the auctions absorb this size at the same cost; it is an execution result only and says nothing about return
+- controls: registered 2026-12-21 before the live switch was ever armed (no live fill exists); steps, counts, halts and the step-down rule fixed here; the user's own edit is the only way size changes; never borrows at any step (a buy is skipped and journalled when cash is short); KILL and HALT files work as in T-744; loss response only reduces size
+- blocked on: T-744 passing at 60 sessions with a fill (the user has not armed the live switch yet), then the user's own edit of MANDEL_LIVE_SHARES for each step
+- note: pre-registered 2026-12-21 before the live switch was armed: the research-to-live plan committed to fixing the ramp before T-744's 60-session read, so that a good or bad first read cannot shape the next size.
 
 ## Parked (23)
 
