@@ -1,7 +1,7 @@
-"""daytrader program 2 harness (PROGRAM-2.md). Reads the derived quote rows from branch capture/quotes.
+"""daytrader program 2 harness (PROGRAM-2.md). Reads the derived quote rows from data/p2 (local, not in git).
 
 Usage:
-  python3 -m experimental.daytrader.program2              # real run (needs origin/capture/quotes)
+  python3 -m experimental.daytrader.program2              # real run (needs data/p2/quote_rows.jsonl)
   python3 -m experimental.daytrader.program2 --selftest   # synthetic check, no data
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import random
 import subprocess
 import sys
 
-from experimental.daytrader.program1 import ROOT, OUT, rows, mean, nw_t, welch_t, p_one, holm, dsr
+from experimental.daytrader.program1 import HERE, OUT, rows, mean, nw_t, welch_t, p_one, holm, dsr
 
 ETFS = ["SPY", "QQQ", "IWM"]
 K, K_HI = 1.0, 2.0  # bp per MOC side
@@ -20,25 +20,18 @@ START = "2018-01-02"
 
 
 def load_quotes():
-    ref = "origin/capture/quotes"
-    subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", "capture/quotes:refs/remotes/origin/capture/quotes"],
-                   capture_output=True)
-    ls = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", ref], capture_output=True, text=True)
-    if ls.returncode != 0:
-        return {}
-    files = ls.stdout.split()
+    """Derived bp rows fetched locally with Mandel's alpaca_quotes (kept out of git: licensed SIP data)."""
+    f = HERE / "data" / "p2" / "quote_rows.jsonl"
     q = {}
-    for f in files:
-        if not f.endswith(".jsonl"):
+    if not f.exists():
+        return q
+    for line in f.read_text().splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
             continue
-        txt = subprocess.run(["git", "-C", str(ROOT), "show", f"{ref}:{f}"], capture_output=True, text=True).stdout
-        for line in txt.splitlines():
-            try:
-                r = json.loads(line)
-            except ValueError:
-                continue
-            if isinstance(r, dict) and {"d", "s", "open_mid_bp", "open_spread_bp"} <= set(r) and r["s"] in ETFS:
-                q[(r["s"], r["d"])] = r
+        if r.get("s") in ETFS:
+            q[(r["s"], r["d"])] = r
     return q
 
 
@@ -158,7 +151,7 @@ def main():
         return selftest()
     quotes = load_quotes()
     if not quotes:
-        print("no capture/quotes rows for SPY/QQQ/IWM yet: the user has not run the paper-box quote job")
+        print("no quote rows yet in data/p2/quote_rows.jsonl")
         return 1
     bars = {s: load_daily(s) for s in ETFS}
     out = {}

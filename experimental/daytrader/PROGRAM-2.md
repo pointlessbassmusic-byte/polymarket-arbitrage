@@ -53,3 +53,11 @@ DT-2 is kept as a **forward paper shadow, tracked for decay and not funded**. Co
 signal days are those after 2026-12-21 only (no backfill). The record is computed from public
 daily bars by `dt2.py`'s rule. Read at 100 forward signal days (about 3.5 years at ~28 a year), or
 earlier only to kill it: if the forward mean net of 4 bp is <= 0 at 50 days, it is retired.
+
+## Addendum 2026-12-21 (before any quote row was scored)
+
+Mandel will not push a `capture/quotes` branch: the rows are licensed SIP data and the repository is
+public. The rows are instead fetched in this session with Mandel's same `alpaca_quotes.session_rows`
+for SPY, QQQ and IWM, kept in `data/p2/` (git-ignored). Daily opens and closes come from the archive's
+`daily-history-*` (to 2026-12-14), so the window ends there. Claims, statistics and pass bars are
+unchanged; only the place the rows are read from changed.
