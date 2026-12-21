@@ -455,7 +455,7 @@
    "family": "mid-window streak reversal (one primary cell; per-minute rows and a control descriptive)",
    "registered_at": "2026-12-21",
    "prior": 0.12,
-   "status": "registered",
+   "status": "not_supported (forward read pending, for the record)",
    "claim": "Usable-edge claim: when a Polymarket US 15-minute crypto window is so far continuing a streak of 3+ windows, so that the reversal side is trailing with an ask of 0.35 or less at minute 3, 5, 8, 10 or 12, buying that side earns a positive settled return after the API fee. T-969 found about +2.7 points over fair on the coins at a price near 0.20, where the fee is about 1.1c instead of 1.7c. Prior 0.12: PS-014 showed the venue leans against a streak at the open; if it also leans mid-window the edge is already in the ask.",
    "trial": {
     "statistic": "per window-coin, the FIRST of minutes 3, 5, 8, 10, 12 at which the reversal side's stored ask is between 0.05 and 0.35 (streaks from the venue's own results): bought at the ask stored ONE MINUTE LATER (primary; the price that sets the condition is never the price traded), held to settlement, net of 0.0695 p(1-p); mean, standard error clustered by close time. Beside it: the same priced at the condition's own point (optimistic), per-minute rows, the mean ask and win rate, maker bounds (every bid filled; only bids the next stored ask came down to), and a CONTROL: every other trailing side quoted 0.05 to 0.35, same rule.",
@@ -465,7 +465,14 @@
     "pass": "SUPPORTED only if the historical part makes it a candidate AND the forward read then has mean > 0 with t >= 2.0. If the control is as good as the streak cell, the result is not about streaks and is reported as a calibration finding instead.",
     "controls": "As PS-014 and PS-018. Not folded into PS-011: that recorder has minute-end books for five coins from 2026-12-21 21:00Z only, a few hundred windows so far; its books will be used to check size at the quote for any candidate.",
     "data": "gateway.polymarket.us (keyless), already fetched for the historical part"
-   }
+   },
+   "results": [
+    {
+     "at": "2026-12-21",
+     "verdict": "NOT SUPPORTED (historical part)",
+     "summary": "Primary cell (reversal side of a 3+ venue streak trailing at an ask of 0.05 to 0.35, first of minutes 3/5/8/10/12, bought at the next stored minute's ask, fee 0.0695): n 3,098 over 1,795 close times, mean ask at the condition 0.236, won 24.5%; taker -0.97c (se 0.91, t -1.08); first 40 days +0.33c (t 0.3), last 26 days -2.88c (t -2.1). Priced at the condition's own point: -0.33c. The control (every other trailing side at 0.05 to 0.35): n 24,483, ask 0.233, won 22.6%, taker -2.06c (t -6.7). So T-969's effect is visible on the venue: the streak-reversal trailing side wins about 2 points more than other trailing sides at the same price, and beats its own ask by about 0.9 points, but that is less than the fee (about 1.25c at 0.24) plus the half-spread, and it is absent in the last 26 days (won 23.0% against an ask of 0.240). By minute: +1.30c at minute 3 (n 1,507, t 1.0), -0.79c at 5, +0.07c at 8, -1.28c at 10, -5.14c at 12. Maker: every bid filled +3.08c (t 3.2) overall, +4.67c in the first 40 days and +0.74c (t 0.5) in the last 26; only bids the next stored ask came down to -6.78c. Same shape as PS-014: a small real lean that the taker cannot reach after costs, a maker upper bound that depends on which bids fill and that faded in the later period. One artefact noted and not used: at minute 12 the control priced at its own stored point shows +4.28c while the next-minute price shows -3.00c; the stored point's unknown second inside the minute matters most near the close. Forward read owed once with PS-014 and PS-015. Output: reports/PS-019_hist.txt."
+    }
+   ]
   }
  ]
 }
