@@ -1,6 +1,6 @@
 {
  "day": "2026-12-21",
- "grades_at": "a7c86d6",
+ "grades_at": "820f41e",
  "k": 0.4405952708586026,
  "links": [
   {
@@ -13,6 +13,15 @@
    "n_fw": 1,
    "d_fw": null,
    "arms": [
+    {
+     "id": "T-931",
+     "mode": "live",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
     {
      "id": "T-576",
      "mode": "paper",
@@ -35,6 +44,15 @@
    "n_fw": 1,
    "d_fw": null,
    "arms": [
+    {
+     "id": "T-931",
+     "mode": "live",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
     {
      "id": "T-576",
      "mode": "paper",
@@ -69,6 +87,15 @@
    "n_fw": 1,
    "d_fw": null,
    "arms": [
+    {
+     "id": "T-931",
+     "mode": "live",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
     {
      "id": "T-576",
      "mode": "paper",
@@ -125,6 +152,15 @@
      "mean_bp_fw": null
     },
     {
+     "id": "T-931",
+     "mode": "live",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
      "id": "T-559",
      "mode": "paper",
      "n_now": 24,
@@ -151,6 +187,15 @@
      "mode": "live",
      "n_now": 0,
      "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-931",
+     "mode": "live",
+     "n_now": 0,
+     "grade": "C",
      "t_fw": null,
      "n_fw_obs": null,
      "mean_bp_fw": null
@@ -188,8 +233,18 @@
    "ready_fw": false,
    "n_fw": 0,
    "d_fw": null,
-   "arms": [],
-   "note": "no arm"
+   "arms": [
+    {
+     "id": "T-568",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    }
+   ],
+   "note": "count only"
   },
   {
    "id": "etf:T-540",
@@ -262,8 +317,18 @@
    "ready_fw": true,
    "n_fw": 0,
    "d_fw": null,
-   "arms": [],
-   "note": "no arm"
+   "arms": [
+    {
+     "id": "T-568",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    }
+   ],
+   "note": "count only"
   },
   {
    "id": "etf:T-63",
@@ -274,8 +339,18 @@
    "ready_fw": true,
    "n_fw": 0,
    "d_fw": null,
-   "arms": [],
-   "note": "no arm"
+   "arms": [
+    {
+     "id": "T-568",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    }
+   ],
+   "note": "count only"
   },
   {
    "id": "etf:T-349",
@@ -290,6 +365,15 @@
     {
      "id": "T-567",
      "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-931",
+     "mode": "live",
      "n_now": 0,
      "grade": "C",
      "t_fw": null,
@@ -326,6 +410,15 @@
      "mode": "live",
      "n_now": 0,
      "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-931",
+     "mode": "live",
+     "n_now": 0,
+     "grade": "C",
      "t_fw": null,
      "n_fw_obs": null,
      "mean_bp_fw": null
@@ -369,6 +462,15 @@
      "mode": "live",
      "n_now": 0,
      "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-931",
+     "mode": "live",
+     "n_now": 0,
+     "grade": "C",
      "t_fw": null,
      "n_fw_obs": null,
      "mean_bp_fw": null
@@ -423,6 +525,15 @@
      "mean_bp_fw": null
     },
     {
+     "id": "T-931",
+     "mode": "live",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
      "id": "T-559",
      "mode": "paper",
      "n_now": 24,
@@ -467,6 +578,15 @@
      "mode": "live",
      "n_now": 0,
      "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-931",
+     "mode": "live",
+     "n_now": 0,
+     "grade": "C",
      "t_fw": null,
      "n_fw_obs": null,
      "mean_bp_fw": null
