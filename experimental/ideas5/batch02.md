@@ -32,3 +32,13 @@ mid credit; win rate; worst month; months skipped; SPY's 4.2 figure for the same
 Accounting: cash-secured to maximum loss, no interest on collateral credited (it would add the bill rate equally to
 every month); early assignment ignored (the long put covers it); returns are per month on maximum loss, not
 annualised.
+
+## Amendment A1 (2026-12-21, before any option price was read)
+The first two probe queries returned no rows: the DoltHub database does not carry QQQ, IWM, GLD or TLT. A count query
+(symbols only, no prices) shows it carries SPY, DIA, XLK, XBI, KRE and large single stocks. The registration above
+cannot be scored as written and is not scored. It is replaced, with every other rule unchanged, by:
+2.1 DIA. 2.2 XBI (biotech). 2.3 KRE (regional banks). 2.4 withdrawn (no bond or gold fund is available; the T-568
+question at real prices stays open). 2.5 the three together.
+Single stocks are not used: picking today's largest companies would select past winners, which flatters put selling.
+The Friday filter is dropped (the database holds few expirations a date); the expiry nearest 30 days inside 18 to 49
+days is used. Settlement closes for DIA, XBI, KRE: Alpaca raw daily bars.
