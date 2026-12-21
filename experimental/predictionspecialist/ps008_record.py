@@ -67,33 +67,34 @@ def outcome(prog, slug, event_slug):
                 f.write(json.dumps(dict(p=prog, m=m["slug"], status=m.get("status"), prices=m.get("outcomePrices"), n_markets=len(e.get("markets", [])))) + "\n")
 
 
-end = time.time() + HOURS * 3600
-pool = ThreadPoolExecutor(8)
-lad, seen = {}, {}
-PEND = OUT / "pending.json"
-if PEND.exists():  # windows still open when the previous run ended
-    seen = {tuple(k): set(v) for k, v in json.loads(PEND.read_text())}
-while time.time() < end:
-    tick = time.time()
-    items = []
-    for prog, (pre, w) in UPDOWN.items():
-        start = int(tick) // w * w
-        items.append((prog, f"{pre}-{stamp(start)}", start + w, f"{pre.split('-', 1)[1]}-{stamp(start)}"))
-    exp = (int(tick) // 3600 + 1) * 3600
-    if exp not in lad:
-        lad = {exp: ladder(exp)}
-    for s in lad[exp]:
-        items.append(("btc_above_hr", s, exp, f"btc-above-hr-{stamp(exp)}"))
-    with (OUT / "books.jsonl").open("a") as f:
-        for r in pool.map(book, [(i[0], i[1]) for i in items]):
-            f.write(json.dumps(r) + "\n")
-    for prog, slug, close, ev in items:
-        if prog == "btc_above_hr":
-            seen.setdefault((prog, ev, close), set()).add(slug)
-        else:
-            seen.setdefault((prog, ev, close), {slug})
-    for k in [k for k in seen if time.time() >= k[2] + 300]:
-        outcome(k[0], seen.pop(k), k[1])
-    time.sleep(max(0, tick + 15 - time.time()))
-PEND.write_text(json.dumps([[list(k), sorted(v)] for k, v in seen.items()]))
-print("finished", flush=True)
+if __name__ == "__main__":
+    end = time.time() + HOURS * 3600
+    pool = ThreadPoolExecutor(8)
+    lad, seen = {}, {}
+    PEND = OUT / "pending.json"
+    if PEND.exists():  # windows still open when the previous run ended
+        seen = {tuple(k): set(v) for k, v in json.loads(PEND.read_text())}
+    while time.time() < end:
+        tick = time.time()
+        items = []
+        for prog, (pre, w) in UPDOWN.items():
+            start = int(tick) // w * w
+            items.append((prog, f"{pre}-{stamp(start)}", start + w, f"{pre.split('-', 1)[1]}-{stamp(start)}"))
+        exp = (int(tick) // 3600 + 1) * 3600
+        if exp not in lad:
+            lad = {exp: ladder(exp)}
+        for s in lad[exp]:
+            items.append(("btc_above_hr", s, exp, f"btc-above-hr-{stamp(exp)}"))
+        with (OUT / "books.jsonl").open("a") as f:
+            for r in pool.map(book, [(i[0], i[1]) for i in items]):
+                f.write(json.dumps(r) + "\n")
+        for prog, slug, close, ev in items:
+            if prog == "btc_above_hr":
+                seen.setdefault((prog, ev, close), set()).add(slug)
+            else:
+                seen.setdefault((prog, ev, close), {slug})
+        for k in [k for k in seen if time.time() >= k[2] + 300]:
+            outcome(k[0], seen.pop(k), k[1])
+        time.sleep(max(0, tick + 15 - time.time()))
+    PEND.write_text(json.dumps([[list(k), sorted(v)] for k, v in seen.items()]))
+    print("finished", flush=True)

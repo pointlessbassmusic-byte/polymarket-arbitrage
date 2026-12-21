@@ -15,6 +15,7 @@ PROG = {"btc_above_hr": (40, 1000, 0.4, 0.05, 93), "btc_updown_1h": (25, 5000, 0
         "wti_updown_1h": (30, 1500, 0.3, 0.03, 1), "natgas_updown_1h": (15, 750, 0.3, 0.03, 1)}
 Q = [100, 1000]
 DT = 15.0
+H = None  # None: fills held to settlement. Seconds: fills marked to the mid H seconds later (used by PS-010 only)
 TICK = 0.01
 
 
@@ -31,6 +32,15 @@ def walk(levels, target, d):
     return None, score
 
 
+def load_books():
+    books = defaultdict(list)
+    for l in (D / "books.jsonl").read_text().splitlines():
+        r = json.loads(l)
+        if r["ok"]:
+            books[(r["p"], r["m"])].append(r)
+    return books
+
+
 def load():
     out = {}
     for l in (D / "outcomes.jsonl").read_text().splitlines():
@@ -38,12 +48,7 @@ def load():
         pr = r["prices"] if isinstance(r["prices"], list) else json.loads(r["prices"] or "[]")
         if len(pr) == 2 and {float(pr[0]), float(pr[1])} == {0.0, 1.0}:
             out[r["m"]] = float(pr[0])
-    books = defaultdict(list)
-    for l in (D / "books.jsonl").read_text().splitlines():
-        r = json.loads(l)
-        if r["ok"]:
-            books[(r["p"], r["m"])].append(r)
-    return out, books
+    return out, load_books()
 
 
 def run():
@@ -54,9 +59,16 @@ def run():
         pool, target, d, ms, nm = PROG[prog]
         rate = pool / 86400 / nm / 2 * DT        # dollars for a full share of one side of one market for one interval
         bs.sort(key=lambda r: r["t"])
+        mids, j = {}, 0
+        if H is not None:   # mid of the first two-sided snapshot at least H seconds later
+            for r in bs:
+                while j < len(bs) and (bs[j]["t"] < r["t"] + H or not bs[j]["b"] or not bs[j]["o"]):
+                    j += 1
+                if j < len(bs) and bs[j]["t"] < r["t"] + 2 * H:
+                    mids[r["t"]] = (float(bs[j]["b"][0][0]) + float(bs[j]["o"][0][0])) / 2
         for a, b in zip(bs, bs[1:]):
             cov[prog]["snapshots"] += 1
-            if b["t"] - a["t"] > 40:
+            if b["t"] - a["t"] > 2.7 * DT:
                 continue
             if not a["b"] or not a["o"]:
                 cov[prog]["one_sided"] += 1
@@ -72,6 +84,8 @@ def run():
             for side, P, sc, thr, tch in (("bid", bb, scb, na is not None and na <= bb + 1e-9, nb is None or nb < bb - 1e-9),
                                           ("ask", ba, sco, nb is not None and nb >= ba - 1e-9, na is None or na > ba + 1e-9)):
                 settle = out.get(m)
+                if H is not None:
+                    settle = mids.get(a["t"])
                 for q in Q:
                     hi = rate * q / (sc + q) if qual else 0.0
                     lo = rate * q * d * d / (sc + q * d * d) if qual else 0.0
@@ -99,7 +113,7 @@ def per_day(rows, key, fills):
     return mean * k, se * k, mean / se if se else float("nan"), n, G
 
 
-if __name__ == "__main__":
+def main():
     rows, cov = run()
     for prog in PROG:
         pr = [r for r in rows if r["p"] == prog]
@@ -130,3 +144,7 @@ if __name__ == "__main__":
                         h = per_day(sub, key, fills)
                         if h:
                             print(f"      {lab}: ${h[0]:+.2f} a day, t {h[2]:+.2f}")
+
+
+if __name__ == "__main__":
+    main()
