@@ -1,0 +1,32 @@
+coverage KXBTC15M {'markets': 2048}
+coverage KXETH15M {'markets': 2048}
+coverage KXSOL15M {'markets': 2048}
+coverage KXXRP15M {'markets': 2048}
+coverage KXDOGE15M {'markets': 2048}
+
+PRIMARY (group A m=3, ask 0.95-0.99): n  2222 clusters  1278 ask 0.975 loss 2.21% (break-even 2.33%) net +0.122c se 0.388 t +0.32 per$ +0.125% worst-cluster -296c
+  one-contract fee ceiling: n  2222 clusters  1278 ask 0.975 loss 2.21% (break-even 2.33%) net -0.703c se 0.388 t -1.81 per$ -0.719% worst-cluster -299c
+  first half : n  1159 clusters   658 ask 0.975 loss 2.50% (break-even 2.28%) net -0.219c se 0.591 t -0.37 per$ -0.224% worst-cluster -296c
+  second half: n  1063 clusters   620 ask 0.974 loss 1.88% (break-even 2.38%) net +0.495c se 0.492 t +1.01 per$ +0.507% worst-cluster -197c
+  KXBTC15M  : n   492 clusters   492 ask 0.975 loss 2.24% (break-even 2.31%) net +0.070c se 0.667 t +0.11 per$ +0.072% worst-cluster -99c
+  KXETH15M  : n   436 clusters   436 ask 0.974 loss 2.29% (break-even 2.40%) net +0.109c se 0.715 t +0.15 per$ +0.112% worst-cluster -99c
+  KXSOL15M  : n   442 clusters   442 ask 0.975 loss 1.81% (break-even 2.33%) net +0.519c se 0.635 t +0.82 per$ +0.531% worst-cluster -99c
+  KXXRP15M  : n   415 clusters   415 ask 0.975 loss 1.93% (break-even 2.30%) net +0.373c se 0.672 t +0.56 per$ +0.382% worst-cluster -99c
+  KXDOGE15M : n   437 clusters   437 ask 0.975 loss 2.75% (break-even 2.30%) net -0.445c se 0.779 t -0.57 per$ -0.455% worst-cluster -99c
+
+CELLS
+  m=10 0.95-0.99: n   297 clusters   121 ask 0.966 loss 3.37% (break-even 3.16%) net -0.207c se 1.223 t -0.17 per$ -0.214% worst-cluster -192c
+  m=10 0.95-0.97: n   185 clusters   107 ask 0.959 loss 4.32% (break-even 3.82%) net -0.504c se 1.818 t -0.28 per$ -0.524% worst-cluster -192c
+  m=10 0.97-0.99: n   112 clusters    58 ask 0.978 loss 1.79% (break-even 2.07%) net +0.284c se 1.265 t +0.22 per$ +0.290% worst-cluster -97c
+  m= 5 0.95-0.99: n  2196 clusters  1052 ask 0.974 loss 1.64% (break-even 2.42%) net +0.782c se 0.341 t +2.29 per$ +0.802% worst-cluster -290c
+  m= 5 0.95-0.97: n   756 clusters   593 ask 0.960 loss 2.78% (break-even 3.76%) net +0.978c se 0.623 t +1.57 per$ +1.016% worst-cluster -189c
+  m= 5 0.97-0.99: n  1440 clusters   787 ask 0.981 loss 1.04% (break-even 1.72%) net +0.680c se 0.285 t +2.38 per$ +0.692% worst-cluster -197c
+  m= 3 0.95-0.99: n  2222 clusters  1278 ask 0.975 loss 2.21% (break-even 2.33%) net +0.122c se 0.388 t +0.32 per$ +0.125% worst-cluster -296c
+  m= 3 0.95-0.97: n   704 clusters   588 ask 0.960 loss 3.69% (break-even 3.72%) net +0.030c se 0.759 t +0.04 per$ +0.032% worst-cluster -191c
+  m= 3 0.97-0.99: n  1518 clusters  1008 ask 0.982 loss 1.52% (break-even 1.68%) net +0.165c se 0.387 t +0.43 per$ +0.168% worst-cluster -296c
+  m= 2 0.95-0.99: n  2039 clusters  1270 ask 0.975 loss 2.40% (break-even 2.32%) net -0.084c se 0.382 t -0.22 per$ -0.086% worst-cluster -197c
+  m= 2 0.95-0.97: n   641 clusters   540 ask 0.960 loss 4.37% (break-even 3.74%) net -0.627c se 0.830 t -0.76 per$ -0.652% worst-cluster -191c
+  m= 2 0.97-0.99: n  1398 clusters   993 ask 0.982 loss 1.50% (break-even 1.67%) net +0.165c se 0.355 t +0.46 per$ +0.167% worst-cluster -197c
+  m= 1 0.95-0.99: n  1181 clusters   852 ask 0.975 loss 2.62% (break-even 2.28%) net -0.342c se 0.478 t -0.72 per$ -0.350% worst-cluster -196c
+  m= 1 0.95-0.97: n   352 clusters   319 ask 0.960 loss 3.41% (break-even 3.69%) net +0.280c se 0.962 t +0.29 per$ +0.290% worst-cluster -97c
+  m= 1 0.97-0.99: n   829 clusters   667 ask 0.982 loss 2.29% (break-even 1.69%) net -0.606c se 0.543 t -1.12 per$ -0.616% worst-cluster -196c
