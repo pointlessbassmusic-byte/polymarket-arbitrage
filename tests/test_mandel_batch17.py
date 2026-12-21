@@ -95,3 +95,17 @@ def test_updown15_family_finds_nothing_in_a_random_walk():
     fam = b.updown15_family(rows)
     assert not any(v.get("passes") for v in fam["cells"].values())
     assert abs(fam["cells"]["1 momentum"]["accuracy"] - 0.5) < 0.05
+
+
+def test_pattern_rows_use_only_earlier_windows_and_count_streaks():
+    t0 = 1767225600
+    seq = [1, 1, 1, -1, 1, -1, -1, 1, 1, 1, -1, 1]                       # oldest first; index 10 is the scored window
+    signs = {c: {t0 + 900 * i: (s if c == "ETH-USD" else 1) for i, s in enumerate(seq)} for c in b.COINS_964}
+    rows = [r for r in b.pattern_rows(signs) if r["coin"] == "ETH-USD"]
+    r = rows[0]
+    assert r["t"] == t0 + 9000 and r["y"] == 0
+    assert r["h"] == [1, 1, 1, -1, -1, 1, -1, 1, 1, 1] and r["streak"] == 3 and r["ups10"] == 7
+    assert r["b1"] == 5 and r["all_same"] and r["btc10"] == 10
+    signs["ETH-USD"][t0 + 9000] = 1                                          # the scored window's own result moves only y
+    r2 = [x for x in b.pattern_rows(signs) if x["coin"] == "ETH-USD"][0]
+    assert r2["y"] == 1 and r2["h"] == r["h"] and r2["streak"] == r["streak"]

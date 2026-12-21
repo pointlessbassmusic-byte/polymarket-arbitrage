@@ -589,3 +589,114 @@ def b17_updown15_direction(archive):
 
 HARNESSES.update({"b17_updown15_direction": b17_updown15_direction})
 THEORY_MAP.update({"T-964": "b17_updown15_direction"})
+
+
+# ------------------------------------------------------------------------ T-965: ten-window up/down patterns, scored on unread months
+FIT_965 = (("2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"), 1780272000, 1797811200)
+SCORE_965 = (("2026-01", "2026-02", "2026-03", "2026-04", "2026-05"), 1767225600, 1780272000)       # 2026-01-01 .. 2026-06-01 UTC
+K_965 = 10
+
+
+def _signs(archive, coin: str, months: tuple, lo: int, hi: int) -> dict:
+    """{window start: +1 / -1 / 0} for windows in [lo - K windows, hi)."""
+    op, cl = {}, {}
+    for ym in months:
+        for r in archive.load(f"coinbase-1m-{coin}-{ym}"):
+            v = r.get("value") or {}
+            t = int(v.get("t") or 0)
+            if v.get("open") and v.get("close"):
+                op[t], cl[t] = float(v["open"]), float(v["close"])
+    out = {}
+    for t in range(lo, hi, 900):
+        if t in op and (t + 840) in cl:
+            out[t] = 1 if cl[t + 840] > op[t] else (-1 if cl[t + 840] < op[t] else 0)
+    return out
+
+
+def pattern_rows(signs: dict) -> list:
+    """signs: {coin: {t: sign}}. One row per coin and window whose own sign is non-zero and whose last K windows exist
+    for every coin. All features come from windows that ended before this one opened."""
+    coins = list(signs)
+    times = sorted(set.intersection(*(set(s) for s in signs.values())))
+    tset = set(times)
+    rows = []
+    for t in times:
+        lags = [t - 900 * k for k in range(1, K_965 + 1)]
+        if any(x not in tset for x in lags):
+            continue
+        hist = {c: [signs[c][x] for x in lags] for c in coins}                # most recent first
+        breadth = [sum(1 for c in coins if hist[c][k] > 0) for k in range(K_965)]
+        for c in coins:
+            y = signs[c][t]
+            if y == 0:
+                continue
+            h = hist[c]
+            streak = 0
+            for s in h:
+                if s == h[0] and s != 0:
+                    streak += 1
+                else:
+                    break
+            rows.append({"t": t, "coin": c, "y": 1 if y > 0 else 0, "h": h, "hbtc": hist["BTC-USD"], "breadth": breadth,
+                         "ups10": sum(1 for s in h if s > 0), "streak": streak * (h[0] or 0), "b1": breadth[0], "b10": sum(breadth),
+                         "btc10": sum(1 for s in hist["BTC-USD"] if s > 0),
+                         "all_same": breadth[0] in (0, len(coins)) and all(hist[x][0] != 0 for x in coins)})
+    return rows
+
+
+def pattern_family(fit: list, score: list) -> dict:
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from sklearn.linear_model import LogisticRegression
+
+    def counts(rs):
+        return np.array([[r["ups10"], r["streak"], r["b1"], r["b10"], r["btc10"]] for r in rs], dtype=float)
+
+    def raw(rs):
+        return np.array([r["h"] + r["hbtc"] + r["breadth"] for r in rs], dtype=float)
+    yf = np.array([r["y"] for r in fit])
+    mu, sd = counts(fit).mean(axis=0), counts(fit).std(axis=0) + 1e-12
+    lr = LogisticRegression(max_iter=1000).fit((counts(fit) - mu) / sd, yf)
+    pl = lr.predict_proba((counts(score) - mu) / sd)[:, 1]
+    gb = HistGradientBoostingClassifier(max_iter=200, random_state=0).fit(raw(fit), yf)
+    pgf, pg = gb.predict_proba(raw(fit))[:, 1], gb.predict_proba(raw(score))[:, 1]
+    cut = float(np.quantile(np.abs(pgf - 0.5), 0.8))
+    cells = {"1 logistic on pattern counts": _acc_by_time(score, [1 if p > 0.5 else 0 for p in pl]),
+             "2 boosted trees on the raw last-10 signs": _acc_by_time(score, [1 if p > 0.5 else 0 for p in pg]),
+             "3 fade a streak of three or more": _acc_by_time(score, [(0 if r["streak"] > 0 else 1) if abs(r["streak"]) >= 3 else None for r in score]),
+             "4 fade when all five coins agreed": _acc_by_time(score, [(0 if r["b1"] > 0 else 1) if r["all_same"] else None for r in score]),
+             "5 boosted trees, most confident fifth": _acc_by_time(score, [(1 if p > 0.5 else 0) if abs(p - 0.5) >= cut else None for p in pg])}
+    ranked = sorted((v["p_one"], k) for k, v in cells.items() if "p_one" in v)
+    m, run = len(ranked), 0.0
+    for i, (p, k) in enumerate(ranked):
+        run = max(run, min(1.0, p * (m - i)))
+        cells[k]["holm_p"] = run
+        cells[k]["passes"] = bool(cells[k]["accuracy"] >= 0.52 and run < 0.05 and min(cells[k]["halves"]) >= 0.51)
+    by_ups = {}
+    for r in score:                                                          # descriptive: up rate by ups in the coin's last 10
+        a = by_ups.setdefault(r["ups10"], [0, 0]); a[0] += r["y"]; a[1] += 1
+    return {"cells": cells, "fit_rows": len(fit), "score_rows": len(score),
+            "logistic_coef": {k: float(c) for k, c in zip(("ups10", "streak", "b1", "b10", "btc10"), lr.coef_[0])},
+            "up_rate_by_ups_in_last_10": {str(k): [round(v[0] / v[1], 4), v[1]] for k, v in sorted(by_ups.items())}}
+
+
+def b17_updown15_patterns(archive):
+    """T-965: last-ten-window patterns, own coin and across coins, scored once on months never read."""
+    need = [f"coinbase-1m-{c}-{m}" for c in COINS_964 for m in FIT_965[0] + SCORE_965[0]]
+    miss = _need(archive, need)
+    if miss:
+        return _out({"missing": miss[:5], "n_missing": len(miss)}, 0, "inconclusive", f"not archived: {len(miss)} one-minute bundles (rule 9)")
+    fit = pattern_rows({c: _signs(archive, c, FIT_965[0], FIT_965[1], FIT_965[2]) for c in COINS_964})
+    score = pattern_rows({c: _signs(archive, c, SCORE_965[0], SCORE_965[1], SCORE_965[2]) for c in COINS_964})
+    fam = pattern_family(fit, score)
+    n = fam["score_rows"]
+    if n < 5000:
+        return _out(fam, n, "inconclusive", f"{n} scored coin-windows < min_n 5000")
+    passed = [k for k, v in fam["cells"].items() if v.get("passes")]
+    txt = "; ".join(f"{k} {v['accuracy'] * 100:.2f}% (t {v['t']:.1f}, n {v['n_calls']})" for k, v in fam["cells"].items() if "accuracy" in v)
+    return _out(fam, n, "supported" if passed else "not_supported",
+                f"fit 2026-06..12, scored once on unread 2026-01..05 ({n} coin-windows, minute closes as a proxy for the settlement average): {txt}. "
+                + (f"Passing the 52% bar: {', '.join(passed)}" if passed else "No predictor reaches 52% with both halves at 51%"))
+
+
+HARNESSES.update({"b17_updown15_patterns": b17_updown15_patterns})
+THEORY_MAP.update({"T-965": "b17_updown15_patterns"})
