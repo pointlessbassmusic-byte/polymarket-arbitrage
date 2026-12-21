@@ -290,7 +290,10 @@
     "min_n": "hold-out: 500 entries over 300 close times for a cell to be judged; thinner cells are 'too rare'",
     "controls": "(1) Hold-out is untouched by fitting; P5's hours and the cell selection come from fit days only. (2) Disclosures: PS-004 and PS-009 already scored favourites and single-coin continuation on Kalshi's copies of these contracts over 2026-10-28 to 2026-12-15, both negative; while probing the endpoint I saw seven minute prices of one BTC window (2026-12-18 20:45Z), outside the sample. (3) Minute points are display prices 'normally' from the best ask and bid; the forward recorder's books are compared with them on overlapping windows and the difference reported. (4) Index values enter a decision only if stamped at least 5 s before it. (5) Rule 4: a hold-out mean above +5c is a leak until shown otherwise. (6) Kalshi as second venue: any cell that passes is re-scored on the Kalshi candles already pulled, where the decision minute exists; no new Kalshi pull until PS-005 is done.",
     "procedure": "ps012_fetch.py pulls the sample (about 57,000 keyless calls at a few a second, well under the venue's 20 a second). ps012_score.py fit writes ps012_selected.json, which is committed; ps012_score.py holdout then scores once."
-   }
+   },
+   "amendments": [
+    "2026-12-21, while the fetch was running and before any fetched row was read: four cells added after Mandel's T-964 (on Coinbase candles the previous window reverses out of sample, 51.56%, t 3.9; verdict not supported against its 52% bar). P7: the coin's OWN previous-window outcome at the open, follow and fade (2). P7b: the same only when the previous window's absolute move (settlement against strike) is in the top third of fit-day moves for that coin, follow and fade (2). Total cells 29; the hold-out bar for a selected cell is t >= 3.2 whenever more than three are selected, as registered. Also reported, descriptive: the mean opening ask on the reversal side (above 0.515 means the quote already leans against the last window), and the maker bounds for these cells as for all others. Minute display prices at the open are the first stored point of the window; if fewer than 90% of windows have one, the open cells are 'no usable opening quote'."
+   ]
   }
  ]
 }

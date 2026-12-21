@@ -37,7 +37,8 @@ class Data:
             if len(pr) != 2 or {float(pr[0]), float(pr[1])} != {0.0, 1.0}:
                 continue
             ph = {o: (a, b) for o, a, b in r["ph"] if a is not None and b is not None and 0 < a < 1 and 0 < b < 1}
-            self.w[(r["coin"], r["w"])] = dict(K=float(r["strike"]), up=float(pr[0]) > 0.5, ph=ph)
+            mv = abs(float(r["settle"]) / float(r["strike"]) - 1) if r.get("settle") else None
+            self.w[(r["coin"], r["w"])] = dict(K=float(r["strike"]), up=float(pr[0]) > 0.5, ph=ph, mv=mv)
 
     def S(self, c, t):           # index value known at least 5 s before t
         return self.ix[c].get((t - 10) // 5 * 5)
@@ -76,7 +77,7 @@ def other(s):
     return "no" if s == "yes" else "yes"
 
 
-def signals(dt, p5):
+def signals(dt, p5, big=None):
     """Yield (cell, key, side, d). Directional cells come as follow and fade."""
     ws = sorted({w for _, w in dt.w})
     for w in ws:
@@ -96,6 +97,11 @@ def signals(dt, p5):
                 continue
             if c in ALTS and pb is not None:
                 yield from both("P1", k, "yes" if pb else "no", 0)
+            own = dt.w.get((c, w - 900))
+            if own:   # amendment 2026-12-21: own previous window at the open, and after a large move
+                yield from both("P7", k, "yes" if own["up"] else "no", 0)
+                if big and own["mv"] is not None and own["mv"] >= big[c]:
+                    yield from both("P7b", k, "yes" if own["up"] else "no", 0)
             if None not in prev and sum(prev) != 2:
                 yield from both("P3", k, "yes" if sum(prev) > 2 else "no", 0)
             if None not in last3 and abs(2 * sum(last3) - 12) >= 4:
@@ -136,11 +142,11 @@ def fmt(s):
     return "n 0" if not s else f"n {s[0]:6d} clusters {s[1]:5d} mean {100*s[2]:+.2f}c se {100*s[3]:.2f} t {s[4]:+.2f}"
 
 
-def cells(dt, p5, coef):
+def cells(dt, p5, coef, big=None):
     """cell -> list of entry dicts (taker) ; maker dict apart."""
     fee = lambda p: coef * p * (1 - p)
     tk, mk = defaultdict(list), defaultdict(list)
-    for cell, k, side, d in signals(dt, p5):
+    for cell, k, side, d in signals(dt, p5, big):
         if cell in ("_F", "_FR"):
             F = side
             ay, an = dt.ask(k, "yes", d), dt.ask(k, "no", d)
@@ -168,7 +174,15 @@ def cells(dt, p5, coef):
     return tk, mk
 
 
+def lean(tk):
+    for cell in ("P7_fade_d0", "P7b_fade_d0"):
+        x = tk.get(cell, [])
+        if x:
+            print(f"  opening ask on the reversal side, {cell}: mean {sum(r['p'] for r in x)/len(x):.4f}, win rate {sum(r['win'] for r in x)/len(x):.4f}, n {len(x)}")
+
+
 def table(tk, mk, mark=()):
+    lean(tk)
     for cell in sorted(tk):
         x = tk[cell]
         s = stat([(r["ret"], r["T"]) for r in x])
@@ -244,10 +258,14 @@ def main(mode):
     if mode == "fit":
         dt = Data(T0, SPLIT)
         p5 = p5_hours(dt)
-        print("fit windows", len(dt.w), "P5 hours", p5)
+        big = {}
+        for c in COINS:
+            mv = sorted(r["mv"] for (cc, _), r in dt.w.items() if cc == c and r["mv"] is not None)
+            big[c] = mv[len(mv) * 2 // 3]   # top third of absolute last-window moves, fit days only
+        print("fit windows", len(dt.w), "P5 hours", p5, "large-move thresholds", big)
         sel = []
         for coef in (0.0695, 0.11):
-            tk, mk = cells(dt, p5, coef)
+            tk, mk = cells(dt, p5, coef, big)
             if coef == 0.0695:
                 for cell, x in tk.items():
                     s = stat([(r["ret"], r["T"]) for r in x])
@@ -255,7 +273,7 @@ def main(mode):
                         sel.append(cell)
             print(f"\nFIT fee {coef} (* = selected: mean > 0 and t >= 2.0 at fee 0.0695)")
             table(tk, mk, sel)
-        sel_file.write_text(json.dumps(dict(selected=sorted(sel), p5_hours={str(h): s for h, s in p5.items()}), indent=1))
+        sel_file.write_text(json.dumps(dict(selected=sorted(sel), p5_hours={str(h): s for h, s in p5.items()}, big=big), indent=1))
         print("\nselected", sorted(sel))
     else:
         tracked = subprocess.run(["git", "status", "--porcelain", "--", str(sel_file)], cwd=HERE, capture_output=True, text=True).stdout.strip()
@@ -263,14 +281,14 @@ def main(mode):
         if tracked or not inhead:
             sys.exit("commit ps012_selected.json first")
         S = json.loads(sel_file.read_text())
-        sel, p5 = S["selected"], {int(h): s for h, s in S["p5_hours"].items()}
+        sel, p5, big = S["selected"], {int(h): s for h, s in S["p5_hours"].items()}, S["big"]
         dt = Data(SPLIT - 3600, T1)
         dt.w = {k: v for k, v in dt.w.items() if k[1] >= SPLIT}
         ws = sorted({w for _, w in dt.w})
         half = ws[len(ws) // 2] + 900
         print("hold-out windows", len(dt.w), "selected", sel)
         for coef in (0.0695, 0.11):
-            tk, mk = cells(dt, p5, coef)
+            tk, mk = cells(dt, p5, coef, big)
             print(f"\nHOLD-OUT fee {coef} (* = selected on fit days)")
             table(tk, mk, sel)
             for cell in sel:
