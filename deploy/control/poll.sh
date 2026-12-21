@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Halt-only remote switch. Every run reads control.json from branch control/desk and, when it asks for a halt, writes
+# the KILL file the runners already obey. It can only stop order phases:
+#   * it never removes a KILL file (resuming is the user's own `rm` on this box);
+#   * it never touches keys, env files, the live switch, sizes or units;
+#   * a failed or malformed read changes nothing.
+# Usage: poll.sh [paper state dir] [live state dir]
+set -uo pipefail
+PAPER=${1:-$HOME/mandel-paper-state}
+LIVE=${2:-$HOME/mandel-live-state}
+URL=${MANDEL_CONTROL_URL:-https://raw.githubusercontent.com/pointlessbassmusic-byte/polymarket-arbitrage/control/desk/control.json}
+BODY=$(curl -fsS -m 20 "$URL?t=$(date +%s)" 2>/dev/null) || { echo "$(date -u +%FT%TZ) control: read failed, nothing changed"; exit 0; }
+read -r HP HL REASON < <(printf '%s' "$BODY" | python3 -c '
+import json, re, sys
+try:
+    j = json.load(sys.stdin)
+    hp, hl = j.get("halt_paper") is True, j.get("halt_live") is True
+    r = re.sub(r"[^A-Za-z0-9 .,:;_-]", "", str(j.get("reason") or ""))[:160].replace(" ", "_") or "-"
+    print(int(hp), int(hl), r)
+except Exception:
+    print(0, 0, "malformed")
+') || exit 0
+halt() {  # <state dir> <name>
+  [ -d "$1" ] || return 0
+  if [ ! -e "$1/KILL" ]; then
+    printf 'remote halt %s %s\n' "$(date -u +%FT%TZ)" "$REASON" > "$1/KILL"
+    echo "$(date -u +%FT%TZ) control: wrote $1/KILL ($2; $REASON)"
+  fi
+}
+[ "$HP" = 1 ] && halt "$PAPER" paper
+[ "$HL" = 1 ] && halt "$LIVE" live
+exit 0

@@ -1,0 +1,259 @@
+{
+ "day": "2026-12-21",
+ "grades": {
+  "F": 1,
+  "D": 6,
+  "C": 11,
+  "B": 8,
+  "A": 6,
+  "-": 7
+ },
+ "supported": 64,
+ "converted": 10,
+ "reaching_live": 6,
+ "lineage": [
+  {
+   "theory": "T-48",
+   "slug": "variance-risk-premium-spx",
+   "arms": [
+    {
+     "id": "T-560",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    },
+    {
+     "id": "T-568",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-59",
+   "slug": "turn-of-month-effect",
+   "arms": [
+    {
+     "id": "T-559",
+     "grade": "B",
+     "progress": 0.4,
+     "mode": "paper"
+    },
+    {
+     "id": "T-576",
+     "grade": "A",
+     "progress": 0.0417,
+     "mode": "paper"
+    },
+    {
+     "id": "T-744",
+     "grade": "D",
+     "progress": 0.0,
+     "mode": "live"
+    }
+   ],
+   "weakest": "D"
+  },
+  {
+   "theory": "T-332",
+   "slug": "index-etf-daily-technical-reversal",
+   "arms": [
+    {
+     "id": "T-559",
+     "grade": "B",
+     "progress": 0.4,
+     "mode": "paper"
+    },
+    {
+     "id": "T-744",
+     "grade": "D",
+     "progress": 0.0,
+     "mode": "live"
+    }
+   ],
+   "weakest": "D"
+  },
+  {
+   "theory": "T-345",
+   "slug": "month-end-rebalancing-flow",
+   "arms": [
+    {
+     "id": "T-559",
+     "grade": "B",
+     "progress": 0.4,
+     "mode": "paper"
+    },
+    {
+     "id": "T-744",
+     "grade": "D",
+     "progress": 0.0,
+     "mode": "live"
+    }
+   ],
+   "weakest": "D"
+  },
+  {
+   "theory": "T-349",
+   "slug": "pre-holiday-effect",
+   "arms": [
+    {
+     "id": "T-567",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-540",
+   "slug": "variance-swap-replication",
+   "arms": [
+    {
+     "id": "T-560",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    },
+    {
+     "id": "T-568",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-549",
+   "slug": "overnight-intraday-gap-qqq-iwm",
+   "arms": [
+    {
+     "id": "T-559",
+     "grade": "B",
+     "progress": 0.4,
+     "mode": "paper"
+    },
+    {
+     "id": "T-566",
+     "grade": "A",
+     "progress": 0.135,
+     "mode": "forward"
+    },
+    {
+     "id": "T-573",
+     "grade": "A",
+     "progress": 0.135,
+     "mode": "forward"
+    },
+    {
+     "id": "T-744",
+     "grade": "D",
+     "progress": 0.0,
+     "mode": "live"
+    }
+   ],
+   "weakest": "D"
+  },
+  {
+   "theory": "T-569",
+   "slug": "msm-vs-hmm-variance-forecast",
+   "arms": [
+    {
+     "id": "T-573",
+     "grade": "A",
+     "progress": 0.135,
+     "mode": "forward"
+    }
+   ],
+   "weakest": "A"
+  },
+  {
+   "theory": "T-572",
+   "slug": "hmm-daily-vs-yearly-refit",
+   "arms": [
+    {
+     "id": "T-573",
+     "grade": "A",
+     "progress": 0.135,
+     "mode": "forward"
+    }
+   ],
+   "weakest": "A"
+  },
+  {
+   "theory": "T-574",
+   "slug": "treasury-month-end-extension",
+   "arms": [
+    {
+     "id": "T-576",
+     "grade": "A",
+     "progress": 0.0417,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "A"
+  }
+ ],
+ "attention": [
+  {
+   "id": "H-btc-us500-lead",
+   "owner": "Hurst",
+   "grade": "F",
+   "why": "failed its registered read or is halted"
+  },
+  {
+   "id": "B-maker-pmus",
+   "owner": "Brier",
+   "grade": "D",
+   "why": "waits on a person before it can count"
+  },
+  {
+   "id": "H-book-imbalance",
+   "owner": "Hurst",
+   "grade": "D",
+   "why": "action due: Order-book imbalance, 8 Kalshi perps has reached its decision point (None/None days; read 2026-11-12)"
+  },
+  {
+   "id": "H-bounce-short",
+   "owner": "Hurst",
+   "grade": "D",
+   "why": "waits on a person before it can count"
+  },
+  {
+   "id": "K-maker-kalshi",
+   "owner": "Kelly",
+   "grade": "D",
+   "why": "waits on a person before it can count"
+  },
+  {
+   "id": "K-queue-markov-fill",
+   "owner": "Kelly",
+   "grade": "D",
+   "why": "waits on a person before it can count"
+  },
+  {
+   "id": "T-744",
+   "owner": "Mandel",
+   "grade": "D",
+   "why": "waits on a person before it can count"
+  }
+ ],
+ "backlog_underlying": [
+  "T-320",
+  "T-357",
+  "T-366",
+  "T-436",
+  "T-548",
+  "T-552",
+  "T-555",
+  "T-556",
+  "T-570",
+  "T-891",
+  "T-918",
+  "T-934"
+ ],
+ "backlog_options": 31
+}

@@ -1,0 +1,318 @@
+{
+ "source": "experimental/web2/graph_v22.json @ 1b32824",
+ "k": 0.4405952708586026,
+ "links": [
+  {
+   "id": "etf:T-574/IEF",
+   "from": "IEF month end (T-574)",
+   "w": 0.1241,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-574)"
+  },
+  {
+   "id": "etf:T-574/FRED",
+   "from": "10y Treasury month end (T-574)",
+   "w": 0.1197,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-574)"
+  },
+  {
+   "id": "etf:T-175",
+   "from": "BTC DVOL over realised (T-175)",
+   "w": 0.1085,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-175)"
+  },
+  {
+   "id": "etf:T-574/TLT",
+   "from": "TLT month end (T-574)",
+   "w": 0.0931,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-574)"
+  },
+  {
+   "id": "etf:T-534",
+   "from": "VIX futures roll in contango (T-534)",
+   "w": 0.092,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-534)"
+  },
+  {
+   "id": "etf:T-49",
+   "from": "BTC variance premium (T-49)",
+   "w": 0.0886,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-49)"
+  },
+  {
+   "id": "etf:T-345/prev-close",
+   "from": "SPY vs TLT month end (T-345b)",
+   "w": 0.0687,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-345)"
+  },
+  {
+   "id": "etf:T-345/entry-close",
+   "from": "SPY vs TLT month end (T-345a)",
+   "w": 0.0607,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-345)"
+  },
+  {
+   "id": "pm:kalshi-cb-band",
+   "from": "OIS, Kalshi band 0.80-0.90",
+   "w": 0.0597,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "FAIL (N-test, web2 prereg 2dcc4e4)"
+  },
+  {
+   "id": "etf:T-50",
+   "from": "GLD variance premium (T-50)",
+   "w": 0.0509,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "supported (T-50)"
+  },
+  {
+   "id": "etf:T-540",
+   "from": "Short SPY variance at VIX^2 (T-540)",
+   "w": 0.0398,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-540)"
+  },
+  {
+   "id": "etf:T-48",
+   "from": "SPY variance premium (T-48)",
+   "w": 0.0397,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-48)"
+  },
+  {
+   "id": "etf:T-64",
+   "from": "TLT variance premium (T-64)",
+   "w": 0.0333,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-64)"
+  },
+  {
+   "id": "etf:T-63",
+   "from": "USO variance premium (T-63)",
+   "w": 0.0318,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-63)"
+  },
+  {
+   "id": "etf:T-349",
+   "from": "Pre-holiday IWM (T-349)",
+   "w": 0.03,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-349)"
+  },
+  {
+   "id": "etf:T-436",
+   "from": "BTC Monday (T-436)",
+   "w": 0.029,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-436)"
+  },
+  {
+   "id": "etf:T-332",
+   "from": "IBS < 0.2, SPY (T-332)",
+   "w": 0.0214,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-332)"
+  },
+  {
+   "id": "etf:T-535",
+   "from": "VIX after spikes (T-535)",
+   "w": 0.0199,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-535)"
+  },
+  {
+   "id": "etf:T-549/IWM",
+   "from": "Overnight IWM (T-549)",
+   "w": 0.0178,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-549)"
+  },
+  {
+   "id": "etf:T-549/QQQ",
+   "from": "Overnight QQQ (T-549)",
+   "w": 0.0175,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-549)"
+  },
+  {
+   "id": "etf:T-59",
+   "from": "Turn of month, SPY (T-59)",
+   "w": 0.0173,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-59)"
+  },
+  {
+   "id": "etf:T-320",
+   "from": "BTC after a bottom-decile day (T-320)",
+   "w": 0.0167,
+   "ready": true,
+   "depth_gated": false,
+   "registered": "supported (T-320)"
+  },
+  {
+   "id": "pm:ois-cb-buckets",
+   "from": "OIS, Polymarket G10 at 0.90",
+   "w": 0.011,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "T-742 forward, open"
+  },
+  {
+   "id": "pm:dk-close-pmus",
+   "from": "DraftKings close (ESPN)",
+   "w": 0.0097,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "near miss (t 1.7 under its bar)"
+  },
+  {
+   "id": "pm:kalshi-pm-maker",
+   "from": "Kalshi book",
+   "w": 0.0,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "unmeasured: needs real fills (E7)"
+  },
+  {
+   "id": "pm:btc-favourite",
+   "from": "Price only (favourite)",
+   "w": 0.0,
+   "ready": false,
+   "depth_gated": true,
+   "registered": "inconclusive (re-read 2027-02-11)"
+  },
+  {
+   "id": "pm:nws",
+   "from": "NWS forecast",
+   "w": 0.0,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "non-member"
+  },
+  {
+   "id": "pm:deribit",
+   "from": "Deribit spot + DVOL",
+   "w": -0.0088,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "non-member"
+  },
+  {
+   "id": "pm:inplay",
+   "from": "In-play feeds (MLB, NFL, NBA)",
+   "w": -0.0088,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "non-member"
+  },
+  {
+   "id": "pm:soccer-books",
+   "from": "Sportsbook consensus",
+   "w": -0.0132,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "non-member"
+  },
+  {
+   "id": "pm:tennis-longshot-no",
+   "from": "Price only (longshot)",
+   "w": -0.0151,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "pending, negative so far"
+  },
+  {
+   "id": "pm:elo",
+   "from": "In-house Elo",
+   "w": -0.0242,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "non-member"
+  },
+  {
+   "id": "pm:kalshi-cb-g10",
+   "from": "OIS, Kalshi Fed + G10 at 0.90",
+   "w": -0.0281,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "FAIL (N-test, web2 prereg 2dcc4e4)"
+  },
+  {
+   "id": "pm:touch-queue",
+   "from": "Front of touch queue",
+   "w": -0.0375,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "FAIL with the queue counted"
+  },
+  {
+   "id": "pm:clev-nowcast",
+   "from": "Cleveland Fed nowcast",
+   "w": -0.0441,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "non-member"
+  },
+  {
+   "id": "pm:index-hourly",
+   "from": "Index spot, lognormal",
+   "w": -0.0471,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "non-member"
+  },
+  {
+   "id": "pm:aaa-gas",
+   "from": "AAA gas print",
+   "w": -0.0771,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "non-member"
+  },
+  {
+   "id": "pm:kalshi-pm-taker",
+   "from": "Kalshi book",
+   "w": -0.0881,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "FAIL as a taker trade"
+  },
+  {
+   "id": "pm:kalshi-cb-nong10",
+   "from": "Shallow local rate markets",
+   "w": -0.093,
+   "ready": false,
+   "depth_gated": false,
+   "registered": "FAIL (N-test, web2 prereg 2dcc4e4)"
+  }
+ ]
+}

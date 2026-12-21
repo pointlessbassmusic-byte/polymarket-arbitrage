@@ -274,6 +274,23 @@ def cmd_children(_args) -> int:
     return 0
 
 
+def cmd_grades(args) -> int:
+    from datetime import date as _date
+
+    from mandel.live import grades as gr
+    out = gr.build(_date.fromisoformat(args.today) if args.today else _date.today())
+    wrote = gr.record(out) if args.record else False
+    fb = out["feedback"]
+    print(f"{out['day']}  grades {fb['grades']}  supported {fb['supported']}  converted {fb['converted']}  "
+          f"reaching live {fb['reaching_live']}" + ("  (ledger row written)" if wrote else ""))
+    for g in out["graded"]:
+        if g["grade"] in ("D", "F") or args.all:
+            print(f"  {g['grade']}  {g['id']:24} {str(g['owner'])[:10]:10} {g['mode']:8} {g['why'][:110]}")
+    for c in out["changes"]:
+        print(f"  changed: {c['id']} {c['from']} -> {c['to']}")
+    return 0
+
+
 def cmd_conversions(args) -> int:
     from mandel.live import conversions as cv
     c = cv.load()
@@ -600,6 +617,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("forecast-resolve", cmd_forecast_resolve, "Resolve a question to 0 or 1 (final; the question must have forecasts).")
     p.add_argument("question_id"); p.add_argument("outcome", type=int, choices=[0, 1]); p.add_argument("--note")
 
+    p = add("grades", cmd_grades, "Grade every tracked paper, live and forward test and write feedback.json for research.")
+    p.add_argument("--today"); p.add_argument("--all", action="store_true"); p.add_argument("--record", action="store_true", help="append one live.feedback ledger row for the day")
     p = add("conversions", cmd_conversions, "Supported results that reached a forward, paper or live arm, and the backlog.")
     p.add_argument("--json", action="store_true")
     add("children", cmd_children, "List the registered child sessions.")
