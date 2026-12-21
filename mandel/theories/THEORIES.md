@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `998dfeb8de7139e8`). 865 theories. supported 63, not_supported 342, inconclusive 58, untested 88, blocked 291, parked 23.
+Rendered from `registry.json` (hash `c1b6bd0ba37054ee`). 866 theories. supported 63, not_supported 342, inconclusive 58, untested 88, blocked 292, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -8384,7 +8384,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Availability buffer fixed; local standard time; disagreements counted as losses; prints only.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (291)
+## Blocked (292)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -12396,7 +12396,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Alpaca market-data v2 historical quotes and bars, SIP feed (free key), 2018 on. · min n: 1800
 - pass: Mid-open difference > 0 with NW t >= 1.65 and ratio >= 0.5; QQQ and IWM mid-open gaps > 0.
 - controls: Identical nights for both open definitions; locked and crossed quotes dropped. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
-- blocked on: Alpaca market-data key (user's decision); quotes not archived.
+- blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; the paper account's keys serve the free SIP history)
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-923 · spy-option-overnight-theta-forward
@@ -12440,6 +12440,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: one share per symbol whatever the account holds (about $95 IEF, $230-250 IWM, each held one night); never borrows, and cash goes to QQQM and SPYM first (the extension comes last in the loop); the same HALT (pooled realised plus unrealised loss over $40), KILL, clock-skew and resting-order guards as T-744; the opt-in line is the user's alone and the default is off; the paper wide sleeve's IEF and IWM legs continue unchanged on the paper account; known caveat recorded at registration: T-576's month-end excess has decayed toward 0 since 2024 and T-911 (bond month-end decay) is inconclusive, so this is an execution test, not a return bet
 - blocked on: T-744 armed and running, then the user adding MANDEL_LIVE_WIDE=1 to /etc/mandel-live.env, then 20 IEF/IWM auction fills (about a year)
 - note: pre-registered live execution test (parent T-744) on 2026-12-21 before any real IEF/IWM order: the paper venue runs no auctions, so T-576's and T-567's fill criteria (<= 1.5 bp at 10 events) cannot be measured on paper; one-share live closing-auction orders measure them at a cost a total loss does not matter to.
+
+### T-932 · miners-overnight-quoted-cost
+
+**Claim.** The miners overnight trade survives its quoted costs: (a) from 2024-01 to the last session fetched, the equal-weight GDX+GDXJ+SIL quoted half-spread, averaged over the last valid quote before the close and the first valid quote at or after 09:31 ET, is at most 3.0 bp per side; and (b) from 2018-01 on, the basket's nightly close-to-open log return (Yahoo prints, dividends added back as in T-891) minus that night's cost (half-spread of the prior close quote plus half-spread of the 09:31 quote, averaged over the three funds) has a positive mean with NW t >= 1.65.
+
+- kind: market-structure · origin: T-891, T-918, T-920, user request 2026-12-21: miners spread check
+- statistic: (a) mean quoted half-spread in bp per side, equal-weight over GDX, GDXJ, SIL and over the close and 09:31 quotes, 2024-01 on; (b) mean nightly net = basket overnight log return - (close half-spread on t-1 + open half-spread on t), NW t with 5 lags, 2018-01 on; reported: the same net after beta x SPY's same-night return (T-891's betas), the per-fund spreads by year, the share of nights with no valid quote
+- null: (a) mean half-spread > 3.0 bp; (b) mean net <= 0 or NW t < 1.65
+- procedure: mandel.data.alpaca_quotes on the paper box (deploy/quotes/run.sh): per session, the first valid SIP quote (bid > 0, ask > bid) at or after 09:31:00 ET and the last valid quote before the calendar close, reduced to spread_bp = 1e4*(ask-bid)/mid; rows pushed to branch capture/quotes; nights missing either quote for a fund use the other two funds and are counted; Yahoo overnight returns from the archive as in T-891
+- data: Alpaca market-data v2 historical quotes, SIP feed (free plan, the paper account's keys on the box); Yahoo daily prints · min n: 1500
+- pass: (a) and (b) both. A pass moves the miners trade to a paper arm and a one-share live criterion; a fail on (a) alone means the trade must be run in the auctions (MOC/MOO), where the quote spread is not paid, and is retested on auction fills; a fail on (b) parks the live path
+- controls: the quote spread is an upper bound on the cost of an auction order, which crosses at one price; the 09:31 quote is a minute after the opening cross, so (b) also moves the first minute into the overnight leg (T-920 measures that separately); locked and crossed quotes dropped; registered before any quote was fetched
+- blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21); about an hour of reads, then the capture/quotes branch
+- note: pre-registered 2026-12-21 before any quote was fetched: T-891 and T-918 are the strongest new overnight results (about 6 bp a night raw at an assumed 2 bp a side); whether a retail account can keep them depends on the real quoted spread of three mid-liquidity ETFs at the close and the open, which no keyless source records.
 
 ## Parked (23)
 
