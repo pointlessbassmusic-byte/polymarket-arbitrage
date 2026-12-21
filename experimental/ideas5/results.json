@@ -194,10 +194,52 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "4.1",
+   "idea": "SLV opening-range breakout (09:30 bar, stop entry, exit 16:00); A gross, B net of 3 bp, C 2016-2020 gross",
+   "stat": "A +6.30 t +3.07 n 2494 | B +3.30 t +1.61 n 2494 | C +5.40 t +2.22 n 1150",
+   "p": 0.0010808377749777704,
+   "p_B": 0.05411242102323794,
+   "p_C": 0.013110914354183288,
+   "own_pass": true,
+   "reported": "2021-2026 gross +7.07 bp, t +2.21, n 1344; longs +7.17 bp, t +2.64, n 1238; shorts +5.44 bp, t +1.77, n 1256; days with a break 2494 (both sides 159, none 67)",
+   "batch": 4,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "4.2",
+   "idea": "IEF opening-range breakout (09:30 bar, stop entry, exit 16:00); A gross, B net of 3 bp, C 2016-2020 gross",
+   "stat": "A +2.09 t +4.53 n 2553 | B -0.91 t -1.96 n 2553 | C +0.97 t +1.63 n 1170",
+   "p": 2.970423393920172e-06,
+   "p_B": 0.9748384929204728,
+   "p_C": 0.052048595913281454,
+   "own_pass": false,
+   "reported": "2021-2026 gross +3.05 bp, t +4.43, n 1383; longs +1.93 bp, t +3.07, n 1318; shorts +2.28 bp, t +3.33, n 1235; days with a break 2553 (both sides 153, none 14)",
+   "batch": 4,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": false
+  },
+  {
+   "id": "4.3",
+   "idea": "USO opening-range breakout (09:30 bar, stop entry, exit 16:00); A gross, B net of 3 bp, C 2016-2020 gross",
+   "stat": "A +5.37 t +1.80 n 2480 | B +2.37 t +0.79 n 2480 | C +7.46 t +1.59 n 1139",
+   "p": 0.03610838612585834,
+   "p_B": 0.21399774134358335,
+   "p_C": 0.05564026094130414,
+   "own_pass": false,
+   "reported": "2021-2026 gross +3.58 bp, t +0.94, n 1341; longs +7.24 bp, t +1.71, n 1255; shorts +3.44 bp, t +0.82, n 1225; days with a break 2480 (both sides 228, none 12)",
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 14,
- "bh_cutoff_rank": 2,
- "joint_n": 172,
- "joint_cutoff_rank": 33
+ "n_tests": 17,
+ "bh_cutoff_rank": 4,
+ "joint_n": 175,
+ "joint_cutoff_rank": 35
 }
