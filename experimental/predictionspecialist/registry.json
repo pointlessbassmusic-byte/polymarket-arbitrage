@@ -246,6 +246,27 @@
     "controls": "All of PS-008's. In addition: the mid 30 minutes later ignores the cost of closing the position (half a spread); that cost is reported beside the result as the mean half-spread at fill time and subtracted in a second row. Markets per program at a time is read from the listing at each refresh and reported; if it differs from the assumed count the income is rescaled and both are shown.",
     "data": "gateway.polymarket.us (keyless): /v1/incentives, /v1/markets/{slug}/book, /v1/asset-prices/history"
    }
+  },
+  {
+   "id": "PS-011",
+   "slug": "thin-book-lag-polymarket-us-15m",
+   "brief_item": 4,
+   "parent": "BRIEF item 4; OVERLOOKED.md item 16",
+   "family": "underlying lead (2 coin groups x 1 threshold; alts are the primary, majors the control)",
+   "registered_at": "2026-12-21",
+   "prior": 0.05,
+   "status": "registered",
+   "claim": "Usable-edge claim: the Polymarket US 15-minute books on SOL, XRP and DOGE lag their own settlement index, so that buying the ask when a random-walk fair value on the index beats it by 3c after the fee earns a positive settled return. Expected (prior 0.95): the thin books are quoted by the same makers off the same index and the rule loses the spread and fee, as the model-versus-book tests on BTC did (EDGE_VERDICT 21d).",
+   "trial": {
+    "statistic": "per window-coin and minute end 2..13: F = P(60-second closing average >= strike) from the venue's per-second index, last value 4 s before the minute end, driftless random walk, per-second volatility from the 600 s before the window opens, variance of the closing average sigma^2 (n1 + 20.5) with n1 seconds to the start of the averaging minute. Entry: the first minute end in the window where max(F - ask_yes - fee, (1-F) - ask_no - fee) >= 0.03 with the price inside 0.02-0.98, at the ask in the book read within 3 s after that minute end; one entry per window-coin; held to settlement. Mean settled return net of fee, standard error clustered by close time, median size at the quote, Brier of F and of the book mid.",
+    "fees": "0.0695 x p(1-p) (the API channel, the one a rule like this would use; rebate ignored) primary; 0.11 (app tier 1) sensitivity.",
+    "null": "alts mean <= 0 or clustered t < 3.0",
+    "procedure": "Books: the PS-006 recorder's minute-end reads, windows opening at or after 2026-12-21T21:00Z only (after this registration is pushed); earlier windows are not used. Strike and outcome from the same recorder. Index: /v1/asset-prices/history at 1 s, fetched afterwards. Scored once when the minimum n is reached with ps011_score.py as committed.",
+    "min_n": "300 alt entries over >= 150 close times; if the rule fires too rarely to reach that in 14 days, verdict 'too rare' with the count",
+    "pass": "alts: mean > 0, clustered t >= 3.0, positive in both halves by close time, median size at the quote >= 50 contracts. The majors row is a control: if majors pass and alts do not, the result is not about thin books.",
+    "controls": "No look-ahead: index value stamped 4 s before the minute end against a book read after it. Strike check: the 60 index seconds before the window must reproduce priceToBeat within 2 bp; the better of the two stamp conventions is used and reported. Rule 4: a mean above +5c is a leak until shown otherwise. The fair value is a model; a pass means the model beats the ask, not that a lag was observed directly.",
+    "data": "gateway.polymarket.us (keyless)"
+   }
   }
  ]
 }
