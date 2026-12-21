@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `7389fde0e954047d`). 896 theories. supported 67, not_supported 355, inconclusive 59, untested 93, blocked 299, parked 23.
+Rendered from `registry.json` (hash `fa3bd93b408b5dc4`). 897 theories. supported 67, not_supported 355, inconclusive 59, untested 94, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7512,7 +7512,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (93)
+## Untested (94)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8722,6 +8722,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: all three parts of the null rejected at 60 signals. A pass proposes an amendment to the sleeve's exit for the user to accept on paper; it changes nothing by itself and is no live evidence
 - controls: registered 2026-12-21 before any shadow row; forward only, signals before 2026-12-22 never counted; record only; the sleeve's registered rule and read are untouched; the child's backtest (n 657, +19.8 bp, DSR 0.62 at N=56) is the prior, not part of this read; SPYM only, the instrument the sleeve trades
 - note: pre-registered 2026-12-21 before any shadow row exists: daytrader DT-12a: the two-session weak-close hold beat other days (Welch t 2.19) where the one-night version did not, but failed the deflated bar after 56 trials. A forward shadow on unread signals is the only read that can count.
+
+### T-963 · ibs-conditional-exit-shadow
+
+**Claim.** On sessions where the paper sleeve's 15:45 ET snapshot reads SPYM internal bar strength below 0.30, holding from that session's official close until the first later session whose snapshot reads above 0.5 (at most five sessions) earns a positive mean return per trade net of 2 bp, and more per trade than a one-session hold from the same entries.
+
+- kind: forward · origin: T-559, T-332
+- statistic: per entry on or after 2026-12-22, entries not overlapping an open shadow hold: SPYM official close at entry to the official close of the exit session, minus 2 bp, in bp; the same entries' one-session close-to-close return minus 2 bp; the paired difference; sessions held. Mean, standard error and t over entries
+- null: mean net <= 0, or t < 2.0, or paired difference (conditional exit minus one session) <= 0
+- procedure: IBS is computed from the snapshot high, low and last in the paper journal's close.decision rows; prices are the journal's print.official closes for SPYM. A session with no decision row cannot trigger an exit and counts toward the five. No order is placed. An entry or exit with a missing official print is excluded and counted, never filled in from another source. Descriptive count every refresh; one formal read at 60 entries.
+- data: paper journal close.decision and print.official rows (paper/journal branch) · min n: 60
+- pass: all three parts of the null rejected at 60 entries. A pass proposes an exit amendment for the user to accept on paper; it changes nothing by itself and is no live evidence
+- controls: registered 2026-12-21 before any shadow row; forward only; record only; the sleeve's rule and T-959 are untouched; the daytrader child's backtest (DT-17 family: n 684, +18.3 bp, t 2.79, DSR 0.2-0.3 at N=1,112, picked as the top of 60 variants) is the prior, not part of this read; the threshold 0.30 and the 0.5 exit are the child's confirmed variant and are not tuned here
+- note: pre-registered 2026-12-21 before any shadow row exists: daytrader P15: a conditional exit lifted the weak-close trade to +18.3 bp at 1.8 sessions out of sample, but it was the best of 60 variants after 1,112 trials. Only unread forward signals can count.
 
 ## Blocked (299)
 

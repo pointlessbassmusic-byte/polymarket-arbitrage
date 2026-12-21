@@ -303,12 +303,12 @@
     "description": "Minute, hourly and same-day trading of US stocks/ETFs and crypto (Alpaca, Coinbase data): pre-registered rules with measured costs, paper arms, candidates for the live stack. Created 2026-12-21 at the user's request; branch claude/daytrader; brief experimental/daytrader/BRIEF.md.",
     "status": "active",
     "registered_at": "2026-12-21T04:57:43.719378+00:00",
-    "last_contact": "2026-12-21T18:46:40.973798+00:00",
+    "last_contact": "2026-12-21T20:44:12.501687+00:00",
     "tags": [
       "experimental"
     ],
     "metrics": {},
-    "report_count": 11,
+    "report_count": 12,
     "guidance_count": 1
   },
   "sportsdaytrader": {
@@ -331,10 +331,10 @@
     "description": "Created 2026-12-21 at the user's request. Session title '15 min - 1 hour prediction specialist'. Branch claude/prediction-specialist, work in experimental/predictionspecialist/. First program: T-947 and T-950, intra-venue coherence, late-window near-certainty. Research and records only.",
     "status": "active",
     "registered_at": "2026-12-21T07:09:45.189721+00:00",
-    "last_contact": "2026-12-21T20:23:24.269755+00:00",
+    "last_contact": "2026-12-21T20:44:11.984049+00:00",
     "tags": [],
     "metrics": {},
-    "report_count": 2,
+    "report_count": 3,
     "guidance_count": 0
   }
 }

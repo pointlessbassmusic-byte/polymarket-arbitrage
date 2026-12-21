@@ -41378,6 +41378,31 @@
     "X-bd8cc978"
    ],
    "notes": "pre-registered 2026-12-21: macro-release intraday windows, a lane with no earlier test in the registry"
+  },
+  {
+   "id": "T-963",
+   "slug": "ibs-conditional-exit-shadow",
+   "kind": "forward",
+   "claim": "On sessions where the paper sleeve's 15:45 ET snapshot reads SPYM internal bar strength below 0.30, holding from that session's official close until the first later session whose snapshot reads above 0.5 (at most five sessions) earns a positive mean return per trade net of 2 bp, and more per trade than a one-session hold from the same entries.",
+   "origin": [
+    "T-559",
+    "T-332"
+   ],
+   "trial": {
+    "statistic": "per entry on or after 2026-12-22, entries not overlapping an open shadow hold: SPYM official close at entry to the official close of the exit session, minus 2 bp, in bp; the same entries' one-session close-to-close return minus 2 bp; the paired difference; sessions held. Mean, standard error and t over entries",
+    "null": "mean net <= 0, or t < 2.0, or paired difference (conditional exit minus one session) <= 0",
+    "procedure": "IBS is computed from the snapshot high, low and last in the paper journal's close.decision rows; prices are the journal's print.official closes for SPYM. A session with no decision row cannot trigger an exit and counts toward the five. No order is placed. An entry or exit with a missing official print is excluded and counted, never filled in from another source. Descriptive count every refresh; one formal read at 60 entries.",
+    "data": "paper journal close.decision and print.official rows (paper/journal branch)",
+    "min_n": 60,
+    "pass": "all three parts of the null rejected at 60 entries. A pass proposes an exit amendment for the user to accept on paper; it changes nothing by itself and is no live evidence",
+    "controls": "registered 2026-12-21 before any shadow row; forward only; record only; the sleeve's rule and T-959 are untouched; the daytrader child's backtest (DT-17 family: n 684, +18.3 bp, t 2.79, DSR 0.2-0.3 at N=1,112, picked as the top of 60 variants) is the prior, not part of this read; the threshold 0.30 and the 0.5 exit are the child's confirmed variant and are not tuned here"
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "notes": "pre-registered 2026-12-21 before any shadow row exists: daytrader P15: a conditional exit lifted the weak-close trade to +18.3 bp at 1.8 sessions out of sample, but it was the best of 60 variants after 1,112 trials. Only unread forward signals can count."
   }
  ]
 }

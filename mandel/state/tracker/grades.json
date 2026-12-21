@@ -548,6 +548,57 @@
   "weight": 0.0687
  },
  {
+  "id": "T-963",
+  "owner": "Mandel",
+  "mode": "paper",
+  "strategy": "Shadow: weak-close entry (IBS < 0.30), exit at the first strong close (IBS > 0.5, max 5 sessions), record only",
+  "venue": "none (shadow)",
+  "n_now": 0,
+  "n_target": 60,
+  "progress": 0.0,
+  "pnl_usd": null,
+  "state": "running",
+  "status": "recording: 0 entries scored, 0 pending",
+  "next_step": "none: scored from the paper journal on each refresh; formal read at 60 entries",
+  "decision": "mean net > 0, t >= 2 and above a one-session hold from the same entries at 60",
+  "as_of": "2026-12-21",
+  "grade": "C",
+  "why": "running but nothing counted yet",
+  "links": [
+   {
+    "id": "etf:T-59",
+    "w": 0.0173,
+    "ready": true
+   },
+   {
+    "id": "etf:T-332",
+    "w": 0.0214,
+    "ready": true
+   },
+   {
+    "id": "etf:T-345/prev-close",
+    "w": 0.0687,
+    "ready": true
+   },
+   {
+    "id": "etf:T-345/entry-close",
+    "w": 0.0607,
+    "ready": true
+   },
+   {
+    "id": "etf:T-549/IWM",
+    "w": 0.0178,
+    "ready": true
+   },
+   {
+    "id": "etf:T-549/QQQ",
+    "w": 0.0175,
+    "ready": true
+   }
+  ],
+  "weight": 0.0687
+ },
+ {
   "id": "T-858",
   "owner": "Mandel (from Guide)",
   "mode": "forward",

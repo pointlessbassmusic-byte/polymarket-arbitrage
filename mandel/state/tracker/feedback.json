@@ -3,7 +3,7 @@
  "grades": {
   "F": 1,
   "D": 5,
-  "C": 16,
+  "C": 17,
   "B": 8,
   "A": 6,
   "-": 7
@@ -74,6 +74,12 @@
     },
     {
      "id": "T-959",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    },
+    {
+     "id": "T-963",
      "grade": "C",
      "progress": 0.0,
      "mode": "paper"
@@ -199,6 +205,12 @@
      "grade": "C",
      "progress": 0.0,
      "mode": "paper"
+    },
+    {
+     "id": "T-963",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
     }
    ],
    "weakest": "D"
@@ -227,6 +239,12 @@
     },
     {
      "id": "T-959",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    },
+    {
+     "id": "T-963",
      "grade": "C",
      "progress": 0.0,
      "mode": "paper"
@@ -321,6 +339,12 @@
     },
     {
      "id": "T-959",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    },
+    {
+     "id": "T-963",
      "grade": "C",
      "progress": 0.0,
      "mode": "paper"

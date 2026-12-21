@@ -66,6 +66,9 @@ MANDEL_TESTS = {
     "T-959": {"strategy": "Shadow: two-session hold on the sleeve's weak-close (IBS) signals, record only", "venue": "none (shadow)",
               "mode": "paper", "unit": "signals scored", "n_target": 60,
               "decision": "mean net > 0, t >= 2 and above the one-session hold on the same signals at 60"},
+    "T-963": {"strategy": "Shadow: weak-close entry (IBS < 0.30), exit at the first strong close (IBS > 0.5, max 5 sessions), record only",
+              "venue": "none (shadow)", "mode": "paper", "unit": "entries scored", "n_target": 60,
+              "decision": "mean net > 0, t >= 2 and above a one-session hold from the same entries at 60"},
     "T-958": {"strategy": "FOMC pairs: 5 long-short ETF pairs, close before to close of each decision day", "venue": "Alpaca paper (own account)",
               "mode": "paper", "unit": "decision days", "n_target": 24,
               "decision": "fills <= 1.5 bp at 8 meetings; basket mean > 0 with t >= 2 at 24; XLY-XLP at 16"},
@@ -78,7 +81,7 @@ MANDEL_TESTS = {
 }
 REGISTERED = {"T-541": "2026-10-15", "T-542": "2026-10-14", "T-543": "2026-10-15", "T-559": "2026-10-20", "T-560": "2026-10-20",
               "T-565": "2026-10-20", "T-566": "2026-10-20", "T-567": "2026-10-20", "T-568": "2026-10-20", "T-573": "2026-10-20", "T-576": "2026-10-20",
-              "T-744": "2026-11-03", "T-931": "2026-12-21", "T-957": "2026-12-21", "T-958": "2026-12-21", "T-959": "2026-12-21"}
+              "T-744": "2026-11-03", "T-931": "2026-12-21", "T-957": "2026-12-21", "T-958": "2026-12-21", "T-959": "2026-12-21", "T-963": "2026-12-21"}
 IBS2_SHADOW_FROM = "2026-12-22"   # T-959: forward only, the session after its registration
 IBS2_COST_BP = 2.0
 QE_SHADOW_FROM = "2026-12-30"     # the session before the first forward quarter end (2026-12-31)
@@ -541,6 +544,66 @@ def _bid_side(wide: list) -> dict:
             "plans_no_credit_at_bid": sum(1 for b in bids if b <= 0)}
 
 
+IBS3_ENTRY, IBS3_EXIT, IBS3_MAX = 0.30, 0.5, 5        # T-963: the child's confirmed variant, not tuned here
+
+
+def ibs_conditional_exit_shadow(journal: list[dict], sym: str = "SPYM") -> dict:
+    """T-963, record only. Entry: a close decision on or after IBS2_SHADOW_FROM whose 15:45 snapshot IBS is below
+    IBS3_ENTRY, while no shadow hold is open. Exit: the first later session whose snapshot IBS is above IBS3_EXIT, or the
+    IBS3_MAX-th session. Prices are the journal's official closes; sessions are the days carrying one."""
+    from mandel.live.sleeves import ibs as _ibs
+    closes, snap = {}, {}
+    for r in journal:
+        if r.get("dry_run"):
+            continue
+        if r.get("kind") == "print.official" and r.get("symbol") == sym and r.get("close"):
+            closes[str(r.get("day"))] = float(r["close"])
+        if r.get("kind") == "close.decision":
+            b = r.get("snapshot_splg") or {}
+            snap[str(r.get("day"))] = _ibs(b.get("high"), b.get("low"), b.get("last"))
+    days = sorted(closes)
+    rows, pending, no_print, i = [], 0, 0, 0
+    entries = sorted(d for d, x in snap.items() if d >= IBS2_SHADOW_FROM and x is not None and x < IBS3_ENTRY)
+    busy_until = ""
+    for d in entries:
+        if d <= busy_until:
+            continue                                     # inside an open shadow hold
+        if d not in closes:
+            if days and d < days[-1]:
+                no_print += 1
+            else:
+                pending += 1
+            continue
+        i = days.index(d)
+        exit_i = None
+        for k in range(1, IBS3_MAX + 1):
+            if i + k >= len(days):
+                break
+            x = snap.get(days[i + k])
+            if (x is not None and x > IBS3_EXIT) or k == IBS3_MAX:
+                exit_i = i + k
+                break
+        if exit_i is None:
+            pending += 1
+            busy_until = "9999"
+            continue
+        busy_until = days[exit_i]
+        rows.append({"day": d, "exit": days[exit_i], "sessions": exit_i - i,
+                     "bp": round((closes[days[exit_i]] / closes[d] - 1) * 1e4 - IBS2_COST_BP, 2),
+                     "one_bp": round((closes[days[i + 1]] / closes[d] - 1) * 1e4 - IBS2_COST_BP, 2)})
+    n = len(rows)
+    out = {"from": IBS2_SHADOW_FROM, "entries": len(entries), "n_now": n, "pending": pending, "no_print": no_print, "rows": rows,
+           "mean_bp": None, "mean_one_bp": None, "mean_diff_bp": None, "mean_sessions": None, "t": None}
+    if n:
+        x = [r["bp"] for r in rows]
+        out["mean_bp"] = round(sum(x) / n, 2); out["mean_one_bp"] = round(sum(r["one_bp"] for r in rows) / n, 2)
+        out["mean_diff_bp"] = round(out["mean_bp"] - out["mean_one_bp"], 2); out["mean_sessions"] = round(sum(r["sessions"] for r in rows) / n, 2)
+        if n > 1:
+            m = sum(x) / n; sd = (sum((v - m) ** 2 for v in x) / (n - 1)) ** 0.5
+            out["t"] = round(m / (sd / n ** 0.5), 2) if sd else None
+    return out
+
+
 def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
     """The capture box's own records: shadow lines per test, the wide sleeve's decisions and fills, chain capture days."""
     shadow = _jsonl(base / "shadow.jsonl")
@@ -737,6 +800,13 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                                   if blocked and cal["old_code"] else "run deploy/paper/install.sh on the Linode"
                                   if not (cal["n_now"] or journal) else "reconcile fills daily"),
                        started=None if not cal["n_now"] else REGISTERED[tid], source="paper journal")
+        elif tid == "T-963":
+            sh = ibs_conditional_exit_shadow(journal)
+            row.update(n_now=sh["n_now"], shadow=sh,
+                       status=(f"recording: {sh['n_now']} entr{'y' if sh['n_now'] == 1 else 'ies'} scored, {sh['pending']} pending"
+                               + (f"; {sh['mean_bp']:+.1f} bp a trade over {sh['mean_sessions']} sessions vs one-session {sh['mean_one_bp']:+.1f} bp" if sh["n_now"] else "")),
+                       next_step="none: scored from the paper journal on each refresh; formal read at 60 entries",
+                       started=REGISTERED[tid], source="paper journal")
         elif tid == "T-959":
             sh = ibs_two_session_shadow(journal)
             row.update(n_now=sh["n_now"], shadow=sh,
