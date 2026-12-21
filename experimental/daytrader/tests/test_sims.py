@@ -66,3 +66,28 @@ def test_roll_sum_and_deciles():
     sig = np.tile(np.arange(200.0), (1, 1)); leg = sig / 1e4
     dec, uni, n, tops = decile_series(sig, leg, np.ones((1, 200), bool))
     assert abs(dec[0, 9] - 189.5) < 1e-9 and abs(dec[0, 0] - 9.5) < 1e-9 and n[0] == 20
+
+
+def test_program6_sessions_and_series():
+    from experimental.daytrader import program6 as P
+    def day(date, p0, p1000, p1530, close, drop=False):
+        out = []
+        for i, (h, m) in enumerate(P.SLOTS):
+            if drop and i == 5:
+                continue
+            o = p1530 if (h, m) == (15, 30) else p0
+            c = p1000 if (h, m) == (9, 30) else (close if (h, m) == (15, 30) else p0)
+            out.append({"t": f"{date}T{h + 5:02d}:{m:02d}:00Z", "o": o, "c": c})  # winter: NY = UTC-5
+        out.append({"t": f"{date}T09:00:00Z", "o": 1, "c": 1})  # pre-market bar, ignored
+        return out
+    bars = day("2022-01-03", 100, 100, 100, 100) + day("2022-01-04", 100, 101, 102, 103) \
+        + day("2022-01-05", 103, 102, 100, 99) + day("2022-01-06", 99, 99, 99, 99, drop=True)
+    S = P.sessions(bars)
+    assert sorted(S) == [20220103, 20220104, 20220105] and S[20220104] == (101, 102, 103)
+    T = {"SPY": P.trades(S)}
+    a = P.series(T, ["SPY"], "a"); b = P.series(T, ["SPY"], "b")
+    import math
+    assert abs(a[20220104] - 1e4 * math.log(103 / 102)) < 1e-6        # up morning, long, wins
+    assert abs(a[20220105] - 1e4 * -math.log(99 / 100)) < 1e-6       # down morning, short, wins
+    assert 20220104 in b and 20220105 in b
+    assert list(P.series(T, ["SPY"], "a", 1)) == [20220104]

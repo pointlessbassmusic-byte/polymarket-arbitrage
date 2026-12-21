@@ -211,5 +211,29 @@
   "cost": "2 bp round trip (4 bp sensitivity); sectors 4 bp",
   "survivorship": "none (12 ETFs alive throughout)",
   "family": "program-6 (2 trials, Holm one-sided 0.05); cumulative daytrader N=42"
+ },
+ {
+  "id": "DT-9a",
+  "claim": "20 Alpaca/Coinbase coins: holding for one day the 3 coins with the highest previous-day return has a positive mean net return.",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-7.md",
+  "status": "registered",
+  "statistic": "OOS (2024-01-01 on) daily mean net of 30 bp per replaced name; NW t (5 lags)",
+  "pass_bar": "OOS net>0 Holm p<0.05; in-sample net>0; OOS excess over equal-weight universe >0, t>=2; OOS>0 in larger and smaller volume halves; DSR(N=44)>=0.95",
+  "cost": "30 bp round trip per replaced name (50 bp sensitivity)",
+  "survivorship": "today's 20 coins listed on Alpaca and Coinbase",
+  "family": "program-7 (2 trials, Holm one-sided 0.05); cumulative daytrader N=44"
+ },
+ {
+  "id": "DT-9b",
+  "claim": "20 Alpaca/Coinbase coins: holding for one day the 3 coins with the lowest previous-day return has a positive mean net return.",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-7.md",
+  "status": "registered",
+  "statistic": "OOS (2024-01-01 on) daily mean net of 30 bp per replaced name; NW t (5 lags)",
+  "pass_bar": "OOS net>0 Holm p<0.05; in-sample net>0; OOS excess over equal-weight universe >0, t>=2; OOS>0 in larger and smaller volume halves; DSR(N=44)>=0.95",
+  "cost": "30 bp round trip per replaced name (50 bp sensitivity)",
+  "survivorship": "today's 20 coins listed on Alpaca and Coinbase",
+  "family": "program-7 (2 trials, Holm one-sided 0.05); cumulative daytrader N=44"
  }
 ]
