@@ -20,6 +20,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-009 | follow-up to SDT-008, resting bid on the in-play leader | 0.20 | FAIL | touch fill +0.64c (t 1.1); honest through fill -2.1c to -2.7c; the SDT-008 hint did not replicate |
 | SDT-010 | my item 8, soccer state holder between goals | 0.04 | FAIL | leader by one fair (-2.1c to +0.8c); draw when level +1.1c to +3.6c, not significant (best Holm 0.57) |
 | SDT-011 | replication of the SDT-010 late-draw lead | 0.10 | FAIL | sign reversed on 583 unread matches: taker -1.9c, -3.9c, -6.5c at 70/80/85; pooled about zero |
+| SDT-013 | intermission drift fade | 0.05 | FAIL | pooled -1.33c at +5 min (n 248, t -2.2), -0.49c before the fee; rare (one game in eight) |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | recording | `harness/live_paper.py`; needs a hosted process to reach its n |
 
 ## Layout
@@ -41,5 +42,6 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     python3 resting_bid.py fetch && python3 resting_bid.py         # SDT-009
     python3 soccer_state.py prep && python3 soccer_state.py        # SDT-010
     SS_WINDOW=2025-08-01,2026-03-01 SS_OUT=soccer_state_011 python3 soccer_state.py   # SDT-011 (prep first)
+    python3 break_drift.py                # SDT-013
     SPORTS_REPO=<path to pointless-repo> python3 live_paper.py run   # SDT-007 recorder + paper book
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.
