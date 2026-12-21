@@ -294,6 +294,27 @@
    "amendments": [
     "2026-12-21, while the fetch was running and before any fetched row was read: four cells added after Mandel's T-964 (on Coinbase candles the previous window reverses out of sample, 51.56%, t 3.9; verdict not supported against its 52% bar). P7: the coin's OWN previous-window outcome at the open, follow and fade (2). P7b: the same only when the previous window's absolute move (settlement against strike) is in the top third of fit-day moves for that coin, follow and fade (2). Total cells 29; the hold-out bar for a selected cell is t >= 3.2 whenever more than three are selected, as registered. Also reported, descriptive: the mean opening ask on the reversal side (above 0.515 means the quote already leans against the last window), and the maker bounds for these cells as for all others. Minute display prices at the open are the first stored point of the window; if fewer than 90% of windows have one, the open cells are 'no usable opening quote'."
    ]
+  },
+  {
+   "id": "PS-013",
+   "slug": "fade-previous-window-at-open-single-point",
+   "brief_item": "new (user request; Mandel T-964 open question 1 and 3)",
+   "parent": "PS-012 (same sample and split); T-964",
+   "family": "reversal at the open (4 predictors x 2 entry points = 8 cells, fade direction only)",
+   "registered_at": "2026-12-21",
+   "prior": 0.1,
+   "status": "registered",
+   "claim": "Usable-edge claim: buying the side that LOST the previous 15-minute window, at the ask stored for the first or second minute of the next window on Polymarket US, earns a positive settled return after the API taker fee. Why this is registered separately: PS-012's registered taker price is the worse of two stored minute points, and its fit showed that rule alone costs about 5c (these books move about 11c a minute), so PS-012 cannot say what a taker with seconds of latency pays. For a signal fully known before the window opens, any single stored point after the open is a feasible entry, with no look-ahead whatever second the venue sampled it.",
+   "trial": {
+    "seen_before_registration": "PS-012 fit days only (2026-10-16 to 2026-11-24), under PS-012's price rule: every cell negative; for the own-window fade the reversal side won 51.5% of fit windows (52.2% after a top-third move) and the worse-of-two ask averaged 0.563. The hold-out days (2026-11-25 to 2026-12-20) have not been read by any script. Control read on windows of 2026-12-21 (outside the sample): the stored points have the same spread as the recorded books (median 1c) but are sampled at an unknown second inside their minute.",
+    "statistic": "cells: P1 (BTC's previous window, traded on ETH, SOL, XRP), P3 (majority of the four coins' previous windows), P7 (the coin's own previous window), P7b (P7 after a top-third absolute move; thresholds fixed on fit days), each as a fade, entered at the stored point stamped at the open (t0) or one minute later (t60): buy at that point's ask (longPrice for Yes, shortPrice for No), hold to settlement, return net of 0.0695 p(1-p). Mean, standard error clustered by close time. Also printed: the mean ask and the win rate (whether the quote already leans against the last window), rows at the rebated API fee (0.0209, ends 2026-12-31) and at 0.11, and a maker UPPER bound (every resting bid on the reversal side filled at the bid, no fee).",
+    "null": "no selected cell has mean > 0 with t >= 3.0 on the hold-out (3.2 if more than three cells are selected)",
+    "procedure": "ps013_score.py fit on fit days selects cells with mean > 0 and t >= 2.0 at fee 0.0695 and writes ps013_selected.json, which is committed; ps013_score.py holdout then scores once. No refit.",
+    "min_n": "hold-out: 500 entries over 300 close times per judged cell",
+    "pass": "a selected cell: hold-out mean > 0, clustered t >= 3.0 (3.2 if more than three selected), positive in both halves. The rebated-fee row and the maker upper bound cannot pass: the rebate ends in ten days and an unselective fill is not available to a resting order (PS-012's touch and through bounds are the other end of that range). If only those rows are positive, the verdict is NOT SUPPORTED with a note on what would have to be true.",
+    "controls": "No size in this history; capacity from the forward books. The stored point's second is unknown, so a pass must be confirmed forward on recorded books before it goes anywhere. Rule 4: a hold-out mean above +3c is a leak until shown otherwise.",
+    "data": "the PS-012 fetch (gateway.polymarket.us, keyless)"
+   }
   }
  ]
 }
