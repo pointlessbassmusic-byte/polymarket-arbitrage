@@ -1,0 +1,123 @@
+{
+ "oos": {
+  "days": 645,
+  "events": 8841,
+  "mean_bp": -11.08,
+  "t_nw": -0.69,
+  "hit_days": 0.46,
+  "worst_day_bp": -3044.0,
+  "event_mean_bp": -20.03,
+  "dsr_n38": 0.002
+ },
+ "in_sample": {
+  "days": 707,
+  "events": 6153,
+  "mean_bp": 9.64,
+  "t_nw": 0.69,
+  "hit_days": 0.489,
+  "worst_day_bp": -1597.0,
+  "event_mean_bp": -4.65,
+  "dsr_n38": 0.078
+ },
+ "oos_nasdaq": {
+  "days": 556,
+  "events": 4089,
+  "mean_bp": 0.75,
+  "t_nw": 0.04,
+  "hit_days": 0.482,
+  "worst_day_bp": -2171.0,
+  "event_mean_bp": -19.23,
+  "dsr_n38": 0.017
+ },
+ "oos_other": {
+  "days": 581,
+  "events": 4752,
+  "mean_bp": -24.6,
+  "t_nw": -1.33,
+  "hit_days": 0.466,
+  "worst_day_bp": -5952.0,
+  "event_mean_bp": -20.71,
+  "dsr_n38": 0.0
+ },
+ "oos_control_non_earnings": {
+  "days": 745,
+  "events": 122116,
+  "mean_bp": -14.88,
+  "t_nw": -2.77,
+  "hit_days": 0.462,
+  "worst_day_bp": -949.0,
+  "event_mean_bp": -27.58,
+  "dsr_n38": 0.0
+ },
+ "oos_long_gap_up": {
+  "days": 570,
+  "events": 4514,
+  "mean_bp": -10.52,
+  "t_nw": -0.56,
+  "hit_days": 0.461,
+  "worst_day_bp": -3044.0,
+  "event_mean_bp": -29.37,
+  "dsr_n38": 0.003
+ },
+ "oos_short_gap_down": {
+  "days": 569,
+  "events": 4327,
+  "mean_bp": -16.99,
+  "t_nw": -1.05,
+  "hit_days": 0.487,
+  "worst_day_bp": -1837.0,
+  "event_mean_bp": -10.27,
+  "dsr_n38": 0.001
+ },
+ "oos_20bp": {
+  "days": 645,
+  "events": 8841,
+  "mean_bp": -21.08,
+  "t_nw": -1.32,
+  "hit_days": 0.445,
+  "worst_day_bp": -3054.0,
+  "event_mean_bp": -30.03,
+  "dsr_n38": 0.0
+ },
+ "oos_gap_2_5": {
+  "days": 536,
+  "events": 3828,
+  "mean_bp": -17.9,
+  "t_nw": -1.35,
+  "hit_days": 0.496,
+  "worst_day_bp": -1837.0,
+  "event_mean_bp": -20.87,
+  "dsr_n38": 0.0
+ },
+ "oos_gap_5_10": {
+  "days": 499,
+  "events": 2812,
+  "mean_bp": 8.51,
+  "t_nw": 0.41,
+  "hit_days": 0.473,
+  "worst_day_bp": -1345.0,
+  "event_mean_bp": -6.19,
+  "dsr_n38": 0.04
+ },
+ "oos_gap_10_up": {
+  "days": 468,
+  "events": 2201,
+  "mean_bp": -43.56,
+  "t_nw": -1.34,
+  "hit_days": 0.466,
+  "worst_day_bp": -5952.0,
+  "event_mean_bp": -36.24,
+  "dsr_n38": 0.0
+ },
+ "survivorship": "today's names only (current ticker-to-CIK map)",
+ "symbols_with_events": 4217,
+ "checks": [
+  false,
+  true,
+  false,
+  true,
+  true,
+  false
+ ],
+ "verdict": "not_supported"
+}
