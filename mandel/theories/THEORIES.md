@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `aebeca1de2fcbef6`). 900 theories. supported 69, not_supported 356, inconclusive 59, untested 94, blocked 299, parked 23.
+Rendered from `registry.json` (hash `a78d1fbff65b57b9`). 901 theories. supported 69, not_supported 356, inconclusive 59, untested 95, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7558,7 +7558,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (94)
+## Untested (95)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8781,6 +8781,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: all three parts of the null rejected at 60 entries. A pass proposes an exit amendment for the user to accept on paper; it changes nothing by itself and is no live evidence
 - controls: registered 2026-12-21 before any shadow row; forward only; record only; the sleeve's rule and T-959 are untouched; the daytrader child's backtest (DT-17 family: n 684, +18.3 bp, t 2.79, DSR 0.2-0.3 at N=1,112, picked as the top of 60 variants) is the prior, not part of this read; the threshold 0.30 and the 0.5 exit are the child's confirmed variant and are not tuned here
 - note: pre-registered 2026-12-21 before any shadow row exists: daytrader P15: a conditional exit lifted the weak-close trade to +18.3 bp at 1.8 sessions out of sample, but it was the best of 60 variants after 1,112 trials. Only unread forward signals can count.
+
+### T-967 · updown15-streak-maker-live
+
+**Claim.** A post-only resting bid at the best bid on the reversal side of a Polymarket US 15-minute crypto Up/Down market, placed at the window's open after three or more same-direction settled windows on that market, earns more than zero per filled contract after fees, judged on real fills at minimum size.
+
+- kind: execution-test · origin: user-2026-12-21-15m-markets, T-965, PS-014
+- statistic: primary: mean markout per filled contract, the venue mid 60 seconds after the fill minus the fill price, in cents, clustered by window close time. Secondary, reported: settlement profit per filled contract, fill share of orders placed, markout at 5 seconds and 5 minutes, and all of these split by streak length 3, 4 and 5+
+- null: mean 60-second markout <= 0
+- procedure: Stage 1, paper shadow, no money: the same rule logs the order it would have placed, the venue's best bid and ask at that second and each second for five minutes, and whether the public trade tape printed through the bid. At least 300 shadow orders before any live order. Stage 2, live, only by the user's own hand: one order per signal, minimum venue size, post-only, cancelled if unfilled two minutes into the window, held to settlement, never more than one open position per market, no adding to losers, no order outside the rule. Streaks are built from the venue's own settled results. Read once at 150 live fills.
+- data: Polymarket US order books, authenticated fills and settlements; the paper shadow's log · min n: 150
+- pass: mean 60-second markout > 0 with clustered t >= 2.0 at 150 fills, and settlement profit per fill not below -1c. A pass moves the rule to a larger paper book and a second 150-fill read; it does not by itself size anything up. A fail parks the rule
+- controls: registered 2026-12-21 before any shadow or live order; budget cap 50 US dollars of total realised loss, which halts the test for good; stored quotes bound the result between +2.74c (every bid filled) and -6.27c (bids price traded through) per PS-014, and this test exists to find where real fills fall; markout is the judged statistic because settlement profit on 150 half-dollar binaries cannot separate these cases; taker entry is not tested here (PS-014: -1.08c)
+- note: pre-registered 2026-12-21: the user offered 50 dollars of live money on 2026-12-21 to refine a 15-minute strategy; PS-014 showed the only open version of the streak reversal is a resting order, which stored quotes cannot settle
 
 ## Blocked (299)
 
