@@ -1,0 +1,147 @@
+
+===== ALL 66 days =====
+HOW OFTEN
+  windows: 24812
+  side at or under 0.35 at some minute: 33931
+    ... and it settled as the winner: 9137
+    ... and later at or over 0.50: 13789
+    ... over 0.50, settled winner: 8582
+    ... over 0.50, minutes from first low to the swing (sum): 61524
+    ... and later at or over 0.80: 8303
+    ... over 0.80, settled winner: 7420
+    ... over 0.80, minutes from first low to the swing (sum): 61571
+    ... and later at or over 0.65: 10510
+    ... over 0.65, settled winner: 8150
+    ... over 0.65, minutes from first low to the swing (sum): 63127
+  one-minute jumps of 0.30 or more: 6173
+IS THE PRICE RIGHT (settled Up minus the mid, by minute and price level)
+  minute  3 mid 0.20-0.35: mean mid 0.279 settled Up 0.270 | gap n   4685 clusters  2404 mean -0.92c se 0.88 t -1.05
+  minute  3 mid 0.35-0.50: mean mid 0.426 settled Up 0.421 | gap n   5272 clusters  2925 mean -0.57c se 0.89 t -0.64
+  minute  3 mid 0.50-0.65: mean mid 0.575 settled Up 0.563 | gap n   5072 clusters  2857 mean -1.26c se 0.91 t -1.38
+  minute  3 mid 0.65-0.80: mean mid 0.723 settled Up 0.691 | gap n   4439 clusters  2333 mean -3.21c se 0.93 t -3.46
+  minute  3 mid <=0.20   : mean mid 0.136 settled Up 0.125 | gap n   2705 clusters  1210 mean -1.08c se 0.87 t -1.23
+  minute  3 mid >0.80    : mean mid 0.870 settled Up 0.867 | gap n   2639 clusters  1181 mean -0.25c se 0.91 t -0.28
+  minute  7 mid 0.20-0.35: mean mid 0.275 settled Up 0.272 | gap n   3415 clusters  2249 mean -0.23c se 0.92 t -0.25
+  minute  7 mid 0.35-0.50: mean mid 0.425 settled Up 0.415 | gap n   3035 clusters  2125 mean -1.03c se 1.07 t -0.96
+  minute  7 mid 0.50-0.65: mean mid 0.575 settled Up 0.554 | gap n   3060 clusters  2162 mean -2.07c se 1.07 t -1.94
+  minute  7 mid 0.65-0.80: mean mid 0.727 settled Up 0.707 | gap n   3245 clusters  2170 mean -2.04c se 0.96 t -2.12
+  minute  7 mid <=0.20   : mean mid 0.095 settled Up 0.091 | gap n   6264 clusters  2438 mean -0.36c se 0.50 t -0.73
+  minute  7 mid >0.80    : mean mid 0.908 settled Up 0.912 | gap n   5793 clusters  2315 mean +0.36c se 0.48 t +0.75
+  minute 10 mid 0.20-0.35: mean mid 0.271 settled Up 0.268 | gap n   2288 clusters  1769 mean -0.31c se 1.06 t -0.29
+  minute 10 mid 0.35-0.50: mean mid 0.424 settled Up 0.419 | gap n   1885 clusters  1522 mean -0.53c se 1.27 t -0.42
+  minute 10 mid 0.50-0.65: mean mid 0.576 settled Up 0.565 | gap n   1836 clusters  1500 mean -1.02c se 1.30 t -0.79
+  minute 10 mid 0.65-0.80: mean mid 0.730 settled Up 0.717 | gap n   2198 clusters  1712 mean -1.29c se 1.09 t -1.18
+  minute 10 mid <=0.20   : mean mid 0.062 settled Up 0.060 | gap n   8679 clusters  3199 mean -0.27c se 0.33 t -0.81
+  minute 10 mid >0.80    : mean mid 0.940 settled Up 0.945 | gap n   7926 clusters  2991 mean +0.54c se 0.31 t +1.76
+  minute 12 mid 0.20-0.35: mean mid 0.274 settled Up 0.270 | gap n   1304 clusters  1128 mean -0.37c se 1.29 t -0.29
+  minute 12 mid 0.35-0.50: mean mid 0.426 settled Up 0.403 | gap n   1162 clusters  1017 mean -2.32c se 1.55 t -1.50
+  minute 12 mid 0.50-0.65: mean mid 0.576 settled Up 0.564 | gap n   1036 clusters   920 mean -1.19c se 1.63 t -0.73
+  minute 12 mid 0.65-0.80: mean mid 0.728 settled Up 0.732 | gap n   1209 clusters  1025 mean +0.44c se 1.41 t +0.32
+  minute 12 mid <=0.20   : mean mid 0.039 settled Up 0.038 | gap n  10467 clusters  3705 mean -0.08c se 0.23 t -0.34
+  minute 12 mid >0.80    : mean mid 0.962 settled Up 0.970 | gap n   9634 clusters  3500 mean +0.78c se 0.20 t +3.87
+SWINGS AND JUMPS (entry one stored minute after the trigger, at the ask, fee 0.0695)
+  JUMP fade: n   5528 clusters  3034 mean -4.36c se 0.60 t -7.24
+  JUMP follow: n   5150 clusters  2905 mean -1.44c se 0.64 t -2.25
+  SW50 fade the swing: n  12458 clusters  4351 mean -3.26c se 0.42 t -7.76
+  SW50 follow the swing (buy the side that jumped): n  12294 clusters  4332 mean -2.84c se 0.42 t -6.68
+  SW65 fade the swing: n   8525 clusters  3486 mean -3.70c se 0.45 t -8.26
+  SW65 follow the swing (buy the side that jumped): n   8164 clusters  3436 mean -1.69c se 0.46 t -3.65
+  SW80 fade the swing: n   5317 clusters  2790 mean -3.24c se 0.49 t -6.69
+  SW80 follow the swing (buy the side that jumped): n   4710 clusters  2608 mean -0.99c se 0.54 t -1.85
+STOP OR FLIP AGAINST HOLDING
+ starting position: favourite at +3
+  hold to settlement: total n  21019 clusters  6090 mean -3.32c se 0.45 t -7.37 | against holding n  21019 clusters  6090 mean +0.00c se 0.00 t +nan
+  stop out when my side falls to 0.35: total n  21019 clusters  6090 mean -3.83c se 0.39 t -9.75 | against holding n  21019 clusters  6090 mean -0.51c se 0.20 t -2.62
+  stop and flip when my side falls to 0.35: total n  21019 clusters  6090 mean -4.35c se 0.43 t -10.17 | against holding n  21019 clusters  6090 mean -1.03c se 0.39 t -2.62
+     (only positions that hit 0.35) hold: total n   7978 clusters  3718 mean -45.15c se 0.62 t -72.88 | against holding n   7978 clusters  3718 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.35) stop out: total n   7978 clusters  3718 mean -46.50c se 0.29 t -161.28 | against holding n   7978 clusters  3718 mean -1.35c se 0.52 t -2.62
+     (only positions that hit 0.35) stop and flip: total n   7978 clusters  3718 mean -47.85c se 0.56 t -85.24 | against holding n   7978 clusters  3718 mean -2.70c se 1.03 t -2.62
+  stop out when my side falls to 0.20: total n  21019 clusters  6090 mean -3.53c se 0.43 t -8.27 | against holding n  21019 clusters  6090 mean -0.21c se 0.12 t -1.79
+  stop and flip when my side falls to 0.20: total n  21019 clusters  6090 mean -3.75c se 0.44 t -8.58 | against holding n  21019 clusters  6090 mean -0.43c se 0.24 t -1.79
+     (only positions that hit 0.20) hold: total n   6360 clusters  3201 mean -57.38c se 0.51 t -113.34 | against holding n   6360 clusters  3201 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.20) stop out: total n   6360 clusters  3201 mean -58.09c se 0.27 t -215.53 | against holding n   6360 clusters  3201 mean -0.70c se 0.39 t -1.79
+     (only positions that hit 0.20) stop and flip: total n   6360 clusters  3201 mean -58.79c se 0.45 t -131.61 | against holding n   6360 clusters  3201 mean -1.41c se 0.79 t -1.79
+ starting position: streak fade at +1
+  hold to settlement: total n   5817 clusters  2900 mean -1.08c se 0.85 t -1.27 | against holding n   5817 clusters  2900 mean +0.00c se 0.00 t +nan
+  stop out when my side falls to 0.35: total n   5817 clusters  2900 mean -3.12c se 0.61 t -5.14 | against holding n   5817 clusters  2900 mean -2.05c se 0.54 t -3.76
+  stop and flip when my side falls to 0.35: total n   5817 clusters  2900 mean -5.17c se 0.78 t -6.59 | against holding n   5817 clusters  2900 mean -4.09c se 1.09 t -3.76
+  stop out when my side falls to 0.20: total n   5817 clusters  2900 mean -2.44c se 0.73 t -3.32 | against holding n   5817 clusters  2900 mean -1.36c se 0.38 t -3.59
+  stop and flip when my side falls to 0.20: total n   5817 clusters  2900 mean -3.79c se 0.80 t -4.72 | against holding n   5817 clusters  2900 mean -2.72c se 0.76 t -3.59
+     (only positions that hit 0.35) hold: total n   3624 clusters  2028 mean -20.47c se 1.02 t -20.04 | against holding n   3624 clusters  2028 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.35) stop out: total n   3624 clusters  2028 mean -23.76c se 0.44 t -53.74 | against holding n   3624 clusters  2028 mean -3.28c se 0.88 t -3.75
+     (only positions that hit 0.35) stop and flip: total n   3624 clusters  2028 mean -27.04c se 0.94 t -28.81 | against holding n   3624 clusters  2028 mean -6.57c se 1.75 t -3.75
+     (only positions that hit 0.20) hold: total n   2971 clusters  1731 mean -31.75c se 0.93 t -34.09 | against holding n   2971 clusters  1731 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.20) stop out: total n   2971 clusters  1731 mean -34.42c se 0.51 t -68.04 | against holding n   2971 clusters  1731 mean -2.66c se 0.74 t -3.58
+     (only positions that hit 0.20) stop and flip: total n   2971 clusters  1731 mean -37.08c se 0.86 t -42.94 | against holding n   2971 clusters  1731 mean -5.32c se 1.48 t -3.58
+
+===== first 40 days =====
+SWINGS AND JUMPS (entry one stored minute after the trigger, at the ask, fee 0.0695)
+  JUMP fade: n   3507 clusters  1904 mean -5.35c se 0.76 t -7.04
+  JUMP follow: n   3268 clusters  1829 mean -1.04c se 0.81 t -1.28
+  SW50 fade the swing: n   7697 clusters  2636 mean -3.05c se 0.54 t -5.66
+  SW50 follow the swing (buy the side that jumped): n   7593 clusters  2625 mean -3.61c se 0.55 t -6.61
+  SW65 fade the swing: n   5317 clusters  2111 mean -3.85c se 0.57 t -6.70
+  SW65 follow the swing (buy the side that jumped): n   5082 clusters  2088 mean -2.07c se 0.60 t -3.47
+  SW80 fade the swing: n   3368 clusters  1715 mean -3.45c se 0.63 t -5.49
+  SW80 follow the swing (buy the side that jumped): n   2969 clusters  1603 mean -1.34c se 0.70 t -1.93
+STOP OR FLIP AGAINST HOLDING
+ starting position: favourite at +3
+  hold to settlement: total n  12892 clusters  3718 mean -3.97c se 0.58 t -6.85 | against holding n  12892 clusters  3718 mean +0.00c se 0.00 t +nan
+  stop out when my side falls to 0.35: total n  12892 clusters  3718 mean -4.38c se 0.51 t -8.66 | against holding n  12892 clusters  3718 mean -0.41c se 0.25 t -1.62
+  stop and flip when my side falls to 0.35: total n  12892 clusters  3718 mean -4.78c se 0.55 t -8.73 | against holding n  12892 clusters  3718 mean -0.81c se 0.50 t -1.62
+     (only positions that hit 0.35) hold: total n   4889 clusters  2250 mean -45.82c se 0.79 t -57.92 | against holding n   4889 clusters  2250 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.35) stop out: total n   4889 clusters  2250 mean -46.89c se 0.38 t -124.51 | against holding n   4889 clusters  2250 mean -1.07c se 0.66 t -1.62
+     (only positions that hit 0.35) stop and flip: total n   4889 clusters  2250 mean -47.96c se 0.73 t -65.74 | against holding n   4889 clusters  2250 mean -2.14c se 1.32 t -1.62
+  stop out when my side falls to 0.20: total n  12892 clusters  3718 mean -4.19c se 0.55 t -7.63 | against holding n  12892 clusters  3718 mean -0.22c se 0.16 t -1.42
+  stop and flip when my side falls to 0.20: total n  12892 clusters  3718 mean -4.41c se 0.56 t -7.83 | against holding n  12892 clusters  3718 mean -0.44c se 0.31 t -1.42
+     (only positions that hit 0.20) hold: total n   3888 clusters  1918 mean -57.80c se 0.66 t -88.09 | against holding n   3888 clusters  1918 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.20) stop out: total n   3888 clusters  1918 mean -58.53c se 0.35 t -169.60 | against holding n   3888 clusters  1918 mean -0.74c se 0.52 t -1.42
+     (only positions that hit 0.20) stop and flip: total n   3888 clusters  1918 mean -59.27c se 0.59 t -100.54 | against holding n   3888 clusters  1918 mean -1.47c se 1.04 t -1.42
+ starting position: streak fade at +1
+  hold to settlement: total n   3455 clusters  1720 mean -0.51c se 1.10 t -0.46 | against holding n   3455 clusters  1720 mean +0.00c se 0.00 t +nan
+  stop out when my side falls to 0.35: total n   3455 clusters  1720 mean -3.50c se 0.79 t -4.45 | against holding n   3455 clusters  1720 mean -3.00c se 0.72 t -4.16
+  stop and flip when my side falls to 0.35: total n   3455 clusters  1720 mean -6.50c se 1.03 t -6.28 | against holding n   3455 clusters  1720 mean -5.99c se 1.44 t -4.16
+  stop out when my side falls to 0.20: total n   3455 clusters  1720 mean -2.57c se 0.94 t -2.74 | against holding n   3455 clusters  1720 mean -2.06c se 0.52 t -3.95
+  stop and flip when my side falls to 0.20: total n   3455 clusters  1720 mean -4.64c se 1.05 t -4.41 | against holding n   3455 clusters  1720 mean -4.13c se 1.04 t -3.95
+     (only positions that hit 0.35) hold: total n   2145 clusters  1203 mean -18.98c se 1.35 t -14.05 | against holding n   2145 clusters  1203 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.35) stop out: total n   2145 clusters  1203 mean -23.81c se 0.58 t -40.79 | against holding n   2145 clusters  1203 mean -4.83c se 1.16 t -4.16
+     (only positions that hit 0.35) stop and flip: total n   2145 clusters  1203 mean -28.63c se 1.25 t -22.97 | against holding n   2145 clusters  1203 mean -9.65c se 2.32 t -4.16
+     (only positions that hit 0.20) hold: total n   1767 clusters  1025 mean -29.66c se 1.27 t -23.27 | against holding n   1767 clusters  1025 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.20) stop out: total n   1767 clusters  1025 mean -33.69c se 0.66 t -50.70 | against holding n   1767 clusters  1025 mean -4.04c se 1.02 t -3.95
+     (only positions that hit 0.20) stop and flip: total n   1767 clusters  1025 mean -37.73c se 1.16 t -32.46 | against holding n   1767 clusters  1025 mean -8.07c se 2.05 t -3.95
+
+===== last 26 days =====
+SWINGS AND JUMPS (entry one stored minute after the trigger, at the ask, fee 0.0695)
+  JUMP fade: n   2021 clusters  1130 mean -2.65c se 0.99 t -2.68
+  JUMP follow: n   1882 clusters  1076 mean -2.14c se 1.05 t -2.03
+  SW50 fade the swing: n   4762 clusters  1716 mean -3.58c se 0.67 t -5.36
+  SW50 follow the swing (buy the side that jumped): n   4702 clusters  1708 mean -1.61c se 0.68 t -2.39
+  SW65 fade the swing: n   3208 clusters  1375 mean -3.44c se 0.71 t -4.83
+  SW65 follow the swing (buy the side that jumped): n   3082 clusters  1348 mean -1.08c se 0.74 t -1.46
+  SW80 fade the swing: n   1949 clusters  1075 mean -2.89c se 0.76 t -3.82
+  SW80 follow the swing (buy the side that jumped): n   1741 clusters  1005 mean -0.40c se 0.84 t -0.48
+STOP OR FLIP AGAINST HOLDING
+ starting position: favourite at +3
+  hold to settlement: total n   8130 clusters  2373 mean -2.27c se 0.72 t -3.17 | against holding n   8130 clusters  2373 mean +0.00c se 0.00 t +nan
+  stop out when my side falls to 0.35: total n   8130 clusters  2373 mean -2.95c se 0.62 t -4.72 | against holding n   8130 clusters  2373 mean -0.68c se 0.31 t -2.18
+  stop and flip when my side falls to 0.35: total n   8130 clusters  2373 mean -3.63c se 0.68 t -5.33 | against holding n   8130 clusters  2373 mean -1.36c se 0.63 t -2.18
+     (only positions that hit 0.35) hold: total n   3089 clusters  1468 mean -44.09c se 1.00 t -44.30 | against holding n   3089 clusters  1468 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.35) stop out: total n   3089 clusters  1468 mean -45.88c se 0.45 t -102.89 | against holding n   3089 clusters  1468 mean -1.79c se 0.83 t -2.17
+     (only positions that hit 0.35) stop and flip: total n   3089 clusters  1468 mean -47.68c se 0.88 t -54.35 | against holding n   3089 clusters  1468 mean -3.59c se 1.65 t -2.17
+  stop out when my side falls to 0.20: total n   8130 clusters  2373 mean -2.47c se 0.68 t -3.64 | against holding n   8130 clusters  2373 mean -0.20c se 0.18 t -1.09
+  stop and flip when my side falls to 0.20: total n   8130 clusters  2373 mean -2.67c se 0.69 t -3.88 | against holding n   8130 clusters  2373 mean -0.40c se 0.36 t -1.09
+     (only positions that hit 0.20) hold: total n   2472 clusters  1283 mean -56.73c se 0.80 t -71.35 | against holding n   2472 clusters  1283 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.20) stop out: total n   2472 clusters  1283 mean -57.39c se 0.43 t -133.10 | against holding n   2472 clusters  1283 mean -0.65c se 0.60 t -1.09
+     (only positions that hit 0.20) stop and flip: total n   2472 clusters  1283 mean -58.04c se 0.68 t -85.49 | against holding n   2472 clusters  1283 mean -1.31c se 1.20 t -1.09
+ starting position: streak fade at +1
+  hold to settlement: total n   2362 clusters  1180 mean -1.91c se 1.33 t -1.43 | against holding n   2362 clusters  1180 mean +0.00c se 0.00 t +nan
+  stop out when my side falls to 0.35: total n   2362 clusters  1180 mean -2.57c se 0.96 t -2.68 | against holding n   2362 clusters  1180 mean -0.66c se 0.83 t -0.79
+  stop and flip when my side falls to 0.35: total n   2362 clusters  1180 mean -3.23c se 1.20 t -2.69 | against holding n   2362 clusters  1180 mean -1.31c se 1.66 t -0.79
+  stop out when my side falls to 0.20: total n   2362 clusters  1180 mean -2.24c se 1.18 t -1.90 | against holding n   2362 clusters  1180 mean -0.33c se 0.53 t -0.62
+  stop and flip when my side falls to 0.20: total n   2362 clusters  1180 mean -2.56c se 1.25 t -2.06 | against holding n   2362 clusters  1180 mean -0.65c se 1.06 t -0.62
+     (only positions that hit 0.35) hold: total n   1479 clusters   825 mean -22.63c se 1.56 t -14.55 | against holding n   1479 clusters   825 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.35) stop out: total n   1479 clusters   825 mean -23.68c se 0.68 t -35.02 | against holding n   1479 clusters   825 mean -1.05c se 1.33 t -0.79
+     (only positions that hit 0.35) stop and flip: total n   1479 clusters   825 mean -24.73c se 1.42 t -17.43 | against holding n   1479 clusters   825 mean -2.10c se 2.65 t -0.79
+     (only positions that hit 0.20) hold: total n   1204 clusters   706 mean -34.84c se 1.32 t -26.30 | against holding n   1204 clusters   706 mean +0.00c se 0.00 t +nan
+     (only positions that hit 0.20) stop out: total n   1204 clusters   706 mean -35.48c se 0.78 t -45.60 | against holding n   1204 clusters   706 mean -0.64c se 1.04 t -0.61
+     (only positions that hit 0.20) stop and flip: total n   1204 clusters   706 mean -36.12c se 1.27 t -28.33 | against holding n   1204 clusters   706 mean -1.28c se 2.08 t -0.61
