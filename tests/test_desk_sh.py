@@ -122,3 +122,9 @@ def test_strategy_real_stage_asks_for_REAL(repo):
     assert r.returncode == 1 and "nothing changed" in r.stdout
     r = run(repo, "strategy", "majors-breakout", "sideways")
     assert r.returncode == 1 and "usage" in r.stdout
+
+
+def test_hourlyfav_usage_and_help(repo):
+    r = run(repo, "hourlyfav", "bogus")
+    assert r.returncode == 1 and "start|status|read" in r.stdout
+    assert "hourlyfav start|status|read" in run(repo, "help").stdout

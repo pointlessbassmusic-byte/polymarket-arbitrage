@@ -37,6 +37,8 @@
 #   ./desk.sh account     every fill and settlement on the Kalshi account, from any app or bot (read-only)
 #   ./desk.sh strategies  every runner strategy: stage, paper and real record, and whether the next stage is open
 #   ./desk.sh strategy NAME STAGE   move a strategy to off | paper | micro | real (real stages are refused until their gate is met)
+#   ./desk.sh hourlyfav start|status|read   the hourly BTC favourite test (kalshi-btc-hourly-favourite-oos): start the
+#                         background pull (7 to 10 hours, survives closing the terminal), check it, then read the verdict
 #   ./desk.sh lateday     the late-day momentum backtest on SPY and QQQ (late-day-momentum-etf): pulls six years of bars, about 10 minutes
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
@@ -326,6 +328,32 @@ cmd_status() {
   fi
 }
 
+HF_NAME=desk-hourlyfav
+hf_docker() { if docker info >/dev/null 2>&1; then docker "$@"; else sudo docker "$@"; fi; }
+cmd_hourlyfav() {
+  local running=""
+  case "${1:-status}" in
+    start)
+      running="$(hf_docker ps -q -f "name=^${HF_NAME}$")"
+      if [ -n "$running" ]; then echo "the pull is already running; ./desk.sh hourlyfav status"; return 0; fi
+      hf_docker rm "$HF_NAME" >/dev/null 2>&1 || true
+      dc run -d --name "$HF_NAME" desk python -m cryptobot.hourly_favourite_read pull --state /data/hourly_fav >/dev/null
+      echo "started in the background: it lists two months of hourly Bitcoin contracts, then pulls their minute prices."
+      echo "It takes 7 to 10 hours and keeps going after you close this window. A restart picks up where it stopped."
+      echo "Check on it:  ./desk.sh hourlyfav status      When it says COMPLETE:  ./desk.sh hourlyfav read"
+      ;;
+    status)
+      running="$(hf_docker ps -q -f "name=^${HF_NAME}$")"
+      if [ -n "$running" ]; then echo "background pull: running"; else echo "background pull: not running (./desk.sh hourlyfav start resumes it if it is not complete)"; fi
+      dc run --rm desk python -m cryptobot.hourly_favourite_read status --state /data/hourly_fav
+      hf_docker logs --tail 3 "$HF_NAME" 2>&1 | sed 's/^/  log: /' || true
+      ;;
+    read) dc run --rm desk python -m cryptobot.hourly_favourite_read read --state /data/hourly_fav ;;
+    stop) hf_docker stop "$HF_NAME" >/dev/null 2>&1 && echo "stopped; ./desk.sh hourlyfav start resumes it" || echo "it was not running" ;;
+    *) echo "usage: ./desk.sh hourlyfav start|status|read|stop"; exit 1 ;;
+  esac
+}
+
 cmd_strategy() {
   local name="$1" stage="$2" ans
   case "$stage" in off|paper|micro|real) ;; *) echo "usage: ./desk.sh strategy NAME off|paper|micro|real   (./desk.sh strategies lists them)"; exit 1;; esac
@@ -432,6 +460,7 @@ case "${1:-}" in
   rotate) cmd_rotate ;;
   orbcheck) dc run --rm desk python -m cryptobot.orb_bot --state /data --check ;;
   stocks) dc run --rm desk python -m cryptobot.daytrade_stocks_study --cache /data/stocks --fetch ;;
+  hourlyfav) cmd_hourlyfav "${2:-status}" ;;
   lateday) dc run --rm desk python -m cryptobot.late_day_study --cache /data/late_day --fetch ;;
   strategies) dc run --rm desk python -m cryptobot.strategy_runner --state /data --report ;;
   strategy) cmd_strategy "${2:-}" "${3:-}" ;;
@@ -454,5 +483,5 @@ case "${1:-}" in
   polyus) cmd_polyus ;;
   polyhistory) dc run --rm desk python -m cryptobot.polymarket_us_history --out /data/polymarket_us_record.json ;;
   digest) dc run --rm desk python -m cryptobot.desk --digest --state-dir /data ;;
-  *) sed -n '2,40p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,42p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

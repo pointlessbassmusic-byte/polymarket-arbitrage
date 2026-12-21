@@ -111,8 +111,11 @@ class KalshiBinaries:
                 out.update(r["ticker"] for r in read_jsonl(p))
         return out
 
-    async def list_settled(self, since: dt.datetime, max_pages: int = 5000) -> int:
-        """Append every settled market with volume that closed after `since`."""
+    async def list_settled(self, since: dt.datetime, max_pages: int = 5000, until: Optional[dt.datetime] = None,
+                           max_span_s: Optional[int] = None) -> int:
+        """Append every settled market with volume that closed after `since`
+        (and before `until`, and open at most `max_span_s`, when given)."""
+        until_ts = int(until.timestamp()) if until else None
         have = {m["ticker"] for m in self.markets()}
         cursor, pages, added = None, 0, 0
         since_ts = int(since.timestamp())
@@ -130,6 +133,9 @@ class KalshiBinaries:
                     continue
                 row = compact(m)
                 if row["close_ts"] < since_ts or row["close_ts"] - row["open_ts"] < self.min_span_s:
+                    continue
+                if (until_ts is not None and row["close_ts"] >= until_ts) or (
+                        max_span_s is not None and row["close_ts"] - row["open_ts"] > max_span_s):
                     continue
                 append_jsonl(self.markets_file, row)
                 have.add(row["ticker"])
