@@ -2083,3 +2083,13 @@ gap and was tested on ES and NQ since 2001 (`weekend-gap-index-futures`).
 Gaps of 0.30% or more come about seven times a year. Fading nets -21 bp
 (US500) and -11 bp (Tech 100); following nets +1 bp (t 0.1, sign flips
 between halves) and -9 bp. Inconclusive by the letter of the rule.
+
+**Hourly BTC favourite, out of sample: inconclusive (read on the server
+2026-12-21).** `kalshi-btc-hourly-favourite-oos`, 34,603 hourly
+contracts in 1,254 hours from 2026-10-18 to 12-13: net +0.12% per $ at
+30 minutes (cluster t 0.25) and +0.15% at 15 minutes (t 0.28). The
+favourite wins 93.7% of the time against 92.7% implied, the same
+one-point gap as in sample, and the taker fee (about 0.7% of the stake)
+takes it. First half +1.1% / +0.8%, second half -0.4% / -0.3%. What is
+left to test is the same bet entered with a resting order, which pays
+no fee on this series, on days not yet looked at.

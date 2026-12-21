@@ -1071,12 +1071,12 @@
   test: "cryptobot.hourly_favourite_read (written before any of this window's data was pulled): the public KXBTCD pull (cryptobot.kalshi_binaries, settled markets with volume and their one-minute candles) for contracts open between 20 minutes and 2 hours (the hourly class) closing from 2026-10-14 00:00 UTC to 2026-12-14 00:00 UTC; trades by cryptobot.binary_tails_study.trades, the code that made the in-sample result, at 30 and 15 minutes; net per dollar, t clustered by event (the hour), hit against implied, halves split at 2026-11-13 00:00 UTC. The window stops at 2026-12-13 so that no contract of the days kalshi-btc-daily-favourite-oos has not yet read is opened. One trial: the registered rule at its two decision times, both of which must pass."
   success: "Written before the pull: CANDIDATE for the strategy runner's paper stage if at BOTH decision times net > 0 with cluster t >= 2.0 over >= 1,000 hours and both date halves positive; KILLED if net is negative at both; otherwise inconclusive. About 1,460 hours against the daily contract's 53 days is the point: at the in-sample spread of outcomes an edge of 0.6% per $ reads near t 1.4, so a pass needs the edge to be at least as large as it looked."
   data: "state/hourly_fav/kalshi_binaries (public Kalshi API; ./desk.sh hourlyfav start)"
-  result: "PRE-REGISTERED 2026-12-21; not yet pulled"
+  result: "READ 2026-12-21 on the server (./desk.sh hourlyfav read; 35,051 markets pulled, 34,603 traded hourly contracts in 1,254 hours): inconclusive. 30 minutes before: 6,084 trades in 1,251 hours, net +0.12% per $, cluster t +0.25, hit 93.7% against 92.7% implied, halves +1.06% / -0.42%. 15 minutes before: 3,973 trades in 1,236 hours, net +0.15%, t +0.28, hit 93.7% against 92.6%, halves +0.84% / -0.25%. By price at 30 minutes: 0.85-0.90 +0.46%, 0.90-0.95 +0.25%, 0.95-0.97 -0.23%, at 0.97 +0.02%. The favourite does win about one point more often than its price says, in line with the in-sample result, but the taker fee (about 0.7% of the stake at these prices) takes nearly all of it, and the second half is negative at both times. Coverage note: the pull's first close is 2026-10-18 00:00 UTC, not 2026-10-14 (the API returned nothing earlier for this series; one 2026-10-17 candle request answered 404), so four registered days are missing; that cannot turn t 0.25 into 2.0."
   verdict: inconclusive
-  regime: "not yet run"
+  regime: "2026-10-18 to 2026-12-13; positive first half, negative second"
   rerun: "python -m cryptobot.hourly_favourite_read pull --state state/hourly_fav && python -m cryptobot.hourly_favourite_read read --state state/hourly_fav"
   preregistered: true
-  trials_run: 0
+  trials_run: 1
 
 - id: weekly-reversal-kalshi-stocks
   title: "Weekly cross-sectional reversal among the single stocks Kalshi lists as perps: long last week's losers, short last week's winners"
