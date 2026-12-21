@@ -83,11 +83,32 @@ def coinbase(product, start, end):
     print("coinbase", product, len(have), flush=True)
 
 
+def withheld():
+    base = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/"
+    out = []
+    for path, flt, dcol, vcol in (("federal_tax_deposits", "tax_deposit_type:eq:Withheld Income and Employment Taxes", "record_date", "tax_deposit_today_amt"),
+                                  ("deposits_withdrawals_operating_cash", "transaction_catg:eq:Taxes - Withheld Individual/FICA", "record_date", "transaction_today_amt")):
+        page = 1
+        while True:
+            q = {"filter": flt, "fields": f"{dcol},{vcol},src_line_nbr", "page[size]": "10000", "page[number]": str(page), "sort": dcol}
+            d = json.loads(get(base + path + "?" + urllib.parse.urlencode(q, safe=":,[]"), 0.5))
+            out += [{"src": path, "date": r[dcol], "amt": r[vcol], "line": r["src_line_nbr"]} for r in d["data"]]
+            if page >= d["meta"]["total-pages"]:
+                break
+            page += 1
+    with gzip.open(os.path.join(OUT, "fiscal_withheld.jsonl.gz"), "wt") as f:
+        for r in out:
+            f.write(json.dumps(r) + "\n")
+    print("withheld", len(out), flush=True)
+
+
 if __name__ == "__main__":
     m = sys.argv[1]
     if m == "fiscal":
         fiscal()
     elif m == "finra":
         finra(sys.argv[2], sys.argv[3])
+    elif m == "withheld":
+        withheld()
     elif m == "coinbase":
         coinbase(sys.argv[2], sys.argv[3], sys.argv[4])

@@ -24,3 +24,9 @@ Three-part bar (PROGRAM.md): A meets its bar; B and C point the same way at |t| 
     A: 2008-2026, slope t <= -2 (strong withholding, strong payrolls, bonds fall). B: 2-year yield change (DGS2) on the
     release day, slope t >= 1 (the same mechanism in yields). C: IEF... not fresh; C = SPY return on the release day,
     slope t >= 1 (a strong labour market lifts stocks).
+
+Amendment before any score (2026-12-21): withheld taxes come from the DTS "federal_tax_deposits" table ("Withheld Income
+and Employment Taxes", 2005-10-03 to 2023-02-13) spliced to "deposits_withdrawals_operating_cash" ("Taxes - Withheld
+Individual/FICA", from 2023-02-14); one row per day is used (the first line on days with several). Payroll release days
+from the archive's macro-release-employment-situation file; DTB3 and DGS2 from the archive's FRED files. The archived ETF
+prices end 2026-09-30, so every window ends there. This time no result is printed until all five can be scored together.
