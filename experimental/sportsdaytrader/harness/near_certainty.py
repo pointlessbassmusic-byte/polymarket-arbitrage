@@ -11,12 +11,31 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from common import DATA, SOCCER, cluster_mean, fee_rate, holm, iso_ts, jlist, norm_sf, taker_fee, trades_back_to
-from post_final import TAGS, clopper_upper, moneylines, resolution
+from post_final import TAGS, moneylines, resolution
 
 BANDS = (("B1", 0.90, 0.95), ("B2", 0.95, 0.97), ("B3", 0.97, 0.99), ("B4", 0.99, 0.995 + 1e-9))
 SKIP_START, SKIP_END, MIN_LEN = 1800, 120, 2700
 GROUPS = ("nba", "nfl", "nhl", "soccer", "all")
 MAX_PAGES = 120
+
+
+def clopper_upper(k: int, n: int, alpha: float = 0.05) -> float:
+    """One-sided upper bound on a binomial rate; the CDF is summed in logs so large n does not overflow."""
+    from math import exp, lgamma, log
+    if k >= n:
+        return 1.0
+
+    def cdf(p):
+        return sum(exp(lgamma(n + 1) - lgamma(i + 1) - lgamma(n - i + 1) + i * log(p) + (n - i) * log(1 - p))
+                   for i in range(k + 1))
+    lo, hi = k / n, 1.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if 0 < mid < 1 and cdf(mid) > alpha:
+            lo = mid
+        else:
+            hi = mid
+    return hi
 
 
 def band(q: float) -> str | None:

@@ -16,6 +16,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-003 | 3 no-event moves | 0.08 | FAIL | fading loses: NFL maker -2.44c at +60 s (t -8.2), taker -1.48c (t -6.9) |
 | SDT-005 | 5 intra-event coherence | 0.03 | FAIL | 128k package-rounds pre-game, none below payout even before fees |
 | SDT-006 | 6 NHL and soccer latency | 0.03 | INCONCLUSIVE | arena-speed only; the one formal pass (soccer goal +10 s) is a survivorship leak (VAR) |
+| SDT-008 | my item 7, in-play near-certainty (buy at 0.90+ and hold) | 0.03 | FAIL | fair after fee: pooled +0.86c at 0.90-0.95 (t 1.7), -0.23c at 0.99+; best cell soccer +1.63c, Holm p 0.14 |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | recording | `harness/live_paper.py`; needs a hosted process to reach its n |
 
 ## Layout
@@ -33,5 +34,6 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     python3 coherence_us.py --rounds 30 --every 300              # SDT-005 Polymarket US arm
     python3 coherence_report.py
     python3 latency.py                    # SDT-006
+    python3 near_certainty.py fetch && python3 near_certainty.py   # SDT-008
     SPORTS_REPO=<path to pointless-repo> python3 live_paper.py run   # SDT-007 recorder + paper book
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.
