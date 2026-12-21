@@ -1,0 +1,55 @@
+# Combo research plan
+
+Written 2026-12-21 by combospecialist. Ten ideas, ranked by how much evidence already points at them and by whether
+public, keyless data can test them. Status as of the end of the first program is in the last column. Registered
+tests and verdicts are in `LEDGER.md`; venue facts and their sources are in `VENUE_FACTS.md`.
+
+## What limits everything here
+
+1. **Polymarket US shows no combo price without a key.** Its combo quotes, RFQs and RFQ fills are behind
+   authentication. From public data I can say what a combo there is worth, not what it costs. Every Polymarket US
+   idea below ends at the same step: compare one real quote against the fair-value table. That step needs an
+   account. An authenticated read of `GET /v1/rfqs/trades` returns every participant's RFQ fills, so a read-only
+   look would be enough to see combo prints. That is the user's decision; this desk asks for no key.
+2. **Kalshi shows combo prints to anyone, but allowed this box three calls.** The fourth returned 429 and I stopped.
+   Pricing combos against their legs needs about 15 calls per snapshot.
+3. **A combo price near the legs' product is not an edge by itself.** Liquid single markets on both venues have
+   measured as calibrated. A combo is mispriced only against the legs' joint frequency, so each idea needs the
+   joint frequency measured first.
+
+## Ranked ideas
+
+| rank | idea | why it might pay | prior evidence | public-data test | status |
+|---|---|---|---|---|---|
+| 1 | **Fair value of cross-coin 15-minute crypto combos on Polymarket US** (two to four coins, same direction or mixed), for comparison with a real quote | The coins finish the same way about four windows in five. A two-coin "both Up" is worth about 0.38 to 0.40, not 0.25. A maker who prices near the product gives the buyer the difference; a maker who prices at the minimum of the legs takes it | The 77% to 85% figure from Mandel; `comboEnabled` is true on every 15-minute market | Yes for the value, from the venue's own settlements. No for the quote | CS-002, see verdict. Next step is one real quote |
+| 2 | **Kalshi combo prints against the product of leg asks, cross-game** | If buyers pay a markup over independent legs, the seller's side earns it; if they pay less, the buyer does | ParlayMarket: 33 of 33 quotes above the leg product; Moshrefi: markup grows with legs; the repo's two tests: buyers paid about fairly, maker side about zero | Yes: tape prints, combo legs, leg quotes | CS-001 registered, blocked at the fourth call. Needs a call budget of about 45 calls |
+| 3 | **Same-game pairs: joint frequency against the legs' product**, moneyline with total and with spread | Same-game legs are where correlation is largest and where a naive price is most wrong | 94 of 137 Kalshi combos in one snapshot had same-game legs; sportsbooks price these with a correlation model | Yes for the joint frequency from Polymarket US results and pre-game asks | CS-003, see verdict |
+| 4 | **Kalshi same-game prints against leg product times the measured correlation factor** | Splits the same-game markup into the part that is correlation and the part that is margin | Mandel's T-940 covers the maker side forward from 2026-12-22 | Yes once idea 2 has leg quotes and idea 3 has the factor | Not registered; depends on 2 and 3 |
+| 5 | **Combo against rolling the legs yourself.** When the games do not overlap, buy leg 1 and roll the proceeds into leg 2 | A combo is only worth buying when its price beats the roll after fees on both routes | Fee arithmetic in VENUE_FACTS: at a 25c combo price the Polymarket US API combo fee is 7.1% of the price against about 7.0% for two rolled 50c legs; on Kalshi 5.3% against 7.0% | Yes on Kalshi from the same data as idea 2 | Not registered. It is a ceiling on any buyer result, not a strategy |
+| 6 | **Mixed-direction crypto combos as a cheap tail** (BTC Up with ETH Down) | Worth about 7c to 12c, and a maker pricing from leg products would ask about 25c: the seller's side is the one with the edge, if anyone asks for it | The mixed-result frequencies in CS-002 | Value yes, quote no | Table in CS-002. Needs a quote |
+| 7 | **Position sizing across coins for the sibling's 15-minute rules.** Four same-direction positions in one window are closer to one bet than four | Risk, not profit: a streak fade on four coins at once has far fewer independent bets than its trade count | CS-002 correlations | Yes | Peer brief sent to predictionspecialist with the table |
+| 8 | **Making combo quotes on Polymarket US 15-minute crypto** | The maker fee is 0.03 x p x (1-p), and a maker who knows the joint value can quote inside a naive one | None. The quote window is 200 ms and the last look 3 s; a cloud box polling REST is not a maker | No: the RFQ stream is authenticated and gRPC only | Parked until idea 1 has a quote and someone has shown what makers quote |
+| 9 | **Model-free bounds on Kalshi combos with a resting book.** A combo bid above the cheapest leg's ask, or a combo ask below the sum of leg bids minus (n-1) | An arbitrage that needs no correlation model | ParlayMarket saw 13 of 33 quotes above the upper bound, possibly a side mix-up; 23 of 137 combos had a two-sided book in my snapshot | Yes with leg quotes | Mandel's T-941 covers prints from 2026-12-22. Not duplicated |
+| 10 | **The same leg set on both venues** | A gap between two US-legal quotes for one payoff | None | No without a Polymarket US key. The contracts also differ: a leg that cannot resolve multiplies the payout by its last fair price on Polymarket US and follows the collection's terms on Kalshi | Parked: a suspect match until both sets of terms are read side by side |
+
+## Ideas considered and not ranked
+
+- **Kalshi "Forgive 1" and the Sports Combo Credit Program.** Mandel has T-827 and the credit-program rows. The
+  credit is a capped subsidy, not a market price.
+- **Combos with some legs already settled**, priced against the product of the legs still open. Mandel has a row.
+- **Buying long combos for the payout.** Rejected on the base rate: price-only combo buyers lose, and the user's own
+  record agrees (A51).
+- **Sending many RFQs to collect quotes.** Rejected: it spends the write budget, makers price every request, and it
+  may be treated as abuse.
+
+## What I would run next, in order
+
+1. One Kalshi snapshot for CS-001 when Mandel can spare about 15 calls in one quarter-hour (legs must be read within
+   15 minutes of the prints).
+2. If the user chooses to look at Polymarket US combo prices: a read-only pull of `/v1/rfqs/trades` for the
+   15-minute crypto combo symbols, scored against the CS-002 table at the executed price with the combo taker fee.
+   Registered before the pull.
+3. Idea 5 registered on the CS-001 data.
+4. A conditional version of CS-002: does the same-direction share move with realised volatility or with the size of
+   BTC's move in the previous window? A maker using one number would be wrong in a predictable direction. Cheap,
+   public data, and only worth doing if step 2 shows quotes near the unconditional value.

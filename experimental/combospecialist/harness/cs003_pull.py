@@ -72,9 +72,9 @@ def run(d0, d1, tag):
             mk = e.get("markets", [])
             row = {"slug": g["slug"], "league": g["slug"][:3], "start": g["startTime"], "score": g.get("score"), "n_markets": len(mk)}
             ts = int(st.timestamp())
-            ml = [m for m in mk if (m.get("sportsMarketType") or "").endswith("full_game_winner")]
-            sp = sorted([m for m in mk if (m.get("sportsMarketType") or "").endswith("full_game_spread") and m.get("line") is not None], key=lambda m: float(m["line"]))
-            to = sorted([m for m in mk if (m.get("sportsMarketType") or "").endswith("full_game_total") and m.get("line") is not None], key=lambda m: float(m["line"]))
+            ml = [m for m in mk if (m.get("sportsMarketType") or "").endswith("_team_full_game_winner")]
+            sp = sorted([m for m in mk if (m.get("sportsMarketType") or "").endswith("_team_full_game_spread") and m.get("line") is not None], key=lambda m: float(m["line"]))
+            to = sorted([m for m in mk if (m.get("sportsMarketType") or "").endswith("_team_full_game_total") and m.get("line") is not None], key=lambda m: float(m["line"]))
             row["n_spread"], row["n_total"] = len(sp), len(to)
             if ml:
                 row["ml"] = slim(ml[0]); row["ml_q"] = pregame(ml[0]["slug"], ts)
