@@ -20,6 +20,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+from typing import Optional
 
 MANDEL_ROOT = Path(__file__).resolve().parents[1]
 TRACKER = MANDEL_ROOT / "state" / "tracker"
@@ -143,7 +144,33 @@ def feedback(graded: list, conv: dict) -> dict:
             "backlog_options": len([b for b in conv["backlog"] if b["kind"] == "options-strategy"])}
 
 
-def build(today: date, tracker_dir: Path = TRACKER) -> dict:
+def forward_stat(journal: list[dict]) -> Optional[dict]:
+    """Interim forward effect of a share sleeve, for link weights only (never a verdict; the registered reads stand).
+
+    One observation per exit day: the mean return of that day's closed round trips the rules asked for (outage trips
+    excluded, as in the tracker). t_fw is the per-observation t of that mean; Guide takes d_fw = t_fw / sqrt(n)."""
+    from mandel.live import tracker as T
+    by_day: dict = {}
+    for t in T._fifo(journal)[0]:
+        day = T.fill_day(t["sell"])
+        if t["outage_reason"] or not day or not t["entry"]:
+            continue
+        by_day.setdefault(day, []).append(t["exit"] / t["entry"] - 1.0)
+    x = [sum(v) / len(v) for _, v in sorted(by_day.items())]
+    if len(x) < 2:
+        return None
+    m = sum(x) / len(x)
+    sd = (sum((v - m) ** 2 for v in x) / (len(x) - 1)) ** 0.5
+    if sd == 0:
+        return None
+    return {"t_fw": round(m / sd * len(x) ** 0.5, 3), "n_fw_obs": len(x), "mean_bp_fw": round(m * 1e4, 2)}
+
+
+FORWARD_JOURNALS = {"T-559": MANDEL_ROOT / "state" / "linode" / "paper_journal" / "journal.jsonl",
+                    "T-744": MANDEL_ROOT / "state" / "linode" / "live_journal" / "journal.jsonl"}
+
+
+def build(today: date, tracker_dir: Path = TRACKER, journals: Optional[dict] = None) -> dict:
     from mandel.live import conversions as cv
     rows = json.loads((tracker_dir / "strategies.json").read_text())
     ap = tracker_dir / "alerts.json"
@@ -155,6 +182,11 @@ def build(today: date, tracker_dir: Path = TRACKER) -> dict:
         ls = aw.get(g["id"]) or []
         g["links"] = [{"id": x["id"], "w": x["w"], "ready": x["ready"]} for x in ls]
         g["weight"] = round(max((x["w"] for x in ls), key=abs), 4) if ls else None
+    from mandel.live import tracker as T
+    for g in graded:
+        jp = (FORWARD_JOURNALS if journals is None else journals).get(g["id"])
+        if jp and Path(jp).exists():
+            g.update(forward_stat(T.split_wide(T._journal(Path(jp)))[0]) or {})
     fb = feedback(graded, conv)
     out = {"day": today.isoformat(), "graded": graded, "feedback": fb}
     (tracker_dir / "grades.json").write_text(json.dumps(graded, indent=1))

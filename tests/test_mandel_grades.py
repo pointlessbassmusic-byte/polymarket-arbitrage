@@ -31,3 +31,8 @@ def test_feedback_links_arms_to_results_and_lists_attention():
     fb = feedback(graded, conv)
     assert fb["lineage"][0]["weakest"] == "D" and [a["id"] for a in fb["attention"]] == ["T-8"]
     assert fb["backlog_underlying"] == ["T-2"] and fb["backlog_options"] == 1
+
+
+def test_forward_stat_is_none_without_two_days():
+    from mandel.live.grades import forward_stat
+    assert forward_stat([]) is None

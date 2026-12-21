@@ -617,7 +617,10 @@
     "ready": true
    }
   ],
-  "weight": 0.0687
+  "weight": 0.0687,
+  "t_fw": -0.128,
+  "n_fw_obs": 21,
+  "mean_bp_fw": -3.26
  },
  {
   "id": "S-fed-g10",
