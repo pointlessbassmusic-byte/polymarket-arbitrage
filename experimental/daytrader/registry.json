@@ -447,7 +447,7 @@
   "id": "DT-18a",
   "registered": "2026-12-21",
   "program": "PROGRAM-16.md",
-  "status": "registered",
+  "status": "not_supported",
   "claim": "US stocks: buying at the first open after an initial Schedule 13D filing date and selling at the close two sessions later has a positive mean net return above the market's.",
   "statistic": "OOS per-day mean net of 30 bp; NW t (5 lags)",
   "pass_bar": "OOS net>0, t>=2; in-sample net>0; OOS excess over filtered universe >0, t>=2; >0 at 50 bp; >=200 OOS events",

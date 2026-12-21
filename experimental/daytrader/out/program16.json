@@ -1,0 +1,182 @@
+{
+ "events_after_60d_rule": 4303,
+ "trades": 1771,
+ "oos_events": 847,
+ "oos": {
+  "n": 481,
+  "mean_bp": -46.01,
+  "t": -0.88,
+  "hit": 0.451,
+  "worst_bp": -9006.8,
+  "sd_bp": 1089.6
+ },
+ "oos_gross": {
+  "n": 481,
+  "mean_bp": -16.01,
+  "t": -0.31,
+  "hit": 0.472,
+  "worst_bp": -8976.8,
+  "sd_bp": 1089.6
+ },
+ "oos_50bp": {
+  "n": 481,
+  "mean_bp": -66.01,
+  "t": -1.26,
+  "hit": 0.432,
+  "worst_bp": -9026.8,
+  "sd_bp": 1089.6
+ },
+ "in_sample": {
+  "n": 497,
+  "mean_bp": -17.84,
+  "t": -0.41,
+  "hit": 0.445,
+  "worst_bp": -3474.3,
+  "sd_bp": 895.4
+ },
+ "in_sample_gross": {
+  "n": 497,
+  "mean_bp": 12.16,
+  "t": 0.28,
+  "hit": 0.461,
+  "worst_bp": -3444.3,
+  "sd_bp": 895.4
+ },
+ "oos_excess_over_universe": {
+  "n": 481,
+  "mean_bp": -16.83,
+  "t": -0.34,
+  "hit": 0.489,
+  "worst_bp": -8933.8,
+  "sd_bp": 1062.7
+ },
+ "oos_adv_20m_up": {
+  "n": 251,
+  "mean_bp": -160.08,
+  "t": -2.21,
+  "hit": 0.418,
+  "worst_bp": -9006.8,
+  "sd_bp": 1119.1
+ },
+ "dsr_n1113": 0.0,
+ "profile": {
+  "D-4 night": {
+   "n": 1764,
+   "mean_bp": 51.4,
+   "median_bp": 0.0,
+   "up": 0.485
+  },
+  "D-4 day": {
+   "n": 1764,
+   "mean_bp": -20.5,
+   "median_bp": 0.0,
+   "up": 0.498
+  },
+  "D-3 night": {
+   "n": 1766,
+   "mean_bp": 18.0,
+   "median_bp": 0.0,
+   "up": 0.484
+  },
+  "D-3 day": {
+   "n": 1766,
+   "mean_bp": -20.3,
+   "median_bp": -10.0,
+   "up": 0.469
+  },
+  "D-2 night": {
+   "n": 1766,
+   "mean_bp": 41.0,
+   "median_bp": 0.0,
+   "up": 0.489
+  },
+  "D-2 day": {
+   "n": 1766,
+   "mean_bp": 30.7,
+   "median_bp": -7.4,
+   "up": 0.474
+  },
+  "D-1 night": {
+   "n": 1767,
+   "mean_bp": 53.3,
+   "median_bp": 0.0,
+   "up": 0.486
+  },
+  "D-1 day": {
+   "n": 1767,
+   "mean_bp": 25.6,
+   "median_bp": -12.1,
+   "up": 0.465
+  },
+  "D+0 night": {
+   "n": 1767,
+   "mean_bp": 60.9,
+   "median_bp": 6.4,
+   "up": 0.513
+  },
+  "D+0 day": {
+   "n": 1767,
+   "mean_bp": 42.1,
+   "median_bp": 15.5,
+   "up": 0.527
+  },
+  "D+1 night": {
+   "n": 1767,
+   "mean_bp": 60.9,
+   "median_bp": 15.4,
+   "up": 0.547
+  },
+  "D+1 day": {
+   "n": 1767,
+   "mean_bp": -8.7,
+   "median_bp": -11.7,
+   "up": 0.462
+  },
+  "D+2 night": {
+   "n": 1767,
+   "mean_bp": 11.5,
+   "median_bp": 0.0,
+   "up": 0.473
+  },
+  "D+2 day": {
+   "n": 1767,
+   "mean_bp": 4.3,
+   "median_bp": -9.9,
+   "up": 0.479
+  },
+  "D+3 night": {
+   "n": 1767,
+   "mean_bp": 13.5,
+   "median_bp": 0.0,
+   "up": 0.495
+  },
+  "D+3 day": {
+   "n": 1767,
+   "mean_bp": -13.7,
+   "median_bp": -6.2,
+   "up": 0.478
+  },
+  "D+4 night": {
+   "n": 1767,
+   "mean_bp": -0.2,
+   "median_bp": 0.0,
+   "up": 0.482
+  },
+  "D+4 day": {
+   "n": 1767,
+   "mean_bp": -17.4,
+   "median_bp": -19.5,
+   "up": 0.454
+  }
+ },
+ "verdict": {
+  "verdict": "not_supported",
+  "checks": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ]
+ }
+}
