@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `ef92689c0e447121`). 889 theories. supported 64, not_supported 347, inconclusive 59, untested 98, blocked 298, parked 23.
+Rendered from `registry.json` (hash `c7d83a54108ddb54`). 889 theories. supported 64, not_supported 347, inconclusive 59, untested 97, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7344,7 +7344,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (98)
+## Untested (97)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8438,19 +8438,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: sample windows were chosen by a private trader's activity, not at random: reported as a limitation, and a pass must be re-checked on a random draw of tickers before anything else; the Up/Down paired-maker result (0 of 701) is a different construction and not re-tested here; no model of BTC enters the statistic
 - note: pre-registered 2026-12-21 before any trade was fetched: the money a taker loses on a calibrated market goes to fees and to the resting side; whether the resting side keeps it after adverse selection is the only version of 'do the opposite' that can work.
 
-### T-936 · slv-nav-night-silver-auction
-
-**Claim.** From 2018-01 to 2026-12, ln(SLV NAV_t / SLV official close_{t-1}) plus the sponsor-fee accrual, which measures silver from 16:00 ET to the 12:00 London LBMA Silver Price (07:00 ET; 08:00 ET in mismatch weeks), has a positive mean with NW t >= 2.0 and at least half of SLV's close-to-open mean on the same nights.
-
-- kind: market-structure · origin: web sweep 2026-12-21 (goldsession): SLV NAV night: silver to 07:00 ET, wholly inside the US-closed window, https://www.ishares.com/us/products/239855/ishares-silver-trust-slv, https://www.ice.com/publicdocs/LBMA_Gold_Price_and_LBMA_Silver_Price_Calculation_Methodology.pdf, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
-- statistic: m = mean[ln(NAV_t/close_{t-1}) + fee accrual]; ratio = m / mean ln(open_t/close_{t-1}) on the same nights; NW t (5 lags).
-- null: m <= 0, or ratio < 0.5.
-- procedure: Gate first, before any mean: regress ln(close_t/NAV_t) on the SI=F 60m return from the 07:00 ET bar open to the 16:00 bar open (08:00 in mismatch weeks), 2024-07 on. Require slope >= 0.8 and a higher correlation than the 06:00 and 09:00 alternatives; otherwise record the test as blocked. Then join the iShares NAV history to Yahoo SLV closes; drop UK bank holidays, silver no-auction days and NYSE half days; add back the fee at the rate in the fund documents; report halves and 2006-2017 separately.
-- data: iShares SLV Data Download (keyless; daily NAV 2006-04-21 on); Mandel daily-history-SLV; Yahoo 60m SI=F (keyless) for the gate. · min n: 2000
-- pass: Gate passed; m > 0 with NW t >= 2.0, ratio >= 0.5, positive in 2018-2022 and 2023-2026.
-- controls: Timing gate before any mean; stale-NAV days dropped; nested window, so the ratio is meaningful; Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
-- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-937 · asx-gold-session-miners-night-residual
 
 **Claim.** Conditional on miners-night-gold-silver-attribution-oos-beta finding a positive miners residual (outcome b), from 2018-01 to 2026-12 the open-to-close return of an equal-weight NST.AX+EVN.AX basket on the Sydney session inside each US night explains at least half of the mean GDX+GDXJ overnight residual.
@@ -8620,7 +8607,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: price_ranges confirmed per market; bandwidth fixed now; realized-spread row reported, not judged
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (298)
+## Blocked (299)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -12690,6 +12677,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: the quote spread is an upper bound on the cost of an auction order, which crosses at one price; the 09:31 quote is a minute after the opening cross, so (b) also moves the first minute into the overnight leg (T-920 measures that separately); locked and crossed quotes dropped; registered before any quote was fetched
 - blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21); about an hour of reads, then the capture/quotes branch
 - note: pre-registered 2026-12-21 before any quote was fetched: T-891 and T-918 are the strongest new overnight results (about 6 bp a night raw at an assumed 2 bp a side); whether a retail account can keep them depends on the real quoted spread of three mid-liquidity ETFs at the close and the open, which no keyless source records.
+
+### T-936 · slv-nav-night-silver-auction
+
+**Claim.** From 2018-01 to 2026-12, ln(SLV NAV_t / SLV official close_{t-1}) plus the sponsor-fee accrual, which measures silver from 16:00 ET to the 12:00 London LBMA Silver Price (07:00 ET; 08:00 ET in mismatch weeks), has a positive mean with NW t >= 2.0 and at least half of SLV's close-to-open mean on the same nights.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (goldsession): SLV NAV night: silver to 07:00 ET, wholly inside the US-closed window, https://www.ishares.com/us/products/239855/ishares-silver-trust-slv, https://www.ice.com/publicdocs/LBMA_Gold_Price_and_LBMA_Silver_Price_Calculation_Methodology.pdf, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
+- statistic: m = mean[ln(NAV_t/close_{t-1}) + fee accrual]; ratio = m / mean ln(open_t/close_{t-1}) on the same nights; NW t (5 lags).
+- null: m <= 0, or ratio < 0.5.
+- procedure: Gate first, before any mean: regress ln(close_t/NAV_t) on the SI=F 60m return from the 07:00 ET bar open to the 16:00 bar open (08:00 in mismatch weeks), 2024-07 on. Require slope >= 0.8 and a higher correlation than the 06:00 and 09:00 alternatives; otherwise record the test as blocked. Then join the iShares NAV history to Yahoo SLV closes; drop UK bank holidays, silver no-auction days and NYSE half days; add back the fee at the rate in the fund documents; report halves and 2006-2017 separately.
+- data: iShares SLV Data Download (keyless; daily NAV 2006-04-21 on); Mandel daily-history-SLV; Yahoo 60m SI=F (keyless) for the gate. · min n: 2000
+- pass: Gate passed; m > 0 with NW t >= 2.0, ratio >= 0.5, positive in 2018-2022 and 2023-2026.
+- controls: Timing gate before any mean; stale-NAV days dropped; nested window, so the ratio is meaningful; Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- blocked on: the iShares SLV data download (1467271812596.ajax?fileType=xls) serves the product page, not the file, to this client even after a plain page visit (2026-12-21); a refusing source is honoured, no header or cookie tricks. Needs another keyless SLV NAV source or the user downloading the file.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-939 · tokyo-open-gold-bar-dst-shift
 

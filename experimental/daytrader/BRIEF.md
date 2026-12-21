@@ -103,3 +103,21 @@ Sibling work to coordinate with, not duplicate:
      beatable; start from T-436 and the failures above.
   4. Stops/targets as a risk overlay on any rule that passes 1-3, pre-registered separately.
 - Be honest when the answer is "no edge after costs". A clean null that stops the user losing money is a result.
+
+## Mandate widened (the user, 2026-12-21)
+
+"have day trader also look at all individual stocks and coins that are tradeable on any of our potential markets, look
+for new completely unrelated trading strategies that could be profitable in live non-paper trading and test them until
+we find new strategies to implement"
+
+- Universe: every US stock and ETF Alpaca can trade, every coin on Alpaca crypto and Coinbase (US), and anything on
+  Kalshi or Polymarket US that is not a sports moneyline (Brier, Kelly and Shannon own those). US-legal venues only.
+- "Profitable in live trading" sets the bar, not a shortcut: costs must be the live ones at live size, and every
+  candidate still goes through the paper bar and the user's go before real money.
+- Thousands of names make data-mining the main risk. Test cross-sectional rules (sort the universe, trade a decile
+  or one fixed rule across all names) rather than picking per-name winners; count the whole universe in the
+  family; hold out a later period and a second universe before any verdict.
+- Survivorship: Yahoo and Alpaca list today's names only. Say so in every stock result, and prefer rules whose sign
+  survivors alone cannot produce (short-horizon, market-neutral, or rules survivorship would hurt).
+- Universe lists, keyless: Nasdaq Trader symbol directory (nasdaqlisted.txt, otherlisted.txt), Coinbase /products,
+  Alpaca /v2/assets through the paper box. For SEC EDGAR, send a generic client name only, never the user's details.

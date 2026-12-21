@@ -40251,9 +40251,9 @@
     "controls": "Timing gate before any mean; stale-NAV days dropped; nested window, so the ratio is meaningful; Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows."
    },
    "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "the iShares SLV data download (1467271812596.ajax?fileType=xls) serves the product page, not the file, to this client even after a plain page visit (2026-12-21); a refusing source is honoured, no header or cookie tricks. Needs another keyless SLV NAV source or the user downloading the file.",
    "results": [],
    "parent": "",
    "web_sweep": {
