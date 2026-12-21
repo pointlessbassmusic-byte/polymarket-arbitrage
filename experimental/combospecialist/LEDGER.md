@@ -102,3 +102,15 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 
 | date | id | verdict | numbers | commit |
 |---|---|---|---|---|
+| 2026-12-21 | CS-001 | BLOCKED by the source | Kalshi answered 429 on the fourth keyless call (calls at 62 s spacing: one trades page, two combo-object pages; the first leg-quote page was refused). No retry was made, as the desk rule requires. In hand: 171 combo prints on 137 combo markets and their leg lists; no leg quote, so R cannot be computed. The snapshot is described in VENUE_FACTS.md and judged for nothing. The registration stands unread and can be run when a call budget exists. | (this commit) |
+
+## Amendments (append only)
+
+- 2026-12-21, CS-002, written after the fit results were scored and before any hold-out window was read: Polymarket
+  US had no resolved DOGE 15-minute market in the fit dates (0 of 3,909 window starts), so only 6 of the 10
+  registered pairs exist. By the letter the bars "8 of 10" and "9 of 10" cannot be met and that is what the verdict
+  row will say. The bars are also read on the pairs that exist: (a) at least 5 of 6 inside 77% to 85%; (b) 6 of 6
+  within 2 points. The trial count stays at 10.
+- 2026-12-21, CS-003, pull detail fixed before any result was scored: games are listed through the venue's series
+  filter (`seriesId` 2 = nfl-2025, 4 = nba-2025) instead of the all-events listing, which was too slow. A game whose
+  scheduled start falls on a date is taken on that date in UTC.
