@@ -12,7 +12,30 @@ CH = os.path.join(fetch.DATA, "chain")
 _cache = {}
 
 
+ARCHIVE = os.path.join(fetch.HERE, "..", "..", "mandel", "archive", "data", "dolt-chain-SPY.jsonl.gz")
+_spy = None
+
+
+def spy_archive():
+    """Mandel's archived DoltHub SPY bundle (2019-02..2026-10-14), keyed by DoltHub's own date; a date with any row
+    flagged stale by Mandel's check is dropped (None)."""
+    global _spy
+    if _spy is None:
+        import gzip
+        _spy = {}
+        for l in gzip.open(ARCHIVE, "rt"):
+            v = json.loads(l)["value"]
+            d = v["snapshot_date"]
+            if v.get("stale"):
+                _spy[d] = None
+            elif _spy.get(d, []) is not None and v.get("bid") is not None and v.get("ask") is not None and v.get("delta") is not None:
+                _spy.setdefault(d, []).append([v["expiry"], float(v["strike"]), v["type"][0].upper(), float(v["bid"]), float(v["ask"]), float(v["delta"])])
+    return _spy
+
+
 def chain(sym, d):
+    if sym == "SPY" and d <= "2026-10-14":
+        return spy_archive().get(d) or None
     if d not in _cache:
         p = os.path.join(CH, d + ".json")
         _cache[d] = json.load(open(p)) if os.path.exists(p) else {}
