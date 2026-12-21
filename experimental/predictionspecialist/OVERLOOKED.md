@@ -122,10 +122,8 @@ needs a registration before its data is read. Ordered by what I would run first.
 
     No program on the 5-minute or 15-minute crypto windows. The score is size x discount^(ticks from best),
     sampled every second, each side normalised, split pro rata; a one-sided quote earns; payouts under $1 are
-    not paid. UNRESOLVED and decisive: whether the pool is per listed market (each hourly strike) or per day for
-    the whole recurring series (the docs call the period "daily, per event ... midnight to midnight ET"). At $40
-    per hourly strike this would dwarf the T-933 maker loss (-0.31c a contract); at $40 a day across 24 hours of
-    strikes it is cents. This is the one place found so far where the venue pays for what the desk can do slowly
-    (rest quotes away from the money), so it is the next thing to measure: who is on those books, what share a
-    100-lot would score, and what the pick-off costs. Needs its own registration and a book recorder; no orders.
-
+    not paid. RESOLVED 2026-12-21 (polymarket.us/rewards): the pool is "the total amount paid out for a time period, shared
+    across the program's markets, never summed per market", and the period is a day. So the whole BTC hourly
+    ladder pays $40 a day, the BTC 1h Up/Down $25, gold 15m $15. The ceiling for every short-horizon program
+    together is a few hundred dollars a day for all makers; a small quote's share is cents to dollars, against
+    pick-off on every fill. Registered as PS-008 (pool share as a range, minus fill losses on the same books).
