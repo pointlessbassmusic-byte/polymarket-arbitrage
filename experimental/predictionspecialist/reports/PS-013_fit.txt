@@ -1,0 +1,32 @@
+
+FIT fee 0.0695 (API)
+  P1_fade_t0      taker n  11316 clusters  3775 mean -1.63c se 0.67 t -2.43 | ask 0.5178 win 0.5174 | maker if every bid filled (upper bound) n  11316 clusters  3775 mean +3.29c se 0.67 t +4.92
+  P1_fade_t60     taker n  11331 clusters  3780 mean -1.67c se 0.64 t -2.60 | ask 0.5191 win 0.5173 | maker if every bid filled (upper bound) n  11331 clusters  3780 mean +3.17c se 0.64 t +4.92
+  P3_fade_t0      taker n  13600 clusters  3403 mean -1.59c se 0.69 t -2.31 | ask 0.5141 win 0.5141 | maker if every bid filled (upper bound) n  13600 clusters  3403 mean +2.76c se 0.69 t +3.99
+  P3_fade_t60     taker n  13617 clusters  3407 mean -1.62c se 0.66 t -2.45 | ask 0.5153 win 0.5141 | maker if every bid filled (upper bound) n  13617 clusters  3407 mean +2.64c se 0.66 t +3.98
+  P7_fade_t0      taker n  15096 clusters  3778 mean -1.64c se 0.57 t -2.86 | ask 0.5155 win 0.5151 | maker if every bid filled (upper bound) n  15096 clusters  3778 mean +2.72c se 0.57 t +4.74
+  P7_fade_t60     taker n  15117 clusters  3783 mean -1.59c se 0.55 t -2.90 | ask 0.5160 win 0.5151 | maker if every bid filled (upper bound) n  15117 clusters  3783 mean +2.68c se 0.55 t +4.88
+  P7b_fade_t0     taker n   5056 clusters  2054 mean -0.88c se 1.02 t -0.86 | ask 0.5146 win 0.5218 | maker if every bid filled (upper bound) n   5056 clusters  2054 mean +3.47c se 1.02 t +3.39
+  P7b_fade_t60    taker n   5058 clusters  2056 mean -1.05c se 0.98 t -1.07 | ask 0.5170 win 0.5216 | maker if every bid filled (upper bound) n   5058 clusters  2056 mean +3.25c se 0.98 t +3.31
+
+FIT fee 0.0209 (API with the 70% rebate, ends 2026-12-31)
+  P1_fade_t0      taker n  11316 clusters  3775 mean -0.51c se 0.67 t -0.77 | ask 0.5178 win 0.5174 | maker if every bid filled (upper bound) n  11316 clusters  3775 mean +3.29c se 0.67 t +4.92
+  P1_fade_t60     taker n  11331 clusters  3780 mean -0.62c se 0.64 t -0.97 | ask 0.5191 win 0.5173 | maker if every bid filled (upper bound) n  11331 clusters  3780 mean +3.17c se 0.64 t +4.92
+  P3_fade_t0      taker n  13600 clusters  3403 mean -0.47c se 0.69 t -0.69 | ask 0.5141 win 0.5141 | maker if every bid filled (upper bound) n  13600 clusters  3403 mean +2.76c se 0.69 t +3.99
+  P3_fade_t60     taker n  13617 clusters  3407 mean -0.57c se 0.66 t -0.86 | ask 0.5153 win 0.5141 | maker if every bid filled (upper bound) n  13617 clusters  3407 mean +2.64c se 0.66 t +3.98
+  P7_fade_t0      taker n  15096 clusters  3778 mean -0.52c se 0.57 t -0.91 | ask 0.5155 win 0.5151 | maker if every bid filled (upper bound) n  15096 clusters  3778 mean +2.72c se 0.57 t +4.74
+  P7_fade_t60     taker n  15117 clusters  3783 mean -0.54c se 0.55 t -0.98 | ask 0.5160 win 0.5151 | maker if every bid filled (upper bound) n  15117 clusters  3783 mean +2.68c se 0.55 t +4.88
+  P7b_fade_t0     taker n   5056 clusters  2054 mean +0.24c se 1.02 t +0.23 | ask 0.5146 win 0.5218 | maker if every bid filled (upper bound) n   5056 clusters  2054 mean +3.47c se 1.02 t +3.39
+  P7b_fade_t60    taker n   5058 clusters  2056 mean +0.01c se 0.98 t +0.01 | ask 0.5170 win 0.5216 | maker if every bid filled (upper bound) n   5058 clusters  2056 mean +3.25c se 0.98 t +3.31
+
+FIT fee 0.11 (app tier 1)
+  P1_fade_t0      taker n  11316 clusters  3775 mean -2.55c se 0.67 t -3.82 | ask 0.5178 win 0.5174 | maker if every bid filled (upper bound) n  11316 clusters  3775 mean +3.29c se 0.67 t +4.92
+  P1_fade_t60     taker n  11331 clusters  3780 mean -2.54c se 0.64 t -3.96 | ask 0.5191 win 0.5173 | maker if every bid filled (upper bound) n  11331 clusters  3780 mean +3.17c se 0.64 t +4.92
+  P3_fade_t0      taker n  13600 clusters  3403 mean -2.52c se 0.69 t -3.65 | ask 0.5141 win 0.5141 | maker if every bid filled (upper bound) n  13600 clusters  3403 mean +2.76c se 0.69 t +3.99
+  P3_fade_t60     taker n  13617 clusters  3407 mean -2.50c se 0.66 t -3.77 | ask 0.5153 win 0.5141 | maker if every bid filled (upper bound) n  13617 clusters  3407 mean +2.64c se 0.66 t +3.98
+  P7_fade_t0      taker n  15096 clusters  3778 mean -2.57c se 0.57 t -4.48 | ask 0.5155 win 0.5151 | maker if every bid filled (upper bound) n  15096 clusters  3778 mean +2.72c se 0.57 t +4.74
+  P7_fade_t60     taker n  15117 clusters  3783 mean -2.47c se 0.55 t -4.49 | ask 0.5160 win 0.5151 | maker if every bid filled (upper bound) n  15117 clusters  3783 mean +2.68c se 0.55 t +4.88
+  P7b_fade_t0     taker n   5056 clusters  2054 mean -1.81c se 1.02 t -1.77 | ask 0.5146 win 0.5218 | maker if every bid filled (upper bound) n   5056 clusters  2054 mean +3.47c se 1.02 t +3.39
+  P7b_fade_t60    taker n   5058 clusters  2056 mean -1.93c se 0.98 t -1.97 | ask 0.5170 win 0.5216 | maker if every bid filled (upper bound) n   5058 clusters  2056 mean +3.25c se 0.98 t +3.31
+
+selected at fee 0.0695: []
