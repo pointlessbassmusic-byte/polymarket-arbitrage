@@ -1,0 +1,42 @@
+pooled 2026-10-16 to 2026-12-20: 6297 windows with all four coins resolved
+
+| legs | frequency (fair value) | product of leg frequencies | highest price a taker can pay and break even (API fee, no rebate) |
+|---|---|---|---|
+| btc Up + eth Up | 0.407 | 0.235 | 0.387 |
+| btc Down + eth Down | 0.438 | 0.266 | 0.418 |
+| btc Up + eth Down | 0.074 | 0.246 | 0.067 |
+| btc Down + eth Up | 0.081 | 0.253 | 0.073 |
+| btc Up + sol Up | 0.384 | 0.234 | 0.364 |
+| btc Down + sol Down | 0.417 | 0.267 | 0.397 |
+| btc Up + sol Down | 0.097 | 0.247 | 0.088 |
+| btc Down + sol Up | 0.102 | 0.252 | 0.093 |
+| btc Up + xrp Up | 0.369 | 0.233 | 0.350 |
+| btc Down + xrp Down | 0.403 | 0.267 | 0.383 |
+| btc Up + xrp Down | 0.112 | 0.248 | 0.101 |
+| btc Down + xrp Up | 0.116 | 0.252 | 0.105 |
+| eth Up + sol Up | 0.393 | 0.237 | 0.374 |
+| eth Down + sol Down | 0.419 | 0.263 | 0.400 |
+| eth Up + sol Down | 0.094 | 0.251 | 0.085 |
+| eth Down + sol Up | 0.093 | 0.249 | 0.084 |
+| eth Up + xrp Up | 0.379 | 0.237 | 0.359 |
+| eth Down + xrp Down | 0.406 | 0.264 | 0.386 |
+| eth Up + xrp Down | 0.109 | 0.251 | 0.099 |
+| eth Down + xrp Up | 0.107 | 0.248 | 0.097 |
+| sol Up + xrp Up | 0.383 | 0.236 | 0.363 |
+| sol Down + xrp Down | 0.412 | 0.265 | 0.392 |
+| sol Up + xrp Down | 0.103 | 0.250 | 0.094 |
+| sol Down + xrp Up | 0.102 | 0.249 | 0.093 |
+| btc + eth + sol all Up | 0.351 | 0.114 | 0.332 |
+| btc + eth + sol all Down | 0.378 | 0.137 | 0.358 |
+| btc + eth + xrp all Up | 0.335 | 0.114 | 0.316 |
+| btc + eth + xrp all Down | 0.365 | 0.137 | 0.346 |
+| btc + sol + xrp all Up | 0.326 | 0.113 | 0.307 |
+| btc + sol + xrp all Down | 0.358 | 0.137 | 0.338 |
+| eth + sol + xrp all Up | 0.334 | 0.115 | 0.315 |
+| eth + sol + xrp all Down | 0.362 | 0.136 | 0.342 |
+| btc + eth + sol + xrp all Up | 0.305 | 0.055 | 0.286 |
+| btc + eth + sol + xrp all Down | 0.334 | 0.070 | 0.315 |
+
+sign correlation per pair (2 x same-share - 1): btc-eth 0.69, btc-sol 0.60, btc-xrp 0.55, eth-sol 0.63, eth-xrp 0.57, sol-xrp 0.59
+mean 0.60; effective number of independent bets when the same side is held on k coins in one window: k=2: 1.25, k=3: 1.36, k=4: 1.42
+number of coins Up out of four: 0: 0.334, 1: 0.128, 2: 0.108, 3: 0.125, 4: 0.305

@@ -100,10 +100,14 @@ if __name__ == "__main__":
     if tag == "holdout":
         fit = json.load(open(os.path.join(D, "table_fit.json")))
         print("\n## Registered checks on the hold-out\n\n| pair | same (hold-out) | in 77-85%? | both Up fit | both Up hold-out | diff | within 2 pts? |\n|---|---|---|---|---|---|---|")
-        a_ok = b_ok = 0
+        a_ok = b_ok = a_six = a_new = 0
         for k, v in res.items():
             if "same" not in v: continue
-            ina = 0.77 <= v["same"] <= 0.85; d = v["uu"] - fit[k]["uu"]; inb = abs(d) <= 0.02
-            a_ok += ina; b_ok += inb
+            ina = 0.77 <= v["same"] <= 0.85; a_ok += ina
+            if k not in fit:
+                a_new += ina
+                print(f"| {k} | {v['same']:.4f} | {'yes' if ina else 'no'} | no fit data | {v['uu']:.4f} | n/a | not judged |"); continue
+            d = v["uu"] - fit[k]["uu"]; inb = abs(d) <= 0.02; b_ok += inb; a_six += ina
             print(f"| {k} | {v['same']:.4f} | {'yes' if ina else 'no'} | {fit[k]['uu']:.4f} | {v['uu']:.4f} | {d:+.4f} | {'yes' if inb else 'no'} |")
-        print(f"\n(a) pairs inside 77-85%: {a_ok} of 10 (bar 8). (b) pairs within 2 points: {b_ok} of 10 (bar 9).")
+        print(f"\n(a) pairs inside 77-85%: {a_ok} of 10 (bar 8); of the six pairs with fit data {a_six} of 6 (amended bar 5); DOGE pairs {a_new} of 4.")
+        print(f"(b) pairs within 2 points: {b_ok} of 10 (bar 9); the four DOGE pairs have no fit data, so {b_ok} of 6 (amended bar 6).")
