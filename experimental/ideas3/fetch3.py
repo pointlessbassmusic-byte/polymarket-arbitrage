@@ -102,6 +102,40 @@ def withheld():
     print("withheld", len(out), flush=True)
 
 
+def alpaca_get(url, tries=3):
+    """Our own account's rate limit (HTTP 429): wait out the window, then go on; three in a row stops the run."""
+    for k in range(tries):
+        time.sleep(1.2)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and k < tries - 1:
+                wait = int(e.headers.get("Retry-After") or 0) or 65
+                print("rate limit, waiting", wait, "s", flush=True); time.sleep(wait); continue
+            print("stopping:", e.code, url[:80], flush=True); sys.exit(2)
+
+
+def alpaca(symbols, start, end, name):
+    """Daily bars from Alpaca market data (paper keys injected by the proxy for data.alpaca.markets; read-only)."""
+    path = os.path.join(OUT, f"alpaca_{name}.jsonl.gz"); n = 0
+    with gzip.open(path, "wt") as f:
+        for i in range(0, len(symbols), 50):
+            chunk = symbols[i:i + 50]; tok = None
+            while True:
+                q = {"symbols": ",".join(chunk), "timeframe": "1Day", "start": start, "end": end, "adjustment": "all", "feed": "sip", "limit": 10000}
+                if tok:
+                    q["page_token"] = tok
+                d = json.loads(alpaca_get("https://data.alpaca.markets/v2/stocks/bars?" + urllib.parse.urlencode(q)))
+                for sym, bars in (d.get("bars") or {}).items():
+                    for b in bars:
+                        f.write(json.dumps({"s": sym, "d": b["t"][:10], "o": b["o"], "c": b["c"]}) + "\n"); n += 1
+                tok = d.get("next_page_token")
+                if not tok:
+                    break
+            print("alpaca", i + len(chunk), "symbols", n, "bars", flush=True)
+
+
 if __name__ == "__main__":
     m = sys.argv[1]
     if m == "fiscal":
@@ -110,5 +144,7 @@ if __name__ == "__main__":
         finra(sys.argv[2], sys.argv[3])
     elif m == "withheld":
         withheld()
+    elif m == "alpaca":
+        alpaca(sys.argv[2].split(","), sys.argv[3], sys.argv[4], sys.argv[5])
     elif m == "coinbase":
         coinbase(sys.argv[2], sys.argv[3], sys.argv[4])
