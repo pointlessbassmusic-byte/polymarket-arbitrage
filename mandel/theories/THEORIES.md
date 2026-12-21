@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `c1b6bd0ba37054ee`). 866 theories. supported 63, not_supported 342, inconclusive 58, untested 88, blocked 292, parked 23.
+Rendered from `registry.json` (hash `d7fd3ca958d39752`). 867 theories. supported 63, not_supported 342, inconclusive 58, untested 89, blocked 292, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7238,7 +7238,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (88)
+## Untested (89)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8383,6 +8383,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: >= 200 episodes, share >= 0.10, and mean net per printed contract > 0 with t >= 2.0 clustered by date.
 - controls: Availability buffer fixed; local standard time; disagreements counted as losses; prints only.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-933 · kalshi-btc-short-markets-maker-markout
+
+**Claim.** On Kalshi's hourly BTC ladders (KXBTCD) and 15-minute BTC markets (KXBTC15M), the resting side of public trades earns a positive markout after its fee: over every public trade in the sampled windows, maker markout = (trade price on the maker's side) - (the maker's side mid 5 minutes later), less a maker fee of 0.0175 x p x (1-p) per contract, has a positive mean with t >= 1.65 clustered by ticker.
+
+- kind: market-structure · origin: T-920, private trade record shared by the user 2026-12-21 (not in the repo)
+- statistic: mean maker markout in cents per contract at +5 minutes after fee, count-weighted, SE clustered by ticker; reported: +1 and +15 minutes, by price bucket, by minutes to expiry, by taker trade size, and split by whether BTC spot moved >= 5 bp in the taker's direction over the prior 5 minutes (Coinbase 1-minute closes keyed by close time)
+- null: mean <= 0 or t < 1.65
+- procedure: public Kalshi trades (taker_side, yes_price) and one-minute candles (yes bid/ask close) for the 596 BTC tickers in the sampled windows (10 minutes before the first to 60 minutes after the last sampled position); mid at trade + h = mid of the first candle closing at or after trade + h, within 3 minutes, else dropped; maker side = the side opposite taker_side
+- data: Kalshi public API (markets/trades, historical/trades, candlesticks), Coinbase public candles; no keys · min n: 2000
+- pass: mean > 0 with t >= 1.65 at +5 minutes. A pass is an UPPER BOUND (it assumes the resting order is at the front of the queue and ignores the trades a maker would not get); it moves the idea to a live recorder of the book and queue, never straight to money. A fail parks the maker idea on these markets
+- controls: sample windows were chosen by a private trader's activity, not at random: reported as a limitation, and a pass must be re-checked on a random draw of tickers before anything else; the Up/Down paired-maker result (0 of 701) is a different construction and not re-tested here; no model of BTC enters the statistic
+- note: pre-registered 2026-12-21 before any trade was fetched: the money a taker loses on a calibrated market goes to fees and to the resting side; whether the resting side keeps it after adverse selection is the only version of 'do the opposite' that can work.
 
 ## Blocked (292)
 

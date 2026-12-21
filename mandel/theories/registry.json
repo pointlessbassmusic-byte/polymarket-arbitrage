@@ -40081,6 +40081,30 @@
    "blocked_on": "the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21); about an hour of reads, then the capture/quotes branch",
    "results": [],
    "notes": "pre-registered 2026-12-21 before any quote was fetched: T-891 and T-918 are the strongest new overnight results (about 6 bp a night raw at an assumed 2 bp a side); whether a retail account can keep them depends on the real quoted spread of three mid-liquidity ETFs at the close and the open, which no keyless source records."
+  },
+  {
+   "id": "T-933",
+   "slug": "kalshi-btc-short-markets-maker-markout",
+   "kind": "market-structure",
+   "claim": "On Kalshi's hourly BTC ladders (KXBTCD) and 15-minute BTC markets (KXBTC15M), the resting side of public trades earns a positive markout after its fee: over every public trade in the sampled windows, maker markout = (trade price on the maker's side) - (the maker's side mid 5 minutes later), less a maker fee of 0.0175 x p x (1-p) per contract, has a positive mean with t >= 1.65 clustered by ticker.",
+   "origin": [
+    "T-920",
+    "private trade record shared by the user 2026-12-21 (not in the repo)"
+   ],
+   "trial": {
+    "statistic": "mean maker markout in cents per contract at +5 minutes after fee, count-weighted, SE clustered by ticker; reported: +1 and +15 minutes, by price bucket, by minutes to expiry, by taker trade size, and split by whether BTC spot moved >= 5 bp in the taker's direction over the prior 5 minutes (Coinbase 1-minute closes keyed by close time)",
+    "null": "mean <= 0 or t < 1.65",
+    "procedure": "public Kalshi trades (taker_side, yes_price) and one-minute candles (yes bid/ask close) for the 596 BTC tickers in the sampled windows (10 minutes before the first to 60 minutes after the last sampled position); mid at trade + h = mid of the first candle closing at or after trade + h, within 3 minutes, else dropped; maker side = the side opposite taker_side",
+    "data": "Kalshi public API (markets/trades, historical/trades, candlesticks), Coinbase public candles; no keys",
+    "min_n": 2000,
+    "pass": "mean > 0 with t >= 1.65 at +5 minutes. A pass is an UPPER BOUND (it assumes the resting order is at the front of the queue and ignores the trades a maker would not get); it moves the idea to a live recorder of the book and queue, never straight to money. A fail parks the maker idea on these markets",
+    "controls": "sample windows were chosen by a private trader's activity, not at random: reported as a limitation, and a pass must be re-checked on a random draw of tickers before anything else; the Up/Down paired-maker result (0 of 701) is a different construction and not re-tested here; no model of BTC enters the statistic"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "results": [],
+   "notes": "pre-registered 2026-12-21 before any trade was fetched: the money a taker loses on a calibrated market goes to fees and to the resting side; whether the resting side keeps it after adverse selection is the only version of 'do the opposite' that can work."
   }
  ]
 }
