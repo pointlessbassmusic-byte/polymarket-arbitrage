@@ -13,7 +13,7 @@ def _index_names() -> set[str]:
 
 
 def test_every_batch_harness_is_wired_with_declared_bundles():
-    assert len(run.BATCH_HARNESSES) == 347
+    assert len(run.BATCH_HARNESSES) == 350
     for m in run.BATCH_MODULES:
         for h, fn in m.HARNESSES.items():
             assert run.HARNESSES[h] is fn, h
@@ -24,7 +24,7 @@ def test_every_batch_harness_is_wired_with_declared_bundles():
 
 # Declared but not yet fetched: the harness only probes for it, so run_all records "missing data bundles" (inconclusive) until the
 # named fetch stores it. Remove an entry once its bundle is archived.
-AWAITING_FETCH: set[str] = set()
+AWAITING_FETCH: set[str] = {"kalshi-rain-daily-decision"}   # mandel.data.kalshi_rain (T-929), fetch running 2026-12-21
 
 
 def test_batch_bundles_are_archived_names():

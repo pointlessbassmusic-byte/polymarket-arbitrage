@@ -39037,11 +39037,16 @@
     "pass": "Pooled difference <= -5 bp with one-sided p < 0.10, and the same sign in the 1990-2002 synthetic subsample.",
     "controls": "Does not alter T-859's forward test. MDE (about 11 bp) reported. Holm with the lane family."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_quarter_end_bond_by_gap"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-faea08ec",
+    "X-0e198e91"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "rebalanceflow",
@@ -39135,11 +39140,15 @@
     "pass": "Difference >= 5 bp with one-sided p < 0.05.",
     "controls": "Placebo subtraction built in. MDE about 12 bp stated. Holm with the lane family."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_friday_month_end_bond"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-449d1cad"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "rebalanceflow",
@@ -39954,7 +39963,9 @@
     "pass": "NO-side net > 0 with t >= 2.0 clustered by date over >= 800 contracts from >= 100 dates.",
     "controls": "Date clustering; one band fixed in advance (0.30-0.70 descriptive only); no NBM filter in this run."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_rain_low_pop_no"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",

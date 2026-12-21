@@ -793,3 +793,155 @@ def b16_rain_low_pop_no(archive):
 
 HARNESSES.update({"b16_rain_low_pop_no": b16_rain_low_pop_no})
 THEORY_MAP.update({"T-929": "b16_rain_low_pop_no"})
+
+
+# ---------------------------------------------------------------- T-912, T-910 (sweep 2026-12-19 rebalanceflow lane)
+BUNDLES_912 = ("daily-history-IEF", "daily-history-TIP")
+
+
+def _weekday(d: str) -> int:
+    return dt.date.fromisoformat(d).weekday()
+
+
+def b16_friday_month_end_bond(archive):
+    """T-912: the bond last-session excess is larger on Friday month-ends, net of the ordinary Friday effect."""
+    miss = _need(archive, BUNDLES_912)
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    lo, hi = "2003-01-01", "2026-11-30"
+    rets = {s: {d: v for d, v in _rets(_adj(archive, s)).items() if lo <= d <= hi} for s in ("IEF", "TIP")}
+    ex = {s: month_excess(r, lo, hi) for s, r in rets.items()}
+    last = {}
+    for r in rets.values():
+        for d in r:
+            if d > last.get(d[:7], ""):
+                last[d[:7]] = d
+    months = sorted(m for m in set(ex["IEF"]) | set(ex["TIP"]) if m in last)
+    pooled = np.array([np.mean([ex[s][m] for s in ex if m in ex[s]]) for m in months])
+    fri = np.array([_weekday(last[m]) == 4 for m in months])
+    diff1 = float(pooled[fri].mean() - pooled[~fri].mean())
+    me_weeks = {dt.date.fromisoformat(d).isocalendar()[:2] for d in last.values()}
+    days = sorted(set(rets["IEF"]) | set(rets["TIP"]))
+    daily = {d: float(np.mean([rets[s][d] for s in rets if d in rets[s]])) for d in days}
+    calm = [d for d in days if dt.date.fromisoformat(d).isocalendar()[:2] not in me_weeks]
+    fr = np.array([daily[d] for d in calm if _weekday(d) == 4])
+    ot = np.array([daily[d] for d in calm if _weekday(d) != 4])
+    placebo = float(fr.mean() - ot.mean())
+    stat = diff1 - placebo
+    a, b = pooled[fri], pooled[~fri]
+    welch_t = float(diff1 / math.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b)))
+    rng = np.random.default_rng(0)
+    perm = np.empty(10000)
+    for k in range(10000):
+        f = rng.permutation(fri)
+        perm[k] = pooled[f].mean() - pooled[~f].mean()
+    p = float((np.sum(perm >= diff1) + 1) / (len(perm) + 1))
+    halves = {}
+    for name, l2, h2 in (("2003-2014", "2003-01", "2014-12"), ("2015-2026", "2015-01", "2026-11")):
+        m = np.array([l2 <= x <= h2 for x in months])
+        halves[name] = float((pooled[m & fri].mean() - pooled[m & ~fri].mean() - placebo) * 1e4)
+    n = len(months)
+    ok = stat * 1e4 >= 5 and p < 0.05
+    verdict = "inconclusive" if n < 270 else ("supported" if ok else "not_supported")
+    reason = (f"pooled IEF+TIP {lo[:7]}..{hi[:7]}, {n} month-ends ({int(fri.sum())} Fridays): Friday minus other last-session "
+              f"excess {diff1 * 1e4:+.2f} bp, ordinary Friday effect on non-month-end weeks {placebo * 1e4:+.2f} bp, "
+              f"net {stat * 1e4:+.2f} bp (bar >= 5); permutation p {p:.3f} (Welch t {welch_t:.2f}); halves net "
+              f"{halves['2003-2014']:+.2f} / {halves['2015-2026']:+.2f} bp")
+    return _out({"n": n, "n_friday": int(fri.sum()), "diff_month_end_bp": diff1 * 1e4, "placebo_bp": placebo * 1e4,
+                 "stat_bp": stat * 1e4, "p_perm": p, "welch_t": welch_t, "halves_net_bp": halves}, n, verdict, reason)
+
+
+BUNDLES_910 = ("daily-history-TIP", "daily-history-SPY", "daily-history-TLT", "daily-history--GSPC", "fred-DGS10")
+
+
+def _fred(archive, name):
+    rows = sorted((r["value"]["day"], float(r["value"]["value"])) for r in archive.load(name)
+                   if isinstance(r.get("value"), dict) and r["value"].get("value") is not None)
+    return [d for d, _ in rows], np.array([v for _, v in rows])
+
+
+def b16_quarter_end_bond_by_gap(archive):
+    """T-910: the quarter-end last-session bond return is lower after bonds beat equities quarter-to-date at T-3."""
+    from mandel.experiments.batch11_xasset import synth_returns
+    miss = _need(archive, BUNDLES_910)
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    d10, y10 = _fred(archive, "fred-DGS10")
+    sd, sr = synth_returns(d10, y10, "1990-01-01", "2026-11-30")
+    synth = dict(zip(sd, (math.log1p(x) for x in sr)))
+    synth_days = sorted(synth)
+    tip = {d: v for d, v in _rets(_adj(archive, "TIP")).items() if d >= "2003-12-01"}
+    spy, tlt = _adj(archive, "SPY"), _adj(archive, "TLT")
+    gspc = {d: v[1] for d, v in _ohlc(archive, "-GSPC").items()}
+    lqd = _rets(_adj(archive, "LQD")) if not _need(archive, ["daily-history-LQD"]) else {}
+
+    def stock(d):
+        return spy.get(d) if d >= "1993-02-01" else gspc.get(d)
+    eq_days = sorted(d for d in set(gspc) | set(spy) if "1989-12-01" <= d <= "2026-11-30")
+    by_q = {}
+    for d in eq_days:
+        by_q.setdefault((d[:4], (int(d[5:7]) - 1) // 3), []).append(d)
+    qs = sorted(by_q)
+    synth_cum = np.cumsum([synth[d] for d in synth_days])
+    cum = dict(zip(synth_days, synth_cum))
+
+    def synth_level(d):                                    # cumulative log return to the last FRED day <= d
+        i = np.searchsorted(synth_days, d, side="right") - 1
+        return cum[synth_days[i]] if i >= 0 else None
+    rows = []
+    for k in range(1, len(qs)):
+        q, prev = by_q[qs[k]], by_q[qs[k - 1]]
+        if len(q) < 10 or k == len(qs) - 1:               # the last quarter in the data is unfinished (2026-Q4 ends after 11-30)
+            continue
+        base, t3, lastd = prev[-1], q[-4], q[-1]
+        if not (stock(base) and stock(t3)):
+            continue
+        s_qtd = math.log(stock(t3) / stock(base))
+        if t3 >= "2002-08-01" and tlt.get(base) and tlt.get(t3):
+            b_qtd = math.log(tlt[t3] / tlt[base])
+        else:
+            lb, lt = synth_level(base), synth_level(t3)
+            if lb is None or lt is None:
+                continue
+            b_qtd = lt - lb
+        month = lastd[:7]
+        s_last = max((d for d in synth_days if d[:7] == month), default=None)
+        legs = {}
+        if s_last:
+            legs["synth10"] = synth[s_last]
+        if lastd in tip:
+            legs["TIP"] = tip[lastd]
+        if not legs:
+            continue
+        rows.append({"q": f"{qs[k][0]}Q{qs[k][1] + 1}", "bond_over_stock": b_qtd > s_qtd, "pooled": float(np.mean(list(legs.values()))),
+                     **legs, "LQD": lqd.get(lastd)})
+    x = np.array([r["pooled"] for r in rows])
+    g = np.array([r["bond_over_stock"] for r in rows])
+    diff = float(x[g].mean() - x[~g].mean())
+    welch_t = float(diff / math.sqrt(x[g].var(ddof=1) / g.sum() + x[~g].var(ddof=1) / (~g).sum()))
+    rng = np.random.default_rng(0)
+    perm = np.empty(10000)
+    for k in range(10000):
+        f = rng.permutation(g)
+        perm[k] = x[f].mean() - x[~f].mean()
+    p = float((np.sum(perm <= diff) + 1) / (len(perm) + 1))
+    early = np.array([r["q"] < "2003" for r in rows])
+    d_early = float(x[early & g].mean() - x[early & ~g].mean())
+    per = {}
+    for leg in ("synth10", "TIP", "LQD"):
+        v = [(r[leg], r["bond_over_stock"]) for r in rows if r.get(leg) is not None]
+        a = np.array([u for u, f in v if f]); b = np.array([u for u, f in v if not f])
+        per[leg] = {"diff_bp": float((a.mean() - b.mean()) * 1e4) if len(a) and len(b) else None, "n": len(v)}
+    n = len(rows)
+    ok = diff * 1e4 <= -5 and p < 0.10 and d_early < 0
+    verdict = "inconclusive" if n < 90 else ("supported" if ok else "not_supported")
+    reason = (f"{n} quarter-ends {rows[0]['q']}..{rows[-1]['q']} ({int(g.sum())} bond-over-stock at T-3): pooled last-session "
+              f"return difference {diff * 1e4:+.2f} bp (bar <= -5), permutation p {p:.3f} (Welch t {welch_t:.2f}); 1990-2002 "
+              f"synthetic subsample {d_early * 1e4:+.2f} bp (must be negative); per leg synth10 {per['synth10']['diff_bp']:+.2f}, "
+              f"TIP {per['TIP']['diff_bp']:+.2f} bp; LQD reported {per['LQD']['diff_bp'] if per['LQD']['diff_bp'] is None else round(per['LQD']['diff_bp'], 2)} bp")
+    return _out({"n": n, "n_bond_over_stock": int(g.sum()), "diff_bp": diff * 1e4, "p_perm": p, "welch_t": welch_t,
+                 "early_1990_2002_bp": d_early * 1e4, "per_leg": per}, n, verdict, reason)
+
+
+HARNESSES.update({"b16_friday_month_end_bond": b16_friday_month_end_bond, "b16_quarter_end_bond_by_gap": b16_quarter_end_bond_by_gap})
+THEORY_MAP.update({"T-912": "b16_friday_month_end_bond", "T-910": "b16_quarter_end_bond_by_gap"})
