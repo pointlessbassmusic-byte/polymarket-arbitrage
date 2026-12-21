@@ -209,10 +209,87 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "4.1",
+   "idea": "sector put spreads at real quotes (5%/10% below spot, ~30 days): monthly mean return on max loss",
+   "stat": "A -0.06 t -1.58 n 45 | B -0.03 t -1.18 n 57 | C -0.05 t -1.50 n 39",
+   "p": 0.9433072873705133,
+   "p_B": 0.8808764553116137,
+   "p_C": 0.9332989104552019,
+   "own_pass": false,
+   "reported": "trades not made, all tests and parts together: no chain or close 343, no credit 1576, no width 70, split inside 70, zero bid 610",
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.2",
+   "idea": "sector cash-secured puts at real bids (5% below spot): monthly mean excess return, % of strike",
+   "stat": "A -0.09 t -0.47 n 91 | B -0.00 t -0.01 n 91 | C -0.07 t -0.49 n 91",
+   "p": 0.6792548583010907,
+   "p_B": 0.5050162264859877,
+   "p_C": 0.6894731858249072,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.3",
+   "idea": "index put richer than sector puts: SPY minus sector mean, cash-secured excess return, equal delta (-0.20)",
+   "stat": "A +0.50 t +5.44 n 91 | B +0.36 t +5.12 n 91 | C +0.97 t +7.26 n 91",
+   "p": 2.705470929853898e-08,
+   "p_B": 1.4921527325975588e-07,
+   "p_C": 1.9011823889890095e-13,
+   "own_pass": true,
+   "batch": 4,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "4.4",
+   "idea": "selling puts when implied vol is high in its own year range pays more (rank >= 0.5 minus < 0.5, % of strike)",
+   "stat": "A -0.73 t -0.97 n 753 | B +0.31 t +0.62 n 783 | C +0.20 t +0.35 n 25",
+   "p": 0.8336824021317054,
+   "p_B": 0.2665948762667545,
+   "p_C": 0.3643500455765218,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.5",
+   "idea": "across sectors, a wider implied-minus-historical vol gap pays more (top 3 minus bottom 3 put-write, % of strike)",
+   "stat": "A +0.09 t +0.71 n 88 | B +0.02 t +0.15 n 89 | C -0.04 t -0.20 n 90",
+   "p": 0.23950205528743765,
+   "p_B": 0.4393719915362197,
+   "p_C": 0.58018154550176,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.3-note",
+   "idea": "note on 4.3: the SPY-minus-sector gap is the sectors' quoted spread, not a correlation premium (batch04_check43.json): at mids the gap is -0.20% of strike (t -2.21) at -0.20 delta and -0.04% (t -0.36) at -0.50 delta; sector end-of-day spreads are 1.4-2.1% of strike against 0.01-0.02% for SPY. 4.3 stands as scored; it is not recommended for adoption.",
+   "stat": "description",
+   "p": null,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 15,
- "bh_cutoff_rank": 1,
- "joint_n": 144,
- "joint_cutoff_rank": 24
+ "n_tests": 20,
+ "bh_cutoff_rank": 2,
+ "joint_n": 149,
+ "joint_cutoff_rank": 25
 }

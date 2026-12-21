@@ -49,3 +49,19 @@ none is dropped and counted). Spot at entry = archive close x snapped ratio; set
 same ratio. A split inside the trade is detected as a different snapped ratio on the first fetched date on or after
 the expiry (the last fetched date when there is none); such trades are dropped and counted.
 4.4's clustered t is the dummy coefficient of an OLS of the return on (rank >= 0.5), standard errors clustered by month.
+
+## After scoring (the registration and amendment above are unchanged)
+- 4.1 FAIL: sector put spreads at their own quotes lose (-6% of maximum loss a month, t -1.58), and most months could
+  not be traded at all: 1,576 fund-entries had no positive credit and 610 had a zero bid, so only 45 of 92 months had
+  three funds to average.
+- 4.2 FAIL: sector cash-secured puts at the bid earn nothing (-0.09% of strike a month, t -0.47).
+- 4.3 PASS as registered, and explained away the same hour: SPY's put beat the sector mean by 0.50% of strike a month
+  (t +5.44; +0.97% at the money, t +7.26). A t that high was treated as a leak. The check (batch04_check43.json,
+  description only) found it: at mid prices the gap is -0.20% (t -2.21) and -0.04% (t -0.36). Sector puts in this
+  end-of-day file are quoted 1.4% to 2.1% of strike wide, SPY 0.01% to 0.02%. The "premium" is the sectors' spread.
+  At mids the sectors earn as much as SPY (+0.6% a month against +0.4%), so the premium exists but cannot be taken at
+  these quotes. Note row 4.3-note added; 4.3 is not recommended for adoption.
+- 4.4 FAIL: implied-vol rank does not sort put returns (t -0.97; SPY +0.35 on 25 high-rank entries).
+- 4.5 FAIL: the implied-minus-historical gap does not sort sectors (t +0.71).
+Meaning for the put-spread forward record: keep it on SPY. The premium is an index-liquidity product; on sector funds
+the quoted spread takes all of it. (End-of-day quotes may overstate daytime spreads; that cannot be shown from this file.)
