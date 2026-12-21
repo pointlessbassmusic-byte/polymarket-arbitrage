@@ -2103,3 +2103,17 @@ resting bid is filled on win 88 to 90%. With October's -1.7% / -3.4%
 this is two samples: the fill is the bad news. The hourly favourite is
 closed at both ends: the taker pays the edge away in fees and the maker
 is picked off.
+
+**The favourite outside crypto, and bucket arithmetic: both killed (run
+2026-12-21).** `kalshi-favourite-all-categories` listed 1,542 recurring
+series outside crypto and sports (736,391 settled markets, 2026-10-31
+to 12-18). Two hours before the close the favourite nets -5.99% per $
+over 953 events (date-clustered t -4.3; hit 87.4% against 92.5%
+implied); a day before, -5.75% over 220 events. Financials are worst
+(-10.5%, t -5.4), commodities and politics about zero. One dated
+amendment before results: Kalshi sets can_close_early on 99.9% of
+markets, so "closed on a five-minute mark" replaced it as the test of a
+scheduled close. `kalshi-bucket-arithmetic`: of 2,689 fully quoted
+range events, 7 (0.26%, all weather) showed a cent or more of arbitrage
+at one hour end and none at two in a row. The Bitcoin favourite's one
+point of edge does not generalise; elsewhere favourites are overpriced.

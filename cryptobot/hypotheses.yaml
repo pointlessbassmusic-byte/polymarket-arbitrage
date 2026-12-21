@@ -1127,12 +1127,12 @@
   test: "cryptobot.kalshi_allcat_study (written and committed before any price in the window was pulled; only endpoint mechanics, ticker names and counts were looked at). Universe: every series with frequency hourly, daily, weekly or monthly, category not Crypto or Sports, no MVE combos (about 1,540 series); settled markets closing 2026-10-31 00:00 UTC to 2026-12-19 00:00 UTC (the live API's reach; earlier markets are in the archive and are held back as confirmation). Hourly candles of each market's last 27 hours. A trade: quote at the last hour end at or before the lead time and no more than two hours older, spread <= 5 cents, one side's ask in 0.85-0.97; market volume >= 100 contracts, open at least twice the lead time, can_close_early false. Fee 0.07 x p x (1-p) x the series multiplier. One observation per event (the mean of its qualifying trades); t clustered by closing date; halves split at 2026-11-25. Cells: ALL and each category, at each lead. AMENDMENT 2026-12-21, written before any result under it: the first run printed 7 events, all Politics, because Kalshi sets can_close_early on 92,795 of the 92,851 markets with 100+ contracts (it is a standing right of the exchange, not a property of the contract). The filter is replaced by 'the close falls exactly on a five-minute mark', which the stored close times can check: a market stopped early by its outcome closes at an arbitrary second. Nothing else changes; the 7-event output (+8.1% / +6.1%, 12 and 8 trades) is the only result seen before the amendment and is part of the amended sample. Known limits, stated before the run: seven weeks; candle quotes are hour-end snapshots without sizes; closing dates are few (about 49), so the clustered t has little room."
   success: "Written before any price was pulled: CANDIDATE (pooled) if at BOTH leads ALL has net > 0, date-clustered t >= 2.5, >= 1,000 events on >= 30 dates and both halves positive. A category is a candidate if at both leads it has net > 0, t >= 3.0, >= 200 events on >= 25 dates and both halves positive; a category candidate goes to the paper runner only after the same rule is positive on the archive window before 2026-10-31. KILLED if ALL is net negative at both leads; otherwise inconclusive."
   data: "scratch/markets.jsonl, candles.jsonl, series.json (Kalshi public API)"
-  result: "PRE-REGISTERED 2026-12-21; pull started, not yet read"
-  verdict: inconclusive
-  regime: "not yet run"
+  result: "RUN 2026-12-21 under the amendment (1,542 series listed, 736,391 settled markets, 92,322 with 100+ contracts, candles for 96,522): KILLED. 2 hours before the close: ALL 953 events (4,419 trades, 49 dates), net -5.99% per $ (date-clustered t -4.3), hit 87.4% against 92.5% implied, halves -6.77% / -5.12%; Financials 543 events -10.48% (t -5.4, hit 82.7% against 91.8%); Commodities 196 events +1.69% (t +1.0); Climate and Weather 173 events -1.65% (t -0.7); Politics 32 events +1.40% (t +0.4). 24 hours before: ALL 220 events (821 trades, 34 dates), net -5.75% (t -1.9), hit 88.0% against 92.8%, halves -7.57% / -3.61%; every category negative (Commodities -4.14%, Politics -3.36%, Financials -15.87%, Weather -1.10%). No category meets its bar at either lead. Outside crypto the favourite is not underpriced: it wins about five points less often than its price says. The Financials gap (nine points) is large enough that hour-end quotes on thin hourly FX and index contracts may be stale rather than tradable; that was not chased, because either reading leaves nothing to buy as a favourite. The archive window was not pulled (no candidate to confirm)."
+  verdict: killed
+  regime: "2026-10-31 to 2026-12-18, Kalshi recurring series outside crypto and sports; negative in both halves at both leads"
   rerun: "python -m cryptobot.kalshi_allcat_study pull --scratch <dir> && python -m cryptobot.kalshi_allcat_study run --scratch <dir>"
   preregistered: true
-  trials_run: 0
+  trials_run: 16
 
 - id: kalshi-bucket-arithmetic
   title: "Bucket arithmetic on Kalshi's range events: can every bucket be bought (or sold) for less than the one dollar the set pays?"
@@ -1141,12 +1141,12 @@
   test: "cryptobot.kalshi_allcat_study, the same pull as kalshi-favourite-all-categories. A range event: three or more markets, at least one 'between' strike, every market settled and exactly one yes. Only events with candles for every bucket count; an hour end counts when every bucket has a bid and an ask. Edge = max(1 - sum(ask) - fees, (n-1) - sum(1-bid) - fees); an arbitrage is an edge >= 1 cent. Reported: hours and events with an arbitrage, events where it holds at two hour ends in a row, median edge, by category. Trials: 1. Known limits, stated before the run: hour-end snapshots carry no sizes and are not guaranteed simultaneous to the second, so a pass means 'record the live books', never 'trade'."
   success: "Written before any price was pulled: WORTH RECORDING LIVE if an arbitrage holds at two hour ends in a row in >= 2% of at least 100 fully quoted events; KILLED if in < 0.5%; otherwise inconclusive."
   data: "scratch/markets.jsonl, candles.jsonl (Kalshi public API)"
-  result: "PRE-REGISTERED 2026-12-21; pull started, not yet read"
-  verdict: inconclusive
-  regime: "not yet run"
+  result: "RUN 2026-12-21: KILLED. 2,706 range events with candles for every bucket, 2,689 with every bucket quoted at some hour end (48,172 such hours). An arbitrage of a cent or more after fees at 7 hours (0.01%), in 7 events (0.26%), all Climate and Weather, median edge 2.9 cents; none lasts to the next hour end. Kalshi's range events are priced to add up."
+  verdict: killed
+  regime: "2026-10-31 to 2026-12-18; economics, financials, commodities and weather range events"
   rerun: "python -m cryptobot.kalshi_allcat_study pull --scratch <dir> && python -m cryptobot.kalshi_allcat_study run --scratch <dir>"
   preregistered: true
-  trials_run: 0
+  trials_run: 1
 
 - id: kalshi-btc-hourly-favourite-maker-oos
   title: "Out-of-sample read of the resting-order variant: bid one cent under the hourly BTC favourite's ask, no fee"
