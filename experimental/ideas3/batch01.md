@@ -24,3 +24,10 @@ variation on ETFs other than SPY. Intraday momentum on hourly SPY failed (T-427)
     session, against all other sessions. A: 1994-2026, Welch t <= -2. B: the same days' TGA change is positive
     (2006-2026; the mechanism), t >= 1. C: QQQ 1999-2026, t <= -1.
 Volatility-matched placebo for 1.4: the hour's absolute return is compared with the other hours as a description.
+
+Amendment before any score (2026-12-21): (1) the archived ETF prices end 2026-09-30, so every "to 2026-12" window ends
+2026-09-30. (2) TGA balance series = "Federal Reserve Account" closing balance (2005-10 to 2021-09), then "Treasury
+General Account (TGA)" (2021-10 to 2022-04-15), then "Treasury General Account (TGA) Closing Balance" (from 2022-04-18),
+all in $ millions. (3) FINRA files are requested for trading days only: a missing holiday file answers 403, which the
+first run stopped on as if it were a refusal. (4) Coinbase candle times are bar starts; the 15:00-16:00 ET bar is the
+one starting at 15:00 ET; an hour's return is close / open - 1.
