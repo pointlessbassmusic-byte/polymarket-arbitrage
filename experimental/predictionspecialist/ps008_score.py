@@ -138,6 +138,10 @@ def main():
                 s = per_day(x, key, fills)
                 if s:
                     print(f"    net {name}: ${s[0]:+.2f} a day per market-side, se {s[1]:.2f}, t {s[2]:+.2f}, intervals {s[3]}, markets {s[4]}")
+                    if H is not None and key == "lo":   # cost of closing a filled position: half the spread at fill time
+                        fl2 = [r for r in x if r["loss"] is not None]
+                        close = sum(q * r["spread"] / 2 for r in fl2 if r[fills]) / max(len(fl2), 1) * 86400 / DT
+                        print(f"      less half-spread to close: ${s[0] - close:+.2f} a day (closing cost ${close:.2f})")
                     ts = sorted(r["t"] for r in x)
                     half = ts[len(ts) // 2]
                     for lab, sub in (("first half", [r for r in x if r["t"] < half]), ("second half", [r for r in x if r["t"] >= half])):
