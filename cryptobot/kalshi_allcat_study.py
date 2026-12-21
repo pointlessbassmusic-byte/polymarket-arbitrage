@@ -15,8 +15,10 @@ Prices    hourly candles of the last 27 hours of each market: the bid
 FAVOURITE at 24 hours and at 2 hours before the close: the side whose
           ask is 0.85 to 0.97, spread at most 5 cents, quote no more
           than two hours old; markets with 100+ contracts traded, open
-          at least twice the lead time, and not able to close early (a
-          close that can move is not a clock anyone can trade on).
+          at least twice the lead time, and closed on a five-minute
+          mark (amended 2026-12-21: can_close_early is set on nearly
+          every market; a market stopped early by its outcome closes at
+          an arbitrary second, and that is not a clock anyone can trade on).
           Fee 0.07 x p x (1 - p) times the series' multiplier. One
           observation per event: the mean of its qualifying trades.
           t clustered by closing date.
@@ -54,6 +56,10 @@ SKIP_CATEGORIES = ("Crypto", "Sports")
 LEADS = {"24h": 24 * 3600, "2h": 2 * 3600}
 FAV_LO, FAV_HI, MAX_SPREAD, STALE_S, MIN_VOLUME = 0.85, 0.97, 0.05, 2 * 3600, 100.0
 FEE = 0.07
+# AMENDMENT 2026-12-21, before any result under it: Kalshi sets can_close_early on 99.9% of markets (92,795 of 92,851
+# with 100+ contracts), so it says nothing about whether a market closed on its clock. A close that falls exactly on
+# a five-minute mark is taken as the scheduled one; a market stopped early by its outcome closes at an arbitrary second.
+ON_SCHEDULE_S = 300
 BARS_S = 27 * 3600
 ARB_EDGE = 0.01
 POOLED = {"events": 1000, "dates": 30, "t": 2.5}
@@ -199,7 +205,7 @@ def quote_at(bars: list, target: int):
 
 
 def favourite_trade(m: dict, bars: list, lead_s: int, mult: float):
-    if m["early"] or m["volume"] < MIN_VOLUME or m["close_ts"] - m["open_ts"] < 2 * lead_s or m["result"] not in ("yes", "no"):
+    if m["close_ts"] % ON_SCHEDULE_S or m["volume"] < MIN_VOLUME or m["close_ts"] - m["open_ts"] < 2 * lead_s or m["result"] not in ("yes", "no"):
         return None
     q = quote_at(bars, m["close_ts"] - lead_s)
     if q is None or q[2] - q[1] > MAX_SPREAD + 1e-9 or q[2] <= 0 or q[1] < 0:

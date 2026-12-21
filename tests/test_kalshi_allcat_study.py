@@ -20,7 +20,9 @@ def test_favourite_trade_fee_and_filters():
     assert t["win"] and abs(t["net"] - (1 - 0.9 - f) / (0.9 + f)) < 1e-12
     no = K.favourite_trade(_m(0, 1, "no"), _bars(m, 0.08, 0.10), 2 * 3600, 1.0)       # the no side at 0.92
     assert no["win"] and abs(no["p"] - 0.92) < 1e-12
-    assert K.favourite_trade(dict(m, early=True), _bars(m, 0.89, 0.90), 7200, 1.0) is None
+    assert K.favourite_trade(dict(m, early=True), _bars(m, 0.89, 0.90), 7200, 1.0) is not None      # the flag is set on nearly every market
+    off = dict(m, close_ts=m["close_ts"] + 37)                                                   # stopped at an odd second
+    assert K.favourite_trade(off, [[b[0] + 37] + b[1:] for b in _bars(m, 0.89, 0.90)], 7200, 1.0) is None
     assert K.favourite_trade(dict(m, volume=10.0), _bars(m, 0.89, 0.90), 7200, 1.0) is None
     assert K.favourite_trade(m, _bars(m, 0.80, 0.90), 7200, 1.0) is None             # 10 cent spread
     assert K.favourite_trade(m, _bars(m, 0.49, 0.50), 7200, 1.0) is None             # no favourite
