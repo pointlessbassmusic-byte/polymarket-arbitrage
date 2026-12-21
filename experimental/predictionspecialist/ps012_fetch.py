@@ -11,10 +11,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 G = "https://gateway.polymarket.us"
-COINS = ["btc", "eth", "sol", "xrp"]
-T0 = int(datetime(2026, 10, 16, tzinfo=timezone.utc).timestamp())
-T1 = int(datetime(2026, 12, 21, tzinfo=timezone.utc).timestamp())
-OUT = Path(os.environ.get("PS_DATA_DIR", "ps_data")) / "ps012"
+COINS = os.environ.get("PS_COINS", "btc,eth,sol,xrp").split(",")
+T0 = int(os.environ.get("PS_T0", datetime(2026, 10, 16, tzinfo=timezone.utc).timestamp()))
+T1 = int(os.environ.get("PS_T1", datetime(2026, 12, 21, tzinfo=timezone.utc).timestamp()))
+OUT = Path(os.environ.get("PS_DATA_DIR", "ps_data")) / os.environ.get("PS_FETCH_DIR", "ps012")
 OUT.mkdir(parents=True, exist_ok=True)
 lock = threading.Lock()
 stats = dict(calls=0, err=0, s429=0)

@@ -356,6 +356,27 @@
      "summary": "Primary cell, streak of 3+ on the same market, reversal side at the stored point one minute in, BTC ETH SOL XRP, 2026-10-16 to 2026-12-20: n 5,818 over 2,900 close times. The reversal is there on the venue's own results: that side won 52.85% (streak 3: 52.3%, 4: 52.6%, 5+: 54.6%; streak 1: 50.3%, 2: 50.8%), smaller than T-965's 54.75% on Coinbase. The quote leans against it: ask 0.524 on average (0.509 after one window, 0.517 after two, 0.524 after three, 0.534 after five or more). Taker after the 0.0695 fee: -1.08c (se 0.85, t -1.27); fit days -0.51c, hold-out days -1.91c (win rate fell from 53.7% to 51.6%); at the rebated fee -0.01c. Per coin: BTC -1.3c, ETH -2.2c, SOL +0.6c, XRP -1.4c. Streak 5+ alone: -0.29c (n 1,266). The historical bar (mean > 0, t >= 3.0) is not met, so the cell is not a candidate. Maker: upper bound (every bid filled) +2.74c (t 3.23) on the whole span, +3.65c on fit days and +1.41c (t 1.05) on hold-out days; through bound -6.27c on the 44% of quotes it fills, touch bound -5.36c on 49%. By the registration this is an open maker question, not a pass: the true fill mix lies between 'every bid' and 'only the ones the price ran through', and only a real resting order can place it. The forward read (eight coins from 2026-12-21, 2,000 primary entries) is still owed once for the record. Output: reports/PS-014_hist.txt."
     }
    ]
+  },
+  {
+   "id": "PS-015",
+   "slug": "stacked-streak-cells-forward",
+   "brief_item": "new (Mandel's queue after PS-014, items 1 to 3)",
+   "parent": "PS-014, T-965, T-966",
+   "family": "streak stacks, forward only (7 cells)",
+   "registered_at": "2026-12-21",
+   "prior": 0.08,
+   "status": "registered",
+   "claim": "Usable-edge claim: at least one pre-declared refinement of the streak fade beats the venue's ask after the 0.0695 API fee on Polymarket US 15-minute crypto windows, on days no test has read. Cells (reversal side, bought at the stored point one minute in unless stated): S1 streak of 4+ and all four majors closed the same way last window; S2 streak of 3+ and the coin's index in the outer tenth of its 6-hour range in the streak's direction; S3 both, with streak 4+; T1 streak of 3+ on the newer, thinner coins (DOGE, BNB, HYPE, ZEC); T2 streak of 3+ in 00:00-07:59 UTC; E1 and E2 streak of 3+ entered 7 and 12 minutes into the window (price away from 0.50, smaller fee).",
+   "trial": {
+    "why_forward_only": "The 66 stored days have now been read three times (PS-012, PS-013, PS-014). More cells on them would be selection. All seven cells are scored only on windows opening from 2026-12-21 00:00Z, eight coins, fetched after this registration with the PS-014 forward read.",
+    "statistic": "per cell: mean ask, win rate, settled return net of 0.0695 p(1-p), standard error clustered by close time, halves by time; maker upper bound (every bid filled) descriptive. The PS-014 primary cell is printed beside them as a reference and is not a PS-015 cell.",
+    "null": "no cell has mean > 0 with t >= 3.2 (seven cells)",
+    "min_n": "800 entries per judged cell; thinner cells are 'too rare'. Scored once when S1 and S2 both reach 800 or on 2027-01-25, whichever is first.",
+    "pass": "a cell with mean > 0, clustered t >= 3.2, positive in both halves. A pass is a candidate that still needs recorded books (size, exact second) before it goes to Mandel for an arm.",
+    "controls": "As PS-013 and PS-014. E1 and E2 enter at a stored point whose second inside the minute is unknown; the signal predates the window, so the entry is feasible, but the price at that point already contains the window's own move, and under a fair book their expected return is minus the fee. The API fee rebate ends 2026-12-31 and is not used.",
+    "not_done_here": "Mandel's item 1, Kalshi side (which venue quotes the reversal side cheaper at the same second): needs the keyless Kalshi budget that PS-005 is using, and PS-006 already measures the two venues' quotes against each other. Item 5 (Coinbase trade-sign imbalance before the open; perpetual funding and liquidations): Coinbase's public trades endpoint is keyless and was reachable from this box, so the first is feasible and unregistered; I have not checked a keyless US-legal source for funding or liquidations.",
+    "data": "gateway.polymarket.us (keyless), via ps012_fetch.py with PS_FETCH_DIR=ps014"
+   }
   }
  ]
 }
