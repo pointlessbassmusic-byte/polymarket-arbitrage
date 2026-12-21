@@ -1063,3 +1063,17 @@
   rerun: "python -m cryptobot.late_day_study --cache state/late_day --fetch"
   preregistered: true
   trials_run: 0
+
+- id: kalshi-btc-hourly-favourite-oos
+  title: "Out-of-sample read: buy the favourite on Kalshi's hourly BTC above/below contracts 30 and 15 minutes before the print"
+  source: "kalshi-btc-hourly-tails (2026-09-13 to 2026-10-13, 706 hours: favourite net +0.63% per $ at cluster t 1.0 thirty minutes before, +0.35% at t 0.5 fifteen minutes before; inconclusive); operator direction 2026-12-21 (strategies with many trades a day)"
+  claim: "On KXBTCD hourly contracts closing 2026-10-14 to 2026-12-13, buying the side priced 0.85-0.97 at the ask (spread at most 5 cents, the quadratic fee paid) 30 minutes and 15 minutes before the print nets > 0 per dollar."
+  test: "cryptobot.hourly_favourite_read (written before any of this window's data was pulled): the public KXBTCD pull (cryptobot.kalshi_binaries, settled markets with volume and their one-minute candles) for contracts open between 20 minutes and 2 hours (the hourly class) closing from 2026-10-14 00:00 UTC to 2026-12-14 00:00 UTC; trades by cryptobot.binary_tails_study.trades, the code that made the in-sample result, at 30 and 15 minutes; net per dollar, t clustered by event (the hour), hit against implied, halves split at 2026-11-13 00:00 UTC. The window stops at 2026-12-13 so that no contract of the days kalshi-btc-daily-favourite-oos has not yet read is opened. One trial: the registered rule at its two decision times, both of which must pass."
+  success: "Written before the pull: CANDIDATE for the strategy runner's paper stage if at BOTH decision times net > 0 with cluster t >= 2.0 over >= 1,000 hours and both date halves positive; KILLED if net is negative at both; otherwise inconclusive. About 1,460 hours against the daily contract's 53 days is the point: at the in-sample spread of outcomes an edge of 0.6% per $ reads near t 1.4, so a pass needs the edge to be at least as large as it looked."
+  data: "state/hourly_fav/kalshi_binaries (public Kalshi API; ./desk.sh hourlyfav start)"
+  result: "PRE-REGISTERED 2026-12-21; not yet pulled"
+  verdict: inconclusive
+  regime: "not yet run"
+  rerun: "python -m cryptobot.hourly_favourite_read pull --state state/hourly_fav && python -m cryptobot.hourly_favourite_read read --state state/hourly_fav"
+  preregistered: true
+  trials_run: 0
