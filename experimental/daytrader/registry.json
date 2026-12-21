@@ -95,13 +95,47 @@
   "registered": "2026-12-21",
   "program": "PROGRAM-1.md (addendum DT-2)",
   "family": "program-1 extended: N=10 (7 trials + 3 diagnostic cells)",
-  "status": "supported (decayed: post-2017 +1.7 bp, t 0.32)",
+  "status": "supported on history (decayed: post-2017 +1.7 bp, t 0.32); forward paper shadow, tracked for decay, NOT funded (Mandel R-f8eae8baa7)",
   "claim": "On days after SPY, QQQ and IWM all close with IBS < 0.2, an equal-weight basket of the nine original sector SPDRs (XLB XLE XLF XLI XLK XLP XLU XLV XLY), held open to close, earns a positive mean return net of 4 bp per round trip (2001-04..latest).",
   "statistic": "mean sector-basket open-to-close return on signal days net of 4 bp, NW t (5 lags)",
   "pass_bar": "NW t >= 2.5 (stricter than Holm at N=10 to allow for the post-hoc origin); net>0 in both halves and post-2017; net>0 on >=6 of 9 sectors; DSR at N=10 >= 0.95; n>=300",
   "cost_bp_round_trip": 4,
   "cost_sensitivity_bp": 6,
   "min_n": 300,
-  "caveat": "Signal found post hoc in DT-1a's diagnostic; sector SPDRs are correlated with the signal ETFs, so a pass is a weak replication. The decisive test is a forward paper record."
+  "caveat": "Signal found post hoc in DT-1a's diagnostic; sector SPDRs are correlated with the signal ETFs, so a pass is a weak replication. The decisive test is a forward paper record.",
+  "forward_shadow": "counted forward signal days: after 2026-12-21 only, no backfill; read at 100 signal days; retire early if mean net of 4 bp <= 0 at 50"
+ },
+ {
+  "id": "DT-4a",
+  "claim": "On SPY/QQQ/IWM 2018-01..latest captured, after IBS<0.2 closes, the overnight leg (buy MOC, sell at the 09:31 bid) has a positive mean net return.",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-2.md",
+  "family": "program-2 (3 trials, Holm one-sided 0.05); cumulative daytrader N=13",
+  "status": "registered (waits on capture/quotes rows)",
+  "data": "branch capture/quotes (Mandel's quote job), Yahoo daily",
+  "min_n": 300,
+  "cost": "09:31 half-spread measured; MOC 1 bp/side (2 bp sensitivity)"
+ },
+ {
+  "id": "DT-4b",
+  "claim": "The overnight leg on IBS<0.2 nights beats the overnight leg on other nights (Welch t), i.e. IBS selection adds to an every-night hold.",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-2.md",
+  "family": "program-2 (3 trials, Holm one-sided 0.05); cumulative daytrader N=13",
+  "status": "registered (waits on capture/quotes rows)",
+  "data": "branch capture/quotes (Mandel's quote job), Yahoo daily",
+  "min_n": 300,
+  "cost": "09:31 half-spread measured; MOC 1 bp/side (2 bp sensitivity)"
+ },
+ {
+  "id": "DT-4c",
+  "claim": "After IBS<0.2 closes, the same-day leg (buy at the 09:31 ask, sell MOC) has a positive mean net return.",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-2.md",
+  "family": "program-2 (3 trials, Holm one-sided 0.05); cumulative daytrader N=13",
+  "status": "registered (waits on capture/quotes rows)",
+  "data": "branch capture/quotes (Mandel's quote job), Yahoo daily",
+  "min_n": 300,
+  "cost": "09:31 half-spread measured; MOC 1 bp/side (2 bp sensitivity)"
  }
 ]
