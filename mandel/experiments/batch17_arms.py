@@ -700,3 +700,146 @@ def b17_updown15_patterns(archive):
 
 HARNESSES.update({"b17_updown15_patterns": b17_updown15_patterns})
 THEORY_MAP.update({"T-965": "b17_updown15_patterns"})
+
+
+# ------------------------------------------------------------------------ T-966: multi-horizon moves and levels over the ten-window patterns
+HORIZONS_966 = (1, 3, 5, 15, 30, 45, 60, 180, 360, 720, 1440)                # minutes, the user's list
+LEVELS_966 = tuple(h for h in HORIZONS_966 if h >= 15)
+
+
+def _minute_closes(archive, coin: str, months: tuple, base: int, n: int):
+    """Forward-filled minute closes on a fixed grid: index i is the minute that opens at base + 60 i."""
+    px = np.full(n, np.nan)
+    op = np.full(n, np.nan)
+    for ym in months:
+        for r in archive.load(f"coinbase-1m-{coin}-{ym}"):
+            v = r.get("value") or {}
+            i = (int(v.get("t") or 0) - base) // 60
+            if 0 <= i < n and v.get("close"):
+                px[i], op[i] = float(v["close"]), float(v.get("open") or v["close"])
+    for i in range(1, n):                                                    # a minute with no trade keeps the last close
+        if px[i] != px[i]:
+            px[i] = px[i - 1]
+    return px, op
+
+
+def overlay_features(px: dict, base: int, t: int, coin: str):
+    """Horizon returns scaled by the coin's realised volatility, range positions, and BTC's returns. Every input is a
+    minute that closed before t. Returns None when the 24 hours of history are not all present."""
+    i = (t - base) // 60 - 1                                                 # last minute closed before the window opens
+    if i - 1440 - 96 * 15 < 0:
+        return None
+    out = []
+    for j, c in enumerate((coin, "BTC-USD")):
+        p = px[c]
+        if not (p[i] == p[i] and p[i - 1440] == p[i - 1440]):
+            return None
+        w = np.log(p[i - 96 * 15 + 15:i + 1:15] / p[i - 96 * 15:i - 14:15])  # last 96 quarter-hour returns
+        vol = float(np.sqrt(np.mean(w * w))) or 1e-9
+        out += [float(math.log(p[i] / p[i - h]) / vol) for h in HORIZONS_966]
+        if j == 0:
+            for h in LEVELS_966:
+                seg = p[i - h:i + 1]
+                lo, hi = float(seg.min()), float(seg.max())
+                out.append(0.5 if hi <= lo else (float(p[i]) - lo) / (hi - lo))
+    return out
+
+
+def overlay_rows(archive, months: tuple, lo: int, hi: int) -> list:
+    """pattern_rows plus overlay features; one extra day of minutes before `lo` is read when archived."""
+    base, n = lo - 2 * 86400, (hi - lo) // 60 + 2 * 1440
+    px = {c: _minute_closes(archive, c, months, base, n)[0] for c in COINS_964}
+    rows = pattern_rows({c: _signs(archive, c, months, lo, hi) for c in COINS_964})
+    out = []
+    for r in rows:
+        f = overlay_features(px, base, r["t"], r["coin"])
+        if f is not None and all(x == x for x in f):
+            out.append(dict(r, x=f + [r["ups10"], r["streak"], r["b1"], r["b10"], r["btc10"]]))
+    return out
+
+
+def overlay_family(fit: list, score: list, prior_cells: dict) -> dict:
+    """Cells 6-9, Holm across them and the five T-965 cells together; plus the descriptive tables."""
+    from itertools import combinations
+
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from sklearn.linear_model import LogisticRegression
+    Xf, Xs = np.array([r["x"] for r in fit]), np.array([r["x"] for r in score])
+    yf = np.array([r["y"] for r in fit])
+    mu, sd = Xf.mean(axis=0), Xf.std(axis=0) + 1e-12
+    lr = LogisticRegression(max_iter=2000).fit(np.clip((Xf - mu) / sd, -8, 8), yf)
+    pl = lr.predict_proba(np.clip((Xs - mu) / sd, -8, 8))[:, 1]
+    gb = HistGradientBoostingClassifier(max_iter=200, random_state=0).fit(Xf, yf)
+    pgf, pg = gb.predict_proba(Xf)[:, 1], gb.predict_proba(Xs)[:, 1]
+    c5, c20 = float(np.quantile(np.abs(pgf - 0.5), 0.8)), float(np.quantile(np.abs(pgf - 0.5), 0.95))
+    call = [1 if p > 0.5 else 0 for p in pg]
+    cells = {"6 logistic on moves, levels and patterns": _acc_by_time(score, [1 if p > 0.5 else 0 for p in pl]),
+             "7 boosted trees on moves, levels and patterns": _acc_by_time(score, call),
+             "8 boosted trees, most confident fifth": _acc_by_time(score, [c if abs(p - 0.5) >= c5 else None for c, p in zip(call, pg)]),
+             "9 boosted trees, most confident twentieth": _acc_by_time(score, [c if abs(p - 0.5) >= c20 else None for c, p in zip(call, pg)])}
+    family = dict({f"T-965 {k}": dict(v) for k, v in prior_cells.items()}, **cells)
+    ranked = sorted((v["p_one"], k) for k, v in family.items() if "p_one" in v)
+    m, run = len(ranked), 0.0
+    for i, (p, k) in enumerate(ranked):
+        run = max(run, min(1.0, p * (m - i)))
+        family[k]["holm_p_nine"] = run
+        if k in cells:
+            cells[k]["holm_p"] = run
+            cells[k]["passes"] = bool(cells[k]["accuracy"] >= 0.52 and run < 0.05 and min(cells[k]["halves"]) >= 0.51)
+    # ---- descriptive tables, not judged
+    conf = np.abs(pg - 0.5)
+    edges = np.quantile(np.abs(pgf - 0.5), np.linspace(0.1, 0.9, 9))
+    dec = np.searchsorted(edges, conf)
+    ok = np.array([1.0 if c == r["y"] else 0.0 for c, r in zip(call, score)])
+    deciles = [[int(d + 1), round(float(ok[dec == d].mean()), 4), int((dec == d).sum())] for d in range(10) if (dec == d).any()]
+    by_t = {}
+    for k, r in enumerate(score):
+        by_t.setdefault(r["t"], {})[r["coin"]] = (r["y"], r["h"][0], ok[k])
+    same, lead = {}, {}
+    for a, c in combinations(COINS_964, 2):
+        both = [(v[a], v[c]) for v in by_t.values() if a in v and c in v]
+        same[f"{a[:-4]}/{c[:-4]}"] = [round(float(np.mean([x[0] == y[0] for x, y in both])), 4), len(both)]
+    for a in COINS_964:
+        for c in COINS_964:
+            if a != c:
+                z = [(v[a][1], v[c][0]) for v in by_t.values() if a in v and c in v and v[a][1] != 0]
+                lead[f"{a[:-4]} last -> {c[:-4]} next"] = round(float(np.mean([(s > 0) == (y == 1) for s, y in z])), 4)
+    single = {c: float(np.mean([v[c][2] for v in by_t.values() if c in v])) for c in COINS_964}
+    combos = {}
+    for k in (2, 3):
+        for grp in combinations(COINS_964, k):
+            z = [all(v[c][2] for c in grp) for v in by_t.values() if all(c in v for c in grp)]
+            if z:
+                combos["+".join(c[:-4] for c in grp)] = [round(float(np.mean(z)), 4), round(float(np.prod([single[c] for c in grp])), 4)]
+    names = [f"{c}_r{h}" for c in ("own", "btc") for h in HORIZONS_966]
+    names = names[:11] + [f"own_level{h}" for h in LEVELS_966] + names[11:] + ["ups10", "streak", "b1", "b10", "btc10"]
+    coef = sorted(zip(names, (float(x) for x in lr.coef_[0])), key=lambda z: -abs(z[1]))
+    return {"cells": cells, "family_of_nine": {k: {"accuracy": v.get("accuracy"), "t": v.get("t"), "holm_p_nine": v.get("holm_p_nine")} for k, v in family.items()},
+            "fit_rows": len(fit), "score_rows": len(score), "accuracy_by_confidence_decile": deciles,
+            "same_direction_share": same, "cross_lead_accuracy": lead, "single_coin_accuracy": {k[:-4]: round(v, 4) for k, v in single.items()},
+            "combo_all_right_vs_independent": combos, "logistic_coef_top": [[k, round(v, 4)] for k, v in coef[:12]]}
+
+
+def b17_updown15_overlay(archive):
+    """T-966: the user's eleven horizons of moves and levels over the ten-window patterns, scored once on unread months."""
+    need = [f"coinbase-1m-{c}-{m}" for c in COINS_964 for m in FIT_965[0] + SCORE_965[0]]
+    miss = _need(archive, need)
+    if miss:
+        return _out({"missing": miss[:5], "n_missing": len(miss)}, 0, "inconclusive", f"not archived: {len(miss)} one-minute bundles (rule 9)")
+    prior = pattern_family(pattern_rows({c: _signs(archive, c, FIT_965[0], FIT_965[1], FIT_965[2]) for c in COINS_964}),
+                           pattern_rows({c: _signs(archive, c, SCORE_965[0], SCORE_965[1], SCORE_965[2]) for c in COINS_964}))["cells"]
+    fit = overlay_rows(archive, ("2026-05",) + FIT_965[0], FIT_965[1], FIT_965[2])
+    score = overlay_rows(archive, SCORE_965[0], SCORE_965[1] + 86400, SCORE_965[2])
+    fam = overlay_family(fit, score, prior)
+    n = fam["score_rows"]
+    if n < 5000:
+        return _out(fam, n, "inconclusive", f"{n} scored coin-windows < min_n 5000")
+    passed = [k for k, v in fam["cells"].items() if v.get("passes")]
+    txt = "; ".join(f"{k} {v['accuracy'] * 100:.2f}% (t {v['t']:.1f}, n {v['n_calls']})" for k, v in fam["cells"].items() if "accuracy" in v)
+    return _out(fam, n, "supported" if passed else "not_supported",
+                f"fit 2026-06..12, scored once on unread 2026-01-02..05-31 ({n} coin-windows): {txt}. "
+                + (f"Passing the 52% bar: {', '.join(passed)}" if passed else "No predictor reaches 52% with both halves at 51%"))
+
+
+HARNESSES.update({"b17_updown15_overlay": b17_updown15_overlay})
+THEORY_MAP.update({"T-966": "b17_updown15_overlay"})

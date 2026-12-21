@@ -41450,11 +41450,15 @@
     "pass": "a cell passes with accuracy >= 0.52 on the unread sample, Holm-adjusted one-sided p < 0.05, and accuracy >= 0.51 in each half of it by date. Supported if any cell passes. A pass is about the coins, not a venue: Polymarket US's opening ask on the reversal side has been measured at 0.509-0.517 (PS-013), so a taker there needs more than the 52% registered here",
     "controls": "registered 2026-12-21 before the 2026-01..05 candles were fetched; the fit sample is the one T-964 already read, so nothing is tuned on the scoring sample; features and model settings fixed here; the scoring sample is EARLIER than the fit sample, which tests whether a pattern is stable, not whether it persists forward; minute closes stand in for the 60-second settlement average"
    },
-   "experiments": [],
+   "experiments": [
+    "b17_updown15_patterns"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-2692abec"
+   ],
    "notes": "pre-registered 2026-12-21: the user asked whether the last ten results per market and across similar markets form patterns that predict from the start; T-964 used four lags and found 51.2-51.8%"
   },
   {
@@ -41476,11 +41480,16 @@
     "pass": "a cell passes with accuracy >= 0.52 on the unread sample, family Holm-adjusted one-sided p < 0.05 (nine cells), and accuracy >= 0.51 in each half by date. Supported if any of cells 6-9 passes. About the coins, not a venue: the venue's opening ask on the favoured side was measured at 0.509-0.517 (PS-013)",
     "controls": "registered 2026-12-21 while the 2026-01..05 candles were downloading and before any of them was read; horizons are the user's list, fixed; no feature or setting is tuned on the scoring sample; the scoring sample is earlier than the fit sample (stability, not forward persistence); minute closes stand in for the 60-second settlement average"
    },
-   "experiments": [],
+   "experiments": [
+    "b17_updown15_overlay"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-1fb33055",
+    "X-b6a0d288"
+   ],
    "notes": "pre-registered 2026-12-21: the user asked to overlay moves and levels over eleven horizons on the ten-window patterns, to measure how the coins' windows move together, and to attach confidence to signals"
   }
  ]

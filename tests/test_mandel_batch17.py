@@ -109,3 +109,24 @@ def test_pattern_rows_use_only_earlier_windows_and_count_streaks():
     signs["ETH-USD"][t0 + 9000] = 1                                          # the scored window's own result moves only y
     r2 = [x for x in b.pattern_rows(signs) if x["coin"] == "ETH-USD"][0]
     assert r2["y"] == 1 and r2["h"] == r["h"] and r2["streak"] == r["streak"]
+
+
+def test_overlay_features_read_nothing_at_or_after_the_window_open():
+    import numpy as np
+    base, n = 0, 6000
+    rng = np.random.default_rng(1)
+    px = {c: 100 * np.exp(np.cumsum(rng.normal(0, 1e-3, n))) for c in b.COINS_964}
+    t = 5000 * 60
+    f = b.overlay_features(px, base, t, "ETH-USD")
+    assert len(f) == 11 + 8 + 11 and all(0.0 <= x <= 1.0 for x in f[11:19])
+    for c in px:
+        px[c][5000:] = 1e9                                                   # the window's own minutes and everything later
+    assert b.overlay_features(px, base, t, "ETH-USD") == f
+    assert b.overlay_features(px, base, 2000 * 60, "ETH-USD") is None        # under 24 h plus the volatility history
+
+
+def test_overlay_features_have_one_length_for_btc_itself():
+    import numpy as np
+    rng = np.random.default_rng(2)
+    px = {c: 100 * np.exp(np.cumsum(rng.normal(0, 1e-3, 6000))) for c in b.COINS_964}
+    assert len(b.overlay_features(px, 0, 5000 * 60, "BTC-USD")) == 30

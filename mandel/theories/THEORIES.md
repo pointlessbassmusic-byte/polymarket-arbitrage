@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `44db8fbac86366b5`). 898 theories. supported 67, not_supported 356, inconclusive 59, untested 94, blocked 299, parked 23.
+Rendered from `registry.json` (hash `aebeca1de2fcbef6`). 900 theories. supported 69, not_supported 356, inconclusive 59, untested 94, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (67)
+## Supported (69)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1069,6 +1069,37 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b16_gld_slv_quote_night
 - result X-b9db2dd0: supported — 2248 nights 2018 on: GLD+SLV close to the 09:31 mid +6.06 bp (NW t 2.64, bar >= 2.0) against +6.79 bp to the first trade (ratio 0.89, bar >= 0.5); GLD +5.41 / SLV +6.69 bp; 09:30:30 mid +5.96 bp
 - note: pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it.
+
+### T-965 · updown15-ten-window-patterns
+
+**Claim.** The up/down results of the last ten 15-minute windows, for the coin itself and for the other coins, call the next window's direction correctly at least 52% of the time on data never read, by at least one of five fixed predictors.
+
+- kind: underlying-strategy · origin: user-2026-12-21-15m-markets, T-964
+- statistic: accuracy per predictor on the unread sample, computed as the mean over window times of the share of coins called right, with a t-test against 0.50; windows whose close equals the open are dropped
+- null: accuracy <= 0.50
+- procedure: Coinbase one-minute candles for BTC, ETH, SOL, XRP and DOGE. Fit on 2026-06-01..2026-12-20 (all of T-964's sample, already read). Score once on 2026-01-01..2026-05-31, which is fetched after this registration and has never been read. One Holm family of five cells: (1) logistic regression on pattern counts: ups in the coin's last 10 windows, the signed length of its current streak (capped at 10), ups across the five coins in the last window, ups across the five coins over the last 10 windows, ups in BTC's last 10; (2) gradient-boosted trees (HistGradientBoostingClassifier, defaults, max_iter 200) on the raw signs: the coin's last 10, BTC's last 10, and the five-coin up count for each of the last 10 windows; (3) fixed rule: when the coin's last three or more windows moved the same way, call the opposite; (4) fixed rule: when all five coins moved the same way in the last window, call the opposite for each; (5) predictor 2 on the 20% of windows where its fitted probability is farthest from 0.5, the cut taken from the fit sample.
+- data: Coinbase Exchange public one-minute candles (local-only bundles) · min n: 5000
+- pass: a cell passes with accuracy >= 0.52 on the unread sample, Holm-adjusted one-sided p < 0.05, and accuracy >= 0.51 in each half of it by date. Supported if any cell passes. A pass is about the coins, not a venue: Polymarket US's opening ask on the reversal side has been measured at 0.509-0.517 (PS-013), so a taker there needs more than the 52% registered here
+- controls: registered 2026-12-21 before the 2026-01..05 candles were fetched; the fit sample is the one T-964 already read, so nothing is tuned on the scoring sample; features and model settings fixed here; the scoring sample is EARLIER than the fit sample, which tests whether a pattern is stable, not whether it persists forward; minute closes stand in for the 60-second settlement average
+- harness: b17_updown15_patterns
+- result X-2692abec: supported — fit 2026-06..12, scored once on unread 2026-01..05 (71587 coin-windows, minute closes as a proxy for the settlement average): 1 logistic on pattern counts 53.04% (t 10.0, n 71587); 2 boosted trees on the raw last-10 signs 51.58% (t 4.9, n 71587); 3 fade a streak of three or more 54.75% (t 8.7, n 14896); 4 fade when all five coins agreed 53.57% (t 7.8, n 40129); 5 boosted trees, most confident fifth 52.02% (t 2.4, n 9340). Passing the 52% bar: 1 logistic on pattern counts, 3 fade a streak of three or more, 4 fade when all five coins agreed
+- note: pre-registered 2026-12-21: the user asked whether the last ten results per market and across similar markets form patterns that predict from the start; T-964 used four lags and found 51.2-51.8%
+
+### T-966 · updown15-multi-horizon-overlay
+
+**Claim.** Adding price moves and price levels over the last 24 h, 12 h, 6 h, 3 h, 1 h, 45, 30, 15, 5, 3 and 1 minutes to the ten-window up/down patterns calls the next 15-minute window's direction correctly at least 52% of the time on data never read, by at least one of four fixed predictors.
+
+- kind: underlying-strategy · origin: user-2026-12-21-15m-markets, T-964, T-965
+- statistic: accuracy per predictor on the unread sample, as the mean over window times of the share of coins called right, with a t-test against 0.50; ties dropped
+- null: accuracy <= 0.50
+- procedure: Same coins, fit sample (2026-06-01..2026-12-20) and unread scoring sample (2026-01-02..2026-05-31, scored once) as updown15-ten-window-patterns; the two theories are scored in the same run and share ONE Holm family of nine cells. Features per coin and window, all from minutes that closed before the window opened: for each horizon H in {1, 3, 5, 15, 30, 45, 60, 180, 360, 720, 1440} minutes the log return over the last H minutes divided by the coin's realised volatility (root mean square of its last 96 window returns); for each H >= 15 the position of the latest price inside the range of minute closes over the last H minutes (0 = at the low, 1 = at the high); the same eleven returns for BTC; and the five pattern counts of updown15-ten-window-patterns. Cells: (6) logistic regression on these features; (7) gradient-boosted trees (HistGradientBoostingClassifier, defaults, max_iter 200); (8) predictor 7 on the fifth of windows where its fitted probability is farthest from 0.5; (9) predictor 7 on the twentieth of windows farthest from 0.5; both cuts taken from the fit sample. Reported, not judged: for every pair of coins the share of windows in which they finish the same way, and whether coin A's last window predicts coin B's next; accuracy of predictor 7 by fitted-confidence decile; the win rate of two-coin and three-coin same-window combinations against the product of the single-coin rates.
+- data: Coinbase Exchange public one-minute candles (local-only bundles) · min n: 5000
+- pass: a cell passes with accuracy >= 0.52 on the unread sample, family Holm-adjusted one-sided p < 0.05 (nine cells), and accuracy >= 0.51 in each half by date. Supported if any of cells 6-9 passes. About the coins, not a venue: the venue's opening ask on the favoured side was measured at 0.509-0.517 (PS-013)
+- controls: registered 2026-12-21 while the 2026-01..05 candles were downloading and before any of them was read; horizons are the user's list, fixed; no feature or setting is tuned on the scoring sample; the scoring sample is earlier than the fit sample (stability, not forward persistence); minute closes stand in for the 60-second settlement average
+- harness: b17_updown15_overlay
+- result X-1fb33055: error — harness raised ValueError
+- result X-b6a0d288: supported — fit 2026-06..12, scored once on unread 2026-01-02..05-31 (71112 coin-windows): 6 logistic on moves, levels and patterns 53.19% (t 11.2, n 71112); 7 boosted trees on moves, levels and patterns 51.57% (t 5.3, n 71112); 8 boosted trees, most confident fifth 53.09% (t 3.5, n 6861); 9 boosted trees, most confident twentieth 54.22% (t 1.8, n 941). Passing the 52% bar: 6 logistic on moves, levels and patterns, 8 boosted trees, most confident fifth
+- note: pre-registered 2026-12-21: the user asked to overlay moves and levels over eleven horizons on the ten-window patterns, to measure how the coins' windows move together, and to attach confidence to signals
 
 ## Not Supported (356)
 
