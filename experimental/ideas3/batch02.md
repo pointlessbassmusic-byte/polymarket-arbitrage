@@ -30,3 +30,11 @@ and Employment Taxes", 2005-10-03 to 2023-02-13) spliced to "deposits_withdrawal
 Individual/FICA", from 2023-02-14); one row per day is used (the first line on days with several). Payroll release days
 from the archive's macro-release-employment-situation file; DTB3 and DGS2 from the archive's FRED files. The archived ETF
 prices end 2026-09-30, so every window ends there. This time no result is printed until all five can be scored together.
+
+## After scoring (the registration above is unchanged)
+All five fail. 2.1: on the fresh 2019-2021 era the reversed short-volume signal is absent (A t -0.57; equities -0.15;
+bonds and metals -0.92), so 1.3's positive sign was not a stable effect. 2.2: funding-settlement hours are not weaker
+(A t -0.60; 2019-21 t -0.06; ETH t -1.19). 2.3: no CME weekend gap fill (A slope +0.26, t +1.24, the wrong way).
+2.4: the closest: after top-decile 13-week bill concessions SPY's next 5 sessions are -42.7 bp (t -1.63) and QQQ
+-57.3 bp (t -1.80), but 1994-2007 goes the other way (+25.8 bp, t +1.30). 2.5: withheld-tax growth does not move TLT
+on payroll days (t +0.13).

@@ -64,10 +64,75 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "2.1",
+   "idea": "reversed 1.3 on a fresh era: ETF short-volume ratio z leads HIGHER 5-session returns (2019-2021)",
+   "stat": "A -2.246 t -0.57 n 11152 | B -0.701 t -0.15 n 8364 | C -6.397 t -0.92 n 2788",
+   "p": 0.7143692175496174,
+   "p_B": 0.5607463136457513,
+   "p_C": 0.8206377571765773,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.2",
+   "idea": "perp funding settlement hours (ending 00/08/16 UTC) weaker than other hours",
+   "stat": "A -0.498 t -0.60 n 1734 | B -0.086 t -0.06 n 1096 | C -1.668 t -1.19 n 1004",
+   "p": 0.2726684713264684,
+   "p_B": 0.4761137586664563,
+   "p_C": 0.11743840271070516,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.3",
+   "idea": "CME weekend gap fill: Monday reverses the weekend move",
+   "stat": "A +0.261 t +1.24 n 247 | B -0.040 t -0.33 n 157 | C -0.107 t -0.69 n 143",
+   "p": 0.8927840212705747,
+   "p_B": 0.3712335709211065,
+   "p_C": 0.24417800289748445,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.4",
+   "idea": "13-week bill auction concession (top decile) leads weaker SPY over 5 sessions",
+   "stat": "A -42.705 t -1.63 n 146 | B +25.816 t +1.30 n 136 | C -57.266 t -1.80 n 146",
+   "p": 0.05198762081495511,
+   "p_B": 0.9040356621999154,
+   "p_C": 0.035946145856756435,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "2.5",
+   "idea": "withheld-tax growth surprise leads TLT down on payroll day",
+   "stat": "A +0.139 t +0.13 n 219 | B -0.072 t +1.14 n 228 | C +0.514 t -0.46 n 219",
+   "p": 0.5514233707176578,
+   "p_B": 0.8727254998727443,
+   "p_C": 0.32429036160724556,
+   "own_pass": false,
+   "batch": 2,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 5,
+ "n_tests": 10,
  "bh_cutoff_rank": 0,
- "joint_n": 104,
- "joint_cutoff_rank": 23
+ "joint_n": 109,
+ "joint_cutoff_rank": 22
 }

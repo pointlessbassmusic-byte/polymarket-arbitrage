@@ -234,3 +234,7 @@ Ideas program 3 (forced flows, new data), batch 1: all five rejected: Treasury b
 ratio, the bitcoin ETF fixing hour, tax-payment days. Several point the other way (TGA builds, tax days, ETF short volume
 all followed by slightly higher prices). New keyless data in experimental/ideas3/data: Treasury FiscalData bills since
 1979 and the daily cash balance since 2005, FINRA ETF short volume 2022-2026, Coinbase hourly BTC/ETH.
+
+Program 3, batch 2: all five rejected (reversed ETF short volume on 2019-21, crypto funding-settlement hours, CME bitcoin
+weekend gap fill, bill-auction concessions, withheld taxes as a payroll nowcast). Bill-auction concessions came closest
+(SPY t -1.63, QQQ t -1.80) but reversed in 1994-2007.
