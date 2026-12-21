@@ -24,7 +24,7 @@ class Client:
 
     def get(self, path: str, params: dict) -> dict:
         url = DATA + path + "?" + urllib.parse.urlencode(params)
-        for attempt in range(8):
+        for attempt in range(200):
             wait = self.gap - (time.time() - self.last)
             if wait > 0:
                 time.sleep(wait)
@@ -34,7 +34,10 @@ class Client:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=HDR), timeout=60) as r:
                     return json.loads(r.read())
             except urllib.error.HTTPError as e:
-                if e.code == 429 or e.code >= 500:
+                if e.code == 429:  # shared limit: wait a few seconds and retry, without giving up
+                    time.sleep(4)
+                    continue
+                if e.code >= 500:
                     time.sleep(min(60, 5 * 2 ** attempt))
                     continue
                 raise

@@ -25,7 +25,7 @@ from experimental.daytrader.sip import Client
 D = Path(__file__).resolve().parent / "data" / "p3"
 D.mkdir(parents=True, exist_ok=True)
 ET = ZoneInfo("America/New_York")
-DAILY_START, DAILY_END = "2015-12-01", "2026-12-19"
+DAILY_START, DAILY_END = "2020-06-01", "2026-12-19"
 SYM_RE = re.compile(r"^[A-Z]{1,5}(\.[A-Z])?$")
 C = Client()
 
