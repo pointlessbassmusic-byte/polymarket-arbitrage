@@ -1,0 +1,21 @@
+coverage {'no_prev_or_result': 10, 'cont_price_out_of_band': 27, 'rev_price_out_of_band': 26}
+
+CONT:  n 10203 clusters  2044 ask 0.501 loss 50.41% (break-even 48.47%) net -1.940c se 0.704 t -2.76 per$ -3.764% worst-cluster -442c
+  first half : n  5156 clusters  1032 ask 0.501 loss 51.16% (break-even 48.49%) net -2.675c se 0.989 t -2.71 per$ -5.193% worst-cluster -426c
+  second half: n  5047 clusters  1012 ask 0.501 loss 49.63% (break-even 48.44%) net -1.189c se 1.003 t -1.19 per$ -2.306% worst-cluster -442c
+  KXBTC15M  : n  2043 clusters  2043 ask 0.496 loss 50.02% (break-even 48.96%) net -1.069c se 1.020 t -1.05 per$ -2.094% worst-cluster -91c
+  KXETH15M  : n  2036 clusters  2036 ask 0.494 loss 50.69% (break-even 49.10%) net -1.585c se 1.017 t -1.56 per$ -3.113% worst-cluster -93c
+  KXSOL15M  : n  2041 clusters  2041 ask 0.504 loss 50.22% (break-even 48.14%) net -2.081c se 1.022 t -2.04 per$ -4.013% worst-cluster -92c
+  KXXRP15M  : n  2040 clusters  2040 ask 0.503 loss 51.27% (break-even 48.26%) net -3.018c se 1.006 t -3.00 per$ -5.834% worst-cluster -93c
+  KXDOGE15M : n  2043 clusters  2043 ask 0.507 loss 49.83% (break-even 47.88%) net -1.947c se 1.015 t -1.92 per$ -3.735% worst-cluster -92c
+
+REV:  n 10204 clusters  2044 ask 0.511 loss 49.60% (break-even 47.46%) net -2.139c se 0.704 t -3.04 per$ -4.071% worst-cluster -449c
+  first half : n  5156 clusters  1032 ask 0.511 loss 48.84% (break-even 47.42%) net -1.420c se 0.989 t -1.44 per$ -2.700% worst-cluster -449c
+  second half: n  5048 clusters  1012 ask 0.510 loss 50.38% (break-even 47.50%) net -2.874c se 1.003 t -2.87 per$ -5.474% worst-cluster -416c
+  KXBTC15M  : n  2043 clusters  2043 ask 0.514 loss 49.98% (break-even 47.08%) net -2.896c se 1.020 t -2.84 per$ -5.473% worst-cluster -92c
+  KXETH15M  : n  2036 clusters  2036 ask 0.516 loss 49.31% (break-even 46.91%) net -2.401c se 1.017 t -2.36 per$ -4.523% worst-cluster -93c
+  KXSOL15M  : n  2042 clusters  2042 ask 0.508 loss 49.80% (break-even 47.74%) net -2.063c se 1.022 t -2.02 per$ -3.948% worst-cluster -95c
+  KXXRP15M  : n  2040 clusters  2040 ask 0.509 loss 48.73% (break-even 47.62%) net -1.102c se 1.007 t -1.09 per$ -2.104% worst-cluster -94c
+  KXDOGE15M : n  2043 clusters  2043 ask 0.506 loss 50.17% (break-even 47.94%) net -2.232c se 1.015 t -2.20 per$ -4.287% worst-cluster -93c
+
+raw continuation rate (entries in band): 0.4959
