@@ -21,8 +21,12 @@ START = "2018-01-02"
 
 def load_quotes():
     ref = "origin/capture/quotes"
-    files = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", ref],
-                           capture_output=True, text=True, check=True).stdout.split()
+    subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", "capture/quotes:refs/remotes/origin/capture/quotes"],
+                   capture_output=True)
+    ls = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", ref], capture_output=True, text=True)
+    if ls.returncode != 0:
+        return {}
+    files = ls.stdout.split()
     q = {}
     for f in files:
         if not f.endswith(".jsonl"):
