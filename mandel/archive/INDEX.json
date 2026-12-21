@@ -73053,6 +73053,23 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {d, s, open_spread_bp, close_spread_bp, open_lag_s, open_mid_bp, open30_mid_bp, close_mid_bp}"
+  },
+  "coinbase-session-marks-BTC-USD": {
+   "name": "coinbase-session-marks-BTC-USD",
+   "kind": "data",
+   "path": "mandel/archive/data/coinbase-session-marks-BTC-USD.jsonl.gz",
+   "created_at": "2026-12-21T20:06:06.676041+00:00",
+   "rows": 3032,
+   "bytes": 42683,
+   "sha256": "5ab968241fb607682352e22ed60c2af6baaa005ff38714e3832a21f44b1cb32a",
+   "tags": [
+    "T-761",
+    "coinbase"
+   ],
+   "recipe": "api.exchange.coinbase.com /products/BTC-USD/candles granularity=60 at 09:30 and 16:00 ET of each NYSE session 2018-01-02..2024-01-10; value.price is that minute's open",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": ""
   }
  }
 }

@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `f048a6c41b13bd3d`). 893 theories. supported 66, not_supported 349, inconclusive 59, untested 97, blocked 299, parked 23.
+Rendered from `registry.json` (hash `8c64bf8b48f9fa1a`). 893 theories. supported 67, not_supported 350, inconclusive 59, untested 95, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (66)
+## Supported (67)
 
 ### T-06 · price-series-are-multifractal
 
@@ -995,6 +995,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-655571fb: supported — miners minus placebo, beta-adjusted overnight +7.82 bp a night, NW t 2.54, n 2250; halves +6.43 / +9.58 bp; miners raw +9.94 bp (+5.94 net of 2 bp a side); PHYS raw +7.92 bp; bar: t >= 2.0 and both halves > 0
 - note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-907 · tip-month-end-extension-auction-dose
+
+**Claim.** On TIP (2003-12..2026-11, adjusted closes), the last-NYSE-session return exceeds the mean of other sessions by at least 3 bp net of 1 bp a side, positive in both halves. Reported alongside: the residual TIP minus beta x IEF on that session exceeds its other-session mean, and the last-session residual rises with the month's TIPS supply dose.
+
+- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): TIPS month-end index extension with an auction-supply dose, https://www.betashares.com.au/wp-content/uploads/2023/09/UTIP-methodology.pdf, https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf
+- statistic: Primary: mean last-session TIP log return minus mean on other sessions (bp). Secondary: the same difference for r_TIP - b*r_IEF, with b the OLS beta over the 252 sessions ending T-1. Tertiary: HAC slope of the last-session residual on standardized D_m = sum over TIPS issues with issue_date in (previous month's last business day, this month's last business day] of offering_amt x original term in years (D_m = 0 if none).
+- null: Primary difference <= 0; residual difference <= 0; slope <= 0.
+- procedure: Month-end = last NYSE session in daily-history-TIP. Hold TIP close(T-1) to close(T). Studentized circular block bootstrap (21-session blocks) for both differences. Halves 2003-12..2014-12 / 2015-01..2026-11. Report splits at 2021-01-14 (index pricing 3 pm to 4 pm) and 2023-02-01 (TIP moved to the ICE index). Dose slope with and without calendar-month dummies. Diagnostics only: mean T-2..T and T+1..T+2 excess. Synthetic TIPS return from fred-DFII10 as a check. Ex-dividend sessions flagged.
+- data: daily-history-TIP, daily-events-TIP, daily-history-IEF, fred-DFII10 (archived); Treasury Fiscal Data auctions_query, TIPS records 1997-2026 (keyless). · min n: 275
+- pass: Primary difference >= 3 bp net, one-sided bootstrap p < 0.05, both halves > 0. Call it a TIPS-index flow only if the residual difference is > 0 with one-sided p < 0.10. Otherwise record the pass as T-574's nominal premium carried into TIP, adding no independent weight. The dose slope is reported, not required.
+- controls: Holm across this lane's pass-bearing family (this row, LQD residual, bond-leg sign, quarter-end gap, Friday dose). FOMC and pre-holiday overlaps reported. MDE stated before the run: last-session SE is about 2-3 bp on roughly 275 month-ends.
+- harness: b17_tip_month_end
+- result X-79b35abc: supported — 276 month ends 2003-12..2026-11: TIP last session minus other sessions +9.94 bp, +7.94 net of 1 bp a side (bar >= 3; bootstrap p 0.000, bar < 0.05); halves +13.06 / +7.05; residual over IEF +2.98 bp (p 0.022): a TIPS-specific flow
+- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-918 · miners-overnight-vol-matched-placebo
 
 **Claim.** From 2018-01 to 2026-12, the equal-weight GDX+GDXJ+SIL close-to-next-open return minus beta x SPY's same-night return exceeds the same beta-adjusted excess of an equal-weight placebo of the three non-metal, non-futures ETFs whose 2010-2017 overnight log-return SD is closest to the miners basket's mean.
@@ -1055,7 +1070,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b9db2dd0: supported — 2248 nights 2018 on: GLD+SLV close to the 09:31 mid +6.06 bp (NW t 2.64, bar >= 2.0) against +6.79 bp to the first trade (ratio 0.89, bar >= 0.5); GLD +5.41 / SLV +6.69 bp; 09:30:30 mid +5.96 bp
 - note: pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it.
 
-## Not Supported (349)
+## Not Supported (350)
 
 ### T-02 · longshot-bias
 
@@ -6230,6 +6245,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-0061ea37: not_supported — TLT 2002-07..2023-12, 20 start-day phases pooled (rule 10; per-phase mean range (i) -76.37 bp..+8.66 bp, (ii) -55.51 bp..+11.88 bp); IEF reported: (i) -12.53 bp p 0.9216 (MC +/-0.0053), (ii) -15.47 bp p 0.9477 (MC +/-0.0026); discovery family: the 2,254-triple IC scan, disclosed — failed: TLT pooled mean > 0 with one-sided studentized block-bootstrap p < 0.05 under BOTH readings (rule 11): (i) own 20-day reversal mean -36.16 bp per decision, p 0.9771 (MC +/-0.0029), 2176 active days; (ii) DGS10 20-day lead mean -32.49 bp, p 0.9608 (MC +/-0.0038), 2185 active days; studentized block bootstrap, blocks of 60 days; both halves positive under both readings (2002-07..2012-12 / 2013-01..2023-12): (i) -10.93 bp / -55.78 bp; (ii) -14.47 bp / -45.52 bp
 - note: pre-registered before any run on the 2002-2023 window; the 2024-2026 confirmation periods were seen and are excluded from the pass
 
+### T-761 · ibit-overnight-session-drift
+
+**Claim.** On IBIT from 2024-01-18 to 2026-04-07 (pre-NGHT), holding from the official close to the next official open earns a positive mean net return per session, and its mean return per hour of BTC trading exceeds the session leg's (09:30-16:00 ET) mean return per hour; Coinbase BTC-USD from 2021-10-18 to 2024-01-10 agrees in sign on the per-hour comparison.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-15 (cryptous): IBIT overnight session drift, https://www.thedailyupside.com/etf/thematics-sectors/morgan-stanleys-bitcoin-etf-launches-as-a-new-vampire-fund-rises-from-the-crypto, https://news.bgov.com/financial-accounting/new-bitcoin-etf-chases-gains-that-come-while-wall-street-sleeps, https://quantpedia.com/how-to-profitably-trade-bitcoins-overnight-sessions/
+- statistic: (1) mean net overnight return per session, HAC t; (2) per-hour difference d = mean(r_overnight / h_overnight) - mean(r_session / 6.5), h_overnight = 17.5 on weekday nights and the actual hours over weekends and holidays; block-bootstrap CI
+- null: (1) mean net overnight return <= 0; (2) d <= 0
+- procedure: Buy IBIT at the official close (MOC), sell at the next official open (MOO), 1 bp per side. Compute d on the same sessions. Replication: Coinbase 1-minute (or 5-minute) candles, overnight = 16:00 ET close to 09:30 ET open of the next NYSE session, session = 09:30-16:00 ET, DST-aware. Report 2018-01..2021-10-17 and the post-NGHT sample (2026-04-08 on) separately; neither is required to pass.
+- data: IBIT daily official open/close (Yahoo/Alpaca); Coinbase BTC-USD 1m/5m public candles; NYSE calendar. · min n: 500
+- pass: (1) mean net overnight > 0 with HAC t >= 2.0 and both halves positive; (2) d > 0 with bootstrap 95% lower bound > 0; (3) Coinbase 2021-10..2024-01 d > 0. All three required.
+- controls: Exclude the first 5 IBIT sessions; weekends and holidays reported separately; official auction prints only; counts as a trial in the calendar-sleeve DSR family (T-348, T-549, T-562, T-563).
+- harness: b17_ibit_overnight
+- result X-db6d1c01: not_supported — 554 IBIT nights to 2026-04-07: net overnight +18.39 bp (HAC t 1.97, bar >= 2.0; halves +32.75 / +4.02); per hour night minus session +2.793 bp (lower 95% +0.543); Coinbase 2021-10..2024-01 +1.885 bp per hour on 560 nights
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-837 · variance-risk-premium-eem-vxeem
 
 **Claim.** Over 2011-03 to 2026-11, VXEEM-implied variance (VXEEM/100)^2 exceeds the realised variance of EEM over the following 21 sessions (annualised) on average, with a mean 21-day VRP ratio 1 - RV/IV^2 above 0.15.
@@ -7404,7 +7434,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (97)
+## Untested (95)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -7495,19 +7525,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi markets and candles (keyless); ERCOT public SPP reports (NP6-905-CD real-time; day-ahead SPP report). · min n: 40
 - pass: Brier difference < 0 with CI excluding zero over >= 40 weeks AND taker net >= +1c with t >= 2.0 clustered by week. Capacity is reported; a PASS is research only.
 - controls: Placebo: the snapshot at event open (no observed hours). Strikes already decided (bounded by the observed sum) are reported apart.
-- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-761 · ibit-overnight-session-drift
-
-**Claim.** On IBIT from 2024-01-18 to 2026-04-07 (pre-NGHT), holding from the official close to the next official open earns a positive mean net return per session, and its mean return per hour of BTC trading exceeds the session leg's (09:30-16:00 ET) mean return per hour; Coinbase BTC-USD from 2021-10-18 to 2024-01-10 agrees in sign on the per-hour comparison.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-15 (cryptous): IBIT overnight session drift, https://www.thedailyupside.com/etf/thematics-sectors/morgan-stanleys-bitcoin-etf-launches-as-a-new-vampire-fund-rises-from-the-crypto, https://news.bgov.com/financial-accounting/new-bitcoin-etf-chases-gains-that-come-while-wall-street-sleeps, https://quantpedia.com/how-to-profitably-trade-bitcoins-overnight-sessions/
-- statistic: (1) mean net overnight return per session, HAC t; (2) per-hour difference d = mean(r_overnight / h_overnight) - mean(r_session / 6.5), h_overnight = 17.5 on weekday nights and the actual hours over weekends and holidays; block-bootstrap CI
-- null: (1) mean net overnight return <= 0; (2) d <= 0
-- procedure: Buy IBIT at the official close (MOC), sell at the next official open (MOO), 1 bp per side. Compute d on the same sessions. Replication: Coinbase 1-minute (or 5-minute) candles, overnight = 16:00 ET close to 09:30 ET open of the next NYSE session, session = 09:30-16:00 ET, DST-aware. Report 2018-01..2021-10-17 and the post-NGHT sample (2026-04-08 on) separately; neither is required to pass.
-- data: IBIT daily official open/close (Yahoo/Alpaca); Coinbase BTC-USD 1m/5m public candles; NYSE calendar. · min n: 500
-- pass: (1) mean net overnight > 0 with HAC t >= 2.0 and both halves positive; (2) d > 0 with bootstrap 95% lower bound > 0; (3) Coinbase 2021-10..2024-01 d > 0. All three required.
-- controls: Exclude the first 5 IBIT sessions; weekends and holidays reported separately; official auction prints only; counts as a trial in the calendar-sleeve DSR family (T-348, T-549, T-562, T-563).
 - note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-763 · kxbtcd-upside-longshot-maker-fade
@@ -8340,19 +8357,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi /markets/trades and /historical/trades, candles, results; keyless. · min n: 300
 - pass: |Difference| >= 1pp with day-clustered two-sided p < 0.05 and >= 300 entries per subset; only a positive difference with the longshot-flow subset netting > 0 after fee goes to paper.
 - controls: Trades strictly before entry; 70% threshold fixed; Holm with the lane.
-- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-907 · tip-month-end-extension-auction-dose
-
-**Claim.** On TIP (2003-12..2026-11, adjusted closes), the last-NYSE-session return exceeds the mean of other sessions by at least 3 bp net of 1 bp a side, positive in both halves. Reported alongside: the residual TIP minus beta x IEF on that session exceeds its other-session mean, and the last-session residual rises with the month's TIPS supply dose.
-
-- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): TIPS month-end index extension with an auction-supply dose, https://www.betashares.com.au/wp-content/uploads/2023/09/UTIP-methodology.pdf, https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf
-- statistic: Primary: mean last-session TIP log return minus mean on other sessions (bp). Secondary: the same difference for r_TIP - b*r_IEF, with b the OLS beta over the 252 sessions ending T-1. Tertiary: HAC slope of the last-session residual on standardized D_m = sum over TIPS issues with issue_date in (previous month's last business day, this month's last business day] of offering_amt x original term in years (D_m = 0 if none).
-- null: Primary difference <= 0; residual difference <= 0; slope <= 0.
-- procedure: Month-end = last NYSE session in daily-history-TIP. Hold TIP close(T-1) to close(T). Studentized circular block bootstrap (21-session blocks) for both differences. Halves 2003-12..2014-12 / 2015-01..2026-11. Report splits at 2021-01-14 (index pricing 3 pm to 4 pm) and 2023-02-01 (TIP moved to the ICE index). Dose slope with and without calendar-month dummies. Diagnostics only: mean T-2..T and T+1..T+2 excess. Synthetic TIPS return from fred-DFII10 as a check. Ex-dividend sessions flagged.
-- data: daily-history-TIP, daily-events-TIP, daily-history-IEF, fred-DFII10 (archived); Treasury Fiscal Data auctions_query, TIPS records 1997-2026 (keyless). · min n: 275
-- pass: Primary difference >= 3 bp net, one-sided bootstrap p < 0.05, both halves > 0. Call it a TIPS-index flow only if the residual difference is > 0 with one-sided p < 0.10. Otherwise record the pass as T-574's nominal premium carried into TIP, adding no independent weight. The dose slope is reported, not required.
-- controls: Holm across this lane's pass-bearing family (this row, LQD residual, bond-leg sign, quarter-end gap, Friday dose). FOMC and pre-holiday overlaps reported. MDE stated before the run: last-session SE is about 2-3 bp on roughly 275 month-ends.
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-913 · bndx-hedged-international-month-end

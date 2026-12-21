@@ -32009,11 +32009,15 @@
     "pass": "(1) mean net overnight > 0 with HAC t >= 2.0 and both halves positive; (2) d > 0 with bootstrap 95% lower bound > 0; (3) Coinbase 2021-10..2024-01 d > 0. All three required.",
     "controls": "Exclude the first 5 IBIT sessions; weekends and holidays reported separately; official auction prints only; counts as a trial in the calendar-sleeve DSR family (T-348, T-549, T-562, T-563)."
    },
-   "experiments": [],
+   "experiments": [
+    "b17_ibit_overnight"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-db6d1c01"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "cryptous",
@@ -38891,11 +38895,15 @@
     "pass": "Primary difference >= 3 bp net, one-sided bootstrap p < 0.05, both halves > 0. Call it a TIPS-index flow only if the residual difference is > 0 with one-sided p < 0.10. Otherwise record the pass as T-574's nominal premium carried into TIP, adding no independent weight. The dose slope is reported, not required.",
     "controls": "Holm across this lane's pass-bearing family (this row, LQD residual, bond-leg sign, quarter-end gap, Friday dose). FOMC and pre-holiday overlaps reported. MDE stated before the run: last-session SE is about 2-3 bp on roughly 275 month-ends."
    },
-   "experiments": [],
+   "experiments": [
+    "b17_tip_month_end"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-79b35abc"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "rebalanceflow",

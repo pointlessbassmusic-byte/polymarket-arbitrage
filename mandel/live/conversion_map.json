@@ -19,6 +19,12 @@
     "T-234"
    ],
    "why": "the XSP put credit spread is the OTM bull put spread of T-131 and sells the S&P variance premium of T-234"
+  },
+  "T-576": {
+   "theories": [
+    "T-907"
+   ],
+   "why": "TIP's month-end session is the Treasury month-end premium the IEF arm already holds; 7 of its 10 bp is the nominal leg. The +3 bp residual over IEF (p 0.022) is a candidate for a TIP shadow column on the same signal days, not a separate arm"
   }
  },
  "not_a_trade": {

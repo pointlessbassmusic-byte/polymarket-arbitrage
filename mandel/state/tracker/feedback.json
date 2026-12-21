@@ -8,8 +8,8 @@
   "A": 6,
   "-": 7
  },
- "supported": 66,
- "converted": 25,
+ "supported": 67,
+ "converted": 26,
  "reaching_live": 6,
  "lineage": [
   {
@@ -387,6 +387,19 @@
    "weakest": "D"
   },
   {
+   "theory": "T-907",
+   "slug": "tip-month-end-extension-auction-dose",
+   "arms": [
+    {
+     "id": "T-576",
+     "grade": "A",
+     "progress": 0.0417,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "A"
+  },
+  {
    "theory": "T-918",
    "slug": "miners-overnight-vol-matched-placebo",
    "arms": [
@@ -495,5 +508,5 @@
  ],
  "backlog_options": 15,
  "findings": 25,
- "tradeable": 41
+ "tradeable": 42
 }
