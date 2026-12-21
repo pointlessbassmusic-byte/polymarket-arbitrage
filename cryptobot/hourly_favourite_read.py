@@ -15,6 +15,7 @@ spread at most 5 cents, the quadratic fee paid.
     python -m cryptobot.hourly_favourite_read pull --state state/hourly_fav    # hours; resumable
     python -m cryptobot.hourly_favourite_read status --state state/hourly_fav
     python -m cryptobot.hourly_favourite_read read --state state/hourly_fav
+    python -m cryptobot.hourly_favourite_read maker --state state/hourly_fav   # the resting-order variant, same pull
 """
 from __future__ import annotations
 
@@ -79,11 +80,15 @@ def window(markets: list[dict]) -> list[dict]:
             and MIN_SPAN <= m["close_ts"] - m["open_ts"] <= MAX_SPAN]
 
 
-def read(markets: list[dict], bars: dict) -> dict:
+def read(markets: list[dict], bars: dict, rule: str = "favourite") -> dict:
+    """`rule` "favourite" buys at the ask and pays the fee (the registered
+    read); "maker" rests a bid one cent under the ask, pays no fee, and
+    counts only when a later trade goes a cent through it
+    (kalshi-btc-hourly-favourite-maker-oos)."""
     ms = window(markets)
-    res = {"markets": len(ms), "hours": len({m["event"] for m in ms}), "by_minute": {}}
+    res = {"markets": len(ms), "hours": len({m["event"] for m in ms}), "by_minute": {}, "rule": rule}
     for mins in BT.DECISION_MINUTES:
-        ts = BT.trades(ms, bars, mins, "favourite")
+        ts = BT.trades(ms, bars, mins, rule)
         st = BT.summarize(ts)
         if st.get("n"):
             a = [t["net"] for t in ts if t["ts"] < SPLIT]
@@ -106,8 +111,10 @@ def passes(res: dict) -> str:
 
 
 def render(res: dict) -> str:
-    o = [f"kalshi-btc-hourly-favourite-oos: {res['markets']} traded hourly contracts in {res['hours']} hours, "
-         f"{SINCE.date()} to {(UNTIL - dt.timedelta(days=1)).date()}; favourite 0.85-0.97 at the ask with the fee"]
+    maker = res.get("rule") == "maker"
+    o = [f"kalshi-btc-hourly-favourite-{'maker-' if maker else ''}oos: {res['markets']} traded hourly contracts in {res['hours']} hours, "
+         f"{SINCE.date()} to {(UNTIL - dt.timedelta(days=1)).date()}; favourite 0.85-0.97 "
+         + ("with a resting bid one cent under the ask, no fee, filled only when a later trade goes through it" if maker else "at the ask with the fee")]
     for mins, f in res["by_minute"].items():
         if not f.get("n"):
             o.append(f"  {mins} min before: no trades")
@@ -122,7 +129,7 @@ def render(res: dict) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("pull", "status", "read"))
+    ap.add_argument("cmd", choices=("pull", "status", "read", "maker"))
     ap.add_argument("--state", type=Path, default=Path("state/hourly_fav"))
     ap.add_argument("--pace", type=float, default=0.8)
     a = ap.parse_args(argv)
@@ -132,14 +139,14 @@ def main(argv=None) -> int:
         print(status(a.state))
         return 0
     print(status(a.state))
-    if a.cmd == "read":
+    if a.cmd in ("read", "maker"):
         c = KalshiBinaries(a.state)
         s = c.status() if c.markets_file.exists() else {"markets": 0, "with_candles": 0}
         if not (c.dir / "listed.ok").exists() or s["markets"] != s["with_candles"]:
             print("the pull is not complete; the read is refused until it is (a partial window is not the registered test)")
             return 1
         markets, bars = BT.load(a.state)
-        print(render(read(markets, bars)))
+        print(render(read(markets, bars, "maker" if a.cmd == "maker" else "favourite")))
     return 0
 
 

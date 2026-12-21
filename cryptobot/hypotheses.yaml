@@ -1147,3 +1147,17 @@
   rerun: "python -m cryptobot.kalshi_allcat_study pull --scratch <dir> && python -m cryptobot.kalshi_allcat_study run --scratch <dir>"
   preregistered: true
   trials_run: 0
+
+- id: kalshi-btc-hourly-favourite-maker-oos
+  title: "Out-of-sample read of the resting-order variant: bid one cent under the hourly BTC favourite's ask, no fee"
+  source: "kalshi-btc-hourly-tails (2026-10-13, in sample: the resting bid lost 1.7% and 3.4% per $, t -1.5 and -2.5, 'fills come when the hour is going the other way'); kalshi-btc-hourly-favourite-oos (2026-12-21: the taker favourite keeps a one-point edge before the fee and +0.12% after it); operator direction 2026-12-21 to test entry by resting order"
+  claim: "On KXBTCD hourly contracts closing 2026-10-14 to 2026-12-13, resting a bid one cent under the favourite's ask 30 and 15 minutes before the print (favourite 0.85-0.97, spread at most 5 cents, no fee on this series for a resting order) nets > 0 per dollar on the orders that fill."
+  test: "cryptobot.hourly_favourite_read maker: binary_tails_study.trades(rule='maker'), the code written on 2026-10-13 and unchanged since, on the pull already on the server for kalshi-btc-hourly-favourite-oos (34,603 traded hourly contracts, 2026-10-18 to 2026-12-13). A fill is counted only when a later minute's last trade is a cent or more through the bid; unfilled orders are no trade. Net per dollar, t clustered by the hour, halves split at 2026-11-13. Registered before the maker rule was run on this window; the taker result on the same window has been seen (+0.12% / +0.15%), the maker result has not. One trial. Known limits, stated before the run: minute closes miss trades inside the minute and carry no queue position, so real fills would differ in both directions."
+  success: "Written before the run, the same bar as the taker read: CANDIDATE for the runner's paper stage if at BOTH decision times net > 0 with cluster t >= 2.0 over >= 1,000 hours and both halves positive; KILLED if net is negative at both times (the second sample to say resting orders fill when they are wrong); otherwise inconclusive."
+  data: "state/hourly_fav/kalshi_binaries (on the server)"
+  result: "PRE-REGISTERED 2026-12-21; not yet run (./desk.sh hourlyfav maker)"
+  verdict: inconclusive
+  regime: "not yet run"
+  rerun: "python -m cryptobot.hourly_favourite_read maker --state state/hourly_fav"
+  preregistered: true
+  trials_run: 0

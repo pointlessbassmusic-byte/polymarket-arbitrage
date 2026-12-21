@@ -37,8 +37,8 @@
 #   ./desk.sh account     every fill and settlement on the Kalshi account, from any app or bot (read-only)
 #   ./desk.sh strategies  every runner strategy: stage, paper and real record, and whether the next stage is open
 #   ./desk.sh strategy NAME STAGE   move a strategy to off | paper | micro | real (real stages are refused until their gate is met)
-#   ./desk.sh hourlyfav start|status|read   the hourly BTC favourite test (kalshi-btc-hourly-favourite-oos): start the
-#                         background pull (7 to 10 hours, survives closing the terminal), check it, then read the verdict
+#   ./desk.sh hourlyfav start|status|read|maker   the hourly BTC favourite test (kalshi-btc-hourly-favourite-oos): start the
+#                         background pull (7 to 10 hours, survives closing the terminal), check it, read the verdict; maker = the resting-order variant
 #   ./desk.sh lateday     the late-day momentum backtest on SPY and QQQ (late-day-momentum-etf): pulls six years of bars, about 10 minutes
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
@@ -350,8 +350,9 @@ cmd_hourlyfav() {
       hf_docker logs --tail 3 "$HF_NAME" 2>&1 | sed 's/^/  log: /' || true
       ;;
     read) dc run --rm desk python -m cryptobot.hourly_favourite_read read --state /data/hourly_fav ;;
+    maker) dc run --rm desk python -m cryptobot.hourly_favourite_read maker --state /data/hourly_fav ;;
     stop) hf_docker stop "$HF_NAME" >/dev/null 2>&1 && echo "stopped; ./desk.sh hourlyfav start resumes it" || echo "it was not running" ;;
-    *) echo "usage: ./desk.sh hourlyfav start|status|read|stop"; exit 1 ;;
+    *) echo "usage: ./desk.sh hourlyfav start|status|read|maker|stop"; exit 1 ;;
   esac
 }
 

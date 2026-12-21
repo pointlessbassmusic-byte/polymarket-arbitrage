@@ -34,3 +34,14 @@ def test_rule_and_window():
 
 def test_status_before_start(tmp_path):
     assert "not started" in H.status(tmp_path)
+
+
+def test_maker_variant_needs_a_fill_and_pays_no_fee():
+    ms, bars = _set(1300, 25)
+    assert all(not H.read(ms, bars, "maker")["by_minute"][m].get("n") for m in (30, 15))   # price never trades through the bid
+    for m in ms:                                           # the last trade dips two cents under the ask after the decision bar
+        for b in bars[m["ticker"]][-10:]:
+            b[3] = 0.88
+    res = H.read(ms, bars, "maker")
+    f = res["by_minute"][30]
+    assert f["n"] == 1300 and abs(f["net"] - (0.96 - 0.89) / 0.89) < 1e-9 and "resting bid" in H.render(res)

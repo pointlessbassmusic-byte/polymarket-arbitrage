@@ -126,5 +126,5 @@ def test_strategy_real_stage_asks_for_REAL(repo):
 
 def test_hourlyfav_usage_and_help(repo):
     r = run(repo, "hourlyfav", "bogus")
-    assert r.returncode == 1 and "start|status|read" in r.stdout
-    assert "hourlyfav start|status|read" in run(repo, "help").stdout
+    assert r.returncode == 1 and "start|status|read|maker" in r.stdout
+    assert "hourlyfav start|status|read|maker" in run(repo, "help").stdout
