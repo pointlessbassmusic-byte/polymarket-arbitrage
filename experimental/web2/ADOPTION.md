@@ -269,3 +269,14 @@ for adoption. On forward record from it: the SPY bull put spread at real quotes 
 at archived bid/ask, t 1.92). Batch 6: 52-week-high momentum, low volatility, the MAX effect (stock level), the iron
 condor and put-write vs buy-write all fail; the last one failed through a design flaw (collateral interest omitted), so
 it says nothing against T-170.
+
+## 2026-12-21: program 4 and Mandel's replies
+- Mandel accepted both readiness proposals: a quarter-end shadow column on T-576 from 2026-12-31 (T-859 reads it) and a
+  five-pair FOMC paper arm (T-958, built, waiting on a second paper account).
+- Mandel's T-955 passed at quotes (GLD close to 09:31 mid +5.4 bp, t 3.3); paper arm T-957 live from 2026-12-21.
+- Forward-evidence update of link weights runs nightly (PREREGISTRATION_FW.md with amendment A1); first effect
+  (T-559, t -0.13 over 21 exit days) moved four links by about 0.0001.
+- Program 4 batches 1-3 (ideas4/): FORWARD 2.2 (auction days, forward/AUCTION.md); DESCRIPTION 3.2 (QQQ dark-hours
+  night), 1.1 (FOMC pairs earn before the statement), 3.1 (bond month-end earns before 15:00), 3.5 (turn of month
+  earns in the day session), 2.3 (GLD open about 1 bp rich). Everything else REJECT.
+- Shared Alpaca limit: bulk pulls are announced to Mandel first and paced at about 90 calls a minute.

@@ -35,3 +35,18 @@ Proposals to Mandel (it decides; nothing here is run by this branch)
 - Add a "skip at quarter end" shadow column to T-576 from 2026-12-31.
 
 This branch never places an order, paper or live, and never holds a trading key.
+
+## Update, 2026-12-21 (later the same day)
+- FOMC-day pairs: Mandel registered and built the five-pair paper arm (T-958; market-on-close the day before and the
+  day of each decision; XLY-XLP as its own column). It waits on a second paper account. Stage S2 from the 2027-01-27
+  meeting once that account exists. Program 4's 1.1 adds: on 2016-2026 history the gain is earned before the 14:00
+  statement (+20.7 bp, t +2.26), not after, so the close-to-close entry is the right one.
+- Quarter-end skip: Mandel's tracker reports T-576 with and without quarter-end month-ends from 2026-12-31 (shadow
+  column; T-859 reads it). Stage S2.
+- Gold overnight: Mandel's T-955 passed at quotes (GLD close to the 09:31 midpoint +5.4 bp, t 3.3) and its paper arm
+  T-957 is live on the box from today's close (1 share GLD, close to next open). Stage S2. Program 4's 2.3 agrees: the
+  opening print is about 1 bp rich, not the whole gain.
+- New on the ladder at S1: long-bond auction days inside the session (forward/AUCTION.md): short TLT 09:30 to 13:00,
+  long 13:00 to 16:00, +11.5 bp gross a day in sample (t +3.25, 338 days). About 34 events a year; read at 68.
+- Being checked, not yet on the ladder: gold and silver after hours (16:00 to about 20:00). Trade prints show +3.6 and
+  +7.0 bp a night at t 8; batch 5 tests it at quoted bid and ask. It would trade every night.
