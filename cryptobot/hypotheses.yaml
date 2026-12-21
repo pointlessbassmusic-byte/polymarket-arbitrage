@@ -1057,12 +1057,12 @@
   test: "cryptobot.late_day_study (written before its bars were pulled; runs on the server, which holds the Alpaca key): Alpaca IEX 5-minute bars 2020-08-01 to 2026-12-18, regular hours. Per session and ETF: r_open = close of the 09:55 bar / prior session's 15:55 bar close - 1; r_last = 15:55 bar close / 15:25 bar close - 1; trade sign(r_open) x r_last - 2 bp. Half days (no 15:55 bar) are skipped. Reported per ETF and pooled: mean net in bp, t, hit rate, by year, halves; and the regression slope of r_last on r_open. Variant registered beside it: only on days when |r_open| is above its trailing 60-session median (the papers find the effect on volatile days). Trials: 2 ETFs x 2 variants = 4."
   success: "Written before any bar was pulled: CANDIDATE for the paper runner on an ETF variant if net >= +1.5 bp a trade at t >= 2.5 over >= 500 trades with both halves positive and at least 5 of the 7 calendar years positive; KILLED for an ETF if both variants are net negative; otherwise inconclusive. IEX is a thin slice of the tape, so a candidate is re-read on the paper runner's own quotes before any money."
   data: "state/late_day/<SYM>_5m.pkl (Alpaca IEX 5-minute bars)"
-  result: "PRE-REGISTERED 2026-12-21; not yet run (needs the server's Alpaca key: ./desk.sh lateday)"
-  verdict: inconclusive
-  regime: "not yet run"
+  result: "RUN 2026-12-21 on the server (Alpaca IEX 5-minute bars, 2020-08 to 2026-12-18): KILLED on both ETFs; the sign is the opposite of the claim. SPY 1,575 sessions: slope of r_last on r_open -0.029 (t -3.2); all days -3.2 bp a trade net (t -4.9, hit 42%, halves -4.1 / -2.3, all 7 years negative); big open -4.4 bp (t -4.3, n 744, all 7 years negative). QQQ 1,574 sessions: slope -0.011 (t -1.4); all days -3.3 bp (t -4.3, hit 45%, halves -4.7 / -2.0, all 7 years negative); big open -4.1 bp (t -3.5, n 762, all 7 years negative). Gross of the 2 bp cost the rule still loses about 1 to 2 bp a trade, so the published momentum is absent here and, if anything, the last half hour leans against the open. The reverse trade was not registered and its gross (about +1 to +2 bp) is under the 2 bp cost, so it is not a candidate either."
+  verdict: killed
+  regime: "2020-08 to 2026-12, SPY and QQQ, IEX prints; every calendar year negative on every cell"
   rerun: "python -m cryptobot.late_day_study --cache state/late_day --fetch"
   preregistered: true
-  trials_run: 0
+  trials_run: 4
 
 - id: kalshi-btc-hourly-favourite-oos
   title: "Out-of-sample read: buy the favourite on Kalshi's hourly BTC above/below contracts 30 and 15 minutes before the print"

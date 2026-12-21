@@ -2052,7 +2052,11 @@ it shows on DOGE and SHIB. SOL alone looks like the memecoins (+3.4% on
 52 trades, t 1.9) but one coin of 14 is what chance gives. The live bot
 stays on DOGE and kSHIB.
 
-**Waiting on the server.** `late-day-momentum-etf` (the first half
-hour's direction traded in the last half hour, SPY and QQQ) needs the
-Alpaca bars: `./desk.sh lateday`. Kalshi lists SPY and QQQ perps, so a
-pass would trade there.
+**Late-day momentum: killed (run on the server 2026-12-21).**
+`late-day-momentum-etf` (the first half hour's direction traded in the
+last half hour) loses on both ETFs, in both variants, in every calendar
+year from 2020 to 2026: SPY -3.2 bp a trade net of 2 bp (t -4.9, 1,574
+days), -4.4 bp on big-open days; QQQ -3.3 bp (t -4.3) and -4.1 bp. The
+regression slope is negative (SPY t -3.2), so the last half hour leans
+against the open rather than with it. The reverse trade grosses only 1
+to 2 bp, under its own cost, and was not registered.

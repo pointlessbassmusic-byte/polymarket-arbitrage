@@ -48,7 +48,8 @@ FORWARD = (
     ("daytrade-bear-cross-bounce", "UP 15-minute binary after the evening down-cross", None, "300 logged forward entries (about 2027-06 after the hole)"),
     ("meme-judge-forward", "memecoin launch judge (paper, new solana/base pools)", None, "200 BUYs with a 4h outcome and 45 recorded days (about 2027-01-13 at the earliest)"),
     ("macro pilot (2s10s -> XLF)", "macro paper pilot", None, "20 closed trades"),
-    ("late-day-momentum-etf", "late-day momentum on SPY and QQQ", None, "the server's Alpaca bars: ./desk.sh lateday"),
+    ("late-day-momentum-etf", "late-day momentum on SPY and QQQ", None, "READ 2026-12-21: killed (-3 to -4 bp a trade on both, every year negative)"),
+    ("kalshi-btc-hourly-favourite-oos", "hourly BTC favourite, out of sample", None, "the pull to finish: ./desk.sh hourlyfav status, then read"),
 )
 
 
