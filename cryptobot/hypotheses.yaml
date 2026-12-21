@@ -1105,3 +1105,17 @@
   rerun: "python -m cryptobot.turn_of_month_study fetch --scratch <dir> && python -m cryptobot.turn_of_month_study run --scratch <dir>"
   preregistered: true
   trials_run: 2
+
+- id: weekend-gap-index-futures
+  title: "The weekend gap on the index perps: does Monday's session carry on or take back the Sunday-evening reopening gap?"
+  source: "French 1980 and Gibbons & Hess 1981 (the weekend effect); Fung, Mok & Lam 2000 and Grant, Wolf & Yu 2005 (intraday reversal after opening gaps in index futures); the desk's overnight-index-perp (inconclusive); operator direction 2026-12-21"
+  claim: "When the S&P 500 or Nasdaq 100 futures reopen after a weekend 0.30% or more away from the last close, trading the reopening session against the gap (FADE) or with it (FOLLOW) nets > 0 after 10 bp a round trip."
+  test: "cryptobot.weekend_gap_study (written and committed before any price was fetched). Premise checked first, on timestamps and volume only: Kalshi's US500 and US Tech 100 perps have no weekend session (3 to 5 hourly bars on Saturdays and Sundays in ten weeks, under 0.1% of volume; the schedule closes Friday 22:00 UTC), so the perp's weekend gap is the futures' reopening gap, and Kalshi's own history (10 weekends since 2026-10-06) cannot test it. Data: Yahoo daily open and close of ES=F and NQ=F, 2001-01-01 to 2026-12-18. A break is two or more closed calendar days; gap = session open / prior close - 1; trade at that open, out at that session's close, only when |gap| >= 0.30%. Skipped: breaks starting in the eight days up to the third Friday of March, June, September and December (the continuous series changes contract), gaps above 8% and exact zeros (bad prints). Cost 10 bp. Trials: 2 indexes x 2 directions = 4. Known limits, stated before the run: Yahoo's futures opens are not audited tick data; the session close is the futures close, about 17:00 ET; funding is not modelled."
+  success: "Written before any price was fetched: CANDIDATE for the paper runner on an index and direction with net > 0 at t >= 2.5 over >= 150 trades, both halves positive and net positive since 2017; KILLED if both directions are net negative on both indexes (the gap carries less information than its cost); otherwise inconclusive. A candidate is then followed forward on Kalshi's own reopening prices."
+  data: "scratch/gap_<INDEX>.json (Yahoo daily open and close)"
+  result: "PRE-REGISTERED 2026-12-21; not yet run"
+  verdict: inconclusive
+  regime: "not yet run"
+  rerun: "python -m cryptobot.weekend_gap_study fetch --scratch <dir> && python -m cryptobot.weekend_gap_study run --scratch <dir>"
+  preregistered: true
+  trials_run: 0
