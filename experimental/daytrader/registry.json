@@ -111,8 +111,8 @@
   "registered": "2026-12-21",
   "program": "PROGRAM-2.md",
   "family": "program-2 (3 trials, Holm one-sided 0.05); cumulative daytrader N=13",
-  "status": "registered (waits on capture/quotes rows)",
-  "data": "branch capture/quotes (Mandel's quote job), Yahoo daily",
+  "status": "supported",
+  "data": "Alpaca SIP quotes fetched locally with Mandel's fetcher (rows git-ignored, licensed); daily bars from Mandel's archive; 2018-01-02..2026-12-14",
   "min_n": 300,
   "cost": "09:31 half-spread measured; MOC 1 bp/side (2 bp sensitivity)"
  },
@@ -122,8 +122,8 @@
   "registered": "2026-12-21",
   "program": "PROGRAM-2.md",
   "family": "program-2 (3 trials, Holm one-sided 0.05); cumulative daytrader N=13",
-  "status": "registered (waits on capture/quotes rows)",
-  "data": "branch capture/quotes (Mandel's quote job), Yahoo daily",
+  "status": "inconclusive",
+  "data": "Alpaca SIP quotes fetched locally with Mandel's fetcher (rows git-ignored, licensed); daily bars from Mandel's archive; 2018-01-02..2026-12-14",
   "min_n": 300,
   "cost": "09:31 half-spread measured; MOC 1 bp/side (2 bp sensitivity)"
  },
@@ -133,8 +133,8 @@
   "registered": "2026-12-21",
   "program": "PROGRAM-2.md",
   "family": "program-2 (3 trials, Holm one-sided 0.05); cumulative daytrader N=13",
-  "status": "registered (waits on capture/quotes rows)",
-  "data": "branch capture/quotes (Mandel's quote job), Yahoo daily",
+  "status": "not_supported",
+  "data": "Alpaca SIP quotes fetched locally with Mandel's fetcher (rows git-ignored, licensed); daily bars from Mandel's archive; 2018-01-02..2026-12-14",
   "min_n": 300,
   "cost": "09:31 half-spread measured; MOC 1 bp/side (2 bp sensitivity)"
  },

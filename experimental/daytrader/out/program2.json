@@ -1,0 +1,195 @@
+{
+ "k1": {
+  "legs": {
+   "A": {
+    "n": 658,
+    "mean_bp": 9.94,
+    "t_nw": 2.77,
+    "half1": 10.95,
+    "half2": 8.92,
+    "non_ibs_mean_bp": 2.6,
+    "welch_t": 1.78,
+    "per_etf": {
+     "SPY": [
+      414,
+      9.53
+     ],
+     "QQQ": [
+      412,
+      15.98
+     ],
+     "IWM": [
+      468,
+      10.45
+     ]
+    },
+    "dsr_n13": 0.843
+   },
+   "B": {
+    "n": 658,
+    "mean_bp": 11.18,
+    "t_nw": 2.04,
+    "half1": 13.05,
+    "half2": 9.32,
+    "non_ibs_mean_bp": -0.51,
+    "welch_t": 1.78,
+    "per_etf": {
+     "SPY": [
+      414,
+      10.49
+     ],
+     "QQQ": [
+      412,
+      25.66
+     ],
+     "IWM": [
+      468,
+      7.98
+     ]
+    },
+    "dsr_n13": 0.582
+   },
+   "C": {
+    "n": 658,
+    "mean_bp": 0.6,
+    "t_nw": 0.13,
+    "half1": 1.41,
+    "half2": -0.22,
+    "non_ibs_mean_bp": -3.13,
+    "welch_t": 0.73,
+    "per_etf": {
+     "SPY": [
+      414,
+      0.56
+     ],
+     "QQQ": [
+      412,
+      9.04
+     ],
+     "IWM": [
+      468,
+      -3.33
+     ]
+    },
+    "dsr_n13": 0.058
+   }
+  },
+  "excluded_no_quote": 8
+ },
+ "k2": {
+  "legs": {
+   "A": {
+    "n": 658,
+    "mean_bp": 8.94,
+    "t_nw": 2.49,
+    "half1": 9.95,
+    "half2": 7.92,
+    "non_ibs_mean_bp": 1.6,
+    "welch_t": 1.78,
+    "per_etf": {
+     "SPY": [
+      414,
+      8.53
+     ],
+     "QQQ": [
+      412,
+      14.98
+     ],
+     "IWM": [
+      468,
+      9.45
+     ]
+    },
+    "dsr_n13": 0.766
+   },
+   "B": {
+    "n": 658,
+    "mean_bp": 9.18,
+    "t_nw": 1.67,
+    "half1": 11.05,
+    "half2": 7.32,
+    "non_ibs_mean_bp": -2.51,
+    "welch_t": 1.78,
+    "per_etf": {
+     "SPY": [
+      414,
+      8.49
+     ],
+     "QQQ": [
+      412,
+      23.66
+     ],
+     "IWM": [
+      468,
+      5.98
+     ]
+    },
+    "dsr_n13": 0.445
+   },
+   "C": {
+    "n": 658,
+    "mean_bp": -0.4,
+    "t_nw": -0.09,
+    "half1": 0.41,
+    "half2": -1.22,
+    "non_ibs_mean_bp": -4.13,
+    "welch_t": 0.73,
+    "per_etf": {
+     "SPY": [
+      414,
+      -0.44
+     ],
+     "QQQ": [
+      412,
+      8.04
+     ],
+     "IWM": [
+      468,
+      -4.33
+     ]
+    },
+    "dsr_n13": 0.037
+   }
+  },
+  "excluded_no_quote": 8
+ },
+ "verdicts": {
+  "DT-4a": {
+   "verdict": "supported",
+   "stat_bp": 9.94,
+   "t": 2.77,
+   "holm_p": 0.0084,
+   "checks": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "DT-4b": {
+   "verdict": "inconclusive",
+   "stat_bp": 7.34,
+   "t": 1.78,
+   "holm_p": 0.0751,
+   "checks": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  "DT-4c": {
+   "verdict": "not_supported",
+   "stat_bp": 0.6,
+   "t": 0.13,
+   "holm_p": 0.4483,
+   "checks": [
+    false,
+    false,
+    true,
+    true
+   ]
+  }
+ },
+ "last_quote_day": "2026-12-14"
+}
