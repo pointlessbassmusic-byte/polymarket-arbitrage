@@ -37,7 +37,7 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 DATA = "https://data.alpaca.markets"
 # T-891 (miners and its sector placebo, SPY for beta), T-918 (volatility placebo), T-549 (QQQ, IWM)
-SYMBOLS = ("GDX", "GDXJ", "SIL", "XLE", "XLU", "XLB", "EWZ", "TAN", "FXI", "SPY", "QQQ", "IWM")
+SYMBOLS = ("GDX", "GDXJ", "SIL", "GLD", "SLV", "XLE", "XLU", "XLB", "EWZ", "TAN", "FXI", "SPY", "QQQ", "IWM")
 START = date(2018, 1, 2)
 SPLIT_BP = 2000.0
 MIN_INTERVAL = 0.35

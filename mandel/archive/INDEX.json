@@ -72995,6 +72995,25 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {event, station, ticker, strike, type, result, issued, mtd, close, trades[{t,side,p,n,id}]}"
+  },
+  "ssga-gld-nav": {
+   "name": "ssga-gld-nav",
+   "kind": "data",
+   "path": "mandel/archive/data/ssga-gld-nav.jsonl.gz",
+   "created_at": "2026-12-21T04:51:43.375901+00:00",
+   "rows": 5596,
+   "bytes": 67984,
+   "sha256": "31757812a44564bbe83a9a217ac1c4bad8a2aada85245b3c1a5f1f7db0937ba7",
+   "tags": [
+    "T-935",
+    "gold",
+    "nav",
+    "ssga"
+   ],
+   "recipe": "mandel.data.ssga_nav.fetch_gld(): SSGA navhist-us-en-gld.xlsx and pdhist-us-en-gld.xlsx (keyless)",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {day, nav (USD per share, LBMA PM strike), premium_pct (4 PM close vs iNAV, percent; 2025 on)}"
   }
  }
 }

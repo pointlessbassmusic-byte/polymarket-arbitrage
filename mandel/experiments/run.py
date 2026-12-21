@@ -1019,6 +1019,8 @@ BATCH_BUNDLES = {
     "b16_rain_low_pop_no": ["kalshi-rain-daily-decision"],
     "b16_kxhigh_post_peak": ["kalshi-high-observed-1900"],
     "b16_rainm_post_cli": ["kalshi-rainm-cli-episodes"],
+    "b16_gld_nav_night": ["daily-history-GLD", "hourly-GLD", "ssga-gld-nav"],
+    "b16_miners_metal_attribution": ["daily-history-GDX", "daily-history-GDXJ", "daily-history-GLD", "daily-history-SIL", "daily-history-SLV", "daily-history-SPY"],
     "b16_friday_month_end_bond": ["daily-history-IEF", "daily-history-TIP"],
     "b16_quarter_end_bond_by_gap": ["daily-history--GSPC", "daily-history-LQD", "daily-history-SPY", "daily-history-TIP", "daily-history-TLT", "fred-DGS10"],
     "b16_nfp_overnight": ["daily-history-SPY", "fomc-meetings", "macro-release-cpi", "macro-release-employment-situation"],

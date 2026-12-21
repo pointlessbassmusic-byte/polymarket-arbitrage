@@ -1060,3 +1060,244 @@ def b16_rainm_post_cli(archive):
 
 HARNESSES.update({"b16_kxhigh_post_peak": b16_kxhigh_post_peak, "b16_rainm_post_cli": b16_rainm_post_cli})
 THEORY_MAP.update({"T-906": "b16_kxhigh_post_peak", "T-925": "b16_rainm_post_cli"})
+
+
+# ------------------------------------------------ T-934 (sweep 2026-12-21 goldsession): miners night attributed to metals
+BUNDLES_934 = tuple(f"daily-history-{s}" for s in ("GDX", "GDXJ", "SIL", "GLD", "SLV", "SPY"))
+
+
+def _cc_total(bars: dict) -> dict:
+    """day -> close-to-close total return from adjclose."""
+    days = sorted(bars)
+    return {days[i]: bars[days[i]][4] / bars[days[i - 1]][4] - 1 for i in range(1, len(days))}
+
+
+def metal_betas_934(archive, kind: str = "cc") -> dict:
+    """Basket-on-(GLD, SLV, SPY) OLS betas over 2010-2017, from close-to-close (cc) or overnight (on) returns."""
+    syms = ("GDX", "GDXJ", "SIL", "GLD", "SLV", "SPY")
+    bars = {s: _bars_full(archive, s) for s in syms}
+    ret = {s: (_cc_total(bars[s]) if kind == "cc" else on_simple(bars[s])[0]) for s in syms}
+    ds = [d for d in sorted(ret["SPY"]) if "2010-01-01" <= d <= "2017-12-31" and all(d in ret[s] for s in syms)]
+    y = np.array([np.mean([ret[m][d] for m in MINERS]) for d in ds])
+    X = np.column_stack([[ret[s][d] for d in ds] for s in ("GLD", "SLV", "SPY")])
+    b, _ = ols(y, X)
+    g = np.array([ret["GLD"][d] for d in ds])
+    return {"n_fit": len(ds), "GLD": float(b[1]), "SLV": float(b[2]), "SPY": float(b[3]),
+            "gld_only": float(np.cov(g, y)[0, 1] / np.var(g, ddof=1))}
+
+
+def b16_miners_metal_attribution(archive):
+    """T-934: the miners' 2018-2026 night minus frozen 2010-2017 cc betas x same-night GLD, SLV, SPY."""
+    miss = _need(archive, BUNDLES_934)
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    beta = metal_betas_934(archive, "cc")
+    beta_on = metal_betas_934(archive, "on")
+    syms = ("GDX", "GDXJ", "SIL", "GLD", "SLV", "SPY")
+    on = {s: on_simple(_bars_full(archive, s))[0] for s in syms}
+    days = [d for d in sorted(on["SPY"]) if "2018-01-01" <= d <= "2026-12-31" and all(d in on[s] for s in syms)]
+    rm = np.array([np.mean([on[m][d] for m in MINERS]) for d in days])
+    g, sl, sp = (np.array([on[s][d] for d in days]) for s in ("GLD", "SLV", "SPY"))
+
+    def leg(b, mask=None):
+        mk = np.ones(len(days), bool) if mask is None else mask
+        e = (rm - b["GLD"] * g - b["SLV"] * sl - b["SPY"] * sp)[mk]
+        t = _nw_t(e)
+        se = abs(e.mean() / t) if t and np.isfinite(t) and t != 0 else float("nan")
+        expl = float(np.mean((b["GLD"] * g + b["SLV"] * sl)[mk]))
+        tot = float(np.mean((rm - b["SPY"] * sp)[mk]))
+        return {"n": int(mk.sum()), "mean_bp": float(e.mean() * 1e4), "nw_t": t,
+                "upper90_bp": float((e.mean() + 1.645 * se) * 1e4), "explained_share": (expl / tot if tot else None),
+                "excess_bp": tot * 1e4, "metal_part_bp": expl * 1e4}
+    halves = {n_: np.array([lo <= d <= hi for d in days]) for n_, lo, hi in
+              (("2018-2022", "2018-01-01", "2022-12-31"), ("2023-2026", "2023-01-01", "2026-12-31"))}
+    main = leg(beta)
+    hv = {k: leg(beta, m) for k, m in halves.items()}
+    eg = rm - beta["gld_only"] * g
+    stat = {"betas_cc_2010_2017": beta, "main": main, "halves": hv, "secondary_overnight_betas": {"betas": beta_on, **leg(beta_on)},
+            "secondary_gld_only": {"beta": beta["gld_only"], "mean_bp": float(eg.mean() * 1e4), "nw_t": _nw_t(eg)}}
+    n = main["n"]
+    if n < 2000:
+        return _out(stat, n, "inconclusive", f"{n} nights < min_n 2000")
+
+    def metal_ok(r):
+        return r["upper90_bp"] < 5 and r["explained_share"] is not None and r["explained_share"] >= 0.5
+    a = metal_ok(main) and all(metal_ok(r) for r in hv.values())
+    b_ = main["mean_bp"] > 0 and main["nw_t"] >= 2.0 and all(r["mean_bp"] > 0 for r in hv.values())
+    outcome = "metal night" if a else ("own night" if b_ else "inconclusive")
+    h = list(hv.values())
+    reason = (f"outcome: {outcome}. {n} nights 2018-2026, frozen 2010-2017 cc betas GLD {beta['GLD']:.2f} SLV {beta['SLV']:.2f} "
+              f"SPY {beta['SPY']:.2f}: residual {main['mean_bp']:+.2f} bp a night (NW t {main['nw_t']:.2f}, 90% upper "
+              f"{main['upper90_bp']:+.2f} bp, bar < +5), metals explain {main['explained_share']:.2f} of the {main['excess_bp']:+.2f} bp "
+              f"excess (bar >= 0.5); halves residual {h[0]['mean_bp']:+.2f} / {h[1]['mean_bp']:+.2f} bp, upper "
+              f"{h[0]['upper90_bp']:+.2f} / {h[1]['upper90_bp']:+.2f}, share {h[0]['explained_share']:.2f} / {h[1]['explained_share']:.2f}")
+    verdict = "supported" if a else ("not_supported" if b_ else "inconclusive")
+    return _out(stat, n, verdict, reason)
+
+
+HARNESSES.update({"b16_miners_metal_attribution": b16_miners_metal_attribution})
+THEORY_MAP.update({"T-934": "b16_miners_metal_attribution"})
+
+
+# ------------------------------------------------ T-935 (sweep 2026-12-21 goldsession): the GLD NAV night (close -> LBMA PM)
+def _easter(y: int) -> dt.date:
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l_ = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l_) // 451
+    mo = (h + l_ - 7 * m + 114) // 31
+    return dt.date(y, mo, (h + l_ - 7 * m + 114) % 31 + 1)
+
+
+def uk_bank_holidays(y: int) -> set:
+    """England and Wales bank holidays, with the one-off moves and additions 2004-2026."""
+    def obs(d):
+        return d + dt.timedelta(days={5: 2, 6: 1}.get(d.weekday(), 0))
+
+    def first_mon(mo):
+        d = dt.date(y, mo, 1)
+        return d + dt.timedelta(days=(7 - d.weekday()) % 7)
+
+    def last_mon(mo):
+        d = dt.date(y, mo + 1, 1) - dt.timedelta(days=1)
+        return d - dt.timedelta(days=d.weekday())
+    e = _easter(y)
+    out = {obs(dt.date(y, 1, 1)), e - dt.timedelta(days=2), e + dt.timedelta(days=1), first_mon(5), last_mon(5), last_mon(8)}
+    xmas = dt.date(y, 12, 25)
+    if xmas.weekday() == 5:
+        out |= {dt.date(y, 12, 27), dt.date(y, 12, 28)}
+    elif xmas.weekday() == 6:
+        out |= {dt.date(y, 12, 26), dt.date(y, 12, 27)}
+    elif xmas.weekday() == 4:
+        out |= {xmas, dt.date(y, 12, 28)}
+    else:
+        out |= {xmas, dt.date(y, 12, 26)}
+    moves = {2012: (last_mon(5), [dt.date(2012, 6, 4), dt.date(2012, 6, 5)]),
+             2022: (last_mon(5), [dt.date(2022, 6, 2), dt.date(2022, 6, 3), dt.date(2022, 9, 19)]),
+             2020: (first_mon(5), [dt.date(2020, 5, 8)])}
+    if y in moves:
+        out.discard(moves[y][0])
+        out |= set(moves[y][1])
+    out |= {d for d in (dt.date(2011, 4, 29), dt.date(2023, 5, 8)) if d.year == y}
+    return {d.isoformat() for d in out}
+
+
+def _us_half_days(y: int) -> set:
+    tg = dt.date(y, 11, 1)
+    tg += dt.timedelta(days=(3 - tg.weekday()) % 7 + 21)
+    out = {(tg + dt.timedelta(days=1)).isoformat()}
+    for d in (dt.date(y, 12, 24), dt.date(y, 7, 3)):
+        if d.weekday() < 5:
+            out.add(d.isoformat())
+    return out
+
+
+def _uk_us_mismatch(d: dt.date) -> bool:
+    """US on daylight time while the UK is not (second Sunday of March to last Sunday of March; last Sunday of October
+    to first Sunday of November); the LBMA PM then lands at 11:00 ET."""
+    y = d.year
+    mar2 = dt.date(y, 3, 1) + dt.timedelta(days=(6 - dt.date(y, 3, 1).weekday()) % 7 + 7)
+    marl = dt.date(y, 3, 31) - dt.timedelta(days=(dt.date(y, 3, 31).weekday() + 1) % 7)
+    octl = dt.date(y, 10, 31) - dt.timedelta(days=(dt.date(y, 10, 31).weekday() + 1) % 7)
+    nov1 = dt.date(y, 11, 1) + dt.timedelta(days=(6 - dt.date(y, 11, 1).weekday()) % 7)
+    return mar2 <= d < marl or octl <= d < nov1
+
+
+def b16_gld_nav_night(archive):
+    """T-935: ln(NAV_t / GLD close_{t-1}) + fee accrual, 2018-2026, with a timing check against hourly GLD first."""
+    miss = _need(archive, ["ssga-gld-nav", "daily-history-GLD", "hourly-GLD"])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    nav, prem = {}, {}
+    for r in archive.load("ssga-gld-nav"):
+        v = r["value"]
+        nav[v["day"]] = v["nav"]
+        if v.get("premium_pct") is not None:
+            prem[v["day"]] = v["premium_pct"] / 100.0
+    bars = _bars_full(archive, "GLD")
+    days = sorted(d for d in bars if d in nav)
+    # timing check: correlation of ln(NAV_t / close_{t-1}) with GLD's cumulative return from close_{t-1} to each bar's end
+    import zoneinfo
+    ny = zoneinfo.ZoneInfo("America/New_York")
+    hb = {}
+    for r in archive.load("hourly-GLD"):
+        v = r["value"]
+        if not v.get("volume"):
+            continue
+        t = dt.datetime.fromtimestamp(v["t"], ny)
+        hb.setdefault(t.date().isoformat(), {})[t.strftime("%H:%M")] = v["close"]
+    corr = {}
+    alld = sorted(bars)
+    prev = {alld[i]: alld[i - 1] for i in range(1, len(alld))}
+    for slot in ("09:30", "10:30", "11:30", "12:30", "13:30", "14:30", "15:30"):
+        xs, ys = [], []
+        for d, h in hb.items():
+            if d in nav and d in prev and prev[d] in bars and slot in h:
+                c0 = bars[prev[d]][3]
+                xs.append(math.log(h[slot] / c0))
+                ys.append(math.log(nav[d] / c0))
+        if len(xs) > 50:
+            corr[slot] = {"n": len(xs), "corr": float(np.corrcoef(xs, ys)[0, 1]),
+                          "slope": float(np.polyfit(xs, ys, 1)[0])}
+    peak = max(corr, key=lambda s: corr[s]["corr"]) if corr else None
+    timing_ok = peak in ("09:30", "10:30")
+    # nights
+    drop_uk, drop_stale = 0, 0
+    rows = []
+    for i in range(1, len(days)):
+        d, d0 = days[i], days[i - 1]
+        if prev.get(d) != d0:
+            continue
+        dd = dt.date.fromisoformat(d)
+        cal = (dd - dt.date.fromisoformat(d0)).days
+        if d in uk_bank_holidays(dd.year) or d[5:] in ("12-24", "12-31") or d in _us_half_days(dd.year):
+            drop_uk += 1
+            continue
+        if abs(math.log(nav[d] / nav[d0]) + 0.004 / 365 * cal) < 2e-6:
+            drop_stale += 1
+            continue
+        c0 = bars[d0][3]
+        o = bars[d][0]
+        rows.append({"d": d, "nav": math.log(nav[d] / c0) + 0.004 / 365 * cal, "co": math.log(o / c0),
+                     "mismatch": _uk_us_mismatch(dd),
+                     "stripped": (math.log(nav[d] / (c0 / (1 + prem[d0]))) + 0.004 / 365 * cal) if d0 in prem else None})
+
+    def leg(sel):
+        x = np.array([r["nav"] for r in sel])
+        if len(x) < 30:
+            return {"n": len(x)}
+        co = np.array([r["co"] for r in sel])
+        return {"n": len(x), "mean_bp": float(x.mean() * 1e4), "nw_t": _nw_t(x), "close_open_bp": float(co.mean() * 1e4),
+                "ratio_nav_over_close_open": float(x.mean() / co.mean()) if co.mean() else None}
+    main_rows = [r for r in rows if "2018-01-01" <= r["d"] <= "2026-12-31"]
+    main = leg(main_rows)
+    h1 = leg([r for r in main_rows if r["d"] <= "2022-12-31"])
+    h2 = leg([r for r in main_rows if r["d"] >= "2023-01-01"])
+    st = [r["stripped"] for r in main_rows if r["stripped"] is not None and r["d"] >= "2025-01-01"]
+    stat = {"timing_check": {"by_bar_open": corr, "peak": peak, "ok": timing_ok}, "dropped_uk_holiday_half_day": drop_uk,
+            "dropped_stale_nav": drop_stale, "main_2018_2026": main, "2018-2022": h1, "2023-2026": h2,
+            "era_2004_2017": leg([r for r in rows if r["d"] < "2018-01-01"]),
+            "mismatch_weeks_2018_2026": leg([r for r in main_rows if r["mismatch"]]),
+            "premium_stripped_2025_on": ({"n": len(st), "mean_bp": float(np.mean(st) * 1e4), "nw_t": _nw_t(np.array(st))}
+                                         if len(st) > 30 else {"n": len(st)})}
+    n = main.get("n", 0)
+    if not timing_ok:
+        return _out(stat, n, "inconclusive", f"timing check failed: the NAV correlates best with the {peak} bar, not 09:30 or 10:30")
+    if n < 2000:
+        return _out(stat, n, "inconclusive", f"{n} nights < min_n 2000")
+    ok = main["mean_bp"] > 0 and main["nw_t"] >= 2.0 and h1["mean_bp"] > 0 and h2["mean_bp"] > 0
+    ps = stat["premium_stripped_2025_on"]
+    reason = (f"timing check peaks at the {peak} bar (corr {corr[peak]['corr']:.3f}); GLD NAV night (close to LBMA PM, fee added back) "
+              f"{main['mean_bp']:+.2f} bp, NW t {main['nw_t']:.2f}, n {n} 2018-2026; halves {h1['mean_bp']:+.2f} / "
+              f"{h2['mean_bp']:+.2f} bp (t {h1['nw_t']:.2f} / {h2['nw_t']:.2f}); close-to-open on the same nights "
+              f"{main['close_open_bp']:+.2f} bp (ratio {main['ratio_nav_over_close_open']:.2f}, reported); premium-stripped 2025 on "
+              f"{ps.get('mean_bp', float('nan')):+.2f} bp (n {ps['n']}); bar: t >= 2.0 and both halves > 0")
+    return _out(stat, n, "supported" if ok else "not_supported", reason)
+
+
+HARNESSES.update({"b16_gld_nav_night": b16_gld_nav_night})
+THEORY_MAP.update({"T-935": "b16_gld_nav_night"})

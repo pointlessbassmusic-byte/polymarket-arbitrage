@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `7b6b0d8ab12b7aa1`). 888 theories. supported 63, not_supported 346, inconclusive 59, untested 100, blocked 297, parked 23.
+Rendered from `registry.json` (hash `ef92689c0e447121`). 889 theories. supported 64, not_supported 347, inconclusive 59, untested 98, blocked 298, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (63)
+## Supported (64)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1010,7 +1010,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9ee5f92: supported — miners minus a volatility-matched placebo (EWZ+TAN+FXI, 2010-2017 overnight SD nearest the miners' 141 bp), beta-adjusted simple overnight +11.58 bp a night, NW t 3.48, n 2050; halves +7.34 / +16.92 bp; placebo's own excess -1.96 bp; bar: t >= 2.0 and both halves > 0
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (346)
+### T-934 · miners-night-gold-silver-attribution-oos-beta
+
+**Claim.** From 2018-01 to 2026-12, the equal-weight GDX+GDXJ+SIL close-to-next-open simple return, minus betas frozen on 2010-2017 close-to-close returns times the same night's GLD, SLV and SPY close-to-next-open returns, leaves a mean nightly residual whose 90% upper bound is below +5 bp (under half of T-918's +11.6 bp), so the miners night is the metals' night with leverage.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-21 (goldsession): Miners overnight attributed to same-night gold and silver, https://ideas.repec.org/a/spr/jecfin/v42y2018i3d10.1007_s12197-017-9403-0.html, https://ideas.repec.org/a/taf/apeclt/v24y2017i2p90-94.html, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
+- statistic: e_t = r_M,night - bG r_GLD,night - bS r_SLV,night - bSPY r_SPY,night (simple, dividends added on ex-dates). Mean of e, NW t (5 lags), 90% CI. Explained share = mean(bG r_GLD + bS r_SLV) / mean(r_M,night - bSPY r_SPY,night), reported.
+- null: The 90% upper bound of mean e is >= +5 bp (the metals do not account for most of the miners' excess night).
+- procedure: Fit OLS betas of the basket's close-to-close return on GLD, SLV and SPY close-to-close returns over 2010-01..2017-12. Write them to the record before any 2018+ overnight number is computed. Apply them to 2018-01..2026-12 nights, dropping nights where any leg is missing. Record one of three outcomes: (a) 'metal night', if the upper bound is < +5 bp and the explained share is >= 0.5; (b) 'own night', if mean e > 0 with NW t >= 2.0 and positive in 2018-2022 and 2023-2026; (c) otherwise inconclusive. Secondaries: the same with overnight-estimated betas; GLD-only (to compare with T-918's secondary). No costs: this is an attribution.
+- data: Mandel daily-history bundles (Yahoo keyless): GDX, GDXJ, SIL, GLD, SLV, SPY with dividend events. · min n: 2000
+- pass: Outcome (a): 90% upper bound of mean residual < +5 bp AND explained share >= 0.5, holding in both 2018-2022 and 2023-2026. Outcome (b) is recorded as 'miners carry their own night' and promotes asx-gold-session-miners-night-residual.
+- controls: Betas out of sample and from close-to-close returns, not the overnight leg. Same nights only. Halves. GLD-only secondary against T-918's in-sample beta. Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- harness: b16_miners_metal_attribution
+- result X-12b41e8f: supported — outcome: metal night. 2250 nights 2018-2026, frozen 2010-2017 cc betas GLD 1.57 SLV 0.25 SPY 0.68: residual -2.74 bp a night (NW t -1.89, 90% upper -0.36 bp, bar < +5), metals explain 1.33 of the +8.37 bp excess (bar >= 0.5); halves residual +0.66 / -7.06 bp, upper +3.68 / -3.32, share 0.91 / 1.75
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Not Supported (347)
 
 ### T-02 · longshot-bias
 
@@ -6396,6 +6411,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-682320ce: not_supported — NO bought at the ask when YES mid is 0.05-0.30 at noon local standard time the day before: -0.014 per contract after fee, date-clustered t -1.41, n 966 on 384 dates; YES settled 0.124 against a mean mid 0.141; bar: t >= 2.0
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-935 · gld-nav-night-vs-first-trade-open
+
+**Claim.** From 2018-01 to 2026-12, the GLD NAV night, ln(NAV_t / GLD official close_{t-1}) plus the sponsor-fee accrual, has a positive mean with NW t >= 2.0 in both 2018-2022 and 2023-2026. This measures gold from the 16:00 ET close to the LBMA Gold Price PM (about 10:00 ET; 11:00 ET in US-UK DST mismatch weeks), with no GLD opening print in the window.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (goldsession): GLD NAV night: the metal's move to the LBMA PM auction, no opening print, https://www.ssga.com/us/en/intermediary/etfs/spdr-gold-shares-gld, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-gld.xlsx, https://www.ice.com/publicdocs/LBMA_Gold_Price_and_LBMA_Silver_Price_Calculation_Methodology.pdf, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
+- statistic: m_nav = mean[ln(NAV_t/close_{t-1}) + 0.40%/365 x calendar days]; NW t (5 lags). Reported, not judged: ratio m_nav / mean ln(open_t/close_{t-1}) on the same nights. Premium-stripped secondary (2025-01 on): ln(NAV_t / iNAV16_{t-1}), with iNAV16 = close-mid/(1+premium) from pdhist.
+- null: m_nav <= 0.
+- procedure: Join navhist and Yahoo daily closes on NYSE session dates. Drop any night whose end date t is a UK bank holiday, 24 December or 31 December (stale or AM-only NAV), plus NYSE half days. Drop the night after a dropped day only if its start close is missing. Before any mean, rerun the timing check (correlation of ln(close/NAV) with GLD's bar-open-to-close return must peak at the 09:30 or 10:30 bar) and record it. Report 2004-2017 (London PM Fix era before 2015-03-20) and the mismatch weeks separately. No costs: this is a leak check.
+- data: SSGA navhist-us-en-gld.xlsx and pdhist-us-en-gld.xlsx (keyless); Mandel daily-history-GLD and hourly-GLD. · min n: 2000
+- pass: m_nav > 0 with NW t >= 2.0 and positive in 2018-2022 and 2023-2026. The ratio and the premium-stripped secondary are recorded. If m_nav fails while GLD's close-to-open is positive, T-920 (quote-based open) moves to the front of the metals queue.
+- controls: Endpoint only, no signal. Holiday and stale-NAV days dropped. Fee added back by calendar day. Premium-stripped secondary. Window overlap with the open disclosed. Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- harness: b16_gld_nav_night
+- result X-acea46b7: not_supported — timing check peaks at the 09:30 bar (corr 0.950); GLD NAV night (close to LBMA PM, fee added back) +1.65 bp, NW t 0.87, n 2181 2018-2026; halves -0.54 / +4.41 bp (t -0.26 / 1.30); close-to-open on the same nights +4.79 bp (ratio 0.34, reported); premium-stripped 2025 on +3.71 bp (n 476); bar: t >= 2.0 and both halves > 0
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ## Inconclusive (59)
 
 ### T-01 · market-prices-beat-the-coin
@@ -7314,7 +7344,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (100)
+## Untested (98)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8408,32 +8438,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: sample windows were chosen by a private trader's activity, not at random: reported as a limitation, and a pass must be re-checked on a random draw of tickers before anything else; the Up/Down paired-maker result (0 of 701) is a different construction and not re-tested here; no model of BTC enters the statistic
 - note: pre-registered 2026-12-21 before any trade was fetched: the money a taker loses on a calibrated market goes to fees and to the resting side; whether the resting side keeps it after adverse selection is the only version of 'do the opposite' that can work.
 
-### T-934 · miners-night-gold-silver-attribution-oos-beta
-
-**Claim.** From 2018-01 to 2026-12, the equal-weight GDX+GDXJ+SIL close-to-next-open simple return, minus betas frozen on 2010-2017 close-to-close returns times the same night's GLD, SLV and SPY close-to-next-open returns, leaves a mean nightly residual whose 90% upper bound is below +5 bp (under half of T-918's +11.6 bp), so the miners night is the metals' night with leverage.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-21 (goldsession): Miners overnight attributed to same-night gold and silver, https://ideas.repec.org/a/spr/jecfin/v42y2018i3d10.1007_s12197-017-9403-0.html, https://ideas.repec.org/a/taf/apeclt/v24y2017i2p90-94.html, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
-- statistic: e_t = r_M,night - bG r_GLD,night - bS r_SLV,night - bSPY r_SPY,night (simple, dividends added on ex-dates). Mean of e, NW t (5 lags), 90% CI. Explained share = mean(bG r_GLD + bS r_SLV) / mean(r_M,night - bSPY r_SPY,night), reported.
-- null: The 90% upper bound of mean e is >= +5 bp (the metals do not account for most of the miners' excess night).
-- procedure: Fit OLS betas of the basket's close-to-close return on GLD, SLV and SPY close-to-close returns over 2010-01..2017-12. Write them to the record before any 2018+ overnight number is computed. Apply them to 2018-01..2026-12 nights, dropping nights where any leg is missing. Record one of three outcomes: (a) 'metal night', if the upper bound is < +5 bp and the explained share is >= 0.5; (b) 'own night', if mean e > 0 with NW t >= 2.0 and positive in 2018-2022 and 2023-2026; (c) otherwise inconclusive. Secondaries: the same with overnight-estimated betas; GLD-only (to compare with T-918's secondary). No costs: this is an attribution.
-- data: Mandel daily-history bundles (Yahoo keyless): GDX, GDXJ, SIL, GLD, SLV, SPY with dividend events. · min n: 2000
-- pass: Outcome (a): 90% upper bound of mean residual < +5 bp AND explained share >= 0.5, holding in both 2018-2022 and 2023-2026. Outcome (b) is recorded as 'miners carry their own night' and promotes asx-gold-session-miners-night-residual.
-- controls: Betas out of sample and from close-to-close returns, not the overnight leg. Same nights only. Halves. GLD-only secondary against T-918's in-sample beta. Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
-- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-935 · gld-nav-night-vs-first-trade-open
-
-**Claim.** From 2018-01 to 2026-12, the GLD NAV night, ln(NAV_t / GLD official close_{t-1}) plus the sponsor-fee accrual, has a positive mean with NW t >= 2.0 in both 2018-2022 and 2023-2026. This measures gold from the 16:00 ET close to the LBMA Gold Price PM (about 10:00 ET; 11:00 ET in US-UK DST mismatch weeks), with no GLD opening print in the window.
-
-- kind: market-structure · origin: web sweep 2026-12-21 (goldsession): GLD NAV night: the metal's move to the LBMA PM auction, no opening print, https://www.ssga.com/us/en/intermediary/etfs/spdr-gold-shares-gld, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-gld.xlsx, https://www.ice.com/publicdocs/LBMA_Gold_Price_and_LBMA_Silver_Price_Calculation_Methodology.pdf, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
-- statistic: m_nav = mean[ln(NAV_t/close_{t-1}) + 0.40%/365 x calendar days]; NW t (5 lags). Reported, not judged: ratio m_nav / mean ln(open_t/close_{t-1}) on the same nights. Premium-stripped secondary (2025-01 on): ln(NAV_t / iNAV16_{t-1}), with iNAV16 = close-mid/(1+premium) from pdhist.
-- null: m_nav <= 0.
-- procedure: Join navhist and Yahoo daily closes on NYSE session dates. Drop any night whose end date t is a UK bank holiday, 24 December or 31 December (stale or AM-only NAV), plus NYSE half days. Drop the night after a dropped day only if its start close is missing. Before any mean, rerun the timing check (correlation of ln(close/NAV) with GLD's bar-open-to-close return must peak at the 09:30 or 10:30 bar) and record it. Report 2004-2017 (London PM Fix era before 2015-03-20) and the mismatch weeks separately. No costs: this is a leak check.
-- data: SSGA navhist-us-en-gld.xlsx and pdhist-us-en-gld.xlsx (keyless); Mandel daily-history-GLD and hourly-GLD. · min n: 2000
-- pass: m_nav > 0 with NW t >= 2.0 and positive in 2018-2022 and 2023-2026. The ratio and the premium-stripped secondary are recorded. If m_nav fails while GLD's close-to-open is positive, T-920 (quote-based open) moves to the front of the metals queue.
-- controls: Endpoint only, no signal. Holiday and stale-NAV days dropped. Fee added back by calendar day. Premium-stripped secondary. Window overlap with the open disclosed. Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
-- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-936 · slv-nav-night-silver-auction
 
 **Claim.** From 2018-01 to 2026-12, ln(SLV NAV_t / SLV official close_{t-1}) plus the sponsor-fee accrual, which measures silver from 16:00 ET to the 12:00 London LBMA Silver Price (07:00 ET; 08:00 ET in mismatch weeks), has a positive mean with NW t >= 2.0 and at least half of SLV's close-to-open mean on the same nights.
@@ -8616,7 +8620,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: price_ranges confirmed per market; bandwidth fixed now; realized-spread row reported, not judged
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (297)
+## Blocked (298)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -12756,6 +12760,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: random join times and sides; stale-snapshot rule fixed now; one deadline; uptime log; no BTC model
 - blocked on: forward Kalshi BTC books (no archive); starts only if the random-ticker replication passes
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-955 · gld-slv-overnight-quote-open
+
+**Claim.** From 2018-01 to the last session fetched, the equal-weight GLD+SLV night measured to the 09:31:00 ET NBBO midpoint (log(mid_0931 / Yahoo close_{t-1}) with dividends none and the sponsor fee added back) has a positive mean with NW t >= 2.0 and keeps at least half of the same nights' Yahoo close-to-first-trade mean.
+
+- kind: market-structure · origin: T-935, T-934, T-920, T-932
+- statistic: mean nightly log(mid_0931_t / close_{t-1}) + fee accrual (GLD 0.40%, SLV 0.50% a year by calendar day), equal-weight GLD+SLV, NW t (5 lags); ratio to the same nights' close-to-open mean; reported per fund, by half (2018-2022, 2023 on), and 09:30:30 mid as a sensitivity
+- null: mean <= 0, or NW t < 2.0, or ratio < 0.5
+- procedure: mandel.data.alpaca_quotes rows (open_mid_bp against the official close, open_lag_s, spreads) from branch capture/quotes; nights missing a fund's quote use the other and are counted; locked or crossed quotes dropped
+- data: Alpaca market-data v2 historical quotes, SIP feed (the paper account's keys on the box); Yahoo daily prints · min n: 1500
+- pass: mean > 0 with NW t >= 2.0 and ratio >= 0.5. A pass makes GLD/SLV the vehicle for the metals night (cheaper than the three miners ETFs, T-932); a fail with a positive first-trade night says the metals drift is the opening print and parks the metals overnight live path
+- controls: registered before any GLD or SLV quote is fetched; T-934's frozen betas and T-935's NAV night are the reasons, not inputs; the 09:31 mid is a minute after the opening cross
+- blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; GLD and SLV added to its symbols 2026-12-21 before the run)
+- note: pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it.
 
 ## Parked (23)
 
