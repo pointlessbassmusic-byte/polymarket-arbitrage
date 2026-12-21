@@ -446,6 +446,26 @@
      "summary": "24,812 coin-windows, 66 days. HOW OFTEN: a side was quoted at 0.35 or less at some stored minute 33,931 times; it later reached 0.50 in 41% of those, 0.65 in 31% and 0.80 in 24% (8,303 times, on average 7.4 minutes after the low), and it settled as the winner 27% of the time. So the user's example is common: about one cheap side in four goes on to 0.80 or more. But once there it wins 89%, which is what 0.80-plus prices say. One-minute jumps of 30 points or more: 6,173. IS THE PRICE RIGHT: in 24 minute-by-level cells the settled rate is within about 1c of the mid almost everywhere; exceptions are minute 3 at 0.65-0.80 (settles Up 69.1% against a mid of 72.3%, -3.2c, t -3.5, not mirrored on the Down side so read as noise plus a small general overpricing of Up, about 1c at minutes 3 and 7) and minute 12 above 0.80 (+0.78c, t 3.9, the late-favourite cell that PS-005 is testing; less than the half-spread plus fee). ENTRY CELLS, trade one stored minute after the trigger, fee 0.0695: follow a swing through 0.80 -0.99c (t -1.9; -1.34c first 40 days, -0.40c last 26), through 0.65 -1.69c, through 0.50 -2.84c; fade a swing -3.2c to -3.7c (t -7 to -8); follow a one-minute 30-point jump -1.44c, fade it -4.36c. None positive. STOP OR FLIP: for a favourite bought at +3 minutes, stopping out at 0.35 is 0.51c a position worse than holding and stopping and flipping 1.03c worse (on the positions that hit 0.35: 1.35c and 2.70c worse); at 0.20, 0.21c and 0.43c worse. For the streak fade, stopping at 0.35 is 2.05c worse (t -3.8) and flipping 4.09c worse; at 0.20, 1.36c and 2.72c worse. Negative in both sub-periods in every case. Reading: the swings are real and frequent, but at every level the price already equals the chance of winning from there, so a flip buys a correctly priced contract and pays a spread and a fee to do it; holding a position at 0.35 keeps a fair 35% claim for free. Limits: trades are priced one stored minute after the trigger, a conservative price for a fast trader (follow-the-swing at 0.80 is within 1c of zero, so a trader seconds behind the move could be near break-even before the fee, not after); moves inside one minute are invisible here and are owed on the per-second recorders (PS-007, PS-016, PS-017). Output: reports/PS-018_output.txt."
     }
    ]
+  },
+  {
+   "id": "PS-019",
+   "slug": "trailing-reversal-side-mid-window",
+   "brief_item": "new (Mandel request after T-969; the user's comeback question)",
+   "parent": "T-969 (Coinbase: the trailing side wins 22.9% against a fair 20.2% when it is the reversal of a 3+ streak), PS-014, PS-018",
+   "family": "mid-window streak reversal (one primary cell; per-minute rows and a control descriptive)",
+   "registered_at": "2026-12-21",
+   "prior": 0.12,
+   "status": "registered",
+   "claim": "Usable-edge claim: when a Polymarket US 15-minute crypto window is so far continuing a streak of 3+ windows, so that the reversal side is trailing with an ask of 0.35 or less at minute 3, 5, 8, 10 or 12, buying that side earns a positive settled return after the API fee. T-969 found about +2.7 points over fair on the coins at a price near 0.20, where the fee is about 1.1c instead of 1.7c. Prior 0.12: PS-014 showed the venue leans against a streak at the open; if it also leans mid-window the edge is already in the ask.",
+   "trial": {
+    "statistic": "per window-coin, the FIRST of minutes 3, 5, 8, 10, 12 at which the reversal side's stored ask is between 0.05 and 0.35 (streaks from the venue's own results): bought at the ask stored ONE MINUTE LATER (primary; the price that sets the condition is never the price traded), held to settlement, net of 0.0695 p(1-p); mean, standard error clustered by close time. Beside it: the same priced at the condition's own point (optimistic), per-minute rows, the mean ask and win rate, maker bounds (every bid filled; only bids the next stored ask came down to), and a CONTROL: every other trailing side quoted 0.05 to 0.35, same rule.",
+    "how_the_sample_is_treated": "Historical: the PS-012 fetch, BTC ETH SOL XRP, 2026-10-16 to 2026-12-20, a FIFTH read of those days (PS-014 read the streak at the open, PS-018 read stops and swings; this conditional cell has not been computed). It can make the cell a CANDIDATE at most. Forward, the clean read: stored quotes for eight coins from 2026-12-21, with the PS-014 and PS-015 forward reads, once.",
+    "null": "historical: primary mean <= 0 or clustered t < 3.0 on all 66 days, or not positive in both the first 40 and last 26 days. Forward: primary mean <= 0 or t < 2.0.",
+    "min_n": "historical 1,500 primary entries; forward 600",
+    "pass": "SUPPORTED only if the historical part makes it a candidate AND the forward read then has mean > 0 with t >= 2.0. If the control is as good as the streak cell, the result is not about streaks and is reported as a calibration finding instead.",
+    "controls": "As PS-014 and PS-018. Not folded into PS-011: that recorder has minute-end books for five coins from 2026-12-21 21:00Z only, a few hundred windows so far; its books will be used to check size at the quote for any candidate.",
+    "data": "gateway.polymarket.us (keyless), already fetched for the historical part"
+   }
   }
  ]
 }
