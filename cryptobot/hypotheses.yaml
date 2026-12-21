@@ -1077,3 +1077,31 @@
   rerun: "python -m cryptobot.hourly_favourite_read pull --state state/hourly_fav && python -m cryptobot.hourly_favourite_read read --state state/hourly_fav"
   preregistered: true
   trials_run: 0
+
+- id: weekly-reversal-kalshi-stocks
+  title: "Weekly cross-sectional reversal among the single stocks Kalshi lists as perps: long last week's losers, short last week's winners"
+  source: "Lehmann 1990 (Fads, martingales and market efficiency, QJE); Jegadeesh 1990; Nagel 2012 (Evaporating liquidity, RFS: reversal as the return to supplying liquidity); the desk's weekly-momentum (killed, crypto only); operator direction 2026-12-21. Kalshi lists about 105 single-stock perps, so a pass trades on the venue the desk already holds"
+  claim: "Among the 103 single stocks Kalshi lists, going long the fifth with the lowest return over the week just ended and short the fifth with the highest, equal weight and half the money a side, held one week, nets > 0 after a round trip charged on every position that is new that week."
+  test: "cryptobot.stock_reversal_study (written and committed before any price was fetched). Universe frozen from Kalshi's /margin/markets list on 2026-12-21: 103 single stocks (SPY and QQQ are funds; ANT, SKHY and SPCX have no long US history). Yahoo adjusted daily closes 2015-01-01 to 2026-12-18; a stock joins on its 60th trading day; weeks run from the last trading day of one ISO week to the last of the next; a week trades with at least 20 signalled names. Two cells: ALL at 20 bp a round trip (2 x 4 bp fee + the 10.5 bp median spread quoted on 2026-12-21 before the US open), and LIQUID (the 45 names quoted at 10 bp or less that morning, list frozen in the module) at 12 bp. Reported: gross and net bp a week per $ deployed, t, Sharpe, turnover, halves, by year. Trials: 2. Known limits, stated before the run: the universe is today's listing (large survivors; a long-short book is less exposed to that than a long book, not immune); the spread is one pre-open snapshot; funding and the rebalancing of positions that carry over are not modelled."
+  success: "Written before any price was fetched: CANDIDATE for the paper runner on a cell with net > 0, t >= 2.5 over >= 300 weeks, both halves positive and at least 60% of calendar years positive; KILLED if net is negative in both cells; otherwise inconclusive. A candidate is re-read on the paper runner's own Kalshi quotes before any money."
+  data: "scratch/<SYM>.json (Yahoo adjusted daily closes; refetch with the rerun line)"
+  result: "PRE-REGISTERED 2026-12-21; not yet run"
+  verdict: inconclusive
+  regime: "not yet run"
+  rerun: "python -m cryptobot.stock_reversal_study fetch --scratch <dir> && python -m cryptobot.stock_reversal_study run --scratch <dir>"
+  preregistered: true
+  trials_run: 0
+
+- id: turn-of-month-etf
+  title: "Turn of the month on SPY and QQQ: hold only the last trading day of the month and the first three of the next"
+  source: "Lakonishok & Smidt 1988 (Are seasonal anomalies real? A ninety-year perspective, RFS); Ariel 1987; McConnell & Xu 2008 (Equity returns at the turn of the month, FAJ); operator direction 2026-12-21. Kalshi lists SPY and QQQ perps"
+  claim: "On SPY and QQQ, the four trading days around the month end (the last of the month and the first three of the next) earn more per day than other days, and holding only those days nets > 0 after 10 bp a round trip."
+  test: "cryptobot.turn_of_month_study (written and committed before any price was fetched): Yahoo adjusted daily closes 2000-01-03 to 2026-12-18. Buy at the close of the second-to-last trading day of each month, sell at the close of the third trading day of the next; 10 bp a round trip (4 bp a side and a 1 to 2 bp spread on Kalshi's perps; funding over the four days is not modelled). Per ETF: net bp a trade, t, hit rate; mean daily return inside and outside the window with a Welch t on the difference; that difference in each half of the sample; net since 2017; compounded annual return against buy and hold. Trials: 2 (one rule, two ETFs)."
+  success: "Written before any price was fetched: CANDIDATE on an ETF with net > 0 at t >= 2.5 over >= 250 month turns, the inside-minus-outside daily difference at t >= 2.0 and positive in both halves, and net positive since 2017; KILLED if the inside-minus-outside difference is zero or negative in the second half on both ETFs (the effect is gone); otherwise inconclusive."
+  data: "scratch/tom_<SYM>.json (Yahoo adjusted daily closes)"
+  result: "PRE-REGISTERED 2026-12-21; not yet run"
+  verdict: inconclusive
+  regime: "not yet run"
+  rerun: "python -m cryptobot.turn_of_month_study fetch --scratch <dir> && python -m cryptobot.turn_of_month_study run --scratch <dir>"
+  preregistered: true
+  trials_run: 0
