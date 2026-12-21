@@ -129,11 +129,20 @@ class Fetcher:
         return out
 
 
+SPLIT_RATIOS = (2, 3, 4, 5, 6, 8, 10, 15, 20, 25)          # raw SIP quote vs split-adjusted print: whole-number splits
+SPLIT_TOL_BP = 300.0
+
+
 def _lbp(a: float, b: float) -> float | None:
+    """1e4 * log(quote mid / print). Yahoo's prints are split-adjusted and SIP quotes are raw, so a gap past the guard is
+    retried at each whole-number split ratio (forward or reverse) and kept only if it lands within SPLIT_TOL_BP."""
     if a <= 0 or b <= 0:
         return None
     v = 1e4 * math.log(a / b)
-    return None if abs(v) > SPLIT_BP else round(v, 3)
+    if abs(v) <= SPLIT_BP:
+        return round(v, 3)
+    best = min((v - sgn * 1e4 * math.log(k) for k in SPLIT_RATIOS for sgn in (1, -1)), key=abs)
+    return round(best, 3) if abs(best) <= SPLIT_TOL_BP else None
 
 
 def session_rows(day: date, close_hm: str, f: Fetcher, prints: dict, syms=SYMBOLS) -> list:
@@ -195,6 +204,26 @@ def run(out_dir: Path, sessions: list, f: Fetcher, prints: dict, log=print) -> d
     return summ
 
 
+def early_close_days(y: int) -> set:
+    """NYSE 13:00 closes: the day after Thanksgiving, 24 December and 3 July when they are weekdays (and sessions)."""
+    tg = date(y, 11, 1) + timedelta(days=(3 - date(y, 11, 1).weekday()) % 7 + 21)
+    out = {tg + timedelta(days=1)}
+    for d in (date(y, 12, 24), date(y, 7, 3)):
+        if d.weekday() < 5:
+            out.add(d)
+    return out
+
+
+def fallback_sessions(spy_prints: dict, start: date, end: date) -> list:
+    """(day, close 'HH:MM') for every SPY print day in [start, end]; early-close days get 13:00."""
+    out = []
+    for k in sorted(spy_prints):
+        d = k if isinstance(k, date) else date.fromisoformat(str(k)[:10])
+        if start <= d <= end:
+            out.append((d, "13:00" if d in early_close_days(d.year) else "16:00"))
+    return out
+
+
 def main(argv=None) -> int:
     import httpx
 
@@ -214,9 +243,22 @@ def main(argv=None) -> int:
             return r.json()
         raise RuntimeError(f"GET {url}: gave up after retries")
     yesterday = datetime.now(ET).date() - timedelta(days=1)
-    cal = get(f"{PAPER}/v2/calendar", {"start": START.isoformat(), "end": yesterday.isoformat()})
-    sessions = [(date.fromisoformat(r["date"]), r["close"]) for r in cal]
-    prints = official_prints(list(SYMBOLS), days=(yesterday - START).days + 10)
+    prints = {}
+    for attempt in range(6):                              # Yahoo answers 429 at times; SPY anchors the fallback calendar
+        prints = official_prints(list(SYMBOLS), days=(yesterday - START).days + 10)
+        if prints.get("SPY"):
+            break
+        time.sleep(20 * (attempt + 1))
+    try:
+        cal = get(f"{PAPER}/v2/calendar", {"start": START.isoformat(), "end": yesterday.isoformat()})
+        sessions = [(date.fromisoformat(r["date"]), r["close"]) for r in cal]
+    except Exception as ex:  # noqa: BLE001 (no calendar access: derive sessions from SPY prints)
+        print(f"calendar unavailable ({str(ex)[:80]}); sessions from SPY daily prints", file=sys.stderr)
+        sessions = fallback_sessions(prints.get("SPY") or {}, START, yesterday)
+    shard = os.environ.get("MANDEL_QUOTES_SHARD")          # "k/n": every n-th session from k, for parallel runs
+    if shard:
+        k, n = (int(x) for x in shard.split("/"))
+        sessions = [x for i, x in enumerate(sessions) if i % n == k]
     missing = [s for s in SYMBOLS if len(prints.get(s) or {}) < len(sessions) * 0.9]
     if missing:
         print(f"Yahoo returned short histories for {missing}: their mid fields will be sparse", file=sys.stderr)

@@ -53,7 +53,7 @@ def test_session_rows_pick_valid_quotes_and_fall_back():
 
 
 def test_split_sized_ratio_drops_the_mid_but_keeps_the_spread():
-    assert Q._lbp(200.0, 50.0) is None and Q._lbp(50.5, 50.0) is not None
+    assert Q._lbp(185.0, 50.0) is None and Q._lbp(50.5, 50.0) is not None   # 3.7x fits no whole split ratio
 
 
 def test_run_resumes_and_summarises(tmp_path):
@@ -71,3 +71,11 @@ def test_rows_carry_no_prices():
     f = Q.Fetcher(Fake(), sleep=lambda s: None, min_interval=0)
     r = Q.session_rows(date(2026, 3, 2), "16:00", f, {}, syms=("GDX",))[0]
     assert set(r) == {"d", "s", "open_spread_bp", "close_spread_bp", "open_lag_s", "open_mid_bp", "open30_mid_bp", "close_mid_bp"}
+
+
+def test_lbp_recovers_whole_number_splits():
+    from mandel.data.alpaca_quotes import _lbp
+    assert abs(_lbp(72.36, 36.20) - 1e4 * __import__("math").log(72.36 / 72.40)) < 0.01   # raw quote, 2-for-1 adjusted print
+    assert abs(_lbp(10.0, 100.2) - 1e4 * __import__("math").log(100.0 / 100.2)) < 0.01     # 1-for-10 reverse split
+    assert _lbp(72.36, 50.0) is None                                                     # no whole ratio fits
+    assert abs(_lbp(100.1, 100.0) - 9.995) < 0.01
