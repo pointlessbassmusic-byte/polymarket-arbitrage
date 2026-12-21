@@ -73033,6 +73033,26 @@
    "parked_reason": "",
    "in_git": true,
    "schema": "value = aggregate maker markouts in cents per contract after a 0.0175 p(1-p) fee: mean_c, ticker-clustered t, n prints; lists are [mean_c, t, n]"
+  },
+  "alpaca-quote-rows": {
+   "name": "alpaca-quote-rows",
+   "kind": "data",
+   "path": "mandel/archive/data/alpaca-quote-rows.jsonl.gz",
+   "created_at": "2026-12-21T06:40:07.214108+00:00",
+   "rows": 31556,
+   "bytes": 892878,
+   "sha256": "a7e77333227c1032736a8ba0e4c5fa6d8f21f0aa5db321f210ec2f5081292de2",
+   "tags": [
+    "T-920",
+    "T-932",
+    "T-955",
+    "alpaca",
+    "quotes"
+   ],
+   "recipe": "mandel.data.alpaca_quotes (main, then store_bundle): Alpaca market-data v2 SIP quotes, first valid quote at or after 09:31:00 and 09:30:30 ET and last valid quote before the close, reduced to bp rows against Yahoo prints (split ratios recovered)",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {d, s, open_spread_bp, close_spread_bp, open_lag_s, open_mid_bp, open30_mid_bp, close_mid_bp}"
   }
  }
 }

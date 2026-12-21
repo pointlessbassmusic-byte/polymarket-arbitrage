@@ -39541,10 +39541,12 @@
    "experiments": [
     "b16_quote_open_recheck"
    ],
-   "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; the paper account's keys serve the free SIP history)",
-   "results": [],
+   "testable_now": true,
+   "status": "supported",
+   "blocked_on": "",
+   "results": [
+    "X-333347db"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "overnightvol",
@@ -40101,10 +40103,12 @@
    "experiments": [
     "b16_miners_quoted_cost"
    ],
-   "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21); about an hour of reads, then the capture/quotes branch",
-   "results": [],
+   "testable_now": true,
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "X-79e976b9"
+   ],
    "notes": "pre-registered 2026-12-21 before any quote was fetched: T-891 and T-918 are the strongest new overnight results (about 6 bp a night raw at an assumed 2 bp a side); whether a retail account can keep them depends on the real quoted spread of three mid-liquidity ETFs at the close and the open, which no keyless source records."
   },
   {
@@ -41162,10 +41166,12 @@
    "experiments": [
     "b16_gld_slv_quote_night"
    ],
-   "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; GLD and SLV added to its symbols 2026-12-21 before the run)",
-   "results": [],
+   "testable_now": true,
+   "status": "supported",
+   "blocked_on": "",
+   "results": [
+    "X-b9db2dd0"
+   ],
    "notes": "pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it."
   },
   {
@@ -41193,6 +41199,32 @@
    "blocked_on": "T-744 passing at 60 sessions with a fill (the user has not armed the live switch yet), then the user's own edit of MANDEL_LIVE_SHARES for each step",
    "results": [],
    "notes": "pre-registered 2026-12-21 before the live switch was armed: the research-to-live plan committed to fixing the ramp before T-744's 60-session read, so that a good or bad first read cannot shape the next size."
+  },
+  {
+   "id": "T-957",
+   "slug": "gld-overnight-paper-arm",
+   "kind": "forward",
+   "claim": "Holding one share of GLD from the closing auction to the next opening auction on Alpaca paper fills within 1.5 bp per side of the official auction prints, and over 500 nights the mean night return at the fills is above zero and above GLD's own open-to-close return on the same sessions.",
+   "origin": [
+    "T-955",
+    "T-934",
+    "T-935"
+   ],
+   "trial": {
+    "statistic": "(a) at 60 nights with a fill: mean |fill - official auction print| in bp per side with its 95% upper bound, and the share of orders filled; (b) at 500 nights: mean close-to-open return at the fills in bp with a Newey-West t (5 lags), and the paired mean of night minus the same session's official open-to-close return",
+    "null": "(a) mean gap > 1.5 bp, upper bound > 2.5 bp or fill share < 95%; (b) mean night <= 0, or NW t < 1.65, or night minus day <= 0",
+    "procedure": "Every session: buy 1 GLD market-on-close, sell it market-on-open the next session, same order path and journal as the paper calendar sleeve. No signal, no skip rule, no stop. Early-close days use the early close. A missed or failed phase is journalled and the night is excluded, never backfilled. Read (a) once at 60 nights and (b) once at 500; interim t_fw goes to the link weights only.",
+    "data": "the paper journal and print.official rows (paper/journal branch); GLD daily prints for the day leg",
+    "min_n": 500,
+    "pass": "(a) and (b) both pass. (a) alone says the auctions deliver the quoted result at one share; it says nothing about return. A pass on (b) is a long-gold-at-night result in a period when gold rose, so it supports a paper sleeve, not a live one, until the night-minus-day gap holds forward",
+    "controls": "registered 2026-12-21, the day T-955 passed, before any paper order for GLD nights exists; one share fixed; never borrows; loss response only reduces; T-935 found the gain is not in the fund's NAV night, so the forward day leg is the control that separates a night effect from holding gold; SLV is left out because its quoted spread is several times GLD's"
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "GLD nights added to the paper runner on the box (a code change and a new pin the user installs)",
+   "results": [],
+   "notes": "pre-registered 2026-12-21 before any GLD night order exists: T-955 passed at quotes (+5.4 bp a night for GLD, NW t 3.3, about 1 bp of quoted spread a round trip). The backlog rule is that a supported result gets a forward arm; this fixes its reads first."
   }
  ]
 }

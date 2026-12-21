@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `48c5b7248eaafd65`). 890 theories. supported 64, not_supported 348, inconclusive 59, untested 96, blocked 300, parked 23.
+Rendered from `registry.json` (hash `f759040d27bd366e`). 891 theories. supported 66, not_supported 349, inconclusive 59, untested 96, blocked 298, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (64)
+## Supported (66)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1010,6 +1010,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9ee5f92: supported — miners minus a volatility-matched placebo (EWZ+TAN+FXI, 2010-2017 overnight SD nearest the miners' 141 bp), beta-adjusted simple overnight +11.58 bp a night, NW t 3.48, n 2050; halves +7.34 / +16.92 bp; placebo's own excess -1.96 bp; bar: t >= 2.0 and both halves > 0
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-920 · overnight-premium-quote-based-open-recheck
+
+**Claim.** With the NBBO midpoint at 09:31:00 ET as the open, 2018-01 to 2026-12 (SIP history), T-891's miners-minus-placebo nightly difference stays positive and keeps at least half of its first-trade estimate on the same nights, and T-549's QQQ and IWM overnight-minus-intraday gaps stay positive.
+
+- kind: market-structure · origin: web sweep 2026-12-20 (overnightvol): Overnight premium recomputed with a quote-based open, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://jacobslevycenter.wharton.upenn.edu/wp-content/uploads/2022/09/Bogousslavsky.pdf, https://docs.alpaca.markets/docs/about-market-data-api
+- statistic: Mean nightly difference with mid-quote opens, NW t (5 lags); ratio to the first-trade estimate on identical nights; QQQ and IWM mid-open gaps with NW t.
+- null: Mid-open difference <= 0, or ratio < 0.5.
+- procedure: Each session, take the first SIP quote at or after 09:31:00 ET with bid > 0 and ask > bid; mid = (bid+ask)/2. Nights with no valid quote are dropped and counted. The close is the official close. Betas and dividend handling as in T-891. Reported, not judged: log(official open / 09:31 mid) for the full etf-overnight-gap-vs-prior-vol-xs universe, and its cross-sectional slope on 2010-2017 overnight SD.
+- data: Alpaca market-data v2 historical quotes and bars, SIP feed (free key), 2018 on. · min n: 1800
+- pass: Mid-open difference > 0 with NW t >= 1.65 and ratio >= 0.5; QQQ and IWM mid-open gaps > 0.
+- controls: Identical nights for both open definitions; locked and crossed quotes dropped. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
+- harness: b16_quote_open_recheck
+- result X-333347db: supported — 2247 nights 2018 on: miners minus placebo +7.97 bp with first-trade opens, +6.90 bp with the 09:31 mid (NW t 2.13, ratio 0.87; bar t >= 1.65, ratio >= 0.5); QQQ gap +4.68 bp (first trade +3.42), IWM +10.39 bp (first trade +9.86); bar: both > 0
+- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-934 · miners-night-gold-silver-attribution-oos-beta
 
 **Claim.** From 2018-01 to 2026-12, the equal-weight GDX+GDXJ+SIL close-to-next-open simple return, minus betas frozen on 2010-2017 close-to-close returns times the same night's GLD, SLV and SPY close-to-next-open returns, leaves a mean nightly residual whose 90% upper bound is below +5 bp (under half of T-918's +11.6 bp), so the miners night is the metals' night with leverage.
@@ -1025,7 +1040,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-12b41e8f: supported — outcome: metal night. 2250 nights 2018-2026, frozen 2010-2017 cc betas GLD 1.57 SLV 0.25 SPY 0.68: residual -2.74 bp a night (NW t -1.89, 90% upper -0.36 bp, bar < +5), metals explain 1.33 of the +8.37 bp excess (bar >= 0.5); halves residual +0.66 / -7.06 bp, upper +3.68 / -3.32, share 0.91 / 1.75
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (348)
+### T-955 · gld-slv-overnight-quote-open
+
+**Claim.** From 2018-01 to the last session fetched, the equal-weight GLD+SLV night measured to the 09:31:00 ET NBBO midpoint (log(mid_0931 / Yahoo close_{t-1}) with dividends none and the sponsor fee added back) has a positive mean with NW t >= 2.0 and keeps at least half of the same nights' Yahoo close-to-first-trade mean.
+
+- kind: market-structure · origin: T-935, T-934, T-920, T-932
+- statistic: mean nightly log(mid_0931_t / close_{t-1}) + fee accrual (GLD 0.40%, SLV 0.50% a year by calendar day), equal-weight GLD+SLV, NW t (5 lags); ratio to the same nights' close-to-open mean; reported per fund, by half (2018-2022, 2023 on), and 09:30:30 mid as a sensitivity
+- null: mean <= 0, or NW t < 2.0, or ratio < 0.5
+- procedure: mandel.data.alpaca_quotes rows (open_mid_bp against the official close, open_lag_s, spreads) from branch capture/quotes; nights missing a fund's quote use the other and are counted; locked or crossed quotes dropped
+- data: Alpaca market-data v2 historical quotes, SIP feed (the paper account's keys on the box); Yahoo daily prints · min n: 1500
+- pass: mean > 0 with NW t >= 2.0 and ratio >= 0.5. A pass makes GLD/SLV the vehicle for the metals night (cheaper than the three miners ETFs, T-932); a fail with a positive first-trade night says the metals drift is the opening print and parks the metals overnight live path
+- controls: registered before any GLD or SLV quote is fetched; T-934's frozen betas and T-935's NAV night are the reasons, not inputs; the 09:31 mid is a minute after the opening cross
+- harness: b16_gld_slv_quote_night
+- result X-b9db2dd0: supported — 2248 nights 2018 on: GLD+SLV close to the 09:31 mid +6.06 bp (NW t 2.64, bar >= 2.0) against +6.79 bp to the first trade (ratio 0.89, bar >= 0.5); GLD +5.41 / SLV +6.69 bp; 09:30:30 mid +5.96 bp
+- note: pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it.
+
+## Not Supported (349)
 
 ### T-02 · longshot-bias
 
@@ -6411,6 +6441,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-682320ce: not_supported — NO bought at the ask when YES mid is 0.05-0.30 at noon local standard time the day before: -0.014 per contract after fee, date-clustered t -1.41, n 966 on 384 dates; YES settled 0.124 against a mean mid 0.141; bar: t >= 2.0
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-932 · miners-overnight-quoted-cost
+
+**Claim.** The miners overnight trade survives its quoted costs: (a) from 2024-01 to the last session fetched, the equal-weight GDX+GDXJ+SIL quoted half-spread, averaged over the last valid quote before the close and the first valid quote at or after 09:31 ET, is at most 3.0 bp per side; and (b) from 2018-01 on, the basket's nightly close-to-open log return (Yahoo prints, dividends added back as in T-891) minus that night's cost (half-spread of the prior close quote plus half-spread of the 09:31 quote, averaged over the three funds) has a positive mean with NW t >= 1.65.
+
+- kind: market-structure · origin: T-891, T-918, T-920, user request 2026-12-21: miners spread check
+- statistic: (a) mean quoted half-spread in bp per side, equal-weight over GDX, GDXJ, SIL and over the close and 09:31 quotes, 2024-01 on; (b) mean nightly net = basket overnight log return - (close half-spread on t-1 + open half-spread on t), NW t with 5 lags, 2018-01 on; reported: the same net after beta x SPY's same-night return (T-891's betas), the per-fund spreads by year, the share of nights with no valid quote
+- null: (a) mean half-spread > 3.0 bp; (b) mean net <= 0 or NW t < 1.65
+- procedure: mandel.data.alpaca_quotes on the paper box (deploy/quotes/run.sh): per session, the first valid SIP quote (bid > 0, ask > bid) at or after 09:31:00 ET and the last valid quote before the calendar close, reduced to spread_bp = 1e4*(ask-bid)/mid; rows pushed to branch capture/quotes; nights missing either quote for a fund use the other two funds and are counted; Yahoo overnight returns from the archive as in T-891
+- data: Alpaca market-data v2 historical quotes, SIP feed (free plan, the paper account's keys on the box); Yahoo daily prints · min n: 1500
+- pass: (a) and (b) both. A pass moves the miners trade to a paper arm and a one-share live criterion; a fail on (a) alone means the trade must be run in the auctions (MOC/MOO), where the quote spread is not paid, and is retested on auction fills; a fail on (b) parks the live path
+- controls: the quote spread is an upper bound on the cost of an auction order, which crosses at one price; the 09:31 quote is a minute after the opening cross, so (b) also moves the first minute into the overnight leg (T-920 measures that separately); locked and crossed quotes dropped; registered before any quote was fetched
+- harness: b16_miners_quoted_cost
+- result X-79e976b9: not_supported — (a) mean quoted half-spread 2024 on 6.49 bp a side over GDX, GDXJ, SIL at the close and 09:31 (bar <= 3.0): fail; (b) 2247 nights 2018 on, basket night minus both half-spreads -4.86 bp, NW t -1.53 (bar > 0, t >= 1.65): fail; beta-adjusted net -6.82 bp (t -2.24), reported
+- note: pre-registered 2026-12-21 before any quote was fetched: T-891 and T-918 are the strongest new overnight results (about 6 bp a night raw at an assumed 2 bp a side); whether a retail account can keep them depends on the real quoted spread of three mid-liquidity ETFs at the close and the open, which no keyless source records.
+
 ### T-933 · kalshi-btc-short-markets-maker-markout
 
 **Claim.** On Kalshi's hourly BTC ladders (KXBTCD) and 15-minute BTC markets (KXBTC15M), the resting side of public trades earns a positive markout after its fee: over every public trade in the sampled windows, maker markout = (trade price on the maker's side) - (the maker's side mid 5 minutes later), less a maker fee of 0.0175 x p x (1-p) per contract, has a positive mean with t >= 1.65 clustered by ticker.
@@ -8609,7 +8654,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: price_ranges confirmed per market; bandwidth fixed now; realized-spread row reported, not judged
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (300)
+## Blocked (298)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -12610,21 +12655,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: Weekly NWSS snapshots and CDC national increment vintages, both forward.
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-920 · overnight-premium-quote-based-open-recheck
-
-**Claim.** With the NBBO midpoint at 09:31:00 ET as the open, 2018-01 to 2026-12 (SIP history), T-891's miners-minus-placebo nightly difference stays positive and keeps at least half of its first-trade estimate on the same nights, and T-549's QQQ and IWM overnight-minus-intraday gaps stay positive.
-
-- kind: market-structure · origin: web sweep 2026-12-20 (overnightvol): Overnight premium recomputed with a quote-based open, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://jacobslevycenter.wharton.upenn.edu/wp-content/uploads/2022/09/Bogousslavsky.pdf, https://docs.alpaca.markets/docs/about-market-data-api
-- statistic: Mean nightly difference with mid-quote opens, NW t (5 lags); ratio to the first-trade estimate on identical nights; QQQ and IWM mid-open gaps with NW t.
-- null: Mid-open difference <= 0, or ratio < 0.5.
-- procedure: Each session, take the first SIP quote at or after 09:31:00 ET with bid > 0 and ask > bid; mid = (bid+ask)/2. Nights with no valid quote are dropped and counted. The close is the official close. Betas and dividend handling as in T-891. Reported, not judged: log(official open / 09:31 mid) for the full etf-overnight-gap-vs-prior-vol-xs universe, and its cross-sectional slope on 2010-2017 overnight SD.
-- data: Alpaca market-data v2 historical quotes and bars, SIP feed (free key), 2018 on. · min n: 1800
-- pass: Mid-open difference > 0 with NW t >= 1.65 and ratio >= 0.5; QQQ and IWM mid-open gaps > 0.
-- controls: Identical nights for both open definitions; locked and crossed quotes dropped. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
-- harness: b16_quote_open_recheck
-- blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; the paper account's keys serve the free SIP history)
-- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-923 · spy-option-overnight-theta-forward
 
 **Claim.** A delta-hedged short 5-10 DTE ATM SPY straddle sold at the 15:55 ET mid and bought back at the next session's 09:35 ET mid earns a positive mean P&L per unit vega after one half-spread per option leg per side and 1 bp on the SPY hedge; the same position held 09:35-15:55 does not.
@@ -12666,21 +12696,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: one share per symbol whatever the account holds (about $95 IEF, $230-250 IWM, each held one night); never borrows, and cash goes to QQQM and SPYM first (the extension comes last in the loop); the same HALT (pooled realised plus unrealised loss over $40), KILL, clock-skew and resting-order guards as T-744; the opt-in line is the user's alone and the default is off; the paper wide sleeve's IEF and IWM legs continue unchanged on the paper account; known caveat recorded at registration: T-576's month-end excess has decayed toward 0 since 2024 and T-911 (bond month-end decay) is inconclusive, so this is an execution test, not a return bet
 - blocked on: T-744 armed and running, then the user adding MANDEL_LIVE_WIDE=1 to /etc/mandel-live.env, then 20 IEF/IWM auction fills (about a year)
 - note: pre-registered live execution test (parent T-744) on 2026-12-21 before any real IEF/IWM order: the paper venue runs no auctions, so T-576's and T-567's fill criteria (<= 1.5 bp at 10 events) cannot be measured on paper; one-share live closing-auction orders measure them at a cost a total loss does not matter to.
-
-### T-932 · miners-overnight-quoted-cost
-
-**Claim.** The miners overnight trade survives its quoted costs: (a) from 2024-01 to the last session fetched, the equal-weight GDX+GDXJ+SIL quoted half-spread, averaged over the last valid quote before the close and the first valid quote at or after 09:31 ET, is at most 3.0 bp per side; and (b) from 2018-01 on, the basket's nightly close-to-open log return (Yahoo prints, dividends added back as in T-891) minus that night's cost (half-spread of the prior close quote plus half-spread of the 09:31 quote, averaged over the three funds) has a positive mean with NW t >= 1.65.
-
-- kind: market-structure · origin: T-891, T-918, T-920, user request 2026-12-21: miners spread check
-- statistic: (a) mean quoted half-spread in bp per side, equal-weight over GDX, GDXJ, SIL and over the close and 09:31 quotes, 2024-01 on; (b) mean nightly net = basket overnight log return - (close half-spread on t-1 + open half-spread on t), NW t with 5 lags, 2018-01 on; reported: the same net after beta x SPY's same-night return (T-891's betas), the per-fund spreads by year, the share of nights with no valid quote
-- null: (a) mean half-spread > 3.0 bp; (b) mean net <= 0 or NW t < 1.65
-- procedure: mandel.data.alpaca_quotes on the paper box (deploy/quotes/run.sh): per session, the first valid SIP quote (bid > 0, ask > bid) at or after 09:31:00 ET and the last valid quote before the calendar close, reduced to spread_bp = 1e4*(ask-bid)/mid; rows pushed to branch capture/quotes; nights missing either quote for a fund use the other two funds and are counted; Yahoo overnight returns from the archive as in T-891
-- data: Alpaca market-data v2 historical quotes, SIP feed (free plan, the paper account's keys on the box); Yahoo daily prints · min n: 1500
-- pass: (a) and (b) both. A pass moves the miners trade to a paper arm and a one-share live criterion; a fail on (a) alone means the trade must be run in the auctions (MOC/MOO), where the quote spread is not paid, and is retested on auction fills; a fail on (b) parks the live path
-- controls: the quote spread is an upper bound on the cost of an auction order, which crosses at one price; the 09:31 quote is a minute after the opening cross, so (b) also moves the first minute into the overnight leg (T-920 measures that separately); locked and crossed quotes dropped; registered before any quote was fetched
-- harness: b16_miners_quoted_cost
-- blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21); about an hour of reads, then the capture/quotes branch
-- note: pre-registered 2026-12-21 before any quote was fetched: T-891 and T-918 are the strongest new overnight results (about 6 bp a night raw at an assumed 2 bp a side); whether a retail account can keep them depends on the real quoted spread of three mid-liquidity ETFs at the close and the open, which no keyless source records.
 
 ### T-936 · slv-nav-night-silver-auction
 
@@ -12766,21 +12781,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: forward Kalshi BTC books (no archive); starts only if the random-ticker replication passes
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-955 · gld-slv-overnight-quote-open
-
-**Claim.** From 2018-01 to the last session fetched, the equal-weight GLD+SLV night measured to the 09:31:00 ET NBBO midpoint (log(mid_0931 / Yahoo close_{t-1}) with dividends none and the sponsor fee added back) has a positive mean with NW t >= 2.0 and keeps at least half of the same nights' Yahoo close-to-first-trade mean.
-
-- kind: market-structure · origin: T-935, T-934, T-920, T-932
-- statistic: mean nightly log(mid_0931_t / close_{t-1}) + fee accrual (GLD 0.40%, SLV 0.50% a year by calendar day), equal-weight GLD+SLV, NW t (5 lags); ratio to the same nights' close-to-open mean; reported per fund, by half (2018-2022, 2023 on), and 09:30:30 mid as a sensitivity
-- null: mean <= 0, or NW t < 2.0, or ratio < 0.5
-- procedure: mandel.data.alpaca_quotes rows (open_mid_bp against the official close, open_lag_s, spreads) from branch capture/quotes; nights missing a fund's quote use the other and are counted; locked or crossed quotes dropped
-- data: Alpaca market-data v2 historical quotes, SIP feed (the paper account's keys on the box); Yahoo daily prints · min n: 1500
-- pass: mean > 0 with NW t >= 2.0 and ratio >= 0.5. A pass makes GLD/SLV the vehicle for the metals night (cheaper than the three miners ETFs, T-932); a fail with a positive first-trade night says the metals drift is the opening print and parks the metals overnight live path
-- controls: registered before any GLD or SLV quote is fetched; T-934's frozen betas and T-935's NAV night are the reasons, not inputs; the 09:31 mid is a minute after the opening cross
-- harness: b16_gld_slv_quote_night
-- blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; GLD and SLV added to its symbols 2026-12-21 before the run)
-- note: pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it.
-
 ### T-956 · live-calendar-size-ramp
 
 **Claim.** The live calendar sleeve's auction fill quality does not degrade as size steps from 1 to 3 to 10 shares per symbol: at each step the mean |fill - official auction print| stays <= 1.5 bp per side with a 95% upper bound <= 2.5 bp and at least 95% of auction orders fill, and the mean gap at 10 shares is no more than 0.5 bp above the mean gap at 1 share.
@@ -12794,6 +12794,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: registered 2026-12-21 before the live switch was ever armed (no live fill exists); steps, counts, halts and the step-down rule fixed here; the user's own edit is the only way size changes; never borrows at any step (a buy is skipped and journalled when cash is short); KILL and HALT files work as in T-744; loss response only reduces size
 - blocked on: T-744 passing at 60 sessions with a fill (the user has not armed the live switch yet), then the user's own edit of MANDEL_LIVE_SHARES for each step
 - note: pre-registered 2026-12-21 before the live switch was armed: the research-to-live plan committed to fixing the ramp before T-744's 60-session read, so that a good or bad first read cannot shape the next size.
+
+### T-957 · gld-overnight-paper-arm
+
+**Claim.** Holding one share of GLD from the closing auction to the next opening auction on Alpaca paper fills within 1.5 bp per side of the official auction prints, and over 500 nights the mean night return at the fills is above zero and above GLD's own open-to-close return on the same sessions.
+
+- kind: forward · origin: T-955, T-934, T-935
+- statistic: (a) at 60 nights with a fill: mean |fill - official auction print| in bp per side with its 95% upper bound, and the share of orders filled; (b) at 500 nights: mean close-to-open return at the fills in bp with a Newey-West t (5 lags), and the paired mean of night minus the same session's official open-to-close return
+- null: (a) mean gap > 1.5 bp, upper bound > 2.5 bp or fill share < 95%; (b) mean night <= 0, or NW t < 1.65, or night minus day <= 0
+- procedure: Every session: buy 1 GLD market-on-close, sell it market-on-open the next session, same order path and journal as the paper calendar sleeve. No signal, no skip rule, no stop. Early-close days use the early close. A missed or failed phase is journalled and the night is excluded, never backfilled. Read (a) once at 60 nights and (b) once at 500; interim t_fw goes to the link weights only.
+- data: the paper journal and print.official rows (paper/journal branch); GLD daily prints for the day leg · min n: 500
+- pass: (a) and (b) both pass. (a) alone says the auctions deliver the quoted result at one share; it says nothing about return. A pass on (b) is a long-gold-at-night result in a period when gold rose, so it supports a paper sleeve, not a live one, until the night-minus-day gap holds forward
+- controls: registered 2026-12-21, the day T-955 passed, before any paper order for GLD nights exists; one share fixed; never borrows; loss response only reduces; T-935 found the gain is not in the fund's NAV night, so the forward day leg is the control that separates a night effect from holding gold; SLV is left out because its quoted spread is several times GLD's
+- blocked on: GLD nights added to the paper runner on the box (a code change and a new pin the user installs)
+- note: pre-registered 2026-12-21 before any GLD night order exists: T-955 passed at quotes (+5.4 bp a night for GLD, NW t 3.3, about 1 bp of quoted spread a round trip). The backlog rule is that a supported result gets a forward arm; this fixes its reads first.
 
 ## Parked (23)
 
