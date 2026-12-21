@@ -185,5 +185,31 @@
   "cost": "10 bp round trip MOO/MOC (20 bp sensitivity)",
   "survivorship": "current symbols + 6,052 recovered old symbols; other delistings missing",
   "family": "program-5 (2 trials, Holm one-sided 0.05); cumulative daytrader N=40"
+ },
+ {
+  "id": "DT-8a",
+  "claim": "SPY/QQQ/IWM 2016-2026: taking the sign of the previous-close-to-10:00 return at 15:30 and exiting at the close has a positive mean net return.",
+  "min_n": 300,
+  "registered": "2026-12-21",
+  "program": "PROGRAM-6.md",
+  "status": "registered",
+  "statistic": "OOS (2022-01-03 on) daily mean net of 2 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0 Holm p<0.05; in-sample net>0; >=2 of 3 ETFs; sector SPDR basket >0 at 4 bp; long-signal days >0; min OOS days; DSR(N=42)>=0.95",
+  "cost": "2 bp round trip (4 bp sensitivity); sectors 4 bp",
+  "survivorship": "none (12 ETFs alive throughout)",
+  "family": "program-6 (2 trials, Holm one-sided 0.05); cumulative daytrader N=42"
+ },
+ {
+  "id": "DT-8b",
+  "claim": "SPY/QQQ/IWM 2016-2026: on days when the move from the previous close to 15:30 is at least 1%, taking its sign at 15:30 and exiting at the close has a positive mean net return.",
+  "min_n": 100,
+  "registered": "2026-12-21",
+  "program": "PROGRAM-6.md",
+  "status": "registered",
+  "statistic": "OOS (2022-01-03 on) daily mean net of 2 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0 Holm p<0.05; in-sample net>0; >=2 of 3 ETFs; sector SPDR basket >0 at 4 bp; long-signal days >0; min OOS days; DSR(N=42)>=0.95",
+  "cost": "2 bp round trip (4 bp sensitivity); sectors 4 bp",
+  "survivorship": "none (12 ETFs alive throughout)",
+  "family": "program-6 (2 trials, Holm one-sided 0.05); cumulative daytrader N=42"
  }
 ]
