@@ -281,10 +281,12 @@ SSH tunnel and Tailscale Serve on the tailnet. Every /api route needs
 the dashboard token, and requests whose Host is not localhost or a
 configured tailnet name are refused (DNS rebinding). The real switch is
 also `./desk.sh real`, which needs root on the box. A listener on
-0.0.0.0:8080 seen on 2026-12-10 is NOT the desk (Docker-published ports
-skip ufw, so whatever it is may be public): identify it with
-`sudo ss -ltnp 'sport = :8080'` and either bind it to 127.0.0.1 or block
-8080 in the Linode Cloud Firewall.
+0.0.0.0:8080 seen on 2026-12-10 is NOT the desk: identified 2026-12-21
+as another of the operator's projects (a simulation dashboard run as an
+enabled systemd service, as root). It listens on every interface, so it
+is public unless it is bound to 127.0.0.1 or the Linode Cloud Firewall
+drops inbound traffic other than TCP 22 (the firewall is the better fix:
+it covers anything started later too).
 
 **Operator steps still open, in order:**
 1. The server is back (2026-12-10). Nothing from it has reached GitHub

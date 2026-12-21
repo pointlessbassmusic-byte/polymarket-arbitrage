@@ -21,7 +21,7 @@ Forward reads due: none (next: btc-leads-us500-intraday about 2026-11-05).
 - kalshi-book-imbalance READ on 48 recorded days (`python -m cryptobot.book_study --state /data`): KILLED. Registered cell imb25->5m +0.79 bp per unit imbalance at NW t +2.8 (bar 3.0); imbalance does move the next minute's mid (imb10->1m t +17.2) but every rule grosses +0.1 to +0.3 bp a trade, net -17.8 bp at taker and -3.8 bp at maker cost, both halves. Break-even round trip about 0.1-0.3 bp.
 - Shadow replay (public prices): 7 closed, mean +5.60% a trade, 86% winners vs backtest +3.36% / 57%; the DOGE short from 12-06 time-exited 12-20 at +0.2%. Within the backtest's range.
 - Where the $1,000 went: `./desk.sh account` shows the perps balance moved out in three transfers on 2026-10-21 ($500, $400, $100.01); the operator's own manual trading. The desk never placed a real order. Perps balance $0.77.
-- Server updated to 3debee7. An unidentified python listener on 0.0.0.0:8080 is still open (new pid after a restart); identification pending.
+- Server updated to 3debee7. The python listener on 0.0.0.0:8080 is identified: another of the operator's projects (a simulation dashboard run as an enabled systemd service), not the desk. It listens on every interface, so it is reachable from the internet until it is bound to 127.0.0.1 or the Linode Cloud Firewall drops inbound traffic other than TCP 22.
 
 ## 2026-12-14 (scheduled Monday check)
 
