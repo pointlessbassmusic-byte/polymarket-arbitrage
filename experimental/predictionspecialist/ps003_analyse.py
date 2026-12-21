@@ -33,7 +33,7 @@ def load15():
     return c15
 
 
-def run(half=None, drawn=None):
+def run(half=None, drawn=None, coin=None):
     c15 = load15()
     res = {s: dict(n=0, v=[], runs=defaultdict(int), lastmin=[]) for s in "abcd"}
     cov = defaultdict(int)
@@ -41,6 +41,8 @@ def run(half=None, drawn=None):
         r = json.loads(line)
         if "skip" in r:
             cov["skipped_hours"] += 1
+            continue
+        if coin and r["coin"] != coin:
             continue
         if half is not None and (drawn.index(r["close"]) % 2) != half:
             continue
@@ -139,7 +141,8 @@ def show(res, cov, label):
 if __name__ == "__main__":
     import pathlib
     drawn = json.loads((pathlib.Path(__file__).parent / "draws/ps003_close_hours.json").read_text())["close_hours"]
-    for coin in ("ALL",):
-        show(*run(), "ALL")
-        show(*run(0, drawn), "HALF even draw index")
-        show(*run(1, drawn), "HALF odd draw index")
+    show(*run(), "ALL")
+    show(*run(0, drawn), "HALF even draw index")
+    show(*run(1, drawn), "HALF odd draw index")
+    for coin in ("BTC", "ETH"):
+        show(*run(coin=coin), coin)
