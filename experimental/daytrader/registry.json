@@ -248,5 +248,17 @@
   "survivorship": "today's names only",
   "caveat": "release date taken from the filing; a live rule needs a forward earnings calendar",
   "family": "1 trial; cumulative daytrader N=45"
+ },
+ {
+  "id": "DT-11a",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-9.md",
+  "status": "registered",
+  "claim": "US stocks (non-ETF, prior close > $5, 20d dollar volume >= $20M): the bottom decile by the previous day's close-to-close return, bought at the open and sold at the next open, has a positive mean net return above the universe's.",
+  "statistic": "OOS (2024-01-02 on) daily mean open-to-open return net of 10 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0, t>=2; in-sample net>0; OOS excess over universe >0, t>=2; OOS>0 on Nasdaq-listed and other-listed; OOS net>0 at 20 bp; DSR(N=46)>=0.95",
+  "cost": "10 bp round trip (20 bp sensitivity)",
+  "survivorship": "current symbols + 6,052 recovered old symbols; other delistings missing (flatters a buy-losers rule)",
+  "family": "1 trial; cumulative daytrader N=46"
  }
 ]
