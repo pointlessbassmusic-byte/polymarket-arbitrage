@@ -41,7 +41,16 @@ async def pull(state: Path, pace: float = 0.8) -> dict:
     marker = c.dir / "listed.ok"
     try:
         if not marker.exists():
-            n = await c.list_settled(SINCE, until=UNTIL, max_span_s=MAX_SPAN)
+            n = 0
+            for attempt in range(6):                      # the listing is throttled hard; a refusal waits, it does not end the pull
+                try:
+                    n += await c.list_settled(SINCE, until=UNTIL, max_span_s=MAX_SPAN)
+                    break
+                except RuntimeError as exc:
+                    if attempt == 5:
+                        raise
+                    logging.getLogger(__name__).warning("listing: %s; waiting two minutes, then listing again", exc)
+                    await asyncio.sleep(120)
             marker.parent.mkdir(parents=True, exist_ok=True)
             marker.write_text(f"{n} markets listed {dt.datetime.now(UTC).isoformat()}\n")
             print(f"listed {n} hourly markets; fetching their minute candles", flush=True)

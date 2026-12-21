@@ -339,6 +339,7 @@ cmd_hourlyfav() {
       hf_docker rm "$HF_NAME" >/dev/null 2>&1 || true
       dc run -d --name "$HF_NAME" desk python -m cryptobot.hourly_favourite_read pull --state /data/hourly_fav >/dev/null
       echo "started in the background: it lists two months of hourly Bitcoin contracts, then pulls their minute prices."
+      echo "The first 20 to 30 minutes are the listing; status shows 0 markets until it is done."
       echo "It takes 7 to 10 hours and keeps going after you close this window. A restart picks up where it stopped."
       echo "Check on it:  ./desk.sh hourlyfav status      When it says COMPLETE:  ./desk.sh hourlyfav read"
       ;;
