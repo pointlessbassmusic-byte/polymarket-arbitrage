@@ -383,12 +383,27 @@
     "ready": true
    },
    {
+    "id": "etf:T-50",
+    "w": 0.0509,
+    "ready": false
+   },
+   {
+    "id": "etf:T-63",
+    "w": 0.0318,
+    "ready": true
+   },
+   {
+    "id": "etf:T-64",
+    "w": 0.0333,
+    "ready": true
+   },
+   {
     "id": "etf:T-540",
     "w": 0.0398,
     "ready": true
    }
   ],
-  "weight": 0.0398
+  "weight": 0.0509
  },
  {
   "id": "T-931",

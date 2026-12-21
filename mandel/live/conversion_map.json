@@ -1,0 +1,58 @@
+{
+ "note": "Hand classification of supported results, 2026-12-21. It changes no verdict and no registry row: it only says which supported results an existing arm already tests (same premium, same instrument family) and which are findings rather than trades. Add entries; never remove one without a ledger note.",
+ "same_edge_as_arm": {
+  "T-568": {
+   "theories": [
+    "T-50",
+    "T-63",
+    "T-64",
+    "T-244",
+    "T-271",
+    "T-279",
+    "T-512"
+   ],
+   "why": "the GLD, TLT and USO put spreads sell the same implied-over-realised variance premium these results measure on GVZ, VXTLT and OVX"
+  },
+  "T-560": {
+   "theories": [
+    "T-131",
+    "T-234"
+   ],
+   "why": "the XSP put credit spread is the OTM bull put spread of T-131 and sells the S&P variance premium of T-234"
+  }
+ },
+ "not_a_trade": {
+  "T-06": "descriptive scaling property of Polymarket prices",
+  "T-07": "descriptive: anti-persistence, and price-only rules on those prices fail (T-10, T-36)",
+  "T-10": "a supported null: the rule search does not survive deflation",
+  "T-11": "an engine check, not a strategy",
+  "T-36": "a supported null: the tuned indicator bot loses out of sample",
+  "T-115": "a ranking of two losing structures (strip below straddle)",
+  "T-116": "a ranking of two structures; neither is shown to pay",
+  "T-123": "says buying the hedged straddle loses; the selling side is the variance premium the spread arms already hold",
+  "T-126": "a ranking of put against call returns; no rule",
+  "T-130": "says the bear put spread loses; no rule to hold",
+  "T-135": "a probability comparison, not a P&L result",
+  "T-152": "a loss comparison in stress months; no entry rule",
+  "T-168": "a supported null: the collar index does not beat SPY",
+  "T-170": "an index comparison; the put-write side is the premium T-560 holds",
+  "T-228": "a mapping from SKEW to a probability; descriptive",
+  "T-320": "a supported null: BTC reversal is below one round trip of cost",
+  "T-357": "one observation every four years; no forward read is possible on this desk's horizon",
+  "T-366": "the staking yield shows up in the price ratio; it is a carry description, not an edge over holding",
+  "T-515": "descriptive: weekend BTC variance is lower",
+  "T-516": "says SPY digital puts are overpriced at VIX vol; model-priced, no listed instrument on a US-legal venue the desk uses",
+  "T-555": "a structural cost comparison (futures plus bills against GLD); needs a futures account and earns a fee gap, not a signal",
+  "T-579": "an existence result from the ML programme; its members are registered separately",
+  "T-436": "BTC Monday excess is about 20-30 bp against a 40 bp round trip: below cost as a trade (its own registration expected the net version to fail). Useful only as a timing note for a desk that already holds BTC",
+  "T-548": "one observation a year across correlated funds: no forward read is possible on this desk's horizon",
+  "T-570": "its own note says DO NOT BUILD ON IT: the independent refutation found the Hurst split is a volatility proxy (coefficient +0.13 bp, t 0.02 with volatility in the regression)"
+ },
+ "held_by_child": {
+  "T-556": {
+   "arm": "H-bounce-short",
+   "owner": "Hurst",
+   "why": "the memecoin bounce short is Hurst's armed rule; this result is its Coinbase cross-check"
+  }
+ }
+}

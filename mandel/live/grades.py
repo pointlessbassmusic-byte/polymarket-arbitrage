@@ -140,7 +140,8 @@ def feedback(graded: list, conv: dict) -> dict:
             "attention": [{"id": g["id"], "owner": g["owner"], "grade": g["grade"], "why": g["why"]}
                           for g in graded if g["grade"] in ("D", "F")],
             "backlog_underlying": [b["id"] for b in conv["backlog"] if b["kind"] == "underlying-strategy"],
-            "backlog_options": len([b for b in conv["backlog"] if b["kind"] == "options-strategy"])}
+            "backlog_options": len([b for b in conv["backlog"] if b["kind"] != "underlying-strategy"]),
+            "findings": len(conv.get("findings", [])), "tradeable": conv.get("tradeable")}
 
 
 def forward_stat(journal: list[dict]) -> dict | None:

@@ -17,4 +17,4 @@ def test_lineage_followed_to_any_depth_and_backlog_listed():
 def test_real_registry_loads():
     from mandel.live.conversions import load
     c = load()
-    assert c["supported"] >= c["converted"] >= 1 and c["converted"] + len(c["backlog"]) == c["supported"]
+    assert c["supported"] >= c["converted"] >= 1 and c["converted"] + len(c["backlog"]) + len(c["findings"]) == c["supported"]

@@ -9,7 +9,7 @@
   "-": 7
  },
  "supported": 66,
- "converted": 15,
+ "converted": 25,
  "reaching_live": 6,
  "lineage": [
   {
@@ -22,6 +22,19 @@
      "progress": 0.0,
      "mode": "paper"
     },
+    {
+     "id": "T-568",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-50",
+   "slug": "variance-risk-premium-gold",
+   "arms": [
     {
      "id": "T-568",
      "grade": "C",
@@ -61,6 +74,97 @@
     }
    ],
    "weakest": "D"
+  },
+  {
+   "theory": "T-63",
+   "slug": "variance-risk-premium-oil",
+   "arms": [
+    {
+     "id": "T-568",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-64",
+   "slug": "variance-risk-premium-bonds",
+   "arms": [
+    {
+     "id": "T-568",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-131",
+   "slug": "bull-put-credit-spread",
+   "arms": [
+    {
+     "id": "T-560",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-234",
+   "slug": "variance_strip_replication",
+   "arms": [
+    {
+     "id": "T-560",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-244",
+   "slug": "gold_vrp_gvz",
+   "arms": [
+    {
+     "id": "T-568",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-271",
+   "slug": "gold-vrp-short-strangle",
+   "arms": [
+    {
+     "id": "T-568",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-279",
+   "slug": "metals-put-write",
+   "arms": [
+    {
+     "id": "T-568",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "C"
   },
   {
    "theory": "T-332",
@@ -127,6 +231,19 @@
      "grade": "C",
      "progress": 0.0,
      "mode": "live"
+    }
+   ],
+   "weakest": "C"
+  },
+  {
+   "theory": "T-512",
+   "slug": "crude-ovx-vrp",
+   "arms": [
+    {
+     "id": "T-568",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
     }
    ],
    "weakest": "C"
@@ -296,6 +413,19 @@
     }
    ],
    "weakest": "D"
+  },
+  {
+   "theory": "T-556",
+   "slug": "memecoin-bounce-short-coinbase-check",
+   "arms": [
+    {
+     "id": "H-bounce-short",
+     "grade": "D",
+     "progress": null,
+     "mode": "live"
+    }
+   ],
+   "weakest": "D"
   }
  ],
  "attention": [
@@ -349,15 +479,9 @@
   }
  ],
  "backlog_underlying": [
-  "T-320",
-  "T-357",
-  "T-366",
-  "T-436",
-  "T-548",
-  "T-552",
-  "T-555",
-  "T-556",
-  "T-570"
+  "T-552"
  ],
- "backlog_options": 31
+ "backlog_options": 15,
+ "findings": 25,
+ "tradeable": 41
 }
