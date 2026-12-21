@@ -20,3 +20,10 @@ Rule, per link:
 4. Ready flag: as v2.2, plus not ready when t_fw <= -2 or when any mapped arm has grade F (failed its registered read).
 5. Report to Mandel every link with |w_fw - w_v22| > 0.02, and every ready flag that flips. Report nothing otherwise.
 6. This is bookkeeping of forward evidence, not a test: it adds no row to any BH family and funds nothing.
+
+## Amendment A1 (2026-12-21, written before any structured effect entered a weight; the rule above is unchanged)
+Mandel's grades.json now carries `t_fw` with its own observation count `n_fw_obs` (for T-559: one observation per exit
+day, not per session). A t-statistic must be unwound with the n it was computed on, so: when an arm gives `n_fw_obs`,
+that number, not `n_now`, is the n in d_fw = t_fw / sqrt(n) and in the weight formula, and it is the number compared
+with the link's earlier forward count in rule 3. Arms without `n_fw_obs` use `n_now` as registered. `mean_bp_fw` is
+recorded and not used.
