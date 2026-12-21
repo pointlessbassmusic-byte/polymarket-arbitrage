@@ -137,6 +137,11 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 
 Trial counter after this row: 23 registered, 22 judged (CS-002: 10, CS-003: 12), 1 not run (CS-001, blocked). No cell
 outside the control cell passed. Nothing here is selected from a search: every cell that was registered is reported.
+| 2026-12-21 | CS-004 | SUPPORTED, all five cells, fit and hold-out | NBA, 262 fit and 158 hold-out games, none dropped; team-total results agree with the final score on 420 of 420. D = both-win frequency minus product of leg frequencies, fit / hold-out: first-half Over + game Over +0.140 / +0.132 (both win 36.3% / 34.8%, product 22%); first-half Under + game Over -0.140 / -0.132 (10.7% / 13.9% against 25% / 27%); favourite wins + its team total Over +0.103 / +0.100 (45.0% / 34.8% against 34.7% / 24.9%); favourite wins + underdog team total Over -0.072 / -0.095 (26.0% / 22.2% against 33.1% / 31.6%); game Over + favourite team total Under -0.151 / -0.145 (8.4% / 13.9% against 23.5% / 28.4%). Holm p < 0.0001 for every cell on the fit sample. Cells 1 and 2 are one number with two signs, so four independent cells. Reported, not judged: charged the product of the two asks plus the combo fee, a buyer of the three negative shapes loses 11c to 20c a contract on both samples (t -3.7 to -12.4); a buyer of first-half Over + game Over gains 8.7c / 7.3c (t 3.2 / 1.9) and of favourite + its team total 7.7c / -0.6c. No combo quote is public, so these are what an independent price would give away or take, not what any maker asks. | (this commit) |
+
+Trial counter after this row: 28 registered, 27 judged, 1 not run (CS-001). Passes: the CS-003 control and the five
+CS-004 cells, all of them dependence that follows from how the legs are built. No cell is a result at a quoted
+combo price.
 
 ## Amendments (append only)
 

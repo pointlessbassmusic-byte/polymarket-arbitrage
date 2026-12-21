@@ -1,0 +1,20 @@
+## holdout: 158 NBA games kept; dropped: {}
+team-total results against the final score: agree 158, disagree 0. Mean pre-game mid of the chosen line: first-half total 0.501, favourite team total 0.500, underdog team total 0.502; 0% of team-total lines sit more than 15 cents from 0.50
+
+| pair | expected sign | games | leg 1 freq | leg 2 freq | both | product | D | z | Holm p | mean ask product | both - ask product | after combo fee | t |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 first-half Over + game Over | + | 158 | 0.443 | 0.487 | 0.348 | 0.216 | +0.132 | +8.41 | 0.0000 | 0.257 | +0.091 | +0.073 | +1.94 |
+| 2 first-half Under + game Over | - | 158 | 0.557 | 0.487 | 0.139 | 0.271 | -0.132 | -8.41 | 0.0000 | 0.256 | -0.117 | -0.135 | -6.06 |
+| 3 fav wins + fav team total Over | + | 158 | 0.595 | 0.418 | 0.348 | 0.249 | +0.100 | +6.30 | 0.0000 | 0.335 | +0.013 | -0.006 | -0.17 |
+| 4 fav wins + dog team total Over | - | 158 | 0.595 | 0.532 | 0.222 | 0.316 | -0.095 | -6.48 | 0.0000 | 0.337 | -0.116 | -0.135 | -3.72 |
+| 5 game Over + fav team total Under | - | 158 | 0.487 | 0.582 | 0.139 | 0.284 | -0.145 | -11.24 | 0.0000 | 0.259 | -0.119 | -0.137 | -5.23 |
+
+## Registered check
+
+| pair | fit D | fit Holm p | passes fit bar | hold-out D | same sign and >= 0.02 | verdict |
+|---|---|---|---|---|---|---|
+| 1 first-half Over + game Over | +0.140 | 0.0000 | yes | +0.132 | yes | PASS |
+| 2 first-half Under + game Over | -0.140 | 0.0000 | yes | -0.132 | yes | PASS |
+| 3 fav wins + fav team total Over | +0.103 | 0.0000 | yes | +0.100 | yes | PASS |
+| 4 fav wins + dog team total Over | -0.072 | 0.0000 | yes | -0.095 | yes | PASS |
+| 5 game Over + fav team total Under | -0.151 | 0.0000 | yes | -0.145 | yes | PASS |
