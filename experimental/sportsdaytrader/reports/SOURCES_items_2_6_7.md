@@ -55,7 +55,7 @@ both venues.
 
 Point-level timestamps are not available keyless: Sackmann's point-by-point files have no wall clock and
 their upstream is gone; ESPN shows set scores. What exists is the venue's own state: Gamma live events carry
-`score` (for example `6-4, 0-1`) and `period`, readable keyless, refreshed about every few seconds.
+`score` (for example `6-4, 0-1`) and `period`, readable keyless (refresh cadence not yet measured).
 Polled, that gives game-level score changes with our own stamps, enough to detect a break of serve (the
 server alternates) and a lost set, and `sportsbot/core/markov.py` turns a game score into a match
 probability. So item 7 is a **forward, game-level** test: record score and book together, then ask whether
