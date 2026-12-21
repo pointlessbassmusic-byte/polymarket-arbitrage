@@ -2075,3 +2075,11 @@ over 323 month turns (t 1.5 and 1.6). The window days out-earned other
 days by 8 to 12 bp a day up to 2013 and by 0.1 to 0.9 bp since. The
 rule makes about 2 to 3% a year against 8% for holding: what remains is
 the market's ordinary drift collected one day in five.
+
+**Weekend gap on the index perps: nothing to trade (run 2026-12-21).**
+Kalshi's index perps keep futures hours (no weekend session; close
+Friday 22:00 UTC), so the weekend gap is the futures' Sunday reopening
+gap and was tested on ES and NQ since 2001 (`weekend-gap-index-futures`).
+Gaps of 0.30% or more come about seven times a year. Fading nets -21 bp
+(US500) and -11 bp (Tech 100); following nets +1 bp (t 0.1, sign flips
+between halves) and -9 bp. Inconclusive by the letter of the rule.
