@@ -36,7 +36,7 @@ async def fetch(cache: Path) -> None:
         raise RuntimeError("CRYPTOBOT_ALPACA_KEY_ID / CRYPTOBOT_ALPACA_SECRET_KEY are not set")
     cache.mkdir(parents=True, exist_ok=True)
     try:
-        d.retries_429 = 12                                # wait out the rate limit (shared with the desk's own bots)
+        d.retries_429 = 90                                # wait out the rate limit (shared with the desk's own bots)
         for s in SYMBOLS:
             if (cache / f"{s}_5m.pkl").exists():
                 print(f"{s}: already pulled", flush=True)

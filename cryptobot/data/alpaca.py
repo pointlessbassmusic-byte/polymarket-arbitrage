@@ -53,6 +53,8 @@ class AlpacaData:
                                       headers={"APCA-API-KEY-ID": self._key, "APCA-API-SECRET-KEY": self._secret})
             if r.status_code != 429 or attempt == self.retries_429:
                 break
+            if self.retries_429 > 3 and attempt % 3 == 0:
+                print(f"  Alpaca is rate-limiting this key; waiting and retrying ({attempt + 1} of {self.retries_429}). Leave it running.", flush=True)
             await asyncio.sleep(self.wait_429_s)          # the free plan allows 200 requests a minute across every user of the key
         if r.status_code >= 400:
             raise RuntimeError(f"alpaca data {path} -> {r.status_code}: {r.text[:200]}")
