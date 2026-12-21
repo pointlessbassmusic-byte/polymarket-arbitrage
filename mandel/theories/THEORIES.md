@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `fc3c4059fe3127f5`). 890 theories. supported 64, not_supported 347, inconclusive 59, untested 97, blocked 300, parked 23.
+Rendered from `registry.json` (hash `48c5b7248eaafd65`). 890 theories. supported 64, not_supported 348, inconclusive 59, untested 96, blocked 300, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1025,7 +1025,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-12b41e8f: supported — outcome: metal night. 2250 nights 2018-2026, frozen 2010-2017 cc betas GLD 1.57 SLV 0.25 SPY 0.68: residual -2.74 bp a night (NW t -1.89, 90% upper -0.36 bp, bar < +5), metals explain 1.33 of the +8.37 bp excess (bar >= 0.5); halves residual +0.66 / -7.06 bp, upper +3.68 / -3.32, share 0.91 / 1.75
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (347)
+## Not Supported (348)
 
 ### T-02 · longshot-bias
 
@@ -6411,6 +6411,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-682320ce: not_supported — NO bought at the ask when YES mid is 0.05-0.30 at noon local standard time the day before: -0.014 per contract after fee, date-clustered t -1.41, n 966 on 384 dates; YES settled 0.124 against a mean mid 0.141; bar: t >= 2.0
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-933 · kalshi-btc-short-markets-maker-markout
+
+**Claim.** On Kalshi's hourly BTC ladders (KXBTCD) and 15-minute BTC markets (KXBTC15M), the resting side of public trades earns a positive markout after its fee: over every public trade in the sampled windows, maker markout = (trade price on the maker's side) - (the maker's side mid 5 minutes later), less a maker fee of 0.0175 x p x (1-p) per contract, has a positive mean with t >= 1.65 clustered by ticker.
+
+- kind: market-structure · origin: T-920, private trade record shared by the user 2026-12-21 (not in the repo)
+- statistic: mean maker markout in cents per contract at +5 minutes after fee, count-weighted, SE clustered by ticker; reported: +1 and +15 minutes, by price bucket, by minutes to expiry, by taker trade size, and split by whether BTC spot moved >= 5 bp in the taker's direction over the prior 5 minutes (Coinbase 1-minute closes keyed by close time)
+- null: mean <= 0 or t < 1.65
+- procedure: public Kalshi trades (taker_side, yes_price) and one-minute candles (yes bid/ask close) for the 596 BTC tickers in the sampled windows (10 minutes before the first to 60 minutes after the last sampled position); mid at trade + h = mid of the first candle closing at or after trade + h, within 3 minutes, else dropped; maker side = the side opposite taker_side
+- data: Kalshi public API (markets/trades, historical/trades, candlesticks), Coinbase public candles; no keys · min n: 2000
+- pass: mean > 0 with t >= 1.65 at +5 minutes. A pass is an UPPER BOUND (it assumes the resting order is at the front of the queue and ignores the trades a maker would not get); it moves the idea to a live recorder of the book and queue, never straight to money. A fail parks the maker idea on these markets
+- controls: sample windows were chosen by a private trader's activity, not at random: reported as a limitation, and a pass must be re-checked on a random draw of tickers before anything else; the Up/Down paired-maker result (0 of 701) is a different construction and not re-tested here; no model of BTC enters the statistic
+- harness: b16_kxbtc_maker_markout
+- result X-99356ca4: not_supported — 2863816 public prints on 596 tickers: maker markout at +5 min after the registered fee -0.31c a contract, ticker-clustered t -1.6 (bar > 0, t >= 1.65); +1 min -0.29c (t -3.5); KXBTCD -0.50c (t -3.2), KXBTC15M -0.24c (t -1.0); at the series' own maker fee of zero +0.03c (t 0.2), reported; when the taker chases a >= 5 bp spot move +2.01c (t 1.7), otherwise -1.10c (t -2.2), a post-hoc split; windows were chosen by a private trader's activity, and prints in a market's last 5 minutes have no +5 mark
+- note: pre-registered 2026-12-21 before any trade was fetched: the money a taker loses on a calibrated market goes to fees and to the resting side; whether the resting side keeps it after adverse selection is the only version of 'do the opposite' that can work.
+
 ### T-935 · gld-nav-night-vs-first-trade-open
 
 **Claim.** From 2018-01 to 2026-12, the GLD NAV night, ln(NAV_t / GLD official close_{t-1}) plus the sponsor-fee accrual, has a positive mean with NW t >= 2.0 in both 2018-2022 and 2023-2026. This measures gold from the 16:00 ET close to the LBMA Gold Price PM (about 10:00 ET; 11:00 ET in US-UK DST mismatch weeks), with no GLD opening print in the window.
@@ -7344,7 +7359,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (97)
+## Untested (96)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8424,19 +8439,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: >= 200 episodes, share >= 0.10, and mean net per printed contract > 0 with t >= 2.0 clustered by date.
 - controls: Availability buffer fixed; local standard time; disagreements counted as losses; prints only.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-933 · kalshi-btc-short-markets-maker-markout
-
-**Claim.** On Kalshi's hourly BTC ladders (KXBTCD) and 15-minute BTC markets (KXBTC15M), the resting side of public trades earns a positive markout after its fee: over every public trade in the sampled windows, maker markout = (trade price on the maker's side) - (the maker's side mid 5 minutes later), less a maker fee of 0.0175 x p x (1-p) per contract, has a positive mean with t >= 1.65 clustered by ticker.
-
-- kind: market-structure · origin: T-920, private trade record shared by the user 2026-12-21 (not in the repo)
-- statistic: mean maker markout in cents per contract at +5 minutes after fee, count-weighted, SE clustered by ticker; reported: +1 and +15 minutes, by price bucket, by minutes to expiry, by taker trade size, and split by whether BTC spot moved >= 5 bp in the taker's direction over the prior 5 minutes (Coinbase 1-minute closes keyed by close time)
-- null: mean <= 0 or t < 1.65
-- procedure: public Kalshi trades (taker_side, yes_price) and one-minute candles (yes bid/ask close) for the 596 BTC tickers in the sampled windows (10 minutes before the first to 60 minutes after the last sampled position); mid at trade + h = mid of the first candle closing at or after trade + h, within 3 minutes, else dropped; maker side = the side opposite taker_side
-- data: Kalshi public API (markets/trades, historical/trades, candlesticks), Coinbase public candles; no keys · min n: 2000
-- pass: mean > 0 with t >= 1.65 at +5 minutes. A pass is an UPPER BOUND (it assumes the resting order is at the front of the queue and ignores the trades a maker would not get); it moves the idea to a live recorder of the book and queue, never straight to money. A fail parks the maker idea on these markets
-- controls: sample windows were chosen by a private trader's activity, not at random: reported as a limitation, and a pass must be re-checked on a random draw of tickers before anything else; the Up/Down paired-maker result (0 of 701) is a different construction and not re-tested here; no model of BTC enters the statistic
-- note: pre-registered 2026-12-21 before any trade was fetched: the money a taker loses on a calibrated market goes to fees and to the resting side; whether the resting side keeps it after adverse selection is the only version of 'do the opposite' that can work.
 
 ### T-937 · asx-gold-session-miners-night-residual
 
@@ -12619,6 +12621,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Alpaca market-data v2 historical quotes and bars, SIP feed (free key), 2018 on. · min n: 1800
 - pass: Mid-open difference > 0 with NW t >= 1.65 and ratio >= 0.5; QQQ and IWM mid-open gaps > 0.
 - controls: Identical nights for both open definitions; locked and crossed quotes dropped. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
+- harness: b16_quote_open_recheck
 - blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; the paper account's keys serve the free SIP history)
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
@@ -12675,6 +12678,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Alpaca market-data v2 historical quotes, SIP feed (free plan, the paper account's keys on the box); Yahoo daily prints · min n: 1500
 - pass: (a) and (b) both. A pass moves the miners trade to a paper arm and a one-share live criterion; a fail on (a) alone means the trade must be run in the auctions (MOC/MOO), where the quote spread is not paid, and is retested on auction fills; a fail on (b) parks the live path
 - controls: the quote spread is an upper bound on the cost of an auction order, which crosses at one price; the 09:31 quote is a minute after the opening cross, so (b) also moves the first minute into the overnight leg (T-920 measures that separately); locked and crossed quotes dropped; registered before any quote was fetched
+- harness: b16_miners_quoted_cost
 - blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21); about an hour of reads, then the capture/quotes branch
 - note: pre-registered 2026-12-21 before any quote was fetched: T-891 and T-918 are the strongest new overnight results (about 6 bp a night raw at an assumed 2 bp a side); whether a retail account can keep them depends on the real quoted spread of three mid-liquidity ETFs at the close and the open, which no keyless source records.
 
@@ -12773,6 +12777,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Alpaca market-data v2 historical quotes, SIP feed (the paper account's keys on the box); Yahoo daily prints · min n: 1500
 - pass: mean > 0 with NW t >= 2.0 and ratio >= 0.5. A pass makes GLD/SLV the vehicle for the metals night (cheaper than the three miners ETFs, T-932); a fail with a positive first-trade night says the metals drift is the opening print and parks the metals overnight live path
 - controls: registered before any GLD or SLV quote is fetched; T-934's frozen betas and T-935's NAV night are the reasons, not inputs; the 09:31 mid is a minute after the opening cross
+- harness: b16_gld_slv_quote_night
 - blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; GLD and SLV added to its symbols 2026-12-21 before the run)
 - note: pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it.
 

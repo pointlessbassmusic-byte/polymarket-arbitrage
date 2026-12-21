@@ -39538,7 +39538,9 @@
     "pass": "Mid-open difference > 0 with NW t >= 1.65 and ratio >= 0.5; QQQ and IWM mid-open gaps > 0.",
     "controls": "Identical nights for both open definitions; locked and crossed quotes dropped. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_quote_open_recheck"
+   ],
    "testable_now": false,
    "status": "blocked",
    "blocked_on": "the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; the paper account's keys serve the free SIP history)",
@@ -40096,7 +40098,9 @@
     "pass": "(a) and (b) both. A pass moves the miners trade to a paper arm and a one-share live criterion; a fail on (a) alone means the trade must be run in the auctions (MOC/MOO), where the quote spread is not paid, and is retested on auction fills; a fail on (b) parks the live path",
     "controls": "the quote spread is an upper bound on the cost of an auction order, which crosses at one price; the 09:31 quote is a minute after the opening cross, so (b) also moves the first minute into the overnight leg (T-920 measures that separately); locked and crossed quotes dropped; registered before any quote was fetched"
    },
-   "experiments": [],
+   "experiments": [
+    "b16_miners_quoted_cost"
+   ],
    "testable_now": false,
    "status": "blocked",
    "blocked_on": "the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21); about an hour of reads, then the capture/quotes branch",
@@ -40121,10 +40125,14 @@
     "pass": "mean > 0 with t >= 1.65 at +5 minutes. A pass is an UPPER BOUND (it assumes the resting order is at the front of the queue and ignores the trades a maker would not get); it moves the idea to a live recorder of the book and queue, never straight to money. A fail parks the maker idea on these markets",
     "controls": "sample windows were chosen by a private trader's activity, not at random: reported as a limitation, and a pass must be re-checked on a random draw of tickers before anything else; the Up/Down paired-maker result (0 of 701) is a different construction and not re-tested here; no model of BTC enters the statistic"
    },
-   "experiments": [],
+   "experiments": [
+    "b16_kxbtc_maker_markout"
+   ],
    "testable_now": true,
-   "status": "untested",
-   "results": [],
+   "status": "not_supported",
+   "results": [
+    "X-99356ca4"
+   ],
    "notes": "pre-registered 2026-12-21 before any trade was fetched: the money a taker loses on a calibrated market goes to fees and to the resting side; whether the resting side keeps it after adverse selection is the only version of 'do the opposite' that can work."
   },
   {
@@ -41151,7 +41159,9 @@
     "pass": "mean > 0 with NW t >= 2.0 and ratio >= 0.5. A pass makes GLD/SLV the vehicle for the metals night (cheaper than the three miners ETFs, T-932); a fail with a positive first-trade night says the metals drift is the opening print and parks the metals overnight live path",
     "controls": "registered before any GLD or SLV quote is fetched; T-934's frozen betas and T-935's NAV night are the reasons, not inputs; the 09:31 mid is a minute after the opening cross"
    },
-   "experiments": [],
+   "experiments": [
+    "b16_gld_slv_quote_night"
+   ],
    "testable_now": false,
    "status": "blocked",
    "blocked_on": "the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21; GLD and SLV added to its symbols 2026-12-21 before the run)",

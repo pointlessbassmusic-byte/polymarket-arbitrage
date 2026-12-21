@@ -34,7 +34,7 @@ def test_nw_t_sign():
 
 
 def test_registered_ids():
-    assert set(b.THEORY_MAP) == {"T-866", "T-863", "T-891", "T-911", "T-908", "T-909", "T-918", "T-919", "T-929", "T-912", "T-910", "T-906", "T-925", "T-934", "T-935", "T-920", "T-932", "T-955"}
+    assert set(b.THEORY_MAP) == {"T-866", "T-863", "T-891", "T-911", "T-908", "T-909", "T-918", "T-919", "T-929", "T-912", "T-910", "T-906", "T-925", "T-934", "T-935", "T-920", "T-932", "T-955", "T-933"}
     assert set(b.THEORY_MAP.values()) == set(b.HARNESSES)
 
 

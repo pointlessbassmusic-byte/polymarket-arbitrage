@@ -73014,6 +73014,25 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {day, nav (USD per share, LBMA PM strike), premium_pct (4 PM close vs iNAV, percent; 2025 on)}"
+  },
+  "kalshi-btc-maker-markout-summary": {
+   "name": "kalshi-btc-maker-markout-summary",
+   "kind": "data",
+   "path": "mandel/archive/data/kalshi-btc-maker-markout-summary.jsonl.gz",
+   "created_at": "2026-12-21T05:53:27.700337+00:00",
+   "rows": 1,
+   "bytes": 727,
+   "sha256": "12261f7dc1cc97e91e30dbea9b3321057d2a1da35820da99408238433c723c0e",
+   "tags": [
+    "T-933",
+    "crypto",
+    "kalshi",
+    "maker"
+   ],
+   "recipe": "mandel/data/kxbtc_maker/{trades_fetch,maker_analyse}.py over public Kalshi trades and 1-minute candles on 596 KXBTCD/KXBTC15M tickers (the ticker list and windows come from a private trade record, out of git); aggregates only, printed 2026-12-21",
+   "parked_reason": "",
+   "in_git": true,
+   "schema": "value = aggregate maker markouts in cents per contract after a 0.0175 p(1-p) fee: mean_c, ticker-clustered t, n prints; lists are [mean_c, t, n]"
   }
  }
 }

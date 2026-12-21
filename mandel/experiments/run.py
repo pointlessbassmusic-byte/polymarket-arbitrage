@@ -1022,6 +1022,7 @@ BATCH_BUNDLES = {
     "b16_quote_open_recheck": ["alpaca-quote-rows", "daily-history-GDX", "daily-history-GDXJ", "daily-history-IWM", "daily-history-QQQ", "daily-history-SIL", "daily-history-SPY", "daily-history-XLB", "daily-history-XLE", "daily-history-XLU"],
     "b16_miners_quoted_cost": ["alpaca-quote-rows", "daily-history-GDX", "daily-history-GDXJ", "daily-history-SIL", "daily-history-SPY"],
     "b16_gld_slv_quote_night": ["alpaca-quote-rows", "daily-history-GLD", "daily-history-SLV"],
+    "b16_kxbtc_maker_markout": ["kalshi-btc-maker-markout-summary"],
     "b16_gld_nav_night": ["daily-history-GLD", "hourly-GLD", "ssga-gld-nav"],
     "b16_miners_metal_attribution": ["daily-history-GDX", "daily-history-GDXJ", "daily-history-GLD", "daily-history-SIL", "daily-history-SLV", "daily-history-SPY"],
     "b16_friday_month_end_bond": ["daily-history-IEF", "daily-history-TIP"],

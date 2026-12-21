@@ -1489,3 +1489,32 @@ def b16_gld_slv_quote_night(archive):
 HARNESSES.update({"b16_quote_open_recheck": b16_quote_open_recheck, "b16_miners_quoted_cost": b16_miners_quoted_cost,
                   "b16_gld_slv_quote_night": b16_gld_slv_quote_night})
 THEORY_MAP.update({"T-920": "b16_quote_open_recheck", "T-932": "b16_miners_quoted_cost", "T-955": "b16_gld_slv_quote_night"})
+
+
+# ------------------------------------------------ T-933: resting-side markout on Kalshi BTC hourly and 15-minute markets
+def b16_kxbtc_maker_markout(archive):
+    """T-933: +5 minute maker markout after a 0.0175 p(1-p) fee on public KXBTCD/KXBTC15M trades (aggregates bundle)."""
+    miss = _need(archive, ["kalshi-btc-maker-markout-summary"])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    s = next(iter(archive.load("kalshi-btc-maker-markout-summary")))["value"]
+    m5 = s["all"]["mk5"]
+    n = m5["n"]
+    if n < 2000:
+        return _out(s, n, "inconclusive", f"{n} prints < min_n 2000")
+    ok = m5["mean_c"] > 0 and m5["t"] >= 1.65
+    v = s["variants"]
+    ch = s["mk5_by_taker_chasing_5bp_spot_move"]
+    reason = (f"{n} public prints on {s['tickers']} tickers: maker markout at +5 min after the registered fee {m5['mean_c']:+.2f}c "
+              f"a contract, ticker-clustered t {m5['t']:.1f} (bar > 0, t >= 1.65); +1 min {s['all']['mk1']['mean_c']:+.2f}c "
+              f"(t {s['all']['mk1']['t']:.1f}); KXBTCD {s['KXBTCD']['mk5']['mean_c']:+.2f}c (t {s['KXBTCD']['mk5']['t']:.1f}), "
+              f"KXBTC15M {s['KXBTC15M']['mk5']['mean_c']:+.2f}c (t {s['KXBTC15M']['mk5']['t']:.1f}); at the series' own maker fee "
+              f"of zero {v['fee_0_mk5']['mean_c']:+.2f}c (t {v['fee_0_mk5']['t']:.1f}), reported; when the taker chases a >= 5 bp "
+              f"spot move {ch['chase']['mean_c']:+.2f}c (t {ch['chase']['t']:.1f}), otherwise {ch['other']['mean_c']:+.2f}c "
+              f"(t {ch['other']['t']:.1f}), a post-hoc split; windows were chosen by a private trader's activity, and prints in "
+              f"a market's last 5 minutes have no +5 mark")
+    return _out(s, n, "supported" if ok else "not_supported", reason)
+
+
+HARNESSES.update({"b16_kxbtc_maker_markout": b16_kxbtc_maker_markout})
+THEORY_MAP.update({"T-933": "b16_kxbtc_maker_markout"})
