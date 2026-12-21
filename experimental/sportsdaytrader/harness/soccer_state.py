@@ -16,17 +16,27 @@ from common import DATA, GAMMA, SOCCER, cluster_mean, fee_rate, get_json, holm, 
 from latency import ESPN_SOCCER, words
 from post_final import TAGS, moneylines
 
-WINDOW = ("2026-03-01", "2026-12-20")
+import os
+
+# SDT-011 reuses this harness on another window: SS_WINDOW="2025-08-01,2026-03-01" SS_OUT=soccer_state_011
+WINDOW = tuple(os.environ.get("SS_WINDOW", "2026-03-01,2026-12-20").split(","))
+OUT = os.environ.get("SS_OUT", "soccer_state")
+ALT = "SS_WINDOW" in os.environ
 MINUTES = (60, 70, 80, 85)
 WIN_S, QUIET_S, QLO, QHI = 180, 120, 0.05, 0.97
 
 
 def raw_markets(lg: str) -> list[dict]:
-    out, offset = list(moneylines(lg)), 0
+    out, offset = ([] if ALT else list(moneylines(lg))), 0
+    lo, hi = (f"{WINDOW[0]}T00:00:00Z", f"{WINDOW[1]}T00:00:00Z") if ALT else ("2026-02-20T00:00:00Z", "2026-09-10T00:00:00Z")
+    if ALT:                                   # endDate can trail the start by days; widen the listing by 10 days
+        from datetime import date, timedelta
+        lo = (date.fromisoformat(WINDOW[0]) - timedelta(days=10)).isoformat() + "T00:00:00Z"
+        hi = (date.fromisoformat(WINDOW[1]) + timedelta(days=10)).isoformat() + "T00:00:00Z"
     while True:
         page = get_json(f"{GAMMA}/markets", {"closed": "true", "sports_market_types": "moneyline", "tag_id": TAGS[lg],
-                                             "limit": 100, "offset": offset, "end_date_min": "2026-02-20T00:00:00Z",
-                                             "end_date_max": "2026-09-10T00:00:00Z"}, cache="gamma_ml9")
+                                             "limit": 100, "offset": offset, "end_date_min": lo,
+                                             "end_date_max": hi}, cache="gamma_ml11" if ALT else "gamma_ml9")
         if not page:
             break
         out.extend(m for m in page if str(((m.get("events") or [{}])[0]).get("slug", "")).startswith(lg + "-"))
@@ -217,11 +227,13 @@ def report() -> dict:
         v["verdict"] = ("INCONCLUSIVE" if v["n"] < 200 else
                         "PASS" if v["mean"] > 0 and (v["holm"] or 1) < 0.05 and v["half1"] > 0 and v["half2"] > 0
                         else "FAIL")
+    out["entries_tied"] = [{k: e[k] for k in ("game", "start", "m", "role", "kind", "q", "pay", "rate")}
+                           for e in ents if e["state"] == "tied"]
     out["loss_samples"] = [{k: e[k] for k in ("game", "home", "away", "side", "at", "final", "m", "q", "pay")}
                            for e in ents if e["role"] == "holder" and e["kind"] == "BUY" and e["pay"] < 0.5
                            and e["state"] != "lead2+"][:8]
-    (DATA / "soccer_state").mkdir(parents=True, exist_ok=True)
-    (DATA / "soccer_state" / "summary.json").write_text(json.dumps(out, indent=1))
+    (DATA / OUT).mkdir(parents=True, exist_ok=True)
+    (DATA / OUT / "summary.json").write_text(json.dumps(out, indent=1))
     return out
 
 
