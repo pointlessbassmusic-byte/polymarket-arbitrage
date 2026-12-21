@@ -4671,10 +4671,10 @@
    "name": "daily-history-IAU",
    "kind": "data",
    "path": "mandel/archive/data/daily-history-IAU.jsonl.gz",
-   "created_at": "2026-10-15T22:57:20.035460+00:00",
-   "rows": 5462,
-   "bytes": 178412,
-   "sha256": "00c9bf5c81e7656f10b4837ff3b50896dce4e2d2281640229259dbac68af20b5",
+   "created_at": "2026-12-21T20:18:54.917109+00:00",
+   "rows": 5508,
+   "bytes": 179994,
+   "sha256": "6f886fd76630e71abdccb432d115947c8708821b7eba76b980e60b9ad9196721",
    "tags": [
     "daily",
     "history",
@@ -4689,7 +4689,7 @@
    "name": "daily-events-IAU",
    "kind": "data",
    "path": "mandel/archive/data/daily-events-IAU.jsonl.gz",
-   "created_at": "2026-10-15T22:57:20.046794+00:00",
+   "created_at": "2026-12-21T20:18:55.038452+00:00",
    "rows": 2,
    "bytes": 260,
    "sha256": "30c36cc269e73db63a941f37917a916b2089dbb017ee3c7cb51938b4be025821",
@@ -8737,10 +8737,10 @@
    "name": "daily-history-GLDM",
    "kind": "data",
    "path": "mandel/archive/data/daily-history-GLDM.jsonl.gz",
-   "created_at": "2026-10-15T23:00:55.776535+00:00",
-   "rows": 2087,
-   "bytes": 70456,
-   "sha256": "b8e2bb177d4fad118309a971a2c58b5056f4c0588d40d4354f038c0778997691",
+   "created_at": "2026-12-21T20:18:58.628015+00:00",
+   "rows": 2133,
+   "bytes": 72153,
+   "sha256": "c7db65167bd8ec0266652085dad7b1d6cc587a6677a8080f037def2b4bbf0641",
    "tags": [
     "daily",
     "history",
@@ -8755,7 +8755,7 @@
    "name": "daily-events-GLDM",
    "kind": "data",
    "path": "mandel/archive/data/daily-events-GLDM.jsonl.gz",
-   "created_at": "2026-10-15T23:00:55.793112+00:00",
+   "created_at": "2026-12-21T20:18:58.708575+00:00",
    "rows": 1,
    "bytes": 225,
    "sha256": "68901aa023551beb231afa084ef35facfce5f65caae1e4f25a3344d0ce2fa66d",
@@ -73070,6 +73070,196 @@
    "parked_reason": "",
    "in_git": false,
    "schema": ""
+  },
+  "daily-history-BNDX": {
+   "name": "daily-history-BNDX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-BNDX.jsonl.gz",
+   "created_at": "2026-12-21T20:18:49.459286+00:00",
+   "rows": 3408,
+   "bytes": 120334,
+   "sha256": "78329dc8a638e08866cba47d7b5425bc4a2361e5fc89799869b070cd8b4d4608",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/BNDX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-BNDX; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1370352600, \"instrumentType\": \"ETF\", \"longName\": \"Vanguard Total International Bond Index Fund ETF Shares\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-BNDX": {
+   "name": "daily-events-BNDX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-BNDX.jsonl.gz",
+   "created_at": "2026-12-21T20:18:49.573387+00:00",
+   "rows": 162,
+   "bytes": 2957,
+   "sha256": "b453e40ca0748ad403c4b86718bf115bd0ee1dd87d3e03cd749a2026058048bd",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/BNDX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-BNDX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1370352600, \"instrumentType\": \"ETF\", \"longName\": \"Vanguard Total International Bond Index Fund ETF Shares\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-SGOL": {
+   "name": "daily-history-SGOL",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-SGOL.jsonl.gz",
+   "created_at": "2026-12-21T20:18:56.685601+00:00",
+   "rows": 4347,
+   "bytes": 153816,
+   "sha256": "ea87285c72c839aad275a6938a38320b53961adb9fb1de07ab5b30bc37f1ecb2",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SGOL?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-SGOL; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1252503000, \"instrumentType\": \"ETF\", \"longName\": \"abrdn Physical Gold Shares ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-SGOL": {
+   "name": "daily-events-SGOL",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-SGOL.jsonl.gz",
+   "created_at": "2026-12-21T20:18:56.776584+00:00",
+   "rows": 1,
+   "bytes": 227,
+   "sha256": "77ab3226ecf587c61a0f5ca316cb33a91aae3b143bb88514f987ff4ff2058bf7",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SGOL?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-SGOL); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1252503000, \"instrumentType\": \"ETF\", \"longName\": \"abrdn Physical Gold Shares ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-BAR": {
+   "name": "daily-history-BAR",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-BAR.jsonl.gz",
+   "created_at": "2026-12-21T20:19:00.615137+00:00",
+   "rows": 2337,
+   "bytes": 80473,
+   "sha256": "c8d17e73b62235048801af80291bc1a580d2cd4c6f5d241340d6ea3c0aef24c4",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/BAR?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-BAR; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1504272600, \"instrumentType\": \"ETF\", \"longName\": \"GraniteShares Gold Trust\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-BAR": {
+   "name": "daily-events-BAR",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-BAR.jsonl.gz",
+   "created_at": "2026-12-21T20:19:00.703437+00:00",
+   "rows": 1,
+   "bytes": 222,
+   "sha256": "0f464f2a96d3a20b1c7f3ec705aac4e78b44e6260f7a2079e0bdda68ac0dd33e",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/BAR?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-BAR); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1504272600, \"instrumentType\": \"ETF\", \"longName\": \"GraniteShares Gold Trust\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-AAAU": {
+   "name": "daily-history-AAAU",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-AAAU.jsonl.gz",
+   "created_at": "2026-12-21T20:19:02.618467+00:00",
+   "rows": 2098,
+   "bytes": 65520,
+   "sha256": "821179a0fdce26139b70680f93591b3bfd1bd2b46b4da769bd3e5cac0e10b783",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/AAAU?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-AAAU; meta {\"currency\": \"USD\", \"exchangeName\": \"BTS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1534339800, \"instrumentType\": \"ETF\", \"longName\": \"Goldman Sachs Physical Gold ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-AAAU": {
+   "name": "daily-events-AAAU",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-AAAU.jsonl.gz",
+   "created_at": "2026-12-21T20:19:02.697455+00:00",
+   "rows": 0,
+   "bytes": 60,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/AAAU?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-AAAU); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"BTS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1534339800, \"instrumentType\": \"ETF\", \"longName\": \"Goldman Sachs Physical Gold ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-SIVR": {
+   "name": "daily-history-SIVR",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-SIVR.jsonl.gz",
+   "created_at": "2026-12-21T20:19:04.731079+00:00",
+   "rows": 4379,
+   "bytes": 141422,
+   "sha256": "82b83566136013a8b29107e64ca9e9dd0b2565e002466082bc7ed81f0e028ef6",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SIVR?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-SIVR; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1248442200, \"instrumentType\": \"ETF\", \"longName\": \"abrdn Physical Silver Shares ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-SIVR": {
+   "name": "daily-events-SIVR",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-SIVR.jsonl.gz",
+   "created_at": "2026-12-21T20:19:04.865929+00:00",
+   "rows": 0,
+   "bytes": 60,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SIVR?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-SIVR); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1248442200, \"instrumentType\": \"ETF\", \"longName\": \"abrdn Physical Silver Shares ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
   }
  }
 }

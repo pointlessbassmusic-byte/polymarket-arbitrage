@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `8c64bf8b48f9fa1a`). 893 theories. supported 67, not_supported 350, inconclusive 59, untested 95, blocked 299, parked 23.
+Rendered from `registry.json` (hash `34a2e520755ac3c7`). 893 theories. supported 67, not_supported 352, inconclusive 59, untested 93, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1070,7 +1070,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b9db2dd0: supported — 2248 nights 2018 on: GLD+SLV close to the 09:31 mid +6.06 bp (NW t 2.64, bar >= 2.0) against +6.79 bp to the first trade (ratio 0.89, bar >= 0.5); GLD +5.41 / SLV +6.69 bp; 09:30:30 mid +5.96 bp
 - note: pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it.
 
-## Not Supported (350)
+## Not Supported (352)
 
 ### T-02 · longshot-bias
 
@@ -6365,6 +6365,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-8817e971: not_supported — payrolls-day overnight minus other sessions +1.9 bp with FOMC-week and CPI dummies (raw event +5.5, other +3.9), n 99, HC t 0.23, bootstrap p 0.406; halves +1.5 / +2.2 bp; net of 1 bp a side -0.1 bp; bar: p < 0.05, >= 5 bp, both halves > 0
 - note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-895 · gold-silver-wrapper-overnight-dispersion
+
+**Claim.** Over each trust's life after its first 60 sessions to 2026-12, every same-metal trust (IAU, SGOL, GLDM, BAR, AAAU vs GLD; SIVR vs SLV) has a paired mean close-to-next-open return within 1 bp of its reference on identical nights.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (metalsnight): Wrapper dispersion as a retail-demand test, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://www.sec.gov/Archives/edgar/data/1222333/000119312522257655/d236982d424b3.htm
+- statistic: Paired mean of r_trust - r_ref per night with block-bootstrap 95% CI; share of the reference's overnight mean reproduced by each trust.
+- null: Some trust's paired mean lies outside +-1 bp.
+- procedure: T-348 construction per trust; identical sessions; Holm across trusts.
+- data: Yahoo daily OHLC (keyless). · min n: 1700
+- pass: Recorded either way: all CIs inside +-1 bp says the drift is common to the metal across wrappers; any Holm-significant gap outside +-1 bp flags wrapper flow for that trust.
+- controls: Expense-ratio differences subtracted; launch periods dropped; print noise checked against hourly bars on overlap.
+- harness: b17_metal_wrapper_dispersion
+- result X-2bfcaec7: not_supported — paired overnight gap to the reference trust on identical nights: IAU +0.55 bp [+0.18, +0.91]; SGOL +0.49 bp [+0.18, +0.80]; GLDM +0.39 bp [+0.06, +0.72]; BAR +1.05 bp [+0.60, +1.52]; AAAU +1.54 bp [+0.67, +2.74]; SIVR +0.84 bp [+0.44, +1.26]. not all inside +-1 bp; wrapper flow flagged for BAR, AAAU
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-908 · ig-corporate-etf-month-end-extension
 
 **Claim.** Over 2002-07..2026-11, the duration-hedged residual r_LQD - b*r_IEF on the last NYSE session of the month exceeds its mean on other sessions by at least 2 bp, positive in both halves. Raw LQD and VCIT's residual (2009-11..) are reported.
@@ -6424,6 +6439,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Placebo subtraction built in. MDE about 12 bp stated. Holm with the lane family.
 - harness: b16_friday_month_end_bond
 - result X-449d1cad: not_supported — pooled IEF+TIP 2003-01..2026-11, 287 month-ends (123 Fridays): Friday minus other last-session excess +4.40 bp, ordinary Friday effect on non-month-end weeks +1.55 bp, net +2.85 bp (bar >= 5); permutation p 0.161 (Welch t 1.02); halves net +4.68 / +0.84 bp
+- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-913 · bndx-hedged-international-month-end
+
+**Claim.** BNDX (2013-06..2026-11) earns at least 2 bp more over the last US session of the month plus the next session than over other two-session windows, positive in both halves.
+
+- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): Hedged international aggregate month-end extension through BNDX, https://www.itcmarkets.com/?p=948, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://www.cxoadvisory.com/calendar-effects/seasonal-effects-in-government-bonds-worldwide
+- statistic: Mean BNDX close(T-1)-to-close(T+1) return minus the mean of other non-overlapping two-session returns (bp).
+- null: Difference <= 0.
+- procedure: Adjusted closes, 2 bp a side, circular block bootstrap, halves split at 2020-01. T alone and T+1 alone reported.
+- data: BNDX Yahoo daily history (fetch). · min n: 150
+- pass: Difference >= 2 bp net with one-sided p < 0.05 and both halves > 0 (report-only; outside the lane's Holm family).
+- controls: Ex-dividend sessions flagged.
+- harness: b17_bndx_month_end
+- result X-fa348656: not_supported — 161 month ends 2013-06..2026-11: BNDX two sessions minus other two-session windows +4.93 bp, +0.93 net of 2 bp a side (bar >= 2; bootstrap p 0.062); halves -0.87 / +10.50; T alone +4.03, T+1 alone +2.34 bp (report-only test, outside the lane's Holm family)
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-919 · etf-overnight-gap-vs-prior-vol-xs
@@ -7434,7 +7464,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (95)
+## Untested (93)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8229,19 +8259,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Same-night pairing; roll nights dropped; the 09:00-09:30 gap disclosed and closed forward; no forward-filled bars.
 - note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-895 · gold-silver-wrapper-overnight-dispersion
-
-**Claim.** Over each trust's life after its first 60 sessions to 2026-12, every same-metal trust (IAU, SGOL, GLDM, BAR, AAAU vs GLD; SIVR vs SLV) has a paired mean close-to-next-open return within 1 bp of its reference on identical nights.
-
-- kind: market-structure · origin: web sweep 2026-12-18 (metalsnight): Wrapper dispersion as a retail-demand test, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf, https://www.sec.gov/Archives/edgar/data/1222333/000119312522257655/d236982d424b3.htm
-- statistic: Paired mean of r_trust - r_ref per night with block-bootstrap 95% CI; share of the reference's overnight mean reproduced by each trust.
-- null: Some trust's paired mean lies outside +-1 bp.
-- procedure: T-348 construction per trust; identical sessions; Holm across trusts.
-- data: Yahoo daily OHLC (keyless). · min n: 1700
-- pass: Recorded either way: all CIs inside +-1 bp says the drift is common to the metal across wrappers; any Holm-significant gap outside +-1 bp flags wrapper flow for that trust.
-- controls: Expense-ratio differences subtracted; launch periods dropped; print noise checked against hourly bars on overlap.
-- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-896 · measles-us-venues-follow-deep-intl-book
 
 **Claim.** On the Kalshi KXMEASLES and Polymarket US 2027 measles ladders, in the 6 hours after each weekly CDC counter update the US-venue mid closes at least 20% of its gap to the same-threshold international Polymarket mid within 30 minutes, and a minimum-size US-venue maker quote one tick inside the touch on the side the international mid moved, filled only on strict trade-through prints, has positive mean markout at +60 min.
@@ -8357,19 +8374,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi /markets/trades and /historical/trades, candles, results; keyless. · min n: 300
 - pass: |Difference| >= 1pp with day-clustered two-sided p < 0.05 and >= 300 entries per subset; only a positive difference with the longshot-flow subset netting > 0 after fee goes to paper.
 - controls: Trades strictly before entry; 70% threshold fixed; Holm with the lane.
-- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-913 · bndx-hedged-international-month-end
-
-**Claim.** BNDX (2013-06..2026-11) earns at least 2 bp more over the last US session of the month plus the next session than over other two-session windows, positive in both halves.
-
-- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): Hedged international aggregate month-end extension through BNDX, https://www.itcmarkets.com/?p=948, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://www.cxoadvisory.com/calendar-effects/seasonal-effects-in-government-bonds-worldwide
-- statistic: Mean BNDX close(T-1)-to-close(T+1) return minus the mean of other non-overlapping two-session returns (bp).
-- null: Difference <= 0.
-- procedure: Adjusted closes, 2 bp a side, circular block bootstrap, halves split at 2020-01. T alone and T+1 alone reported.
-- data: BNDX Yahoo daily history (fetch). · min n: 150
-- pass: Difference >= 2 bp net with one-sided p < 0.05 and both halves > 0 (report-only; outside the lane's Holm family).
-- controls: Ex-dividend sessions flagged.
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-914 · pmus-book-follows-kalshi-active-session

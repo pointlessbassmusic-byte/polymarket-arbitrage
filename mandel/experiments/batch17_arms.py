@@ -213,3 +213,108 @@ def b17_tip_month_end(archive):
 
 HARNESSES = {"b17_ibit_overnight": b17_ibit_overnight, "b17_tip_month_end": b17_tip_month_end}
 THEORY_MAP = {"T-761": "b17_ibit_overnight", "T-907": "b17_tip_month_end"}
+
+
+# ------------------------------------------------------------------------------------- T-913: BNDX month-end two sessions
+COST_913 = 0.0004          # 2 bp a side
+
+
+def b17_bndx_month_end(archive):
+    """T-913: BNDX over the month's last session plus the next, against other non-overlapping two-session windows."""
+    miss = _need(archive, ["daily-history-BNDX"])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    bars = _bars_full(archive, "BNDX")
+    ds = [d for d in sorted(bars) if "2013-06-01" <= d <= "2026-11-30"]
+    a = {d: bars[d][4] for d in ds}
+    last_idx = [i for i in range(1, len(ds) - 1) if ds[i][:7] != ds[i + 1][:7]]
+    used = set()
+    ev = []                                              # (day T, two-session, T alone, T+1 alone)
+    for i in last_idx:
+        ev.append((ds[i], math.log(a[ds[i + 1]] / a[ds[i - 1]]), math.log(a[ds[i]] / a[ds[i - 1]]), math.log(a[ds[i + 1]] / a[ds[i]])))
+        used.update((i, i + 1))
+    other = []
+    i = 1
+    while i + 1 < len(ds):
+        if i in used or i + 1 in used:
+            i += 1
+            continue
+        other.append((ds[i], math.log(a[ds[i + 1]] / a[ds[i - 1]])))
+        i += 2
+    rows = sorted([(d, r, 1.0) for d, r, _, _ in ev] + [(d, r, 0.0) for d, r in other])
+    days = [x[0] for x in rows]
+    y = np.array([x[1] for x in rows]); X = np.array([[x[2]] for x in rows])
+    prim = _reg(y, X, boot=True, block=10)
+
+    def half(lo, hi):
+        m = np.array([lo <= d <= hi for d in days])
+        return _reg(y[m], X[m])["coef_bp"]
+    halves = [half("2013-06-01", "2019-12-31"), half("2020-01-01", "2026-11-30")]
+    n = len(ev)
+    net = prim["coef_bp"] - COST_913 * 1e4
+    stat = {"n": n, "other_windows": len(other), "difference_bp": prim["coef_bp"], "net_bp": net, "t": prim["t"], "boot_p": prim["boot_p"],
+            "halves_bp": halves, "T_alone_bp": float(np.mean([e[2] for e in ev]) * 1e4), "T_plus_1_alone_bp": float(np.mean([e[3] for e in ev]) * 1e4),
+            "other_one_session_bp": float(np.mean([r for _, r in other]) * 1e4 / 2)}
+    if n < 150:
+        return _out(stat, n, "inconclusive", f"{n} month ends < min_n 150")
+    ok = net >= 2.0 and prim["boot_p"] < 0.05 and min(halves) > 0
+    return _out(stat, n, "supported" if ok else "not_supported",
+                f"{n} month ends 2013-06..2026-11: BNDX two sessions minus other two-session windows {prim['coef_bp']:+.2f} bp, {net:+.2f} net of 2 bp a "
+                f"side (bar >= 2; bootstrap p {prim['boot_p']:.3f}); halves {halves[0]:+.2f} / {halves[1]:+.2f}; T alone "
+                f"{stat['T_alone_bp']:+.2f}, T+1 alone {stat['T_plus_1_alone_bp']:+.2f} bp (report-only test, outside the lane's Holm family)")
+
+
+# --------------------------------------------------------------------------- T-895: same-metal trusts, overnight dispersion
+FEE_895 = {"GLD": 0.0040, "IAU": 0.0025, "SGOL": 0.0017, "GLDM": 0.0010, "BAR": 0.001749, "AAAU": 0.0018, "SLV": 0.0050, "SIVR": 0.0030}
+TRUSTS_895 = (("IAU", "GLD"), ("SGOL", "GLD"), ("GLDM", "GLD"), ("BAR", "GLD"), ("AAAU", "GLD"), ("SIVR", "SLV"))
+
+
+def _night(bars: dict, sym: str) -> dict:
+    ds = sorted(bars)
+    out = {}
+    for i in range(61, len(ds)):                        # the first 60 sessions of the trust's life are dropped
+        d0, d = ds[i - 1], ds[i]
+        gap = (dt.date.fromisoformat(d) - dt.date.fromisoformat(d0)).days
+        out[d] = math.log(bars[d][0] / bars[d0][3]) + FEE_895[sym] / 365 * gap
+    return out
+
+
+def b17_metal_wrapper_dispersion(archive):
+    """T-895: every same-metal trust's overnight return matches its reference trust's within 1 bp on identical nights."""
+    need = sorted({s for pr in TRUSTS_895 for s in pr})
+    miss = _need(archive, [f"daily-history-{s}" for s in need])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    night = {s: _night(_bars_full(archive, s), s) for s in need}
+    per, ps = {}, []
+    for tr, ref in TRUSTS_895:
+        days = sorted(d for d in night[tr] if d in night[ref] and d <= "2026-12-18")
+        x = np.array([night[tr][d] - night[ref][d] for d in days])
+        r = np.array([night[ref][d] for d in days])
+        lo, hi = _boot_lower(x, block=10, q=0.025), _boot_lower(x, block=10, q=0.975)
+        t = _nw_t(x)
+        p = math.erfc(abs(t) / math.sqrt(2)) if np.isfinite(t) else 1.0
+        per[tr] = {"ref": ref, "n": len(x), "first": days[0], "paired_mean_bp": float(x.mean() * 1e4), "ci95_bp": [lo * 1e4, hi * 1e4],
+                   "nw_t": t, "p_two_sided": p, "ref_night_bp": float(r.mean() * 1e4),
+                   "share_of_ref_reproduced": float((r.mean() + x.mean()) / r.mean()) if r.mean() else None,
+                   "inside_1bp": bool(lo * 1e4 > -1.0 and hi * 1e4 < 1.0)}
+        ps.append((p, tr))
+    m = len(ps)
+    for rank, (p, tr) in enumerate(sorted(ps)):
+        per[tr]["holm_reject_5pct"] = bool(p < 0.05 / (m - rank))
+    n = min(v["n"] for v in per.values())
+    flagged = [tr for tr, v in per.items() if v["holm_reject_5pct"] and abs(v["paired_mean_bp"]) > 1.0]
+    stat = {"n": n, "per_trust": per, "wrapper_flow_flagged": flagged,
+            "not_performed": "the hourly-bar print-noise check: no hourly bars for these trusts are archived"}
+    if n < 1700:
+        return _out(stat, n, "inconclusive", f"shortest trust has {n} nights < min_n 1700")
+    ok = all(v["inside_1bp"] for v in per.values())
+    txt = "; ".join(f"{tr} {v['paired_mean_bp']:+.2f} bp [{v['ci95_bp'][0]:+.2f}, {v['ci95_bp'][1]:+.2f}]" for tr, v in per.items())
+    return _out(stat, n, "supported" if ok else "not_supported",
+                f"paired overnight gap to the reference trust on identical nights: {txt}. "
+                + ("All intervals inside +-1 bp: the night drift is the metal's, common to every wrapper" if ok
+                   else f"not all inside +-1 bp; wrapper flow flagged for {', '.join(flagged) or 'none (wide intervals only)'}"))
+
+
+HARNESSES.update({"b17_bndx_month_end": b17_bndx_month_end, "b17_metal_wrapper_dispersion": b17_metal_wrapper_dispersion})
+THEORY_MAP.update({"T-913": "b17_bndx_month_end", "T-895": "b17_metal_wrapper_dispersion"})

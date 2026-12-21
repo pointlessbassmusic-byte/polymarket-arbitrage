@@ -38321,11 +38321,15 @@
     "pass": "Recorded either way: all CIs inside +-1 bp says the drift is common to the metal across wrappers; any Holm-significant gap outside +-1 bp flags wrapper flow for that trust.",
     "controls": "Expense-ratio differences subtracted; launch periods dropped; print noise checked against hourly bars on overlap."
    },
-   "experiments": [],
+   "experiments": [
+    "b17_metal_wrapper_dispersion"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-2bfcaec7"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "metalsnight",
@@ -39203,11 +39207,15 @@
     "pass": "Difference >= 2 bp net with one-sided p < 0.05 and both halves > 0 (report-only; outside the lane's Holm family).",
     "controls": "Ex-dividend sessions flagged."
    },
-   "experiments": [],
+   "experiments": [
+    "b17_bndx_month_end"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-fa348656"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "rebalanceflow",
