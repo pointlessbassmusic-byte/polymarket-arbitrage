@@ -2,7 +2,7 @@
 # Host one public-read recorder on the Linode so a forward record survives the cloud session that wrote it.
 #
 #   curl -fsSL "https://raw.githubusercontent.com/pointlessbassmusic-byte/polymarket-arbitrage/claude/mandel-genesis/deploy/recorder/install.sh?v=1" \
-#     | NAME=<short-name> BRANCH=<branch> PIN=<commit> MODULE=<python.module> bash
+#     | NAME=<short-name> BRANCH=<branch> PIN=<commit> MODULE=<python.module> LIB_PIN=<mandel-genesis commit> bash
 #
 # A recorder is research code from a child session. It gets NO keys and NO access to anything else on this box:
 #   * it runs as a throwaway system user (DynamicUser), not as root and not as the login user;
@@ -18,6 +18,8 @@
 #   logs:    journalctl -u mandel-rec-<name> -n 50
 set -euo pipefail
 NAME=${NAME:?set NAME}; BRANCH=${BRANCH:?set BRANCH}; PIN=${PIN:?set PIN}; MODULE=${MODULE:?set MODULE}
+LIB_PIN=${LIB_PIN:?set LIB_PIN (the claude/mandel-genesis commit whose push script is used)}
+[[ "$LIB_PIN" =~ ^[0-9a-f]{7,40}$ ]] || { echo "LIB_PIN must be a commit id"; exit 1; }
 [[ "$NAME" =~ ^[a-z][a-z0-9-]{1,30}$ ]] || { echo "NAME must be lowercase letters, digits and hyphens"; exit 1; }
 [[ "$MODULE" =~ ^[A-Za-z_][A-Za-z0-9_.]*$ ]] || { echo "MODULE must be a dotted python module path"; exit 1; }
 [[ "$PIN" =~ ^[0-9a-f]{7,40}$ ]] || { echo "PIN must be a commit id"; exit 1; }
@@ -32,6 +34,15 @@ sudo mkdir -p /opt/mandel-rec
 sudo git -C "$DIR" fetch -q origin "$BRANCH"
 sudo git -C "$DIR" checkout -q --detach "$PIN"
 echo "   pinned at $(sudo git -C "$DIR" rev-parse --short HEAD)"
+
+echo "== 1b. the push script, from claude/mandel-genesis at $LIB_PIN (a child's branch may predate it)"
+RAW=https://raw.githubusercontent.com/pointlessbassmusic-byte/polymarket-arbitrage/$LIB_PIN/deploy
+LIB=/opt/mandel-rec/_lib
+sudo mkdir -p "$LIB/recorder"
+for f in journal_lib.sh recorder/push_summary.sh; do
+  curl -fsSL "$RAW/$f" | sudo tee "$LIB/$f.new" >/dev/null
+  sudo bash -n "$LIB/$f.new"; sudo mv "$LIB/$f.new" "$LIB/$f"
+done
 
 echo "== 2. venv (httpx and tzdata only; a recorder that needs more says so in its brief)"
 sudo python3 -m venv "$DIR/.venv"
@@ -69,7 +80,7 @@ Description=Push the summary of hosted recorder $NAME to branch rec/$NAME
 [Service]
 Type=oneshot
 User=$(id -un)
-ExecStart=/bin/bash $DIR/deploy/recorder/push_summary.sh $NAME $REPO $SSH_REPO
+ExecStart=/bin/bash $LIB/recorder/push_summary.sh $NAME $REPO $SSH_REPO
 UNITFILE
 printf '[Unit]\nDescription=Nightly summary push for recorder %s\n[Timer]\nOnCalendar=*-*-* 03:%02d:00 UTC\nUnit=%s-push.service\n[Install]\nWantedBy=timers.target\n' \
   "$NAME" "$(( $(printf '%s' "$NAME" | cksum | cut -d' ' -f1) % 60 ))" "$UNIT" | sudo tee "/etc/systemd/system/$UNIT-push.timer" >/dev/null

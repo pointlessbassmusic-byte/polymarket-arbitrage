@@ -22,7 +22,7 @@ def _run(args, env):
 
 
 def test_bad_names_modules_and_pins_are_refused_before_anything_runs():
-    ok = {"NAME": "tennis", "BRANCH": "b", "PIN": "abc1234", "MODULE": "a.b"}
-    for bad in ({"NAME": "x; rm -rf /"}, {"MODULE": "a b; curl evil"}, {"PIN": "main"}, {"NAME": "../etc"}):
+    ok = {"NAME": "tennis", "BRANCH": "b", "PIN": "abc1234", "MODULE": "a.b", "LIB_PIN": "abc1234"}
+    for bad in ({"NAME": "x; rm -rf /"}, {"MODULE": "a b; curl evil"}, {"PIN": "main"}, {"NAME": "../etc"}, {"LIB_PIN": "claude/mandel-genesis"}):
         r = _run([], {**ok, **bad, "PATH": "/usr/bin:/bin"})
         assert r.returncode == 1 and "== 1." not in r.stdout
