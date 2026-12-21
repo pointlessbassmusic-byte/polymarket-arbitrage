@@ -14,7 +14,7 @@ from pathlib import Path
 B = "https://api.elections.kalshi.com/trade-api/v2"
 DATA = Path(os.environ.get("PS_DATA_DIR", "ps_data"))
 PACE = float(os.environ.get("PS_PACE", "8.0"))
-PMIN, PMAX = 3.0, 60.0
+PMIN, PMAX = 10.0, 90.0
 _clean = [0]
 _last = [0.0]
 stats = {"calls": 0, "429": 0}
