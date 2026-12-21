@@ -1973,3 +1973,49 @@ SHIB, the two coins the rule was registered on, it loses at both costs.
 within a basis point; what they reveal is gone well inside the spread.
 Finer tests (order flow, queue position, 1-second data) are a speed
 game, which the desk does not play.
+
+## Addendum, 2026-12-21 (38): entries and exits tuned per asset and per class
+
+**The question (operator, 2026-12-21).** Not one general rule: the best
+entry and exit points for each asset and each asset class.
+
+**The test.** `asset-tuned-entries-exits`, registered with its code
+before any data was fetched. 30 assets in 7 classes (crypto majors,
+memecoins, index ETFs, sector ETFs, metals and bonds, mega-cap stocks,
+crypto proxies), daily closes 2016-2026. 576 rules per asset: an entry
+condition (one of 8 features in its low, middle or high third of the
+asset's own history), long or short, and one of 12 exits scaled to the
+asset's volatility. Each January from 2019 the rules are chosen on
+earlier data only and traded for the year, four ways: one rule for all
+assets, one per class, one per asset, and one per asset pulled toward
+its class.
+
+**Per-asset tuning does not beat one shared rule.** Out of sample, all
+assets: shared +26 bp a trade (Sharpe 0.52), per class +41 (0.68), per
+asset +40 (0.79), blended +46 (0.88). The order is the hoped-for one,
+but the bootstrap puts per-asset above shared only 76-79% of the time
+against a 95% bar. Holding the same assets scores 0.99, above all four.
+
+**What the search finds is mostly "be long".** 187 of the 205 per-asset
+picks are long, and the usual pick is a long held 20 days. Four series
+pass the written candidate bar, but that bar only asked for a Sharpe
+above buy-and-hold, not a tested difference. Checked afterwards, the
+mega-cap and sector candidates beat holding with P 0.54-0.73: they are
+buy-and-hold in other words. Tuning per asset loses outright where
+histories are short or noisy: memecoins (DOGE -63 bp a trade), the
+crypto proxies (MARA -330 bp), SOL.
+
+**The one result with a shape: crypto majors.** The class's pick was the
+same rule in 7 of 8 years: buy when the close is in the top third of
+the coin's 20-day range, hold 3 days, target and stop one sigma. +68 bp
+a trade over 783 trades, Sharpe 0.87 against 0.63 for holding. It gives
+up most of the bull years (+282% against +410% in 2020) and most of the
+bear years (-29% against -153% in 2022; +20% against -225% in 2026).
+By coin: BTC +64 bp, ETH +65, SOL +111, XRP -21 on 28 trades; ETH lost
+in three of the last four years. Against holding, P 0.75: not proven.
+Funding on the perps (about 7 bp per trade on BTC) is not in the costs.
+
+**Next.** By the written rule the crypto-majors series goes to a paper
+pilot on Kalshi's BTC, ETH, SOL and XRP perps: about 100-130 trades a
+year, so a few months of paper says more than a year of the
+bounce-short does.
