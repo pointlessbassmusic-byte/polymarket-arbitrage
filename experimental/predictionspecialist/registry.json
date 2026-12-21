@@ -395,7 +395,10 @@
     "reading": "No pass or fail here: T-967 is Mandel's registration and its verdict needs live fills. This shadow reports whether the through-fill 60 s markout is negative with t <= -2 (the rule is picked off and stage 2 should not be asked for), within 2 standard errors of zero, or positive; and how many of 300 orders would have filled. One-second polling misses prints between polls only if two trades land in one second at different prices; the cumulative volume counter shows when that happened.",
     "venue_facts": "From the venues' own documents and objects, read 2026-12-21. Polymarket US 15m crypto: minimum order 0.01 contracts (market field minimumTradeQty), tick 0.01 (orderPriceMinTickSize), post-only available (order field participateDontInitiate: 'order must rest on the book prior to matching; rejected if it would immediately match'), no liquidity-pool program on 15m or 5m crypto (public /v1/incentives listing), maker rebate only from $10M of maker volume. Kalshi 15m crypto (KXBTC15M and siblings): fractional contracts with 0.01 granularity (create-order-v2 document), tick 1c between 0.10 and 0.90 and 0.1c outside (price structure tapered_deci_cent on the market objects), post_only available (create-order-v2: 'rejected instead of trading when it would cross'), maker fee none (series fee_type quadratic, multiplier 1; only quadratic_with_maker_fees series charge makers), reward pool not checked.",
     "data": "gateway.polymarket.us (keyless): /v1/asset-prices/history, /v1/markets/{slug}/book, /v1/events/slug/{slug}"
-   }
+   },
+   "amendments": [
+    "2026-12-21, at Mandel's request (the user asked whether stake should scale with conviction), after the recorder started but before the scorer was run on anything; I had looked at the first window's raw rows only to check the recorder. One SECONDARY added that gates nothing: next to the flat one-unit result, a size-weighted result with each shadow order's weight fixed in advance as fractional Kelly f = (PS-014 win rate for the streak length - shadow bid) / (1 - bid), win rates 0.523 (streak 3), 0.526 (4), 0.546 (5+), floored at zero, one unit = f of 0.02, capped at 3 units an order and 3 units a window across coins (scaled down pro rata). Reported: flat against weighted 60 s markout and settlement profit, and how many orders get zero weight."
+   ]
   }
  ]
 }

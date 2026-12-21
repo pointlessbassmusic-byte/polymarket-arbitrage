@@ -10,6 +10,26 @@ from pathlib import Path
 D = Path(os.environ.get("PS_DATA_DIR", "ps_data")) / "ps016"
 
 
+PWIN = {3: 0.523, 4: 0.526, 5: 0.546}   # PS-014 win rate of the reversal side by streak length (5 = 5 or more)
+KUNIT = 0.02                            # a Kelly fraction of 0.02 is one unit
+
+
+def kelly(streak, q):
+    f = max(0.0, (PWIN[min(streak, 5)] - q) / (1 - q)) if 0 < q < 1 else 0.0
+    return min(3.0, f / KUNIT)
+
+
+def wstat(v):
+    """v: list of (value, weight). Weighted mean per unit staked, with a plain standard error on the weighted terms."""
+    v = [(x, w) for x, w in v if w > 0]
+    W = sum(w for _, w in v)
+    if not v or W <= 0:
+        return "n 0"
+    m = sum(x * w for x, w in v) / W
+    se = math.sqrt(sum((w * (x - m)) ** 2 for x, w in v)) / W
+    return f"n {len(v)} units {W:.1f} mean {100*m:+.2f}c per unit se {100*se:.2f} t {m/se if se else float('nan'):+.2f}"
+
+
 def stat(v):
     n = len(v)
     if not n:
@@ -31,6 +51,12 @@ if __name__ == "__main__":
             pr = json.loads(r["prices"]) if isinstance(r["prices"], str) else (r["prices"] or [])
             if len(pr) == 2 and {float(pr[0]), float(pr[1])} == {0.0, 1.0}:
                 out[(r["coin"], r["w"])] = float(pr[0]) > 0.5
+    raw = {k: kelly(s["streak"], (lambda t, yes: float(t["bid"][0]) if yes else 1 - float(t["ask"][0]))(sorted(ticks[k], key=lambda r: r["t"])[0], s["side"] == "yes")) for k, s in sig.items() if len(ticks.get(k, [])) >= 100}
+    tot = defaultdict(float)
+    for k, w in raw.items():
+        tot[k[1]] += w
+    wt = {k: w * min(1.0, 3.0 / tot[k[1]]) if tot[k[1]] > 0 else 0.0 for k, w in raw.items()}   # window total capped at 3 units
+    W = dict(thr=[], tch=[], settle_thr=[], settle_all=[])
     res = dict(orders=0, thr=[], tch=[], settle_thr=[], settle_all=[], first=[], spread=[], size=[], unfilled_settle=[])
     for k, s in sig.items():
         tk = sorted(ticks.get(k, []), key=lambda r: r["t"])
@@ -61,10 +87,13 @@ if __name__ == "__main__":
             later = next((r for r in tk if r["t"] >= f["t"] + 60), None)
             if later:
                 res[key].append(sum(px(later)) / 2 - q)     # 60-second markout per fill
+                W[key].append((sum(px(later)) / 2 - q, wt[k]))
             if key == "thr" and win is not None:
                 res["settle_thr"].append((win == yes) - q)
+                W["settle_thr"].append(((win == yes) - q, wt[k]))
         if win is not None:
             res["settle_all"].append((win == yes) - q)
+            W["settle_all"].append(((win == yes) - q, wt[k]))
             if fill_tch is None:
                 res["unfilled_settle"].append((win == yes) - q)
     n = res["orders"]
@@ -74,3 +103,9 @@ if __name__ == "__main__":
     print(f"touch fills {len(res['tch'])} ({100*len(res['tch'])/max(n,1):.0f}%): 60 s markout {stat(res['tch'])}")
     print(f"every order, as if filled at the bid (upper bound), to settlement: {stat(res['settle_all'])}")
     print(f"orders never touched, to settlement (what the maker misses): {stat(res['unfilled_settle'])}")
+    print("\nSECONDARY (amendment, gates nothing): size-weighted by capped fractional Kelly from PS-014 win rates")
+    print(f"  orders with zero weight (bid at or above the PS-014 win rate): {sum(w == 0 for w in wt.values())} of {len(wt)}")
+    print(f"  through fills, 60 s markout: flat {stat(res['thr'])} | weighted {wstat(W['thr'])}")
+    print(f"  touch fills, 60 s markout:   flat {stat(res['tch'])} | weighted {wstat(W['tch'])}")
+    print(f"  through fills to settlement: flat {stat(res['settle_thr'])} | weighted {wstat(W['settle_thr'])}")
+    print(f"  every order to settlement:   flat {stat(res['settle_all'])} | weighted {wstat(W['settle_all'])}")
