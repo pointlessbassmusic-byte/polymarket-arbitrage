@@ -96,6 +96,34 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
   not show what a maker quotes; pair 5 is negative by construction (the favourite must win by less than the
   spread) and is in the family as a known-answer control.
 
+## CS-004 · Polymarket US same-game pairs where the legs share points (NBA)
+
+- registered: 2026-12-21, after CS-003's verdict and before any first-half or team-total result or price was read.
+  Declared: the same games' moneyline and full-game total results and pre-game asks were read in CS-003; the market
+  list (types, lines, side names, no results) of one game, OKC-SA 2026-10-20, was looked at to write this.
+- why: CS-003 found the winner and the total independent. Mandel asked (peer note 2026-12-21) for pairs where
+  dependence is real. These legs share points by construction.
+- claim: for each of five fixed pairs on the same NBA game, the frequency with which both legs win differs from the
+  product of the legs' own frequencies by 3 percentage points or more, with the sign stated below.
+- pairs: 1 first-half Over and game Over (expected positive); 2 first-half Under and game Over (negative);
+  3 favourite wins and favourite's team total Over (positive); 4 favourite wins and underdog's team total Over
+  (negative); 5 game Over and favourite's team total Under (negative).
+- legs: favourite and main game total exactly as in CS-003. Main first-half total and each team's main team total =
+  the listed line (`basketball_team_first_half_total`, `basketball_team_total_points`) whose pre-game price is
+  nearest 0.50, by bisection. Pre-game price as in CS-003: last stored observation at or before the scheduled start,
+  not older than 60 minutes.
+- statistic, sample, split: as CS-003. NBA games starting 2026-10-20 to 2026-12-20; fit through 2026-11-25; hold-out
+  from 2026-11-26, read once after the fit table is committed. D = joint frequency - product of marginal
+  frequencies, standard error clustered by date. Also reported: joint frequency minus the product of the two asks,
+  before and after the combo taker fee, which is what a buyer charged the leg product would gain or lose.
+- pass bar: a cell passes with |D| >= 0.03 in the stated direction, Holm p < 0.05 over the five cells on the fit
+  sample, and the same sign with |D| >= 0.02 on the hold-out; at least 60 games in each sample.
+- family: 5 cells. Running count of registered cells: 28.
+- limits: no combo quote is public, so a pass says what such a pair is worth against the leg product, not what a
+  maker asks; team-total lines step by 5 points, so the "main" line can sit well away from 0.50; results come from
+  the resolved markets (the event carries no half-time or per-team check beyond the final score, which checks the
+  team totals and the game total but not the first half).
+
 ---
 
 ## Verdicts (append only)
