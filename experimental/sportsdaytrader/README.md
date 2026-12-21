@@ -1,0 +1,33 @@
+# sportsdaytrader
+
+Research child of Mandel (created 2026-12-21). Same-day sports trading rules on Polymarket, tested against
+real costs. Research and records only: no order code, no keys, no live switch. Brief: `BRIEF.md`.
+
+## Registry
+`registry.py` keeps `registry.jsonl`, an append-only, hash-chained log. A test is registered (its document
+under `prereg/` is pinned by sha256) and pushed before its data is read; verdicts and amendments are new rows.
+
+    python3 registry.py list
+    python3 registry.py verify
+
+| id | brief item | prior | verdict | one line |
+|---|---|---|---|---|
+| SDT-001 | 1 post-final carry | 0.10 | FAIL | no ask to lift after the final: 1 of 695 games; holders sell into a 0.999 bid |
+| SDT-003 | 3 no-event moves | 0.08 | FAIL | fading loses: NFL maker -2.44c at +60 s (t -8.2), taker -1.48c (t -6.9) |
+| SDT-005 | 5 intra-event coherence | 0.03 | see `reports/SDT-005_intra_event_coherence.md` | |
+
+## Layout
+- `prereg/` registered test documents (never edited after registration; `verify` checks).
+- `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
+  `coherence_report.py`, shared `common.py` and `espn.py`.
+- `reports/` verdict reports, source scoping for items 2, 6, 7, and the overlooked list.
+- `data/` raw and cached reads, gitignored.
+
+## Rerun
+    cd harness
+    python3 post_final.py                 # SDT-001
+    python3 no_event.py fetch && python3 no_event.py report      # SDT-003
+    python3 coherence_scan.py --rounds 36 --every 300            # SDT-005 main CLOB panel
+    python3 coherence_us.py --rounds 30 --every 300              # SDT-005 Polymarket US arm
+    python3 coherence_report.py
+Reads are throttled; the trades API rate limit (429) is waited out, never worked around.
