@@ -442,5 +442,17 @@
   "status": "2 of 3 picked variants confirmed out of sample (refinements of the weak-close trade)",
   "claim": "Of 60 threshold/exit/trend variants of the ETF weak-close trade ranked in sample (2001-2017), the top three by t with different exits are positive out of sample (2018 on).",
   "family": "60 variants; cumulative daytrader N=1,112"
+ },
+ {
+  "id": "DT-18a",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-16.md",
+  "status": "registered",
+  "claim": "US stocks: buying at the first open after an initial Schedule 13D filing date and selling at the close two sessions later has a positive mean net return above the market's.",
+  "statistic": "OOS per-day mean net of 30 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0, t>=2; in-sample net>0; OOS excess over filtered universe >0, t>=2; >0 at 50 bp; >=200 OOS events",
+  "cost": "30 bp round trip (50 bp sensitivity)",
+  "survivorship": "today's names only",
+  "family": "1 trial; cumulative daytrader N=1,113"
  }
 ]
