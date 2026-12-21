@@ -24,7 +24,7 @@
    "own_pass": false,
    "reported": "GLD after-hours +3.61 bp, t +7.96, n 2720; pre-market -0.06 bp, t -0.05, n 2720; SLV after-hours +7.04 bp, t +8.53, n 2720; pre-market -0.90 bp, t -0.45, n 2720",
    "batch": 1,
-   "bh_survives": false,
+   "bh_survives": true,
    "bh_joint_survives": false,
    "recommend": false
   },
@@ -80,7 +80,7 @@
    "own_pass": false,
    "reported": "SPY net of 2 bp -0.59 bp, t -0.77, n 1946; SPY 2023-11 to 2026-11 gross -2.25 bp, t -2.88, n 763",
    "batch": 2,
-   "bh_survives": false,
+   "bh_survives": true,
    "bh_joint_survives": false,
    "recommend": false
   },
@@ -350,13 +350,69 @@
    "own_pass": false,
    "reported": "IEF overnight part, month-end minus other: +3.74 bp, t +1.61, n 130",
    "batch": 6,
-   "bh_survives": false,
+   "bh_survives": true,
    "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.1",
+   "idea": "GLD rises after hours at quoted prices (NBBO mid 16:00 to 19:55; C crosses the spread)",
+   "stat": "A +4.03 t +5.57 n 1423 | B +4.36 t +6.14 n 868 | C -2.49 t -4.65 n 2291",
+   "p": 1.2713208710589745e-08,
+   "p_B": 4.0922338410657136e-10,
+   "p_C": 0.9999983358536596,
+   "own_pass": false,
+   "reported": "mean spread 16:00 0.91 bp, 19:55 12.37 bp; by year (mid, bp): 2016 +4.8; 2017 +1.6; 2018 +4.0; 2019 +5.0; 2020 +5.7; 2021 +1.1; 2022 +1.7; 2023 +5.1; 2024 +4.5; 2025 +4.5; 2026 +7.4; quote lookups failing the filter (lookup counts, all parts): GLD 16:00 75, GLD 18:00 1971, GLD 19:55 2095, IAU 16:00 18, IAU 19:55 3363, SLV 16:00 12, SLV 19:55 1620",
+   "batch": 5,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": false
+  },
+  {
+   "id": "5.2",
+   "idea": "SLV rises after hours at quoted prices (NBBO mid 16:00 to 19:55; C crosses the spread)",
+   "stat": "A +4.94 t +3.85 n 1432 | B +10.93 t +6.32 n 746 | C -2.50 t -2.40 n 2178",
+   "p": 5.932494995148733e-05,
+   "p_B": 1.278385539865391e-10,
+   "p_C": 0.9918579016055378,
+   "own_pass": false,
+   "reported": "mean spread 16:00 4.99 bp, 19:55 14.31 bp; by year (mid, bp): 2016 +10.5; 2017 +6.1; 2018 +7.8; 2019 +6.5; 2020 +17.7; 2021 +2.5; 2022 +2.7; 2023 +5.6; 2024 +5.9; 2025 +4.7; 2026 +8.5",
+   "batch": 5,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": false
+  },
+  {
+   "id": "5.3",
+   "idea": "IAU rises after hours at quoted prices (NBBO mid 16:00 to 19:55; C crosses the spread)",
+   "stat": "A +4.23 t +5.47 n 1267 | B +6.51 t +4.45 n 327 | C -6.25 t -8.69 n 1594",
+   "p": 2.2231759888176182e-08,
+   "p_B": 4.308916944733733e-06,
+   "p_C": 1.0,
+   "own_pass": false,
+   "reported": "mean spread 16:00 4.91 bp, 19:55 18.55 bp; by year (mid, bp): 2017 +5.9; 2019 +5.2; 2020 +6.0; 2021 +0.8; 2022 +0.4; 2023 +5.0; 2024 +4.5; 2025 +6.3; 2026 +8.0",
+   "batch": 5,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": false
+  },
+  {
+   "id": "5.4",
+   "idea": "GLD's after-hours gain comes after Asia opens (mid 18:00 to 19:55; C: larger than 16:00 to 18:00)",
+   "stat": "A +1.96 t +3.05 n 1275 | B +2.58 t +3.05 n 592 | C -0.12 t -0.20 n 1859",
+   "p": 0.0011437645280436188,
+   "p_B": 0.0011560163978752097,
+   "p_C": 0.579903631707629,
+   "own_pass": false,
+   "reported": "16:00 to 18:00 mid, 2016-2026: +2.21 bp, t +6.90, n 2055; mean spread 18:00 12.89 bp",
+   "batch": 5,
+   "bh_survives": true,
+   "bh_joint_survives": true,
    "recommend": false
   }
  ],
- "n_tests": 25,
- "bh_cutoff_rank": 4,
- "joint_n": 154,
- "joint_cutoff_rank": 26
+ "n_tests": 29,
+ "bh_cutoff_rank": 11,
+ "joint_n": 158,
+ "joint_cutoff_rank": 31
 }

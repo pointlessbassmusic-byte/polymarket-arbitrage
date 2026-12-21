@@ -9,7 +9,8 @@ exec(src)   # builds `data`, `tpl` (with lead) exactly as v2.2 does
 
 p1 = json.load(open(os.path.join(EXP, "ideas", "results.json"))); p2 = json.load(open(os.path.join(EXP, "ideas2", "results.json")))
 p3 = json.load(open(os.path.join(EXP, "ideas3", "results.json")))
-n_tests = p1["n_tests"] + p2["n_tests"] + p3["n_tests"]
+p4 = json.load(open(os.path.join(EXP, "ideas4", "results.json")))
+n_tests = p1["n_tests"] + p2["n_tests"] + p3["n_tests"] + p4["n_tests"]
 rows = [
     {"idea": "Quarter-end skip of the bond month-end rule", "evidence": "IEF last session 12.6 bp weaker at quarter ends (t -2.72); Mandel reproduced IEF t -2.83, TLT t -2.92",
      "caveat": "TLT/AGG/MBB are not fresh assets (they share IEF's duration); read on the IEF-hedged residual", "status": "REGISTERED", "status_label": "T-859, forward"},
@@ -34,16 +35,25 @@ rows = [
      "caveat": "the flows are real but priced; several point the other way", "status": "REJECT", "status_label": "rejected"},
     {"idea": "S&P 500 additions and deletions (stock level)", "evidence": "announcement jump +410 bp (2021-26, t 6.5)",
      "caveat": "no tradeable drift after the jump (+73 bp, t 1.12); removed stocks do not rebound", "status": "REJECT", "status_label": "rejected"},
+    {"idea": "Long-bond auction days: short TLT in the morning, long from 13:00", "evidence": "afternoon +6.4 bp over other days (t +2.17, 338 days); IEF agrees; raw rule +11.5 bp a day (t +3.25), positive in three eras",
+     "caveat": "one pass at t 2.2; 2-, 3- and 5-year auctions show nothing; counted net of 4 bp", "status": "FORWARD", "status_label": "forward record here"},
+    {"idea": "Fed-day basket gain is earned before the 14:00 statement", "evidence": "prior close to 14:00: +21.5 bp, t +3.15; both eras pass; nothing reliable after 14:00",
+     "caveat": "timing detail of T-858, not a new bet", "status": "REGISTERED", "status_label": "14:00 mark on Mandel's T-958"},
+    {"idea": "Gold and silver after hours (16:00 to 19:55) at quoted prices", "evidence": "at mids GLD +4.0, SLV +4.9, IAU +4.2 bp a night (t +3.9 to +5.6)",
+     "caveat": "evening spread is 12 to 19 bp: buying the ask and selling the bid loses 2.5 to 6.3 bp; only the hold to the next open keeps it", "status": "REJECT", "status_label": "rejected as a trade"},
+    {"idea": "Sector put premium richer than SPY's", "evidence": "looked 5 times richer (t +5.44)",
+     "caveat": "traced to quoted spreads: at mids the gap reverses (t -2.21)", "status": "REJECT", "status_label": "explained away"},
     {"idea": "Every Kalshi bucket bet, either direction", "evidence": "-48.5% to -2.9% a dollar over 7 tests", "caveat": "the spread beats both sides; ladder width test pending at Mandel",
      "status": "REJECT", "status_label": "rejected"},
 ]
-live = [t for t in p1["tests"] + p2["tests"] + p3["tests"] if t.get("p") is not None and not t.get("superseded_by")]
+live = [t for t in p1["tests"] + p2["tests"] + p3["tests"] + p4["tests"] if t.get("p") is not None and not t.get("superseded_by")]
 passed = sum(1 for t in live if t.get("own_pass"))
-joint = p3["joint_cutoff_rank"]   # BH q 0.10 across all p-values of both programs
+joint = p4["joint_cutoff_rank"]   # BH q 0.10 across all p-values of both programs
 lessons = [
     "Duplicate checks search theory names and claim text, never just data file names.",
     "Scorers must use the registered sample and trigger exactly, and assert non-empty groups and finite p-values.",
     "Program 3 required three parts to agree (main sample, held-out era, held-out asset): seven results looked significant in one part and none in all three.",
+    "Prices printed outside regular hours overstate what can be earned: program 4 checked at quotes, on both sides, and the evening spread ate the whole gain.",
     "A pass on the main sample is not enough: older eras, other assets and held-out windows overturned four strong-looking results.",
     "Inverting a failed bet counts only on data it was not found on; on Kalshi buckets both sides lost to the spread.",
     "Broken inputs fake strong results (one Kalshi book with no live favourite gave t -4.3).",
@@ -68,6 +78,7 @@ e9 = [json.loads(l) for l in open(os.path.join(EXP, "forward", "E9_soil.jsonl"))
 p2f = [json.loads(l) for l in open(os.path.join(EXP, "forward", "P2_forward.jsonl"))] if os.path.getsize(os.path.join(EXP, "forward", "P2_forward.jsonl")) else []
 psf = os.path.join(EXP, "forward", "PUTSPREAD.jsonl")
 ps = [json.loads(l) for l in open(psf)] if os.path.exists(psf) and os.path.getsize(psf) else []
+auf = os.path.join(EXP, "forward", "AUCTION.jsonl"); au = [json.loads(l) for l in open(auf) if l.strip()] if os.path.exists(auf) else []
 mo = [r for r in p2f if r["rule"] == "metals_overnight"]; fx = [r for r in p2f if r["rule"] == "fomc_xly_xlp"]
 first_ts = min(r["ts"] for r in rec if r.get("kind") == "forecast")[:10]
 data["fwd"] = {"cards": [
@@ -76,12 +87,13 @@ data["fwd"] = {"cards": [
     {"t": "Gold + silver overnight", "big": f"{len(mo)} of 250 sessions", "note": "frozen 2026-12-17; daily bars from Alpaca market data"},
     {"t": "XLY minus XLP on FOMC days", "big": f"{len(fx)} of 16 meetings", "note": "first possible row 2027-01-27"},
     {"t": "SPY put spread at real quotes", "big": f"{sum(1 for r in ps if r['kind'] == 'settle')} of 24 months", "note": "one paper spread a month from January 2027; no orders"},
+    {"t": "Long-bond auction days", "big": f"{len(au)} of 68 auction days", "note": "frozen 2026-12-21; short TLT 09:30 to 13:00, long 13:00 to 16:00, net of 4 bp"},
     {"t": "Mandel's T-858 and T-859", "big": "registered forward", "note": "read at 24 decision days and 36 month ends, on Mandel's side"}],
     "fires": fires,
     "note": "Each bucket counts once, at its first fire. Return per dollar uses the recorded cost (ask plus fee where logged). Small samples: these rows are a record, not a verdict."}
-lead = ("Three pre-registered programs ran " + str(n_tests) + " tests against a false-discovery control, then fresh-data checks and Mandel's reproduction. "
-        "Mandel registered two forward: a Fed-day risk-on basket (T-858) and a quarter-end skip for the bond month-end rule (T-859). Two more are on forward record here: "
-        "XLY minus XLP on Fed days, gold plus silver overnight, and an SPY put spread at real option quotes. Program 3's 30 forced-flow and stock-level tests all failed a stricter three-part bar. Every Kalshi bucket bet lost to the spread. Version 2.2's links and verdicts below are unchanged.")
+lead = ("Four pre-registered programs ran " + str(n_tests) + " tests against a false-discovery control, then fresh-data checks and Mandel's reproduction. "
+        "Mandel registered two forward: a Fed-day risk-on basket (T-858) and a quarter-end skip for the bond month-end rule (T-859). Four more are on forward record here: "
+        "XLY minus XLP on Fed days, gold plus silver overnight, an SPY put spread at real option quotes, and a long-bond auction-day rule from program 4. Program 3's 30 forced-flow tests all failed a stricter three-part bar; program 4's 29 intraday tests passed three and showed the gold after-hours gain is real but smaller than the evening spread. Every Kalshi bucket bet lost to the spread. Version 2.2's links and verdicts below are unchanged.")
 tpl2 = open(os.path.join(HERE, "page_template_v23.html")).read().replace("LEAD;", json.dumps(lead) + ";")
 open(os.path.join(HERE, "web-v23.html"), "w").write(tpl2.replace("/*DATA*/null", json.dumps(data)))
 print("written; fires:", fires)

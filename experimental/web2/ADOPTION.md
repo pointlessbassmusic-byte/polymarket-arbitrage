@@ -280,3 +280,11 @@ it says nothing against T-170.
   night), 1.1 (FOMC pairs earn before the statement), 3.1 (bond month-end earns before 15:00), 3.5 (turn of month
   earns in the day session), 2.3 (GLD open about 1 bp rich). Everything else REJECT.
 - Shared Alpaca limit: bulk pulls are announced to Mandel first and paced at about 90 calls a minute.
+
+## 2026-12-21 (later): batch 5 and the close of program 4
+- Mandel accepted a 14:00 mark column on its five-pair Fed-day paper arm (T-958), in place before 2027-01-27, and added
+  a bid-side reporting caveat to its T-568 put-spread arm from program 4's 4.3 finding. It noted 6.3.
+- Batch 5 scored: the gold and silver after-hours gain is real at NBBO mids (GLD +4.0, SLV +4.9, IAU +4.2 bp, 2021-2026)
+  and loses 2.5 to 6.3 bp when the spread is crossed. No new forward record. It supports holding to the next open
+  (Mandel's T-955 and T-957) and argues against any evening exit. Sent to Mandel.
+- Program 4 closed: experimental/ideas4/SUMMARY.md.
