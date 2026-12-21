@@ -110,8 +110,8 @@ needs a registration before its data is read. Ordered by what I would run first.
 
     | market | pool | target size | max spread |
     |---|---|---|---|
-    | BTC above, hourly (per strike market) | 40 | 1,000 | 5c |
-    | BTC range, hourly (per bucket market) | 8 | 1,000 | 5c |
+    | BTC above, hourly (whole ladder, per day) | 40 | 1,000 | 5c |
+    | BTC range, hourly (whole ladder, per day) | 8 | 1,000 | 5c |
     | ETH, SOL above, hourly | 10 | 500 | 5c |
     | ETH, SOL, XRP range, hourly | 3 | 500 | 5c |
     | BTC Up/Down 1h | 25 | 5,000 | 3c |
