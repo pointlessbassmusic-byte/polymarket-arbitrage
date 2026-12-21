@@ -105,3 +105,16 @@ check), ETH at 50 bp, and both halves.
 - Program 2 (IBS at MOC to the next open vs next close with real quotes) and program 4 (stop and
   target overlays) are registered separately, later, and only on top of a passing rule.
 - A null here is a result: it says the user's day-trading time is better spent elsewhere.
+
+## Addendum 2026-12-21 (after program 1 ran): DT-2
+
+Program 1's verdicts are in `results.jsonl` (none supported). A diagnostic of DT-1a, looked at
+after the run and not pre-registered, split the IBS signal by how many of SPY/QQQ/IWM closed weak:
+when all three had IBS < 0.2 the next daytime basket return was +21.5 bp gross (715 days, t 4.24);
+with one or two it was about zero. This is a post-hoc finding. Its 3 cells raise the family to
+N = 10.
+
+DT-2 (registry row) tests it on instruments program 1 never used, the nine original sector SPDRs,
+at a 4 bp round trip and a stricter bar (NW t >= 2.5, DSR at N = 10 >= 0.95, both halves and
+post-2017 positive, >= 6 of 9 sectors positive, n >= 300). Even a pass is a weak replication,
+because sectors move with the index. Only a forward paper record can settle it.

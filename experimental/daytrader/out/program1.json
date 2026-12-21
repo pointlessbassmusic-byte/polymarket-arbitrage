@@ -1,0 +1,421 @@
+{
+ "window": [
+  "2001-04-09",
+  "2026-12-14"
+ ],
+ "n_days": 6459,
+ "unconditional_daytime_gross_bp": 0.78,
+ "unconditional_daytime_t": 0.64,
+ "dt1_2bp": {
+  "DT-1a": {
+   "n": 1885,
+   "net_bp": 4.45,
+   "t_nw": 1.68,
+   "p_one": 0.04601949383967445,
+   "gross_bp": 6.45,
+   "non_signal_gross_bp": -1.83,
+   "welch_t_sig_vs_non": 2.49,
+   "half1_net_bp": 7.24,
+   "half2_net_bp": 1.67,
+   "half_split_date": "2013-09-20",
+   "post2017_net_bp": 1.81,
+   "post2017_n": 715,
+   "hit": 0.525,
+   "worst_bp": -901.1,
+   "per_etf": {
+    "SPY": {
+     "n": 1235,
+     "net_bp": 7.42,
+     "t": 2.44
+    },
+    "QQQ": {
+     "n": 1224,
+     "net_bp": 11.58,
+     "t": 2.97
+    },
+    "IWM": {
+     "n": 1332,
+     "net_bp": 8.98,
+     "t": 2.36
+    }
+   },
+   "dsr_n7": 0.547,
+   "start": "2001-04-09",
+   "holm_p": 0.3221,
+   "checks": [
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "DT-1b": {
+   "n": 335,
+   "net_bp": 6.8,
+   "t_nw": 0.87,
+   "p_one": 0.19185231195628893,
+   "gross_bp": 8.8,
+   "non_signal_gross_bp": 0.53,
+   "welch_t_sig_vs_non": 0.84,
+   "half1_net_bp": 1.71,
+   "half2_net_bp": 11.87,
+   "half_split_date": "2018-10-19",
+   "post2017_net_bp": 11.07,
+   "post2017_n": 196,
+   "hit": 0.513,
+   "worst_bp": -541.5,
+   "per_etf": {
+    "SPY": {
+     "n": 335,
+     "net_bp": 6.73,
+     "t": 0.91
+    },
+    "QQQ": {
+     "n": 335,
+     "net_bp": 9.33,
+     "t": 1.13
+    },
+    "IWM": {
+     "n": 335,
+     "net_bp": 4.35,
+     "t": 0.48
+    }
+   },
+   "dsr_n7": 0.243,
+   "start": "2009-09-21",
+   "holm_p": 0.9593,
+   "checks": [
+    false,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "DT-1c": {
+   "n": 205,
+   "net_bp": 10.61,
+   "t_nw": 1.23,
+   "p_one": 0.10883268281375946,
+   "gross_bp": 12.61,
+   "non_signal_gross_bp": 0.39,
+   "welch_t_sig_vs_non": 1.43,
+   "half1_net_bp": 28.15,
+   "half2_net_bp": -6.76,
+   "half_split_date": "2014-01-29",
+   "post2017_net_bp": -12.11,
+   "post2017_n": 79,
+   "hit": 0.512,
+   "worst_bp": -379.7,
+   "per_etf": {
+    "SPY": {
+     "n": 205,
+     "net_bp": 6.97,
+     "t": 1.02
+    },
+    "QQQ": {
+     "n": 205,
+     "net_bp": 12.47,
+     "t": 1.44
+    },
+    "IWM": {
+     "n": 205,
+     "net_bp": 12.39,
+     "t": 1.09
+    }
+   },
+   "dsr_n7": 0.449,
+   "start": "2001-04-09",
+   "holm_p": 0.653,
+   "checks": [
+    false,
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  "DT-1d": {
+   "n": 623,
+   "net_bp": -1.22,
+   "t_nw": -0.29,
+   "p_one": 0.6121978046037058,
+   "gross_bp": 0.78,
+   "non_signal_gross_bp": 0.78,
+   "welch_t_sig_vs_non": -0.0,
+   "half1_net_bp": -1.64,
+   "half2_net_bp": -0.81,
+   "half_split_date": "2014-01-10",
+   "post2017_net_bp": -5.53,
+   "post2017_n": 239,
+   "hit": 0.504,
+   "worst_bp": -608.4,
+   "per_etf": {
+    "SPY": {
+     "n": 623,
+     "net_bp": -0.93,
+     "t": -0.26
+    },
+    "QQQ": {
+     "n": 623,
+     "net_bp": 0.67,
+     "t": 0.13
+    },
+    "IWM": {
+     "n": 623,
+     "net_bp": -3.41,
+     "t": -0.69
+    }
+   },
+   "dsr_n7": 0.048,
+   "start": "2001-04-09",
+   "holm_p": 1.0,
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  "DT-1e": {
+   "n": 1511,
+   "net_bp": -3.6,
+   "t_nw": -1.4,
+   "p_one": 0.9199314914141494,
+   "gross_bp": -1.6,
+   "non_signal_gross_bp": 1.51,
+   "welch_t_sig_vs_non": -0.99,
+   "half1_net_bp": -3.55,
+   "half2_net_bp": -3.65,
+   "half_split_date": "2014-01-14",
+   "post2017_net_bp": -6.94,
+   "post2017_n": 581,
+   "hit": 0.512,
+   "worst_bp": -767.6,
+   "per_etf": {
+    "SPY": {
+     "n": 1511,
+     "net_bp": -2.39,
+     "t": -1.03
+    },
+    "QQQ": {
+     "n": 1511,
+     "net_bp": -3.56,
+     "t": -1.17
+    },
+    "IWM": {
+     "n": 1511,
+     "net_bp": -4.85,
+     "t": -1.69
+    }
+   },
+   "dsr_n7": 0.003,
+   "start": "2001-04-09",
+   "holm_p": 1.0,
+   "checks": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  "DT-1f": {
+   "n": 1232,
+   "net_bp": 0.82,
+   "t_nw": 0.3,
+   "p_one": 0.38204670610856856,
+   "gross_bp": 2.82,
+   "non_signal_gross_bp": 0.3,
+   "welch_t_sig_vs_non": 0.75,
+   "half1_net_bp": -0.7,
+   "half2_net_bp": 2.35,
+   "half_split_date": "2014-02-28",
+   "post2017_net_bp": 4.24,
+   "post2017_n": 479,
+   "hit": 0.504,
+   "worst_bp": -687.6,
+   "per_etf": {
+    "SPY": {
+     "n": 1232,
+     "net_bp": 2.56,
+     "t": 1.11
+    },
+    "QQQ": {
+     "n": 1232,
+     "net_bp": 3.02,
+     "t": 0.91
+    },
+    "IWM": {
+     "n": 1232,
+     "net_bp": -3.12,
+     "t": -0.98
+    }
+   },
+   "dsr_n7": 0.134,
+   "start": "2001-04-09",
+   "holm_p": 1.0,
+   "checks": [
+    false,
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  "placebo": {
+   "n": 1319,
+   "net_bp": -1.67,
+   "t_nw": -0.6,
+   "p_one": 0.7271755262801726,
+   "gross_bp": 0.33,
+   "non_signal_gross_bp": 0.9,
+   "welch_t_sig_vs_non": -0.18,
+   "half1_net_bp": -0.78,
+   "half2_net_bp": -2.57,
+   "half_split_date": "2014-05-23",
+   "post2017_net_bp": -4.67,
+   "post2017_n": 527,
+   "hit": 0.519,
+   "worst_bp": -767.6,
+   "per_etf": {
+    "SPY": {
+     "n": 1319,
+     "net_bp": -1.96,
+     "t": -0.82
+    },
+    "QQQ": {
+     "n": 1319,
+     "net_bp": -1.39,
+     "t": -0.4
+    },
+    "IWM": {
+     "n": 1319,
+     "net_bp": -1.67,
+     "t": -0.55
+    }
+   },
+   "dsr_n7": 0.024,
+   "start": "2001-04-09"
+  }
+ },
+ "dt1_4bp": {
+  "DT-1a": {
+   "n": 1885,
+   "net_bp": 2.45,
+   "t_nw": 0.93
+  },
+  "DT-1b": {
+   "n": 335,
+   "net_bp": 4.8,
+   "t_nw": 0.62
+  },
+  "DT-1c": {
+   "n": 205,
+   "net_bp": 8.61,
+   "t_nw": 1.0
+  },
+  "DT-1d": {
+   "n": 623,
+   "net_bp": -3.22,
+   "t_nw": -0.75
+  },
+  "DT-1e": {
+   "n": 1511,
+   "net_bp": -5.6,
+   "t_nw": -2.18
+  },
+  "DT-1f": {
+   "n": 1232,
+   "net_bp": -1.18,
+   "t_nw": -0.43
+  },
+  "placebo": {
+   "n": 1319,
+   "net_bp": -3.67,
+   "t_nw": -1.33
+  }
+ },
+ "crypto": {
+  "DT-3a": {
+   "n": 552,
+   "first": "2016-05-23",
+   "last": "2026-12-14",
+   "net_bp": 3.0,
+   "t": 0.14,
+   "p_one": 0.44504814094404066,
+   "gross_bp": 33.0,
+   "rest_gross_bp": 22.9,
+   "welch_t_mon_vs_rest": 0.43,
+   "half1_net_bp": 20.3,
+   "half2_net_bp": -14.3,
+   "half_split_date": "2021-09-06",
+   "dsr_n7": 0.106,
+   "holm_p": 1.0,
+   "checks": [
+    false,
+    false,
+    true,
+    true
+   ]
+  },
+  "ETH_50bp": {
+   "n": 552,
+   "first": "2016-05-23",
+   "last": "2026-12-14",
+   "net_bp": -17.0,
+   "t": -0.78,
+   "p_one": 0.7834287582413018,
+   "gross_bp": 33.0,
+   "rest_gross_bp": 22.9,
+   "welch_t_mon_vs_rest": 0.43,
+   "half1_net_bp": 0.3,
+   "half2_net_bp": -34.3,
+   "half_split_date": "2021-09-06",
+   "dsr_n7": 0.016
+  },
+  "BTC_30bp": {
+   "n": 596,
+   "first": "2015-07-20",
+   "last": "2026-12-14",
+   "net_bp": 10.6,
+   "t": 0.68,
+   "p_one": 0.24820272762691767,
+   "gross_bp": 40.6,
+   "rest_gross_bp": 14.6,
+   "welch_t_mon_vs_rest": 1.56,
+   "half1_net_bp": 27.9,
+   "half2_net_bp": -6.7,
+   "half_split_date": "2021-04-05",
+   "dsr_n7": 0.239
+  },
+  "BTC_50bp": {
+   "n": 596,
+   "first": "2015-07-20",
+   "last": "2026-12-14",
+   "net_bp": -9.4,
+   "t": -0.6,
+   "p_one": 0.7258843705165734,
+   "gross_bp": 40.6,
+   "rest_gross_bp": 14.6,
+   "welch_t_mon_vs_rest": 1.56,
+   "half1_net_bp": 7.9,
+   "half2_net_bp": -26.7,
+   "half_split_date": "2021-04-05",
+   "dsr_n7": 0.024
+  }
+ },
+ "verdicts": {
+  "DT-1a": "inconclusive",
+  "DT-1b": "not_supported",
+  "DT-1c": "inconclusive",
+  "DT-1d": "not_supported",
+  "DT-1e": "not_supported",
+  "DT-1f": "not_supported",
+  "DT-3a": "not_supported"
+ },
+ "placebo_verdict": "not_supported",
+ "harness_ok": true
+}
