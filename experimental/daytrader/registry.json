@@ -147,7 +147,7 @@
   "statistic": "OOS mean net R per trade (block-bootstrap p), daily Sharpe, excess over 1,000 random-direction books, DSR at N=24",
   "pass_bar": "OOS mean net R > 0 with p < 0.05; excess over random > 0; DSR >= 0.95; n >= 2000; survivorship-capped at inconclusive (delistings only partly included)",
   "cost": "1 tick per stop fill + measured half-spread (2,000-trade quote sample) + SEC fee; MOC close exit",
-  "status": "registered",
+  "status": "not_supported",
   "family": "T-670's 24 cells; cumulative daytrader N=37"
  },
  {

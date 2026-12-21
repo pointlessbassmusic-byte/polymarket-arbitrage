@@ -1,0 +1,21 @@
+{
+ "in_sample": {
+  "n": 14031,
+  "gross_R": 0.1622,
+  "net_R": -0.3837,
+  "t": -10.34,
+  "stopped": 0.857,
+  "mean_cost_R": 0.5459
+ },
+ "oos": {
+  "n": 11871,
+  "gross_R": 0.2351,
+  "net_R": -0.3404,
+  "t": -7.29,
+  "stopped": 0.864,
+  "mean_cost_R": 0.5755
+ },
+ "median_risk_bp_of_price": 39.0,
+ "median_tick_over_risk": 0.075,
+ "registered_gross_R_winners_only": 6.35
+}

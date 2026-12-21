@@ -1,0 +1,120 @@
+{
+ "survivorship": {
+  "current_symbols": 12901,
+  "added_acquired_or_renamed": 6052,
+  "note": "bankruptcy and other delistings are not fully included: verdict capped at inconclusive"
+ },
+ "trade_stats": {
+  "picks": 32080,
+  "no_minutes": 434,
+  "never_triggered": 5744
+ },
+ "half_spread_bp_sample": {
+  "n": 1998,
+  "median": 9.38,
+  "p90": 34.2,
+  "buckets": {
+   "(0, 0)": 19.64,
+   "(0, 1)": 14.09,
+   "(0, 2)": 7.83,
+   "(1, 0)": 12.21,
+   "(1, 1)": 12.22,
+   "(1, 2)": 3.69,
+   "(2, 0)": 10.89,
+   "(2, 1)": 9.62,
+   "(2, 2)": 3.78
+  }
+ },
+ "oos": {
+  "label": "2024-01 on",
+  "n": 11871,
+  "days": 745,
+  "mean_netR": -1.0298,
+  "t_trades": -35.33,
+  "boot_p": 1.0,
+  "mean_net_bp": -40.35,
+  "gross_R": -0.4402,
+  "stopped": 0.915,
+  "daily_sharpe": -12.31,
+  "ann_ret_pct": -100.6,
+  "dsr_n24": 0.0,
+  "dsr_n37": 0.0
+ },
+ "in_sample": {
+  "label": "2020-08..2023-12",
+  "n": 14031,
+  "days": 859,
+  "mean_netR": -0.941,
+  "t_trades": -37.68,
+  "boot_p": 1.0,
+  "mean_net_bp": -40.28,
+  "gross_R": -0.3834,
+  "stopped": 0.903,
+  "daily_sharpe": -13.47,
+  "ann_ret_pct": -101.8,
+  "dsr_n24": 0.0,
+  "dsr_n37": 0.0
+ },
+ "oos_long": {
+  "label": "oos long",
+  "n": 6061,
+  "days": 745,
+  "mean_netR": -1.0383,
+  "t_trades": -26.53,
+  "boot_p": 1.0,
+  "mean_net_bp": -39.35,
+  "gross_R": -0.4385,
+  "stopped": 0.917,
+  "daily_sharpe": -8.53,
+  "ann_ret_pct": -97.8,
+  "dsr_n24": 0.0,
+  "dsr_n37": 0.0
+ },
+ "oos_short": {
+  "label": "oos short",
+  "n": 5810,
+  "days": 744,
+  "mean_netR": -1.0209,
+  "t_trades": -23.54,
+  "boot_p": 1.0,
+  "mean_net_bp": -41.39,
+  "gross_R": -0.442,
+  "stopped": 0.913,
+  "daily_sharpe": -9.14,
+  "ann_ret_pct": -105.3,
+  "dsr_n24": 0.0,
+  "dsr_n37": 0.0
+ },
+ "oos_2x_spread": {
+  "label": "oos, 2x cost",
+  "n": 11871,
+  "days": 745,
+  "mean_netR": -1.6194,
+  "t_trades": -53.2,
+  "boot_p": 1.0,
+  "mean_net_bp": -60.22,
+  "gross_R": -0.4402,
+  "stopped": 0.915,
+  "daily_sharpe": -18.26,
+  "ann_ret_pct": -150.7,
+  "dsr_n24": 0.0,
+  "dsr_n37": 0.0
+ },
+ "oos_random": {
+  "random_mean_R": -0.9429,
+  "excess_R": -0.0868,
+  "share_random_ge_actual": 1.0
+ },
+ "in_sample_random": {
+  "random_mean_R": -0.8774,
+  "excess_R": -0.0636,
+  "share_random_ge_actual": 0.998
+ },
+ "checks": [
+  false,
+  false,
+  false,
+  true
+ ],
+ "verdict": "not_supported"
+}
