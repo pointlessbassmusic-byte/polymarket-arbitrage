@@ -6,7 +6,8 @@ Public keyless GETs to gateway.polymarket.us only. No credential is read, no
 order route exists in this file. Writes only under $MANDEL_REC_STATE.
 Dependencies: standard library and httpx. Rules are the registered ones in
 experimental/sportsdaytrader/prereg/SDT-007_tennis_markov_fade_paper.md
-(with amendment 1: no entry on a game state older than 180 s).
+(amendment 1: no entry on a game state older than 180 s; amendment 2: no entry
+once a match stands at one set all, since the deciding-set format is not known).
 
 Files in the state directory: state.json (resume), ticks-YYYYMMDD.jsonl[.gz],
 obs.jsonl (one row per completed game, 5-minute forward mid filled in later),
@@ -244,7 +245,8 @@ class Recorder:
             elif pos["side"] == "short" and (1 - ask) - fee(ask) >= 1 - f:
                 self.close(slug, (1 - ask) - fee(ask), "exit", t)
             return mid
-        if lg.startswith(NO_TRADE) or st["done"] - S["anchor"][slug]["done"] < 1 or not (0.08 <= mid <= 0.92) or age > STALE:
+        if lg.startswith(NO_TRADE) or st["done"] - S["anchor"][slug]["done"] < 1 or not (0.08 <= mid <= 0.92) or age > STALE \
+                or (st["sets_a"] == 1 and st["sets_b"] == 1):      # amendment 2: no entry in a deciding set
             return mid
         side = "long" if f - ask - fee(ask) >= EDGE else "short" if bid - f - fee(bid) >= EDGE else None
         if side is None or S["cash"] < STAKE:

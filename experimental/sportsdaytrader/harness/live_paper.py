@@ -203,7 +203,7 @@ def one(mk, S: dict, lg: str, ev: dict, m: dict, gs: dict) -> None:
     if lg.startswith(NO_TRADE) or st["done"] - S["anchor"][slug]["done"] < 1 or not (0.08 <= mid <= 0.92):
         return
     age = t - (iso_ts(gs.get("updatedAt")) or 0)             # amendment 1: a frozen feed is not a signal
-    if age > 180:
+    if age > 180 or (st["sets_a"] == 1 and st["sets_b"] == 1):   # amendment 2: no entry in a deciding set
         return
     side = "long" if f - ask - fee(ask) >= EDGE else "short" if bid - f - fee(bid) >= EDGE else None
     if side is None or S["cash"] < STAKE:
