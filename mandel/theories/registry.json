@@ -39967,9 +39967,11 @@
     "b16_rain_low_pop_no"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-682320ce"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "precipitation",

@@ -72938,6 +72938,25 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "kalshi-rain-daily-decision": {
+   "name": "kalshi-rain-daily-decision",
+   "kind": "data",
+   "path": "mandel/archive/data/kalshi-rain-daily-decision.jsonl.gz",
+   "created_at": "2026-12-21T03:34:04.364613+00:00",
+   "rows": 4634,
+   "bytes": 460760,
+   "sha256": "b6f42d9f7bc298f9c717d1c1e4b49f05c7289e9e1a5fb35cae4f3b8639ca0c5b",
+   "tags": [
+    "T-929",
+    "kalshi",
+    "rain",
+    "weather"
+   ],
+   "recipe": "mandel.data.kalshi_rain.fetch_rain_decisions(series) via api.elections.kalshi.com /markets?status=settled, /historical/markets, and hourly candlesticks for the 3 h ending 12:00 station-local standard time the day before each market's date (keyless)",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {series, ticker, event_day, city, utc_offset_h, decision_ts, result, volume, candles (raw hourly, end <= decision)}"
   }
  }
 }
