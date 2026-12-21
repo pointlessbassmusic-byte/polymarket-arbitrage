@@ -38,7 +38,7 @@ PRIOR_STAGE_VERDICT = {"orb-qqq-pilot"}
 # (registry id, what, read when) - kept in step with cryptobot/hypotheses.yaml
 FORWARD = (
     ("btc-leads-us500-intraday", "BTC perp leads the US500 perp hour to hour", dt.date(2026, 11, 5), "500 consecutive shared hours (about 16 a day)"),
-    ("kalshi-book-imbalance", "order-book imbalance on 8 perps", dt.date(2026, 11, 12), "30 days with snapshots (hole 2026-11-17 to 12-10)"),
+    ("kalshi-book-imbalance", "order-book imbalance on 8 perps", dt.date(2026, 11, 12), "30 days with snapshots (READ 2026-12-21 on 48 days: killed, gross +0.1 to +0.3 bp a trade against 18 bp taker / 4 bp maker)"),
     ("kalshi-btc-daily-favourite-oos", "daily BTC favourite at 11:00 ET", dt.date(2027, 2, 11), "120 days, the last read (60-day read 2026-12-13: inconclusive, +1.10% per $ at t 0.53)"),
     ("hype-mention-fade", "attention spikes fade on the Kalshi coins", dt.date(2027, 2, 5), "90 days WITH snapshots, not before 2027-01-12 (date moved by the 2026-11-17 to 12-10 hole)"),
     ("kalshi-btc-carry-etf-hedge", "short BTC perp vs long IBIT while funding > 4%/yr", dt.date(2027, 2, 12), "120 days"),

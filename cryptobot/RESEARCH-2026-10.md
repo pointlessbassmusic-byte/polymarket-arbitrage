@@ -1949,3 +1949,27 @@ as description only.
 
 `python -m cryptobot.favourite_read --read 120` is the read;
 `--read 60` reproduces the 2026-12-13 one.
+
+## Addendum, 2026-12-21 (37): order-book imbalance on Kalshi's perps, killed
+
+**Read.** `kalshi-book-imbalance`, by `cryptobot.book_study` on the
+desk's own recorder: eight perps, 48 recorded days of 15-second rows
+(about 266,000 a ticker), the 2026-11-17 to 12-10 hole skipped.
+
+**The signal is real and tiny.** A lopsided book does move the next
+minute's mid in its direction: about 0.9 bp per unit of imbalance
+within 10 bp of mid (t +17), 0.5 bp within 25 bp (t +8). The registered
+cell, 25 bp to 5 minutes, is +0.79 bp at t +2.8, under its 3.0 bar.
+
+**It is worth a fraction of a basis point a trade.** Trading the top
+and bottom terciles grosses +0.1 to +0.3 bp a trade on every band and
+hold, with a 46-48% hit rate. At the 18 bp taker cost that is -17.8 bp
+a trade; at the 4 bp maker cost, -3.8 bp; the halves agree. On DOGE and
+SHIB, the two coins the rule was registered on, it loses at both costs.
+**Killed** as written. The break-even round trip is about 0.1-0.3 bp.
+
+**What it means.** This was the one new data class the desk had built
+(a live order book). The books are priced by the market makers to
+within a basis point; what they reveal is gone well inside the spread.
+Finer tests (order flow, queue position, 1-second data) are a speed
+game, which the desk does not play.

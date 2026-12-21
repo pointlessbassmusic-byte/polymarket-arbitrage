@@ -178,8 +178,12 @@ committed. Fund only the amount you are prepared to lose.
 never traded real money: no real book file, no fills logged. The Kalshi
 perps balance is $0.77, so preflight says NOT ready and the bounce-short
 runs in sim even though perp.live and CRYPTOBOT_ARM_LIVE are set. Where
-the $1,000 seen on 2026-10-20 went is the operator's to check in the
-Kalshi app (the main balance and the perps balance are separate). The
+the $1,000 seen on 2026-10-20 went: checked 2026-12-21 with `./desk.sh
+account`, it was moved out of the perps balance on 2026-10-21 for the
+operator's own manual trading, not by the desk. Keep the desk's $1,000
+in the perps balance and trade by hand from the main balance only: the
+desk sizes from the perps balance and has no way to tell a transfer
+from a loss. The
 bot also starts every run in paper: real needs `./desk.sh real` (or the
 dashboard button), which until today was forgotten at each restart. The
 paper book carried one trade stopped at a garbage mid (DOGE, 2026-10-29,
