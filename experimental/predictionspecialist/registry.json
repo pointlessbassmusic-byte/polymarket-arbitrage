@@ -148,6 +148,28 @@
     "controls": "a gap is a suspect match first (Mandel): the precondition is scored before any gap. Books only; no last-trade prints. A one-snapshot gap is treated as asynchrony between a candle close and a poll up to 3 s later (hence the run-length bar). The first minute and the final minute of each window are excluded (opening strike not yet published; the averaging window). 28 close times is a few hours of one day: a pass or a fail here is a first read, stated as such.",
     "data": "gateway.polymarket.us (keyless) events and books; Kalshi public /markets and /markets/candlesticks (keyless)"
    }
+  },
+  {
+   "id": "PS-007",
+   "slug": "final-minute-settlement-average-polymarket-us",
+   "brief_item": 2,
+   "parent": "BRIEF item 2; OVERLOOKED.md items 5 and 14 (a keyless per-second index history exists after all: gateway /v1/asset-prices/history)",
+   "family": "final-minute average (4 decision times x 1 threshold; one primary cell)",
+   "registered_at": "2026-12-21",
+   "prior": 0.08,
+   "status": "registered",
+   "claim": "In the final minute of a Polymarket US 15-minute crypto Up/Down window the contract is a digital on a 60-second average that is already partly observed. Usable-edge claim: the book under-weights the observed part, so that buying the ask whenever a fair value built from the observed seconds beats the ask by 3c after the fee earns a positive settled return, 20 seconds before the close, at a price still available 2 seconds later. Expected outcome (prior 0.92): the book already prices the average and the rule earns nothing after the fee.",
+   "trial": {
+    "precondition": "Scored first, reported whatever it shows. The settlement seconds are identified by reproduction: mean of the 60 one-second index closes with timestamps [T-60, T-1] (A) or [T-59, T] (B) against the market's settlementPrice, and the same seconds before the window open against priceToBeat, tolerance 1.5 units of the last quoted decimal. The convention that reproduces more settlements is used; if it reproduces fewer than 95% of window-coins the verdict is 'cannot reconstruct the average' and no return is reported as an edge.",
+    "statistic": "per window-coin and decision time s (seconds before the close T): fair value F = P(final average >= strike), where the index seconds with timestamp <= T-s-4 are known (4 s allowance for feed lag and our latency), the unknown seconds follow a driftless random walk from the last known value with per-second volatility estimated on the 600 seconds [T-660, T-60), and the mean of n unknown seconds has variance sigma^2 (n+1)(2n+1)/(6n). Entry: the side with the larger modelled edge F - ask - fee (YES at the offer, NO at 1 - bid) if that edge is >= 0.03, priced at the WORSE of the ask in the first book read at or after T-s and the ask in the next read at least 2 s later. Return = settled payoff - price - fee per contract. Mean, standard error clustered by close time, t, win rate, median size at the quote. Also reported: Brier score of F and of the book mid against the outcome (descriptive).",
+    "fees": "Polymarket US feeCoefficient 0.11 x p(1-p) (primary); sensitivity row at 0.0695.",
+    "null": "mean settled return of the primary cell <= 0, or clustered t < 3.0",
+    "procedure": "Forward recorder, Polymarket US only: BTC, ETH, SOL, XRP, DOGE 15-minute windows; from 75 s before each close one keyless book read per coin every 2 s (2.5 calls a second against a 20 a second public limit); 240 s after the close one event read per coin (priceToBeat, settlementPrice, outcome) and one per-second index history read per coin. Recording starts after this registration is pushed; nothing recorded earlier is used, and the price-history endpoint is not read. Scored once when the minimum n is reached, with ps007_score.py as committed before the first recorded window.",
+    "min_n": "200 primary-cell entries over >= 100 close times; if the rule fires so rarely that this is not reached in 14 days of recording, the verdict is 'not usable: too rare' with the count.",
+    "pass": "precondition holds AND primary cell (s = 20, threshold 3c, fee 0.11) mean > 0 with clustered t >= 3.0 AND positive in both halves by close time AND median size at the quote >= 50 contracts. The s = 40, 30, 10 cells and the per-coin rows are descriptive and cannot pass the test.",
+    "controls": "(1) Control model 'spot': the same rule with F from a digital on the index value at the close instead of the average; if it earns as much as the average model the result is not about the average. (2) No look-ahead: only index seconds stamped at least 4 s before the decision enter F; volatility comes from before the final minute. (3) Fill realism: price is the worse of two book reads 2 s apart; size at the quote is reported; a queue-free taker is assumed and stated. (4) Rule 4 of the brief: a mean above +5c a contract against this book is treated as a leak (stamp convention, settlement seconds) until shown otherwise. (5) The index history is served by the venue after the fact; whether its one-second values were visible in real time with <= 4 s lag is a stated assumption (measured lag at registration: 1 to 3 s).",
+    "data": "gateway.polymarket.us (keyless): /v1/markets/{slug}/book, /v1/events/slug/{slug}, /v1/asset-prices/history"
+   }
   }
  ]
 }
