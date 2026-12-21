@@ -247,3 +247,6 @@ Program 3, batch 4: all five below their bars. Notable: the real-quote SPY bull 
 T-131) earned +3.5% of maximum loss a month at real bid/ask (t +1.92, 92 months): right direction and size, not yet
 significant. Treasury 10y-2y slope trends rather than reverts (t +2.52 and +2.69 in two eras): queued for a fresh test.
 Crypto volume-shock continuation is positive in six parts but never t >= 2.
+
+Note from Mandel's sweep (2026-12-21): any Kalshi combo-quoter idea must first pass the RFQ access check and the scalar
+settlement control; the Sports Combo Credit Program is a promotion, not an edge. Nothing in this session tests combos.
