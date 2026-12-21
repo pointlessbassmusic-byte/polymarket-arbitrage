@@ -58,7 +58,7 @@
    "family": "coherence (4 structures)",
    "registered_at": "2026-12-21",
    "prior": 0.05,
-   "status": "registered",
+   "status": "not_supported",
    "claim": "On Kalshi hourly BTC and ETH contracts, minute-end quotes are coherent after taker fees: fee-clearing violations of (a) adjacent-strike monotonicity on the threshold ladder, (b) the range-bucket sum, (c) bucket = difference of two thresholds, (d) the 15-minute market closing on the hour against the bracketing hourly thresholds, occur in fewer than 0.5% of event-minutes. The usable-edge claim under test is the opposite: violations of at least 1c after fees on every leg occur in >= 0.5% of event-minutes and last >= 2 consecutive minutes.",
    "trial": {
     "statistic": "per structure: share of event-minutes with at least one fee-clearing violation; distribution of the violation size in cents after fees (best one per event-minute); lifetime = run length in consecutive minute-end snapshots of the same leg set. Legs priced at the minute-end ask (YES ask, NO ask = 1 - YES bid), two-sided quotes only.",
@@ -72,6 +72,13 @@
    },
    "amendments": [
     "2026-12-21, before any hourly quote was fetched (read budget): (1) quotes are fetched for the 25 thresholds and 25 buckets each side of the money (50 + 50 tickers, one call per coin-hour); the money is the strike of the 15-minute market closing on that hour, which is the index average 15 minutes before the close and not an outcome. Strikes further out are one-sided or at the rails and were excluded by the two-sided rule anyway. (2) Structure (b) is evaluated on the NO side over the fetched buckets that have a two-sided quote (NO on any subset of N buckets pays at least N-1, so this is a valid arbitrage on a subset); the all-YES side is not a guaranteed payoff on a subset and is not counted. (3) Structure (d) uses the final 12 minute-end snapshots, the span stored by the PS-004 pull. (4) The draw is frozen in draws/ps003_close_hours.json and processed in that order; halves are even and odd draw positions."
+   ],
+   "results": [
+    {
+     "at": "2026-12-21",
+     "verdict": "NOT SUPPORTED",
+     "summary": "Scored once on 147 of 150 sampled close hours for BTC and ETH (294 coin-hours; 3 hours had no usable 15-minute strike and were skipped), minute-end quotes, 100-lot taker fee on every leg. (a) ladder monotonic: 0 fee-clearing violations in 16,347 event-minutes. (b) all-NO over two-sided buckets: 0 in 16,436. (c) bucket against its two thresholds: fee-clearing in 104 of 15,930 event-minutes (0.65%), at least 1c in 15 (0.094%, bar 0.5%), largest 2.9c, 12 runs with a median life of 1 minute (bar 2); halves 0.063% and 0.125%; BTC 0.112%, ETH 0.076%. (d) on-the-hour 15-minute market against the ladder: fee-clearing in 6 of 1,628 event-minutes, none reaching 1c, largest 0.7c; n is below the registered 5,000 because the 15-minute candles exist only for hours inside the PS-004 pull, so (d) is under-powered and reported as such, not as a pass or a clean fail. The final minute of each hour had no quote candle and is unmeasured. No structure meets the pass bar in the whole sample or in either half; the quotes carry no size, so even the (c) rate is an upper bound. Kalshi's hourly BTC and ETH books are coherent to within the fee at the one-minute scale readable without a key. Output: reports/PS-003_output.txt."
+    }
    ]
   },
   {

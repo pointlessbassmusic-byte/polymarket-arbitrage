@@ -1,0 +1,25 @@
+ALL {'coin_hours': 294, 'skipped_hours': 6}
+  (a) ladder monotonic: event-minutes 16347, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (b) buckets all-NO: event-minutes 16436, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (c) bucket vs thresholds: event-minutes 15930, fee-clearing 104 (0.653%), >=1c 15 (0.094%), median size 1.3c max 2.9c, runs 12 median life 1 min share of runs >=2 min 0.25; final minute: 0/0 >=1c
+  (d) 15m vs ladder: event-minutes 1628, fee-clearing 6 (0.369%), >=1c 0 (0.000%), median size 0.0c max 0.7c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+HALF even draw index {'coin_hours': 146, 'skipped_hours': 6}
+  (a) ladder monotonic: event-minutes 8127, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (b) buckets all-NO: event-minutes 8190, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (c) bucket vs thresholds: event-minutes 7951, fee-clearing 54 (0.679%), >=1c 5 (0.063%), median size 1.1c max 1.9c, runs 4 median life 1 min share of runs >=2 min 0.25; final minute: 0/0 >=1c
+  (d) 15m vs ladder: event-minutes 798, fee-clearing 3 (0.376%), >=1c 0 (0.000%), median size 0.0c max 0.2c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+HALF odd draw index {'coin_hours': 148, 'skipped_hours': 6}
+  (a) ladder monotonic: event-minutes 8220, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (b) buckets all-NO: event-minutes 8246, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (c) bucket vs thresholds: event-minutes 7979, fee-clearing 50 (0.627%), >=1c 10 (0.125%), median size 1.4c max 2.9c, runs 8 median life 1 min share of runs >=2 min 0.25; final minute: 0/0 >=1c
+  (d) 15m vs ladder: event-minutes 830, fee-clearing 3 (0.361%), >=1c 0 (0.000%), median size 0.0c max 0.7c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+BTC {'coin_hours': 147, 'skipped_hours': 6}
+  (a) ladder monotonic: event-minutes 8400, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (b) buckets all-NO: event-minutes 8273, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (c) bucket vs thresholds: event-minutes 8067, fee-clearing 71 (0.880%), >=1c 9 (0.112%), median size 1.3c max 2.9c, runs 6 median life 2 min share of runs >=2 min 0.50; final minute: 0/0 >=1c
+  (d) 15m vs ladder: event-minutes 822, fee-clearing 6 (0.730%), >=1c 0 (0.000%), median size 0.0c max 0.7c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+ETH {'coin_hours': 147, 'skipped_hours': 6}
+  (a) ladder monotonic: event-minutes 7947, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (b) buckets all-NO: event-minutes 8163, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (c) bucket vs thresholds: event-minutes 7863, fee-clearing 33 (0.420%), >=1c 6 (0.076%), median size 1.5c max 1.9c, runs 6 median life 1 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
+  (d) 15m vs ladder: event-minutes 806, fee-clearing 0 (0.000%), >=1c 0 (0.000%), median size 0.0c max 0.0c, runs 0 median life 0 min share of runs >=2 min 0.00; final minute: 0/0 >=1c
