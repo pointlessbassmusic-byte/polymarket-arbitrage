@@ -370,5 +370,21 @@
   "pass_bar": "OOS net>0 Holm p<0.05 (10 trials); in-sample net>0; OOS excess over control >0, t>=2; second universe >0; DSR(N=56)>=0.95",
   "cost": "30 bp round trip",
   "family": "program-10 (10 trials, Holm one-sided 0.05); cumulative daytrader N=56"
+ },
+ {
+  "id": "DT-13",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-11.md",
+  "status": "nothing passed in sample; out-of-sample step not reached",
+  "claim": "Open scan of 414 long, short and long-short candidates on daily sorts across liquid US stocks: any that passes in sample (net>0, t>=3) is confirmed out of sample.",
+  "family": "exploratory scan; cumulative daytrader N=1,048"
+ },
+ {
+  "id": "DT-14",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-12.md",
+  "status": "nothing passed in sample; out-of-sample step not reached",
+  "claim": "Open scan of 578 long and short clock windows on SPY/QQQ/IWM including extended hours: any that passes in sample is confirmed out of sample.",
+  "family": "exploratory scan; cumulative daytrader N=1,048"
  }
 ]
