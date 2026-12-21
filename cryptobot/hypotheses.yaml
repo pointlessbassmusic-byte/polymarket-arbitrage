@@ -1035,3 +1035,31 @@
   rerun: "python -m cryptobot.asset_tuning_study fetch --scratch <dir> && python -m cryptobot.asset_tuning_study run --scratch <dir>"
   preregistered: true
   trials_run: 32
+
+- id: bounce-short-kalshi-alts
+  title: "The live bounce-short rule, unchanged, on the other crypto perps Kalshi lists"
+  source: "operator direction 2026-12-21 (more strategies, more trades); perp-bounce-short and bounce-short-us3 (the live rule, about 27 trades a year on DOGE and kSHIB); Kalshi's /margin/markets on 2026-12-21 lists SOL, XRP, LINK, LTC, BCH, SUI, NEAR, ZEC, ADA, AAVE, BNB, HYPE, UNI and WLD perps besides BTC, ETH, DOGE and kSHIB"
+  claim: "Shorting a one-day bounce inside a three-day decline (1-day move in the coin's own top tercile, 3-day move in its bottom tercile; -20% target, +10% stop, 14 days; 18 bp a round trip) nets > 0 a trade on the Kalshi-listed alts SOL, XRP, LINK, LTC, BCH, SUI, NEAR, ZEC, ADA, AAVE, BNB, HYPE, UNI and WLD, so the live rule can run on more coins."
+  test: "cryptobot.bounce_alts_study (written before any of its candles were fetched): Hyperliquid public daily candles from 2022-01-01 for the 14 coins, the exact logic of cryptobot.shadow_replay.replay (expanding per-coin terciles after 60 days, entry at the signal close, conservative barriers on daily highs and lows with the stop first, one position per coin, 18 bp). Pooled over the 14 coins: mean net a trade, t clustered by entry week, halves by date, by year, and the same for an unconditional short entered on every non-overlapping 14th day (the benchmark the live rule had to beat). BTC and ETH are reported beside it, not pooled. Trials: 1 (the pooled rule); per-coin lines are descriptive."
+  success: "Written before any candle was fetched: CANDIDATE for the paper runner (cryptobot.strategy_runner, then micro-live by its gate) if the pooled net is >= +1% a trade at week-clustered t >= 2.0 over >= 150 trades, both halves positive, and above the unconditional short's mean; KILLED if the pooled net is negative; otherwise inconclusive. The coins were not part of the 4,512-rule search that found the rule (that used 18 memecoins), so this is an out-of-universe test of one rule."
+  data: "scratch bounce_alts/<COIN>.json (Hyperliquid daily candles)"
+  result: "PRE-REGISTERED 2026-12-21; not yet run"
+  verdict: inconclusive
+  regime: "not yet run"
+  rerun: "python -m cryptobot.bounce_alts_study --scratch <dir> --fetch"
+  preregistered: true
+  trials_run: 0
+
+- id: late-day-momentum-etf
+  title: "Market intraday momentum: the first half hour's direction traded in the last half hour, SPY and QQQ"
+  source: "Gao, Han, Li & Zhou 2018 (Market intraday momentum, JFE); Baltussen, Da, Lammers & Martens 2021 (Hedging demand and market intraday momentum, JFE); daytrade-stocks (the 13:00-15:55 window positive on 10 of 12 ETF cells, post hoc); operator direction 2026-12-21. Kalshi lists SPY and QQQ perps (0.02 share a contract), so a pass would not need a stock broker"
+  claim: "On SPY and QQQ, the sign of the return from the prior close to 10:00 ET predicts the return from 15:30 to 16:00 ET, and trading it (long if positive, short if negative, flat at the close) nets > 0 after 2 bp a round trip."
+  test: "cryptobot.late_day_study (written before its bars were pulled; runs on the server, which holds the Alpaca key): Alpaca IEX 5-minute bars 2020-08-01 to 2026-12-18, regular hours. Per session and ETF: r_open = close of the 09:55 bar / prior session's 15:55 bar close - 1; r_last = 15:55 bar close / 15:25 bar close - 1; trade sign(r_open) x r_last - 2 bp. Half days (no 15:55 bar) are skipped. Reported per ETF and pooled: mean net in bp, t, hit rate, by year, halves; and the regression slope of r_last on r_open. Variant registered beside it: only on days when |r_open| is above its trailing 60-session median (the papers find the effect on volatile days). Trials: 2 ETFs x 2 variants = 4."
+  success: "Written before any bar was pulled: CANDIDATE for the paper runner on an ETF variant if net >= +1.5 bp a trade at t >= 2.5 over >= 500 trades with both halves positive and at least 5 of the 7 calendar years positive; KILLED for an ETF if both variants are net negative; otherwise inconclusive. IEX is a thin slice of the tape, so a candidate is re-read on the paper runner's own quotes before any money."
+  data: "state/late_day/<SYM>_5m.pkl (Alpaca IEX 5-minute bars)"
+  result: "PRE-REGISTERED 2026-12-21; not yet run (needs the server's Alpaca key: ./desk.sh lateday)"
+  verdict: inconclusive
+  regime: "not yet run"
+  rerun: "python -m cryptobot.late_day_study --cache state/late_day --fetch"
+  preregistered: true
+  trials_run: 0
