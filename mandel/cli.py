@@ -274,6 +274,13 @@ def cmd_children(_args) -> int:
     return 0
 
 
+def cmd_conversions(args) -> int:
+    from mandel.live import conversions as cv
+    c = cv.load()
+    print(json.dumps(c, indent=1) if args.json else cv.render(c))
+    return 0
+
+
 def cmd_names(args) -> int:
     for name, why in ChildRegistry().suggest_names(args.n):
         print(f"{name:12} {why}")
@@ -593,6 +600,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("forecast-resolve", cmd_forecast_resolve, "Resolve a question to 0 or 1 (final; the question must have forecasts).")
     p.add_argument("question_id"); p.add_argument("outcome", type=int, choices=[0, 1]); p.add_argument("--note")
 
+    p = add("conversions", cmd_conversions, "Supported results that reached a forward, paper or live arm, and the backlog.")
+    p.add_argument("--json", action="store_true")
     add("children", cmd_children, "List the registered child sessions.")
     p = add("names", cmd_names, "Suggest names for new children."); p.add_argument("n", nargs="?", type=int, default=5)
     p = add("child-register", cmd_child_register, "Register a child session (names are case-insensitive).")
