@@ -25,6 +25,7 @@ ROLES = {
     "Guide": "Predictive web and link weights",
     "daytrader": "Intraday stocks and crypto, new-strategy search",
     "sportsdaytrader": "Same-day sports on Polymarket, new-strategy search",
+    "predictionspecialist": "15 minute to 1 hour markets on Kalshi and Polymarket",
     "Kelly": "Sports plumbing, Polymarket US pilot",
     "Brier": "Sports engine, daily records",
     "Shannon": "Fed and G10 recorders",

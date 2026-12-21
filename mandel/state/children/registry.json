@@ -323,5 +323,18 @@
     "metrics": {},
     "report_count": 0,
     "guidance_count": 0
+  },
+  "predictionspecialist": {
+    "name": "predictionspecialist",
+    "session_id": "session_01CisMpqhGZkqNY36ReHj5ts",
+    "domain": "Prediction-market contracts settling in 15 minutes to 1 hour on Kalshi and Polymarket (Polymarket US for any live order): crypto, index and FX short windows",
+    "description": "Created 2026-12-21 at the user's request. Session title '15 min - 1 hour prediction specialist'. Branch claude/prediction-specialist, work in experimental/predictionspecialist/. First program: T-947 and T-950, intra-venue coherence, late-window near-certainty. Research and records only.",
+    "status": "active",
+    "registered_at": "2026-12-21T07:09:45.189721+00:00",
+    "last_contact": null,
+    "tags": [],
+    "metrics": {},
+    "report_count": 0,
+    "guidance_count": 0
   }
 }
