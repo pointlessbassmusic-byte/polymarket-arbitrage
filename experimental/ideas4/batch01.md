@@ -38,3 +38,10 @@ Conventions: PROGRAM.md rule 6. Stats: Welch t for event days against other days
     the 09:30 open; drift = 09:30 open to 16:00. Statistic: sign(reaction) x drift, in bp.
     A: TLT on CPI days, 2016-2026, mean > 0, t >= 2. B: TLT on Employment Situation days, t >= 1.
     C: SPY on CPI days (its own reaction sign), t >= 1. Reported: net of 2 bp; the same on all non-release days.
+
+## Note added before scoring (the registration above is unchanged; bars still downloading, nothing scored)
+A wider text search of THEORIES.md found Mandel's gold-session sweep of today: T-935 (GLD close to the LBMA PM price,
+through NAV: +1.65 bp a night, t 0.87, not supported, against +4.79 bp close-to-open on the same nights), T-938 (LBMA AM
+auction hour on gold futures, forward) and a matching SLV NAV theory. 1.2 is therefore a variation in that family: it
+uses GLD's own pre-market and after-hours prints instead of NAV or futures. T-935's gap between the open and the PM
+price raises the question of whether the 09:30 print itself is rich; that is registered as 2.3 in batch 2.
