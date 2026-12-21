@@ -51,3 +51,9 @@ Mandel's T-861 (forward only, from 2026-12-17) claims the opposite of 1.1 for th
 is earned mainly BEFORE the statement. 1.1 is the historical counterpart on 2016-2026 bars and its reported line (prior
 16:00 to 14:00) is the number T-861 predicts to be the larger one. Whatever 1.1 shows is sent to Mandel; it is history
 on the same days as the parent result and decides nothing for T-861, which reads forward.
+
+## Third note before scoring: a loader fix (registration unchanged)
+A data check on SPY alone (session counts and bar times, no test statistic) showed that half days were not being
+dropped: after-hours prints give them a 15:30 bar. The loader now drops NYSE 13:00 closes by rule (the day after
+Thanksgiving; 24 December and 3 July when a weekday before a weekday holiday): 22 sessions in 2016-2026, each confirmed
+by a thin afternoon in SPY's volume. This applies to every batch of the program, as rule 6 always said.

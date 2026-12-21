@@ -22,9 +22,20 @@ def bars(sym):
     return _cache[sym]
 
 
+def early_close(d):
+    """NYSE 13:00 closes by rule: the day after Thanksgiving; 24 December and 3 July when the session is a weekday
+    and the next day is a weekday holiday. (After-hours prints give half days a 15:30 bar, so the bar test alone
+    does not drop them.)"""
+    if d.month == 11 and d.weekday() == 4 and 23 <= d.day <= 29:
+        return True
+    if (d.month, d.day) == (12, 24) and d.weekday() <= 3:
+        return True
+    return (d.month, d.day) == (7, 3) and d.weekday() <= 3
+
+
 def full(sym):
-    """sorted full sessions (a 09:30 and a 15:30 bar)."""
-    return sorted(d for d, b in bars(sym).items() if "09:30" in b and "15:30" in b)
+    """sorted full sessions (a 09:30 and a 15:30 bar, not an early close)."""
+    return sorted(d for d, b in bars(sym).items() if "09:30" in b and "15:30" in b and not early_close(d))
 
 
 def at(sym, d, T):
