@@ -215,4 +215,4 @@ anyone on the desk yet).
 | WTIH | Hourly | Financials | WTI oil over/under | quadratic x1 | ICE |
 | KXTPSMYANMAR | Hourly | Politics | Myanmar | quadratic x1 | ABC, Fox News, MSNBC, The Wall Street Journal |
 
-Polymarket US market objects also carry `assetPriceTerms.priceToBeat` (the window's strike) and `settlementPrice`, and name one-second chart buckets of the index for the live window: a possible keyless per-second history of the settlement index, not yet read.
+Polymarket US market objects also carry `assetPriceTerms.priceToBeat` (the window's strike) and `settlementPrice`, and name one-second chart buckets of the index. The index history itself is keyless at `/v1/asset-prices/history` (assets `crypto:btc`, `commodity:gold`, `equity:usa500` and so on; buckets from 1 second to 1 day; 3,600 candles a call; read back one week on 2026-12-21; 1 to 3 seconds behind real time). Book-derived price history is at `/v1/price-history` (not read; held out).

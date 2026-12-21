@@ -80,3 +80,21 @@ needs a registration before its data is read. Ordered by what I would run first.
     Polymarket US.
 15. **Candle quotes carry no size.** Minute-end bid and ask closes are the only keyless Kalshi quote history.
     Any pass on them is an upper bound. The forward recorder in 14 should store top-of-book size from the first day.
+
+## Added 2026-12-21 (later the same day)
+
+16. **Item 14 was wrong: a keyless per-second history of the settlement index exists.** Polymarket US serves
+    `/v1/asset-prices/history` (documented at docs.polymarket.us, no authentication): one-second candles of the
+    reference index (CF Benchmarks RTI for crypto; Chainlink streams for gold, silver, WTI, natural gas and the
+    equity indices), up to 3,600 candles a call, readable at least a week back, 1 to 3 seconds behind real time.
+    Kalshi's 15-minute crypto contracts settle on the same index, so this is also the missing reference for
+    Kalshi's final minute. PS-007 uses it. It also makes brief item 4 (does a thin book lag the underlying) and
+    item 5 (scheduled releases on gold, oil and index windows) measurable without a proxy.
+17. **Polymarket US stores book-derived price history** (`/v1/price-history`, custom ranges up to 24 hours,
+    stored observations that may be more frequent than a minute). Not read yet: it is a possible backfill for
+    PS-006 and PS-007 and is held out so those stay forward tests. Any use needs its own registration.
+18. **Polymarket US pays resting orders** (liquidity incentive: a per-second score for size near the best
+    price, pool per time period, schedule at polymarket.us/rewards). T-933 measured Kalshi makers at about zero
+    before fees; a venue that pays the maker changes that sum. Whether short crypto windows are in the schedule,
+    and what the pool is worth per contract quoted, is unread.
+
