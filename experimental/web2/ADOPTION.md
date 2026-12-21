@@ -262,3 +262,10 @@ on the announcement (2021-2026, t 6.5; only +28 bp in 2016-2020) but the tradeab
 significant (+73 bp, t 1.12): no rule without foreknowledge. Removed stocks do not rebound; deleted-minus-added over a
 year is nil. Weekly SPY puts at real bids +14.8 bp a week (t 1.68), consistent with the put spread but under the bar.
 Slope momentum fails on its fresh era (1977-89).
+
+## Program 3 close (experimental/ideas3/SUMMARY.md)
+30 tests under a three-part bar (main sample, held-out era or placebo, held-out asset or variant): none passed; nothing
+for adoption. On forward record from it: the SPY bull put spread at real quotes (PUTSPREAD.md; +3.5% of max loss a month
+at archived bid/ask, t 1.92). Batch 6: 52-week-high momentum, low volatility, the MAX effect (stock level), the iron
+condor and put-write vs buy-write all fail; the last one failed through a design flaw (collateral interest omitted), so
+it says nothing against T-170.

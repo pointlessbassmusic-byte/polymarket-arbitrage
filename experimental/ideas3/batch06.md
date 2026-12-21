@@ -28,3 +28,13 @@ Three-part bar (PROGRAM.md). No result is printed before all five are recorded.
     spot at its bid, cash-secured, return on strike; buy-write = buy SPY at the close, sell the call nearest spot at its
     bid, return on cost, both to expiry. Put-write minus buy-write per month. A: first-of-month entries, mean > 0,
     t >= 2. B: mid-month entries, t >= 1. C: strikes 2% out of the money on each side, t >= 1.
+
+## After scoring (the registration above is unchanged)
+All five fail. 6.1 52-week-high momentum +0.60% a month (t +0.66); 6.2 low minus high volatility, beta-removed, nil
+(t -0.02); 6.3 MAX effect the wrong way (-1.2% a month, t -1.15); 6.4 iron condor at real quotes about zero (-0.3% of
+max loss, t -0.12): the call side gives back what the put side earns (4.2: +3.5%).
+6.5 put-write minus buy-write: -8.7 bp a month (t -3.07; mid-month -12.0, t -4.53), the opposite of T-170. This is a
+flaw in my registered design, not evidence against T-170: the put-write leg was not credited the Treasury-bill interest
+on its cash collateral (the Cboe PUT index is), worth roughly 20 bp a month over 2019-2026, more than the gap. By
+put-call parity the two should differ by about that interest. Recorded as a fail of the test as registered; no reversal
+is claimed and none is queued.

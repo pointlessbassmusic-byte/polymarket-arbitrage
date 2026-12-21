@@ -324,10 +324,75 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "6.1",
+   "idea": "52-week-high momentum on the index-change stock set (long near high, short far)",
+   "stat": "A +0.598 t +0.66 n 71 | B +0.278 t +0.21 n 48 | C +0.889 t +1.28 n 119",
+   "p": 0.25575476455385254,
+   "p_B": 0.41639366841524234,
+   "p_C": 0.10024660375972327,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.2",
+   "idea": "low minus high volatility, beta-removed, on the index-change stock set",
+   "stat": "A -0.019 t -0.02 n 71 | B -0.215 t -0.22 n 48 | C -1.159 t -1.34 n 119",
+   "p": 0.5070426719975318,
+   "p_B": 0.5863344590477895,
+   "p_C": 0.910301763101225,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.3",
+   "idea": "MAX (lottery) effect: low minus high prior-month maximum daily return",
+   "stat": "A -1.197 t -1.15 n 71 | B -0.993 t -0.99 n 48 | C -0.324 t -0.49 n 119",
+   "p": 0.8742679942472631,
+   "p_B": 0.8397813241369612,
+   "p_C": 0.6896905906442313,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.4",
+   "idea": "SPY iron condor at real quotes (5%/10% wings, ~30 DTE): return on max loss",
+   "stat": "A -0.003 t -0.12 n 92 | B -0.007 t -0.22 n 91 | C -0.017 t -0.45 n 92",
+   "p": 0.5463724689242287,
+   "p_B": 0.5877785101783051,
+   "p_C": 0.6736481819246103,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "6.5",
+   "idea": "put-write minus buy-write at real quotes (SPY, ~30 DTE)",
+   "stat": "A -8.747 t -3.07 n 92 | B -12.008 t -4.53 n 91 | C -26.656 t -1.54 n 92",
+   "p": 0.9989306322243079,
+   "p_B": 0.999997112146045,
+   "p_C": 0.9387207719421038,
+   "own_pass": false,
+   "batch": 6,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 25,
+ "n_tests": 30,
  "bh_cutoff_rank": 1,
- "joint_n": 124,
- "joint_cutoff_rank": 23
+ "joint_n": 129,
+ "joint_cutoff_rank": 22
 }
