@@ -57,3 +57,19 @@ A data check on SPY alone (session counts and bar times, no test statistic) show
 dropped: after-hours prints give them a 15:30 bar. The loader now drops NYSE 13:00 closes by rule (the day after
 Thanksgiving; 24 December and 3 July when a weekday before a weekday holiday): 22 sessions in 2016-2026, each confirmed
 by a thin afternoon in SPY's volume. This applies to every batch of the program, as rule 6 always said.
+
+## After scoring (the registration above is unchanged)
+All five fail the three-part bar.
+- 1.1 The FOMC-day XLY-XLP gain is not earned after the statement: 14:00-16:00 +5.4 bp over other days (t +0.71); after
+  14:30 nil. Reported line: prior close to 14:00 +20.7 bp (t +2.26, 86 meetings). The T-858 basket after the statement
+  +8.9 bp (t +1.74). History therefore agrees with Mandel's T-861 (mostly before the statement). Same days as the
+  parent result; not new evidence that the effect exists.
+- 1.2 GLD's dark segment +1.98 bp a night (t +2.01) and SLV's +2.59 (t +1.22) meet A and B, but C fails: the dark
+  segment is not larger than the rest. Reported, and unexpected: the after-hours segment (16:00 price to the last print
+  by 20:00) is +3.61 bp for GLD (t +7.96) and +7.04 bp for SLV (t +8.53); pre-market is nil. A t of 8 on a liquid fund
+  is treated as a leak until explained (last-print bounce, late-reported prints, bar construction). It is not a
+  registered result. A quote-based test is registered in batch 5.
+- 1.3 Half-hour momentum on 2016-2023: -0.6 bp (t -0.80). T-427's failure holds on the earlier sample.
+- 1.4 Month-end last hour: +4.9 bp (t +1.09); EFA-IEF +6.7 (t +2.76); but the placebo day (second-to-last session)
+  shows the same (+7.8 bp, t +2.11), so whatever this is, it is not a month-end effect.
+- 1.5 No drift after the first reaction to CPI or payrolls (t +0.67, +0.25; SPY -0.56).

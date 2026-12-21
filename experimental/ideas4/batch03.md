@@ -28,3 +28,14 @@ Data: batch 1's bars, no new fetch. Conventions: PROGRAM.md rule 6. Night segmen
     month and the first three of the next. A: SPY night return (prior 16:00 price to 09:30 open) into those sessions
     minus all other nights, 2016-2026, > 0, t >= 2. B: QQQ, t >= 1. C: SPY's night excess minus its day excess
     (09:30 open to 16:00, same sessions, each less its other-day mean), paired, t >= 1.
+
+## After scoring (the registration above is unchanged)
+- 3.1 FAIL, and informative: the bond month-end gain is not in the last hour (IEF +0.8 bp, t +0.76; C -2.31). It is
+  earned from the prior close to 15:00 (+7.5 bp over other days, t +2.55). Entering at 15:00 on the day would miss it.
+- 3.2 PASS and the program's one BH survivor so far: QQQ's dark segment (last after-hours print to first pre-market
+  print) +3.65 bp a night (t +3.46), IWM +3.04 (t +2.68), SPY +1.89 (t +2.13); dark minus the rest t +1.31. A
+  description of where T-549's overnight return sits, not a new trade: nobody can trade while it is earned.
+- 3.3 A release's bond reaction does not carry into sector pairs (t -0.67).
+- 3.4 No reversal after the 15:00 futures settlement (slope +0.05, t +0.70).
+- 3.5 FAIL, the other way: the turn-of-month gain is earned in the day session (SPY +6.1 bp over other days, t +1.49;
+  QQQ +8.4), not overnight (night -3.4 bp, t -1.04; night minus day t -2.05).
