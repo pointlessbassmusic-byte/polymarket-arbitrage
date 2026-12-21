@@ -1,0 +1,3 @@
+# raw pulls stay out of the public repository (DoltHub rows are CC BY-SA and could be shared; Alpaca rows may not be)
+data/
+__pycache__/
