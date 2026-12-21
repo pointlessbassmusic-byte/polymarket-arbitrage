@@ -2051,3 +2051,4 @@ mandel/archive/data/stocktwits-anchors.jsonl.gz
 
 # intraday ML data store (vendor data, local only)
 mandel/ml_data/
+mandel/archive/data/kalshi-rain-daily-decision.jsonl.gz
