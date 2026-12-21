@@ -229,3 +229,8 @@ simple returns (log gaps add a variance term). Program 2's GLD/SLV/IBIT/sector o
 (open / previous close, dividend-adjusted, minus 1) but had no volatility-matched placebo; silver's larger gap than
 gold's (10.1) may partly be volatility. Mandel counts the overnight family at 31 tests with BH q 0.10 across it. The
 frozen GLD + SLV forward record continues unchanged.
+
+Ideas program 3 (forced flows, new data), batch 1: all five rejected: Treasury bill supply, TGA builds, ETF short-volume
+ratio, the bitcoin ETF fixing hour, tax-payment days. Several point the other way (TGA builds, tax days, ETF short volume
+all followed by slightly higher prices). New keyless data in experimental/ideas3/data: Treasury FiscalData bills since
+1979 and the daily cash balance since 2005, FINRA ETF short volume 2022-2026, Coinbase hourly BTC/ETH.

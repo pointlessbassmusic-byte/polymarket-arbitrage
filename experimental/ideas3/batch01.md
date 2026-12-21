@@ -31,3 +31,16 @@ General Account (TGA)" (2021-10 to 2022-04-15), then "Treasury General Account (
 all in $ millions. (3) FINRA files are requested for trading days only: a missing holiday file answers 403, which the
 first run stopped on as if it were a refusal. (4) Coinbase candle times are bar starts; the 15:00-16:00 ET bar is the
 one starting at 15:00 ET; an hour's return is close / open - 1.
+
+## After scoring (the registration above is unchanged)
+All five fail; none passes part A. Four of the five point the other way from the registered claim:
+- 1.1 bill supply: no link (A t +0.70; B +0.12; C +0.76).
+- 1.2 TGA builds: next-week SPY slightly higher, not lower (A t +0.81; B 2006-2014 t +2.07 the wrong way).
+- 1.3 ETF short-volume ratio: higher short volume is followed by higher, not lower, 5-session returns (A t +1.48; the
+  bond and metal funds t +2.15). Consistent with market makers' short sales filling buy orders (ETF short volume is
+  mostly liquidity provision, not bearish bets). Wrong direction, so not a pass; noted for a fresh test only.
+- 1.4 BTC 15:00-16:00 ET hour: -2.7 bp against other hours in the ETF era (t -1.57), similar before the ETFs (-4.3 bp):
+  no ETF fixing effect.
+- 1.5 tax days: the mechanism is real (TGA rises by $30.8bn more than other days, t 8.3), but SPY rises on those days
+  (+11.0 bp, t +1.50; QQQ +16.7, t +1.40), the opposite of a reserve-drain effect.
+The first dry run printed 1.1, 1.2, 1.4 and 1.5 before 1.3's data arrived; the recorded rows are those same numbers.

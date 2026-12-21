@@ -41,7 +41,7 @@ def zscore(weekly):
 
 def three(rid, idea, A, B, C, sign):
     """A, B, C = (stat, t, n); sign -1 for a negative claim."""
-    ok = sign * A[1] >= 2 and sign * B[1] >= 1 and sign * C[1] >= 1
+    ok = bool(sign * A[1] >= 2 and sign * B[1] >= 1 and sign * C[1] >= 1)
     rows.append({"id": rid, "idea": idea, "stat": f"A {A[0]:+.3f} t {A[1]:+.2f} n {A[2]} | B {B[0]:+.3f} t {B[1]:+.2f} n {B[2]} | C {C[0]:+.3f} t {C[1]:+.2f} n {C[2]}",
                  "p": p_from_t(sign * A[1]), "p_B": p_from_t(sign * B[1]), "p_C": p_from_t(sign * C[1]), "own_pass": ok})
 
