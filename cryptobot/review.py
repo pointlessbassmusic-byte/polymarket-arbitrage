@@ -48,6 +48,7 @@ FORWARD = (
     ("daytrade-bear-cross-bounce", "UP 15-minute binary after the evening down-cross", None, "300 logged forward entries (about 2027-06 after the hole)"),
     ("meme-judge-forward", "memecoin launch judge (paper, new solana/base pools)", None, "200 BUYs with a 4h outcome and 45 recorded days (about 2027-01-13 at the earliest)"),
     ("macro pilot (2s10s -> XLF)", "macro paper pilot", None, "20 closed trades"),
+    ("late-day-momentum-etf", "late-day momentum on SPY and QQQ", None, "the server's Alpaca bars: ./desk.sh lateday"),
 )
 
 
@@ -196,6 +197,11 @@ def render(state: Path, bench: dict, today: Optional[dt.date] = None) -> str:
             o.append(f"  {what}: read {when} ({'due' if left <= 0 else f'{left} days'}), needs {need}  [{rid}]")
         else:
             o.append(f"  {what}: read after {need}  [{rid}]")
+    try:
+        from .strategy_runner import report as runner_report
+        o.append(runner_report(state))
+    except Exception:                 # the review never fails on a research line
+        pass
     return "\n".join(o)
 
 

@@ -114,7 +114,7 @@ async def test_positions_and_balance(monkeypatch):
         ("GET", "/margin/positions"): {"positions": [
             {"market_ticker": "KXDOGEPERP", "position": "-35.00", "entry_price": "8.39"},
             {"market_ticker": "KXKSHIBPERP", "position": "10.00"},
-            {"market_ticker": "KXSOLPERP", "position": "-1.00"}]},   # not in the contract table: ignored
+            {"market_ticker": "KXZECPERP", "position": "-1.00"}]},   # not in the contract table: ignored
         ("GET", "/margin/balance"): {"settled_funds": "900.0000", "subaccount_balances": [
             {"subaccount": 0, "account_equity": "950.00", "available_balance": "600.00",
              "maintenance_margin": "120.00", "initial_margin": "300.00", "position_value": "-294.00"}]},
@@ -258,3 +258,35 @@ async def test_mids_refuse_a_one_sided_or_wide_book_and_hold_back_jumps():
         got = await md.all_mids()
         assert ("DOGE" in got) == (i == KP.CONFIRM - 1)  # a doubling is used only on the third reading
     assert got["DOGE"] == pytest.approx(16.005 / 100)
+
+
+@pytest.mark.asyncio
+async def test_long_orders_mirror_the_short_ones(monkeypatch):
+    """open_long buys (IOC bid above the mid); close_long sells reduce-only below it."""
+    assert CONTRACTS["SOL"].units_per_contract == 0.1 and CONTRACTS["XRP"].units_per_contract == 1.0
+    seen = []
+
+    def create(body):
+        seen.append(body)
+        return {"order_id": f"o{len(seen)}", "fill_count": body["count"], "remaining_count": "0.00",
+                "average_fill_price": "9.0100" if body["side"] == "bid" else "8.9900", "average_fee_paid": "0.0036"}
+    http = FakeHttp({("POST", "/margin/orders"): create})
+    monkeypatch.setattr("cryptobot.execution.kalshi_perps.sign", lambda pem, msg: "sig")
+    ex = armed(monkeypatch, http, max_trade_usd=300)
+    fill = await ex.open_long("BTC", 40.0, 90_000.0)          # $9 a contract: 4 contracts
+    assert seen[0]["side"] == "bid" and seen[0]["reduce_only"] is False and seen[0]["count"] == "4"
+    assert seen[0]["ticker"] == "KXBTCPERP" and seen[0]["price"] == "9.0450"   # 9.00 x (1 + 0.5%)
+    assert fill.side == "long" and fill.qty == pytest.approx(0.0004) and fill.price == pytest.approx(90_100.0)
+    out = await ex.close_long("BTC", fill.qty, 90_000.0)
+    assert seen[1]["side"] == "ask" and seen[1]["reduce_only"] is True and seen[1]["count"] == "4"
+    assert seen[1]["price"] == "8.9550" and out.price == pytest.approx(89_900.0)
+    with pytest.raises(SizeTooSmall):
+        await ex.open_long("BTC", 5.0, 90_000.0)
+
+
+def test_long_orders_are_dry_run_when_not_armed(monkeypatch):
+    import asyncio
+    monkeypatch.delenv("CRYPTOBOT_ARM_LIVE", raising=False)
+    ex = KalshiPerpsExecutor(KalshiExecConfig(live=True), client=FakeHttp({}), key_id="kid", key_pem="pem")
+    fill = asyncio.run(ex.open_long("ETH", 40.0, 3000.0))
+    assert fill.dry_run and ex._c.calls == []

@@ -447,6 +447,10 @@ class PerpBot:
         except Exception as exc:
             logger.warning("reconcile: venue positions unavailable: %s", exc)
             return None
+        # The majors belong to cryptobot.strategy_runner, which keeps its
+        # own ledger; anything else on the account is still flagged.
+        from .execution.kalshi_perps import RUNNER_COINS
+        venue = {c: q for c, q in venue.items() if c in self.cfg.coins or c not in RUNNER_COINS}
         book = {p.symbol: -p.qty for p in self.books["real"].portfolio.positions.values()}
         tol = 1e-6
         report = {

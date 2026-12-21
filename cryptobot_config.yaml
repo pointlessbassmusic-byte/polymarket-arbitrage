@@ -246,6 +246,22 @@ allocation:
   carry: 0.0
   bounce_short: 1.0
 
+# Multi-strategy runner (cryptobot.strategy_runner). Every strategy has its
+# own stage (off | paper | micro | real), kept in state/strategies/stages.json
+# and changed with ./desk.sh strategy NAME STAGE. Real stages need the desk
+# armed and the written gate: 20 closed trades with a positive mean at the
+# stage before. Sizes are dollars per position.
+strategies:
+  enabled: true
+  max_trade_usd: 300
+  list:
+    majors-breakout:           # registry: asset-tuned-entries-exits (paper candidate)
+      paper_usd: 250
+      micro_usd: 40
+      real_usd: 250
+      micro_max_loss_usd: 60
+      real_max_loss_usd: 250
+
 # Brokers outside the crypto desk (python -m cryptobot.brokers). Nothing
 # here trades on its own: these are the accounts the equity and options
 # items in the investigation queue would use once a rule passes.

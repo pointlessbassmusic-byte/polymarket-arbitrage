@@ -115,3 +115,10 @@ def test_real_asks_for_REAL_and_does_nothing_otherwise(repo):
     run(repo, "keys", stdin="\n" * 12)
     r = run(repo, "real", stdin="yes\n")
     assert r.returncode == 0 and "nothing changed" in r.stdout
+
+
+def test_strategy_real_stage_asks_for_REAL(repo):
+    r = run(repo, "strategy", "majors-breakout", "micro", stdin="yes\n")
+    assert r.returncode == 1 and "nothing changed" in r.stdout
+    r = run(repo, "strategy", "majors-breakout", "sideways")
+    assert r.returncode == 1 and "usage" in r.stdout

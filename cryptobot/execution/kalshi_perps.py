@@ -66,8 +66,13 @@ CONTRACTS = {
     # BTC perp did ~$56M a day. Plumbing for the cross-asset follow-ups.
     "BTC": Contract("KXBTCPERP", 0.0001, "BTC"),
     "ETH": Contract("KXETHPERP", 0.001, "ETH"),
+    # Verified against GET /margin/markets on 2026-12-21 (0.1 SOL, 1 XRP a
+    # contract). Traded only by cryptobot.strategy_runner.
+    "SOL": Contract("KXSOLPERP", 0.1, "0.1 SOL"),
+    "XRP": Contract("KXXRPPERP", 1.0, "1 XRP"),
 }
 US_COINS = ("DOGE", "kSHIB")          # the bounce-short universe; add kPEPE in config when it opens
+RUNNER_COINS = ("BTC", "ETH", "SOL", "XRP")   # traded by cryptobot.strategy_runner, which keeps its own ledger
 TICK = 0.0001
 
 
@@ -199,6 +204,31 @@ class KalshiPerpsExecutor:
             logger.info("DRY-RUN kalshi close %s x%d", c.ticker, n)
             return Fill(coin, "close", n * c.units_per_contract, mid, dry_run=True)
         return await self._order(coin, "bid", n, limit, reduce_only=True, side_label="close", mid=mid)
+
+    async def open_long(self, coin: str, notional_usd: float, mid: float) -> Fill:
+        """Buy: the mirror of open_short (IOC bid above the mid)."""
+        c = self.contract(coin)
+        n = self.contracts_for(coin, notional_usd, mid)
+        if n <= 0:
+            raise SizeTooSmall(f"{coin}: one {c.display} contract is ${c.units_per_contract * mid:,.2f}, "
+                               f"slot is ${notional_usd:,.0f}")
+        px = c.units_per_contract * mid
+        limit = math.ceil(px * (1.0 + self.cfg.max_slippage) / TICK) * TICK
+        if not self._armed:
+            logger.info("DRY-RUN kalshi long %s x%d (%s) ~$%.0f", c.ticker, n, coin, n * px)
+            return Fill(coin, "long", n * c.units_per_contract, mid, dry_run=True)
+        return await self._order(coin, "bid", n, limit, reduce_only=False, side_label="long", mid=mid)
+
+    async def close_long(self, coin: str, qty: float, mid: float) -> Fill:
+        """Sell to flatten a long (reduce-only IOC ask below the mid)."""
+        c = self.contract(coin)
+        n = max(1, int(round(qty / c.units_per_contract)))
+        px = c.units_per_contract * mid
+        limit = math.floor(px * (1.0 - self.cfg.max_slippage) / TICK) * TICK
+        if not self._armed:
+            logger.info("DRY-RUN kalshi close-long %s x%d", c.ticker, n)
+            return Fill(coin, "close", n * c.units_per_contract, mid, dry_run=True)
+        return await self._order(coin, "ask", n, limit, reduce_only=True, side_label="close", mid=mid)
 
     async def _order(self, coin: str, side: str, n: int, limit: float, *, reduce_only: bool,
                      side_label: str, mid: float) -> Fill:

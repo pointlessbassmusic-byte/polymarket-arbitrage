@@ -2019,3 +2019,40 @@ Funding on the perps (about 7 bp per trade on BTC) is not in the costs.
 pilot on Kalshi's BTC, ETH, SOL and XRP perps: about 100-130 trades a
 year, so a few months of paper says more than a year of the
 bounce-short does.
+
+## Addendum, 2026-12-21 (39): a runner for more strategies, and the bounce-short on other coins
+
+**The runner.** `cryptobot.strategy_runner` gives each strategy its own
+stage, budget, ledger and off-switch, so a rule that passes its backtest
+reaches real money in steps and without touching the bounce-short:
+
+- paper: no orders, fills booked at the Kalshi mid plus 5 bp a side;
+- micro: real orders at $40 a position, back to paper by itself at a
+  $60 loss;
+- real: the full position ($250), back to paper at a $250 loss.
+
+Going to micro needs 20 closed paper trades with a positive mean, the
+desk armed and the registry entry not killed; going to real needs 20
+closed micro trades with a positive mean. The operator makes every stage
+change (`./desk.sh strategy NAME STAGE`); the runner only refuses or
+falls back. `./desk.sh strategies` and the weekly review show each
+strategy's record and whether its next stage is open.
+
+Its first strategy is the crypto-majors breakout from addendum 38, in
+paper from today. It uses the study's own feature code on Coinbase
+daily closes, so the paper record is comparable to the backtest.
+
+**The bounce-short on Kalshi's other coins: inconclusive.** The live
+rule, unchanged, on 14 alts Kalshi lists (SOL, XRP, LINK, LTC, BCH, SUI,
+NEAR, ZEC, ADA, AAVE, BNB, HYPE, UNI, WLD), registered before the
+candles were fetched: 729 trades, +0.53% a trade at t 0.7, the first
+half negative, 2023 and 2024 losing years. Always-short on the same
+coins made about zero, so the rule adds half a point, not the 3 points
+it shows on DOGE and SHIB. SOL alone looks like the memecoins (+3.4% on
+52 trades, t 1.9) but one coin of 14 is what chance gives. The live bot
+stays on DOGE and kSHIB.
+
+**Waiting on the server.** `late-day-momentum-etf` (the first half
+hour's direction traded in the last half hour, SPY and QQQ) needs the
+Alpaca bars: `./desk.sh lateday`. Kalshi lists SPY and QQQ perps, so a
+pass would trade there.

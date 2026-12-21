@@ -587,7 +587,7 @@ class _VenueExec(PerpExecutor):
 async def test_reconcile_flags_venue_and_book_differences(monkeypatch):
     cfg = PerpBotConfig(coins=("DOGE", "kSHIB"), state_dir=None)
     risk = PB.slot_risk({}, 10_000.0, 2)
-    ex = _VenueExec({"DOGE": -10_000.0, "kPEPE": -5_000.0})
+    ex = _VenueExec({"DOGE": -10_000.0, "kPEPE": -5_000.0, "BTC": 0.0004})   # BTC is the strategy runner's
     bot = PerpBot(cfg, risk, risk, ProtectionConfig(), PerpExecConfig(),
                   client=PB.ReplayClient({}), executor=ex)
     bot.mode = "real"

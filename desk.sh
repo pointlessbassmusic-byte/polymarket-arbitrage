@@ -35,6 +35,9 @@
 #   ./desk.sh real        bounce-short sends REAL orders (needs arm + a funded perps balance; kept across restarts)
 #   ./desk.sh paper       bounce-short back to paper (kept across restarts)
 #   ./desk.sh account     every fill and settlement on the Kalshi account, from any app or bot (read-only)
+#   ./desk.sh strategies  every runner strategy: stage, paper and real record, and whether the next stage is open
+#   ./desk.sh strategy NAME STAGE   move a strategy to off | paper | micro | real (real stages are refused until their gate is met)
+#   ./desk.sh lateday     the late-day momentum backtest on SPY and QQQ (late-day-momentum-etf): pulls six years of bars, about 10 minutes
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
 # Docker is not running (so they also work before the first deploy).
@@ -323,6 +326,18 @@ cmd_status() {
   fi
 }
 
+cmd_strategy() {
+  local name="$1" stage="$2" ans
+  case "$stage" in off|paper|micro|real) ;; *) echo "usage: ./desk.sh strategy NAME off|paper|micro|real   (./desk.sh strategies lists them)"; exit 1;; esac
+  if [ "$stage" = micro ] || [ "$stage" = real ]; then
+    echo "This sends REAL orders for $name on the Kalshi perps balance ($stage size)."
+    printf "Type REAL to continue: "
+    read -r ans
+    [ "$ans" = REAL ] || { echo "nothing changed"; exit 1; }
+  fi
+  dc run --rm desk python -m cryptobot.strategy_runner --state /data --stage "$name" "$stage"
+}
+
 cmd_update() {
   # The config carries local settings (armed, bankroll) that desk.sh wrote;
   # keep them across the pull.
@@ -417,6 +432,9 @@ case "${1:-}" in
   rotate) cmd_rotate ;;
   orbcheck) dc run --rm desk python -m cryptobot.orb_bot --state /data --check ;;
   stocks) dc run --rm desk python -m cryptobot.daytrade_stocks_study --cache /data/stocks --fetch ;;
+  lateday) dc run --rm desk python -m cryptobot.late_day_study --cache /data/late_day --fetch ;;
+  strategies) dc run --rm desk python -m cryptobot.strategy_runner --state /data --report ;;
+  strategy) cmd_strategy "${2:-}" "${3:-}" ;;
   meme) dc run --rm desk python -m cryptobot.meme_judge --state /data --report ;;
   fav) dc run --rm desk python -m cryptobot.favourite_bot --state /data --report ;;
   favcheck) dc run --rm desk python -m cryptobot.favourite_bot --state /data --check ;;
@@ -436,5 +454,5 @@ case "${1:-}" in
   polyus) cmd_polyus ;;
   polyhistory) dc run --rm desk python -m cryptobot.polymarket_us_history --out /data/polymarket_us_record.json ;;
   digest) dc run --rm desk python -m cryptobot.desk --digest --state-dir /data ;;
-  *) sed -n '2,37p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,40p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

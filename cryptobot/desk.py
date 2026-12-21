@@ -1070,6 +1070,12 @@ async def _main(args) -> int:
         tasks.append(dbot.run_forever())
         logger.info("day trading bot on (PAPER ONLY): %s x %s", ",".join(dbot.assets), ",".join(dbot.variants))
     if args.state_dir:
+        from .strategy_runner import build as build_runner
+        runner = build_runner(cfg, Path(args.state_dir))
+        if runner is not None:
+            tasks.append(runner.run_forever(alerter))
+            logger.info("strategy runner on: %s", ", ".join(f"{n} ({runner.stage(n)})" for n in runner.specs))
+    if args.state_dir:
         from .review import review_loop
         tasks.append(review_loop(Path(args.state_dir), alerter))
         logger.info("weekly review on: Mondays 13:10 UTC through the alerter, warning check daily")
