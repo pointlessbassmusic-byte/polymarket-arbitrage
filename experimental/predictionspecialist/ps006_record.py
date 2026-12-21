@@ -40,7 +40,7 @@ while time.time() < end:
     w = (m // 900) * 900 if m % 900 else m - 900  # the window this minute end belongs to
     with (OUT / "books.jsonl").open("a") as f:
         for c in COINS:
-            j = get(f"/v1/markets/cpc-{slug(c, w)}/book").get("marketData") or {}
+            j = get(f"/v1/markets/{'cpc' if c == 'btc' else 'cpc' + c}-{slug(c, w)}/book").get("marketData") or {}
             f.write(json.dumps(dict(coin=c, w=w, minute_end=m, t=round(time.time(), 2), bids=lv(j.get("bids")), offers=lv(j.get("offers")), ok=bool(j))) + "\n")
     if m % 900 == 0:
         pending.append((w, m + 240))
