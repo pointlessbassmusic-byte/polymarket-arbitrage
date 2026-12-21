@@ -45,3 +45,9 @@ through NAV: +1.65 bp a night, t 0.87, not supported, against +4.79 bp close-to-
 auction hour on gold futures, forward) and a matching SLV NAV theory. 1.2 is therefore a variation in that family: it
 uses GLD's own pre-market and after-hours prints instead of NAV or futures. T-935's gap between the open and the PM
 price raises the question of whether the 09:30 print itself is rich; that is registered as 2.3 in batch 2.
+
+## Second note before scoring (registration unchanged; still nothing scored)
+Mandel's T-861 (forward only, from 2026-12-17) claims the opposite of 1.1 for the T-858 basket: that the FOMC-day gain
+is earned mainly BEFORE the statement. 1.1 is the historical counterpart on 2016-2026 bars and its reported line (prior
+16:00 to 14:00) is the number T-861 predicts to be the larger one. Whatever 1.1 shows is sent to Mandel; it is history
+on the same days as the parent result and decides nothing for T-861, which reads forward.
