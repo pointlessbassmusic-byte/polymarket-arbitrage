@@ -15,7 +15,7 @@ iso = lambda t: t.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 def get(url):
     for k in range(6):
-        time.sleep(0.25)
+        time.sleep(1.05)   # about 45 calls a minute per stream: the limit is shared with other sessions
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research-reader"}), timeout=60) as r:
                 return json.loads(r.read())
