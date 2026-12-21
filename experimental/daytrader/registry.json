@@ -562,5 +562,17 @@
   "cost": "2 bp round trip (4 bp sectors)",
   "survivorship": "funds that exist today",
   "family": "6 candidates; cumulative daytrader N=1,132"
+ },
+ {
+  "id": "DT-22",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-20.md",
+  "status": "not_supported",
+  "claim": "SPY/QQQ/IWM: fading a 1- or 2-sigma opening gap at 09:30 and exiting at 10:00, 12:00 or 16:00 has a positive mean net return.",
+  "statistic": "in-sample gate NW t>=3, then OOS per-day mean net of 2 bp",
+  "pass_bar": "IS net>0, t>=3, n>=100; OOS Holm p<0.05, 2 of 3 ETFs, sectors and double cost positive",
+  "cost": "2 bp round trip",
+  "survivorship": "funds that exist today",
+  "family": "12 candidates; cumulative daytrader N=1,160"
  }
 ]

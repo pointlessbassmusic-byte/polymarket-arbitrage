@@ -1,0 +1,78 @@
+{
+ "in_sample": {
+  "buy gap down 1 sigma, exit 10:00": {
+   "n": 228,
+   "mean_bp": 5.25,
+   "t": 1.64,
+   "hit": 0.518
+  },
+  "buy gap down 1 sigma, exit 12:00": {
+   "n": 228,
+   "mean_bp": 2.11,
+   "t": 0.38,
+   "hit": 0.509
+  },
+  "buy gap down 1 sigma, exit 16:00": {
+   "n": 228,
+   "mean_bp": -1.49,
+   "t": -0.21,
+   "hit": 0.531
+  },
+  "buy gap down 2 sigma, exit 10:00": {
+   "n": 73,
+   "mean_bp": 18.9,
+   "t": 2.44,
+   "hit": 0.548
+  },
+  "buy gap down 2 sigma, exit 12:00": {
+   "n": 73,
+   "mean_bp": 20.33,
+   "t": 1.89,
+   "hit": 0.63
+  },
+  "buy gap down 2 sigma, exit 16:00": {
+   "n": 73,
+   "mean_bp": 3.91,
+   "t": 0.27,
+   "hit": 0.534
+  },
+  "short gap up 1 sigma, exit 10:00": {
+   "n": 338,
+   "mean_bp": -2.37,
+   "t": -0.99,
+   "hit": 0.444
+  },
+  "short gap up 1 sigma, exit 12:00": {
+   "n": 338,
+   "mean_bp": -7.97,
+   "t": -2.51,
+   "hit": 0.432
+  },
+  "short gap up 1 sigma, exit 16:00": {
+   "n": 338,
+   "mean_bp": -11.84,
+   "t": -2.11,
+   "hit": 0.417
+  },
+  "short gap up 2 sigma, exit 10:00": {
+   "n": 62,
+   "mean_bp": 1.75,
+   "t": 0.23,
+   "hit": 0.403
+  },
+  "short gap up 2 sigma, exit 12:00": {
+   "n": 62,
+   "mean_bp": 6.03,
+   "t": 0.48,
+   "hit": 0.403
+  },
+  "short gap up 2 sigma, exit 16:00": {
+   "n": 62,
+   "mean_bp": -25.64,
+   "t": -1.64,
+   "hit": 0.29
+  }
+ },
+ "picked": {},
+ "verdict": "not supported (nothing passes in sample; out of sample not read)"
+}
