@@ -240,4 +240,33 @@ would stay held until sold by hand. Two questions for Alpaca support, before the
 Known gap: a nightly journal push that fails (no deploy key, network) is silent; the tracker then shows the live row
 stale. Check `journalctl -u mandel-live-journal` if the row stops moving.
 
+## Optional: the IEF and IWM extension (T-931, off by default)
+
+Two more rules from the paper wide sleeve can run on the same live account, one share each, through the same close
+phase and the same guards:
+
+- **IEF (T-576):** bought in the closing auction the session before the month's last session, sold in the next
+  closing auction. About 12 nights a year, about $95 a share.
+- **IWM (T-567):** bought in the closing auction the session before a pre-holiday session (the day before the half
+  day of Dec 24, the Wednesday before Thanksgiving, and so on), sold in the next closing auction. About 9 nights a
+  year, about $230-250 a share.
+
+They come after QQQM and SPYM in the loop, so a small account's cash goes to the registered sleeve first and the
+extension's buy is skipped ("never borrow") when cash is short. The halt is pooled: a loss on any symbol counts toward
+the $40. The tracker scores IEF and IWM apart (row T-931), so T-744's QQQM/SPYM statistic is unchanged.
+
+Capital: about $360 more than the calendar sleeve needs, so about **$1,400** for everything with the settlement
+buffer. At $300 the extension mostly skips; that is expected and journalled.
+
+Turn it on (after T-744 is armed and you have read a few nights of its journal):
+```
+echo MANDEL_LIVE_WIDE=1 | sudo tee -a /etc/mandel-live.env
+```
+Turn it off: remove that line. The next run reads the file again; nothing needs restarting. A share already held is
+sold by its rule only while the line is there, so remove the line on a night the extension holds nothing (the
+`close.decision` row's `held` shows it), or sell that share by hand.
+
+Honest caveat, recorded at registration: T-576's month-end excess has shrunk toward zero since 2024 and its decay test
+(T-911) is inconclusive. T-931 measures execution, not return; the return claims stay on paper.
+
 Mandel's part is done when the code is pushed and T-744 is registered. Mandel does not and cannot arm it.

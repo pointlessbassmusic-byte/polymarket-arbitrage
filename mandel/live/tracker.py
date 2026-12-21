@@ -63,10 +63,13 @@ MANDEL_TESTS = {
     "T-744": {"strategy": "Calendar sleeve LIVE execution test (1 share QQQM / SPYM, auction orders)", "venue": "Alpaca live",
               "mode": "live", "unit": "sessions with a fill", "n_target": 60,
               "decision": "fill gap <= 1.5 bp/side, upper95 <= 2.5 bp, >= 95% of auction orders filled at 60 sessions; P&L reported only"},
+    "T-931": {"strategy": "LIVE extension: 1 share IEF at month-end, 1 share IWM pre-holiday (opt-in)", "venue": "Alpaca live",
+              "mode": "live", "unit": "auction fills", "n_target": 20,
+              "decision": "fill gap <= 1.5 bp/side, upper95 <= 2.5 bp, >= 95% filled at 20 fills; P&L reported only"},
 }
 REGISTERED = {"T-541": "2026-10-15", "T-542": "2026-10-14", "T-543": "2026-10-15", "T-559": "2026-10-20", "T-560": "2026-10-20",
               "T-565": "2026-10-20", "T-566": "2026-10-20", "T-567": "2026-10-20", "T-568": "2026-10-20", "T-573": "2026-10-20", "T-576": "2026-10-20",
-              "T-744": "2026-11-03"}
+              "T-744": "2026-11-03", "T-931": "2026-12-21"}
 LIVE_JOURNAL = MANDEL_ROOT / "state" / "linode" / "live_journal" / "journal.jsonl"      # branch live/journal (import_linode)
 
 
@@ -576,6 +579,29 @@ def trouble(p: dict, orders: bool = True) -> str:
     return "; " + ", ".join(out) if out else ""
 
 
+WIDE_LIVE_SYMS = ("IEF", "IWM")     # T-931: the opt-in live extension (runner.WIDE_SYMS); scored apart from T-744
+
+
+def _row_symbol(r: dict) -> Optional[str]:
+    o = r.get("order")
+    return str((o.get("symbol") if isinstance(o, dict) else None) or r.get("symbol") or "") or None
+
+
+def split_wide(journal: list[dict]) -> tuple:
+    """(T-744's rows, T-931's rows) of the live journal. Order, fill and print rows go to the side their symbol belongs
+    to; every other row (decisions, arming, halts, phase records) goes to both. T-744 was registered on QQQM and SPYM,
+    so IEF and IWM fills must not move its fill gap or fill share. The halt is on the account and stays pooled
+    (runner.realised_loss reads the whole journal)."""
+    base, wide = [], []
+    for r in journal:
+        sym = _row_symbol(r) if str(r.get("kind", "")).startswith(("order.", "print.")) else None
+        if sym is None:
+            base.append(r); wide.append(r)
+        else:
+            (wide if sym in WIDE_LIVE_SYMS else base).append(r)
+    return base, wide
+
+
 def live_progress(journal: list[dict], today: Optional[date] = None) -> dict:
     """T-744 from the live journal: the calendar accounting plus the arming and halt records. ``unfilled`` (orders that
     ended canceled, expired or rejected after Alpaca accepted them, plus orders rejected at submission), the sessions
@@ -596,7 +622,8 @@ def live_progress(journal: list[dict], today: Optional[date] = None) -> dict:
 def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: Path = LIVE_JOURNAL) -> list[dict]:
     reg = _registry()
     journal = _journal(journal_path)
-    live = live_progress(_journal(live_journal_path), today)
+    live_base, live_wide = split_wide(_journal(live_journal_path))
+    live, wide = live_progress(live_base, today), live_progress(live_wide, today)
     bundles = _bundles()
     arch = archive_progress(bundles, today)
     cal, spr = calendar_progress(journal, today), spread_progress(journal)
@@ -707,6 +734,23 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                                   "first auction orders at the next 15:40 ET close" if live["switch_on"] else
                                   "echo MANDEL_ALPACA_LIVE=I-UNDERSTAND | sudo tee -a /etc/mandel-live.env (the user's switch)"),
                        started=live["first_armed"], source="live journal (branch live/journal)")
+        elif tid == "T-931":
+            gap = wide["fill_gap_bp_mean"]
+            on = any(r.get("wide") for r in live_wide if r.get("kind") == "live.armed")
+            row.update(n_now=wide["fill_days"], fills=wide["fills"], pnl_usd=wide["pnl_usd"], capital_usd=None,
+                       fill_gap_bp_mean=gap, fill_gap_bp_upper95=wide["fill_gap_bp_upper95"], fill_gap_n=wide["fill_gap_n"],
+                       auction_fill_share=wide["auction_fill_share"], unfilled=wide["unfilled"],
+                       realised_pnl_usd=wide["realised_pnl_usd"],
+                       status=(f"running: {wide['fill_days']} session(s) with an IEF/IWM fill, {wide['fills']} auction fills"
+                               + (f", mean gap {gap} bp" if gap is not None else "") if wide["fills"] else
+                               "enabled: waiting for a month-end or pre-holiday night" if on else
+                               "off: the user enables it with MANDEL_LIVE_WIDE=1 in /etc/mandel-live.env"),
+                       next_step=("reconcile fills daily; read at 20 fills" if wide["fills"] else
+                                  "none: the next qualifying close places the orders" if on else
+                                  "the user's choice, after T-744 is running"),
+                       started=min((str(r.get("ts"))[:10] for r in live_wide if r.get("kind") == "live.armed" and r.get("wide")),
+                                   default=None),
+                       source="live journal (branch live/journal), IEF and IWM rows")
         elif tid == "T-543":
             row.update(n_now=arch["T-543"]["n_now"], status="recording",
                        next_step=f"next FOMC {arch['T-543']['next_fomc']}", source="archive calendars")

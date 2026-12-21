@@ -128,6 +128,33 @@ def _guard(phase: str) -> None:
 
 
 SLEEVE_SYMS = (S.SPX_ETF, "QQQM")
+# T-931 (2026-12-21): the live extension to two rules the paper wide sleeve runs, one share each, opt-in by the user's
+# own env line MANDEL_LIVE_WIDE=1 (default off, so the T-744 test and a small account are unchanged). IEF is held from
+# the close before the month's last session to that session's close (T-576); IWM from the close before a pre-holiday
+# session to that session's close (T-567). Both are bought and sold in the closing auction by the same loop, with the
+# same one-share size, halt, cash and resting-order guards as SPYM. They come after QQQM and SPYM in the loop, so a
+# small account's cash goes to the registered sleeve first.
+WIDE_SYMS = ("IEF", "IWM")
+
+
+def live_wide() -> bool:
+    return os.environ.get("MANDEL_LIVE_WIDE") == "1"
+
+
+def sleeve_syms(live: bool) -> tuple:
+    """The symbols the sleeve owns in this account: the T-744 pair, plus IEF and IWM on the live account when the user
+    has opted in. The paper account's IEF and IWM belong to the wide sleeve (mandel/live/wide.py), never to this one."""
+    return SLEEVE_SYMS + WIDE_SYMS if live and live_wide() else SLEEVE_SYMS
+
+
+def wide_targets(today: date, cal: dict) -> tuple:
+    """({IEF: 1.0 or 0.0, IWM: 1.0 or 0.0}, {symbol: reason}) for today's close: a positive target holds one share
+    overnight to the next session's close."""
+    from mandel.live import wide as W
+    ief, iwm = W.monthend_target(today, cal), W.prehol_target(today, cal)
+    return ({"IEF": 1.0 if ief else 0.0, "IWM": 1.0 if iwm else 0.0},
+            {"IEF": "T-576: next session is the month's last" if ief else "T-576: not the night before month-end",
+             "IWM": "T-567: next session is pre-holiday" if iwm else "T-567: next session is not pre-holiday"})
 UNFILLED = ("expired", "canceled", "cancelled", "rejected")                    # Alpaca's end states for an unfilled auction order
 # Acting windows as minutes before the session's close: (phase, live) -> (opens, shuts, shut inclusive). Alpaca rejects a
 # 'cls' order "submitted after 3:50pm but before 7:00pm ET" and an 'opg' order "after 9:28am but before 7:00pm ET", and
@@ -268,8 +295,9 @@ def _live_state(api) -> dict:
     """What a live order phase must know before it acts: sleeve shares held, resting m- orders, cash, blocked flags,
     unrealised P&L on the sleeve's positions."""
     positions = api.positions()
-    held = {p["symbol"]: int(float(p["qty"])) for p in positions if p["symbol"] in SLEEVE_SYMS}
-    unreal = sum(float(p.get("unrealized_pl") or 0) for p in positions if p["symbol"] in SLEEVE_SYMS)
+    syms = sleeve_syms(bool(getattr(api, "live", False)))
+    held = {p["symbol"]: int(float(p["qty"])) for p in positions if p["symbol"] in syms}
+    unreal = sum(float(p.get("unrealized_pl") or 0) for p in positions if p["symbol"] in syms)
     try:
         open_orders = [o for o in api.orders("open") if str(o.get("client_order_id", "")).startswith("m-")]
     except Exception:                          # noqa: BLE001 - treat an unreadable order book as busy: no new orders
@@ -303,7 +331,7 @@ def _live_guard(api, phase: str, dry: bool) -> dict:
         halted = True
     _journal("live.armed", {"phase": phase, "switch": os.environ.get("MANDEL_ALPACA_LIVE") == "I-UNDERSTAND",
                             "read_only": bool(getattr(api, "read_only", False)), "shares_per_symbol": LIVE_SHARES,
-                            "max_loss_usd": LIVE_MAX_LOSS_USD, "realised_pnl_usd": round(pnl, 2), "unrealised_pnl_usd": st["unrealised"],
+                            "max_loss_usd": LIVE_MAX_LOSS_USD, "wide": live_wide(), "realised_pnl_usd": round(pnl, 2), "unrealised_pnl_usd": st["unrealised"],
                             "halted": halted, "held": st["held"], "open_orders": st["open_orders"], "endpoint": api.base}, dry)
     return {**st, "halted": halted, "realised": pnl}
 
@@ -376,18 +404,24 @@ def phase_close(api, dry: bool) -> None:
         return
     acct = lv["acct"] if api.live else api.account()
     equity, cash = float(acct["equity"]), float(acct.get("cash") or 0)
-    snap = api.stock_snapshots([S.SPX_ETF, "QQQM"])
+    syms = sleeve_syms(bool(api.live))
+    snap = api.stock_snapshots(list(syms))
     db = snap[S.SPX_ETF]["dailyBar"]
     bar = {"high": db["h"], "low": db["l"], "last": snap[S.SPX_ETF]["latestTrade"]["p"]}
     bars = api.daily_bars(["SPY", "TLT"], (today - timedelta(days=70)).isoformat())
-    held = {p["symbol"]: int(float(p["qty"])) for p in api.positions() if p["symbol"] in (S.SPX_ETF, "QQQM")}
-    own_value = sum(q * snap[s]["latestTrade"]["p"] for s, q in held.items())
+    held = {p["symbol"]: int(float(p["qty"])) for p in api.positions() if p["symbol"] in syms}
+    own_value = sum(q * snap[s]["latestTrade"]["p"] for s, q in held.items() if s in SLEEVE_SYMS)   # T-744's capital only
     capital = calendar_capital(equity, cash, own_value)
     dec = S.close_decision(today, sessions, capital, bar, _mtd(bars.get("SPY", []), today), _mtd(bars.get("TLT", []), today))
+    targets, reasons = dict(dec.targets), dec.reasons
+    if syms != SLEEVE_SYMS:                                # live, opted in: T-931
+        wt, wr = wide_targets(today, cal)
+        targets.update(wt)
+        reasons = {**reasons, **wr}
     orders = []
     skipped = {}
     spend = 0.0
-    for sym, usd in dec.targets.items():
+    for sym, usd in targets.items():
         px = snap[sym]["latestTrade"]["p"]
         if api.live:                                       # T-744: fixed minimum size, never more than cash allows
             want = LIVE_SHARES if usd > 0 else 0
@@ -412,7 +446,8 @@ def phase_close(api, dry: bool) -> None:
                                 "capital": pub(capital), "snapshot_splg": bar, "live": bool(api.live),
                                 "shares_per_symbol": LIVE_SHARES if api.live else None, "skipped": skipped or None,
                                 "halted": lv["halted"] if api.live else None,
-                                "targets": dec.targets, "reasons": dec.reasons, "held": held, "orders": orders,
+                                "targets": targets, "reasons": reasons, "held": held, "orders": orders,
+                                "wide": syms != SLEEVE_SYMS,
                                 "close_time": cal[today]}, dry)
     for o in orders:
         _send(api, o, dry)

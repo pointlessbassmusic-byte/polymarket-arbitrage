@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `9fb68ceb117e599a`). 864 theories. supported 63, not_supported 342, inconclusive 58, untested 89, blocked 290, parked 22.
+Rendered from `registry.json` (hash `998dfeb8de7139e8`). 865 theories. supported 63, not_supported 342, inconclusive 58, untested 88, blocked 291, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7238,7 +7238,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (89)
+## Untested (88)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8293,19 +8293,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Fit/evaluate split by date; candle end-stamp checked against prints; scheduled start, never closedTime; per-sport reporting; markouts net of nothing (a horizon, not a P&L).
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-921 · letf-open-nav-residual-tqqq-sqqq
-
-**Claim.** On TQQQ and SQQQ from 2010-02 to 2026-12, the pooled mean overnight NAV residual (r_LETF_night - L x r_QQQ_night + expense and financing accrual, L = +3 / -3, simple returns) is positive, so both the bull and the bear fund gain against their exposure from close to open.
-
-- kind: market-structure · origin: web sweep 2026-12-20 (overnightvol): 3x ETF opening print versus three times its index fund's open, https://ideas.repec.org/a/cup/jfinqa/v47y2012i04p715-741_00.html, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b
-- statistic: Pooled mean residual (bp), NW t (5 lags). Each fund reported, as is the intraday residual (expected opposite sign).
-- null: Pooled mean <= 0.
-- procedure: Same nights in both funds and QQQ; drop nights with distributions or splits in any of the three. The accrual is (expense ratio + an estimated swap spread over FRED DTB3 x |L-1|) / 365 x calendar days, fixed now. Reported, not judged: (i) trade version: short the LETF at the open, long |L| x QQQ, cover both at the close, 2 bp a side per leg; (ii) split by BOATS Korean-broker access (2022-02-08..2024-08-02 and 2025-12-01 on) against absence (2024-08-05..2025-10-31), Welch t with power stated first.
-- data: Archive daily-history TQQQ, SQQQ, QQQ (Yahoo OHLC); FRED DTB3. · min n: 3500
-- pass: Pooled mean > 0 with NW t >= 2.0, and both funds' means positive.
-- controls: Split and distribution nights removed; accrual formula fixed before running. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
-- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-922 · gdx-wrapper-vs-constituent-overnight
 
 **Claim.** From 2018-01 to 2026-12, GDX's close-to-next-open return exceeds the close-to-next-open return of a basket of its ten largest US-listed holdings, weighted by GDX's current weights renormalized, on identical nights.
@@ -8397,7 +8384,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Availability buffer fixed; local standard time; disagreements counted as losses; prints only.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (290)
+## Blocked (291)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -12440,7 +12427,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: Forward book record for the touch price at each moment; the tape alone gives prints, not the resting quote.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Parked (22)
+### T-931 · live-extension-ief-month-end-iwm-pre-holiday
+
+**Claim.** On the live Alpaca account, from the first close after the user adds MANDEL_LIVE_WIDE=1, one share of IEF bought in the closing auction the session before the month's last session and sold in the next closing auction (T-576), and one share of IWM bought in the closing auction the session before a pre-holiday session and sold in the next closing auction (T-567), fill at the official closing prints: over the first 20 IEF and IWM auction fills, mean |fill - official close| <= 1.5 bp per side with the 95% upper bound <= 2.5 bp, and at least 95% of their auction orders fill.
+
+- kind: underlying-strategy · origin: T-744, T-576, T-567, user request 2026-12-21: IWM and IEF live extension
+- statistic: (a) mean |fill - official closing print| per side in bp over every filled IEF and IWM order, with its 95% upper bound; (b) share of their auction orders filled; (c, reported only) realised P&L of the closed trips beside the same trips at the official prints, by symbol
+- null: (a) mean gap > 1.5 bp or upper bound > 2.5 bp; (b) fill share < 95%
+- procedure: mandel.live.runner --live with MANDEL_LIVE_WIDE=1: the close phase (15:40 ET, 'cls', shut 10 minutes before the calendar close) adds IEF and IWM targets from mandel.live.wide.monthend_target and prehol_target to the T-744 loop, after QQQM and SPYM; reconcile books fills and Yahoo's official prints; tracker.split_wide scores the IEF and IWM rows apart from T-744 (T-744's QQQM/SPYM statistic is untouched)
+- data: the live journal (live/journal branch), print.official rows (Yahoo chart, keyless) · min n: 20
+- pass: (a) and (b) at 20 IEF/IWM fills: mean gap <= 1.5 bp, upper <= 2.5 bp, fill share >= 95%. (c) is not a pass criterion: about 12 month-end and 9 pre-holiday trips a year at one share are noise by construction; the return claims stay with T-576 and T-567 on paper
+- controls: one share per symbol whatever the account holds (about $95 IEF, $230-250 IWM, each held one night); never borrows, and cash goes to QQQM and SPYM first (the extension comes last in the loop); the same HALT (pooled realised plus unrealised loss over $40), KILL, clock-skew and resting-order guards as T-744; the opt-in line is the user's alone and the default is off; the paper wide sleeve's IEF and IWM legs continue unchanged on the paper account; known caveat recorded at registration: T-576's month-end excess has decayed toward 0 since 2024 and T-911 (bond month-end decay) is inconclusive, so this is an execution test, not a return bet
+- blocked on: T-744 armed and running, then the user adding MANDEL_LIVE_WIDE=1 to /etc/mandel-live.env, then 20 IEF/IWM auction fills (about a year)
+- note: pre-registered live execution test (parent T-744) on 2026-12-21 before any real IEF/IWM order: the paper venue runs no auctions, so T-576's and T-567's fill criteria (<= 1.5 bp at 10 events) cannot be measured on paper; one-share live closing-auction orders measure them at a cost a total loss does not matter to.
+
+## Parked (23)
 
 ### T-03 · edge-sign-consistent-across-scales
 
@@ -12778,3 +12779,17 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: 20 SPX capture days (2 of 20 on 2026-10-15)
 - parked (was blocked): Parked 2026-12-15. Frozen at its Cboe capture days through 2026-11-16 (ledger seq 6994): the registered count over the first 20 capture days cannot be completed on that source and is not completed on another. No verdict. A reading on another chain source would be a new registration.
 - note: pre-registered restatement of T-505 without its day-one gate, which let one noisy day decide the claim
+
+### T-921 · letf-open-nav-residual-tqqq-sqqq
+
+**Claim.** On TQQQ and SQQQ from 2010-02 to 2026-12, the pooled mean overnight NAV residual (r_LETF_night - L x r_QQQ_night + expense and financing accrual, L = +3 / -3, simple returns) is positive, so both the bull and the bear fund gain against their exposure from close to open.
+
+- kind: market-structure · origin: web sweep 2026-12-20 (overnightvol): 3x ETF opening print versus three times its index fund's open, https://ideas.repec.org/a/cup/jfinqa/v47y2012i04p715-741_00.html, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b
+- statistic: Pooled mean residual (bp), NW t (5 lags). Each fund reported, as is the intraday residual (expected opposite sign).
+- null: Pooled mean <= 0.
+- procedure: Same nights in both funds and QQQ; drop nights with distributions or splits in any of the three. The accrual is (expense ratio + an estimated swap spread over FRED DTB3 x |L-1|) / 365 x calendar days, fixed now. Reported, not judged: (i) trade version: short the LETF at the open, long |L| x QQQ, cover both at the close, 2 bp a side per leg; (ii) split by BOATS Korean-broker access (2022-02-08..2024-08-02 and 2025-12-01 on) against absence (2024-08-05..2025-10-31), Welch t with power stated first.
+- data: Archive daily-history TQQQ, SQQQ, QQQ (Yahoo OHLC); FRED DTB3. · min n: 3500
+- pass: Pooled mean > 0 with NW t >= 2.0, and both funds' means positive.
+- controls: Split and distribution nights removed; accrual formula fixed before running. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
+- parked (was untested): Trial underspecified: the overnight accrual names 'an estimated swap spread over DTB3' but fixes no number, and its |L-1| multiplier gives the bear fund a financing cost where it earns interest. At 2023-2026 rates the accrual is about 3 bp a night, the size of the effect tested, so the verdict would be set by the choice of spread. Re-register with the spread and the sign per fund fixed (e.g. from the sponsor's swap disclosures) before running.
+- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
