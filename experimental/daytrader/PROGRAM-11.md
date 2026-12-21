@@ -40,3 +40,18 @@ The OOS period has been touched by earlier programs for R1, ID20, ON20 and GAP s
 (programs 4, 5, 9, 10); candidates built on those are marked "seen" and a confirmation of one is
 worth less. Cumulative trial count rises by 276 to **332**; DSR is reported at that count and is
 expected to be hard to clear. A confirmed candidate is a lead for a forward paper record, nothing more.
+
+## Addendum (2026-12-21, written after step 1 of the single-decile scan, before any spread was computed)
+
+Step 1 result: none of the 276 single-decile candidates reaches net > 0 with t >= 3 in sample
+(best: short the top GAP decile for the day session, net +6.8 bp, t 1.30). So nothing went to the
+out-of-sample step, and the OOS period was not read for this scan.
+
+A single decile carries the whole market's daily swing, which hides a sort's effect. The scan is
+therefore extended to **market-neutral spreads**: long one extreme decile and short the other, in
+equal dollars, for each of the 69 signal-leg cells and both directions (**138 more candidates**,
+cumulative count 470). Spread return = long decile mean minus short decile mean; cost **20 bp**
+(a 10 bp round trip on each side), sensitivity 40 bp. Same procedure: keep in-sample net > 0 with
+NW t >= 3, take the five highest t (at most two per signal), score only those out of sample with
+Holm over five; confirmed if OOS net > 0 with Holm p < 0.05, positive on Nasdaq-listed and
+other-listed names separately, and positive at 40 bp. DSR reported at N = 470.
