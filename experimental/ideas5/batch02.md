@@ -42,3 +42,18 @@ question at real prices stays open). 2.5 the three together.
 Single stocks are not used: picking today's largest companies would select past winners, which flatters put selling.
 The Friday filter is dropped (the database holds few expirations a date); the expiry nearest 30 days inside 18 to 49
 days is used. Settlement closes for DIA, XBI, KRE: Alpaca raw daily bars.
+
+## After scoring (2026-12-21)
+Fetch note: the download stopped once on HTTP 503 (a server error, not a refusal) at 101 of 186 dates and was resumed
+after a pause; all 186 dates are present.
+All four tests fail. Returns are per month on maximum loss, first-of-month entries, 2019-02 to 2026-10.
+- 2.1 DIA: -0.4% (t -0.14, 92 months); mid-month +3% (t 1.06); wider pair -2%. At mids +0.8%. Quoted cost 11% of credit.
+- 2.2 XBI: -2% (t -0.51, 87 months). At mids +3.4%. Quoted cost 28% of the mid credit.
+- 2.3 KRE: -3% (t -0.63); only 35 of 93 months had a positive credit at bid/ask. At mids +4.8%. Quoted cost 51%.
+- 2.5 Together: -1% (t -0.37, 93 months); 2019-2022 -4.6% a month, 2023-2026 +3% (t 0.87).
+Win rates are 80 to 89% and the worst month is a full loss in every fund: the usual shape, with no premium left over.
+Reading: the SPY result (program 3's 4.2, +3.5% a month at bid/ask, t 1.92) does not extend to these funds. On DIA,
+whose quotes are tight, the spread earns nothing even at mids (+0.8%). On XBI and KRE the mid-price return is positive
+and the bid/ask return is negative: the same mid-price illusion as program 4's 4.3. A paper arm marked at mids on
+funds with wide option quotes (Mandel's T-568) will overstate what can be earned; its bid-side column is the number
+to read. GLD, TLT and USO themselves could not be tested (no data).
