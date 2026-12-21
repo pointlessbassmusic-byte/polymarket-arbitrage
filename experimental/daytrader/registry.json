@@ -1,0 +1,93 @@
+[
+ {
+  "id": "DT-1a",
+  "claim": "SPY/QQQ/IWM long open-to-close on days after the same ETF's IBS < 0.2 earns a positive mean net return (2001-04..latest). Contaminated: T-332 reported SPY +7.5 bp.",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-1.md",
+  "family": "program-1 (7 trials, Holm one-sided alpha 0.05)",
+  "status": "registered",
+  "cost_bp_round_trip": 2,
+  "cost_sensitivity_bp": 4,
+  "min_n": 150,
+  "statistic": "mean basket open-to-close return on signal days net of 2 bp, NW t (5 lags)",
+  "pass_bar": "Holm-significant; net>0 both halves; net>0 on >=2 of 3 ETFs; signal gross mean > non-signal (Welch t>0); n>=150 signal dates"
+ },
+ {
+  "id": "DT-1b",
+  "claim": "Long open-to-close on days after VIX/VIX3M close >= 1.0 (2009-09..latest) earns a positive mean net basket return.",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-1.md",
+  "family": "program-1 (7 trials, Holm one-sided alpha 0.05)",
+  "status": "registered",
+  "cost_bp_round_trip": 2,
+  "cost_sensitivity_bp": 4,
+  "min_n": 150,
+  "statistic": "mean basket open-to-close return on signal days net of 2 bp, NW t (5 lags)",
+  "pass_bar": "Holm-significant; net>0 both halves; net>0 on >=2 of 3 ETFs; signal gross mean > non-signal (Welch t>0); n>=150 signal dates"
+ },
+ {
+  "id": "DT-1c",
+  "claim": "Long open-to-close on scheduled FOMC decision days earns a positive mean net basket return (2001-04..latest).",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-1.md",
+  "family": "program-1 (7 trials, Holm one-sided alpha 0.05)",
+  "status": "registered",
+  "cost_bp_round_trip": 2,
+  "cost_sensitivity_bp": 4,
+  "min_n": 150,
+  "statistic": "mean basket open-to-close return on signal days net of 2 bp, NW t (5 lags)",
+  "pass_bar": "Holm-significant; net>0 both halves; net>0 on >=2 of 3 ETFs; signal gross mean > non-signal (Welch t>0); n>=150 signal dates"
+ },
+ {
+  "id": "DT-1d",
+  "claim": "Long open-to-close on CPI or Employment Situation release days earns a positive mean net basket return (2001-04..latest).",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-1.md",
+  "family": "program-1 (7 trials, Holm one-sided alpha 0.05)",
+  "status": "registered",
+  "cost_bp_round_trip": 2,
+  "cost_sensitivity_bp": 4,
+  "min_n": 150,
+  "statistic": "mean basket open-to-close return on signal days net of 2 bp, NW t (5 lags)",
+  "pass_bar": "Holm-significant; net>0 both halves; net>0 on >=2 of 3 ETFs; signal gross mean > non-signal (Welch t>0); n>=150 signal dates"
+ },
+ {
+  "id": "DT-1e",
+  "claim": "Long open-to-close in monthly opex weeks (Mon-Fri of the third-Friday week) earns a positive mean net basket return (2001-04..latest).",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-1.md",
+  "family": "program-1 (7 trials, Holm one-sided alpha 0.05)",
+  "status": "registered",
+  "cost_bp_round_trip": 2,
+  "cost_sensitivity_bp": 4,
+  "min_n": 150,
+  "statistic": "mean basket open-to-close return on signal days net of 2 bp, NW t (5 lags)",
+  "pass_bar": "Holm-significant; net>0 both halves; net>0 on >=2 of 3 ETFs; signal gross mean > non-signal (Welch t>0); n>=150 signal dates"
+ },
+ {
+  "id": "DT-1f",
+  "claim": "Long open-to-close on turn-of-month days -1..+3 earns a positive mean net basket return (2001-04..latest).",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-1.md",
+  "family": "program-1 (7 trials, Holm one-sided alpha 0.05)",
+  "status": "registered",
+  "cost_bp_round_trip": 2,
+  "cost_sensitivity_bp": 4,
+  "min_n": 150,
+  "statistic": "mean basket open-to-close return on signal days net of 2 bp, NW t (5 lags)",
+  "pass_bar": "Holm-significant; net>0 both halves; net>0 on >=2 of 3 ETFs; signal gross mean > non-signal (Welch t>0); n>=150 signal dates"
+ },
+ {
+  "id": "DT-3a",
+  "claim": "Coinbase ETH-USD held Monday 00:00 to Tuesday 00:00 UTC earns a positive mean return net of a 30 bp round trip (2016-05..latest), and Monday beats the other six days.",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-1.md",
+  "family": "program-1 (7 trials, Holm one-sided alpha 0.05)",
+  "status": "registered",
+  "cost_bp_round_trip": 30,
+  "cost_sensitivity_bp": 50,
+  "min_n": 300,
+  "statistic": "mean Monday return net of 30 bp, plain t",
+  "pass_bar": "Holm-significant; net>0 both halves; Monday gross mean > other days (Welch t>0); n>=300"
+ }
+]
