@@ -34,6 +34,19 @@ Priors are mine and are for "survives real costs on a US-legal venue".
    median 24.5 s. That is a free cross-sport state feed for forward recorders (tennis game scores, soccer
    goals) and the right anchor for anything "after the final".
 
+7a. **Polymarket US facts read on 2026-12-21, added during SDT-007.**
+   - `feeCoefficient` reads 0.11 on every market checked (NHL, EPL, CBB, ITF, UTR, CS2, KHL); the desk's
+     constant is 0.0695. Kelly is confirming against a real fill.
+   - The gateway publishes live tennis state to the point, keyless: `eventState.score` (for example
+     `3-6, 1-1:15-30`) and `tennisState.servingTeamId`.
+   - That feed can glitch: one tick read `0-0:0-0` in the middle of a set at 4-4 and corrected itself 15 s
+     later. Anything reading it should ignore a score that goes backwards.
+   - Some ITF women's matches play the deciding set as a match tiebreak (seen as `3-6, 6-4, 0-0:8-3`).
+   - Zombie events: a few matches stay listed as live with a game state last updated a day earlier.
+   - `/v1/markets/{slug}/book` carries `sharesTraded`, `lastTradeQty` and `lastTradeSetTime`: a partial trade
+     counter on a venue with no public tape.
+   - Quotes flicker: 10 of 14 paper signals were gone within 3 seconds.
+
 ## Tests nobody has run
 
 7. **Late-game near-certainty.** SDT-001 shows the last asks are lifted in the seconds around the final. The
