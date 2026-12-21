@@ -2060,3 +2060,18 @@ days), -4.4 bp on big-open days; QQQ -3.3 bp (t -4.3) and -4.1 bp. The
 regression slope is negative (SPY t -3.2), so the last half hour leans
 against the open rather than with it. The reverse trade grosses only 1
 to 2 bp, under its own cost, and was not registered.
+
+**Weekly reversal on Kalshi's stock perps: killed (run 2026-12-21).**
+`weekly-reversal-kalshi-stocks` buys last week's lowest fifth and shorts
+the highest fifth of the 103 single stocks Kalshi lists. Over 610 weeks
+it grosses +6.0 bp a week on all names (t 1.0) and -4.0 bp on the 45
+liquid ones; 78% of positions change every week, so the round trips
+cost about 16 bp and 9 bp a week. Net -9.7 and -13.5 bp, worse in the
+second half, positive only in 2018, 2020 and 2022.
+
+**Turn of the month on SPY and QQQ: inconclusive, and not worth a paper
+slot.** `turn-of-month-etf` nets +18 bp (SPY) and +28 bp (QQQ) a trade
+over 323 month turns (t 1.5 and 1.6). The window days out-earned other
+days by 8 to 12 bp a day up to 2013 and by 0.1 to 0.9 bp since. The
+rule makes about 2 to 3% a year against 8% for holding: what remains is
+the market's ordinary drift collected one day in five.

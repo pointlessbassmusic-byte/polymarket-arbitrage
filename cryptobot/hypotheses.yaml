@@ -1085,12 +1085,12 @@
   test: "cryptobot.stock_reversal_study (written and committed before any price was fetched). Universe frozen from Kalshi's /margin/markets list on 2026-12-21: 103 single stocks (SPY and QQQ are funds; ANT, SKHY and SPCX have no long US history). Yahoo adjusted daily closes 2015-01-01 to 2026-12-18; a stock joins on its 60th trading day; weeks run from the last trading day of one ISO week to the last of the next; a week trades with at least 20 signalled names. Two cells: ALL at 20 bp a round trip (2 x 4 bp fee + the 10.5 bp median spread quoted on 2026-12-21 before the US open), and LIQUID (the 45 names quoted at 10 bp or less that morning, list frozen in the module) at 12 bp. Reported: gross and net bp a week per $ deployed, t, Sharpe, turnover, halves, by year. Trials: 2. Known limits, stated before the run: the universe is today's listing (large survivors; a long-short book is less exposed to that than a long book, not immune); the spread is one pre-open snapshot; funding and the rebalancing of positions that carry over are not modelled."
   success: "Written before any price was fetched: CANDIDATE for the paper runner on a cell with net > 0, t >= 2.5 over >= 300 weeks, both halves positive and at least 60% of calendar years positive; KILLED if net is negative in both cells; otherwise inconclusive. A candidate is re-read on the paper runner's own Kalshi quotes before any money."
   data: "scratch/<SYM>.json (Yahoo adjusted daily closes; refetch with the rerun line)"
-  result: "PRE-REGISTERED 2026-12-21; not yet run"
-  verdict: inconclusive
-  regime: "not yet run"
+  result: "RUN 2026-12-21 (Yahoo adjusted closes, all 103 names served, 610 weeks 2015-04 to 2026-12): KILLED. ALL (97 names a week on average, 20 bp): gross +6.0 bp a week (t +1.0), net -9.7 bp (t -1.6), Sharpe -0.46, halves -2.7 / -16.6, 4 of 12 years positive; 78% of positions are new each week, so the cost is about 16 bp a week against 6 bp of gross. LIQUID (43 names, 12 bp): gross -4.0 bp (t -0.6), net -13.5 bp (t -1.9), halves -3.4 / -23.5, 3 of 12 years positive. The reversal is not there gross among the liquid names and is a third of its cost among all of them; both cells are worse in the second half."
+  verdict: killed
+  regime: "2015-2026, large US stocks listed on Kalshi; positive years are 2018, 2020, 2022 (the volatile ones), negative otherwise"
   rerun: "python -m cryptobot.stock_reversal_study fetch --scratch <dir> && python -m cryptobot.stock_reversal_study run --scratch <dir>"
   preregistered: true
-  trials_run: 0
+  trials_run: 2
 
 - id: turn-of-month-etf
   title: "Turn of the month on SPY and QQQ: hold only the last trading day of the month and the first three of the next"
@@ -1099,9 +1099,9 @@
   test: "cryptobot.turn_of_month_study (written and committed before any price was fetched): Yahoo adjusted daily closes 2000-01-03 to 2026-12-18. Buy at the close of the second-to-last trading day of each month, sell at the close of the third trading day of the next; 10 bp a round trip (4 bp a side and a 1 to 2 bp spread on Kalshi's perps; funding over the four days is not modelled). Per ETF: net bp a trade, t, hit rate; mean daily return inside and outside the window with a Welch t on the difference; that difference in each half of the sample; net since 2017; compounded annual return against buy and hold. Trials: 2 (one rule, two ETFs)."
   success: "Written before any price was fetched: CANDIDATE on an ETF with net > 0 at t >= 2.5 over >= 250 month turns, the inside-minus-outside daily difference at t >= 2.0 and positive in both halves, and net positive since 2017; KILLED if the inside-minus-outside difference is zero or negative in the second half on both ETFs (the effect is gone); otherwise inconclusive."
   data: "scratch/tom_<SYM>.json (Yahoo adjusted daily closes)"
-  result: "PRE-REGISTERED 2026-12-21; not yet run"
+  result: "RUN 2026-12-21 (Yahoo adjusted closes 2000-01-03 to 2026-12-18, 323 month turns): inconclusive. SPY: net +18.0 bp a trade (t +1.5), hit 55%, since 2017 +22.6 bp; a day inside the window +7.1 bp against +3.0 bp outside (difference t +1.1); the difference by half (split 2013-06-27) +8.1 / +0.1 bp. QQQ: net +28.2 bp (t +1.6), hit 54%, since 2017 +36.9 bp; inside +9.7 against +3.4 bp (t +1.2); by half +11.7 / +0.9 bp. Compounded, the rule earns +1.9% (SPY) and +2.8% (QQQ) a year in the market 19% of days, against +8.0% and +8.3% buying and holding. The window days still earn their share, but since 2013 they earn no more per day than any other day: what is left is ordinary market drift, not a turn-of-month effect. Not a candidate (t under 2.5 and 2.0) and not killed by the letter of the rule (the second-half difference is +0.1 and +0.9 bp, not <= 0)."
   verdict: inconclusive
-  regime: "not yet run"
+  regime: "2000-2026; the excess over ordinary days is all in 2000-2013"
   rerun: "python -m cryptobot.turn_of_month_study fetch --scratch <dir> && python -m cryptobot.turn_of_month_study run --scratch <dir>"
   preregistered: true
-  trials_run: 0
+  trials_run: 2
