@@ -1,0 +1,30 @@
+{
+ "2016-2020": {
+  "events": 109,
+  "median sessions from announcement to effective date": 5.0,
+  "announcement jump (close to next close) bp, t, n": [
+   28.08,
+   0.94,
+   97
+  ],
+  "tradeable drift (close after the jump to close before effective) bp, t, n": [
+   -62.49,
+   -2.39,
+   91
+  ]
+ },
+ "2021-2026": {
+  "events": 91,
+  "median sessions from announcement to effective date": 6.0,
+  "announcement jump (close to next close) bp, t, n": [
+   409.6,
+   6.52,
+   83
+  ],
+  "tradeable drift (close after the jump to close before effective) bp, t, n": [
+   73.47,
+   1.12,
+   81
+  ]
+ }
+}

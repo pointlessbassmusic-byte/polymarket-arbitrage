@@ -259,10 +259,75 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "5.1",
+   "idea": "added stocks run up before the effective date (t-5 to t-1, vs SPY)",
+   "stat": "A +281.397 t +3.85 n 93 | B -20.378 t -0.49 n 108 | C -158.343 t +2.27 n 178",
+   "p": 5.8728818410447875e-05,
+   "p_B": 0.6870662084591566,
+   "p_C": 0.011498326104986401,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": false
+  },
+  {
+   "id": "5.2",
+   "idea": "removed stocks rebound after the effective date (t to t+5, vs SPY)",
+   "stat": "A -53.984 t -0.89 n 69 | B -37.060 t -0.25 n 67 | C -79.854 t +2.09 n 223",
+   "p": 0.812829291320434,
+   "p_B": 0.5997203096555223,
+   "p_C": 0.018299993379953087,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.3",
+   "idea": "Treasury slope momentum (reversed 4.5) on fresh data",
+   "stat": "A -1.448 t -0.65 n 157 | B +0.858 t +2.48 n 459 | C +2.702 t +3.35 n 131",
+   "p": 0.7411571041045797,
+   "p_B": 0.006483462251644073,
+   "p_C": 0.0003986278835005249,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.4",
+   "idea": "weekly SPY puts (2% OTM, 7-14 DTE) at real bids earn a positive cash-secured return",
+   "stat": "A +14.789 t +1.68 n 218 | B +25.044 t +1.20 n 140 | C +19.157 t +1.80 n 218",
+   "p": 0.046404604288555834,
+   "p_B": 0.1145974102407834,
+   "p_C": 0.036085876084514794,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.5",
+   "idea": "deleted stocks beat added stocks over the following year",
+   "stat": "A -2.098 t -0.00 n 104 | B +240.530 t +0.54 n 108 | C +158.793 t +0.49 n 108",
+   "p": 0.5011915171571405,
+   "p_B": 0.2957932693996288,
+   "p_C": 0.3106728887334715,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 20,
- "bh_cutoff_rank": 0,
- "joint_n": 119,
- "joint_cutoff_rank": 22
+ "n_tests": 25,
+ "bh_cutoff_rank": 1,
+ "joint_n": 124,
+ "joint_cutoff_rank": 23
 }

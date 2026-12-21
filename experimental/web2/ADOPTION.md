@@ -256,3 +256,9 @@ registered before any entry; first entry January 2027; read at 24 settled months
 Mandel's T-131. (2) The program 2 record (metals overnight, FOMC XLY-XLP) now reads Alpaca daily bars (SIP, adjusted)
 with Mandel's archive as fallback; first two metals rows logged (Dec 17, Dec 18). Data: the user's Alpaca PAPER
 market-data keys, stored as network secrets for data.alpaca.markets only; no trading endpoint is ever called.
+
+Program 3, batch 5 (first stock-level tests, Alpaca data): all five below the three-part bar. S&P additions jump +410 bp
+on the announcement (2021-2026, t 6.5; only +28 bp in 2016-2020) but the tradeable drift after the jump is not
+significant (+73 bp, t 1.12): no rule without foreknowledge. Removed stocks do not rebound; deleted-minus-added over a
+year is nil. Weekly SPY puts at real bids +14.8 bp a week (t 1.68), consistent with the put spread but under the bar.
+Slope momentum fails on its fresh era (1977-89).

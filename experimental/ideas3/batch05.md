@@ -31,3 +31,18 @@ Amendment before any score (2026-12-21): Alpaca bars downloaded for 389 of 392 t
 2026-12-18). The extract (data/alpaca_sp500changes.jsonl.gz) is NOT committed: the repo is public and Alpaca market data
 is licensed to the account holder. Re-fetch with `fetch3.py alpaca <symbols> 2015-11-01 2026-12-19 sp500changes`.
 Alpaca's own rate limit (HTTP 429) was waited out, not treated as a refusal.
+
+## After scoring (the registration above is unchanged)
+All five fail the three-part bar.
+- 5.1 additions run-up: A (2021-2026) +281 bp against SPY over t-5..t-1, t +3.85; B (2016-2020) -20 bp, t -0.49; the
+  mirror on removed stocks -158 bp (t -2.27). A's p survives BH, but B points the wrong way, so it is not a pass.
+  Check (batch05_check51.json, description only): the run-up is the announcement jump, not a drift. Close of the
+  announcement day to the next close: +410 bp in 2021-2026 (t 6.5), +28 bp in 2016-2020 (t 0.9). Buying at the close
+  AFTER the jump and selling at the close before the effective date earned +73 bp (t 1.12) in 2021-2026 and -62 bp
+  (t -2.39) in 2016-2020. So there is no tradeable rule without knowing additions before they are announced. The
+  announcement effect itself has grown a great deal since 2021.
+- 5.2 removed stocks do not rebound (A -54 bp, t -0.89). 5.5 deleted minus added over a year: nothing (t -0.00).
+- 5.3 slope momentum on fresh data: the fresh era 1977-1989 shows none (t -0.65), though the 5y-2y slope (t +2.48) and
+  the TLT/IEF steepener (+2.7 bp a window, t +3.35) agree with batch 4. A fails, so the reversed claim is not confirmed.
+- 5.4 weekly SPY puts at real bids: +14.8 bp a week cash-secured (t +1.68; 2019-21 t +1.20; 1% OTM t +1.80): positive
+  everywhere, short of the bar, like the monthly put spread (4.2).
