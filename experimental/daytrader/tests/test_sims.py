@@ -91,3 +91,19 @@ def test_program6_sessions_and_series():
     assert abs(a[20220105] - 1e4 * -math.log(99 / 100)) < 1e-6       # down morning, short, wins
     assert 20220104 in b and 20220105 in b
     assert list(P.series(T, ["SPY"], "a", 1)) == [20220104]
+
+
+def test_program7_run_picks_and_costs():
+    import datetime as dt
+    import numpy as np
+    from experimental.daytrader import program7 as P
+    n = 40
+    cal = [dt.date(2024, 1, 1) + dt.timedelta(days=i) for i in range(n)]
+    px = np.ones((n, 12)); dv = np.ones((n, 12))
+    px[-2, 0] = 1.10                      # coin 0 jumped on d-1 -> top pick on the last day
+    px[-1, 0] = 1.10 * 1.02               # and gains 2% on d
+    px[-2, 1] = 0.90; px[-1, 1] = 0.90 * 0.97   # coin 1 fell on d-1, falls 3% more on d
+    top = P.run(cal, px, dv, "top", k=1); bot = P.run(cal, px, dv, "bottom", k=1)
+    assert abs(top[cal[-1]][0] - 200) < 1e-6 and abs(bot[cal[-1]][0] + 300) < 1e-6
+    assert top[cal[-1]][1] == 1.0         # the name is new that day
+    assert abs(top[cal[-1]][2] - 1e4 * (0.02 - 0.03) / 12) < 1e-6
