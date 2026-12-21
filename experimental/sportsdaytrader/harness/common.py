@@ -52,6 +52,14 @@ def session() -> requests.Session:
     return _session
 
 
+def _write_atomic(path: Path, data: bytes) -> None:
+    """Write then rename, so a concurrent reader never sees a half-written cache file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.{__import__('threading').get_ident()}.tmp")
+    tmp.write_bytes(data)
+    tmp.replace(path)
+
+
 def get_json(url: str, params: dict | None = None, cache: str | None = None, tries: int = 7):
     """GET with a disk cache keyed by `cache` (None: no cache). Retries 5xx and
     429 with backoff; any other 4xx raises at once (a refusal is not retried)."""
@@ -80,8 +88,7 @@ def get_json(url: str, params: dict | None = None, cache: str | None = None, tri
         r.raise_for_status()
         body = r.json()
         if path:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(gzip.compress(json.dumps(body).encode()))
+            _write_atomic(path, gzip.compress(json.dumps(body).encode()))
         return body
     raise RuntimeError("unreachable")
 
@@ -163,8 +170,7 @@ def trades_back_to(condition_id: str, ts_floor: int, max_pages: int = 80, cache:
     rows = [{k: t.get(k) for k in keep} for t in rows if int(t.get("timestamp", 0)) >= ts_floor]
     rows.sort(key=lambda t: int(t["timestamp"]))
     if path and reached:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(gzip.compress(json.dumps({"rows": rows, "reached": reached}).encode()))
+        _write_atomic(path, gzip.compress(json.dumps({"rows": rows, "reached": reached}).encode()))
     return rows, reached
 
 
