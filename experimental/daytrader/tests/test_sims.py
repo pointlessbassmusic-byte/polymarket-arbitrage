@@ -107,3 +107,15 @@ def test_program7_run_picks_and_costs():
     assert abs(top[cal[-1]][0] - 200) < 1e-6 and abs(bot[cal[-1]][0] + 300) < 1e-6
     assert top[cal[-1]][1] == 1.0         # the name is new that day
     assert abs(top[cal[-1]][2] - 1e4 * (0.02 - 0.03) / 12) < 1e-6
+
+
+def test_program9_hold():
+    import numpy as np
+    from experimental.daytrader.program9 import hold
+    T = 6
+    D = np.arange(T, dtype=float).reshape(T, 1) * 0.01          # day legs 0,1,2,..
+    N = np.arange(T, dtype=float).reshape(T, 1) * 0.001         # night into day t
+    o = np.ones((T, 1))
+    h1 = hold(o, D, N, 1); h3 = hold(o, D, N, 3)
+    assert abs(h1[2, 0] - (0.02 + 0.003)) < 1e-12 and np.isnan(h1[5, 0])
+    assert abs(h3[1, 0] - (0.01 + 0.02 + 0.03 + 0.002 + 0.003 + 0.004)) < 1e-12 and np.isnan(h3[3, 0])
