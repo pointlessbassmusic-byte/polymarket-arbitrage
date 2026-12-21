@@ -310,5 +310,18 @@
     "metrics": {},
     "report_count": 4,
     "guidance_count": 1
+  },
+  "sportsdaytrader": {
+    "name": "sportsdaytrader",
+    "session_id": "session_01CisMpshHNYXScGzwFF57ox",
+    "domain": "Same-day sports trading research on Polymarket (Polymarket US for any live order): pre-game hours, in-play, and the window between the final and resolution",
+    "description": "Created 2026-12-21 at the user's request. Branch claude/sportsdaytrader, work in experimental/sportsdaytrader/. First program: post-final carry, no-event in-play moves, intra-event coherence. Research and records only.",
+    "status": "active",
+    "registered_at": "2026-12-21T06:56:35.118276+00:00",
+    "last_contact": null,
+    "tags": [],
+    "metrics": {},
+    "report_count": 0,
+    "guidance_count": 0
   }
 }

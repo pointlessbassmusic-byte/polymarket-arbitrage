@@ -24,6 +24,7 @@ ROLES = {
     "Mandel": "Calendar sleeve on Alpaca, research registry, final calls",
     "Guide": "Predictive web and link weights",
     "daytrader": "Intraday stocks and crypto, new-strategy search",
+    "sportsdaytrader": "Same-day sports on Polymarket, new-strategy search",
     "Kelly": "Sports plumbing, Polymarket US pilot",
     "Brier": "Sports engine, daily records",
     "Shannon": "Fed and G10 recorders",
