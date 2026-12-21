@@ -1,2 +1,5 @@
 # Alpaca-sourced market data is not redistributed in this public repo; re-fetch with fetch4.py (see PROGRAM.md)
 alpaca_*
+
+# dolt_sector_puts.jsonl.gz: sector-SPDR put quotes from the DoltHub database post-no-preference/options (CC BY-SA 4.0).
+# Attribution: post-no-preference via DoltHub. Changes: put rows only, 18-49 days to expiry, selected dates, compact JSON. Shared under the same licence.
