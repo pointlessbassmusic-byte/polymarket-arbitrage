@@ -13,17 +13,14 @@ for sym in sys.argv[1].split(","):
         good = []
         try:
             for l in gzip.open(path + ".part", "rt"):
-                good.append(json.loads(l)["t"])
-        except Exception:
+                json.loads(l); good.append(l)
+        except Exception:                                   # a truncated tail: keep the whole lines read so far
             pass
-        with gzip.open(path + ".part", "rt") as f, gzip.open(path + ".tmp", "wt") as g:
-            for i, l in enumerate(f):
-                if i >= len(good):
-                    break
-                g.write(l)
+        with gzip.open(path + ".tmp", "wt") as g:
+            g.writelines(good)
         os.replace(path + ".tmp", path + ".part")
         if good:
-            last = good[-1]; start = last; n = len(good)
+            last = json.loads(good[-1])["t"]; start = last; n = len(good)
     with gzip.open(path + ".part", "at") as f:
         while True:
             q = {"symbols": sym, "timeframe": "30Min", "start": start, "end": sys.argv[3], "adjustment": "all", "feed": "sip", "limit": 10000}
