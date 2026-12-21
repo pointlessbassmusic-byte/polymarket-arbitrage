@@ -1,0 +1,43 @@
+# Program 5 batch 6 (registered 2026-12-21, before any fetch or score): frequency and combinations
+
+The user approved three steps: a cost map, more frequent SPY put spreads, and a combined book. Two are measurements
+(no pass or fail) and are specified here so nothing is chosen after seeing numbers. One is a test.
+
+## M1 Cost map (measurement)
+Quoted spread by fund and time of day, from Alpaca historical NBBO quotes (read-only; not committed; a summary table of
+medians IS committed, as derived statistics).
+Funds: SPY QQQ IWM TLT IEF GLD SLV XLY XLP USO. New York times: 08:00, 09:31, 10:00, 12:00, 15:00, 15:55, 16:30,
+19:00. Days: the first full session of each month, 2024-06 to 2026-11 (30 days). One quote per cell: the last NBBO
+quote in the 60 seconds before the time (10 minutes before, for 08:00, 16:30 and 19:00). Valid if bid > 0, ask > bid,
+spread < 2% of mid. Output: median and mean spread in bp of mid and the share of valid cells, per fund and time.
+2,400 calls at 50 a minute; announced to Mandel.
+Use: from the next batch on, a test's cost is the measured half-spread at its fill time on each side, instead of a
+flat 1 to 3 bp.
+
+## 6.1 and 6.2 SPY put spreads entered every week (test)
+Data: Mandel's archived SPY chain (dolt-chain-SPY, 1,232 quote dates, 2019-02 to 2026-10, bid and ask); settlement at
+SPY's raw close on the expiration date (Alpaca raw daily bars). Fills: sell at the bid, buy at the ask, hold to expiry.
+Registry check: program 3's 4.2 (monthly, +3.5% of maximum loss a month, t 1.92) and 5.4 (weekly cash-secured puts,
+t 1.68) are the parents; T-131 at Mandel is daily closes. Both tests here are variations and are marked so.
+Entry dates: the first quote date of each ISO week. Returns overlap, so every t is cluster-robust with clusters =
+calendar month of the expiration. Return = (credit - max(0, Ks - S) + max(0, Kl - S)) / (width - credit); entries
+with no positive credit or no valid pair are skipped and counted.
+6.1 Monthly-length spreads entered weekly: expiry nearest 30 days (21 to 45), short strike nearest 5% below the
+    entry-day raw close, long strike nearest 10% below (4.2's rule, unchanged).
+    A: all weeks, mean > 0, t >= 2. B: only weeks that are NOT the first quote date of a month (the entries 4.2 did
+    not use), t >= 1. C: expirations in 2023-2026, t >= 1.
+6.2 Short spreads: expiry nearest 7 days (3 to 10), short strike nearest 2% below the close, long nearest 4% below.
+    A: all weeks, t >= 2. B: expirations in 2023-2026, t >= 1. C: the wider pair 3% / 6%, all weeks, t >= 1.
+Reported: return per week on capital held (spreads open at once x maximum loss), win rate, worst trade, skipped
+counts, the same at mids, and $0.013 a share of entry commission.
+
+## M2 Combined book (measurement)
+Monthly returns, 2019-03 to 2026-09 where each exists, of the ideas now on forward record, each as registered:
+(a) GLD and SLV close to next open, equal weight, net of 2 bp a night; (b) XLY minus XLP on FOMC decision days, close
+to close, net of 4 bp; (c) long-bond auction days: short TLT 09:30 to 13:00, long 13:00 to 16:00, net of 4 bp;
+(d) SPY bull put spread, monthly, on maximum loss (4.2); plus (e) SPY buy and hold as the benchmark, not a member.
+Output: each sleeve's monthly mean, volatility and Sharpe; the correlation matrix; the Sharpe of the equal-risk
+combination (each sleeve scaled to the same full-sample volatility); the worst month and worst 12 months.
+Caveat written now: every sleeve was chosen because it looked good on this history, so the combined Sharpe is an
+upper bound, not an estimate. The number that matters is the correlation matrix, which selection does not inflate
+much. No sizing is derived from this.
