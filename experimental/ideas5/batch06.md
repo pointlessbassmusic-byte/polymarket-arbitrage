@@ -41,3 +41,9 @@ combination (each sleeve scaled to the same full-sample volatility); the worst m
 Caveat written now: every sleeve was chosen because it looked good on this history, so the combined Sharpe is an
 upper bound, not an estimate. The number that matters is the correlation matrix, which selection does not inflate
 much. No sizing is derived from this.
+
+## Amendment A1 to 6.2 (2026-12-21, before any return was computed or printed)
+The scorer stopped on its own check: fewer than six entries have an expiry 3 to 10 days ahead. A count of archived
+rows by weeks to expiry (no prices) shows the archive holds no expiry under 7 days; the shortest group is 7 to 13 days.
+6.2 is changed to: expiry nearest 10 days inside 7 to 20 days. Strikes, parts and reporting are unchanged. Nothing was
+recorded or printed for 6.1 either (the scorer prints only after all tests are recorded).
