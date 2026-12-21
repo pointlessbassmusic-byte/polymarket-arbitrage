@@ -189,6 +189,11 @@ def one(mk, S: dict, lg: str, ev: dict, m: dict, gs: dict) -> None:
             f = fair(mk, a["d"], st, srv == long_id)
             row.update(f=round(f, 4), d=round(a["d"], 4), games_since=st["done"] - a["done"])
     log("ticks.jsonl", row)
+    hi = S.setdefault("hi_done", {})
+    if st and st["done"] < hi.get(slug, 0):                   # amendment 3: the feed went backwards; ignore the tick
+        return
+    if st:
+        hi[slug] = st["done"]
     if f is None or not ok_book:
         return
     bid, ask = q["bid"], q["ask"]

@@ -7,7 +7,8 @@ order route exists in this file. Writes only under $MANDEL_REC_STATE.
 Dependencies: standard library and httpx. Rules are the registered ones in
 experimental/sportsdaytrader/prereg/SDT-007_tennis_markov_fade_paper.md
 (amendment 1: no entry on a game state older than 180 s; amendment 2: no entry
-once a match stands at one set all, since the deciding-set format is not known).
+once a match stands at one set all, since the deciding-set format is not known;
+amendment 3: a tick whose games count went backwards is ignored).
 
 Files in the state directory: state.json (resume), ticks-YYYYMMDD.jsonl[.gz],
 obs.jsonl (one row per completed game, 5-minute forward mid filled in later),
@@ -210,6 +211,7 @@ class Recorder:
         for k in [k for k in S["anchor"] if S["anchor"][k]["t"] < t - 36 * 3600 and k not in S["pos"]]:
             S["anchor"].pop(k)
             S["last_done"].pop(k, None)
+            S.get("hi_done", {}).pop(k, None)
 
     def one(self, lg: str, ev: dict, m: dict, gs: dict, t: int, tf: str):
         S, slug = self.S, m["slug"]
@@ -232,6 +234,11 @@ class Recorder:
                 f = fair(a["d"], st, srv == long_id)
                 row.update(f=round(f, 4), since=st["done"] - a["done"])
         self.log(tf, row)
+        hi = S.setdefault("hi_done", {})
+        if st and st["done"] < hi.get(slug, 0):               # amendment 3: the feed went backwards; ignore the tick
+            return None
+        if st:
+            hi[slug] = st["done"]
         if f is None or not ok_book:
             return (bid + ask) / 2 if ok_book else None
         mid = (bid + ask) / 2
