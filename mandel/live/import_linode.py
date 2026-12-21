@@ -29,6 +29,9 @@ REPO = MANDEL_ROOT.parent
 DEST = MANDEL_ROOT / "state" / "linode"
 TRACKER = MANDEL_ROOT / "state" / "tracker"
 BRANCHES = ("paper/journal", "capture/status", "live/journal")
+# Journals of arms that are not installed yet. Copied when the branch exists; absent is not an alert and they are not
+# part of the box-silent check until the arm has run (then move the branch into BRANCHES and evidence_graph.BOX_PATHS).
+OPTIONAL_BRANCHES = ("pairs/journal",)
 BOX_PUSHES = TRACKER / "box_pushes.json"
 SPORTS_REPO = REPO.parent / "pointless-repo"       # sibling checkout of the sports repo: the same Linode pushes its telemetry branch
 SPORTS_PATH = "sports/telemetry"
@@ -111,6 +114,24 @@ def fetch(repo: Optional[Path] = None, dest: Optional[Path] = None, pushes_path:
     return out
 
 
+def fetch_optional(repo: Optional[Path] = None, dest: Optional[Path] = None) -> dict:
+    repo, dest = repo or REPO, dest or DEST
+    out = {}
+    for b in OPTIONAL_BRANCHES:
+        try:
+            _git("fetch", "-q", "origin", b, repo=repo)
+            files = [f for f in _git("ls-tree", "--name-only", f"origin/{b}", repo=repo).split() if f]
+        except subprocess.CalledProcessError:
+            out[b] = None
+            continue
+        d = dest / b.replace("/", "_")
+        d.mkdir(parents=True, exist_ok=True)
+        for f in files:
+            (d / f).write_text(_git("show", f"origin/{b}:{f}", repo=repo))
+        out[b] = files
+    return out
+
+
 def mirror_live_arming(journal: Path, ledger=None) -> int:
     """Copy the live runner's 'live.armed' and 'live.halted' rows into Mandel's ledger, once each, as the BOX's report
     (actor "box"): the switch they record exists only because the user wrote it into /etc/mandel-live.env, but a row on
@@ -149,6 +170,7 @@ def main(argv=None) -> int:
     ap.add_argument("--today", type=date.fromisoformat, default=date.today())
     a = ap.parse_args(argv)
     got = fetch()
+    fetch_optional()
     cap = DEST / "capture_status"
     for name, target in (("status.json", "capture_status.json"), ("calibration.json", "calibration.json")):
         if (cap / name).exists():

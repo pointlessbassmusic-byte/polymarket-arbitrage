@@ -468,3 +468,13 @@ bought: GLD shares from an assigned put spread of the wide sleeve are left for a
 apart from T-559 (`tracker.split_syms`). To start it: re-run `deploy/paper/install.sh` with the new PIN after a
 session's reconcile, then add the env line. To stop it: remove the line; a share already held is sold at the next
 open only while the line is present, so remove it after an open, or sell the share by hand.
+
+### FOMC pairs paper arm (T-958)
+
+`mandel/live/pairs.py`, installed by `deploy/pairs/install.sh` with a PIN. It runs on its OWN Alpaca paper account
+(`/etc/mandel-pairs.env`; the installer refuses the first paper account's key), keeps its state in
+`~/mandel-pairs-state` (KILL file stops orders) and pushes its journal to branch `pairs/journal`, which
+`import_linode` copies when it exists. It acts on two sessions per scheduled FOMC decision: the close before (enter,
+short leg first) and the decision day's close (exit). `DECISION_DAYS` in the module is pinned to the stored calendar
+by a test: add the next year's days when the Fed publishes them. Once the arm has run, move `pairs/journal` into
+`import_linode.BRANCHES` and `evidence_graph.BOX_PATHS` so a silent box is alerted on it too.
