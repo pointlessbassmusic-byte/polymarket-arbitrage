@@ -27,3 +27,20 @@ Return = direction x (16:00 price / entry - 1), bp. Days with no break earn zero
     C: QQQ 2016-2026 net of 3 bp, t >= 1.
 Reported: share of days with a break, long and short legs apart, years one by one for 3.1.
 Accounting: day trades, no financing, no dividend inside a session; bars adjusted (ratios within a day are unaffected).
+
+## After scoring (2026-12-21)
+Fetch note: the pull took 734 calls, not the 40 estimated (pages hold about 190 bars); one rate-limit wait; Mandel was
+told while it ran.
+All five fail the three-part bar. Two are near misses and both survive BH within program 5.
+- 3.1 SPY opening range: +6.06 bp a trade in 2021-2026 (t 2.93), -1.67 bp in 2016-2020 (t -0.74); QQQ net -0.38 bp.
+  Positive every year from 2022, negative or flat before. Fails on B and C.
+- 3.3 TLT opening range: +5.35 bp in 2021-2026 (t 3.57), +1.35 bp in 2016-2020 (t 0.80, bar 1.0); GLD net of 3 bp
+  +1.09 bp (t 1.02). Fails on B by a small margin. Gross over all years: TLT +3.51 bp (t 3.12), GLD +4.09 bp (t 3.82);
+  TLT longs and shorts both positive (t 2.4 and 2.1).
+- 3.2 Large-move days: nothing in the last half hour (+0.13 bp, t 0.07).
+- 3.4 Fading failed breaks: -1.95 bp (t -0.90).
+- 3.5 First-hour range: +2.37 bp (t 1.26) and zero in 2016-2020.
+Reading: breakouts of the first half hour continue in bonds and gold more reliably than in stocks, but after 3 bp of
+cost only about 1 bp a trade is left, and the stop fill is assumed at the range level with no slippage beyond that
+3 bp. Not a pass. The one honest next step is a fresh-asset check (batch 4), since TLT and GLD were chosen before
+seeing any result but the era split failed.
