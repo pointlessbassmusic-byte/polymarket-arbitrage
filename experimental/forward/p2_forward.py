@@ -1,6 +1,8 @@
 """Forward paper record for program 2's two FORWARD candidates (experimental/ideas2/SUMMARY.md).
 Frozen 2026-12-17: only sessions on or after FREEZE are ever logged; nothing before it is backfilled.
-Data: Mandel's archived daily histories, read-only via `git show origin/claude/mandel-genesis:...` (no third-party fetch).
+Data: Alpaca daily bars (SIP feed, split- and dividend-adjusted; paper market-data keys injected by the proxy for
+data.alpaca.markets only) from 2026-12-21; Mandel's archive (read-only via git show) is the fallback if Alpaca fails.
+The FOMC calendar still comes from Mandel's archive.
 Append-only: experimental/forward/P2_forward.jsonl, one row per (rule, session), written once.
 Rules:
   metals_overnight: buy GLD and SLV at the close, sell at the next open; row = mean of the two overnight returns
@@ -18,7 +20,24 @@ def archive(name):
     return [json.loads(l) for l in gzip.open(io.BytesIO(raw), "rt")]
 
 
+def alpaca_bars(sym):
+    import time, urllib.parse, urllib.request
+    q = {"timeframe": "1Day", "start": str(FREEZE - dt.timedelta(days=15)), "adjustment": "all", "feed": "sip", "limit": 10000}
+    time.sleep(0.4)
+    url = "https://data.alpaca.markets/v2/stocks/" + sym + "/bars?" + urllib.parse.urlencode(q)
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research-reader"}), timeout=60) as r:
+        d = json.load(r)
+    # adjusted series: open/close already carry dividends and splits, so adjclose = close
+    return {dt.date.fromisoformat(b["t"][:10]): (b["o"], b["c"], b["c"]) for b in d.get("bars") or []}
+
+
 def bars(sym):
+    try:
+        out = alpaca_bars(sym)
+        if out:
+            return out
+    except Exception as e:
+        print("alpaca failed for", sym, type(e).__name__, "- using Mandel's archive")
     out = {}
     for x in archive(f"daily-history-{sym}"):
         v = x["value"]
@@ -57,7 +76,7 @@ def log():
         for r in new:
             r["logged_ts"] = now; f.write(json.dumps(r) + "\n")
     last = max(days) if days else None
-    print(f"logged {len(new)} new rows; archive has GLD/SLV through {last}")
+    print(f"logged {len(new)} new rows; price data has GLD/SLV through {last}")
 
 
 def read():

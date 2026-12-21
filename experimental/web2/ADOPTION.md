@@ -250,3 +250,9 @@ Crypto volume-shock continuation is positive in six parts but never t >= 2.
 
 Note from Mandel's sweep (2026-12-21): any Kalshi combo-quoter idea must first pass the RFQ access check and the scalar
 settlement control; the Sports Combo Credit Program is a promotion, not an edge. Nothing in this session tests combos.
+
+Forward records, 2026-12-21: (1) new SPY bull put spread record at real quotes (experimental/forward/PUTSPREAD.md,
+registered before any entry; first entry January 2027; read at 24 settled months), the forward test of program 3's 4.2 /
+Mandel's T-131. (2) The program 2 record (metals overnight, FOMC XLY-XLP) now reads Alpaca daily bars (SIP, adjusted)
+with Mandel's archive as fallback; first two metals rows logged (Dec 17, Dec 18). Data: the user's Alpaca PAPER
+market-data keys, stored as network secrets for data.alpaca.markets only; no trading endpoint is ever called.
