@@ -1,0 +1,6 @@
+# Alpaca-sourced market data is not redistributed in this public repo; re-fetch with fetch5_raw.py
+alpaca_*
+
+# dolt_puts_dia_xbi_kre.jsonl.gz: put quotes from the DoltHub database post-no-preference/options (CC BY-SA 4.0).
+# Attribution: post-no-preference via DoltHub. Changes: put rows only, 18-49 days to expiry, delta -0.40 to -0.03,
+# selected dates, compact JSON. Shared under the same licence.
