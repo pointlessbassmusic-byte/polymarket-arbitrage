@@ -26,3 +26,8 @@ Returns are measured against SPY over the same window. No result is printed befo
     (removed minus added) return from close(t) to close(t+250), 2016-2025 effective dates. A: t >= 2. C and B are
     pre-set horizons: B 125 sessions, t >= 1; C 60 sessions, t >= 1. (Overlapping windows across events; t uses one
     observation per event.)
+
+Amendment before any score (2026-12-21): Alpaca bars downloaded for 389 of 392 tickers (834,505 daily bars, 2015-11 to
+2026-12-18). The extract (data/alpaca_sp500changes.jsonl.gz) is NOT committed: the repo is public and Alpaca market data
+is licensed to the account holder. Re-fetch with `fetch3.py alpaca <symbols> 2015-11-01 2026-12-19 sp500changes`.
+Alpaca's own rate limit (HTTP 429) was waited out, not treated as a refusal.
