@@ -26,3 +26,17 @@ structure, not another asset; this is stated here, before scoring. No result is 
 4.5 Treasury slope reverts (unrelated): every 20 business days, z of (DGS10 - DGS2) against its trailing 250 days; the
     next 20 days' change in the slope, OLS (non-overlapping). A: 2002-2026, t <= -2. B: 1990-2001, t <= -1.
     C: the 20-to-10-year slope (DGS20 - DGS10), 2002-2026, t <= -1.
+
+## After scoring (the registration above is unchanged)
+All five fail their bar, but three are worth noting:
+- 4.1 crypto volume-shock continuation on fresh data: positive in all three parts (SOL t +1.55, BTC 2016-18 t +1.78,
+  ETH 2021-23 t +1.04), with A under 2. With batch 3 that is six parts, all positive, none reaching 2 alone: a small
+  continuation effect is plausible but not shown. No further crypto variants (the family would grow without new data).
+- 4.2 real-quote SPY bull put spread: +3.5% of maximum loss a month at real bids and asks (t +1.92), mid-month entries
+  +3.1% (t +1.55), 3%/8% strikes +3.8% (t +1.38). Just short of the bar on 92 months. This is the first real-price test
+  of T-131; it holds up in direction and size but not yet in significance. It needs a forward record with live option
+  quotes, which no keyless source provides.
+- 4.5 Treasury slope: it TRENDS rather than reverts, in both A (slope +1.63 bp per z, t +2.52) and the 1990-2001 holdout
+  (t +2.69); the 20-to-10-year slope shows nothing (t -0.27). Opposite of the claim, so a fail; queued for a fresh test of
+  slope momentum (1977-1989 and the 5-to-2-year slope).
+4.3 real-quote short straddle +4% of premium, t +0.60 (fail). 4.4 traded skew: A t +0.74 (fail), mid-month t +3.93.

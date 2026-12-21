@@ -242,3 +242,8 @@ weekend gap fill, bill-auction concessions, withheld taxes as a payroll nowcast)
 Program 3, batch 3: all five rejected (quad-witching Monday reversal, Treasury net-cash days, oil roll window, gold
 festival season, crypto volume-shock reversal). Crypto volume shocks continued in every part (t +1.2 to +1.7); a fresh
 continuation test on SOL and BTC 2016-18 is queued.
+
+Program 3, batch 4: all five below their bars. Notable: the real-quote SPY bull put spread (the first real-price test of
+T-131) earned +3.5% of maximum loss a month at real bid/ask (t +1.92, 92 months): right direction and size, not yet
+significant. Treasury 10y-2y slope trends rather than reverts (t +2.52 and +2.69 in two eras): queued for a fresh test.
+Crypto volume-shock continuation is positive in six parts but never t >= 2.

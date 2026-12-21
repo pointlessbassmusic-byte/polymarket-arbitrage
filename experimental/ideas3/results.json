@@ -194,10 +194,75 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "4.1",
+   "idea": "reversed 3.5 on fresh data: crypto volume shocks continue over 24 h",
+   "stat": "A +29.019 t +1.55 n 1034 | B +38.262 t +1.78 n 637 | C +24.155 t +1.04 n 613",
+   "p": 0.06100009297881226,
+   "p_B": 0.03758810924071102,
+   "p_C": 0.14861425234161635,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.2",
+   "idea": "real-quote SPY bull put spread (5%/10% OTM, ~30 DTE) earns a positive return on max loss",
+   "stat": "A +0.035 t +1.92 n 92 | B +0.031 t +1.55 n 91 | C +0.038 t +1.38 n 92",
+   "p": 0.027260553440317234,
+   "p_B": 0.06037416160387779,
+   "p_C": 0.08309666648778383,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.3",
+   "idea": "real-quote SPY short ATM straddle (~30 DTE) earns a positive return on premium",
+   "stat": "A +0.040 t +0.60 n 92 | B +0.017 t +0.17 n 91 | C -0.030 t -0.39 n 92",
+   "p": 0.27556261861924514,
+   "p_B": 0.43262204164962276,
+   "p_C": 0.6524158775091851,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.4",
+   "idea": "traded 25-delta skew predicts SPY's next-month return (positive)",
+   "stat": "A +0.219 t +0.74 n 91 | B +0.504 t +3.93 n 91 | C +0.073 t +0.24 n 92",
+   "p": 0.22933495188024633,
+   "p_B": 4.274330887994316e-05,
+   "p_C": 0.4040263707275993,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.5",
+   "idea": "Treasury 10y-2y slope reverts over 20 days",
+   "stat": "A +1.632 t +2.52 n 311 | B +2.195 t +2.69 n 150 | C -0.092 t -0.27 n 309",
+   "p": 0.994207550568444,
+   "p_B": 0.9964141335666099,
+   "p_C": 0.3926363252219368,
+   "own_pass": false,
+   "batch": 4,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 15,
+ "n_tests": 20,
  "bh_cutoff_rank": 0,
- "joint_n": 114,
+ "joint_n": 119,
  "joint_cutoff_rank": 22
 }
