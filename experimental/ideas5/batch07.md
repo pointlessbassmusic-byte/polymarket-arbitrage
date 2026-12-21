@@ -27,3 +27,17 @@ Reported: longs and shorts apart, share of days with a fill, the mean of the opp
 Known weakness, stated now: with half-hour bars a fill is known to have happened in the bar but not what followed
 inside it; exits at bar closes avoid needing that order. A pass here goes to a one-minute refill before any forward
 record, as batch 5 did for breakouts.
+
+## After scoring (2026-12-21)
+All five fail; none is close. Net bp a filled order:
+- 7.1 Prior day's range, stocks: SPY -0.65 (t -0.45), QQQ -1.98, SPY 2021-2026 -1.83.
+- 7.2 Bonds, gold, oil: GLD -2.33 (t -1.93), TLT -2.48 (t -2.20), USO -0.19.
+- 7.3 Exit after one more half hour: SPY -0.86 (t -1.21), QQQ +0.22, GLD -1.49 (t -1.93).
+- 7.4 Prior close after a gap: SPY -2.23, QQQ -3.47, GLD +0.73 (t 0.46).
+- 7.5 Weekly open: SPY -3.11, QQQ -5.12, TLT -3.68 (t -1.68).
+Reading: the prior day's high and low, the prior close and the weekly open do not act as support or resistance in
+these funds. A resting order at a level is filled when price is moving through it, and on average it keeps going a
+little: the fills lose 1 to 3 bp even with no entry cost. This is the mirror of batches 3-5, where the move through a
+level continued by 2 to 4 bp before costs and a stop order could not capture it. Together: the continuation past a
+level is real and small, it is too small to chase, and it is a cost to anyone resting at the level.
+The family is parked. No one-minute refill is needed for a failure.
