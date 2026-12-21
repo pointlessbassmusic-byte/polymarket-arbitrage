@@ -270,3 +270,35 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
+
+def store_bundle(dirs: list, archive=None) -> dict:
+    """Merge the derived rows of one or more run folders into the out-of-git archive bundle ``alpaca-quote-rows``."""
+    from mandel.archive import Archive
+    archive = archive or Archive()
+    seen, rows = set(), []
+    now = datetime.now(ET).isoformat()
+    for d in dirs:
+        fp = Path(d) / "quote_rows.jsonl"
+        if not fp.exists():
+            continue
+        with fp.open() as fh:
+            for line in fh:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                key = (r["d"], r["s"])
+                if key in seen:
+                    continue
+                seen.add(key)
+                rows.append({"source": "alpaca-sip", "kind": "quote-row", "key": f"{r['d']}:{r['s']}", "observed_at": now,
+                             "available_at": now, "value": r})
+    rows.sort(key=lambda x: x["key"])
+    archive.store("alpaca-quote-rows", "data", rows,
+                  recipe=("mandel.data.alpaca_quotes (main, then store_bundle): Alpaca market-data v2 SIP quotes, first valid quote "
+                          "at or after 09:31:00 and 09:30:30 ET and last valid quote before the close, reduced to bp rows against "
+                          "Yahoo prints (split ratios recovered)"),
+                  tags=["alpaca", "quotes", "T-920", "T-932", "T-955"], in_git=False,
+                  schema="value = {d, s, open_spread_bp, close_spread_bp, open_lag_s, open_mid_bp, open30_mid_bp, close_mid_bp}")
+    return {"rows": len(rows), "days": len({r["value"]["d"] for r in rows}), "symbols": len({r["value"]["s"] for r in rows})}

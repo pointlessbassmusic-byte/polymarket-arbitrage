@@ -1301,3 +1301,191 @@ def b16_gld_nav_night(archive):
 
 HARNESSES.update({"b16_gld_nav_night": b16_gld_nav_night})
 THEORY_MAP.update({"T-935": "b16_gld_nav_night"})
+
+
+# ---------------------------------------- T-920, T-932, T-955: overnight results re-measured with SIP quotes (alpaca-quote-rows)
+def _quote_rows(archive) -> dict:
+    """day -> symbol -> derived quote row."""
+    out = {}
+    for r in archive.load("alpaca-quote-rows"):
+        v = r["value"]
+        out.setdefault(v["d"], {})[v["s"]] = v
+    return out
+
+
+def _halves_1822(days: list, x: np.ndarray) -> dict:
+    out = {}
+    for name, lo, hi in (("2018-2022", "2018-01-01", "2022-12-31"), ("2023-on", "2023-01-01", "2099-12-31")):
+        m = np.array([lo <= d <= hi for d in days])
+        out[name] = {"n": int(m.sum()), "mean_bp": float(x[m].mean() * 1e4) if m.sum() else None,
+                     "nw_t": _nw_t(x[m]) if m.sum() > 30 else None}
+    return out
+
+
+def b16_quote_open_recheck(archive):
+    """T-920: T-891's miners-minus-placebo night and T-549's QQQ/IWM gap with the 09:31 NBBO mid as the open."""
+    syms = MINERS + PLACEBO + ("SPY", "QQQ", "IWM")
+    miss = _need(archive, ["alpaca-quote-rows"] + [f"daily-history-{s}" for s in syms])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    q = _quote_rows(archive)
+    bars = {s: _ohlc(archive, s) for s in syms}
+    on = {s: overnight(bars[s]) for s in syms}
+    betas = {}
+    for s in MINERS + PLACEBO:
+        ds = [d for d in on[s] if "2010-01-01" <= d <= "2017-12-31" and d in on["SPY"]]
+        y, x = np.array([on[s][d] for d in ds]), np.array([on["SPY"][d] for d in ds])
+        betas[s] = float(np.cov(x, y)[0, 1] / np.var(x, ddof=1))
+    seven = MINERS + PLACEBO + ("SPY",)
+
+    def om(s, d):
+        v = (q.get(d) or {}).get(s) or {}
+        return None if v.get("open_mid_bp") is None else v["open_mid_bp"] / 1e4
+    cand = [d for d in sorted(on["SPY"]) if d >= "2018-01-01" and all(d in on[s] for s in seven)]
+    days = [d for d in cand if all(om(s, d) is not None for s in seven)]
+
+    def diff(mid: bool):
+        def o(s, d):
+            return on[s][d] + (om(s, d) if mid else 0.0)
+        return np.array([np.mean([o(s, d) - betas[s] * o("SPY", d) for s in MINERS])
+                         - np.mean([o(s, d) - betas[s] * o("SPY", d) for s in PLACEBO]) for d in days])
+    d_first, d_mid = diff(False), diff(True)
+    ratio = float(d_mid.mean() / d_first.mean()) if d_first.mean() else float("nan")
+    gaps = {}
+    for s in ("QQQ", "IWM"):
+        ds = [d for d in sorted(on[s]) if d >= "2018-01-01" and om(s, d) is not None]
+        g_first = np.array([on[s][d] - math.log(bars[s][d][1] / bars[s][d][0]) for d in ds])
+        g_mid = np.array([on[s][d] + om(s, d) - (math.log(bars[s][d][1] / bars[s][d][0]) - om(s, d)) for d in ds])
+        gaps[s] = {"n": len(ds), "first_trade_gap_bp": float(g_first.mean() * 1e4), "mid_gap_bp": float(g_mid.mean() * 1e4),
+                   "mid_nw_t": _nw_t(g_mid)}
+    open_vs_mid = {s: float(np.mean([-om(s, d) for d in days]) * 1e4) for s in seven}
+    stat = {"n": len(days), "nights_dropped_no_quote": len(cand) - len(days), "betas_2010_2017": betas,
+            "first_trade_diff_bp": float(d_first.mean() * 1e4), "first_trade_nw_t": _nw_t(d_first),
+            "mid_open_diff_bp": float(d_mid.mean() * 1e4), "mid_open_nw_t": _nw_t(d_mid), "ratio": ratio,
+            "halves_mid": _halves_1822(days, d_mid), "qqq_iwm": gaps, "official_open_minus_0931_mid_bp": open_vs_mid}
+    n = len(days)
+    if n < 1800:
+        return _out(stat, n, "inconclusive", f"{n} nights with a valid 09:31 quote for all seven funds < min_n 1800")
+    t = stat["mid_open_nw_t"]
+    ok = d_mid.mean() > 0 and t >= 1.65 and ratio >= 0.5 and all(g["mid_gap_bp"] > 0 for g in gaps.values())
+    reason = (f"{n} nights 2018 on: miners minus placebo {d_first.mean() * 1e4:+.2f} bp with first-trade opens, "
+              f"{d_mid.mean() * 1e4:+.2f} bp with the 09:31 mid (NW t {t:.2f}, ratio {ratio:.2f}; bar t >= 1.65, ratio >= 0.5); "
+              f"QQQ gap {gaps['QQQ']['mid_gap_bp']:+.2f} bp (first trade {gaps['QQQ']['first_trade_gap_bp']:+.2f}), IWM "
+              f"{gaps['IWM']['mid_gap_bp']:+.2f} bp (first trade {gaps['IWM']['first_trade_gap_bp']:+.2f}); bar: both > 0")
+    return _out(stat, n, "supported" if ok else "not_supported", reason)
+
+
+def b16_miners_quoted_cost(archive):
+    """T-932: the miners night after the quoted half-spreads at the prior close and at 09:31."""
+    miss = _need(archive, ["alpaca-quote-rows"] + [f"daily-history-{s}" for s in MINERS + ("SPY",)])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    q = _quote_rows(archive)
+    on = {s: overnight(_ohlc(archive, s)) for s in MINERS + ("SPY",)}
+    betas = {}
+    for s in MINERS:
+        ds = [d for d in on[s] if "2010-01-01" <= d <= "2017-12-31" and d in on["SPY"]]
+        y, x = np.array([on[s][d] for d in ds]), np.array([on["SPY"][d] for d in ds])
+        betas[s] = float(np.cov(x, y)[0, 1] / np.var(x, ddof=1))
+    qdays = sorted(q)
+    prev = {qdays[i]: qdays[i - 1] for i in range(1, len(qdays))}
+    days = [d for d in sorted(on["SPY"]) if d >= "2018-01-01" and d in prev and all(d in on[s] for s in MINERS)]
+    net, netb, used, no_quote = [], [], [], 0
+    for d in days:
+        costs = []
+        for s in MINERS:
+            a, c = (q[d].get(s) or {}).get("open_spread_bp"), (q[prev[d]].get(s) or {}).get("close_spread_bp")
+            if a is not None and c is not None:
+                costs.append((a + c) / 2 / 1e4)
+        if not costs:
+            no_quote += 1
+            continue
+        raw = float(np.mean([on[s][d] for s in MINERS]))
+        cost = float(np.mean(costs))
+        net.append(raw - cost)
+        netb.append(float(np.mean([on[s][d] - betas[s] * on["SPY"][d] for s in MINERS])) - cost)
+        used.append(d)
+    net, netb = np.array(net), np.array(netb)
+    hs, by_year = [], {}
+    for d in qdays:
+        for s in MINERS:
+            v = q[d].get(s) or {}
+            for k in ("open_spread_bp", "close_spread_bp"):
+                if v.get(k) is not None:
+                    by_year.setdefault(d[:4], {}).setdefault(s, []).append(v[k] / 2)
+                    if d >= "2024-01-01":
+                        hs.append((s, v[k] / 2))
+    half = float(np.mean([np.mean([x for s2, x in hs if s2 == s]) for s in MINERS])) if hs else float("nan")
+    stat = {"n": len(used), "nights_no_quote": no_quote, "half_spread_bp_2024_on": half,
+            "half_spread_by_year": {y: {s: round(float(np.mean(v)), 2) for s, v in d_.items()} for y, d_ in sorted(by_year.items())},
+            "net_bp": float(net.mean() * 1e4) if len(net) else None, "net_nw_t": _nw_t(net) if len(net) > 30 else None,
+            "net_beta_adjusted_bp": float(netb.mean() * 1e4) if len(netb) else None,
+            "net_beta_adjusted_nw_t": _nw_t(netb) if len(netb) > 30 else None,
+            "halves_net": _halves_1822(used, net) if len(net) else {}}
+    n = len(used)
+    if n < 1500:
+        return _out(stat, n, "inconclusive", f"{n} nights with quotes < min_n 1500")
+    a_ok = half <= 3.0
+    b_ok = net.mean() > 0 and stat["net_nw_t"] >= 1.65
+    reason = (f"(a) mean quoted half-spread 2024 on {half:.2f} bp a side over GDX, GDXJ, SIL at the close and 09:31 (bar <= 3.0): "
+              f"{'pass' if a_ok else 'fail'}; (b) {n} nights 2018 on, basket night minus both half-spreads {net.mean() * 1e4:+.2f} bp, "
+              f"NW t {stat['net_nw_t']:.2f} (bar > 0, t >= 1.65): {'pass' if b_ok else 'fail'}; beta-adjusted net "
+              f"{netb.mean() * 1e4:+.2f} bp (t {stat['net_beta_adjusted_nw_t']:.2f}), reported")
+    return _out(stat, n, "supported" if (a_ok and b_ok) else "not_supported", reason)
+
+
+FEE_955 = {"GLD": 0.0040, "SLV": 0.0050}
+
+
+def b16_gld_slv_quote_night(archive):
+    """T-955: the GLD+SLV night measured to the 09:31 NBBO mid, against the same nights' close-to-first-trade."""
+    miss = _need(archive, ["alpaca-quote-rows", "daily-history-GLD", "daily-history-SLV"])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    q = _quote_rows(archive)
+    per, per30 = {}, {}
+    for s in ("GLD", "SLV"):
+        bars = _bars_full(archive, s)
+        ds = sorted(bars)
+        for i in range(1, len(ds)):
+            d, d0 = ds[i], ds[i - 1]
+            if d < "2018-01-01":
+                continue
+            v = (q.get(d) or {}).get(s) or {}
+            if v.get("open_mid_bp") is None:
+                continue
+            fee = FEE_955[s] / 365 * (dt.date.fromisoformat(d) - dt.date.fromisoformat(d0)).days
+            first = math.log(bars[d][0] / bars[d0][3]) + fee
+            per.setdefault(d, {})[s] = (first + v["open_mid_bp"] / 1e4, first)
+            if v.get("open30_mid_bp") is not None:
+                per30.setdefault(d, {})[s] = first + v["open30_mid_bp"] / 1e4
+    days = sorted(per)
+    one_fund = sum(1 for d in days if len(per[d]) == 1)
+    mid = np.array([np.mean([x[0] for x in per[d].values()]) for d in days])
+    first = np.array([np.mean([x[1] for x in per[d].values()]) for d in days])
+    ratio = float(mid.mean() / first.mean()) if len(days) and first.mean() else float("nan")
+    by_fund = {}
+    for s in ("GLD", "SLV"):
+        x = np.array([per[d][s][0] for d in days if s in per[d]])
+        f = np.array([per[d][s][1] for d in days if s in per[d]])
+        by_fund[s] = {"n": len(x), "mid_bp": float(x.mean() * 1e4), "nw_t": _nw_t(x), "first_trade_bp": float(f.mean() * 1e4)}
+    m30 = np.array([np.mean(list(per30[d].values())) for d in sorted(per30)])
+    n = len(days)
+    stat = {"n": n, "nights_one_fund_only": one_fund, "mid_bp": float(mid.mean() * 1e4) if n else None,
+            "nw_t": _nw_t(mid) if n > 30 else None, "first_trade_bp": float(first.mean() * 1e4) if n else None,
+            "first_trade_nw_t": _nw_t(first) if n > 30 else None, "ratio": ratio, "by_fund": by_fund,
+            "halves": _halves_1822(days, mid) if n else {},
+            "sensitivity_0930_30_mid_bp": float(m30.mean() * 1e4) if len(m30) else None}
+    if n < 1500:
+        return _out(stat, n, "inconclusive", f"{n} nights with a valid 09:31 quote < min_n 1500")
+    ok = mid.mean() > 0 and stat["nw_t"] >= 2.0 and ratio >= 0.5
+    reason = (f"{n} nights 2018 on: GLD+SLV close to the 09:31 mid {mid.mean() * 1e4:+.2f} bp (NW t {stat['nw_t']:.2f}, bar >= 2.0) "
+              f"against {first.mean() * 1e4:+.2f} bp to the first trade (ratio {ratio:.2f}, bar >= 0.5); GLD "
+              f"{by_fund['GLD']['mid_bp']:+.2f} / SLV {by_fund['SLV']['mid_bp']:+.2f} bp; 09:30:30 mid "
+              f"{stat['sensitivity_0930_30_mid_bp']:+.2f} bp")
+    return _out(stat, n, "supported" if ok else "not_supported", reason)
+
+
+HARNESSES.update({"b16_quote_open_recheck": b16_quote_open_recheck, "b16_miners_quoted_cost": b16_miners_quoted_cost,
+                  "b16_gld_slv_quote_night": b16_gld_slv_quote_night})
+THEORY_MAP.update({"T-920": "b16_quote_open_recheck", "T-932": "b16_miners_quoted_cost", "T-955": "b16_gld_slv_quote_night"})
