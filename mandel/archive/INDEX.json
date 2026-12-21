@@ -73260,6 +73260,25 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "alpaca-macro-window-marks": {
+   "name": "alpaca-macro-window-marks",
+   "kind": "data",
+   "path": "mandel/archive/data/alpaca-macro-window-marks.jsonl.gz",
+   "created_at": "2026-12-21T20:41:45.821760+00:00",
+   "rows": 2208,
+   "bytes": 85742,
+   "sha256": "0834229328afa01ae7054bd03d47d1bbe239ddfa8d144a33aed800d807606e57",
+   "tags": [
+    "T-960",
+    "T-961",
+    "T-962",
+    "alpaca"
+   ],
+   "recipe": "Alpaca v2 /stocks/bars 1Min SIP raw for SPY,TLT,GLD on CPI, Employment Situation and scheduled FOMC days 2016-01..2026-11, the prior session, and the session after FOMC days; value.marks holds the open and close of the 09:35, 14:00, 14:30 and 15:59 ET bars",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": ""
   }
  }
 }

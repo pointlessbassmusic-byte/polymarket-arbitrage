@@ -26,3 +26,42 @@ def test_ibit_nights_use_prior_close_and_same_day_open():
 def test_wired():
     from mandel.experiments.run import BATCH_HARNESSES, BATCH_THEORY
     assert BATCH_THEORY["b17_tip_month_end"] == "T-907" and "b17_ibit_overnight" in BATCH_HARNESSES
+
+
+class _FakeArchive:
+    def __init__(self, bundles):
+        self.b = bundles
+
+    def load(self, name):
+        return iter(self.b[name])
+
+    def get(self, name):
+        if name not in self.b:
+            raise KeyError(name)
+        return name
+
+
+def _mk(day, sym, m):
+    return {"value": {"day": day, "symbol": sym, "last_bar": "16:00", "marks": {k: {"o": v, "c": v} for k, v in m.items()}}, "observed_at": day}
+
+
+def test_macro_cells_sign_direction_cost_and_early_close_drop():
+    days = ["2020-01-13", "2020-01-14", "2020-01-15"]
+    spy = [{"value": {"day": d}, "observed_at": d} for d in days]
+    marks = []
+    for s in b.FUNDS_MACRO:
+        marks += [_mk("2020-01-13", s, {"15:59": 100.0}),
+                  _mk("2020-01-14", s, {"09:35": 101.0, "14:00": 100.0, "14:30": 101.0, "15:59": 102.01}),
+                  _mk("2020-01-15", s, {"15:59": 103.0})]
+    arch = _FakeArchive({"alpaca-macro-window-marks": marks, "daily-history-SPY": spy,
+                         "macro-release-cpi": [{"value": {"day": "2020-01-14"}}], "macro-release-employment-situation": [{"value": {"day": "2020-01-14"}}],
+                         "fomc-meetings": [{"value": {"decision_day": "2020-01-14", "scheduled": True}}]})
+    c = b.macro_cells(arch)["cells"]
+    assert abs(c["cpi-follow:SPY"][0][1] - (0.01 - 0.0002)) < 1e-9           # up gap, then +1%: followed
+    assert c["nfp-follow:SPY"] == []                                        # the shared day is counted once, under CPI
+    assert abs(c["fomc-fade:TLT"][0][1] - (-(102.01 / 101 - 1) - 0.0002)) < 1e-9     # the move went on: the fade lost
+    assert abs(c["fomc-next:GLD"][0][1] - ((103 / 102.01 - 1) - 0.0002)) < 1e-9
+    assert b._early_close("2024-11-29") and b._early_close("2025-12-24") and not b._early_close("2024-11-22")
+    marks[1]["value"]["last_bar"] = "12:59"                                 # SPY's event day has no bar to the close: dropped
+    c2 = b.macro_cells(arch)
+    assert c2["cells"]["cpi-follow:SPY"] == [] and c2["dropped"]["cpi-follow:SPY"] == 1

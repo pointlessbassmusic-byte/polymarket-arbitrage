@@ -1011,6 +1011,9 @@ BATCH_MODULES = (batch4_fomc, batch4_fact, batch4_carry, batch4_ohlc, batch4_vx,
 BATCH_HARNESSES = {h: fn for m in BATCH_MODULES for h, fn in m.HARNESSES.items()}
 BATCH_THEORY = {h: tid for m in BATCH_MODULES for tid, h in m.THEORY_MAP.items()}
 BATCH_BUNDLES = {
+    "b17_macro_gap_follow": ["alpaca-macro-window-marks", "daily-history-SPY", "fomc-meetings", "macro-release-cpi", "macro-release-employment-situation"],
+    "b17_fomc_fade": ["alpaca-macro-window-marks", "daily-history-SPY", "fomc-meetings", "macro-release-cpi", "macro-release-employment-situation"],
+    "b17_fomc_next_day": ["alpaca-macro-window-marks", "daily-history-SPY", "fomc-meetings", "macro-release-cpi", "macro-release-employment-situation"],
     "b17_bndx_month_end": ["daily-history-BNDX"],
     "b17_metal_wrapper_dispersion": ["daily-history-AAAU", "daily-history-BAR", "daily-history-GLD", "daily-history-GLDM", "daily-history-IAU", "daily-history-SGOL", "daily-history-SIVR", "daily-history-SLV"],
     "b17_ibit_overnight": ["coinbase-session-marks-BTC-USD", "daily-history-IBIT"],

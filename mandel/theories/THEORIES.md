@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `34a2e520755ac3c7`). 893 theories. supported 67, not_supported 352, inconclusive 59, untested 93, blocked 299, parked 23.
+Rendered from `registry.json` (hash `7389fde0e954047d`). 896 theories. supported 67, not_supported 355, inconclusive 59, untested 93, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1070,7 +1070,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b9db2dd0: supported — 2248 nights 2018 on: GLD+SLV close to the 09:31 mid +6.06 bp (NW t 2.64, bar >= 2.0) against +6.79 bp to the first trade (ratio 0.89, bar >= 0.5); GLD +5.41 / SLV +6.69 bp; 09:30:30 mid +5.96 bp
 - note: pre-registered 2026-12-21 before any GLD/SLV quote was fetched: T-934 (X-12b41e8f) attributes the miners night to GLD/SLV; T-935 (X-acea46b7) finds the GLD NAV night only +1.65 bp (t 0.87) against +4.79 bp close-to-open, so the open print carries most of it.
 
-## Not Supported (352)
+## Not Supported (355)
 
 ### T-02 · longshot-bias
 
@@ -6545,6 +6545,54 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b16_gld_nav_night
 - result X-acea46b7: not_supported — timing check peaks at the 09:30 bar (corr 0.950); GLD NAV night (close to LBMA PM, fee added back) +1.65 bp, NW t 0.87, n 2181 2018-2026; halves -0.54 / +4.41 bp (t -0.26 / 1.30); close-to-open on the same nights +4.79 bp (ratio 0.34, reported); premium-stripped 2025 on +3.71 bp (n 476); bar: t >= 2.0 and both halves > 0
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-960 · macro-release-open-gap-follow
+
+**Claim.** On CPI and Employment Situation release days (08:30 ET), the direction of each of SPY, TLT and GLD from the prior 16:00 ET close to 09:35 ET continues from 09:35 to 15:59 ET: following it earns a positive mean return after costs.
+
+- kind: underlying-strategy · origin: user-2026-12-21-frequent-windows
+- statistic: per event and fund: sign(P(09:35) / P(prior session 15:59 close) - 1) x (P(15:59) / P(09:35) - 1), minus 2 bp; cells CPI x fund and payrolls x fund (6 cells)
+- null: mean net <= 0
+- procedure: SPY, TLT and GLD one-minute SIP bars on event days 2016-01..2026-11 (CPI and Employment Situation days from the archived release calendars; scheduled FOMC decision days from fomc-meetings). Prices are the minute bar's open at the stated minute. Cost 2 bp a round trip. One Holm family of 12 cells (4 rules x 3 funds) across the three theories registered together; a cell passes with mean net > 0, Holm-adjusted one-sided p < 0.05 on a t-test over events, and a positive mean in both halves of its events by date. Early-close days and days with a missing bar at either minute are dropped and counted. A day that is both CPI and payrolls is counted once under CPI.
+- data: Alpaca market data v2 one-minute bars (SIP), fetched after this registration into a local-only bundle; archived release calendars · min n: 100
+- pass: the theory is supported if at least one of its cells passes the family Holm bar with both halves positive; otherwise not supported. A pass is a backtest: it earns a paper shadow, nothing more
+- controls: registered 2026-12-21 before any minute bar for these days was fetched; direction fixed in advance (follow or fade), no two-sided search; no parameter is tuned; the three theories share one family of 12 cells
+- harness: b17_macro_gap_follow
+- result X-409e5b24: inconclusive — smallest cell has 0 events < min_n 100
+- result X-16591a26: not_supported — CPI and payrolls days 2016-2026, follow the close to 09:35 move to 15:59, net of 2 bp, family of 12 cells: cpi-follow:SPY -9.8 bp (t -1.42, Holm p 1.00); cpi-follow:TLT -5.2 bp (t -0.71, Holm p 1.00); cpi-follow:GLD -7.8 bp (t -1.31, Holm p 1.00); nfp-follow:SPY +0.6 bp (t 0.08, Holm p 1.00); nfp-follow:TLT +1.2 bp (t 0.23, Holm p 1.00); nfp-follow:GLD +3.1 bp (t 0.56, Holm p 1.00). No cell passes
+- note: pre-registered 2026-12-21: macro-release intraday windows, a lane with no earlier test in the registry
+
+### T-961 · fomc-first-half-hour-fade
+
+**Claim.** On scheduled FOMC decision days, the move of each of SPY, TLT and GLD from 14:00 to 14:30 ET reverses from 14:30 to 15:59 ET: fading it earns a positive mean return after costs.
+
+- kind: underlying-strategy · origin: user-2026-12-21-frequent-windows
+- statistic: per event and fund: -sign(P(14:30) / P(14:00) - 1) x (P(15:59) / P(14:30) - 1), minus 2 bp (3 cells)
+- null: mean net <= 0
+- procedure: SPY, TLT and GLD one-minute SIP bars on event days 2016-01..2026-11 (CPI and Employment Situation days from the archived release calendars; scheduled FOMC decision days from fomc-meetings). Prices are the minute bar's open at the stated minute. Cost 2 bp a round trip. One Holm family of 12 cells (4 rules x 3 funds) across the three theories registered together; a cell passes with mean net > 0, Holm-adjusted one-sided p < 0.05 on a t-test over events, and a positive mean in both halves of its events by date. Early-close days and days with a missing bar at either minute are dropped and counted. A day that is both CPI and payrolls is counted once under CPI.
+- data: Alpaca market data v2 one-minute bars (SIP), fetched after this registration into a local-only bundle; archived release calendars · min n: 70
+- pass: the theory is supported if at least one of its cells passes the family Holm bar with both halves positive; otherwise not supported. A pass is a backtest: it earns a paper shadow, nothing more
+- controls: registered 2026-12-21 before any minute bar for these days was fetched; direction fixed in advance (follow or fade), no two-sided search; no parameter is tuned; the three theories share one family of 12 cells
+- harness: b17_fomc_fade
+- result X-e0d76a42: inconclusive — smallest cell has 0 events < min_n 70
+- result X-7a86bb4c: not_supported — FOMC days 2016-2026, fade 14:00-14:30 over 14:30-15:59, net of 2 bp, family of 12 cells: fomc-fade:SPY +1.9 bp (t 0.21, Holm p 1.00); fomc-fade:TLT -2.4 bp (t -0.46, Holm p 1.00); fomc-fade:GLD -9.5 bp (t -1.27, Holm p 1.00). No cell passes
+- note: pre-registered 2026-12-21: macro-release intraday windows, a lane with no earlier test in the registry
+
+### T-962 · fomc-afternoon-next-day-follow
+
+**Claim.** After scheduled FOMC decision days, each of SPY, TLT and GLD continues the next session in the direction of its 14:00 to 15:59 ET move on the decision day: following it from that day's 15:59 to the next session's 15:59 earns a positive mean return after costs.
+
+- kind: underlying-strategy · origin: user-2026-12-21-frequent-windows
+- statistic: per event and fund: sign(P(15:59) / P(14:00) - 1) x (P(next session 15:59) / P(15:59) - 1), minus 2 bp (3 cells)
+- null: mean net <= 0
+- procedure: SPY, TLT and GLD one-minute SIP bars on event days 2016-01..2026-11 (CPI and Employment Situation days from the archived release calendars; scheduled FOMC decision days from fomc-meetings). Prices are the minute bar's open at the stated minute. Cost 2 bp a round trip. One Holm family of 12 cells (4 rules x 3 funds) across the three theories registered together; a cell passes with mean net > 0, Holm-adjusted one-sided p < 0.05 on a t-test over events, and a positive mean in both halves of its events by date. Early-close days and days with a missing bar at either minute are dropped and counted. A day that is both CPI and payrolls is counted once under CPI.
+- data: Alpaca market data v2 one-minute bars (SIP), fetched after this registration into a local-only bundle; archived release calendars · min n: 70
+- pass: the theory is supported if at least one of its cells passes the family Holm bar with both halves positive; otherwise not supported. A pass is a backtest: it earns a paper shadow, nothing more
+- controls: registered 2026-12-21 before any minute bar for these days was fetched; direction fixed in advance (follow or fade), no two-sided search; no parameter is tuned; the three theories share one family of 12 cells
+- harness: b17_fomc_next_day
+- result X-49821c65: inconclusive — smallest cell has 0 events < min_n 70
+- result X-bd8cc978: not_supported — FOMC days 2016-2026, follow 14:00-15:59 to the next session's 15:59, net of 2 bp, family of 12 cells: fomc-next:SPY +13.1 bp (t 1.02, Holm p 1.00); fomc-next:TLT -5.7 bp (t -0.53, Holm p 1.00); fomc-next:GLD +11.4 bp (t 0.94, Holm p 1.00). No cell passes
+- note: pre-registered 2026-12-21: macro-release intraday windows, a lane with no earlier test in the registry
 
 ## Inconclusive (59)
 

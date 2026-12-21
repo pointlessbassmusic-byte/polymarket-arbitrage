@@ -41309,11 +41309,16 @@
     "pass": "the theory is supported if at least one of its cells passes the family Holm bar with both halves positive; otherwise not supported. A pass is a backtest: it earns a paper shadow, nothing more",
     "controls": "registered 2026-12-21 before any minute bar for these days was fetched; direction fixed in advance (follow or fade), no two-sided search; no parameter is tuned; the three theories share one family of 12 cells"
    },
-   "experiments": [],
+   "experiments": [
+    "b17_macro_gap_follow"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-409e5b24",
+    "X-16591a26"
+   ],
    "notes": "pre-registered 2026-12-21: macro-release intraday windows, a lane with no earlier test in the registry"
   },
   {
@@ -41333,11 +41338,16 @@
     "pass": "the theory is supported if at least one of its cells passes the family Holm bar with both halves positive; otherwise not supported. A pass is a backtest: it earns a paper shadow, nothing more",
     "controls": "registered 2026-12-21 before any minute bar for these days was fetched; direction fixed in advance (follow or fade), no two-sided search; no parameter is tuned; the three theories share one family of 12 cells"
    },
-   "experiments": [],
+   "experiments": [
+    "b17_fomc_fade"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-e0d76a42",
+    "X-7a86bb4c"
+   ],
    "notes": "pre-registered 2026-12-21: macro-release intraday windows, a lane with no earlier test in the registry"
   },
   {
@@ -41357,11 +41367,16 @@
     "pass": "the theory is supported if at least one of its cells passes the family Holm bar with both halves positive; otherwise not supported. A pass is a backtest: it earns a paper shadow, nothing more",
     "controls": "registered 2026-12-21 before any minute bar for these days was fetched; direction fixed in advance (follow or fade), no two-sided search; no parameter is tuned; the three theories share one family of 12 cells"
    },
-   "experiments": [],
+   "experiments": [
+    "b17_fomc_next_day"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-49821c65",
+    "X-bd8cc978"
+   ],
    "notes": "pre-registered 2026-12-21: macro-release intraday windows, a lane with no earlier test in the registry"
   }
  ]

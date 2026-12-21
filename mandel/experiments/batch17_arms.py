@@ -318,3 +318,149 @@ def b17_metal_wrapper_dispersion(archive):
 
 HARNESSES.update({"b17_bndx_month_end": b17_bndx_month_end, "b17_metal_wrapper_dispersion": b17_metal_wrapper_dispersion})
 THEORY_MAP.update({"T-913": "b17_bndx_month_end", "T-895": "b17_metal_wrapper_dispersion"})
+
+
+# ------------------------------------------------------------------- T-960, T-961, T-962: macro-release intraday windows
+COST_MACRO = 0.0002        # 2 bp a round trip
+FUNDS_MACRO = ("SPY", "TLT", "GLD")
+LO_MACRO, HI_MACRO = "2016-01-01", "2026-11-30"
+
+
+def _macro_marks(archive) -> dict:
+    out = {}
+    for r in archive.load("alpaca-macro-window-marks"):
+        v = r.get("value") or {}
+        out[(v["day"], v["symbol"])] = v
+    return out
+
+
+def _macro_days(archive, bundle: str, field: str, sess: set) -> list:
+    out = set()
+    for r in archive.load(bundle):
+        v = r.get("value") or {}
+        if v.get("future") or v.get("scheduled") is False:
+            continue
+        d = str(v.get(field) or "")[:10]
+        if LO_MACRO <= d <= HI_MACRO and d in sess:
+            out.add(d)
+    return sorted(out)
+
+
+def _px(marks: dict, day: str, sym: str, hhmm: str, field: str = "o"):
+    v = marks.get((day, sym))
+    if not v or str(v.get("last_bar") or "") < "15:59" or _early_close(day):     # an early close or a broken day is dropped
+        return None
+    m = (v.get("marks") or {}).get(hhmm)
+    return float(m[field]) if m and m.get(field) else None
+
+
+def _early_close(day: str) -> bool:
+    """NYSE 13:00 closes: 24 December, the Friday after Thanksgiving, and 3 July (when they are sessions at all).
+    SIP minute bars go on printing after 13:00 on those days, so the bars cannot say it."""
+    d = dt.date.fromisoformat(day)
+    if (d.month, d.day) in ((12, 24), (7, 3)):
+        return True
+    if d.month == 11 and d.weekday() == 4:
+        thursdays = [x for x in range(1, 31) if dt.date(d.year, 11, x).weekday() == 3]
+        return d.day == thursdays[3] + 1
+    return False
+
+
+def _sgn(x: float) -> float:
+    return 1.0 if x > 0 else (-1.0 if x < 0 else 0.0)
+
+
+def macro_cells(archive) -> dict:
+    """The family's 12 cells: per cell the list of (day, net return). One function so the three harnesses share it."""
+    marks = _macro_marks(archive)
+    sess = sorted({d for d, s in marks if s == "SPY"} | {(r.get("value") or {}).get("day") or r["observed_at"][:10] for r in archive.load("daily-history-SPY")})
+    sset = set(sess)
+    cpi = _macro_days(archive, "macro-release-cpi", "day", sset)
+    nfp = [d for d in _macro_days(archive, "macro-release-employment-situation", "day", sset) if d not in set(cpi)]
+    fomc = _macro_days(archive, "fomc-meetings", "decision_day", sset)
+    cells, dropped = {}, {}
+    for name, days in (("cpi", cpi), ("nfp", nfp)):
+        for f in FUNDS_MACRO:
+            rows = []
+            for d in days:
+                prev = sess[sess.index(d) - 1]
+                p0, p1, p2 = _px(marks, prev, f, "15:59", "c"), _px(marks, d, f, "09:35"), _px(marks, d, f, "15:59")
+                if not (p0 and p1 and p2):
+                    dropped[f"{name}-follow:{f}"] = dropped.get(f"{name}-follow:{f}", 0) + 1
+                    continue
+                rows.append((d, _sgn(p1 / p0 - 1) * (p2 / p1 - 1) - COST_MACRO))
+            cells[f"{name}-follow:{f}"] = rows
+    for f in FUNDS_MACRO:
+        fade, nxt = [], []
+        for d in fomc:
+            a, b, c = _px(marks, d, f, "14:00"), _px(marks, d, f, "14:30"), _px(marks, d, f, "15:59")
+            if not (a and b and c):
+                dropped[f"fomc-fade:{f}"] = dropped.get(f"fomc-fade:{f}", 0) + 1
+            else:
+                fade.append((d, -_sgn(b / a - 1) * (c / b - 1) - COST_MACRO))
+            i = sess.index(d)
+            n1 = _px(marks, sess[i + 1], f, "15:59") if i + 1 < len(sess) else None
+            if not (a and c and n1):
+                dropped[f"fomc-next:{f}"] = dropped.get(f"fomc-next:{f}", 0) + 1
+            else:
+                nxt.append((d, _sgn(c / a - 1) * (n1 / c - 1) - COST_MACRO))
+        cells[f"fomc-fade:{f}"], cells[f"fomc-next:{f}"] = fade, nxt
+    return {"cells": cells, "dropped": dropped}
+
+
+def macro_family(archive) -> dict:
+    fam = macro_cells(archive)
+    out = {}
+    for k, rows in fam["cells"].items():
+        x = np.array([r for _, r in rows])
+        n = len(x)
+        if n < 3:
+            out[k] = {"n": n}
+            continue
+        t = float(x.mean() / (x.std(ddof=1) / math.sqrt(n))) if x.std() > 0 else float("nan")
+        h = n // 2
+        out[k] = {"n": n, "net_bp": float(x.mean() * 1e4), "t": t, "p_one": 0.5 * math.erfc(t / math.sqrt(2)) if np.isfinite(t) else 1.0,
+                  "halves_bp": [float(x[:h].mean() * 1e4), float(x[h:].mean() * 1e4)], "hit": float((x > -COST_MACRO).mean()),
+                  "worst_bp": float(x.min() * 1e4)}
+    ranked = sorted((v["p_one"], k) for k, v in out.items() if "p_one" in v)
+    m, running = len(ranked), 0.0
+    for i, (p, k) in enumerate(ranked):
+        running = max(running, min(1.0, p * (m - i)))
+        out[k]["holm_p"] = running
+        out[k]["passes"] = bool(out[k]["net_bp"] > 0 and running < 0.05 and min(out[k]["halves_bp"]) > 0)
+    return {"cells": out, "dropped": fam["dropped"], "family_size": m}
+
+
+def _macro_verdict(archive, prefixes: tuple, min_n: int, label: str):
+    miss = _need(archive, ["alpaca-macro-window-marks", "macro-release-cpi", "macro-release-employment-situation", "fomc-meetings", "daily-history-SPY"])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    fam = macro_family(archive)
+    mine = {k: v for k, v in fam["cells"].items() if k.startswith(prefixes)}
+    n = min(v["n"] for v in mine.values())
+    stat = {"n": n, "cells": mine, "family_size": fam["family_size"], "dropped": {k: v for k, v in fam["dropped"].items() if k.startswith(prefixes)}}
+    if n < min_n:
+        return _out(stat, n, "inconclusive", f"smallest cell has {n} events < min_n {min_n}")
+    passed = [k for k, v in mine.items() if v.get("passes")]
+    txt = "; ".join(f"{k} {v['net_bp']:+.1f} bp (t {v['t']:.2f}, Holm p {v['holm_p']:.2f})" for k, v in mine.items())
+    return _out(stat, n, "supported" if passed else "not_supported",
+                f"{label}, net of 2 bp, family of {fam['family_size']} cells: {txt}. " + (f"Passing: {', '.join(passed)}" if passed else "No cell passes"))
+
+
+def b17_macro_gap_follow(archive):
+    """T-960: follow the prior-close to 09:35 move through the close on CPI and payrolls days."""
+    return _macro_verdict(archive, ("cpi-follow", "nfp-follow"), 100, "CPI and payrolls days 2016-2026, follow the close to 09:35 move to 15:59")
+
+
+def b17_fomc_fade(archive):
+    """T-961: fade the 14:00 to 14:30 move through the close on FOMC days."""
+    return _macro_verdict(archive, ("fomc-fade",), 70, "FOMC days 2016-2026, fade 14:00-14:30 over 14:30-15:59")
+
+
+def b17_fomc_next_day(archive):
+    """T-962: follow the FOMC afternoon move through the next session's close."""
+    return _macro_verdict(archive, ("fomc-next",), 70, "FOMC days 2016-2026, follow 14:00-15:59 to the next session's 15:59")
+
+
+HARNESSES.update({"b17_macro_gap_follow": b17_macro_gap_follow, "b17_fomc_fade": b17_fomc_fade, "b17_fomc_next_day": b17_fomc_next_day})
+THEORY_MAP.update({"T-960": "b17_macro_gap_follow", "T-961": "b17_fomc_fade", "T-962": "b17_fomc_next_day"})
