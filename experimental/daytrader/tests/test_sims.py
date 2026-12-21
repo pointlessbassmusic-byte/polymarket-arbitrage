@@ -51,3 +51,18 @@ def test_event_sessions():
     got = event_sessions(["2024-01-02T21:10:00.000Z", "2024-01-04T12:00:00.000Z", "2024-01-04T16:00:00.000Z",
                           "2024-01-06T15:00:00.000Z"], sessions, ss)
     assert got == {20240103, 20240104, 20240108}
+
+
+def test_roll_sum_and_deciles():
+    import numpy as np
+    from experimental.daytrader.program5 import roll_sum, decile_series
+    x = np.arange(12, dtype=float).reshape(6, 2)
+    r = roll_sum(x, 2)
+    assert np.isnan(r[:2]).all()
+    assert r[2, 0] == 0 + 2 and r[5, 1] == 7 + 9  # rows t-2, t-1 only
+    x[3, 0] = np.nan
+    r = roll_sum(x, 2)
+    assert np.isnan(r[4, 0]) and np.isnan(r[5, 0]) and r[5, 1] == 16
+    sig = np.tile(np.arange(200.0), (1, 1)); leg = sig / 1e4
+    dec, uni, n, tops = decile_series(sig, leg, np.ones((1, 200), bool))
+    assert abs(dec[0, 9] - 189.5) < 1e-9 and abs(dec[0, 0] - 9.5) < 1e-9 and n[0] == 20
