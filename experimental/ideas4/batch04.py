@@ -107,7 +107,7 @@ otm = lambda o: (lambda R, S: byK(R, S * (1 - o))); dlt = lambda d: (lambda R, S
 m1 = lambda rule, a, b: mt(monthly(rule, lambda s, q: spread(s, q, a, b))[0])
 three("4.1", "sector put spreads at real quotes (5%/10% below spot, ~30 days): monthly mean return on max loss",
       m1("first", otm(0.05), otm(0.10)), m1("mid", otm(0.05), otm(0.10)), m1("first", dlt(-0.20), dlt(-0.10)))
-c1 = lambda rule, pk: mt(monthly(rule, lambda s, q: csp(s, q, pk) * 100 if csp(s, q, pk) is not None else None)[0])
+c1 = lambda rule, pk: mt([v * 100 for v in monthly(rule, lambda s, q: csp(s, q, pk))[0]])
 three("4.2", "sector cash-secured puts at real bids (5% below spot): monthly mean excess return, % of strike",
       c1("first", otm(0.05)), c1("mid", otm(0.05)), c1("first", dlt(-0.20)))
 
