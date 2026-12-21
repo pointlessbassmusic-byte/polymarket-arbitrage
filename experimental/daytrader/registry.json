@@ -391,7 +391,7 @@
   "id": "DT-15a",
   "registered": "2026-12-21",
   "program": "PROGRAM-13.md",
-  "status": "registered",
+  "status": "not_supported",
   "claim": "US stocks: buying at the first open after a Form 4 filing date with officer/director open-market purchases of at least $100,000, exit at that day's close, has a positive mean net return above the market's.",
   "statistic": "OOS (2024-01-02 on) per-day mean net of 30 bp; NW t (5 lags)",
   "pass_bar": "OOS net>0 Holm p<0.05; in-sample net>0; OOS excess over filtered universe >0, t>=2; Nasdaq-listed and other-listed >0; >0 at 50 bp; >=300 OOS events",
@@ -403,12 +403,36 @@
   "id": "DT-15b",
   "registered": "2026-12-21",
   "program": "PROGRAM-13.md",
-  "status": "registered",
+  "status": "not_supported",
   "claim": "US stocks: buying at the first open after a Form 4 filing date with officer/director open-market purchases of at least $100,000, exit at the close two sessions later, has a positive mean net return above the market's.",
   "statistic": "OOS (2024-01-02 on) per-day mean net of 30 bp; NW t (5 lags)",
   "pass_bar": "OOS net>0 Holm p<0.05; in-sample net>0; OOS excess over filtered universe >0, t>=2; Nasdaq-listed and other-listed >0; >0 at 50 bp; >=300 OOS events",
   "cost": "30 bp round trip (50 bp sensitivity)",
   "survivorship": "current symbols + 6,052 recovered old symbols; other delistings missing",
   "family": "program-13 (2 trials); cumulative daytrader N=1,050"
+ },
+ {
+  "id": "DT-16a",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-14.md",
+  "status": "registered",
+  "claim": "US stocks: buying at the quoted ask two minutes after an officer/director purchase filing of at least $100,000 becomes public in the after-hours session (filing accepted 16:00-19:30) and selling at the 09:31 bid next session has a positive mean return.",
+  "statistic": "OOS (2024-01-02 on) per-day mean of exit bid / entry ask - 1; NW t (5 lags)",
+  "pass_bar": "OOS mean>0 Holm p<0.05; in-sample>0; Nasdaq-listed and other-listed >0; >0 at $20M+ a day; >=300 OOS trades; OOS mean > 20 bp",
+  "cost": "measured NBBO at both ends",
+  "survivorship": "current symbols + 6,052 recovered old symbols; other delistings missing",
+  "family": "program-14 (2 trials); cumulative daytrader N=1,052"
+ },
+ {
+  "id": "DT-16b",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-14.md",
+  "status": "registered",
+  "claim": "US stocks: buying at the quoted ask two minutes after an officer/director purchase filing of at least $100,000 becomes public during regular hours (filing accepted 09:30-15:45) and selling at the 09:31 bid next session has a positive mean return.",
+  "statistic": "OOS (2024-01-02 on) per-day mean of exit bid / entry ask - 1; NW t (5 lags)",
+  "pass_bar": "OOS mean>0 Holm p<0.05; in-sample>0; Nasdaq-listed and other-listed >0; >0 at $20M+ a day; >=300 OOS trades; OOS mean > 20 bp",
+  "cost": "measured NBBO at both ends",
+  "survivorship": "current symbols + 6,052 recovered old symbols; other delistings missing",
+  "family": "program-14 (2 trials); cumulative daytrader N=1,052"
  }
 ]
