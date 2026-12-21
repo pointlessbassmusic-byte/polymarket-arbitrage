@@ -149,5 +149,17 @@
   "cost": "1 tick per stop fill + measured half-spread (2,000-trade quote sample) + SEC fee; MOC close exit",
   "status": "registered",
   "family": "T-670's 24 cells; cumulative daytrader N=37"
+ },
+ {
+  "id": "DT-6a",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-4.md",
+  "status": "registered",
+  "claim": "US stocks (non-ETF, prior close > $5, ADV14 >= 1M) that open with |gap| >= 2% on the first session after an Item 2.02 8-K continue in the gap's direction from the open to the close: OOS (2024-01 on) per-day mean net of 10 bp > 0.",
+  "statistic": "per-day mean of sign(gap) x open-to-close return net of 10 bp; NW t (5 lags)",
+  "pass_bar": "OOS mean>0, t>=2; in-sample mean>0; OOS>0 on Nasdaq-listed and on other-listed; OOS mean > non-earnings-gap control; >=1000 OOS events; DSR(N=38)>=0.95",
+  "cost": "10 bp round trip (20 bp sensitivity)",
+  "survivorship": "today's names only",
+  "family": "1 trial; cumulative daytrader N=38"
  }
 ]
