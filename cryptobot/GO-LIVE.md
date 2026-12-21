@@ -283,10 +283,12 @@ configured tailnet name are refused (DNS rebinding). The real switch is
 also `./desk.sh real`, which needs root on the box. A listener on
 0.0.0.0:8080 seen on 2026-12-10 is NOT the desk: identified 2026-12-21
 as another of the operator's projects (a simulation dashboard run as an
-enabled systemd service, as root). It listens on every interface, so it
-is public unless it is bound to 127.0.0.1 or the Linode Cloud Firewall
-drops inbound traffic other than TCP 22 (the firewall is the better fix:
-it covers anything started later too).
+enabled systemd service, as root). It listened on every interface; the
+operator bound it to 127.0.0.1 the same day. It returned the same page
+for every path (checked by comparing fingerprints of the served pages
+with the files), so no key file was served. Still worth doing: the
+Linode Cloud Firewall dropping inbound traffic other than TCP 22, which
+covers anything started later too.
 
 **Operator steps still open, in order:**
 1. The server is back (2026-12-10). Nothing from it has reached GitHub
