@@ -50,9 +50,9 @@ def quarter(y, q):
         if v <= 0:
             continue
         d, s, cik = sub[a]
-        e = ev.setdefault((s, d), {"sym": s, "date": d, "cik": cik, "value": 0.0, "insiders": set()})
-        e["value"] += v; e["insiders"] |= own[a]
-    return [{**e, "insiders": len(e["insiders"])} for e in ev.values()]
+        e = ev.setdefault((s, d), {"sym": s, "date": d, "cik": cik, "value": 0.0, "insiders": set(), "acc": set()})
+        e["value"] += v; e["insiders"] |= own[a]; e["acc"].add(a)
+    return [{**e, "insiders": len(e["insiders"]), "acc": sorted(e["acc"])} for e in ev.values()]
 
 
 def main():

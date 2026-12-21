@@ -119,3 +119,13 @@ def test_program9_hold():
     h1 = hold(o, D, N, 1); h3 = hold(o, D, N, 3)
     assert abs(h1[2, 0] - (0.02 + 0.003)) < 1e-12 and np.isnan(h1[5, 0])
     assert abs(h3[1, 0] - (0.01 + 0.02 + 0.03 + 0.002 + 0.003 + 0.004)) < 1e-12 and np.isnan(h3[3, 0])
+
+
+def test_program14_trade():
+    from experimental.daytrader.program14 import trade
+    r = {"close": 10.0, "entry": {"bp": 10.00, "ap": 10.10}, "exit": {"bp": 10.30, "ap": 10.40}}
+    ret, spread, vs_close = trade(r)
+    assert abs(ret - 1e4 * (10.30 / 10.10 - 1)) < 1e-9 and abs(vs_close - 100) < 1e-6
+    assert trade({"close": 10, "entry": None, "exit": None}) == "no_entry_quote"
+    assert trade({"close": 10, "entry": {"bp": 9.0, "ap": 10.0}, "exit": None}) == "spread_over_3pct"
+    assert trade({"close": 10, "entry": {"bp": 10.0, "ap": 10.1}, "exit": None}) == "no_exit_quote"
