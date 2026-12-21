@@ -39574,7 +39574,7 @@
    },
    "experiments": [],
    "testable_now": true,
-   "status": "untested",
+   "status": "parked",
    "blocked_on": "",
    "results": [],
    "parent": "",
@@ -39597,7 +39597,9 @@
      "reason": "A clean wrapper test with no asset-class story, and new: the registry's TQQQ/SQQQ entries (T-325, T-658, T-707) test decay, close rebalancing and intraday pairs, not the overnight NAV residual. Fixes: the daily expense and swap-financing accrual (calendar days, so Mondays carry three) is added back, so the residual is not biased negative; distribution and split nights are dropped; the BOATS outage split, dropped as a candidate, is reported here, not judged; and the economic size is reported next to the 2 bp a side cost, since a t-significant residual under 1 bp is not a trade."
     }
    },
-   "notes": "pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+   "notes": "pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.",
+   "status_before_park": "untested",
+   "parked_reason": "Trial underspecified: the overnight accrual names 'an estimated swap spread over DTB3' but fixes no number, and its |L-1| multiplier gives the bear fund a financing cost where it earns interest. At 2023-2026 rates the accrual is about 3 bp a night, the size of the effect tested, so the verdict would be set by the choice of spread. Re-register with the spread and the sign per fund fixed (e.g. from the sponsor's swap disclosures) before running."
   },
   {
    "id": "T-922",

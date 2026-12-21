@@ -705,3 +705,91 @@ def b16_etf_gap_vs_vol(archive):
 
 HARNESSES.update({"b16_miners_vol_placebo": b16_miners_vol_placebo, "b16_etf_gap_vs_vol": b16_etf_gap_vs_vol})
 THEORY_MAP.update({"T-918": "b16_miners_vol_placebo", "T-919": "b16_etf_gap_vs_vol"})
+
+
+# ============================================================== discovery 2026-12-20: daily rain (T-929) ==
+
+def _cside(c: dict, side: str):
+    v = c.get(side) or {}
+    for k in ("close_dollars", "close"):
+        x = v.get(k)
+        if x is not None:
+            try:
+                x = float(x)
+            except (TypeError, ValueError):
+                continue
+            return x / 100.0 if x > 1.0 else x
+    return None
+
+
+def rain_rows(archive) -> list[dict]:
+    """One row per settled market with a two-sided book in the last candle ending at or before the decision time."""
+    out = []
+    for r in archive.load("kalshi-rain-daily-decision"):
+        v = r["value"]
+        if v.get("result") not in ("yes", "no"):
+            continue
+        cs = [c for c in v.get("candles") or [] if int(c.get("end_period_ts", 0)) <= int(v["decision_ts"])]
+        if not cs:
+            continue
+        c = max(cs, key=lambda k: int(k["end_period_ts"]))
+        bid, ask = _cside(c, "yes_bid"), _cside(c, "yes_ask")
+        if bid is None or ask is None or not (0 < bid < ask < 1):
+            continue
+        out.append({"ticker": v["ticker"], "day": v["event_day"], "series": v["series"], "bid": bid, "ask": ask,
+                    "mid": (bid + ask) / 2, "yes": 1 if v["result"] == "yes" else 0})
+    return out
+
+
+def _cluster_t(x: np.ndarray, g: list) -> tuple[float, float]:
+    """Mean and its date-clustered t."""
+    m = float(x.mean())
+    sums = {}
+    for xi, gi in zip(x - m, g):
+        sums[gi] = sums.get(gi, 0.0) + xi
+    G = len(sums)
+    v = sum(s * s for s in sums.values()) / len(x) ** 2 * (G / max(G - 1, 1))
+    return m, (m / math.sqrt(v) if v > 0 else float("nan"))
+
+
+US_HOLIDAYS_2025_2026 = {"2025-11-27", "2025-12-25", "2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-07-04",
+                         "2026-09-07", "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25", "2025-12-24", "2025-12-31"}
+
+
+def b16_rain_low_pop_no(archive):
+    """T-929: on Kalshi daily rain, YES at 0.05-0.30 at noon local standard time the day before settles YES too rarely."""
+    miss = _need(archive, ["kalshi-rain-daily-decision"])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    rows = rain_rows(archive)
+    band = [r for r in rows if 0.05 <= r["mid"] <= 0.30]
+
+    def leg(rs):
+        if not rs:
+            return {"n": 0}
+        no_ask = np.array([1 - r["bid"] for r in rs])
+        pay = np.array([1 - r["yes"] for r in rs], dtype=float)
+        net = pay - no_ask - 0.07 * no_ask * (1 - no_ask)
+        m, t = _cluster_t(net, [r["day"] for r in rs])
+        return {"n": len(rs), "dates": len({r["day"] for r in rs}), "series": len({r["series"] for r in rs}),
+                "mean_net_no": m, "t_date_clustered": t, "yes_freq": float(np.mean([r["yes"] for r in rs])),
+                "mean_yes_mid": float(np.mean([r["mid"] for r in rs]))}
+    main = leg(band)
+    stat = {"rows_two_sided": len(rows), "band_0.05_0.30": main,
+            "descriptive_0.30_0.70": leg([r for r in rows if 0.30 < r["mid"] <= 0.70]),
+            "holiday_stratum": leg([r for r in band if r["day"] in US_HOLIDAYS_2025_2026])}
+    n = main.get("n", 0)
+    if n < 800 or main.get("dates", 0) < 100:
+        return _out(stat, n, "inconclusive",
+                    f"{n} contracts on {main.get('dates', 0)} dates in the 0.05-0.30 band, under the registered 800 contracts "
+                    f"from 100 dates" + (f"; so far NO nets {main['mean_net_no']:+.3f} per contract, t {main['t_date_clustered']:.2f}, "
+                                         f"YES settled {main['yes_freq']:.2f} against a mean mid {main['mean_yes_mid']:.2f}" if n else ""))
+    ok = main["mean_net_no"] > 0 and main["t_date_clustered"] >= 2.0
+    reason = (f"NO bought at the ask when YES mid is 0.05-0.30 at noon local standard time the day before: "
+              f"{main['mean_net_no']:+.3f} per contract after fee, date-clustered t {main['t_date_clustered']:.2f}, n {n} on "
+              f"{main['dates']} dates; YES settled {main['yes_freq']:.3f} against a mean mid {main['mean_yes_mid']:.3f}; bar: t >= 2.0")
+    return _out(stat, n, "supported" if ok else "not_supported", reason)
+
+
+HARNESSES.update({"b16_rain_low_pop_no": b16_rain_low_pop_no})
+THEORY_MAP.update({"T-929": "b16_rain_low_pop_no"})
