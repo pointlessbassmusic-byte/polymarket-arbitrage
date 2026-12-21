@@ -1,0 +1,87 @@
+{
+ "months": 91,
+ "window": "2019-03 to 2026-09",
+ "sleeves": {
+  "metals overnight": {
+   "mean_pct_month": 1.352,
+   "sd_pct_month": 5.038,
+   "sharpe": 0.93,
+   "worst_month_pct": -11.89,
+   "share_months_active": 1.0
+  },
+  "XLY-XLP on Fed days": {
+   "mean_pct_month": 0.186,
+   "sd_pct_month": 0.996,
+   "sharpe": 0.65,
+   "worst_month_pct": -3.09,
+   "share_months_active": 0.66
+  },
+  "long-bond auction days": {
+   "mean_pct_month": 0.236,
+   "sd_pct_month": 1.163,
+   "sharpe": 0.7,
+   "worst_month_pct": -2.14,
+   "share_months_active": 1.0
+  },
+  "SPY put spread (monthly)": {
+   "mean_pct_month": 2.083,
+   "sd_pct_month": 13.452,
+   "sharpe": 0.54,
+   "worst_month_pct": -103.15,
+   "share_months_active": 0.49
+  },
+  "SPY buy and hold (benchmark)": {
+   "mean_pct_month": 1.349,
+   "sd_pct_month": 4.711,
+   "sharpe": 0.99,
+   "worst_month_pct": -12.47,
+   "share_months_active": 1.0
+  }
+ },
+ "corr": {
+  "metals overnight": {
+   "metals overnight": 1.0,
+   "XLY-XLP on Fed days": -0.1,
+   "long-bond auction days": -0.1,
+   "SPY put spread (monthly)": 0.06,
+   "SPY buy and hold (benchmark)": 0.14
+  },
+  "XLY-XLP on Fed days": {
+   "metals overnight": -0.1,
+   "XLY-XLP on Fed days": 1.0,
+   "long-bond auction days": 0.02,
+   "SPY put spread (monthly)": 0.03,
+   "SPY buy and hold (benchmark)": 0.19
+  },
+  "long-bond auction days": {
+   "metals overnight": -0.1,
+   "XLY-XLP on Fed days": 0.02,
+   "long-bond auction days": 1.0,
+   "SPY put spread (monthly)": 0.1,
+   "SPY buy and hold (benchmark)": 0.13
+  },
+  "SPY put spread (monthly)": {
+   "metals overnight": 0.06,
+   "XLY-XLP on Fed days": 0.03,
+   "long-bond auction days": 0.1,
+   "SPY put spread (monthly)": 1.0,
+   "SPY buy and hold (benchmark)": 0.39
+  },
+  "SPY buy and hold (benchmark)": {
+   "metals overnight": 0.14,
+   "XLY-XLP on Fed days": 0.19,
+   "long-bond auction days": 0.13,
+   "SPY put spread (monthly)": 0.39,
+   "SPY buy and hold (benchmark)": 1.0
+  }
+ },
+ "equal_risk_combination": {
+  "sharpe": 1.4,
+  "worst_month_in_sd_units": -2.31,
+  "worst_12_months_in_sd_units": 0.17,
+  "share_of_12_month_windows_negative": 0.0,
+  "correlation_with_SPY": 0.42,
+  "sharpe_if_sleeves_were_uncorrelated_at_their_mean_sharpe": 1.41
+ },
+ "caveat": "Every sleeve was chosen because it looked good on this history; Sharpe figures are upper bounds. No sizing is derived from this."
+}

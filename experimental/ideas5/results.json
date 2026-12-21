@@ -275,10 +275,38 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "6.1",
+   "idea": "SPY bull put spread (5%/10% below, ~30 days) entered every week, bid/ask, t clustered by expiry month; B weeks 4.2 did not use; C 2023-2026",
+   "stat": "A +0.04 t +2.44 n 401 | B +0.04 t +2.42 n 347 | C +0.04 t +3.87 n 200",
+   "p": 0.007249436323493683,
+   "p_B": 0.007825555534610668,
+   "p_C": 5.487925882889516e-05,
+   "own_pass": true,
+   "reported": "win rate 93%; worst -1.00; at mids +0.0396; with commission +0.0368; about 3.9 spreads open at once, so +0.0097 a week on capital held; expiry-month clusters 93; skipped {}",
+   "batch": 6,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": true
+  },
+  {
+   "id": "6.2",
+   "idea": "SPY short put spread (2%/4% below, ~10 days; amendment A1) entered every week, bid/ask, t clustered by expiry month; B 2023-2026; C 3%/6%",
+   "stat": "A +0.02 t +0.87 n 399 | B +0.03 t +1.19 n 196 | C +0.03 t +2.04 n 394",
+   "p": 0.19347242209243018,
+   "p_B": 0.11767782675802815,
+   "p_C": 0.020891581117954083,
+   "own_pass": false,
+   "reported": "win rate 83%; worst -1.00; at mids +0.0248; with commission +0.0175; about 1.9 spreads open at once, so +0.0101 a week on capital held; expiry-month clusters 93; skipped {'no pair': 2}",
+   "batch": 6,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 19,
- "bh_cutoff_rank": 4,
- "joint_n": 177,
- "joint_cutoff_rank": 35
+ "n_tests": 21,
+ "bh_cutoff_rank": 5,
+ "joint_n": 179,
+ "joint_cutoff_rank": 36
 }

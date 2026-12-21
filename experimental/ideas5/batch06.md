@@ -47,3 +47,19 @@ The scorer stopped on its own check: fewer than six entries have an expiry 3 to 
 rows by weeks to expiry (no prices) shows the archive holds no expiry under 7 days; the shortest group is 7 to 13 days.
 6.2 is changed to: expiry nearest 10 days inside 7 to 20 days. Strikes, parts and reporting are unchanged. Nothing was
 recorded or printed for 6.1 either (the scorer prints only after all tests are recorded).
+
+## After scoring 6.1 and 6.2, and M2 (2026-12-21; M1 follows when its download ends)
+- 6.1 PASS: +4% of maximum loss a trade (t 2.44, 401 weekly entries, 93 expiry-month clusters); weeks the monthly test
+  did not use +4% (t 2.42); 2023-2026 +4% (t 3.87). Win rate 93%, worst trade a full loss. At mids +3.96%; with
+  commission +3.68%. About 3.9 spreads are open at once, so about +1.0% a week on capital held. Survives BH in
+  program 5. It is the monthly premium measured more often, not new evidence of a second effect: the clusters, not the
+  401 trades, carry the information. Forward record: experimental/forward/PUTSPREAD_W.md (first entry the week of
+  2027-01-04; read at 104 settled entries).
+- 6.2 fail: ~10-day 2%/4% spreads +2% a trade (t 0.87); 2023-2026 t 1.19; the 3%/6% pair t 2.04. Shorter and closer
+  strikes earn less per unit of risk; no case for going shorter.
+- M2 combined book (combined_book.json, 91 months, 2019-03 to 2026-09). Monthly Sharpe (annualised): metals overnight
+  0.93, XLY-XLP on Fed days 0.65, auction days 0.70, monthly put spread 0.54; SPY buy and hold 0.99. Pairwise
+  correlations between the four sleeves run from -0.10 to +0.10. Equal-risk combination: Sharpe 1.40, no negative
+  12-month window, correlation with SPY 0.42 (the put spread's 0.39 carries most of it). The Sharpe is an upper bound
+  by construction (each sleeve was chosen on this history). The finding that selection does not inflate much: the
+  four are close to uncorrelated, so they are worth holding together if they hold up forward. No sizing is derived.
