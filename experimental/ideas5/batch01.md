@@ -30,3 +30,15 @@ Equity set E = SPY QQQ IWM EFA XLY XLP XLK XLU SPHB SPLV, on sessions full for a
     highest fifth of the prior 250, long after the lowest fifth" earns > 0 net of 2 bp, 2016-2026, t >= 1.
 Accounting: bars are adjusted; no dividend falls between an open and the same day's close; day legs carry no
 financing. Short legs are assumed borrowable at no fee (all are large funds); stated as an assumption.
+
+## After scoring (2026-12-21)
+All five fail. Nothing is recommended.
+- 1.1 Fund-level tug of war: -1.46 bp (t -0.58) in 2021-2026, -0.43 bp in 2016-2020; net -4.99 bp (t -3.01). The
+  stock-level effect does not exist between funds. Years alternate in sign.
+- 1.2 Fund-level intraday momentum: zero gross (+0.09 bp, t 0.28); net -5.91 bp.
+- 1.3 Down gaps: SPY +5.56 bp over other days (t 1.03); QQQ points the other way. Up gaps earn the same (+4.90 bp).
+- 1.4 Bond night to stock day: slope +0.02 (t 0.46) and -0.04 (t -0.63); the sign rule earns +1.66 bp gross.
+- 1.5 Gold gives nothing back: the slope is positive in 2021-2026 (+0.06, t +1.86 against the claim) and the fifths
+  rule loses 3.98 bp gross. This is a failure in the other direction on one era (2016-2020 slope -0.017); it is not
+  re-read as a continuation rule on the same data.
+Reading: at the auctions costs are small, and there is still nothing to earn from night-against-day sorting in funds.
