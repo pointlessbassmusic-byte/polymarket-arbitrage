@@ -1794,5 +1794,125 @@
   ],
   "added": "2026-12-20",
   "from": "discovery sweep 2026-12-20 (followmaker)"
+ },
+ "nav_strike_clock": {
+  "label": "NAV strike as a clock endpoint",
+  "group": "sweep",
+  "patterns": [
+   "\\bnav strike\\b",
+   "\\bnav[- ]night\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (goldsession)"
+ },
+ "underlying_attribution": {
+  "label": "Underlying-beta attribution of a drift",
+  "group": "sweep",
+  "patterns": [
+   "\\bmetal attribution\\b",
+   "\\bgold[- ]beta attribution\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (goldsession)"
+ },
+ "home_market_session": {
+  "label": "Foreign home-market session inside the US night",
+  "group": "sweep",
+  "patterns": [
+   "\\bhome[- ]market session\\b",
+   "\\basx gold session\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (goldsession)"
+ },
+ "dst_shift_test": {
+  "label": "DST shift natural experiment",
+  "group": "sweep",
+  "patterns": [
+   "\\bdst shift\\b",
+   "\\bdaylight[- ]saving shift\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (goldsession)"
+ },
+ "request_for_quote": {
+  "label": "Request-for-quote execution",
+  "group": "sweep",
+  "patterns": [
+   "\\brequest[- ]for[- ]quote\\b",
+   "\\brfqs?\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (kalshicombos)"
+ },
+ "frechet_bounds": {
+  "label": "Frechet bounds on joint prices",
+  "group": "sweep",
+  "patterns": [
+   "\\bfr[eé]chet\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (kalshicombos)"
+ },
+ "leg_product_markup": {
+  "label": "Combo price over the leg product",
+  "group": "sweep",
+  "patterns": [
+   "\\bleg products?\\b",
+   "\\bcorrelation[- ]adjusted overround\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (kalshicombos)"
+ },
+ "exchange_credit_program": {
+  "label": "Exchange-funded credit programs",
+  "group": "sweep",
+  "patterns": [
+   "\\bcombo credit program\\b",
+   "\\bprogram credits?\\b",
+   "\\bdesignated days?\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (kalshicombos)"
+ },
+ "random_ticker_replication": {
+  "label": "Random-ticker replication",
+  "group": "sweep",
+  "patterns": [
+   "\\brandom[- ]ticker (draw|replication)\\b",
+   "\\bselection[- ]chosen sample\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (restingside)"
+ },
+ "queue_ahead_count": {
+  "label": "Queue ahead from public level sizes",
+  "group": "sweep",
+  "patterns": [
+   "\\bqueue ahead\\b",
+   "\\bqueue[- ]counted\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (restingside)"
+ },
+ "digital_gamma": {
+  "label": "Digital gamma near strike and expiry",
+  "group": "sweep",
+  "patterns": [
+   "\\bdigital gamma\\b",
+   "\\bbinary gamma\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (restingside)"
+ },
+ "multi_strike_sweep": {
+  "label": "Multi-strike sweep strings",
+  "group": "sweep",
+  "patterns": [
+   "\\bmulti[- ]strike sweeps?\\b",
+   "\\bsweep strings?\\b"
+  ],
+  "added": "2026-12-21",
+  "from": "discovery sweep 2026-12-21 (restingside)"
  }
 }

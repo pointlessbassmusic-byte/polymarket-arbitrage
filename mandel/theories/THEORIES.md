@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `d7fd3ca958d39752`). 867 theories. supported 63, not_supported 342, inconclusive 58, untested 89, blocked 292, parked 23.
+Rendered from `registry.json` (hash `b5cfb0525163735a`). 888 theories. supported 63, not_supported 345, inconclusive 58, untested 102, blocked 297, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1010,7 +1010,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9ee5f92: supported — miners minus a volatility-matched placebo (EWZ+TAN+FXI, 2010-2017 overnight SD nearest the miners' 141 bp), beta-adjusted simple overnight +11.58 bp a night, NW t 3.48, n 2050; halves +7.34 / +16.92 bp; placebo's own excess -1.96 bp; bar: t >= 2.0 and both halves > 0
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (342)
+## Not Supported (345)
 
 ### T-02 · longshot-bias
 
@@ -6320,6 +6320,37 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-f0ec83f0: not_supported — TIP+IEF over the last two sessions -4.1 bp higher after stock-over-bond months (122) than bond-over-stock (74); permutation p 0.695, block p 0.704, Holm (6) 1.000; halves +3.9 / -11.3 bp; TIP +0.2, IEF -8.3 bp; bar: >= 5 bp, p < 0.05 both, same sign both halves
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-910 · quarter-end-bond-weakness-by-qtd-gap-sign
+
+**Claim.** On the last session of quarter-end months, the pooled return of TIP (2003-12..) and the synthetic 10-year (1990-01..2026-11) is lower when the bond leg beat equities quarter-to-date at the T-3 close than when equities beat bonds, by at least 5 bp.
+
+- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): Quarter-end bond weakness conditioned on the quarter's stock-bond gap, https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://investing.com/news/economy/us-pension-rebalancing-could-boost-bonds-international-stocks-banks-say-2902228
+- statistic: Mean last-session return in bond-over-stock quarters minus in stock-over-bond quarters (bp), pooled and per asset.
+- null: Difference >= 0.
+- procedure: QTD gap from ^GSPC/SPY minus TLT (the synthetic 10y before TLT exists) at the T-3 close. Welch t plus a permutation over quarters. Pre-2003 synthetic subsample reported separately. LQD reported, not pooled.
+- data: daily-history-TIP, SPY, TLT, -GSPC; fred-DGS10 (archived). · min n: 90
+- pass: Pooled difference <= -5 bp with one-sided p < 0.10, and the same sign in the 1990-2002 synthetic subsample.
+- controls: Does not alter T-859's forward test. MDE (about 11 bp) reported. Holm with the lane family.
+- harness: b16_quarter_end_bond_by_gap
+- result X-faea08ec: not_supported — 147 quarter-ends 1990Q2..2026Q4 (55 bond-over-stock at T-3): pooled last-session return difference +8.73 bp (bar <= -5), permutation p 0.910 (Welch t 1.27); 1990-2002 synthetic subsample +19.67 bp (must be negative); per leg synth10 +7.46, TIP +4.16 bp; LQD reported 43.62 bp
+- result X-0e198e91: not_supported — 146 quarter-ends 1990Q2..2026Q3 (54 bond-over-stock at T-3): pooled last-session return difference +8.87 bp (bar <= -5), permutation p 0.910 (Welch t 1.27); 1990-2002 synthetic subsample +19.67 bp (must be negative); per leg synth10 +7.48, TIP +4.35 bp; LQD reported 44.98 bp
+- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-912 · friday-month-end-bond-dose
+
+**Claim.** Pooled over IEF and TIP (2003-01..2026-11), the last-session excess return is larger when the last trading day is a Friday than on other weekdays, by at least 5 bp, net of the ordinary Friday effect.
+
+- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): Friday month-end payment-cycle dose in bond ETFs, https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf, https://libertystreeteconomics.newyorkfed.org/2024/09/end-of-month-liquidity-in-the-treasury-market/
+- statistic: (Mean last-session excess on Friday month-ends - on other month-ends) minus (mean Friday return - mean other-weekday return on non-month-end weeks), bp.
+- null: Difference <= 0.
+- procedure: Adjusted closes. Welch t and a 10,000-draw permutation of the Friday label among month-ends (about 43% Fridays). Settlement-regime splits reported.
+- data: daily-history-IEF, daily-history-TIP (archived). · min n: 270
+- pass: Difference >= 5 bp with one-sided p < 0.05.
+- controls: Placebo subtraction built in. MDE about 12 bp stated. Holm with the lane family.
+- harness: b16_friday_month_end_bond
+- result X-449d1cad: not_supported — pooled IEF+TIP 2003-01..2026-11, 287 month-ends (123 Fridays): Friday minus other last-session excess +4.40 bp, ordinary Friday effect on non-month-end weeks +1.55 bp, net +2.85 bp (bar >= 5); permutation p 0.161 (Welch t 1.02); halves net +4.68 / +0.84 bp
+- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-919 · etf-overnight-gap-vs-prior-vol-xs
 
 **Claim.** Across about 40 unlevered US-listed ETFs with Yahoo opens from 2010, the 2018-2026 mean overnight-minus-intraday simple-return gap rises with 2010-2017 overnight SD.
@@ -6333,6 +6364,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Regressors use pre-2018 data only; open == close days dropped and counted; simple returns, not log. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
 - harness: b16_etf_gap_vs_vol
 - result X-c82323e3: not_supported — slope of the 2018-2026 overnight-minus-intraday gap on log 2010-2017 overnight SD -1.0 bp per log unit, n 41 ETFs, bootstrap p 0.7654; without metal funds -2.1 bp (p 0.9823); metal dummy +6.50 bp, 95% CI [-0.62, +13.93]; in log returns -1.3 bp; bar: p < 0.025 and the no-metals slope > 0
+- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-929 · daily-rain-low-pop-wet-bias-no-side
+
+**Claim.** On Kalshi KXRAIN daily rain markets, YES priced 0.05-0.30 at 12:00 station-local standard time the day before settles YES less often than its price by more than the fee, so NO bought at the ask nets > 0.
+
+- kind: flow · origin: web sweep 2026-12-20 (precipitation): Low-probability daily rain YES is overpriced (app wet bias), https://utw10181.utweb.utexas.edu/Papers/TWC_Calibration.pdf, https://utw10181.utweb.utexas.edu/Papers/NWS_Calibration.pdf, https://api.elections.kalshi.com/trade-api/v2/markets/KXRAIN-26DEC20-NYC, https://gateway.polymarket.us/v1/search?query=rain
+- statistic: Mean NO-side net return per contract (outcome-based payoff - NO ask - 0.07 p(1-p)), cluster-robust by date; realized YES frequency minus mean YES mid in the band.
+- null: Mean NO-side net <= 0.
+- procedure: All settled KXRAIN city-days; at 12:00 local standard time the day before take the candle ending at or before then, two-sided books only; when YES mid is 0.05-0.30 buy NO at the NO ask (1 - YES bid), fee charged, hold to Kalshi's result. Holiday dates reported as a separate descriptive stratum.
+- data: Kalshi /events, /markets, candlesticks, /historical, results (keyless). · min n: 800
+- pass: NO-side net > 0 with t >= 2.0 clustered by date over >= 800 contracts from >= 100 dates.
+- controls: Date clustering; one band fixed in advance (0.30-0.70 descriptive only); no NBM filter in this run.
+- harness: b16_rain_low_pop_no
+- result X-682320ce: not_supported — NO bought at the ask when YES mid is 0.05-0.30 at noon local standard time the day before: -0.014 per contract after fee, date-clustered t -1.41, n 966 on 384 dates; YES settled 0.124 against a mean mid 0.141; bar: t >= 2.0
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Inconclusive (58)
@@ -7238,7 +7284,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (89)
+## Untested (102)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8202,32 +8248,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Holm across this lane's pass-bearing family (this row, LQD residual, bond-leg sign, quarter-end gap, Friday dose). FOMC and pre-holiday overlaps reported. MDE stated before the run: last-session SE is about 2-3 bp on roughly 275 month-ends.
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-910 · quarter-end-bond-weakness-by-qtd-gap-sign
-
-**Claim.** On the last session of quarter-end months, the pooled return of TIP (2003-12..) and the synthetic 10-year (1990-01..2026-11) is lower when the bond leg beat equities quarter-to-date at the T-3 close than when equities beat bonds, by at least 5 bp.
-
-- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): Quarter-end bond weakness conditioned on the quarter's stock-bond gap, https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://investing.com/news/economy/us-pension-rebalancing-could-boost-bonds-international-stocks-banks-say-2902228
-- statistic: Mean last-session return in bond-over-stock quarters minus in stock-over-bond quarters (bp), pooled and per asset.
-- null: Difference >= 0.
-- procedure: QTD gap from ^GSPC/SPY minus TLT (the synthetic 10y before TLT exists) at the T-3 close. Welch t plus a permutation over quarters. Pre-2003 synthetic subsample reported separately. LQD reported, not pooled.
-- data: daily-history-TIP, SPY, TLT, -GSPC; fred-DGS10 (archived). · min n: 90
-- pass: Pooled difference <= -5 bp with one-sided p < 0.10, and the same sign in the 1990-2002 synthetic subsample.
-- controls: Does not alter T-859's forward test. MDE (about 11 bp) reported. Holm with the lane family.
-- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-912 · friday-month-end-bond-dose
-
-**Claim.** Pooled over IEF and TIP (2003-01..2026-11), the last-session excess return is larger when the last trading day is a Friday than on other weekdays, by at least 5 bp, net of the ordinary Friday effect.
-
-- kind: flow · origin: web sweep 2026-12-19 (rebalanceflow): Friday month-end payment-cycle dose in bond ETFs, https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf, https://libertystreeteconomics.newyorkfed.org/2024/09/end-of-month-liquidity-in-the-treasury-market/
-- statistic: (Mean last-session excess on Friday month-ends - on other month-ends) minus (mean Friday return - mean other-weekday return on non-month-end weeks), bp.
-- null: Difference <= 0.
-- procedure: Adjusted closes. Welch t and a 10,000-draw permutation of the Friday label among month-ends (about 43% Fridays). Settlement-regime splits reported.
-- data: daily-history-IEF, daily-history-TIP (archived). · min n: 270
-- pass: Difference >= 5 bp with one-sided p < 0.05.
-- controls: Placebo subtraction built in. MDE about 12 bp stated. Holm with the lane family.
-- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-913 · bndx-hedged-international-month-end
 
 **Claim.** BNDX (2013-06..2026-11) earns at least 2 bp more over the last US session of the month plus the next session than over other two-session windows, positive in both halves.
@@ -8358,19 +8378,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: One fit, holdout untouched; date clustering (cities share storms); exclude city-days with a one-sided book at decision.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-929 · daily-rain-low-pop-wet-bias-no-side
-
-**Claim.** On Kalshi KXRAIN daily rain markets, YES priced 0.05-0.30 at 12:00 station-local standard time the day before settles YES less often than its price by more than the fee, so NO bought at the ask nets > 0.
-
-- kind: flow · origin: web sweep 2026-12-20 (precipitation): Low-probability daily rain YES is overpriced (app wet bias), https://utw10181.utweb.utexas.edu/Papers/TWC_Calibration.pdf, https://utw10181.utweb.utexas.edu/Papers/NWS_Calibration.pdf, https://api.elections.kalshi.com/trade-api/v2/markets/KXRAIN-26DEC20-NYC, https://gateway.polymarket.us/v1/search?query=rain
-- statistic: Mean NO-side net return per contract (outcome-based payoff - NO ask - 0.07 p(1-p)), cluster-robust by date; realized YES frequency minus mean YES mid in the band.
-- null: Mean NO-side net <= 0.
-- procedure: All settled KXRAIN city-days; at 12:00 local standard time the day before take the candle ending at or before then, two-sided books only; when YES mid is 0.05-0.30 buy NO at the NO ask (1 - YES bid), fee charged, hold to Kalshi's result. Holiday dates reported as a separate descriptive stratum.
-- data: Kalshi /events, /markets, candlesticks, /historical, results (keyless). · min n: 800
-- pass: NO-side net > 0 with t >= 2.0 clustered by date over >= 800 contracts from >= 100 dates.
-- controls: Date clustering; one band fixed in advance (0.30-0.70 descriptive only); no NBM filter in this run.
-- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-930 · daily-rain-intraday-asos-observed-lag
 
 **Claim.** On Kalshi KXRAIN, after the first routine METAR of the local-standard-time day reporting >= 0.01 in hourly precipitation at the settlement station, taker-YES prints at <= 0.95 occur within 30 minutes of availability often enough that buying at those prices nets > 0 after the fee.
@@ -8397,7 +8404,215 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: sample windows were chosen by a private trader's activity, not at random: reported as a limitation, and a pass must be re-checked on a random draw of tickers before anything else; the Up/Down paired-maker result (0 of 701) is a different construction and not re-tested here; no model of BTC enters the statistic
 - note: pre-registered 2026-12-21 before any trade was fetched: the money a taker loses on a calibrated market goes to fees and to the resting side; whether the resting side keeps it after adverse selection is the only version of 'do the opposite' that can work.
 
-## Blocked (292)
+### T-934 · miners-night-gold-silver-attribution-oos-beta
+
+**Claim.** From 2018-01 to 2026-12, the equal-weight GDX+GDXJ+SIL close-to-next-open simple return, minus betas frozen on 2010-2017 close-to-close returns times the same night's GLD, SLV and SPY close-to-next-open returns, leaves a mean nightly residual whose 90% upper bound is below +5 bp (under half of T-918's +11.6 bp), so the miners night is the metals' night with leverage.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-21 (goldsession): Miners overnight attributed to same-night gold and silver, https://ideas.repec.org/a/spr/jecfin/v42y2018i3d10.1007_s12197-017-9403-0.html, https://ideas.repec.org/a/taf/apeclt/v24y2017i2p90-94.html, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
+- statistic: e_t = r_M,night - bG r_GLD,night - bS r_SLV,night - bSPY r_SPY,night (simple, dividends added on ex-dates). Mean of e, NW t (5 lags), 90% CI. Explained share = mean(bG r_GLD + bS r_SLV) / mean(r_M,night - bSPY r_SPY,night), reported.
+- null: The 90% upper bound of mean e is >= +5 bp (the metals do not account for most of the miners' excess night).
+- procedure: Fit OLS betas of the basket's close-to-close return on GLD, SLV and SPY close-to-close returns over 2010-01..2017-12. Write them to the record before any 2018+ overnight number is computed. Apply them to 2018-01..2026-12 nights, dropping nights where any leg is missing. Record one of three outcomes: (a) 'metal night', if the upper bound is < +5 bp and the explained share is >= 0.5; (b) 'own night', if mean e > 0 with NW t >= 2.0 and positive in 2018-2022 and 2023-2026; (c) otherwise inconclusive. Secondaries: the same with overnight-estimated betas; GLD-only (to compare with T-918's secondary). No costs: this is an attribution.
+- data: Mandel daily-history bundles (Yahoo keyless): GDX, GDXJ, SIL, GLD, SLV, SPY with dividend events. · min n: 2000
+- pass: Outcome (a): 90% upper bound of mean residual < +5 bp AND explained share >= 0.5, holding in both 2018-2022 and 2023-2026. Outcome (b) is recorded as 'miners carry their own night' and promotes asx-gold-session-miners-night-residual.
+- controls: Betas out of sample and from close-to-close returns, not the overnight leg. Same nights only. Halves. GLD-only secondary against T-918's in-sample beta. Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-935 · gld-nav-night-vs-first-trade-open
+
+**Claim.** From 2018-01 to 2026-12, the GLD NAV night, ln(NAV_t / GLD official close_{t-1}) plus the sponsor-fee accrual, has a positive mean with NW t >= 2.0 in both 2018-2022 and 2023-2026. This measures gold from the 16:00 ET close to the LBMA Gold Price PM (about 10:00 ET; 11:00 ET in US-UK DST mismatch weeks), with no GLD opening print in the window.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (goldsession): GLD NAV night: the metal's move to the LBMA PM auction, no opening print, https://www.ssga.com/us/en/intermediary/etfs/spdr-gold-shares-gld, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-gld.xlsx, https://www.ice.com/publicdocs/LBMA_Gold_Price_and_LBMA_Silver_Price_Calculation_Methodology.pdf, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
+- statistic: m_nav = mean[ln(NAV_t/close_{t-1}) + 0.40%/365 x calendar days]; NW t (5 lags). Reported, not judged: ratio m_nav / mean ln(open_t/close_{t-1}) on the same nights. Premium-stripped secondary (2025-01 on): ln(NAV_t / iNAV16_{t-1}), with iNAV16 = close-mid/(1+premium) from pdhist.
+- null: m_nav <= 0.
+- procedure: Join navhist and Yahoo daily closes on NYSE session dates. Drop any night whose end date t is a UK bank holiday, 24 December or 31 December (stale or AM-only NAV), plus NYSE half days. Drop the night after a dropped day only if its start close is missing. Before any mean, rerun the timing check (correlation of ln(close/NAV) with GLD's bar-open-to-close return must peak at the 09:30 or 10:30 bar) and record it. Report 2004-2017 (London PM Fix era before 2015-03-20) and the mismatch weeks separately. No costs: this is a leak check.
+- data: SSGA navhist-us-en-gld.xlsx and pdhist-us-en-gld.xlsx (keyless); Mandel daily-history-GLD and hourly-GLD. · min n: 2000
+- pass: m_nav > 0 with NW t >= 2.0 and positive in 2018-2022 and 2023-2026. The ratio and the premium-stripped secondary are recorded. If m_nav fails while GLD's close-to-open is positive, T-920 (quote-based open) moves to the front of the metals queue.
+- controls: Endpoint only, no signal. Holiday and stale-NAV days dropped. Fee added back by calendar day. Premium-stripped secondary. Window overlap with the open disclosed. Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-936 · slv-nav-night-silver-auction
+
+**Claim.** From 2018-01 to 2026-12, ln(SLV NAV_t / SLV official close_{t-1}) plus the sponsor-fee accrual, which measures silver from 16:00 ET to the 12:00 London LBMA Silver Price (07:00 ET; 08:00 ET in mismatch weeks), has a positive mean with NW t >= 2.0 and at least half of SLV's close-to-open mean on the same nights.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (goldsession): SLV NAV night: silver to 07:00 ET, wholly inside the US-closed window, https://www.ishares.com/us/products/239855/ishares-silver-trust-slv, https://www.ice.com/publicdocs/LBMA_Gold_Price_and_LBMA_Silver_Price_Calculation_Methodology.pdf, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
+- statistic: m = mean[ln(NAV_t/close_{t-1}) + fee accrual]; ratio = m / mean ln(open_t/close_{t-1}) on the same nights; NW t (5 lags).
+- null: m <= 0, or ratio < 0.5.
+- procedure: Gate first, before any mean: regress ln(close_t/NAV_t) on the SI=F 60m return from the 07:00 ET bar open to the 16:00 bar open (08:00 in mismatch weeks), 2024-07 on. Require slope >= 0.8 and a higher correlation than the 06:00 and 09:00 alternatives; otherwise record the test as blocked. Then join the iShares NAV history to Yahoo SLV closes; drop UK bank holidays, silver no-auction days and NYSE half days; add back the fee at the rate in the fund documents; report halves and 2006-2017 separately.
+- data: iShares SLV Data Download (keyless; daily NAV 2006-04-21 on); Mandel daily-history-SLV; Yahoo 60m SI=F (keyless) for the gate. · min n: 2000
+- pass: Gate passed; m > 0 with NW t >= 2.0, ratio >= 0.5, positive in 2018-2022 and 2023-2026.
+- controls: Timing gate before any mean; stale-NAV days dropped; nested window, so the ratio is meaningful; Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-937 · asx-gold-session-miners-night-residual
+
+**Claim.** Conditional on miners-night-gold-silver-attribution-oos-beta finding a positive miners residual (outcome b), from 2018-01 to 2026-12 the open-to-close return of an equal-weight NST.AX+EVN.AX basket on the Sydney session inside each US night explains at least half of the mean GDX+GDXJ overnight residual.
+
+- kind: flow · origin: web sweep 2026-12-21 (goldsession): The ASX gold session inside the miners' night, https://www.marketindex.com.au/asx/xgd, https://ideas.repec.org/a/eee/jbfina/v37y2013i5p1412-1421.html
+- statistic: Regress e_t (the GDX+GDXJ residual after same-night GLD, SLV and SPY with frozen betas) on r_ASX,t = ln(close/open) of the ASX basket on the Sydney date equal to the US open date t. Share = b x mean(r_ASX) / mean(e). NW t on b; bootstrap CI on the share.
+- null: b <= 0, or share < 0.5.
+- procedure: Map Sydney date d to the US night ending at the US open on date d. Check the mapping on the US and Sydney DST switch weeks. Use constituent opens, never ^AXGD's open (stale) or a Sydney close-to-close return (it includes the prior US session). Report GDXJ alone, and SIL as a near-placebo. If the attribution row does not record outcome (b), record this test as moot.
+- data: Yahoo daily NST.AX, EVN.AX (keyless); Mandel bundles for GDX, GDXJ, SIL, GLD, SLV, SPY. · min n: 1800
+- pass: Gate (outcome b) met; b > 0 with NW t >= 2.0 and the share's 90% lower bound >= 0.5.
+- controls: Open-to-close only; DST-week mapping check; SIL near-placebo; Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-938 · lbma-am-auction-hour-dip-dst-shift
+
+**Claim.** On Yahoo 60m GC=F from 2024-07 and forward, the hourly bar containing the 10:30 London auction (the 05:00 ET bar, or the 06:00 ET bar in US-UK DST mismatch weeks) has a negative mean open-to-next-open log return, below the mean of the two neighbouring bars.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (goldsession): LBMA AM auction hour dip and its DST shift, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://www.ice.com/publicdocs/LBMA_Gold_Price_and_LBMA_Silver_Price_Calculation_Methodology.pdf, https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf
+- statistic: m_auc = mean auction-bar return; d = m_auc - mean(neighbour bars); NW t. Mismatch-week shift (06:00 minus 05:00 bar in mismatch weeks) reported.
+- null: m_auc >= 0 or d >= 0.
+- procedure: Convert bar opens to ET via tzdata; assign the auction bar from the UK and US DST calendars; drop UK bank holidays (no auction), roll nights and CME holidays; split the sample in halves by date.
+- data: Yahoo 60m GC=F (keyless), archived forward daily. · min n: 550
+- pass: m_auc < 0 with NW t <= -2.0, d < 0, same sign in both halves; mismatch shift reported, not judged.
+- controls: Clock fixed by IBA times before looking; neighbour-bar placebo; UK-holiday sessions as a no-auction placebo (reported); Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-940 · kalshi-samegame-combo-house-side
+
+**Claim.** On Kalshi sports combos in KXMVECROSSCATEGORY with at least two legs on the same game (shared game code in the legs' event tickers), the maker side of pre-game executed prints held to settlement earns more per contract than on combos whose legs are all on distinct games, and more than 0 net of the combo maker fee, over 2026-12-22 to 2027-03-31.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (kalshicombos): Same-game combo house side, https://api.elections.kalshi.com/trade-api/v2/series/KXMVECROSSCATEGORY, https://api.elections.kalshi.com/trade-api/v2/multivariate_event_collections?limit=200, file:///home/user/pointless-repo/docs/COMBO_2026-10-05.md, https://drops.dagstuhl.de/storage/00lipics/lipics-vol395-aft2026/LIPIcs.AFT.2026.15/LIPIcs.AFT.2026.15.pdf
+- statistic: Mean maker P&L per contract (price the taker paid for its side minus that side's settlement payout, scalar-aware, minus the maker fee) for same-game prints, and the same-game minus distinct-game difference. One observation per print, clustered by slate date.
+- null: Same-game maker P&L <= 0, or same-game minus distinct-game <= 0.
+- procedure: Random 2-minute windows per day, with the seed fixed before collection. Take every KXMVE* print. Read each combo's mve_selected_legs and assign same-game if two or more legs share the game code (the event-ticker suffix after the series, e.g. 26DEC20DETMIN), distinct-game if all differ, and drop non-sports. Primary: prints before the earliest leg start (leg start from the league schedule or the leg's expected start, never close_time). Settle by settlement_value_dollars. Map the taker side from taker_outcome_side, unit-tested on 20 hand-checked prints. Maker fee at 0.035*p*(1-p) as primary, with 0.0175 and 0 also reported, matching the repo test. The first 50% of dates are discovery, the last 50% confirmation.
+- data: Kalshi public /markets/trades, /markets/{ticker} (mve_selected_legs, settlement_value_dollars), /series/fee_changes. Keyless. · min n: 2000
+- pass: Confirmation: same-game mean > 0 at the 0.035 fee, with date-clustered t >= 2 on >= 1,000 prints over >= 20 dates, the discovery half the same sign, and same-game minus distinct-game > 0.5c with t >= 2.
+- controls: Windows from the earlier maker test excluded. In-play prints reported apart. 1MISS/2MISS collections excluded. Fourth trial in the combo DSR family. A PASS says only that a margin exists at executed prices: it justifies the RFQ access check, not a responder.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-941 · kalshi-sports-combo-frechet-prints
+
+**Claim.** On Kalshi 2-4 leg sports combos, at least 0.5% of pre-game executed prints lie above the model-free Frechet upper bound (min over legs of the selected-side leg ask) or below the lower bound (sum of selected-side leg bids minus (n-1)) by more than the taker fee, in 2026-12-22 to 2027-02-28.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (kalshicombos): Frechet bound violations in executed sports combo prints, https://arxiv.org/pdf/2603.22596, https://drops.dagstuhl.de/storage/00lipics/lipics-vol395-aft2026/LIPIcs.AFT.2026.15/LIPIcs.AFT.2026.15.pdf, https://api.elections.kalshi.com/trade-api/v2/markets/KXMVECROSSCATEGORY-S2026OUOK4WFB5ZSCLWY2-M5XOUT2I7, https://api.elections.kalshi.com/trade-api/v2/markets/trades?limit=1000
+- statistic: Share of 2-4 leg pre-game prints violating either bound by more than 0.07*p*(1-p), plus the mean excess in cents among violators, by leg count.
+- null: Violation share <= 0.1%.
+- procedure: For each 2-4 leg combo print before any leg starts, read each leg's selected side and its 1-minute candle whose period ends at or before the print (NO legs: ask = 1 - yes_bid, bid = 1 - yes_ask). Drop the print if any leg candle is older than 120 s or one-sided. Compute both bounds and count violations net of fee. Hand-check the side mapping on 20 combos first.
+- data: Kalshi public /markets/trades, combo market objects (mve_selected_legs), leg candlesticks. Keyless. · min n: 20000
+- pass: Violation share >= 0.5% with a date-clustered 95% lower bound > 0.2% on >= 20,000 prints over >= 20 dates, and mean excess >= 2c among violators.
+- controls: Leg quotes strictly before the print; 120 s staleness; two-sided legs only; in-play prints excluded; descriptive only. A PASS justifies only a requester-side arb check (sell combo YES via RFQ against buying the min leg), which first needs kalshi-rfq-quoter-access-check.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-944 · kalshi-partially-resolved-combo-markup
+
+**Claim.** Kalshi combo prints made after at least one leg has settled on the selected side, while every remaining leg is still pre-game, differ in log(price / product of remaining-leg mids) from fresh pre-game combos with the same remaining legs count, and the side indicated by the discovery sign returns > 0 per $ net of the taker fee.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (kalshicombos): Partially resolved combo pricing, https://docs.kalshi.com/getting_started/rfqs.md, https://api.elections.kalshi.com/trade-api/v2/markets/trades?limit=1000, https://api.elections.kalshi.com/trade-api/v2/markets/KXMVECROSSCATEGORY-S2026OUOK4WFB5ZSCLWY2-M5XOUT2I7
+- statistic: Difference in mean log R (partially resolved minus fresh, at equal remaining leg count, date fixed effects); mean net return per $ of the discovery-chosen side.
+- null: |difference| < 0.02, or the chosen side's net return <= 0.
+- procedure: A print is partially resolved if >= 1 leg settled on its selected side before the print, no leg settled against, and all remaining legs are on games that have not started (league schedule). Remaining-leg mids from two-sided 1-minute candles ending at or before the print, 60 s staleness. The first 50% of dates are discovery and fix the side; the last 50% are confirmation.
+- data: Kalshi public combo prints, combo and leg market objects (settlement times), leg candlesticks. Keyless. · min n: 2000
+- pass: Confirmation: |difference| >= 0.05 in the discovery direction with date-clustered t >= 2, and the chosen side's net mean > 0 with 95% lower bound > 0 on >= 1,000 prints over >= 20 dates.
+- controls: No in-play remaining legs; prints within 60 s of a leg settlement dropped; distinct-game remaining legs only; side fixed on discovery.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-946 · kalshi-combo-scalar-settlement-control
+
+**Claim.** At least 0.2% of settled Kalshi sports combos from 2026-09-01 to 2027-01-31 settle strictly between $0 and $1, so any combo return test that reads the binary result instead of settlement_value_dollars misstates returns on those rows.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (kalshicombos): Scalar-aware combo settlement control, https://api.elections.kalshi.com/trade-api/v2/multivariate_event_collections?limit=200, https://help.kalshi.com/markets/combos, https://www.cftc.gov/filings/orgrules/rules12102667947.pdf, https://cftc.gov/filings/orgrules/rules1114248723.pdf
+- statistic: Share of settled combos with 0 < settlement_value_dollars < 1; return error from using the result field instead.
+- null: Share < 0.05%.
+- procedure: Page settled combos (mve_filter=only) by close date and tabulate settlement_value_dollars. For non-binary rows, rebuild the value from leg settlements using the round-down product rule.
+- data: Kalshi public settled markets (combos and legs). Keyless. · min n: 50000
+- pass: Share >= 0.2% with a 95% lower bound > 0.1%, and the rebuild matching the posted value on >= 99% of rows.
+- controls: 1MISS/2MISS tabulated apart; no outcome-based selection.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-947 · kxbtc-maker-markout-random-ticker-replication
+
+**Claim.** On a seeded random draw of settled Kalshi KXBTC15M markets and KXBTCD hourly events closing 2026-10-28..2026-12-15, the resting side of public non-block prints priced 0.10-0.90 and more than 60 s before close earns a positive count-weighted mean +5 minute markout per contract (maker fee 0 under fee_type quadratic), clustered by close hour.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (restingside): Random-ticker replication of T-933, https://api.elections.kalshi.com/trade-api/v2/series/KXBTC15M, https://api.elections.kalshi.com/trade-api/v2/series/KXBTCD, https://docs.kalshi.com/api-reference/market/get-series, https://api.elections.kalshi.com/trade-api/v2/series/fee_changes?show_historical=true
+- statistic: count-weighted mean maker markout at +5 min, cents per contract: s_maker x (two-sided mid at t+5 - print price), maker side opposite taker_outcome_side; SE clustered by UTC close hour pooled across both series; rows at +1, +2, +15 min, settlement, equal-weight-per-market, and the 0.0175 p(1-p) fee sensitivity
+- null: mean <= 0 or clustered t < 2.0
+- procedure: Freeze seed 20261221 and the draw (300 KXBTC15M markets, 100 KXBTCD events) before any trade fetch; list the excluded T-933 tickers. Pull all non-block prints. Keep prints with yes price in [0.10, 0.90] and time to close_time > 60 s. Mid at t+h = (yes_bid close + yes_ask close)/2 of the first 1-minute candle with end_period_ts in [t+h, t+h+180 s], two-sided only; else drop and count drops by reason (no candle, one-sided, past close). Fee from /series/fee_changes by print date (0 for quadratic). Repeat on KXETH15M/KXETHD with the same seed.
+- data: Kalshi public /markets, /markets/trades, /markets/candlesticks, /series, /series/fee_changes (keyless, live endpoints only for this window) · min n: 5000
+- pass: +5 min mean > 0 with close-hour-clustered t >= 2.0 on >= 5,000 prints over >= 300 close hours, same sign in both date halves, in the equal-weight row and in the ETH twin. A pass is an at-or-through UPPER BOUND and only unlocks the queue-counted recorder; a fail parks the maker idea on these series.
+- controls: draw frozen before fetch; one primary horizon; final-60 s and rail prints excluded by rule, reported separately; drop counts reported; no BTC model in the statistic; DSR family with T-933
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-949 · kxbtc15m-maker-price-signature-to-settlement
+
+**Claim.** On settled KXBTC15M markets the mean maker-signed markout keeps falling after +5 minutes: on the same prints, the settlement-marked maker return per contract is at least 0.5c below the +5 minute markout.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (restingside): Price signature of KXBTC15M maker fills out to settlement, https://arxiv.org/pdf/2612.12087, https://conference.nber.org/conf_papers/f90128/f90128.pdf, https://conference.nber.org/conf_papers/f243677.pdf, https://arxiv.org/pdf/2609.20017
+- statistic: paired difference per print (settlement-marked maker return minus +5 min markout), count-weighted, cents; SE by market block bootstrap; curve at +1, +2, +5, +10 min and settlement
+- null: difference >= -0.5c
+- procedure: All settled KXBTC15M markets closing 2026-10-28..2026-12-15; prints at yes 0.10-0.90, > 60 s before close, with a two-sided mid at t+5 (rules as in the replication). Settlement-marked return = maker-side settlement value minus maker-side price. Fix the price-signature horizon (90% of terminal) on the first third by date; report the curve and judge the difference on the last two thirds.
+- data: Kalshi public trades, 1-minute candles, market result (keyless) · min n: 3000
+- pass: difference <= -0.5c with market-block-bootstrap 95% CI below zero on the evaluation two thirds over >= 3,000 markets; a CI spanning [-0.5c, +0.5c] is inconclusive. If passed, T-933 and its children are re-stated at settlement.
+- controls: fit/evaluate split; same-print pairing; final-60 s prints separate; ETH twin reported
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-950 · kxbtc-maker-pickoff-curve-after-spot-move
+
+**Claim.** On KXBTC15M and near-money KXBTCD, maker fills preceded by a Coinbase BTC-USD move of at least 10 bp in the taker's direction within the prior 30 seconds mark out at least 1c worse at +1 minute than fills with no such move; a maker that stands aside for 30 s after such a move raises its mean queue-counted markout by >= 0.3c.
+
+- kind: flow · origin: web sweep 2026-12-21 (restingside): Pick-off curve after a Coinbase move, https://docs.kalshi.com/api-reference/market/get-trades, repo:/home/user/pointless-repo/docs/CRYPTO15_2026-10-05.md, https://conference.nber.org/conf_papers/f90128/f90128.pdf, https://arxiv.org/html/2606.31675
+- statistic: difference in mean +1 min maker markout (moved minus not moved), cents, close-hour clustered; stage 2: stand-aside minus no-stand-aside queue-counted markout
+- null: stage 1 difference > -1c
+- procedure: Same prints and mid rule as the replication (live window). Coinbase last trade strictly before (Kalshi created_time - skew bound); move = log return over the prior 30 s signed to the taker's BTC direction (from taker_outcome_side and strike_type). Moved = >= 10 bp. Skew bound measured first from large Coinbase moves vs Kalshi mid changes and fixed before the read. Stage 2 runs inside the queue-counted recorder only if stage 1 passes.
+- data: Kalshi public trades and candles (keyless); Coinbase Exchange public trades (keyless) · min n: 4000
+- pass: stage 1 difference <= -1c with close-hour-clustered 95% CI below zero (descriptive); stage 2: stand-aside gain >= +0.3c with t >= 2 on >= 300 queue-counted fills
+- controls: one threshold and window fixed now; skew bound fixed before the read; price band and time to close reported
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-951 · kxbtcd-multi-strike-sweep-maker-markout
+
+**Claim.** On KXBTCD events, within the same Coinbase-move stratum, maker fills belonging to a same-direction string hitting at least 3 distinct strikes within 2 seconds mark out at least 1c worse at +5 minutes than isolated fills.
+
+- kind: flow · origin: web sweep 2026-12-21 (restingside): Multi-strike sweep strings on KXBTCD, https://docs.kalshi.com/api-reference/market/get-trades, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTCD&status=open&limit=3, https://conference.nber.org/conf_papers/f243677.pdf
+- statistic: move-stratum-weighted difference, string minus isolated mean +5 min markout per contract, close-hour clustered; causal variant (string defined from prior prints only) reported
+- null: difference > -1c
+- procedure: Group KXBTCD prints by event; string = prints with the same BTC-direction taker on >= 3 distinct strikes within 2 s; isolated = no other print on the event within 10 s. Strata from the pick-off rule (moved >= 10 bp in 30 s or not). Markout as in the replication.
+- data: Kalshi public trades and candles (keyless); Coinbase public trades (keyless) · min n: 1500
+- pass: stratum-weighted difference <= -1c with close-hour-clustered 95% CI below zero in the not-moved stratum; string share of maker volume reported
+- controls: strikes 0.10-0.90 at the print; direction from strike_type; strata fixed now
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-952 · kxbtc-maker-markout-by-digital-gamma
+
+**Claim.** On KXBTC15M and KXBTCD, maker fills with |z| < 0.5 and under 5 minutes to close keep a realized-spread share (+1 min markout divided by the quoted half-spread at the print) at least 0.5 lower than fills with |z| > 1.5 at the same time to close.
+
+- kind: volatility · origin: web sweep 2026-12-21 (restingside): Maker markout by digital gamma, https://help.kalshi.com/en/articles/13823838-crypto-markets, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=open&limit=2, repo:/home/user/pointless-repo/docs/CRYPTO15_2026-10-05.md, https://arxiv.org/pdf/2609.20017
+- statistic: difference in mean realized-spread share between the two cells, close-hour clustered; stage 2: queue-counted markout of a |z| > 1 maker
+- null: difference > -0.5
+- procedure: S = last Coinbase trade before t; K = floor_strike; tau = seconds to close_time; sigma from trailing 60 min of Coinbase 1 s returns before t; z = ln(S/K)/(sigma sqrt(tau)). Quoted half-spread from the last two-sided candle ending at or before t. Cells fixed now. Stage 2 inside the recorder, DSR family with T-763.
+- data: Kalshi trades, candles, market metadata (keyless); Coinbase public trades (keyless) · min n: 3000
+- pass: stage 1 difference <= -0.5 with clustered CI below zero; stage 2 mean > 0 with lower 95% bound > 0 on >= 300 queue-counted fills
+- controls: spread-normalized markout removes the price-level mechanics; tick regime reported; final-60 s prints separate
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-953 · kxbtc15m-averaging-window-maker-loss
+
+**Claim.** On KXBTC15M, maker fills inside the final 60 seconds (the RTI averaging window) priced 0.10-0.90 have a settlement-marked return at least 2c per contract below fills 2 to 5 minutes before close in the same market and 10c band.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (restingside): Final-minute averaging window on KXBTC15M, https://api.elections.kalshi.com/trade-api/v2/series/KXBTC15M, https://help.kalshi.com/en/articles/13823838-crypto-markets, https://arxiv.org/html/2606.31675, https://arxiv.org/abs/2604.24366
+- statistic: within-market, band-matched difference in count-weighted settlement-marked maker return (final 60 s minus 2-5 min), market-block bootstrap
+- null: difference > -2c
+- procedure: All settled KXBTC15M markets closing 2026-10-28..2026-12-15 with prints in both windows within a shared 10c band (0.10-0.90); return = maker-side settlement value minus maker-side price; average within market-band, difference, then across markets.
+- data: Kalshi public trades and market result (keyless) · min n: 2000
+- pass: difference <= -2c with market-block-bootstrap 95% CI below zero over >= 2,000 markets, both date halves; ETH twin reported
+- controls: rail prints excluded by rule and reported; bands fixed now; close_time only
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-954 · kxbtc15m-tapered-tick-tail-markout
+
+**Claim.** On KXBTC15M, the adverse-selection component of maker fills (signed +1 minute mid move in the taker's direction, scaled by the local 1-minute mid-change SD) jumps up when the print price crosses from the 0.01-tick band into the 0.001-tick band at 0.10 and at 0.90.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (restingside): Tick-regime discontinuity in KXBTC15M tails, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=open&limit=2, https://docs.kalshi.com/api-reference/market/get-trades, https://docs.kalshi.com/api-reference/market/get-market-candlesticks
+- statistic: regression-discontinuity estimate of the scaled adverse-selection component at each boundary, 4c bandwidth, local linear, market-clustered
+- null: discontinuity <= 0 at either boundary
+- procedure: Prints within 4c of each boundary and > 60 s before close; scaled mid move as defined; local linear fit each side; boundaries pooled only if both have the same sign.
+- data: Kalshi public trades and candles (keyless) · min n: 4000
+- pass: discontinuity > 0 with market-clustered 95% CI above zero at both boundaries
+- controls: price_ranges confirmed per market; bandwidth fixed now; realized-spread row reported, not judged
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (297)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -12467,6 +12682,76 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: the quote spread is an upper bound on the cost of an auction order, which crosses at one price; the 09:31 quote is a minute after the opening cross, so (b) also moves the first minute into the overnight leg (T-920 measures that separately); locked and crossed quotes dropped; registered before any quote was fetched
 - blocked on: the user running deploy/quotes/run.sh on the paper box (said yes 2026-12-21); about an hour of reads, then the capture/quotes branch
 - note: pre-registered 2026-12-21 before any quote was fetched: T-891 and T-918 are the strongest new overnight results (about 6 bp a night raw at an assumed 2 bp a side); whether a retail account can keep them depends on the real quoted spread of three mid-liquidity ETFs at the close and the open, which no keyless source records.
+
+### T-939 · tokyo-open-gold-bar-dst-shift
+
+**Claim.** On Yahoo 60m GC=F from 2024-07 and forward to at least 500 sessions per US DST regime, the ET hourly bar containing the Tokyo open has a higher mean return than the same ET bar in the opposite DST regime, pooled over the 19:00 and 20:00 ET bars.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (goldsession): Tokyo open jump and its DST shift, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf
+- statistic: d = [mean r(19:00 | EST) - mean r(19:00 | EDT)] + [mean r(20:00 | EDT) - mean r(20:00 | EST)]; block bootstrap (5-day blocks).
+- null: d <= 0.
+- procedure: Fix the Tokyo opening time used from the exchange's published hours before running. ET via tzdata; drop Sunday reopen bars, roll nights and Japanese holidays; disclose that the 20:00 EST bar holds the Shanghai open; report each DiD term separately.
+- data: Yahoo 60m GC=F (keyless), archived forward. · min n: 1000
+- pass: d > 0 with bootstrap one-sided p < 0.05 and both DiD terms positive.
+- controls: Same clock bar compared with itself across regimes; Japanese-holiday sessions as a no-open placebo (reported); Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- blocked on: About 600 sessions exist; about 1,000 needed (about 500 per DST regime).
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-942 · kalshi-combo-credit-designated-day-ev
+
+**Claim.** On Kalshi Designated Days of the Sports Combo Credit Program (to 2027-06-01), a pre-game 5-leg combo on distinct eligible games with each leg's selected-side mid in 0.75-0.85, bought as the day's first eligible combo and sized so that price paid is at most the Daily Maximum, has positive ex-ante expected value per $ including the credit, net of the executed combo markup and taker fee.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (kalshicombos): Sports Combo Credit Program: buyer value on designated days, https://www.cftc.gov/filings/orgrules/rules12102667947.pdf, https://docs.kalshi.com/getting_started/rfqs.md, https://help.kalshi.com/markets/combos, file:///home/user/pointless-repo/docs/COMBO_HOUSE_SIDE_PREREG_2026-10-14.md
+- statistic: Per qualifying public print: EV per $ = P_all/q + P_one - 1 - fee/q, where q is the executed YES price, P_all is the product of leg mids, P_one = sum_i (1-p_i) * prod_{j!=i} p_j (independence across distinct games), and fee = 0.07*q*(1-q). Per day: median over qualifying prints. Across days: median and share of days positive.
+- null: Median ex-ante EV per $ <= 0.
+- procedure: Rule fixed before the first Designated Day. On each announced day, collect public KXMVE* prints executed before the earliest eligible game whose mve_selected_legs are exactly 5 YES legs on distinct eligible games scheduled that day, each with a two-sided leg candle mid in 0.75-0.85 no older than 120 s before the print. Compute EV per print. Separately record realised outcome plus credit per print (descriptive). Paper only.
+- data: Kalshi regulatory notices (Designated Days, Daily Maximum); Kalshi public trades, combo market objects, leg candlesticks and settlements. Keyless. · min n: 5
+- pass: Over >= 5 Designated Days with >= 20 qualifying prints each: median ex-ante EV per $ > 0.10 and positive on >= 80% of days. Realised mean reported, not gating.
+- controls: Distinct games only (independence); pre-game only; credit counted once a day; the same statistic on matched non-designated days (no credit) as a markup control; leg calibration taken from the repo's measured Kalshi calibration. Any real use goes through the pre-live gate on the user's own account at the program cap.
+- blocked on: Designated Days have not been announced (program effective no earlier than 2026-12-23).
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-943 · kalshi-combo-credit-markup-passthrough
+
+**Claim.** On Kalshi Designated Days, pre-game combos of 5+ legs on distinct eligible games execute at a ratio R = price / product of contemporaneous leg mids at least 3% higher than on non-designated days, relative to 4-leg and non-eligible-sport combos (difference in differences).
+
+- kind: market-structure · origin: web sweep 2026-12-21 (kalshicombos): Credit program pass-through into combo markup, https://www.cftc.gov/filings/orgrules/rules12102667947.pdf, https://arxiv.org/pdf/2603.22596, https://arxiv.org/abs/2607.14430
+- statistic: DiD coefficient on log R for eligible (5+ legs, eligible sport) x designated day, with date, leg-count and leg-price-bin fixed effects, clustered by date.
+- null: Coefficient <= 0.01.
+- procedure: First pre-game print per combo with all legs on distinct games. Leg mids from two-sided 1-minute candles ending at or before the print, 120 s staleness. Treatment cells fixed by the filing. Controls: same weekdays without designation.
+- data: Kalshi public prints, combo market objects, leg candlesticks; Designated Day notices. · min n: 5000
+- pass: Coefficient >= 0.03 with date-clustered t >= 2.5 on >= 10 designated and >= 10 matched non-designated days.
+- controls: Distinct-game legs only; leg-price bins; first print per combo; half-tick bounce sensitivity from T-822; share of 5-leg 0.75-0.85 combos reported as a composition check.
+- blocked on: Designated days must occur.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-945 · kalshi-rfq-quoter-access-check
+
+**Claim.** A standard Kalshi API account without a Market Maker agreement can receive combo RFQs and submit a quote the exchange accepts (HTTP 201), on the demo exchange, within one session.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (kalshicombos): RFQ quoter access for a retail API account, https://docs.kalshi.com/getting_started/rfqs.md, https://news.kalshi.com/p/understanding-rfqs-request-for-quote-kalshi, https://cftc.gov/filings/orgrules/rules1114248723.pdf, https://www.cftc.gov/filings/orgrules/rules12102667947.pdf
+- statistic: Binary: quote accepted (201) on a combo RFQ in demo; secondary: share of polls returning open combo RFQs.
+- null: The quote endpoint returns a permission error, or no RFQs are visible.
+- procedure: User's own demo credentials. List open RFQs or subscribe to the RFQ channel, then submit one quote on a combo RFQ with yes_bid and no_bid both at the minimum grid step (never acceptable), at minimum size, and cancel at once. No RFQ creation, no acceptance, no production orders.
+- data: Kalshi demo API RFQ endpoints (keyed, user's account). · min n: 1
+- pass: At least one combo quote accepted by the endpoint, and RFQs visible on >= 90% of 50 polls.
+- controls: Demo only; quotes unfillable by construction; cancel immediately; result recorded as demo-only (production eligibility to be confirmed with Kalshi before any responder).
+- blocked on: The user's Kalshi demo API key.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-948 · kxbtc-queue-counted-strict-fill-recorder
+
+**Claim.** On live KXBTC15M and the six KXBTCD strikes nearest spot, a virtual one-contract bid joined at the best bid on a coin-flip side at random times, filled only after printed volume at that price exceeds the size queued ahead at join (or a print trades through), earns a mean +5 minute markout > 0 per fill with a lower 95% bound > 0.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (restingside): Queue-counted strict-fill maker recorder on Kalshi BTC, https://docs.kalshi.com/api-reference/market/get-market-orderbook, https://docs.kalshi.com/api-reference/market/get-trades, https://docs.kalshi.com/websockets/orderbook-updates, https://docs.kalshi.com/getting_started/rate_limits
+- statistic: mean +5 min markout per queue-counted fill (cents, maker fee 0 on quadratic); close-hour-clustered CI; at-or-through and front-of-queue rows as bounds; passive-then-take all-in cost vs immediate take reported, not judged
+- null: mean <= 0
+- procedure: Start only after a pass of kxbtc-maker-markout-random-ticker-replication. Poll keyless /markets/{t}/orderbook and /markets/trades for the 7 tickers every 2 s, receive-stamped. Each 60 s with probability 0.5 join on a random side, only if the last two snapshots agree on best bid and its size within 10%. Q = level size at join; decrement only by later prints at that price hitting that side; fill when Q < 0 or a print trades through. Cancel at 120 s or T-90 s. Markout from the first snapshot at or after fill + 5 min, two-sided only. Snapshots older than 5 s void the join; outage windows excluded whole.
+- data: Kalshi REST orderbook and trades (keyless); optional Kalshi WebSocket deltas (API key, read-only) · min n: 600
+- pass: queue-counted mean > 0 with lower 95% bound > 0 over >= 600 fills on >= 150 close hours; both halves positive. Front-of-queue rows never decide.
+- controls: random join times and sides; stale-snapshot rule fixed now; one deadline; uptime log; no BTC model
+- blocked on: forward Kalshi BTC books (no archive); starts only if the random-ticker replication passes
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (23)
 
