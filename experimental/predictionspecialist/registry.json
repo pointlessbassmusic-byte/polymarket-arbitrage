@@ -419,6 +419,26 @@
     "controls": "All thresholds are fixed here, none fitted. The tick rule mis-signs trades inside the spread (signed zero) and trades between polls at more than one price; both add noise, not look-ahead. Entry is a full minute after the signal window closes for F and C. Rule 4: a mean above +3c is a leak until shown otherwise.",
     "data": "gateway.polymarket.us (keyless); api.exchange.coinbase.com public trades (keyless)"
    }
+  },
+  {
+   "id": "PS-018",
+   "slug": "swings-stops-and-flips-15m",
+   "brief_item": "new (user question 2026-12-21: a market under 35% that goes to 80%+ within minutes; would shifting the bet beat holding and losing)",
+   "parent": "PS-012 part B",
+   "family": "swings (8 entry cells; 4 stop/flip policies x 2 starting positions)",
+   "registered_at": "2026-12-21",
+   "prior": 0.07,
+   "status": "registered",
+   "claim": "The user's example, stated as tests. (1) How often does a side quoted at 0.35 or less later trade at 0.80 or more in the same 15-minute window? Under a fair price this is common by arithmetic: a contract at 0.35 that ever reaches 0.80 must do so about 0.35/0.80 = 44% of the time or less, so frequent swings are not evidence of an edge. (2) Is the price right at each level and minute (does a 0.35 quote settle as the winner 35% of the time)? (3) Usable-edge claims: after a swing through 0.50, 0.65 or 0.80, or a one-minute jump of 30 points, buying the side that jumped (follow) or the other side (fade) one stored minute later earns a positive settled return after the fee. (4) For a position that has moved against us to 0.35 or 0.20, stopping out, or stopping and flipping, beats holding. Expected (prior 0.93): prices are close to calibrated, swings neither continue nor revert by more than the cost, and stops and flips cost a spread and a fee each without changing the expected value of what is left.",
+   "trial": {
+    "data": "the PS-012 fetch: Polymarket US stored minute quotes, BTC ETH SOL XRP, 2026-10-16 to 2026-12-20. This is the FOURTH read of those days; none of these cells (calibration by level, swings, jumps, stops) has been computed before, but PS-012 scored exit-on-flip and reverse-on-flip against a fair-value trigger on the last 26 days (-3.0c and -6.0c against holding). Results are shown for all 66 days and for the first 40 and last 26 separately; a positive cell is a CANDIDATE only, to be confirmed on the forward stored quotes from 2026-12-21 (same fetch as PS-014 and PS-015) before any verdict of SUPPORTED.",
+    "statistic": "mid = midpoint of the stored Yes ask and Yes bid at each minute. Frequencies of swings. Calibration: settled Up minus mid by minute (3, 7, 10, 12) and price bucket, clustered by close time. Entry cells: trigger seen at stored minute m, trade at the ask stored at minute m+1 (so the trade never uses a price from before the trigger), held to settlement, net of 0.0695 p(1-p). Policies: two starting positions (the favourite bought at +3 minutes at an ask of 0.55 to 0.90; the PS-014 streak fade bought at +1 minute); when the position's mid falls to 0.35 or to 0.20, sell at the bid stored one minute later (stop), optionally also buy the other side at that minute's ask (flip); each leg pays its fee; policy P&L per starting position and the paired difference from holding, on all positions and on only those that hit the trigger.",
+    "null": "no entry cell has mean > 0 with clustered t >= 3.2 on all 66 days and a positive mean in both parts; no stop or flip policy has a paired gain over holding with t >= 3.0 and a positive mean in both parts",
+    "min_n": "500 entries over 300 close times for a judged cell",
+    "pass": "as the null's complement, and then only as a candidate pending the forward read",
+    "controls": "One stored minute between trigger and trade stands in for latency; these books move about 11c a minute, so this is a conservative price and the result is a lower bound for a faster trader, which is said in the result. A swing 'in less than a minute' cannot be seen in minute points at all; the per-second shadow and final-minute recorders (PS-016, PS-007) are the only data that can, and the same cells are owed on them when they have enough windows. No size in this history.",
+    "data_source": "gateway.polymarket.us (keyless), already fetched"
+   }
   }
  ]
 }
