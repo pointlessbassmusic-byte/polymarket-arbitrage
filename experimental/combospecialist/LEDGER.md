@@ -1,0 +1,104 @@
+# combospecialist ledger
+
+Append-only. A registration is written and committed before its data is read. A verdict is a new row; no row is
+edited after its commit. Failed ideas are parked with the reason, not deleted.
+
+Trial counter (every judged cell counts, pass or fail): **23 registered** (CS-001: 1, CS-002: 10, CS-003: 12).
+Mandel's registry already holds a Kalshi combo family (T-822, T-826, T-827, T-940, T-941 and the two earlier combo
+tests); CS-001 is one more trial in that family and is corrected as such in any report.
+
+What was looked at before these registrations (declared): venue documents; the object schema of one live
+Polymarket US 15-minute BTC event, two settled 15-minute events (BTC and ETH, window 2026-12-01 00:00Z, both Down),
+three settled NBA events of 2026-11-30 (moneyline result and score of each) and the market list of one of them
+(DEN-DET). No combo print, no leg quote and no result beyond those five objects was read.
+
+---
+
+## CS-001 · Kalshi executed combo prints against the product of their legs' asks
+
+- registered: 2026-12-21, before any Kalshi trade, combo or leg object was read by this session.
+- claim: on Kalshi cross-game sports combos traded before any leg's scheduled start, a taker who buys YES pays more
+  than the product of the selected-side asks of the legs: median R > 1, where R = print price / product of leg asks.
+- statistic: R per combo market (first taker-YES print of that market in the sample). Leg ask of the selected side:
+  YES leg = `yes_ask`, NO leg = 1 - `yes_bid`. Primary: median R in cell A.
+- null: median R <= 1.
+- procedure: three snapshots of `GET /markets/trades?limit=1000`, at least 15 minutes apart, the first taken right
+  after this registration is pushed (times set by the rate limit, not by anything seen). Keep prints whose ticker
+  starts with KXMVE. Read each combo's market object (`mve_selected_legs`, sides) and each leg's market object in the
+  same pull with `GET /markets?tickers=`. A combo is dropped if any leg is not open, lacks a two-sided quote, or was
+  read more than 900 s after the print. Collections that allow missed legs (1MISS, 2MISS) are excluded. Scheduled
+  start of a leg = `start_date` of the Kalshi milestone that lists the leg's event ticker. Cell A: every leg has a
+  scheduled start later than the print and all legs are on distinct games. Cell B: same, but two or more legs share
+  a game. Everything else (a leg in play, or no scheduled start found) is reported apart and not judged.
+- sample: all KXMVE taker-YES prints in the three snapshots; minimum 100 combo markets in cell A.
+- pass bar: n >= 100, median R >= 1.02, bootstrap (resampling combo markets, 2,000 draws) 95% lower bound > 1.00,
+  and median R > 1 in at least two of the three snapshots taken alone. Fewer than 100: inconclusive.
+- reported, not judged: cell B; median R by leg count; share of prints above the Frechet bound min(leg asks);
+  taker-NO prints against the product of leg mids; the taker fee as a share of the price; read-lag distribution.
+- family: 1 judged cell here; counts in Mandel's Kalshi combo family.
+- limits known in advance: executed prints, not quotes (RFQ quotes are private); leg quotes are read up to 15
+  minutes after the print, which is why in-play legs are excluded; one or two calendar days, so combos share legs
+  and games and the bootstrap interval is too narrow; R says what buyers paid against independence, not whether
+  either side profits. For same-game combos R mixes markup with correlation and is not judged.
+- cost: about 30 to 40 keyless Kalshi calls at one a minute; Mandel is told before the pull.
+
+## CS-002 · Polymarket US 15-minute crypto: joint frequency of same-window results across coins
+
+- registered: 2026-12-21, before any window result beyond the two objects declared above was read.
+- claim: (a) each pair of BTC, ETH, SOL, XRP, DOGE finishes a 15-minute window the same way between 77% and 85% of
+  the time on the venue's own settlements (the fact Mandel supplied, to be verified); (b) the joint frequency of
+  both-Up measured on the fit dates predicts the hold-out frequency within 2 percentage points for each pair, so
+  the table can price a two-coin combo.
+- statistic: per pair, share of windows with the same result; frequency of both Up, both Down, and each mixed
+  result; for k = 3, 4, 5 coins the frequency of all Up and of all Down. Up = settlement price >= price to beat,
+  the venue's rule, cross-checked against the market's resolved outcome.
+- null for (b): |fit both-Up frequency - hold-out both-Up frequency| > 0.02.
+- procedure: every 15-minute window that started from 2026-10-16 00:00Z to 2026-12-20 23:45Z, results from
+  `gateway.polymarket.us/v1/events?slug=` (slugs `{coin}-updown-15m-YYYY-MM-DD-HHMMz`). A window counts for a pair
+  when both coins have a resolved market. Fit: windows starting 2026-10-16 to 2026-11-25. Hold-out: 2026-11-26 to
+  2026-12-20, read once, after the fit table is written to the report.
+- leg quotes: for windows starting at minute 00 of every even UTC hour (12 a day), the venue's stored display
+  prices (`/v1/price-history`, Yes price = best ask of Up, No price = ask of Down), first observation at or after
+  the window's scheduled start and no later than 120 s after it.
+- pass bar: (a) confirmed if at least 8 of the 10 pairs are inside 77% to 85% on the hold-out; (b) supported if at
+  least 9 of 10 pairs are within 2 points. Each reported separately.
+- reported, not judged: what a taker would earn buying a two-coin same-direction combo at the product of the two
+  opening leg asks after the combo taker fee (API coefficient 0.0695 with the term added 2026-12-17, no rebate).
+  This is a hypothetical price: no Polymarket US combo quote can be read without a key. A positive number there is
+  the size of the correlation, not an edge, until a real quote is seen. Also the break-even combo price per cell.
+- family: 10 pair cells.
+- limits: results only say what a fair combo is worth; windows are not independent of their neighbours
+  (volatility clusters), so intervals use day blocks.
+
+## CS-003 · Polymarket US same-game pairs: joint frequency against the product of the legs
+
+- registered: 2026-12-21, before any game beyond the three NBA objects declared above was read.
+- claim: for at least one fixed pair of legs on the same NBA or NFL game, the frequency with which both legs win
+  differs from the product of the two legs' own win frequencies by 3 percentage points or more.
+- legs: favourite = the moneyline side with the higher pre-game ask. Main spread and main total = the listed
+  full-game line whose pre-game price is nearest 0.50, found by bisection over the line ladder. Pairs:
+  1 favourite wins and Over; 2 favourite wins and Under; 3 underdog wins and Over; 4 underdog wins and Under;
+  5 favourite wins and underdog covers the main spread; 6 favourite covers the main spread and Over.
+- statistic: per pair and league, D = joint frequency - product of the two marginal frequencies, with a
+  game-level standard error clustered by date. Also the mean over games of 1{both win} - a1 x a2, where a is each
+  leg's pre-game ask, and that number after the combo taker fee at price a1 x a2.
+- pre-game price: the last `/v1/price-history` observation at or before the game's scheduled start
+  (`gameStartTime`), at the finest fidelity served, not older than 60 minutes before the start. Games without such
+  an observation on all three markets are dropped and counted.
+- sample: NBA and NFL games with scheduled start 2026-10-20 to 2026-12-20 that resolved. Fit: starts through
+  2026-11-25. Hold-out: 2026-11-26 to 2026-12-20, read once after the fit table is in the report. Results from the
+  resolved markets themselves; the event's final score is used only as a cross-check.
+- null: D = 0 for every pair.
+- pass bar: a cell passes with |D| >= 0.03 and Holm-adjusted p < 0.05 over the 12 cells on the fit sample, and the
+  same sign with |D| >= 0.02 on the hold-out. Minimum 60 games per league in each sample.
+- family: 12 cells (6 pairs x 2 leagues).
+- limits: no Polymarket US combo quote can be read without a key, so this prices a fair same-game pair and does
+  not show what a maker quotes; pair 5 is negative by construction (the favourite must win by less than the
+  spread) and is in the family as a known-answer control.
+
+---
+
+## Verdicts (append only)
+
+| date | id | verdict | numbers | commit |
+|---|---|---|---|---|
