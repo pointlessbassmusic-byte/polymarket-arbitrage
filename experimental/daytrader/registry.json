@@ -526,5 +526,41 @@
   "cost": "4 bp round trip",
   "survivorship": "hand list of funds that exist today",
   "family": "6 trials; cumulative daytrader N=1,119"
+ },
+ {
+  "id": "DT-20a",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-18.md",
+  "status": "supported",
+  "claim": "SPY/QQQ/IWM: buying at 15:30 when the day's range position so far is below 0.30 and selling at the first later close with IBS>0.5 (max 5 sessions) has a positive mean net return.",
+  "statistic": "OOS (2022 on) per-entry-day mean net of 2 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0, t>=2, Holm p<0.05; in-sample net>0; 2 of 3 ETFs; sectors >0 at 4 bp; >0 at double cost",
+  "cost": "2 bp round trip (4 bp sectors)",
+  "survivorship": "funds that exist today",
+  "family": "1 trial; cumulative daytrader N=1,132"
+ },
+ {
+  "id": "DT-20b",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-18.md",
+  "status": "not_supported",
+  "claim": "SPY/QQQ/IWM: after a close with IBS<0.30, the best in-sample day-one exit time (of six) has a positive mean net return out of sample.",
+  "statistic": "OOS (2022 on) per-entry-day mean net of 2 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0, t>=2, Holm p<0.05; in-sample net>0; 2 of 3 ETFs; sectors >0 at 4 bp; >0 at double cost",
+  "cost": "2 bp round trip (4 bp sectors)",
+  "survivorship": "funds that exist today",
+  "family": "6 candidates; cumulative daytrader N=1,132"
+ },
+ {
+  "id": "DT-20c",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-18.md",
+  "status": "not_supported",
+  "claim": "SPY/QQQ/IWM: buying at 10:30, 12:00 or 14:00 when range position so far is below 0.20/0.30 and selling at that day's close has a positive mean net return.",
+  "statistic": "OOS (2022 on) per-entry-day mean net of 2 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0, t>=2, Holm p<0.05; in-sample net>0; 2 of 3 ETFs; sectors >0 at 4 bp; >0 at double cost",
+  "cost": "2 bp round trip (4 bp sectors)",
+  "survivorship": "funds that exist today",
+  "family": "6 candidates; cumulative daytrader N=1,132"
  }
 ]
