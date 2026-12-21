@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Host one public-read recorder on the Linode so a forward record survives the cloud session that wrote it.
+#
+#   curl -fsSL "https://raw.githubusercontent.com/pointlessbassmusic-byte/polymarket-arbitrage/claude/mandel-genesis/deploy/recorder/install.sh?v=1" \
+#     | NAME=<short-name> BRANCH=<branch> PIN=<commit> MODULE=<python.module> bash
+#
+# A recorder is research code from a child session. It gets NO keys and NO access to anything else on this box:
+#   * it runs as a throwaway system user (DynamicUser), not as root and not as the login user;
+#   * it has no EnvironmentFile, so it never sees /etc/mandel-*.env; home directories are hidden from it;
+#   * the whole file system is read-only to it except its own state directory /var/lib/mandel-rec-<name>;
+#   * it may use the network (public reads are its job) and at most 300 MB of memory and half a core.
+# It cannot place an order because it holds no credential. Mandel reviews the module at the pinned commit before
+# giving the user this line; the PIN is required so the code cannot change under the service.
+#
+# The recorder writes whatever it likes under its state directory. Only one small file leaves the box: summary.json,
+# pushed nightly to branch rec/<name> (raw rows stay local; the repository is public).
+#   stop:    sudo systemctl disable --now mandel-rec-<name>.service
+#   logs:    journalctl -u mandel-rec-<name> -n 50
+set -euo pipefail
+NAME=${NAME:?set NAME}; BRANCH=${BRANCH:?set BRANCH}; PIN=${PIN:?set PIN}; MODULE=${MODULE:?set MODULE}
+[[ "$NAME" =~ ^[a-z][a-z0-9-]{1,30}$ ]] || { echo "NAME must be lowercase letters, digits and hyphens"; exit 1; }
+[[ "$MODULE" =~ ^[A-Za-z_][A-Za-z0-9_.]*$ ]] || { echo "MODULE must be a dotted python module path"; exit 1; }
+[[ "$PIN" =~ ^[0-9a-f]{7,40}$ ]] || { echo "PIN must be a commit id"; exit 1; }
+REPO=${REPO:-https://github.com/pointlessbassmusic-byte/polymarket-arbitrage.git}
+SSH_REPO=${SSH_REPO:-git@github.com:pointlessbassmusic-byte/polymarket-arbitrage.git}
+DIR=/opt/mandel-rec/$NAME
+UNIT=mandel-rec-$NAME
+
+echo "== 1. checkout $BRANCH at $PIN into $DIR (root-owned, read-only to the recorder)"
+sudo mkdir -p /opt/mandel-rec
+[ -d "$DIR/.git" ] || sudo git clone -q --branch "$BRANCH" "$REPO" "$DIR"
+sudo git -C "$DIR" fetch -q origin "$BRANCH"
+sudo git -C "$DIR" checkout -q --detach "$PIN"
+echo "   pinned at $(sudo git -C "$DIR" rev-parse --short HEAD)"
+
+echo "== 2. venv (httpx and tzdata only; a recorder that needs more says so in its brief)"
+sudo python3 -m venv "$DIR/.venv"
+sudo "$DIR/.venv/bin/pip" install -q "httpx>=0.25" tzdata ${EXTRA_PIP:-}
+sudo "$DIR/.venv/bin/python" -c "import importlib.util, sys; sys.path.insert(0, '$DIR'); sys.exit(0 if importlib.util.find_spec('$MODULE') else 'module $MODULE not found at this commit')"
+
+echo "== 3. service"
+sudo tee "/etc/systemd/system/$UNIT.service" >/dev/null <<UNITFILE
+[Unit]
+Description=Mandel hosted recorder $NAME ($MODULE at $PIN; public reads, no keys)
+After=network-online.target
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=$UNIT
+WorkingDirectory=$DIR
+Environment=MANDEL_REC_STATE=/var/lib/$UNIT PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ExecStart=$DIR/.venv/bin/python -m $MODULE
+Restart=on-failure
+RestartSec=60
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+InaccessiblePaths=-/etc/mandel-paper.env -/etc/mandel-wide.env -/etc/mandel-capture.env -/etc/mandel-live.env -/etc/mandel-pairs.env -/opt/sportsbot -/opt/pointless-repo
+MemoryMax=300M
+CPUQuota=50%
+[Install]
+WantedBy=multi-user.target
+UNITFILE
+sudo tee "/etc/systemd/system/$UNIT-push.service" >/dev/null <<UNITFILE
+[Unit]
+Description=Push the summary of hosted recorder $NAME to branch rec/$NAME
+[Service]
+Type=oneshot
+User=$(id -un)
+ExecStart=/bin/bash $DIR/deploy/recorder/push_summary.sh $NAME $REPO $SSH_REPO
+UNITFILE
+printf '[Unit]\nDescription=Nightly summary push for recorder %s\n[Timer]\nOnCalendar=*-*-* 03:%02d:00 UTC\nUnit=%s-push.service\n[Install]\nWantedBy=timers.target\n' \
+  "$NAME" "$(( $(printf '%s' "$NAME" | cksum | cut -d' ' -f1) % 60 ))" "$UNIT" | sudo tee "/etc/systemd/system/$UNIT-push.timer" >/dev/null
+sudo systemctl daemon-reload
+sudo systemctl enable --now "$UNIT.service" "$UNIT-push.timer"
+sleep 5
+systemctl --no-pager --lines=5 status "$UNIT.service" || true
+echo "Installed recorder $NAME. Stop: sudo systemctl disable --now $UNIT.service   Logs: journalctl -u $UNIT -n 50"

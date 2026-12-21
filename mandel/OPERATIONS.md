@@ -478,3 +478,10 @@ open only while the line is present, so remove it after an open, or sell the sha
 short leg first) and the decision day's close (exit). `DECISION_DAYS` in the module is pinned to the stored calendar
 by a test: add the next year's days when the Fed publishes them. Once the arm has run, move `pairs/journal` into
 `import_linode.BRANCHES` and `evidence_graph.BOX_PATHS` so a silent box is alerted on it too.
+
+### Hosted recorders for children
+
+`deploy/recorder/install.sh` runs a child's public-read recorder on the Linode as a sandboxed, keyless service
+(`DynamicUser`, no env file, read-only file system, 300 MB, half a core), pinned to a commit Mandel has reviewed.
+Only `summary.json` leaves the box, on branch `rec/<name>`. The contract and the review steps are in
+`deploy/recorder/README.md`. Mandel never gives the user an install line for a module it has not read at that commit.
