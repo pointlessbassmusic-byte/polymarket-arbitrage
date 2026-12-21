@@ -1,6 +1,6 @@
 {
  "day": "2026-12-21",
- "grades_at": "e476d40",
+ "grades_at": "a7c86d6",
  "k": 0.4405952708586026,
  "links": [
   {
@@ -17,7 +17,10 @@
      "id": "T-576",
      "mode": "paper",
      "n_now": 1,
-     "grade": "A"
+     "grade": "A",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -36,7 +39,10 @@
      "id": "T-576",
      "mode": "paper",
      "n_now": 1,
-     "grade": "A"
+     "grade": "A",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -67,7 +73,10 @@
      "id": "T-576",
      "mode": "paper",
      "n_now": 1,
-     "grade": "A"
+     "grade": "A",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -100,51 +109,63 @@
    "id": "etf:T-345/prev-close",
    "from": "SPY vs TLT month end (T-345b)",
    "w_v22": 0.06865507361843959,
-   "w_fw": 0.06865507361843959,
+   "w_fw": 0.06850184241145656,
    "ready_v22": true,
    "ready_fw": true,
    "n_fw": 24,
-   "d_fw": null,
+   "d_fw": -0.027931889950207026,
    "arms": [
     {
      "id": "T-744",
      "mode": "live",
      "n_now": 0,
-     "grade": "D"
+     "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "T-559",
      "mode": "paper",
      "n_now": 24,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": -0.128,
+     "n_fw_obs": 21,
+     "mean_bp_fw": -3.26
     }
    ],
-   "note": "count only"
+   "note": "effect from T-559"
   },
   {
    "id": "etf:T-345/entry-close",
    "from": "SPY vs TLT month end (T-345a)",
    "w_v22": 0.060692336997298535,
-   "w_fw": 0.060692336997298535,
+   "w_fw": 0.060582422698266865,
    "ready_v22": true,
    "ready_fw": true,
    "n_fw": 24,
-   "d_fw": null,
+   "d_fw": -0.027931889950207026,
    "arms": [
     {
      "id": "T-744",
      "mode": "live",
      "n_now": 0,
-     "grade": "D"
+     "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "T-559",
      "mode": "paper",
      "n_now": 24,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": -0.128,
+     "n_fw_obs": 21,
+     "mean_bp_fw": -3.26
     }
    ],
-   "note": "count only"
+   "note": "effect from T-559"
   },
   {
    "id": "pm:kalshi-cb-band",
@@ -184,13 +205,19 @@
      "id": "T-560",
      "mode": "paper",
      "n_now": 0,
-     "grade": "C"
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "T-568",
      "mode": "paper",
      "n_now": 0,
-     "grade": "C"
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -209,13 +236,19 @@
      "id": "T-560",
      "mode": "paper",
      "n_now": 0,
-     "grade": "C"
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "T-568",
      "mode": "paper",
      "n_now": 0,
-     "grade": "C"
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -258,7 +291,10 @@
      "id": "T-567",
      "mode": "paper",
      "n_now": 0,
-     "grade": "C"
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -279,26 +315,32 @@
    "id": "etf:T-332",
    "from": "IBS < 0.2, SPY (T-332)",
    "w_v22": 0.02137214934144136,
-   "w_fw": 0.02137214934144136,
+   "w_fw": 0.021319290155793282,
    "ready_v22": true,
    "ready_fw": true,
    "n_fw": 24,
-   "d_fw": null,
+   "d_fw": -0.027931889950207026,
    "arms": [
     {
      "id": "T-744",
      "mode": "live",
      "n_now": 0,
-     "grade": "D"
+     "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "T-559",
      "mode": "paper",
      "n_now": 24,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": -0.128,
+     "n_fw_obs": 21,
+     "mean_bp_fw": -3.26
     }
    ],
-   "note": "count only"
+   "note": "effect from T-559"
   },
   {
    "id": "etf:T-535",
@@ -326,25 +368,37 @@
      "id": "T-744",
      "mode": "live",
      "n_now": 0,
-     "grade": "D"
+     "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "T-559",
      "mode": "paper",
      "n_now": 24,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": -0.128,
+     "n_fw_obs": 21,
+     "mean_bp_fw": -3.26
     },
     {
      "id": "T-566",
      "mode": "forward",
      "n_now": 27,
-     "grade": "A"
+     "grade": "A",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "T-573",
      "mode": "forward",
      "n_now": 27,
-     "grade": "A"
+     "grade": "A",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -363,25 +417,37 @@
      "id": "T-744",
      "mode": "live",
      "n_now": 0,
-     "grade": "D"
+     "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "T-559",
      "mode": "paper",
      "n_now": 24,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": -0.128,
+     "n_fw_obs": 21,
+     "mean_bp_fw": -3.26
     },
     {
      "id": "T-566",
      "mode": "forward",
      "n_now": 27,
-     "grade": "A"
+     "grade": "A",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "T-573",
      "mode": "forward",
      "n_now": 27,
-     "grade": "A"
+     "grade": "A",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -390,32 +456,41 @@
    "id": "etf:T-59",
    "from": "Turn of month, SPY (T-59)",
    "w_v22": 0.01726818482106277,
-   "w_fw": 0.01726818482106277,
+   "w_fw": 0.017239034505730066,
    "ready_v22": true,
    "ready_fw": true,
    "n_fw": 24,
-   "d_fw": null,
+   "d_fw": -0.027931889950207026,
    "arms": [
     {
      "id": "T-744",
      "mode": "live",
      "n_now": 0,
-     "grade": "D"
+     "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "T-559",
      "mode": "paper",
      "n_now": 24,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": -0.128,
+     "n_fw_obs": 21,
+     "mean_bp_fw": -3.26
     },
     {
      "id": "T-576",
      "mode": "paper",
      "n_now": 1,
-     "grade": "A"
+     "grade": "A",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
-   "note": "count only"
+   "note": "effect from T-559"
   },
   {
    "id": "etf:T-320",
@@ -443,7 +518,10 @@
      "id": "S-fed-g10",
      "mode": "forward",
      "n_now": 6,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -462,7 +540,10 @@
      "id": "B-book-lines",
      "mode": "forward",
      "n_now": 15,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -493,7 +574,10 @@
      "id": "H-btc-favourite",
      "mode": "forward",
      "n_now": 53,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -560,7 +644,10 @@
      "id": "K-tennis-longshot-no",
      "mode": "forward",
      "n_now": 98,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -591,7 +678,10 @@
      "id": "S-fed-g10",
      "mode": "forward",
      "n_now": 6,
-     "grade": "B"
+     "grade": "B",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
@@ -610,13 +700,19 @@
      "id": "B-maker-pmus",
      "mode": "live",
      "n_now": 0,
-     "grade": "D"
+     "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     },
     {
      "id": "K-maker-kalshi",
      "mode": "live",
      "n_now": 0,
-     "grade": "D"
+     "grade": "D",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
     }
    ],
    "note": "count only"
