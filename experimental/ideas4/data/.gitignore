@@ -1,2 +1,2 @@
 # Alpaca-sourced market data is not redistributed in this public repo; re-fetch with fetch4.py (see PROGRAM.md)
-alpaca_*.jsonl.gz
+alpaca_*
