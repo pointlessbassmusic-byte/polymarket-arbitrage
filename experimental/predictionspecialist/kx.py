@@ -22,11 +22,12 @@ stats = {"calls": 0, "429": 0}
 
 def g(path, params=None, base=B):
     """GET JSON at an adaptive pace (starts at 8 s a call; x1.5 after any 429, x0.85 after 25 clean calls).
-    429 -> also sleep 45 s, 90 s, 180 s, then 300 s each try. 404 -> None."""
+    429 -> also sleep 30 s, 60 s, 90 s, then 120 s each try (lockouts measured 2026-12-21 were short;
+    a longer exponential wait only idled). 404 -> None."""
     if params:
         path += "?" + urllib.parse.urlencode(params)
     global PACE
-    for i in range(30):
+    for i in range(60):
         w = PACE - (time.time() - _last[0])
         if w > 0:
             time.sleep(w)
@@ -42,8 +43,8 @@ def g(path, params=None, base=B):
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 stats["429"] += 1
-                PACE, _clean[0] = min(PMAX, PACE * 1.5), 0  # slow down for good, then back off
-                time.sleep(min(300, 45 * 2 ** i))
+                PACE, _clean[0] = min(PMAX, PACE * 1.25), 0  # slow down for good, then back off
+                time.sleep(min(120, 30 * (i + 1)))
                 continue
             if e.code == 404:
                 return None

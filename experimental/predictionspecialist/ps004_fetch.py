@@ -31,20 +31,30 @@ for s in SERIES:
             if len(ms) % 1000 == 0:
                 log(s, "markets", len(ms))
         mf.write_text(json.dumps(ms))
-    ms = sorted(json.loads(mf.read_text()), key=lambda m: m["close_time"])
-    log(s, "markets total", len(ms))
-    cf = OUT / f"{s}_candles.jsonl"
-    done = {json.loads(l)["ticker"] for l in cf.read_text().splitlines()} if cf.exists() else set()
-    todo = [m for m in ms if m["ticker"] not in done]
-    for i in range(0, len(todo), 100):
-        ch = todo[i:i + 100]
-        a = min(ts(m["close_time"]) for m in ch) - 13 * 60
-        b = max(ts(m["close_time"]) for m in ch)
-        j = kx.g("/markets/candlesticks", {"market_tickers": ",".join(m["ticker"] for m in ch), "start_ts": a, "end_ts": b, "period_interval": 1}) or {}
-        got = {x["market_ticker"]: x["candlesticks"] for x in j.get("markets", [])}
-        with cf.open("a") as f:
-            for m in ch:
-                c = [[k["end_period_ts"], (k.get("yes_bid") or {}).get("close_dollars"), (k.get("yes_ask") or {}).get("close_dollars"), k.get("volume_fp")] for k in got.get(m["ticker"], [])]
-                f.write(json.dumps({"ticker": m["ticker"], "c": c}) + "\n")
-        log(s, "candles", i + len(ch), "/", len(todo), "n", sum(len(v) for v in got.values()))
+# Candles: the batch endpoint caps tickers x minutes at 10,000 a call, so group the series by close time:
+# 11 consecutive close times x 5 series = 55 tickers over 162 minutes.
+allm = {s: json.loads((OUT / f"{s}_markets.json").read_text()) for s in SERIES}
+by_close = {}
+for s in SERIES:
+    for m in allm[s]:
+        by_close.setdefault(ts(m["close_time"]), []).append(m["ticker"])
+log("close times", len(by_close))
+cf = OUT / "candles.jsonl"
+done = {json.loads(l)["ticker"] for l in cf.read_text().splitlines()} if cf.exists() else set()
+closes = sorted(c for c in by_close if not all(t in done for t in by_close[c]))
+i = 0
+while i < len(closes):
+    ch = [closes[i]]
+    while i + len(ch) < len(closes) and closes[i + len(ch)] - ch[0] <= 150 * 60 and len(ch) < 11:
+        ch.append(closes[i + len(ch)])
+    i += len(ch)
+    tick = [t for c in ch for t in by_close[c]]
+    j = kx.g("/markets/candlesticks", {"market_tickers": ",".join(tick), "start_ts": ch[0] - 12 * 60, "end_ts": ch[-1], "period_interval": 1}) or {}
+    got = {x["market_ticker"]: x["candlesticks"] for x in j.get("markets", [])}
+    with cf.open("a") as f:
+        for t in tick:
+            c = [[k["end_period_ts"], (k.get("yes_bid") or {}).get("close_dollars"), (k.get("yes_ask") or {}).get("close_dollars"), k.get("volume_fp")] for k in got.get(t, [])]
+            f.write(json.dumps({"ticker": t, "c": c}) + "\n")
+    if (i // 11) % 5 == 0:
+        log("candles", i, "/", len(closes), "n", sum(len(v) for v in got.values()))
 log("finished")

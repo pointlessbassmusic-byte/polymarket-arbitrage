@@ -29,9 +29,11 @@ def ts(s):
 def entries(series):
     ms = {m["ticker"]: m for m in json.loads((OUT / f"{series}_markets.json").read_text())}
     cov = defaultdict(int)
-    for line in (OUT / f"{series}_candles.jsonl").read_text().splitlines():
+    for line in (OUT / "candles.jsonl").read_text().splitlines():
         r = json.loads(line)
-        m = ms[r["ticker"]]
+        m = ms.get(r["ticker"])
+        if m is None:
+            continue
         if m["result"] not in ("yes", "no"):
             cov["no_result"] += 1
             continue

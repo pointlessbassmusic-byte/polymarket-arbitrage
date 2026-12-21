@@ -11,7 +11,7 @@
    "family": "maker (with T-933, PS-002)",
    "registered_at": "2026-12-21",
    "prior": 0.15,
-   "status": "registered",
+   "status": "blocked",
    "claim": "T-947 verbatim: on a seeded random draw of settled KXBTC15M markets and KXBTCD hourly events closing 2026-10-28..2026-12-15, the resting side of public non-block prints priced 0.10-0.90 and more than 60 s before close earns a positive count-weighted mean +5 minute markout per contract.",
    "trial": {
     "statistic": "count-weighted mean maker markout at +5 min, cents per contract: s_maker x (two-sided mid at t+5 - print yes price), maker side opposite the taker side; SE clustered by UTC close hour pooled across both series. Reported rows: +1, +2, +15 min, to settlement, equal weight per market, the 0.0175 p(1-p) maker-fee sensitivity, by minutes to close (the brief's 'where is quoting safe' question: >30, 15-30, 5-15, 1-5 min) and by price band (0.10-0.30, 0.30-0.70, 0.70-0.90).",
@@ -22,7 +22,10 @@
     "pass": "+5 min mean > 0 with close-hour-clustered t >= 2.0, same sign in both date halves, in the equal-weight row and in the ETH twin. A pass is an at-the-front-of-queue UPPER BOUND and only unlocks a queue-counted recorder. A fail parks the maker idea on these series.",
     "controls": "draw frozen before fetch; one primary horizon; final-60 s and rail prints excluded by rule and reported apart; drop counts reported. Deviation from T-947 stated in advance: the T-933 private ticker list is not available to this session, so the overlap cannot be excluded here; the draw file goes to Mandel to count it. If the trade pull cannot finish inside this session at a gentle pace, the draw is processed in its seeded order and the completed prefix is reported as PARTIAL, never as a verdict, unless the min_n line is met.",
     "data": "Kalshi public /markets, /markets/trades, /markets/candlesticks (keyless)"
-   }
+   },
+   "amendments": [
+    "2026-12-21, before any print of the drawn markets was fetched: measured on one market outside the window (KXBTC15M closing 2026-12-21 07:00Z), 1,000 prints cover the last 6 to 30 seconds, and this box gets about 4 Kalshi calls a minute. The full pull is tens of thousands of calls and cannot be made from this session. Status set to blocked on read budget; the hourly-event draw is frozen in draws/ps001_hourly_events.json. If run later: request prints with max_ts = close - 60 s (the final 60 s are excluded by rule; their separate report is dropped and that is stated)."
+   ]
   },
   {
    "id": "PS-002",
@@ -32,7 +35,7 @@
    "family": "maker (with T-933, PS-001)",
    "registered_at": "2026-12-21",
    "prior": 0.6,
-   "status": "registered",
+   "status": "blocked",
    "claim": "T-950 stage 1 verbatim: on the PS-001 BTC prints, maker fills preceded by a Coinbase BTC-USD move of at least 10 bp in the taker's direction within the prior 30 seconds mark out at least 1c worse at +1 minute than fills with no such move.",
    "trial": {
     "statistic": "difference in count-weighted mean +1 min maker markout (moved minus not moved), cents, close-hour clustered. Also reported: the not-moved group's own +1 and +5 min mean (the quantity a stand-aside maker would keep, still an upper bound), and the share of contracts in the moved group.",
@@ -42,7 +45,10 @@
     "pass": "difference <= -1c with close-hour-clustered 95% CI below zero. Descriptive only: selection on a recent move is expected to show a sign; money depends on stage 2 (queue-counted recorder), which is not run here.",
     "controls": "one threshold and one window. Deviation from T-950 stated in advance: T-950 asks for the clock-skew bound to be measured from Kalshi mid changes; no keyless sub-minute Kalshi mid history exists, so the bound is fixed a priori at 2 s (conservative: a larger bound makes the spot move older, never newer). Coinbase trades only, never candles.",
     "data": "PS-001 prints; Coinbase Exchange public trades (keyless)"
-   }
+   },
+   "amendments": [
+    "2026-12-21: depends on the PS-001 prints; blocked with it."
+   ]
   },
   {
    "id": "PS-003",
@@ -63,7 +69,10 @@
     "pass": "for at least one structure: violations >= 1c after fees in >= 0.5% of event-minutes, median lifetime >= 2 minutes, on both halves of the draw. A pass on candle quotes carries NO size information and only unlocks a live snapshot recorder (quote sizes, 20 s polls); it is not a trade.",
     "controls": "family of 4 structures x 2 coins = 8, reported in full. Minute-end bid/ask closes are synchronous across markets only to the candle's resolution: a violation that appears for a single snapshot is treated as asynchronous-quote noise (hence the lifetime bar). Fees on every leg: taker fee per contract = ceil(7 x 100 x p x (1-p)) / 100 cents (a 100-contract order; the one-contract ceiling case is reported beside it); maker fee 0 on these series (fee_type quadratic, checked 2026-12-21). Settlement fee none. Violations in the final minute are reported apart (the averaging window).",
     "data": "Kalshi public /events, /markets, /markets/candlesticks (keyless)"
-   }
+   },
+   "amendments": [
+    "2026-12-21, before any hourly quote was fetched (read budget): (1) quotes are fetched for the 25 thresholds and 25 buckets each side of the money (50 + 50 tickers, one call per coin-hour); the money is the strike of the 15-minute market closing on that hour, which is the index average 15 minutes before the close and not an outcome. Strikes further out are one-sided or at the rails and were excluded by the two-sided rule anyway. (2) Structure (b) is evaluated on the NO side over the fetched buckets that have a two-sided quote (NO on any subset of N buckets pays at least N-1, so this is a valid arbitrage on a subset); the all-YES side is not a guaranteed payoff on a subset and is not counted. (3) Structure (d) uses the final 12 minute-end snapshots, the span stored by the PS-004 pull. (4) The draw is frozen in draws/ps003_close_hours.json and processed in that order; halves are even and odd draw positions."
+   ]
   },
   {
    "id": "PS-004",
@@ -85,7 +94,10 @@
     "pass": "primary cell mean > 0 with clustered t >= 3.0, positive in both date halves, and positive in at least 4 of the 5 series alone. A pass has no size or fill information (the ask is a minute-end snapshot; whether it survives seconds of latency is unknown) and only unlocks a forward recorder of quote size; it goes to Mandel as a candidate for that, not for a paper arm.",
     "controls": "no filter on the outcome: entry depends only on the quote at the decision minute. No distance-to-strike split (it needs a per-second index history that is not public; the price band is the proxy), stated as an omission. Fee: taker fee per contract = ceil(7 x 100 x p x (1-p)) / 100 cents (a 100-contract order; the one-contract ceiling case is reported beside it); maker fee 0 on these series (fee_type quadratic, checked 2026-12-21). Leak check if it passes: confirm the candle's end_period_ts is the minute END and that the ask used predates the 60-second averaging window for m >= 2.",
     "data": "Kalshi public /markets, /markets/candlesticks (keyless)"
-   }
+   },
+   "amendments": [
+    "2026-12-21, before any candle was fetched: the batch candle endpoint caps tickers x minutes at 10,000, so the final 12 minutes are pulled in groups of 11 close times across the five series. Group B (hourly ladders of ETH, SOL, XRP, DOGE) is deferred: at this read budget it is about a day of calls. The primary cell is group A and is unaffected."
+   ]
   }
  ]
 }

@@ -27,6 +27,8 @@ def render():
         out += ["", f"## {t['id']} {t['slug']}", "", f"Registered {t['registered_at']}. Parent: {t.get('parent') or 'none'}. Family: {t['family']}.", ""]
         for k, v in t["trial"].items():
             out.append(f"- **{k}**: {v}")
+        for a in t.get("amendments", []):
+            out += ["", f"*Amendment (before data)* {a}"]
         for x in t.get("results", []):
             out += ["", f"**Result {x['at']}: {x['verdict']}.** {x['summary']}"]
     (HERE / "REGISTRY.md").write_text("\n".join(out) + "\n")
