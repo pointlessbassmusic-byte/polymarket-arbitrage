@@ -12,7 +12,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from pathlib import Path
+
 DATA = "https://data.alpaca.markets"
+RATE_FILE = Path(__file__).resolve().parent / "data" / "p3" / "rate.txt"
 HDR = {"APCA-API-KEY-ID": "dummy", "APCA-API-SECRET-KEY": "dummy", "User-Agent": "research-client"}
 
 
@@ -25,6 +28,10 @@ class Client:
     def get(self, path: str, params: dict) -> dict:
         url = DATA + path + "?" + urllib.parse.urlencode(params)
         for attempt in range(200):
+            try:  # the rate can be changed while running: calls per minute in data/p3/rate.txt
+                self.gap = 60.0 / float((RATE_FILE).read_text().strip())
+            except (OSError, ValueError):
+                pass
             wait = self.gap - (time.time() - self.last)
             if wait > 0:
                 time.sleep(wait)
