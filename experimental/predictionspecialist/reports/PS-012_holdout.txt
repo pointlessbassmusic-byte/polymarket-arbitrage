@@ -1,0 +1,74 @@
+hold-out windows 9879 selected []
+
+HOLD-OUT fee 0.0695 (* = selected on fit days)
+  opening ask on the reversal side, P7_fade_d0: mean 0.5522, win rate 0.5025, n 9636
+  opening ask on the reversal side, P7b_fade_d0: mean 0.5567, win rate 0.5038, n 4164
+  P1_fade_d0        taker n   7227 clusters  2415 mean -6.92c se 0.81 t -8.57 | maker through-fills 42.6% n   3077 clusters  1392 mean -8.66c se 1.15 t -7.55 | touch 46.1% n   3335 clusters  1472 mean -7.74c se 1.11 t -6.96
+  P1_follow_d0      taker n   7227 clusters  2415 mean -6.50c se 0.81 t -7.98 | maker through-fills 46.5% n   3361 clusters  1489 mean -7.99c se 1.13 t -7.08 | touch 50.4% n   3641 clusters  1578 mean -7.33c se 1.09 t -6.70
+  P2_fade_d12       taker n   7282 clusters  2429 mean -6.29c se 0.30 t -21.15 | maker through-fills 74.6% n   5436 clusters  2209 mean -6.13c se 0.28 t -22.06 | touch 77.0% n   5610 clusters  2241 mean -6.01c se 0.29 t -20.58
+  P2_fade_d3        taker n   7255 clusters  2423 mean -6.15c se 0.73 t -8.38 | maker through-fills 46.8% n   3392 clusters  1524 mean -8.09c se 0.92 t -8.77 | touch 50.7% n   3681 clusters  1620 mean -6.85c se 0.91 t -7.51
+  P2_fade_d7        taker n   7268 clusters  2425 mean -5.90c se 0.62 t -9.59 | maker through-fills 50.1% n   3639 clusters  1649 mean -6.12c se 0.77 t -7.95 | touch 53.3% n   3875 clusters  1717 mean -5.75c se 0.75 t -7.64
+  P2_follow_d12     taker n   7282 clusters  2429 mean -4.71c se 0.32 t -14.77 | maker through-fills 62.2% n   4527 clusters  2113 mean -6.01c se 0.39 t -15.52 | touch 64.8% n   4722 clusters  2155 mean -5.78c se 0.40 t -14.56
+  P2_follow_d3      taker n   7255 clusters  2423 mean -5.88c se 0.74 t -7.95 | maker through-fills 41.3% n   2994 clusters  1372 mean -8.88c se 1.16 t -7.67 | touch 44.8% n   3248 clusters  1463 mean -8.45c se 1.11 t -7.58
+  P2_follow_d7      taker n   7268 clusters  2425 mean -5.85c se 0.62 t -9.44 | maker through-fills 38.6% n   2806 clusters  1373 mean -8.78c se 1.03 t -8.56 | touch 42.0% n   3055 clusters  1455 mean -8.15c se 0.99 t -8.20
+  P2b_fade_d12      taker n   1395 clusters   865 mean -9.54c se 0.97 t -9.88 | maker through-fills 38.2% n    533 clusters   397 mean -19.85c se 1.73 t -11.47 | touch 42.1% n    587 clusters   433 mean -18.43c se 1.71 t -10.77
+  P2b_fade_d3       taker n   1242 clusters   771 mean -8.60c se 1.61 t -5.34 | maker through-fills 43.9% n    545 clusters   387 mean -10.26c se 2.35 t -4.36 | touch 48.3% n    600 clusters   429 mean -8.15c se 2.26 t -3.61
+  P2b_fade_d7       taker n   1390 clusters   859 mean -7.19c se 1.43 t -5.01 | maker through-fills 41.2% n    572 clusters   392 mean -10.83c se 2.36 t -4.58 | touch 45.6% n    634 clusters   430 mean -9.46c se 2.23 t -4.25
+  P2b_follow_d12    taker n   1395 clusters   865 mean -8.92c se 0.81 t -10.97 | maker through-fills 69.5% n    969 clusters   648 mean -9.49c se 0.74 t -12.87 | touch 73.8% n   1029 clusters   683 mean -9.24c se 0.76 t -12.18
+  P2b_follow_d3     taker n   1242 clusters   771 mean -4.80c se 1.62 t -2.97 | maker through-fills 44.4% n    551 clusters   386 mean -4.29c se 2.33 t -1.84 | touch 47.6% n    591 clusters   408 mean -4.27c se 2.25 t -1.90
+  P2b_follow_d7     taker n   1390 clusters   859 mean -7.55c se 1.40 t -5.37 | maker through-fills 46.9% n    652 clusters   464 mean -8.89c se 1.88 t -4.74 | touch 51.5% n    716 clusters   498 mean -8.53c se 1.81 t -4.72
+  P3_fade_d0        taker n   8458 clusters  2120 mean -7.02c se 0.84 t -8.31 | maker through-fills 43.8% n   3701 clusters  1308 mean -8.82c se 1.17 t -7.55 | touch 46.6% n   3941 clusters  1366 mean -7.95c se 1.14 t -6.97
+  P3_follow_d0      taker n   8458 clusters  2120 mean -6.22c se 0.85 t -7.30 | maker through-fills 47.1% n   3983 clusters  1385 mean -7.60c se 1.16 t -6.55 | touch 50.1% n   4235 clusters  1439 mean -7.23c se 1.13 t -6.39
+  P3b_fade_d0       taker n   6166 clusters  1546 mean -5.79c se 0.99 t -5.82 | maker through-fills 43.6% n   2688 clusters   948 mean -8.22c se 1.39 t -5.91 | touch 46.6% n   2872 clusters   996 mean -7.07c se 1.36 t -5.21
+  P3b_follow_d0     taker n   6166 clusters  1546 mean -7.41c se 1.00 t -7.44 | maker through-fills 47.0% n   2895 clusters  1010 mean -8.59c se 1.35 t -6.36 | touch 50.0% n   3080 clusters  1046 mean -8.25c se 1.32 t -6.27
+  P4_d12            taker n   2784 clusters  1460 mean -14.12c se 0.60 t -23.56 | maker through-fills 83.5% n   2326 clusters  1321 mean -12.98c se 0.56 t -23.12 | touch 87.9% n   2447 clusters  1357 mean -12.41c se 0.57 t -21.76
+  P4_d3             taker n   4504 clusters  1859 mean -7.73c se 0.90 t -8.55 | maker through-fills 62.8% n   2827 clusters  1357 mean -7.37c se 1.08 t -6.82 | touch 66.2% n   2981 clusters  1415 mean -7.25c se 1.06 t -6.86
+  P4_d7             taker n   4434 clusters  1849 mean -7.23c se 0.80 t -9.02 | maker through-fills 65.2% n   2890 clusters  1397 mean -6.98c se 0.96 t -7.26 | touch 68.7% n   3048 clusters  1455 mean -6.75c se 0.94 t -7.17
+  P6_d12            taker n     49 clusters    25 mean -19.02c se 3.62 t -5.26 | maker through-fills 87.8% n     43 clusters    23 mean -15.60c se 3.55 t -4.39 | touch 89.8% n     44 clusters    23 mean -14.80c se 3.52 t -4.20
+  P6_d3             taker n    101 clusters    37 mean -11.36c se 4.76 t -2.39 | maker through-fills 62.4% n     63 clusters    29 mean -15.41c se 5.38 t -2.86 | touch 64.4% n     65 clusters    29 mean -14.29c se 5.45 t -2.62
+  P6_d7             taker n     87 clusters    36 mean -12.54c se 4.48 t -2.80 | maker through-fills 67.8% n     59 clusters    31 mean -14.88c se 5.25 t -2.84 | touch 71.3% n     62 clusters    31 mean -13.89c se 5.45 t -2.55
+  P7_fade_d0        taker n   9636 clusters  2416 mean -6.54c se 0.68 t -9.56 | maker through-fills 44.1% n   4249 clusters  1765 mean -8.27c se 1.02 t -8.10 | touch 46.9% n   4524 clusters  1830 mean -7.42c se 0.99 t -7.50
+  P7_follow_d0      taker n   9636 clusters  2416 mean -6.65c se 0.69 t -9.64 | maker through-fills 46.8% n   4513 clusters  1843 mean -8.11c se 1.01 t -8.01 | touch 49.7% n   4787 clusters  1899 mean -7.75c se 0.99 t -7.84
+  P7b_fade_d0       taker n   4164 clusters  1599 mean -6.86c se 1.11 t -6.17 | maker through-fills 43.7% n   1818 clusters   882 mean -8.31c se 1.54 t -5.40 | touch 46.5% n   1936 clusters   923 mean -7.77c se 1.50 t -5.19
+  P7b_follow_d0     taker n   4164 clusters  1599 mean -6.56c se 1.13 t -5.82 | maker through-fills 47.6% n   1980 clusters   943 mean -8.03c se 1.56 t -5.14 | touch 50.5% n   2104 clusters   986 mean -7.60c se 1.53 t -4.96
+
+B policies on P4_d3 (declared reference; descriptive):
+  B0 hold                  total n   4504 clusters  1859 mean -7.73c se 0.90 t -8.55 | added over hold n   4504 clusters  1859 mean +0.00c se 0.00 t +nan
+  B1 exit on flip          total n   4504 clusters  1859 mean -10.71c se 0.70 t -15.20 | added over hold n   4504 clusters  1859 mean -2.98c se 0.51 t -5.87
+  B2 reverse on flip       total n   4504 clusters  1859 mean -13.69c se 0.83 t -16.46 | added over hold n   4504 clusters  1859 mean -5.96c se 1.02 t -5.87
+  B3 take profit at 0.90   total n   4504 clusters  1859 mean -8.36c se 0.88 t -9.49 | added over hold n   4504 clusters  1859 mean -0.63c se 0.09 t -6.95
+  B4 carry after win       total n   4504 clusters  1859 mean -10.04c se 1.02 t -9.84 | added over hold n   4504 clusters  1859 mean -2.32c se 0.59 t -3.90
+  B4r opposite after win   total n   4504 clusters  1859 mean -10.43c se 1.04 t -10.00 | added over hold n   4504 clusters  1859 mean -2.70c se 0.60 t -4.53
+  B5 resize 1.5 / 0.5      total n   4504 clusters  1859 mean -6.58c se 0.89 t -7.39 | added over hold n   4504 clusters  1859 mean +1.14c se 0.38 t +3.01
+
+HOLD-OUT fee 0.11 (* = selected on fit days)
+  opening ask on the reversal side, P7_fade_d0: mean 0.5522, win rate 0.5025, n 9636
+  opening ask on the reversal side, P7b_fade_d0: mean 0.5567, win rate 0.5038, n 4164
+  P1_fade_d0        taker n   7227 clusters  2415 mean -7.83c se 0.81 t -9.69 | maker through-fills 42.6% n   3077 clusters  1392 mean -8.66c se 1.15 t -7.55 | touch 46.1% n   3335 clusters  1472 mean -7.74c se 1.11 t -6.96
+  P1_follow_d0      taker n   7227 clusters  2415 mean -7.41c se 0.81 t -9.10 | maker through-fills 46.5% n   3361 clusters  1489 mean -7.99c se 1.13 t -7.08 | touch 50.4% n   3641 clusters  1578 mean -7.33c se 1.09 t -6.70
+  P2_fade_d12       taker n   7282 clusters  2429 mean -6.53c se 0.30 t -21.82 | maker through-fills 74.6% n   5436 clusters  2209 mean -6.13c se 0.28 t -22.06 | touch 77.0% n   5610 clusters  2241 mean -6.01c se 0.29 t -20.58
+  P2_fade_d3        taker n   7255 clusters  2423 mean -6.98c se 0.73 t -9.51 | maker through-fills 46.8% n   3392 clusters  1524 mean -8.09c se 0.92 t -8.77 | touch 50.7% n   3681 clusters  1620 mean -6.85c se 0.91 t -7.51
+  P2_fade_d7        taker n   7268 clusters  2425 mean -6.55c se 0.62 t -10.64 | maker through-fills 50.1% n   3639 clusters  1649 mean -6.12c se 0.77 t -7.95 | touch 53.3% n   3875 clusters  1717 mean -5.75c se 0.75 t -7.64
+  P2_follow_d12     taker n   7282 clusters  2429 mean -4.91c se 0.32 t -15.33 | maker through-fills 62.2% n   4527 clusters  2113 mean -6.01c se 0.39 t -15.52 | touch 64.8% n   4722 clusters  2155 mean -5.78c se 0.40 t -14.56
+  P2_follow_d3      taker n   7255 clusters  2423 mean -6.64c se 0.74 t -8.96 | maker through-fills 41.3% n   2994 clusters  1372 mean -8.88c se 1.16 t -7.67 | touch 44.8% n   3248 clusters  1463 mean -8.45c se 1.11 t -7.58
+  P2_follow_d7      taker n   7268 clusters  2425 mean -6.40c se 0.62 t -10.32 | maker through-fills 38.6% n   2806 clusters  1373 mean -8.78c se 1.03 t -8.56 | touch 42.0% n   3055 clusters  1455 mean -8.15c se 0.99 t -8.20
+  P2b_fade_d12      taker n   1395 clusters   865 mean -9.82c se 0.97 t -10.12 | maker through-fills 38.2% n    533 clusters   397 mean -19.85c se 1.73 t -11.47 | touch 42.1% n    587 clusters   433 mean -18.43c se 1.71 t -10.77
+  P2b_fade_d3       taker n   1242 clusters   771 mean -9.46c se 1.61 t -5.88 | maker through-fills 43.9% n    545 clusters   387 mean -10.26c se 2.35 t -4.36 | touch 48.3% n    600 clusters   429 mean -8.15c se 2.26 t -3.61
+  P2b_fade_d7       taker n   1390 clusters   859 mean -7.92c se 1.44 t -5.52 | maker through-fills 41.2% n    572 clusters   392 mean -10.83c se 2.36 t -4.58 | touch 45.6% n    634 clusters   430 mean -9.46c se 2.23 t -4.25
+  P2b_follow_d12    taker n   1395 clusters   865 mean -9.33c se 0.82 t -11.43 | maker through-fills 69.5% n    969 clusters   648 mean -9.49c se 0.74 t -12.87 | touch 73.8% n   1029 clusters   683 mean -9.24c se 0.76 t -12.18
+  P2b_follow_d3     taker n   1242 clusters   771 mean -5.72c se 1.62 t -3.53 | maker through-fills 44.4% n    551 clusters   386 mean -4.29c se 2.33 t -1.84 | touch 47.6% n    591 clusters   408 mean -4.27c se 2.25 t -1.90
+  P2b_follow_d7     taker n   1390 clusters   859 mean -8.38c se 1.40 t -5.96 | maker through-fills 46.9% n    652 clusters   464 mean -8.89c se 1.88 t -4.74 | touch 51.5% n    716 clusters   498 mean -8.53c se 1.81 t -4.72
+  P3_fade_d0        taker n   8458 clusters  2120 mean -7.94c se 0.84 t -9.40 | maker through-fills 43.8% n   3701 clusters  1308 mean -8.82c se 1.17 t -7.55 | touch 46.6% n   3941 clusters  1366 mean -7.95c se 1.14 t -6.97
+  P3_follow_d0      taker n   8458 clusters  2120 mean -7.13c se 0.85 t -8.37 | maker through-fills 47.1% n   3983 clusters  1385 mean -7.60c se 1.16 t -6.55 | touch 50.1% n   4235 clusters  1439 mean -7.23c se 1.13 t -6.39
+  P3b_fade_d0       taker n   6166 clusters  1546 mean -6.70c se 0.99 t -6.74 | maker through-fills 43.6% n   2688 clusters   948 mean -8.22c se 1.39 t -5.91 | touch 46.6% n   2872 clusters   996 mean -7.07c se 1.36 t -5.21
+  P3b_follow_d0     taker n   6166 clusters  1546 mean -8.32c se 1.00 t -8.36 | maker through-fills 47.0% n   2895 clusters  1010 mean -8.59c se 1.35 t -6.36 | touch 50.0% n   3080 clusters  1046 mean -8.25c se 1.32 t -6.27
+  P4_d12            taker n   2696 clusters  1437 mean -14.58c se 0.60 t -24.20 | maker through-fills 84.0% n   2264 clusters  1303 mean -12.82c se 0.56 t -23.01 | touch 88.3% n   2381 clusters  1339 mean -12.28c se 0.57 t -21.64
+  P4_d3             taker n   4085 clusters  1741 mean -8.64c se 0.93 t -9.26 | maker through-fills 63.1% n   2579 clusters  1268 mean -7.33c se 1.11 t -6.61 | touch 66.7% n   2726 clusters  1327 mean -7.17c se 1.08 t -6.63
+  P4_d7             taker n   4139 clusters  1761 mean -8.10c se 0.82 t -9.83 | maker through-fills 65.6% n   2714 clusters  1327 mean -7.04c se 0.98 t -7.17 | touch 69.1% n   2862 clusters  1382 mean -6.83c se 0.96 t -7.10
+  P6_d12            taker n     46 clusters    25 mean -17.48c se 3.66 t -4.77 | maker through-fills 87.0% n     40 clusters    23 mean -13.30c se 3.58 t -3.71 | touch 89.1% n     41 clusters    23 mean -12.49c se 3.50 t -3.57
+  P6_d3             taker n     97 clusters    37 mean -13.08c se 4.51 t -2.90 | maker through-fills 62.9% n     61 clusters    29 mean -16.77c se 4.72 t -3.55 | touch 64.9% n     63 clusters    29 mean -15.57c se 4.87 t -3.20
+  P6_d7             taker n     79 clusters    35 mean -12.40c se 4.77 t -2.60 | maker through-fills 65.8% n     52 clusters    28 mean -15.15c se 5.70 t -2.66 | touch 69.6% n     55 clusters    28 mean -14.02c se 5.86 t -2.39
+  P7_fade_d0        taker n   9636 clusters  2416 mean -7.45c se 0.68 t -10.89 | maker through-fills 44.1% n   4249 clusters  1765 mean -8.27c se 1.02 t -8.10 | touch 46.9% n   4524 clusters  1830 mean -7.42c se 0.99 t -7.50
+  P7_follow_d0      taker n   9636 clusters  2416 mean -7.56c se 0.69 t -10.96 | maker through-fills 46.8% n   4513 clusters  1843 mean -8.11c se 1.01 t -8.01 | touch 49.7% n   4787 clusters  1899 mean -7.75c se 0.99 t -7.84
+  P7b_fade_d0       taker n   4164 clusters  1599 mean -7.77c se 1.11 t -6.99 | maker through-fills 43.7% n   1818 clusters   882 mean -8.31c se 1.54 t -5.40 | touch 46.5% n   1936 clusters   923 mean -7.77c se 1.50 t -5.19
+  P7b_follow_d0     taker n   4164 clusters  1599 mean -7.47c se 1.13 t -6.63 | maker through-fills 47.6% n   1980 clusters   943 mean -8.03c se 1.56 t -5.14 | touch 50.5% n   2104 clusters   986 mean -7.60c se 1.53 t -4.96
