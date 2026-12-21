@@ -1,0 +1,118 @@
+{
+ "in_sample": {
+  "down 3 sigma, hold 1h": {
+   "n": 434,
+   "mean_bp": -33.2,
+   "gross_bp": 16.8,
+   "t": -5.52,
+   "hit": 0.325
+  },
+  "down 3 sigma, hold 4h": {
+   "n": 433,
+   "mean_bp": -18.2,
+   "gross_bp": 31.8,
+   "t": -1.95,
+   "hit": 0.416
+  },
+  "down 3 sigma, hold 12h": {
+   "n": 426,
+   "mean_bp": -26.2,
+   "gross_bp": 23.8,
+   "t": -1.53,
+   "hit": 0.448
+  },
+  "down 3 sigma, hold 24h": {
+   "n": 395,
+   "mean_bp": -25.8,
+   "gross_bp": 24.2,
+   "t": -0.98,
+   "hit": 0.511
+  },
+  "down 5 sigma, hold 1h": {
+   "n": 136,
+   "mean_bp": -9.2,
+   "gross_bp": 40.8,
+   "t": -0.5,
+   "hit": 0.463
+  },
+  "down 5 sigma, hold 4h": {
+   "n": 134,
+   "mean_bp": 16.8,
+   "gross_bp": 66.8,
+   "t": 0.57,
+   "hit": 0.44
+  },
+  "down 5 sigma, hold 12h": {
+   "n": 132,
+   "mean_bp": -28.5,
+   "gross_bp": 21.5,
+   "t": -0.62,
+   "hit": 0.462
+  },
+  "down 5 sigma, hold 24h": {
+   "n": 128,
+   "mean_bp": -33.4,
+   "gross_bp": 16.6,
+   "t": -0.58,
+   "hit": 0.492
+  },
+  "up 3 sigma, hold 1h": {
+   "n": 475,
+   "mean_bp": -51.0,
+   "gross_bp": -1.0,
+   "t": -9.15,
+   "hit": 0.282
+  },
+  "up 3 sigma, hold 4h": {
+   "n": 475,
+   "mean_bp": -34.1,
+   "gross_bp": 15.9,
+   "t": -3.34,
+   "hit": 0.368
+  },
+  "up 3 sigma, hold 12h": {
+   "n": 465,
+   "mean_bp": -22.3,
+   "gross_bp": 27.7,
+   "t": -1.0,
+   "hit": 0.447
+  },
+  "up 3 sigma, hold 24h": {
+   "n": 432,
+   "mean_bp": -6.3,
+   "gross_bp": 43.7,
+   "t": -0.24,
+   "hit": 0.475
+  },
+  "up 5 sigma, hold 1h": {
+   "n": 141,
+   "mean_bp": -51.5,
+   "gross_bp": -1.5,
+   "t": -2.85,
+   "hit": 0.333
+  },
+  "up 5 sigma, hold 4h": {
+   "n": 141,
+   "mean_bp": -62.6,
+   "gross_bp": -12.6,
+   "t": -2.37,
+   "hit": 0.39
+  },
+  "up 5 sigma, hold 12h": {
+   "n": 138,
+   "mean_bp": -64.0,
+   "gross_bp": -14.0,
+   "t": -1.12,
+   "hit": 0.478
+  },
+  "up 5 sigma, hold 24h": {
+   "n": 130,
+   "mean_bp": 5.6,
+   "gross_bp": 55.6,
+   "t": 0.1,
+   "hit": 0.477
+  }
+ },
+ "picked": {},
+ "verdict": "not supported (nothing passes in sample; out of sample not read)"
+}

@@ -574,5 +574,17 @@
   "cost": "2 bp round trip",
   "survivorship": "funds that exist today",
   "family": "12 candidates; cumulative daytrader N=1,160"
+ },
+ {
+  "id": "DT-21",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-19.md",
+  "status": "not_supported",
+  "claim": "BTC/ETH/SOL: buying after a 3- or 5-sigma one-hour move (down for a rebound, up for continuation) and holding 1, 4, 12 or 24 hours has a positive mean net return.",
+  "statistic": "in-sample gate NW t>=3, then OOS per-day mean net of 50 bp",
+  "pass_bar": "IS net>0, t>=3, n>=100; OOS Holm p<0.05, 2 of 3 coins, second universe positive",
+  "cost": "50 bp round trip",
+  "survivorship": "coins listed today",
+  "family": "16 candidates; cumulative daytrader N=1,148 (1,160 with P20)"
  }
 ]
