@@ -10,6 +10,7 @@ Candles use the project's `Candle` shape; `volume_usd` is shares x close
 """
 from __future__ import annotations
 
+import asyncio
 import datetime as dt
 import os
 from typing import Optional
@@ -35,6 +36,8 @@ class AlpacaData:
         self.base = base_url.rstrip("/")
         self._c = client or httpx.AsyncClient(timeout=timeout_s)
         self._owns = client is None
+        self.retries_429 = 0                              # bots fail fast; long pulls set this
+        self.wait_429_s = 20.0
 
     @property
     def has_key(self) -> bool:
@@ -45,8 +48,12 @@ class AlpacaData:
             await self._c.aclose()
 
     async def _get(self, path: str, params: dict) -> dict:
-        r = await self._c.request("GET", self.base + path, params=params,
-                                  headers={"APCA-API-KEY-ID": self._key, "APCA-API-SECRET-KEY": self._secret})
+        for attempt in range(self.retries_429 + 1):
+            r = await self._c.request("GET", self.base + path, params=params,
+                                      headers={"APCA-API-KEY-ID": self._key, "APCA-API-SECRET-KEY": self._secret})
+            if r.status_code != 429 or attempt == self.retries_429:
+                break
+            await asyncio.sleep(self.wait_429_s)          # the free plan allows 200 requests a minute across every user of the key
         if r.status_code >= 400:
             raise RuntimeError(f"alpaca data {path} -> {r.status_code}: {r.text[:200]}")
         return r.json()

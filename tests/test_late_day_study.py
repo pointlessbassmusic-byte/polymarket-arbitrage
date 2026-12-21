@@ -41,3 +41,23 @@ def test_half_day_is_skipped_and_breaks_the_prior_close():
                                    and dt.datetime.fromtimestamp(b.ts, L.ET).strftime("%H:%M") == "15:55")]
     got = [r["day"] for r in L.sessions(cut)]
     assert got == [days[1], days[4]]
+
+
+def test_alpaca_data_waits_out_a_rate_limit():
+    import asyncio
+    import httpx
+    from cryptobot.data.alpaca import AlpacaData
+    calls = []
+
+    def handler(req):
+        calls.append(1)
+        if len(calls) < 3:
+            return httpx.Response(429, json={"message": "too many requests."})
+        return httpx.Response(200, json={"bars": {"SPY": [{"t": "2026-12-18T14:30:00Z", "o": 1, "h": 1, "l": 1, "c": 1, "v": 1}]}})
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
+            d = AlpacaData("k", "s", client=c)
+            d.retries_429, d.wait_429_s = 5, 0.0
+            return await d.bars("SPY")
+    assert len(asyncio.run(go())) == 1 and len(calls) == 3
