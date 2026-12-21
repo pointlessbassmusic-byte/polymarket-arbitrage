@@ -550,5 +550,113 @@
   "filled_at": "2026-11-17 14:32:01Z",
   "official_print": 273.0790100097656,
   "gap_bp": 16.81
+ },
+ {
+  "day": "2026-12-15",
+  "phase": "close",
+  "symbol": "SPYM",
+  "rule": "IBS SPYM",
+  "side": "buy",
+  "qty": 1,
+  "price": 81.2,
+  "filled_at": "2026-12-15 20:44:06Z",
+  "official_print": 80.75,
+  "gap_bp": 55.73
+ },
+ {
+  "day": "2026-12-15",
+  "phase": "close",
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "side": "buy",
+  "qty": 4,
+  "price": 260.04,
+  "filled_at": "2026-12-15 20:44:06Z",
+  "official_print": 257.95001220703125,
+  "gap_bp": 81.02
+ },
+ {
+  "day": "2026-12-16",
+  "phase": "open",
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "side": "sell",
+  "qty": 4,
+  "price": 261.575,
+  "filled_at": "2026-12-16 14:34:20Z",
+  "official_print": 261.6400146484375,
+  "gap_bp": 2.48
+ },
+ {
+  "day": "2026-12-16",
+  "phase": "close",
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "side": "buy",
+  "qty": 4,
+  "price": 263.85,
+  "filled_at": "2026-12-16 20:44:08Z",
+  "official_print": 263.010009765625,
+  "gap_bp": 31.94
+ },
+ {
+  "day": "2026-12-16",
+  "phase": "close",
+  "symbol": "SPYM",
+  "rule": "IBS SPYM",
+  "side": "sell",
+  "qty": 11,
+  "price": 81.74,
+  "filled_at": "2026-12-16 20:44:09Z",
+  "official_print": 81.61000061035156,
+  "gap_bp": 15.93
+ },
+ {
+  "day": "2026-12-17",
+  "phase": "open",
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "side": "sell",
+  "qty": 4,
+  "price": 268.2275,
+  "filled_at": "2026-12-17 14:33:39Z",
+  "official_print": 268.0,
+  "gap_bp": 8.49
+ },
+ {
+  "day": "2026-12-17",
+  "phase": "close",
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "side": "buy",
+  "qty": 4,
+  "price": 274.01,
+  "filled_at": "2026-12-17 20:44:08Z",
+  "official_print": 274.8399963378906,
+  "gap_bp": 30.2
+ },
+ {
+  "day": "2026-12-18",
+  "phase": "open",
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "side": "sell",
+  "qty": 4,
+  "price": 273.5425,
+  "filled_at": "2026-12-18 14:34:21Z",
+  "official_print": 274.0299072265625,
+  "gap_bp": 17.79
+ },
+ {
+  "day": "2026-12-18",
+  "phase": "close",
+  "symbol": "QQQM",
+  "rule": "overnight QQQM",
+  "side": "buy",
+  "qty": 4,
+  "price": 278.51,
+  "filled_at": "2026-12-18 20:44:03Z",
+  "official_print": 279.04998779296875,
+  "gap_bp": 19.35
  }
 ]

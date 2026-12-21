@@ -278,5 +278,105 @@
   "price": null,
   "status": "expired",
   "day": "2026-11-16"
+ },
+ {
+  "order": "w-GLD-close-2026-12-15",
+  "underlying": "GLD",
+  "kind": "spread",
+  "side": "close spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-12-15"
+ },
+ {
+  "order": "w-TLT-close-2026-12-15",
+  "underlying": "TLT",
+  "kind": "spread",
+  "side": "close spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-12-15"
+ },
+ {
+  "order": "w-USO-open-2026-12-15",
+  "underlying": "USO",
+  "kind": "spread",
+  "side": "open spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-12-15"
+ },
+ {
+  "order": "w-GLD-close-2026-12-16",
+  "underlying": "GLD",
+  "kind": "spread",
+  "side": "close spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-12-16"
+ },
+ {
+  "order": "w-TLT-close-2026-12-16",
+  "underlying": "TLT",
+  "kind": "spread",
+  "side": "close spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-12-16"
+ },
+ {
+  "order": "w-USO-open-2026-12-16",
+  "underlying": "USO",
+  "kind": "spread",
+  "side": "open spread",
+  "qty": 1,
+  "price": -0.4,
+  "status": "filled",
+  "day": "2026-12-16"
+ },
+ {
+  "order": "w-GLD-close-2026-12-17",
+  "underlying": "GLD",
+  "kind": "spread",
+  "side": "close spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-12-17"
+ },
+ {
+  "order": "w-TLT-close-2026-12-17",
+  "underlying": "TLT",
+  "kind": "spread",
+  "side": "close spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-12-17"
+ },
+ {
+  "order": "w-GLD-close-2026-12-18",
+  "underlying": "GLD",
+  "kind": "spread",
+  "side": "close spread",
+  "qty": 1,
+  "price": null,
+  "status": "canceled",
+  "day": "2026-12-18"
+ },
+ {
+  "order": "w-TLT-close-2026-12-18",
+  "underlying": "TLT",
+  "kind": "spread",
+  "side": "close spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-12-18"
  }
 ]

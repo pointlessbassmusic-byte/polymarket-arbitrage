@@ -1,22 +1,26 @@
 [
  {
   "status": "not_supported",
-  "count": 332
+  "count": 349
  },
  {
   "status": "blocked",
-  "count": 206
+  "count": 299
+ },
+ {
+  "status": "untested",
+  "count": 96
  },
  {
   "status": "supported",
-  "count": 61
+  "count": 66
  },
  {
   "status": "inconclusive",
-  "count": 57
+  "count": 59
  },
  {
   "status": "parked",
-  "count": 22
+  "count": 23
  }
 ]

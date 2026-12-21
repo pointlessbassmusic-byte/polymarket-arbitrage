@@ -79,5 +79,59 @@
   "not_supported_cum": 569,
   "inconclusive_cum": 97,
   "experiments_today": 0
+ },
+ {
+  "day": "2026-12-16",
+  "preregistered_cum": 320,
+  "experiments_cum": 827,
+  "supported_cum": 154,
+  "not_supported_cum": 572,
+  "inconclusive_cum": 97,
+  "experiments_today": 3
+ },
+ {
+  "day": "2026-12-17",
+  "preregistered_cum": 339,
+  "experiments_cum": 828,
+  "supported_cum": 154,
+  "not_supported_cum": 573,
+  "inconclusive_cum": 97,
+  "experiments_today": 1
+ },
+ {
+  "day": "2026-12-18",
+  "preregistered_cum": 355,
+  "experiments_cum": 829,
+  "supported_cum": 154,
+  "not_supported_cum": 574,
+  "inconclusive_cum": 97,
+  "experiments_today": 1
+ },
+ {
+  "day": "2026-12-19",
+  "preregistered_cum": 373,
+  "experiments_cum": 832,
+  "supported_cum": 155,
+  "not_supported_cum": 576,
+  "inconclusive_cum": 97,
+  "experiments_today": 3
+ },
+ {
+  "day": "2026-12-20",
+  "preregistered_cum": 390,
+  "experiments_cum": 837,
+  "supported_cum": 156,
+  "not_supported_cum": 579,
+  "inconclusive_cum": 98,
+  "experiments_today": 5
+ },
+ {
+  "day": "2026-12-21",
+  "preregistered_cum": 418,
+  "experiments_cum": 852,
+  "supported_cum": 161,
+  "not_supported_cum": 588,
+  "inconclusive_cum": 99,
+  "experiments_today": 15
  }
 ]

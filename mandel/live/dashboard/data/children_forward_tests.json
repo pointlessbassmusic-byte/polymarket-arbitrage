@@ -7,13 +7,13 @@
   "mode": "paper",
   "started": "2026-10-20",
   "unit": "sessions",
-  "n_now": 20,
+  "n_now": 24,
   "n_target": 60,
   "read_date": null,
-  "pnl_usd": -21.59,
-  "status": "running",
+  "pnl_usd": 0.73,
+  "status": "running; 19 session(s) without a close decision, 1 outage trip(s) booked apart (-46.89 USD, not in the P&L), 1 lot(s) left the account without a sleeve order (no price, in no P&L)",
   "next_step": "reconcile fills daily",
-  "progress": 0.3333
+  "progress": 0.4
  },
  {
   "id": "T-560",
@@ -27,8 +27,8 @@
   "n_target": 12,
   "read_date": null,
   "pnl_usd": null,
-  "status": "running: 2 opening order(s), 1 filled, 1 expired at the mid",
-  "next_step": "open",
+  "status": "running: 2 opening order(s), 1 filled, 1 expired at the mid; 1 spread(s) closed late after the outage, not counted as cycles",
+  "next_step": "no monthly expiry 30-45 days out",
   "progress": 0.0
  },
  {
@@ -87,13 +87,13 @@
   "mode": "forward",
   "started": "2026-10-20",
   "unit": "month-end decisions",
-  "n_now": 23,
+  "n_now": 27,
   "n_target": 36,
   "read_date": null,
   "pnl_usd": null,
-  "status": "recording: 23 shadow day(s), first 2026-10-20",
+  "status": "recording: 27 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
-  "progress": 0.6389
+  "progress": 0.75
  },
  {
   "id": "T-566",
@@ -103,13 +103,13 @@
   "mode": "forward",
   "started": "2026-10-20",
   "unit": "weighted nights",
-  "n_now": 23,
+  "n_now": 27,
   "n_target": 200,
   "read_date": null,
   "pnl_usd": null,
-  "status": "recording: 23 shadow day(s), first 2026-10-20",
+  "status": "recording: 27 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
-  "progress": 0.115
+  "progress": 0.135
  },
  {
   "id": "T-573",
@@ -119,13 +119,13 @@
   "mode": "forward",
   "started": "2026-10-20",
   "unit": "weighted nights",
-  "n_now": 23,
+  "n_now": 27,
   "n_target": 200,
   "read_date": null,
   "pnl_usd": null,
-  "status": "recording: 23 shadow day(s), first 2026-10-20",
+  "status": "recording: 27 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
-  "progress": 0.115
+  "progress": 0.135
  },
  {
   "id": "T-576",
@@ -139,7 +139,7 @@
   "n_target": 24,
   "read_date": null,
   "pnl_usd": null,
-  "status": "running: 20 session(s) decided, 1 signal day(s) so far",
+  "status": "running: 24 session(s) decided, 1 signal day(s) so far",
   "next_step": "none: runs on its timers",
   "progress": 0.0417
  },
@@ -155,7 +155,7 @@
   "n_target": 27,
   "read_date": null,
   "pnl_usd": null,
-  "status": "running: 20 session(s) decided, 0 signal day(s) so far",
+  "status": "running: 24 session(s) decided, 0 signal day(s) so far",
   "next_step": "none: runs on its timers",
   "progress": 0.0
  },
@@ -171,8 +171,40 @@
   "n_target": 36,
   "read_date": null,
   "pnl_usd": null,
-  "status": "running: 3 spread(s) open, 14 opening order(s) expired at the mid",
+  "status": "running: 4 opening order(s) filled, 15 expired at the mid; 1 spread(s) gone from the account unwatched (spread.gone rows: expired or assigned, no P&L booked); 1 spread(s) restored from the journal",
   "next_step": "none: runs on its timers",
+  "progress": 0.0
+ },
+ {
+  "id": "T-957",
+  "owner": "Mandel",
+  "strategy": "GLD overnight: 1 share, every close to the next open",
+  "venue": "Alpaca paper",
+  "mode": "paper",
+  "started": null,
+  "unit": "nights with a fill",
+  "n_now": 0,
+  "n_target": 60,
+  "read_date": null,
+  "pnl_usd": null,
+  "status": "registered: waits on the paper box's new pin and the env line MANDEL_PAPER_GLD_NIGHT=1",
+  "next_step": "user: re-run deploy/paper/install.sh with the new PIN, then add the env line",
+  "progress": 0.0
+ },
+ {
+  "id": "T-958",
+  "owner": "Mandel",
+  "strategy": "FOMC pairs: 5 long-short ETF pairs, close before to close of each decision day",
+  "venue": "Alpaca paper (own account)",
+  "mode": "paper",
+  "started": null,
+  "unit": "decision days",
+  "n_now": 0,
+  "n_target": 24,
+  "read_date": null,
+  "pnl_usd": null,
+  "status": "registered: order logic built and tested; waits on its own paper account and an installer (first meeting 2027-01-27)",
+  "next_step": "Mandel: installer and journal import; user: a second Alpaca paper account for it",
   "progress": 0.0
  },
  {
@@ -189,6 +221,22 @@
   "pnl_usd": null,
   "status": "waiting on the user: install deploy/live/install.sh, fund the live account, type the switch",
   "next_step": "echo MANDEL_ALPACA_LIVE=I-UNDERSTAND | sudo tee -a /etc/mandel-live.env (the user's switch)",
+  "progress": 0.0
+ },
+ {
+  "id": "T-931",
+  "owner": "Mandel",
+  "strategy": "LIVE extension: 1 share IEF at month-end, 1 share IWM pre-holiday (opt-in)",
+  "venue": "Alpaca live",
+  "mode": "live",
+  "started": null,
+  "unit": "auction fills",
+  "n_now": 0,
+  "n_target": 20,
+  "read_date": null,
+  "pnl_usd": null,
+  "status": "off: the user enables it with MANDEL_LIVE_WIDE=1 in /etc/mandel-live.env",
+  "next_step": "the user's choice, after T-744 is running",
   "progress": 0.0
  },
  {
@@ -574,5 +622,53 @@
   "status": "collecting: 535 games, 1,604 snapshots, 15 of 100 primary trades, -23.71 +- 9.63c (t -2.46) at the 2026-12-14T22:48Z export (was 12 trades, -26.65c on 2026-12-10); snapshots missing 2026-11-17..12-10",
   "next_step": "read at 100 trades; mean <= 0 kills it",
   "progress": 0.15
+ },
+ {
+  "id": "T-858",
+  "owner": "Mandel (from Guide)",
+  "strategy": "FOMC-day risk-on basket (EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU), event minus other",
+  "venue": "none (record only, public closes)",
+  "mode": "forward",
+  "started": "2026-12-16",
+  "unit": "scheduled FOMC decision days",
+  "n_now": 0,
+  "n_target": 24,
+  "read_date": "2029-12-31",
+  "pnl_usd": null,
+  "status": "registered 2026-12-16; first event: FOMC 2027-01-27 / month-end 2027-01-29",
+  "next_step": "score after each event from archived closes",
+  "progress": 0.0
+ },
+ {
+  "id": "T-859",
+  "owner": "Mandel (from Guide)",
+  "strategy": "Bond month-end: quarter-end last session weaker in IEF/TLT",
+  "venue": "none (record only, public closes)",
+  "mode": "forward",
+  "started": "2026-12-16",
+  "unit": "forward month-ends",
+  "n_now": 0,
+  "n_target": 36,
+  "read_date": "2029-12-31",
+  "pnl_usd": null,
+  "status": "registered 2026-12-16; first event: FOMC 2027-01-27 / month-end 2027-01-29",
+  "next_step": "score after each event from archived closes",
+  "progress": 0.0
+ },
+ {
+  "id": "T-860",
+  "owner": "Mandel (from Guide)",
+  "strategy": "GLD+SLV close-to-next-open, net 2 bp a side",
+  "venue": "none (record only, public prices)",
+  "mode": "forward",
+  "started": "2026-12-17",
+  "unit": "sessions",
+  "n_now": 0,
+  "n_target": 750,
+  "read_date": "2029-12-31",
+  "pnl_usd": null,
+  "status": "registered 2026-12-16",
+  "next_step": "score from archived daily bars",
+  "progress": 0.0
  }
 ]

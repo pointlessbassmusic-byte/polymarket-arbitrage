@@ -20,9 +20,14 @@
   "count": 1
  },
  {
+  "kind": "execution",
+  "status": "blocked",
+  "count": 1
+ },
+ {
   "kind": "flow",
   "status": "blocked",
-  "count": 34
+  "count": 47
  },
  {
   "kind": "flow",
@@ -32,7 +37,7 @@
  {
   "kind": "flow",
   "status": "not_supported",
-  "count": 13
+  "count": 20
  },
  {
   "kind": "flow",
@@ -40,9 +45,19 @@
   "count": 1
  },
  {
+  "kind": "flow",
+  "status": "untested",
+  "count": 16
+ },
+ {
   "kind": "forecasting",
   "status": "blocked",
   "count": 5
+ },
+ {
+  "kind": "forward",
+  "status": "blocked",
+  "count": 2
  },
  {
   "kind": "learning",
@@ -52,22 +67,32 @@
  {
   "kind": "market-structure",
   "status": "blocked",
-  "count": 12
+  "count": 59
  },
  {
   "kind": "market-structure",
   "status": "inconclusive",
-  "count": 1
+  "count": 3
  },
  {
   "kind": "market-structure",
   "status": "not_supported",
-  "count": 16
+  "count": 21
  },
  {
   "kind": "market-structure",
   "status": "parked",
-  "count": 1
+  "count": 2
+ },
+ {
+  "kind": "market-structure",
+  "status": "supported",
+  "count": 2
+ },
+ {
+  "kind": "market-structure",
+  "status": "untested",
+  "count": 48
  },
  {
   "kind": "metaphor",
@@ -87,7 +112,7 @@
  {
   "kind": "options-strategy",
   "status": "blocked",
-  "count": 66
+  "count": 72
  },
  {
   "kind": "options-strategy",
@@ -97,7 +122,7 @@
  {
   "kind": "options-strategy",
   "status": "not_supported",
-  "count": 111
+  "count": 112
  },
  {
   "kind": "options-strategy",
@@ -108,6 +133,11 @@
   "kind": "options-strategy",
   "status": "supported",
   "count": 32
+ },
+ {
+  "kind": "options-strategy",
+  "status": "untested",
+  "count": 1
  },
  {
   "kind": "psi",
@@ -157,7 +187,7 @@
  {
   "kind": "underlying-strategy",
   "status": "blocked",
-  "count": 72
+  "count": 89
  },
  {
   "kind": "underlying-strategy",
@@ -167,7 +197,7 @@
  {
   "kind": "underlying-strategy",
   "status": "not_supported",
-  "count": 174
+  "count": 175
  },
  {
   "kind": "underlying-strategy",
@@ -177,12 +207,17 @@
  {
   "kind": "underlying-strategy",
   "status": "supported",
-  "count": 15
+  "count": 18
+ },
+ {
+  "kind": "underlying-strategy",
+  "status": "untested",
+  "count": 23
  },
  {
   "kind": "volatility",
   "status": "blocked",
-  "count": 6
+  "count": 13
  },
  {
   "kind": "volatility",
@@ -192,11 +227,16 @@
  {
   "kind": "volatility",
   "status": "not_supported",
-  "count": 12
+  "count": 15
  },
  {
   "kind": "volatility",
   "status": "supported",
+  "count": 8
+ },
+ {
+  "kind": "volatility",
+  "status": "untested",
   "count": 8
  }
 ]

@@ -238,5 +238,53 @@
   "tom_window": false,
   "target_qqqm_usd": 1200.0,
   "target_spym_usd": 900.0
+ },
+ {
+  "day": "2026-12-15",
+  "equity_usd": 95480.19,
+  "realised_pnl_to_date_usd": -21.59,
+  "round_trips_closed": 1,
+  "outage_trips_closed": 0,
+  "ibs_15_45": 0.118,
+  "ibs_fired": true,
+  "tom_window": false,
+  "target_qqqm_usd": 1200.0,
+  "target_spym_usd": 900.0
+ },
+ {
+  "day": "2026-12-16",
+  "equity_usd": 95328.37,
+  "realised_pnl_to_date_usd": -14.91,
+  "round_trips_closed": 2,
+  "outage_trips_closed": 1,
+  "ibs_15_45": 0.889,
+  "ibs_fired": false,
+  "tom_window": false,
+  "target_qqqm_usd": 1200.0,
+  "target_spym_usd": 0.0
+ },
+ {
+  "day": "2026-12-17",
+  "equity_usd": 97220.05,
+  "realised_pnl_to_date_usd": 2.6,
+  "round_trips_closed": 1,
+  "outage_trips_closed": 0,
+  "ibs_15_45": 0.937,
+  "ibs_fired": false,
+  "tom_window": false,
+  "target_qqqm_usd": 1200.0,
+  "target_spym_usd": 0.0
+ },
+ {
+  "day": "2026-12-18",
+  "equity_usd": 96862.84,
+  "realised_pnl_to_date_usd": 0.73,
+  "round_trips_closed": 1,
+  "outage_trips_closed": 0,
+  "ibs_15_45": 0.89,
+  "ibs_fired": false,
+  "tom_window": false,
+  "target_qqqm_usd": 1200.0,
+  "target_spym_usd": 0.0
  }
 ]

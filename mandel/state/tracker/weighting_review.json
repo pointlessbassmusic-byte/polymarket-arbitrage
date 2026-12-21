@@ -1,54 +1,54 @@
 {
  "map": {
   "by_size": [
+   "prediction_market",
+   "fees_slippage",
+   "calendar",
    "backtest",
+   "volume",
    "overfitting",
    "linear_algebra",
-   "fractal_dimension",
-   "provenance",
-   "volume",
-   "replication",
-   "markov"
+   "intraday"
   ],
   "by_documents": [
-   "overfitting",
-   "backtest",
-   "lookahead",
-   "replication",
    "edge_vs_market",
-   "anomaly_decay",
+   "fees_slippage",
    "carry",
-   "fees_slippage"
+   "prediction_market",
+   "volume",
+   "bayes",
+   "backtest",
+   "overfitting"
   ],
   "by_tests": [
    "replication",
    "option_structure",
+   "prediction_market",
    "implied_vol",
-   "backtest",
    "calendar",
-   "momentum",
-   "monte_carlo",
-   "vrp"
+   "fees_slippage",
+   "backtest",
+   "momentum"
   ],
   "by_pass_share": [
-   "multifractal",
+   "settlement_fixing",
+   "vol_matched_placebo",
    "fractal_dimension",
+   "index_extension",
+   "multifractal",
+   "volume_weighting",
    "vrp",
-   "implied_vol",
-   "calibration",
-   "option_structure",
-   "markov",
-   "edge_vs_market"
+   "remaining_days_climatology"
   ],
   "by_fail_share": [
-   "adverse_selection",
    "cost_budget",
+   "venue_closure_experiment",
+   "horizon_compression",
+   "short_vol_sizing",
+   "factor_tilt",
    "monte_carlo",
    "lead_lag",
-   "factor_tilt",
-   "calibration",
-   "kelly",
-   "risk"
+   "kelly"
   ],
   "by_tensions": [
    "overfitting",
@@ -68,115 +68,196 @@
    "representation",
    "mandelbrot_set",
    "fractal_dimension",
-   "compression"
+   "anticipation"
   ],
   "tested_untalked": [
-   "option_structure",
    "arbitrage_bounds",
-   "prediction_market",
-   "monte_carlo",
    "replication",
-   "bayes",
-   "implied_vol",
-   "factor_tilt"
+   "trading_clock",
+   "option_structure",
+   "monte_carlo",
+   "new_price_join",
+   "vol_regime",
+   "implied_vol"
   ],
   "zero_tests": [
    "affine_ifs",
    "agent_tools",
+   "alt_labor_data",
+   "announcement_day_sml",
+   "asian_session_demand",
    "attractor",
+   "award_voting",
    "backprop",
-   "compression",
+   "broker_routed_flow",
+   "company_kpi_contract",
+   "consensus_anchoring",
+   "consumption_charts",
+   "corporate_bond_index_flow",
+   "correlation_risk_premium",
+   "crop_report",
+   "currency_hedged_twin",
+   "density_calibration",
+   "digital_gamma",
+   "dst_shift_test",
+   "effective_sample_size",
    "entropy",
    "feedback_loop",
+   "forecast_combination",
+   "forecast_hub_ensemble",
    "forking_paths",
+   "futures_settled_event",
+   "gap_termination",
+   "generic_favourite_baseline",
    "gradient_descent",
+   "group_sequential",
+   "holdout_partition",
+   "home_market_session",
+   "horizon_overconfidence",
    "idealism",
+   "impact_uncertainty",
+   "implied_dispersion",
+   "in_play_reward_pool",
+   "index_reconstitution",
+   "inflation_fixings",
+   "inflation_linked_bonds",
+   "interval_score",
+   "inventory_surprise",
    "law_large_numbers",
-   "noisy_channel",
-   "renormalization",
+   "llm_forecasting",
+   "local_physical_premium",
+   "lottery_demand",
+   "measurement_practice",
+   "microprice",
+   "multi_strike_sweep",
+   "neglected_tail_risk",
+   "night_beta_pricing",
+   "nocturnal_session",
+   "off_exchange_share",
+   "online_expert_weights",
+   "order_flow_imbalance",
+   "overnight_rate_spread",
+   "payment_cycle_dose",
+   "phase_transition_base_rate",
+   "power_calculation",
+   "precursor_awards",
+   "program_sunset",
+   "projection_system",
+   "promotional_fee_window",
+   "publication_lag_window",
+   "quote_fade",
+   "quote_on_follower",
+   "random_ticker_replication",
+   "rate_tracker_tools",
+   "remaining_update_count",
    "representation",
-   "shannon"
+   "returns_universe_snapshot",
+   "risk_on_pairs",
+   "risk_transformation",
+   "schedule_composition",
+   "season_futures",
+   "settlement_inventory",
+   "settlement_snapshot",
+   "source_manipulation",
+   "stale_quote_sniping",
+   "steam_move",
+   "stock_bond_gap_sign",
+   "tail_selling_maker",
+   "target_date_funds",
+   "tax_loss_selling",
+   "terms_gate",
+   "tick_size",
+   "time_value_discount",
+   "time_zone_split",
+   "trailing_error_floor",
+   "two_outcome_tree",
+   "underlying_attribution",
+   "wet_bias",
+   "zero_beta_event_risk"
   ],
   "theories_unmatched": []
  },
  "next_tests": {
   "current": [
    "T-741",
+   "T-841",
    "T-38",
    "T-66",
    "T-550",
+   "T-834",
    "T-690",
+   "T-911",
    "T-603",
-   "T-54",
-   "T-55",
-   "T-56",
-   "T-57"
+   "T-54"
   ],
   "alternatives": {
    "blocked_weight_1.0": {
     "top": [
      "T-741",
+     "T-841",
      "T-38",
      "T-66",
      "T-550",
+     "T-834",
      "T-690",
+     "T-911",
      "T-603",
-     "T-54",
-     "T-55",
-     "T-56",
-     "T-57"
+     "T-54"
     ],
     "enters": []
    },
    "blocked_weight_0.1": {
     "top": [
      "T-741",
+     "T-841",
      "T-38",
      "T-66",
      "T-550",
+     "T-834",
      "T-690",
+     "T-911",
      "T-603",
-     "T-54",
-     "T-55",
-     "T-56",
-     "T-57"
+     "T-54"
     ],
     "enters": []
    },
    "untested_weight_1.0": {
     "top": [
      "T-741",
+     "T-841",
      "T-38",
      "T-66",
      "T-550",
+     "T-834",
      "T-690",
+     "T-911",
      "T-603",
-     "T-54",
-     "T-55",
-     "T-56",
-     "T-57"
+     "T-54"
     ],
     "enters": []
    },
    "ignore_new_data": {
     "top": [
      "T-741",
+     "T-841",
      "T-38",
      "T-615",
      "T-66",
      "T-550",
+     "T-834",
      "T-690",
-     "T-603",
-     "T-54",
-     "T-55",
-     "T-56"
+     "T-911",
+     "T-603"
     ],
     "enters": [
      "T-615"
     ]
    }
   },
-  "unblocked_with_data": []
+  "unblocked_with_data": [
+   "T-841",
+   "T-834"
+  ]
  },
  "scan": {
   "family": {

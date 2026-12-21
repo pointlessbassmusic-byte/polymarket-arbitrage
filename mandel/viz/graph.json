@@ -2,11 +2,11 @@
 "generated_for": "Mandel signal map",
 "theories_unmatched": [],
 "stats": {
-"nodes": 342,
-"edges": 3890,
+"nodes": 345,
+"edges": 3932,
 "documents": 68,
 "layers": {
-"substrate": 77,
+"substrate": 80,
 "concepts": 245,
 "principles": 13,
 "centres": 7
@@ -1320,9 +1320,9 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"not_supported": 1,
+"not_supported": 2,
 "blocked": 9,
-"untested": 15
+"untested": 14
 },
 "Children's research ledger": {
 "FAIL": 1
@@ -1928,7 +1928,7 @@
 "Mandel's tested theories": {
 "blocked": 32,
 "inconclusive": 3,
-"not_supported": 21,
+"not_supported": 22,
 "supported": 1,
 "untested": 8
 }
@@ -1962,7 +1962,8 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"untested": 2
+"not_supported": 1,
+"blocked": 1
 }
 }
 }
@@ -2039,7 +2040,7 @@
 "Mandel's tested theories": {
 "supported": 10,
 "not_supported": 59,
-"blocked": 37,
+"blocked": 38,
 "inconclusive": 8,
 "untested": 15
 }
@@ -2093,10 +2094,10 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"not_supported": 7,
+"not_supported": 8,
 "blocked": 2,
 "supported": 2,
-"untested": 4
+"untested": 3
 },
 "Children's research ledger": {
 "FAIL": 2
@@ -2779,7 +2780,7 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"untested": 1
+"not_supported": 1
 }
 }
 }
@@ -3444,11 +3445,11 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"not_supported": 19,
+"not_supported": 23,
 "blocked": 47,
-"inconclusive": 5,
-"supported": 2,
-"untested": 34
+"inconclusive": 6,
+"supported": 3,
+"untested": 29
 },
 "Children's research ledger": {
 "FAIL": 2
@@ -4495,8 +4496,8 @@
 "verdicts": {
 "Mandel's tested theories": {
 "blocked": 25,
-"not_supported": 21,
-"supported": 4,
+"not_supported": 22,
+"supported": 6,
 "untested": 7,
 "parked": 1
 }
@@ -5546,7 +5547,9 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"untested": 2
+"not_supported": 1,
+"blocked": 1,
+"supported": 1
 }
 }
 }
@@ -6416,8 +6419,8 @@
 "verdicts": {
 "Mandel's tested theories": {
 "blocked": 1,
-"untested": 3,
-"not_supported": 1
+"not_supported": 2,
+"untested": 2
 }
 }
 }
@@ -6488,12 +6491,12 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"inconclusive": 4,
-"not_supported": 17,
+"inconclusive": 5,
+"not_supported": 19,
 "blocked": 80,
 "supported": 6,
 "parked": 1,
-"untested": 76
+"untested": 73
 },
 "Children's research ledger": {
 "FAIL": 12,
@@ -6695,7 +6698,7 @@
 "Mandel's tested theories": {
 "not_supported": 3,
 "parked": 1,
-"blocked": 2,
+"blocked": 3,
 "inconclusive": 1,
 "untested": 1
 }
@@ -6848,7 +6851,7 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"blocked": 1
+"supported": 2
 }
 }
 }
@@ -7100,11 +7103,11 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"not_supported": 9,
+"not_supported": 10,
 "parked": 3,
-"blocked": 4,
+"blocked": 5,
 "inconclusive": 1,
-"untested": 2
+"supported": 1
 }
 }
 }
@@ -7129,8 +7132,8 @@
 "verdicts": {
 "Mandel's tested theories": {
 "supported": 1,
-"not_supported": 2,
-"untested": 2
+"not_supported": 3,
+"untested": 1
 }
 }
 }
@@ -7265,12 +7268,12 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"blocked": 182,
-"not_supported": 106,
-"supported": 14,
+"blocked": 184,
+"not_supported": 110,
+"supported": 17,
 "parked": 2,
-"inconclusive": 13,
-"untested": 102
+"inconclusive": 14,
+"untested": 96
 },
 "Children's research ledger": {
 "FAIL": 1
@@ -9514,8 +9517,8 @@
 "detail": "A small-account, US-legal systematic trading desk and research registry: memecoin perp shorts on Kalshi perpetuals (the one live rule, armed with $1,000), Kalshi crypto event contracts (binaries at every horizon), Kalshi perp microstructure (maker/taker, order books, funding carry), the BTC volatility premium through IBIT options (data collection), Alpaca equity paper pilots (QQQ opening-range bre",
 "meta": {
 "status": "active",
-"report_count": 6,
-"guidance_count": 7
+"report_count": 7,
+"guidance_count": 8
 }
 },
 {
@@ -9528,8 +9531,8 @@
 "detail": "Sports and event-contract trading on Polymarket (paper), Polymarket US and Kalshi (US-legal live path): per-sport rating models (tennis, MLB, table tennis), sharp-line (Pinnacle) fair value, touch market-making, cross-venue lead-lag, weather and macro reference-price studies; plus a shadow-mode \"Substrate/Echo\" certification engine. Session created 2026-09-06, model claude-opus-5-5 (configured cla",
 "meta": {
 "status": "active",
-"report_count": 6,
-"guidance_count": 7
+"report_count": 7,
+"guidance_count": 8
 }
 },
 {
@@ -9542,8 +9545,8 @@
 "detail": "US-legal sports prediction-market trading (Kalshi, Polymarket US; international Polymarket read-only): pre-game moneyline touch-maker / fill-share measurement, model-vs-price evaluation (Elo/Markov vs venue mid), cross-venue lead-lag, Kalshi exchange-wide price-only strategy surveys, capital allocation and live-pilot plumbing. Session created 2026-09-06; status idle/completed; model claude-opus-5-",
 "meta": {
 "status": "active",
-"report_count": 6,
-"guidance_count": 7
+"report_count": 7,
+"guidance_count": 8
 }
 },
 {
@@ -9556,8 +9559,8 @@
 "detail": "Event-contract execution and microstructure research on Polymarket (main CLOB, read-only from the US), Polymarket US and Kalshi: sports moneyline rating models (MLB Elo + starting pitcher, tennis Elo/Markov, table tennis), touch-maker queue economics, informed-wallet flow, in-play score-feed latency, cross-venue lead-lag, central-bank decision buckets, Kalshi hourly BTC/ETH and S&P/NDX ladders, Ka",
 "meta": {
 "status": "active",
-"report_count": 6,
-"guidance_count": 5
+"report_count": 7,
+"guidance_count": 6
 }
 },
 {
@@ -9570,8 +9573,50 @@
 "detail": "experimental structures for prediction",
 "meta": {
 "status": "active",
+"report_count": 5,
+"guidance_count": 7
+}
+},
+{
+"id": "child:daytrader",
+"label": "daytrader",
+"layer": 0,
+"kind": "child",
+"size": 2.0,
+"group": "children",
+"detail": "intraday and same-day trading research",
+"meta": {
+"status": "active",
+"report_count": 9,
+"guidance_count": 1
+}
+},
+{
+"id": "child:sportsdaytrader",
+"label": "sportsdaytrader",
+"layer": 0,
+"kind": "child",
+"size": 2.0,
+"group": "children",
+"detail": "Same-day sports trading research on Polymarket (Polymarket US for any live order): pre-game hours, in-play, and the window between the final and resolution",
+"meta": {
+"status": "active",
+"report_count": 4,
+"guidance_count": 0
+}
+},
+{
+"id": "child:predictionspecialist",
+"label": "predictionspecialist",
+"layer": 0,
+"kind": "child",
+"size": 2.0,
+"group": "children",
+"detail": "Prediction-market contracts settling in 15 minutes to 1 hour on Kalshi and Polymarket (Polymarket US for any live order): crypto, index and FX short windows",
+"meta": {
+"status": "active",
 "report_count": 1,
-"guidance_count": 6
+"guidance_count": 0
 }
 },
 {
@@ -9603,7 +9648,7 @@
 "group": "streams",
 "detail": "pre-registered theories and their verdicts (theories/registry.json)",
 "meta": {
-"rows": 888
+"rows": 892
 }
 },
 {
@@ -37949,6 +37994,30 @@
 "label": "reports"
 },
 {
+"s": "child:daytrader",
+"t": "c:children",
+"type": "flow",
+"sign": 1,
+"w": 1.0,
+"label": "reports"
+},
+{
+"s": "child:sportsdaytrader",
+"t": "c:children",
+"type": "flow",
+"sign": 1,
+"w": 1.0,
+"label": "reports"
+},
+{
+"s": "child:predictionspecialist",
+"t": "c:children",
+"type": "flow",
+"sign": 1,
+"w": 1.0,
+"label": "reports"
+},
+{
 "s": "stream:markets",
 "t": "k:prediction_market",
 "type": "provenance",
@@ -37977,8 +38046,8 @@
 "t": "k:forking_paths",
 "type": "evidence",
 "sign": 1,
-"w": 1.6931471805599454,
-"label": "the child's reports mention it 1 time"
+"w": 2.0986122886681096,
+"label": "the child's reports mention it 2 times"
 },
 {
 "s": "child:Hurst",
@@ -38009,8 +38078,8 @@
 "t": "k:multifractal",
 "type": "evidence",
 "sign": 1,
-"w": 3.772588722239781,
-"label": "the child's reports mention it 15 times"
+"w": 3.8903717578961645,
+"label": "the child's reports mention it 17 times"
 },
 {
 "s": "child:Hurst",
@@ -38057,8 +38126,8 @@
 "t": "k:backtest",
 "type": "evidence",
 "sign": 1,
-"w": 5.007333185232471,
-"label": "the child's reports mention it 54 times"
+"w": 5.02535169073515,
+"label": "the child's reports mention it 55 times"
 },
 {
 "s": "child:Hurst",
@@ -38073,16 +38142,16 @@
 "t": "k:fees_slippage",
 "type": "evidence",
 "sign": 1,
-"w": 3.8903717578961645,
-"label": "the child's reports mention it 17 times"
+"w": 3.995732273553991,
+"label": "the child's reports mention it 19 times"
 },
 {
 "s": "child:Hurst",
 "t": "k:prediction_market",
 "type": "evidence",
 "sign": 1,
-"w": 5.394449154672439,
-"label": "the child's reports mention it 80 times"
+"w": 5.442651256490317,
+"label": "the child's reports mention it 84 times"
 },
 {
 "s": "child:Hurst",
@@ -38161,8 +38230,8 @@
 "t": "k:calendar",
 "type": "evidence",
 "sign": 1,
-"w": 3.302585092994046,
-"label": "the child's reports mention it 9 times"
+"w": 3.3978952727983707,
+"label": "the child's reports mention it 10 times"
 },
 {
 "s": "child:Hurst",
@@ -38177,8 +38246,8 @@
 "t": "k:momentum",
 "type": "evidence",
 "sign": 1,
-"w": 3.1972245773362196,
-"label": "the child's reports mention it 8 times"
+"w": 3.302585092994046,
+"label": "the child's reports mention it 9 times"
 },
 {
 "s": "child:Hurst",
@@ -38225,8 +38294,8 @@
 "t": "k:adverse_selection",
 "type": "evidence",
 "sign": 1,
-"w": 2.6094379124341005,
-"label": "the child's reports mention it 4 times"
+"w": 2.9459101490553135,
+"label": "the child's reports mention it 6 times"
 },
 {
 "s": "child:Hurst",
@@ -38241,16 +38310,16 @@
 "t": "k:sentiment",
 "type": "evidence",
 "sign": 1,
-"w": 2.0986122886681096,
-"label": "the child's reports mention it 2 times"
+"w": 2.386294361119891,
+"label": "the child's reports mention it 3 times"
 },
 {
 "s": "child:Hurst",
 "t": "k:perpetual_futures",
 "type": "evidence",
 "sign": 1,
-"w": 5.02535169073515,
-"label": "the child's reports mention it 55 times"
+"w": 5.04305126783455,
+"label": "the child's reports mention it 56 times"
 },
 {
 "s": "child:Hurst",
@@ -38305,8 +38374,8 @@
 "t": "k:queue_imbalance",
 "type": "evidence",
 "sign": 1,
-"w": 1.6931471805599454,
-"label": "the child's reports mention it 1 time"
+"w": 2.0986122886681096,
+"label": "the child's reports mention it 2 times"
 },
 {
 "s": "child:Hurst",
@@ -38319,6 +38388,14 @@
 {
 "s": "child:Hurst",
 "t": "k:vol_matched_placebo",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:Hurst",
+"t": "k:random_ticker_replication",
 "type": "evidence",
 "sign": 1,
 "w": 1.6931471805599454,
@@ -38401,8 +38478,8 @@
 "t": "k:proper_scoring",
 "type": "evidence",
 "sign": 1,
-"w": 4.58351893845611,
-"label": "the child's reports mention it 35 times"
+"w": 4.637586159726386,
+"label": "the child's reports mention it 37 times"
 },
 {
 "s": "child:Brier",
@@ -38449,24 +38526,24 @@
 "t": "k:fees_slippage",
 "type": "evidence",
 "sign": 1,
-"w": 3.70805020110221,
-"label": "the child's reports mention it 14 times"
+"w": 3.772588722239781,
+"label": "the child's reports mention it 15 times"
 },
 {
 "s": "child:Brier",
 "t": "k:prediction_market",
 "type": "evidence",
 "sign": 1,
-"w": 5.634728988229636,
-"label": "the child's reports mention it 102 times"
+"w": 5.718498871295094,
+"label": "the child's reports mention it 111 times"
 },
 {
 "s": "child:Brier",
 "t": "k:risk",
 "type": "evidence",
 "sign": 1,
-"w": 2.9459101490553135,
-"label": "the child's reports mention it 6 times"
+"w": 3.0794415416798357,
+"label": "the child's reports mention it 7 times"
 },
 {
 "s": "child:Brier",
@@ -38494,6 +38571,14 @@
 },
 {
 "s": "child:Brier",
+"t": "k:option_flow",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:Brier",
 "t": "k:calendar",
 "type": "evidence",
 "sign": 1,
@@ -38513,16 +38598,16 @@
 "t": "k:carry",
 "type": "evidence",
 "sign": 1,
-"w": 2.6094379124341005,
-"label": "the child's reports mention it 4 times"
+"w": 2.9459101490553135,
+"label": "the child's reports mention it 6 times"
 },
 {
 "s": "child:Brier",
 "t": "k:reference_price",
 "type": "evidence",
 "sign": 1,
-"w": 4.258096538021482,
-"label": "the child's reports mention it 25 times"
+"w": 4.295836866004329,
+"label": "the child's reports mention it 26 times"
 },
 {
 "s": "child:Brier",
@@ -38587,6 +38672,22 @@
 "sign": 1,
 "w": 1.6931471805599454,
 "label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:Brier",
+"t": "k:settlement_lag",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:Brier",
+"t": "k:settlement_rule_divergence",
+"type": "evidence",
+"sign": 1,
+"w": 2.0986122886681096,
+"label": "the child's reports mention it 2 times"
 },
 {
 "s": "child:Brier",
@@ -38681,8 +38782,8 @@
 "t": "k:kelly",
 "type": "evidence",
 "sign": 1,
-"w": 3.772588722239781,
-"label": "the child's reports mention it 15 times"
+"w": 3.8903717578961645,
+"label": "the child's reports mention it 17 times"
 },
 {
 "s": "child:Kelly",
@@ -38713,16 +38814,16 @@
 "t": "k:fees_slippage",
 "type": "evidence",
 "sign": 1,
-"w": 3.8903717578961645,
-"label": "the child's reports mention it 17 times"
+"w": 3.9444389791664403,
+"label": "the child's reports mention it 18 times"
 },
 {
 "s": "child:Kelly",
 "t": "k:prediction_market",
 "type": "evidence",
 "sign": 1,
-"w": 5.584967478670572,
-"label": "the child's reports mention it 97 times"
+"w": 5.61512051684126,
+"label": "the child's reports mention it 100 times"
 },
 {
 "s": "child:Kelly",
@@ -38745,8 +38846,8 @@
 "t": "k:cost_budget",
 "type": "evidence",
 "sign": 1,
-"w": 2.6094379124341005,
-"label": "the child's reports mention it 4 times"
+"w": 2.791759469228055,
+"label": "the child's reports mention it 5 times"
 },
 {
 "s": "child:Kelly",
@@ -38759,6 +38860,14 @@
 {
 "s": "child:Kelly",
 "t": "k:vrp",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:Kelly",
+"t": "k:option_flow",
 "type": "evidence",
 "sign": 1,
 "w": 1.6931471805599454,
@@ -38793,8 +38902,8 @@
 "t": "k:carry",
 "type": "evidence",
 "sign": 1,
-"w": 2.0986122886681096,
-"label": "the child's reports mention it 2 times"
+"w": 2.6094379124341005,
+"label": "the child's reports mention it 4 times"
 },
 {
 "s": "child:Kelly",
@@ -38905,6 +39014,14 @@
 "t": "k:ladder_monotonicity",
 "type": "evidence",
 "sign": 1,
+"w": 2.0986122886681096,
+"label": "the child's reports mention it 2 times"
+},
+{
+"s": "child:Kelly",
+"t": "k:settlement_lag",
+"type": "evidence",
+"sign": 1,
 "w": 1.6931471805599454,
 "label": "the child's reports mention it 1 time"
 },
@@ -38913,8 +39030,8 @@
 "t": "k:fee_multiplier",
 "type": "evidence",
 "sign": 1,
-"w": 2.6094379124341005,
-"label": "the child's reports mention it 4 times"
+"w": 2.791759469228055,
+"label": "the child's reports mention it 5 times"
 },
 {
 "s": "child:Kelly",
@@ -38969,8 +39086,8 @@
 "t": "k:shannon",
 "type": "evidence",
 "sign": 1,
-"w": 3.9444389791664403,
-"label": "the child's reports mention it 18 times"
+"w": 4.091042453358316,
+"label": "the child's reports mention it 21 times"
 },
 {
 "s": "child:Shannon",
@@ -38993,8 +39110,8 @@
 "t": "k:replication",
 "type": "evidence",
 "sign": 1,
-"w": 3.0794415416798357,
-"label": "the child's reports mention it 7 times"
+"w": 3.1972245773362196,
+"label": "the child's reports mention it 8 times"
 },
 {
 "s": "child:Shannon",
@@ -39057,8 +39174,8 @@
 "t": "k:backtest",
 "type": "evidence",
 "sign": 1,
-"w": 4.58351893845611,
-"label": "the child's reports mention it 35 times"
+"w": 4.610917912644224,
+"label": "the child's reports mention it 36 times"
 },
 {
 "s": "child:Shannon",
@@ -39081,8 +39198,8 @@
 "t": "k:prediction_market",
 "type": "evidence",
 "sign": 1,
-"w": 5.543294782270004,
-"label": "the child's reports mention it 93 times"
+"w": 5.574710978503383,
+"label": "the child's reports mention it 96 times"
 },
 {
 "s": "child:Shannon",
@@ -39121,8 +39238,8 @@
 "t": "k:calendar",
 "type": "evidence",
 "sign": 1,
-"w": 3.1972245773362196,
-"label": "the child's reports mention it 8 times"
+"w": 3.3978952727983707,
+"label": "the child's reports mention it 10 times"
 },
 {
 "s": "child:Shannon",
@@ -39302,6 +39419,22 @@
 },
 {
 "s": "child:Guide",
+"t": "k:bayes",
+"type": "evidence",
+"sign": 1,
+"w": 2.6094379124341005,
+"label": "the child's reports mention it 4 times"
+},
+{
+"s": "child:Guide",
+"t": "k:lookahead",
+"type": "evidence",
+"sign": 1,
+"w": 2.0986122886681096,
+"label": "the child's reports mention it 2 times"
+},
+{
+"s": "child:Guide",
 "t": "k:prediction_market",
 "type": "evidence",
 "sign": 1,
@@ -39310,23 +39443,15 @@
 },
 {
 "s": "child:Guide",
-"t": "k:intraday",
+"t": "k:volume",
 "type": "evidence",
 "sign": 1,
-"w": 2.9459101490553135,
-"label": "the child's reports mention it 6 times"
+"w": 2.0986122886681096,
+"label": "the child's reports mention it 2 times"
 },
 {
 "s": "child:Guide",
-"t": "k:calendar",
-"type": "evidence",
-"sign": 1,
-"w": 2.791759469228055,
-"label": "the child's reports mention it 5 times"
-},
-{
-"s": "child:Guide",
-"t": "k:option_structure",
+"t": "k:vrp",
 "type": "evidence",
 "sign": 1,
 "w": 1.6931471805599454,
@@ -39334,7 +39459,47 @@
 },
 {
 "s": "child:Guide",
+"t": "k:short_interest",
+"type": "evidence",
+"sign": 1,
+"w": 2.0986122886681096,
+"label": "the child's reports mention it 2 times"
+},
+{
+"s": "child:Guide",
+"t": "k:intraday",
+"type": "evidence",
+"sign": 1,
+"w": 3.1972245773362196,
+"label": "the child's reports mention it 8 times"
+},
+{
+"s": "child:Guide",
+"t": "k:calendar",
+"type": "evidence",
+"sign": 1,
+"w": 3.3978952727983707,
+"label": "the child's reports mention it 10 times"
+},
+{
+"s": "child:Guide",
+"t": "k:option_structure",
+"type": "evidence",
+"sign": 1,
+"w": 2.791759469228055,
+"label": "the child's reports mention it 5 times"
+},
+{
+"s": "child:Guide",
 "t": "k:settlement_rule_divergence",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:Guide",
+"t": "k:pre_decision_exit",
 "type": "evidence",
 "sign": 1,
 "w": 1.6931471805599454,
@@ -39363,6 +39528,222 @@
 "sign": 1,
 "w": 2.0986122886681096,
 "label": "the child's reports mention it 2 times"
+},
+{
+"s": "child:daytrader",
+"t": "k:forking_paths",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:daytrader",
+"t": "k:replication",
+"type": "evidence",
+"sign": 1,
+"w": 2.791759469228055,
+"label": "the child's reports mention it 5 times"
+},
+{
+"s": "child:daytrader",
+"t": "k:overfitting",
+"type": "evidence",
+"sign": 1,
+"w": 2.6094379124341005,
+"label": "the child's reports mention it 4 times"
+},
+{
+"s": "child:daytrader",
+"t": "k:multifractal",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:daytrader",
+"t": "k:bayes",
+"type": "evidence",
+"sign": 1,
+"w": 2.386294361119891,
+"label": "the child's reports mention it 3 times"
+},
+{
+"s": "child:daytrader",
+"t": "k:lookahead",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:daytrader",
+"t": "k:fees_slippage",
+"type": "evidence",
+"sign": 1,
+"w": 2.0986122886681096,
+"label": "the child's reports mention it 2 times"
+},
+{
+"s": "child:daytrader",
+"t": "k:volume",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:daytrader",
+"t": "k:implied_vol",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:daytrader",
+"t": "k:option_flow",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:daytrader",
+"t": "k:earnings",
+"type": "evidence",
+"sign": 1,
+"w": 2.6094379124341005,
+"label": "the child's reports mention it 4 times"
+},
+{
+"s": "child:daytrader",
+"t": "k:intraday",
+"type": "evidence",
+"sign": 1,
+"w": 3.0794415416798357,
+"label": "the child's reports mention it 7 times"
+},
+{
+"s": "child:daytrader",
+"t": "k:calendar",
+"type": "evidence",
+"sign": 1,
+"w": 2.6094379124341005,
+"label": "the child's reports mention it 4 times"
+},
+{
+"s": "child:daytrader",
+"t": "k:momentum",
+"type": "evidence",
+"sign": 1,
+"w": 2.6094379124341005,
+"label": "the child's reports mention it 4 times"
+},
+{
+"s": "child:daytrader",
+"t": "k:anomaly_decay",
+"type": "evidence",
+"sign": 1,
+"w": 2.6094379124341005,
+"label": "the child's reports mention it 4 times"
+},
+{
+"s": "child:daytrader",
+"t": "k:option_structure",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:sportsdaytrader",
+"t": "k:kelly",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:sportsdaytrader",
+"t": "k:fees_slippage",
+"type": "evidence",
+"sign": 1,
+"w": 2.6094379124341005,
+"label": "the child's reports mention it 4 times"
+},
+{
+"s": "child:sportsdaytrader",
+"t": "k:prediction_market",
+"type": "evidence",
+"sign": 1,
+"w": 2.9459101490553135,
+"label": "the child's reports mention it 6 times"
+},
+{
+"s": "child:sportsdaytrader",
+"t": "k:option_flow",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:sportsdaytrader",
+"t": "k:carry",
+"type": "evidence",
+"sign": 1,
+"w": 2.386294361119891,
+"label": "the child's reports mention it 3 times"
+},
+{
+"s": "child:sportsdaytrader",
+"t": "k:settlement_lag",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:predictionspecialist",
+"t": "k:backtest",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:predictionspecialist",
+"t": "k:fees_slippage",
+"type": "evidence",
+"sign": 1,
+"w": 2.6094379124341005,
+"label": "the child's reports mention it 4 times"
+},
+{
+"s": "child:predictionspecialist",
+"t": "k:prediction_market",
+"type": "evidence",
+"sign": 1,
+"w": 2.9459101490553135,
+"label": "the child's reports mention it 6 times"
+},
+{
+"s": "child:predictionspecialist",
+"t": "k:settlement_fixing",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:predictionspecialist",
+"t": "k:tick_rounding",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
 },
 {
 "s": "stream:theories",
@@ -39410,7 +39791,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 6.0,
-"label": "182 blocked, 106 not supported, 102 untested, 14 supported, 13 inconclusive, 2 parked (14 of 120 decided passed)"
+"label": "184 blocked, 110 not supported, 96 untested, 17 supported, 14 inconclusive, 2 parked (17 of 127 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -39505,8 +39886,8 @@
 "t": "k:bayes",
 "type": "evidence",
 "sign": -1,
-"w": 5.189654742026425,
-"label": "32 blocked, 21 not supported, 8 untested, 3 inconclusive, 1 supported (1 of 22 decided passed)"
+"w": 5.204692619390966,
+"label": "32 blocked, 22 not supported, 8 untested, 3 inconclusive, 1 supported (1 of 23 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -39522,7 +39903,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 3.772588722239781,
-"label": "7 not supported, 4 untested, 2 blocked, 2 supported (2 of 9 decided passed)"
+"label": "8 not supported, 3 untested, 2 blocked, 2 supported (2 of 10 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -39561,8 +39942,8 @@
 "t": "k:fees_slippage",
 "type": "evidence",
 "sign": -1,
-"w": 5.68213122712422,
-"label": "47 blocked, 34 untested, 19 not supported, 5 inconclusive, 2 supported (2 of 21 decided passed)"
+"w": 5.6913478822291435,
+"label": "47 blocked, 29 untested, 23 not supported, 6 inconclusive, 3 supported (3 of 26 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -39570,7 +39951,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 6.0,
-"label": "80 blocked, 76 untested, 17 not supported, 6 supported, 4 inconclusive, 1 parked (6 of 23 decided passed)"
+"label": "80 blocked, 73 untested, 19 not supported, 6 supported, 5 inconclusive, 1 parked (6 of 25 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -39593,8 +39974,8 @@
 "t": "k:provenance",
 "type": "evidence",
 "sign": -1,
-"w": 3.1972245773362196,
-"label": "3 not supported, 2 blocked, 1 parked, 1 inconclusive, 1 untested (0 of 3 decided passed)"
+"w": 3.302585092994046,
+"label": "3 not supported, 3 blocked, 1 parked, 1 inconclusive, 1 untested (0 of 3 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -39665,16 +40046,16 @@
 "t": "k:intraday",
 "type": "evidence",
 "sign": -1,
-"w": 5.07753744390572,
-"label": "25 blocked, 21 not supported, 7 untested, 4 supported, 1 parked (4 of 25 decided passed)"
+"w": 5.127134385045092,
+"label": "25 blocked, 22 not supported, 7 untested, 6 supported, 1 parked (6 of 28 decided passed)"
 },
 {
 "s": "stream:theories",
 "t": "k:calendar",
 "type": "evidence",
 "sign": -1,
-"w": 5.867534450455582,
-"label": "59 not supported, 37 blocked, 15 untested, 10 supported, 8 inconclusive (10 of 69 decided passed)"
+"w": 5.875197323201151,
+"label": "59 not supported, 38 blocked, 15 untested, 10 supported, 8 inconclusive (10 of 69 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -39738,7 +40119,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 4.258096538021482,
-"label": "15 untested, 9 blocked, 1 not supported (0 of 1 decided passed)"
+"label": "14 untested, 9 blocked, 2 not supported (0 of 2 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -39761,8 +40142,8 @@
 "t": "k:relative_value",
 "type": "evidence",
 "sign": -1,
-"w": 3.995732273553991,
-"label": "9 not supported, 4 blocked, 3 parked, 2 untested, 1 inconclusive (0 of 9 decided passed)"
+"w": 4.044522437723423,
+"label": "10 not supported, 5 blocked, 3 parked, 1 inconclusive, 1 supported (1 of 11 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -40346,7 +40727,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 2.0986122886681096,
-"label": "2 untested"
+"label": "1 not supported, 1 blocked (0 of 1 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -40472,9 +40853,9 @@
 "s": "stream:theories",
 "t": "k:quote_based_open",
 "type": "evidence",
-"sign": -1,
-"w": 1.6931471805599454,
-"label": "1 blocked"
+"sign": 1,
+"w": 2.0986122886681096,
+"label": "2 supported (2 of 2 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -40490,7 +40871,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 2.791759469228055,
-"label": "3 untested, 1 blocked, 1 not supported (0 of 1 decided passed)"
+"label": "2 not supported, 2 untested, 1 blocked (0 of 2 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -40498,7 +40879,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 2.791759469228055,
-"label": "2 not supported, 2 untested, 1 supported (1 of 3 decided passed)"
+"label": "3 not supported, 1 supported, 1 untested (1 of 4 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -40506,7 +40887,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 1.6931471805599454,
-"label": "1 untested"
+"label": "1 not supported (0 of 1 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -40536,9 +40917,9 @@
 "s": "stream:theories",
 "t": "k:nav_strike_clock",
 "type": "evidence",
-"sign": -1,
-"w": 2.0986122886681096,
-"label": "2 untested"
+"sign": 1,
+"w": 2.386294361119891,
+"label": "1 not supported, 1 blocked, 1 supported (1 of 2 decided passed)"
 },
 {
 "s": "stream:theories",

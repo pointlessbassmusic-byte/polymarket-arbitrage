@@ -20,11 +20,23 @@
   "action": "run the pre-registered read; size only through checkpoint_size on its result"
  },
  {
+  "id": "stream:stream:fred-DTB3",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:fred-DTB3",
+  "message": "fred-DTB3: no data since 2026-12-17 (4 days); it also holds back 28 blocked theories (T-111, T-112, T-117, T-553, T-565, T-591...)",
+  "affected": "H-gold-perp-carry",
+  "n_affected": 1,
+  "action": "restart the capture",
+  "latest": "2026-12-17",
+  "theories_held": 28
+ },
+ {
   "id": "stream:stream:finra-short-interest",
   "severity": "warning",
   "kind": "stream",
   "node": "stream:finra-short-interest",
-  "message": "finra-short-interest: no data since 2026-09-30 (76 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
+  "message": "finra-short-interest: no data since 2026-09-30 (82 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -42,24 +54,11 @@
   "action": "give each owner its own paper account"
  },
  {
-  "id": "box:box:paper/journal",
-  "severity": "warning",
-  "kind": "box",
-  "node": "box:paper/journal",
-  "message": "push path broken, box alive: paper/journal last pushed 2026-12-10T22:00Z (2 weekday sessions missed) while capture/status pushed 2026-12-15T00:30Z",
-  "affected": "T-559, T-560",
-  "n_affected": 2,
-  "action": "on the Linode: journalctl -u mandel-paper-journal -n 30 (a rejected push, the deploy key, or a stopped timer); see OPERATIONS.md, \"When the box goes silent\"",
-  "since": "2026-12-10T22:00:06+00:00",
-  "sessions_missed": 2,
-  "checked_at": "2026-12-15T02:24:53+00:00"
- },
- {
   "id": "stream:stream:coinbase-products",
   "severity": "warning",
   "kind": "stream",
   "node": "stream:coinbase-products",
-  "message": "coinbase-products: no data since 2026-10-16 (60 days); it also holds back 1 blocked theory (T-609)",
+  "message": "coinbase-products: no data since 2026-10-16 (66 days); it also holds back 1 blocked theory (T-609)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -71,7 +70,7 @@
   "severity": "info",
   "kind": "closed",
   "node": "stream:options-chain-SPX",
-  "message": "options-chain-SPX: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 5 blocked theories (T-111, T-112, T-117, T-542, T-640)",
+  "message": "options-chain-SPX: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 5 blocked theories (T-111, T-112, T-117, T-640, T-833)",
   "affected": "T-542",
   "n_affected": 1,
   "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
@@ -101,19 +100,6 @@
   "affected": "H-2s10s-xlf, H-orb-qqq, T-559, T-560, T-567, T-744",
   "n_affected": 6,
   "action": "within the cap; they move together"
- },
- {
-  "id": "closed:stream:options-chain-VIX",
-  "severity": "info",
-  "kind": "closed",
-  "node": "stream:options-chain-VIX",
-  "message": "options-chain-VIX: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 1 blocked theory (T-541)",
-  "affected": "T-541",
-  "n_affected": 1,
-  "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
-  "latest": "2026-11-16",
-  "source_closed": "cboe-delayed-chains",
-  "theories_held": 1
  },
  {
   "id": "closed:stream:options-surface",
@@ -169,16 +155,15 @@
   "action": "within the cap; they move together"
  },
  {
-  "id": "closed:stream:social-reddit",
+  "id": "closed:stream:options-chain-VIX",
   "severity": "info",
   "kind": "closed",
-  "node": "stream:social-reddit",
-  "message": "social-reddit: source closed, record ends 2026-11-16 (ledger seq 6995): Reddit retired its public RSS feeds; StockTwits-only rows are filed as stocktwits-derived; it also holds back 1 blocked theory (T-46)",
-  "affected": "",
-  "n_affected": 0,
+  "node": "stream:options-chain-VIX",
+  "message": "options-chain-VIX: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction",
+  "affected": "T-541",
+  "n_affected": 1,
   "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
   "latest": "2026-11-16",
-  "source_closed": "reddit-rss",
-  "theories_held": 1
+  "source_closed": "cboe-delayed-chains"
  }
 ]

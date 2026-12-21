@@ -12,6 +12,18 @@
   "note": ""
  },
  {
+  "id": "T-841",
+  "status": "blocked",
+  "claim": "A paper 30-45 DTE UNG iron condor (short strikes the listed strikes nearest 90% and 110% of spot, each wing 2 strikes wide, closed at 50% of credit or 5 DTE) earns positive mean P&",
+  "data_ready": 1.0,
+  "new_data": null,
+  "missing": "",
+  "min_n": 24,
+  "score": 0.743,
+  "unblocked": true,
+  "note": "data present: check its coverage before running"
+ },
+ {
   "id": "T-38",
   "status": "inconclusive",
   "claim": "Retail attention (standardised mention count per ticker-day on Reddit and StockTwits) rank-correlates positively with the next day's absolute return.",
@@ -46,6 +58,18 @@
   "score": 0.692,
   "unblocked": false,
   "note": ""
+ },
+ {
+  "id": "T-834",
+  "status": "blocked",
+  "claim": "On Kalshi KXNOTE10W weekly 10-year yield ladders, a density built from CME 10-year note futures and weekly option settlements, mapped to the Treasury par-curve 10Y yield, has a hig",
+  "data_ready": 1.0,
+  "new_data": null,
+  "missing": "",
+  "min_n": 60,
+  "score": 0.692,
+  "unblocked": true,
+  "note": "data present: check its coverage before running"
  },
  {
   "id": "T-690",
@@ -212,30 +236,6 @@
   "missing": "",
   "min_n": 1000,
   "score": 0.571,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-375",
-  "status": "inconclusive",
-  "claim": "From May 2020 to September 2026, stocks in the top decile of FINRA days-to-cover underperform the bottom decile by more than 0.83% per month (half of a 20% annual borrow fee, the l",
-  "data_ready": 0.5,
-  "new_data": true,
-  "missing": "2020-04",
-  "min_n": 120,
-  "score": 0.329,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-714",
-  "status": "blocked",
-  "claim": "Take commodity-linked notes referencing WTI, Brent, gold, silver, natural gas, BCOM or GSCI, found by EDGAR full-text search of preliminary pricing supplements and FWPs filed 2008-",
-  "data_ready": 0.8,
-  "new_data": null,
-  "missing": "sec-submissions.",
-  "min_n": 100,
-  "score": 0.267,
   "unblocked": false,
   "note": ""
  }
