@@ -63,6 +63,9 @@ MANDEL_TESTS = {
     "T-957": {"strategy": "GLD overnight: 1 share, every close to the next open", "venue": "Alpaca paper", "mode": "paper",
               "unit": "nights with a fill", "n_target": 60,
               "decision": "fill gap <= 1.5 bp/side at 60 nights; mean night > 0 and above GLD's day at 500"},
+    "T-959": {"strategy": "Shadow: two-session hold on the sleeve's weak-close (IBS) signals, record only", "venue": "none (shadow)",
+              "mode": "paper", "unit": "signals scored", "n_target": 60,
+              "decision": "mean net > 0, t >= 2 and above the one-session hold on the same signals at 60"},
     "T-958": {"strategy": "FOMC pairs: 5 long-short ETF pairs, close before to close of each decision day", "venue": "Alpaca paper (own account)",
               "mode": "paper", "unit": "decision days", "n_target": 24,
               "decision": "fills <= 1.5 bp at 8 meetings; basket mean > 0 with t >= 2 at 24; XLY-XLP at 16"},
@@ -75,7 +78,9 @@ MANDEL_TESTS = {
 }
 REGISTERED = {"T-541": "2026-10-15", "T-542": "2026-10-14", "T-543": "2026-10-15", "T-559": "2026-10-20", "T-560": "2026-10-20",
               "T-565": "2026-10-20", "T-566": "2026-10-20", "T-567": "2026-10-20", "T-568": "2026-10-20", "T-573": "2026-10-20", "T-576": "2026-10-20",
-              "T-744": "2026-11-03", "T-931": "2026-12-21", "T-957": "2026-12-21", "T-958": "2026-12-21"}
+              "T-744": "2026-11-03", "T-931": "2026-12-21", "T-957": "2026-12-21", "T-958": "2026-12-21", "T-959": "2026-12-21"}
+IBS2_SHADOW_FROM = "2026-12-22"   # T-959: forward only, the session after its registration
+IBS2_COST_BP = 2.0
 QE_SHADOW_FROM = "2026-12-30"     # the session before the first forward quarter end (2026-12-31)
 LIVE_JOURNAL = MANDEL_ROOT / "state" / "linode" / "live_journal" / "journal.jsonl"      # branch live/journal (import_linode)
 
@@ -487,6 +492,44 @@ def spread_progress(journal: list[dict]) -> dict:
             "phase_failed": sum(1 for r in journal if r.get("kind") == "phase.failed" and r.get("phase") == "options")}
 
 
+def ibs_two_session_shadow(journal: list[dict], sym: str = "SPYM") -> dict:
+    """T-959, record only. For each close decision on or after IBS2_SHADOW_FROM whose ibs reason says hold: the official
+    close that day to the official close one and two sessions later, each minus IBS2_COST_BP. Sessions are the days that
+    carry an official print for ``sym``; a signal whose end print is not in the journal yet is pending, and one whose
+    own print is missing is excluded and counted. Nothing is filled in from another source."""
+    closes = {}
+    for r in journal:
+        if r.get("kind") == "print.official" and r.get("symbol") == sym and r.get("close") and not r.get("dry_run"):
+            closes[str(r.get("day"))] = float(r["close"])
+    days = sorted(closes)
+    sig = sorted({str(r.get("day")) for r in journal if r.get("kind") == "close.decision" and not r.get("dry_run")
+                  and str(r.get("day")) >= IBS2_SHADOW_FROM and "hold" in str((r.get("reasons") or {}).get("ibs", ""))})
+    rows, pending, no_print = [], 0, 0
+    for d in sig:
+        if d not in closes:
+            no_print += 1 if days and d < days[-1] else 0
+            pending += 0 if days and d < days[-1] else 1
+            continue
+        i = days.index(d)
+        if i + 2 >= len(days):
+            pending += 1
+            continue
+        one = (closes[days[i + 1]] / closes[d] - 1) * 1e4 - IBS2_COST_BP
+        two = (closes[days[i + 2]] / closes[d] - 1) * 1e4 - IBS2_COST_BP
+        rows.append({"day": d, "one_bp": round(one, 2), "two_bp": round(two, 2), "overlaps_prior": bool(rows) and days.index(rows[-1]["day"]) + 2 > i})
+    n = len(rows)
+    out = {"from": IBS2_SHADOW_FROM, "signals": len(sig), "n_now": n, "pending": pending, "no_print": no_print, "rows": rows,
+           "mean_two_bp": None, "mean_one_bp": None, "mean_diff_bp": None, "t_two": None}
+    if n:
+        two = [r["two_bp"] for r in rows]; one = [r["one_bp"] for r in rows]
+        out["mean_two_bp"] = round(sum(two) / n, 2); out["mean_one_bp"] = round(sum(one) / n, 2)
+        out["mean_diff_bp"] = round(out["mean_two_bp"] - out["mean_one_bp"], 2)
+        if n > 1:
+            m = sum(two) / n; sd = (sum((x - m) ** 2 for x in two) / (n - 1)) ** 0.5
+            out["t_two"] = round(m / (sd / n ** 0.5), 2) if sd else None
+    return out
+
+
 def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
     """The capture box's own records: shadow lines per test, the wide sleeve's decisions and fills, chain capture days."""
     shadow = _jsonl(base / "shadow.jsonl")
@@ -680,10 +723,20 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                                   if blocked and cal["old_code"] else "run deploy/paper/install.sh on the Linode"
                                   if not (cal["n_now"] or journal) else "reconcile fills daily"),
                        started=None if not cal["n_now"] else REGISTERED[tid], source="paper journal")
+        elif tid == "T-959":
+            sh = ibs_two_session_shadow(journal)
+            row.update(n_now=sh["n_now"], shadow=sh,
+                       status=(f"recording: {sh['n_now']} signal(s) scored, {sh['pending']} pending"
+                               + (f", {sh['no_print']} without an official print (excluded)" if sh["no_print"] else "")
+                               + (f"; two-session {sh['mean_two_bp']:+.1f} bp vs one-session {sh['mean_one_bp']:+.1f} bp net" if sh["n_now"] else "")),
+                       next_step="none: scored from the paper journal on each refresh; formal read at 60 signals",
+                       started=REGISTERED[tid], source="paper journal")
         elif tid == "T-958":
             pj = _jsonl(MANDEL_ROOT / "state" / "linode" / "pairs_journal" / "journal.jsonl")
             done = {str(r.get("day")) for r in pj if r.get("kind") == "pairs.decision" and r.get("action") == "exit" and not r.get("dry_run")}
-            row.update(n_now=len(done), status=f"running: {len(done)} decision day(s) closed" if pj else
+            marked = {str(r.get("day")) for r in pj if r.get("kind") == "pairs.mark1400"}
+            row.update(n_now=len(done), marks_1400=len(marked), marks_failed=sum(1 for r in pj if r.get("kind") == "mark.failed"),
+                       status=f"running: {len(done)} decision day(s) closed, {len(marked)} with a 14:00 ET mark (record only)" if pj else
                        "registered: order logic built and tested; waits on its own paper account and an installer (first meeting 2027-01-27)",
                        next_step="none: runs on its timers" if pj else "Mandel: installer and journal import; user: a second Alpaca paper account for it",
                        started=REGISTERED[tid] if pj else None, source="pairs journal")

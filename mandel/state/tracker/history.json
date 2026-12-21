@@ -5409,6 +5409,14 @@
  },
  {
   "day": "2026-12-21",
+  "id": "T-959",
+  "owner": "Mandel",
+  "n_now": 0,
+  "progress": 0.0,
+  "pnl_usd": null
+ },
+ {
+  "day": "2026-12-21",
   "id": "T-958",
   "owner": "Mandel",
   "n_now": 0,
@@ -5467,7 +5475,7 @@
   "day": "2026-12-21",
   "id": "H-book-imbalance",
   "owner": "Hurst",
-  "n_now": null,
+  "n_now": 48,
   "progress": null,
   "pnl_usd": null
  },
@@ -5515,8 +5523,8 @@
   "day": "2026-12-21",
   "id": "K-tennis-longshot-no",
   "owner": "Kelly",
-  "n_now": 98,
-  "progress": 0.6533,
+  "n_now": 109,
+  "progress": 0.7267,
   "pnl_usd": null
  },
  {
@@ -5539,7 +5547,7 @@
   "day": "2026-12-21",
   "id": "S-fed-g10",
   "owner": "Shannon",
-  "n_now": 6,
+  "n_now": 9,
   "progress": null,
   "pnl_usd": -37.41
  },
@@ -5619,8 +5627,8 @@
   "day": "2026-12-21",
   "id": "B-book-lines",
   "owner": "Brier",
-  "n_now": 15,
-  "progress": 0.15,
+  "n_now": 18,
+  "progress": 0.18,
   "pnl_usd": null
  },
  {

@@ -101,3 +101,41 @@ def test_refuses_live_kill_and_the_wrong_time(_state):
     (_state / "KILL").write_text("x")
     with pytest.raises(SystemExit):
         P.phase_close(api, False, _at(2027, 1, 26))
+
+
+class MarkApi(Api):
+    def __init__(self, bars=None, boom=False):
+        super().__init__(); self.bars, self.boom, self.calls = bars or {}, boom, 0
+
+    def minute_bars(self, syms, start, end):
+        self.calls += 1
+        if self.boom:
+            raise RuntimeError("503")
+        return self.bars
+
+    def orders(self, status, after=None):
+        return []
+
+
+def test_1400_mark_is_recorded_once_on_a_decision_day_and_never_peeks(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "STATE", tmp_path); monkeypatch.setattr(P, "JOURNAL", tmp_path / "journal.jsonl")
+    bars = {"SPY": [{"t": "2027-01-27T18:58:00Z", "c": 700.0}, {"t": "2027-01-27T18:59:00Z", "c": 701.0},
+                    {"t": "2027-01-27T19:00:00Z", "c": 799.0}]}                      # the 14:00 bar closes at 14:01: not used
+    api = MarkApi(bars)
+    now = dt.datetime(2027, 1, 27, 16, 20, tzinfo=P.ET)
+    P.phase_reconcile(api, now); P.phase_reconcile(api, now)
+    rows = [json.loads(x) for x in (tmp_path / "journal.jsonl").read_text().splitlines()]
+    marks = [r for r in rows if r["kind"] == "pairs.mark1400"]
+    assert len(marks) == 1 and api.calls == 1
+    assert marks[0]["marks"]["SPY"]["p"] == 701.0 and marks[0]["marks"]["GLD"] is None
+
+
+def test_1400_mark_skips_other_days_and_a_failed_read_is_one_row(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "STATE", tmp_path); monkeypatch.setattr(P, "JOURNAL", tmp_path / "journal.jsonl")
+    api = MarkApi(boom=True)
+    P.phase_reconcile(api, dt.datetime(2027, 1, 26, 16, 20, tzinfo=P.ET))
+    assert api.calls == 0
+    now = dt.datetime(2027, 1, 27, 16, 20, tzinfo=P.ET)
+    P.phase_reconcile(api, now); P.phase_reconcile(api, now)
+    rows = [json.loads(x) for x in (tmp_path / "journal.jsonl").read_text().splitlines()]
+    assert [r["kind"] for r in rows] == ["mark.failed"] and api.calls == 1

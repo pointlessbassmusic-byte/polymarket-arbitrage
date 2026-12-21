@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `a88c284e8c2023e4`). 892 theories. supported 66, not_supported 349, inconclusive 59, untested 96, blocked 299, parked 23.
+Rendered from `registry.json` (hash `f048a6c41b13bd3d`). 893 theories. supported 66, not_supported 349, inconclusive 59, untested 97, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7404,7 +7404,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (96)
+## Untested (97)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8653,6 +8653,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: discontinuity > 0 with market-clustered 95% CI above zero at both boundaries
 - controls: price_ranges confirmed per market; bandwidth fixed now; realized-spread row reported, not judged
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-959 · ibs-two-session-shadow
+
+**Claim.** On the sessions where the paper calendar sleeve's 15:45 ET snapshot reads SPYM internal bar strength below 0.2, holding from that session's official close to the official close two sessions later earns more per signal, net of 2 bp, than the sleeve's own one-session hold on the same signals.
+
+- kind: forward · origin: T-559, T-332
+- statistic: per signal day on or after 2026-12-22: SPYM official close to official close two sessions later, minus 2 bp, in bp; the same signals' one-session close-to-close return minus 2 bp; the paired difference. Mean, standard error and t on signal days, overlapping holds flagged
+- null: mean two-session net <= 0, or t < 2.0, or paired difference (two-session minus one-session) <= 0
+- procedure: Signals are the paper journal's close.decision rows whose ibs reason says hold; prices are the journal's print.official closes for SPYM. No order is placed. A signal with a missing official print on either end is excluded and counted, never backfilled from another source. Descriptive count shown every refresh; one formal read at 60 signals.
+- data: paper journal close.decision and print.official rows (paper/journal branch) · min n: 60
+- pass: all three parts of the null rejected at 60 signals. A pass proposes an amendment to the sleeve's exit for the user to accept on paper; it changes nothing by itself and is no live evidence
+- controls: registered 2026-12-21 before any shadow row; forward only, signals before 2026-12-22 never counted; record only; the sleeve's registered rule and read are untouched; the child's backtest (n 657, +19.8 bp, DSR 0.62 at N=56) is the prior, not part of this read; SPYM only, the instrument the sleeve trades
+- note: pre-registered 2026-12-21 before any shadow row exists: daytrader DT-12a: the two-session weak-close hold beat other days (Welch t 2.19) where the one-night version did not, but failed the deflated bar after 56 trials. A forward shadow on unread signals is the only read that can count.
 
 ## Blocked (299)
 

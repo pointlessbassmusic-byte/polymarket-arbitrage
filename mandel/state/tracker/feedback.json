@@ -2,8 +2,8 @@
  "day": "2026-12-21",
  "grades": {
   "F": 1,
-  "D": 8,
-  "C": 12,
+  "D": 5,
+  "C": 16,
   "B": 8,
   "A": 6,
   "-": 7
@@ -71,6 +71,12 @@
      "grade": "C",
      "progress": 0.0,
      "mode": "live"
+    },
+    {
+     "id": "T-959",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
     }
    ],
    "weakest": "D"
@@ -187,6 +193,12 @@
      "grade": "C",
      "progress": 0.0,
      "mode": "live"
+    },
+    {
+     "id": "T-959",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
     }
    ],
    "weakest": "D"
@@ -212,6 +224,12 @@
      "grade": "C",
      "progress": 0.0,
      "mode": "live"
+    },
+    {
+     "id": "T-959",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
     }
    ],
    "weakest": "D"
@@ -300,6 +318,12 @@
      "grade": "C",
      "progress": 0.0,
      "mode": "live"
+    },
+    {
+     "id": "T-959",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "paper"
     }
    ],
    "weakest": "D"
@@ -420,12 +444,12 @@
    "arms": [
     {
      "id": "H-bounce-short",
-     "grade": "D",
+     "grade": "C",
      "progress": null,
      "mode": "live"
     }
    ],
-   "weakest": "D"
+   "weakest": "C"
   }
  ],
  "attention": [
@@ -436,31 +460,13 @@
    "why": "failed its registered read or is halted"
   },
   {
-   "id": "B-maker-pmus",
-   "owner": "Brier",
-   "grade": "D",
-   "why": "waits on a person before it can count"
-  },
-  {
    "id": "H-book-imbalance",
    "owner": "Hurst",
    "grade": "D",
    "why": "action due: Order-book imbalance, 8 Kalshi perps has reached its decision point (None/None days; read 2026-11-12)"
   },
   {
-   "id": "H-bounce-short",
-   "owner": "Hurst",
-   "grade": "D",
-   "why": "waits on a person before it can count"
-  },
-  {
    "id": "K-maker-kalshi",
-   "owner": "Kelly",
-   "grade": "D",
-   "why": "waits on a person before it can count"
-  },
-  {
-   "id": "K-queue-markov-fill",
    "owner": "Kelly",
    "grade": "D",
    "why": "waits on a person before it can count"

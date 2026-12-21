@@ -192,6 +192,22 @@ class Alpaca:
             if not token:
                 return out
 
+    def minute_bars(self, symbols: list[str], start: str, end: str) -> dict:
+        """1-minute IEX bars per symbol between two RFC3339 stamps (bars are stamped by their OPEN minute)."""
+        out: dict = {}
+        token = None
+        for _ in range(20):
+            p = {"symbols": ",".join(symbols), "timeframe": "1Min", "start": start, "end": end, "feed": "iex", "limit": 10000}
+            if token:
+                p["page_token"] = token
+            d = self._req("GET", f"{DATA}/v2/stocks/bars", params=p)
+            for sym, bars in (d.get("bars") or {}).items():
+                out.setdefault(sym, []).extend(bars)
+            token = d.get("next_page_token")
+            if not token:
+                break
+        return out
+
     def option_snapshots(self, symbols: list[str]) -> dict:
         out: dict[str, Any] = {}
         for i in range(0, len(symbols), 100):

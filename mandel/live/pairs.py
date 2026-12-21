@@ -190,8 +190,39 @@ def phase_close(api, dry: bool, now: datetime | None = None) -> None:
     _journal("pairs.decision", {"day": today, "action": act, "legs": st.get("legs")}, dry)
 
 
+MARK_HHMM = (14, 0)        # the scheduled statement time; a record-only column (decision recorded 2026-12-21)
+
+
+def mark_1400(api, day: date) -> dict:
+    """Each leg's last IEX 1-minute bar that CLOSED at or before 14:00 ET on ``day`` (bars are stamped by their open
+    minute, so the newest bar used is the one stamped 13:59). A symbol with no bar in the last ten minutes is None."""
+    end = datetime(day.year, day.month, day.day, MARK_HHMM[0], MARK_HHMM[1], tzinfo=ET)
+    syms = sorted({s for pr in PAIRS for s in pr})
+    bars = api.minute_bars(syms, (end - timedelta(minutes=10)).isoformat(), (end - timedelta(seconds=1)).isoformat())
+    out = {}
+    for s in syms:
+        ok = [b for b in bars.get(s) or [] if str(b.get("t", "")) and datetime.fromisoformat(str(b["t"]).replace("Z", "+00:00")) < end - timedelta(seconds=59)]
+        out[s] = {"p": float(ok[-1]["c"]), "t": ok[-1]["t"]} if ok else None
+    return out
+
+
+def phase_mark(api, now: datetime) -> None:
+    """Journal the 14:00 ET marks once on a decision day. Record only: it never touches an order, and a failed read is
+    one row, never a retry storm and never a later backfill."""
+    today = now.date()
+    if today not in DECISION_DAYS or (now.hour, now.minute) < MARK_HHMM:
+        return
+    if any(r.get("kind") in ("pairs.mark1400", "mark.failed") and str(r.get("day")) == str(today) for r in _rows()):
+        return
+    try:
+        _journal("pairs.mark1400", {"day": today, "feed": "iex", "marks": mark_1400(api, today)}, False)
+    except Exception as e:  # noqa: BLE001 - the mark is a column; reconcile goes on
+        _journal("mark.failed", {"day": today, "error": f"{type(e).__name__}: {e}"[:300]}, False)
+
+
 def phase_reconcile(api, now: datetime | None = None) -> None:
     now = now or datetime.now(ET)
+    phase_mark(api, now)
     fills = [o for o in api.orders("closed", after=(now - timedelta(days=14)).isoformat())
              if str(o.get("client_order_id", "")).startswith("p-")]
     seen = {(str(r.get("client_order_id")), str(r.get("status"))) for r in _rows() if r.get("kind") == "order.fill"}

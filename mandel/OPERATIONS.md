@@ -485,3 +485,12 @@ by a test: add the next year's days when the Fed publishes them. Once the arm ha
 (`DynamicUser`, no env file, read-only file system, 300 MB, half a core), pinned to a commit Mandel has reviewed.
 Only `summary.json` leaves the box, on branch `rec/<name>`. The contract and the review steps are in
 `deploy/recorder/README.md`. Mandel never gives the user an install line for a module it has not read at that commit.
+
+## Two record-only columns added 2026-12-21
+
+- **T-959, two-session weak-close shadow.** `tracker.ibs_two_session_shadow` scores each of the paper sleeve's IBS
+  signal days from 2026-12-22 on: SPYM official close to the close one and two sessions later, each minus 2 bp, from
+  the journal's own `print.official` rows. No order. One formal read at 60 signals. The sleeve's rule is unchanged.
+- **T-958, 14:00 ET mark.** On a decision day the pairs reconcile journals one `pairs.mark1400` row: each leg's last
+  IEX one-minute bar that closed at or before 14:00 ET. A failed read is one `mark.failed` row and is never filled
+  in later. The tracker row counts the marks. It gates nothing.
