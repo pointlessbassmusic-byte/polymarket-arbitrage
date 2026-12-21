@@ -96,7 +96,11 @@ def _pages(client, th, path, params, key, max_pages=200):
     return out, False
 
 
-def fetch_rain_decisions(series: list[str], store=None, min_interval: float = 1.1, log=print) -> dict:
+def fetch_rain_decisions(series: list[str], store=None, min_interval: float = 1.1, log=print, checkpoint: str | None = None) -> dict:
+    """``checkpoint``: a local jsonl that keeps each finished series' rows, so a killed run resumes where it stopped."""
+    import json
+    import os
+
     import httpx
 
     from mandel.archive import Archive
@@ -104,8 +108,21 @@ def fetch_rain_decisions(series: list[str], store=None, min_interval: float = 1.
     th = Throttle(min_interval)
     rows, counts = [], {"markets": 0, "no_volume": 0, "no_city_offset": 0, "no_day": 0, "candle_fail": 0, "series_incomplete": []}
     cities_unknown: set = set()
+    done: set = set()
+    if checkpoint and os.path.exists(checkpoint):
+        with open(checkpoint) as fh:
+            for line in fh:
+                rec = json.loads(line)
+                done.add(rec["series"])
+                rows += rec["rows"]
+                for k, v in rec["counts"].items():
+                    counts[k] = counts.get(k, 0) + v
     with httpx.Client(timeout=30, headers={"User-Agent": "mandel-research/1.0"}) as client:
         for s in series:
+            if s in done:
+                continue
+            n_before = len(rows)
+            before = {k: v for k, v in counts.items() if isinstance(v, int)}
             live, ok1 = _pages(client, th, "/markets", {"series_ticker": s, "status": "settled", "limit": 1000}, "markets")
             hist, ok2 = _pages(client, th, "/historical/markets", {"series_ticker": s, "limit": 1000}, "markets")
             if not (ok1 and ok2):
@@ -154,6 +171,10 @@ def fetch_rain_decisions(series: list[str], store=None, min_interval: float = 1.
                              "value": {"series": s, "ticker": m["ticker"], "event_day": day, "city": city, "utc_offset_h": off,
                                        "decision_ts": dts, "result": m.get("result"), "volume": _vol(m), "close_time": m.get("close_time"),
                                        "candles": cs, "cut_note": cut}})
+            if checkpoint:
+                with open(checkpoint, "a") as fh:
+                    fh.write(json.dumps({"series": s, "rows": rows[n_before:],
+                                         "counts": {k: counts[k] - before.get(k, 0) for k in before}}) + "\n")
     counts["cities_unknown"] = sorted(c for c in cities_unknown if c)
     archive.store("kalshi-rain-daily-decision", "data", rows,
                   recipe=("mandel.data.kalshi_rain.fetch_rain_decisions(series) via api.elections.kalshi.com /markets?status=settled, "
