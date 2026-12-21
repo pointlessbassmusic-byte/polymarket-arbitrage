@@ -1,0 +1,558 @@
+{
+ "in_sample_ranked": [
+  [
+   "IBS<0.20 next_open trend",
+   1160,
+   9.58,
+   5.25
+  ],
+  [
+   "IBS<0.25 next_open trend",
+   1392,
+   8.87,
+   4.96
+  ],
+  [
+   "IBS<0.30 next_open trend",
+   1631,
+   7.87,
+   4.9
+  ],
+  [
+   "IBS<0.30 ibs_over_half all",
+   1670,
+   23.11,
+   4.86
+  ],
+  [
+   "IBS<0.10 ibs_over_half all",
+   906,
+   32.03,
+   4.85
+  ],
+  [
+   "IBS<0.25 above_prev_high all",
+   1283,
+   32.76,
+   4.73
+  ],
+  [
+   "IBS<0.25 above_prev_high trend",
+   937,
+   27.4,
+   4.57
+  ],
+  [
+   "IBS<0.25 ibs_over_half all",
+   1483,
+   23.38,
+   4.55
+  ],
+  [
+   "IBS<0.10 next_open trend",
+   693,
+   12.05,
+   4.42
+  ],
+  [
+   "IBS<0.10 close_3 all",
+   887,
+   38.95,
+   4.41
+  ],
+  [
+   "IBS<0.15 ibs_over_half all",
+   1109,
+   26.92,
+   4.37
+  ],
+  [
+   "IBS<0.30 above_prev_high all",
+   1437,
+   30.77,
+   4.35
+  ],
+  [
+   "IBS<0.10 above_prev_high all",
+   827,
+   42.58,
+   4.27
+  ],
+  [
+   "IBS<0.15 next_open trend",
+   908,
+   9.57,
+   4.25
+  ],
+  [
+   "IBS<0.30 above_prev_high trend",
+   1072,
+   25.23,
+   4.22
+  ],
+  [
+   "IBS<0.20 ibs_over_half all",
+   1311,
+   23.61,
+   4.2
+  ],
+  [
+   "IBS<0.20 above_prev_high all",
+   1147,
+   31.8,
+   4.17
+  ],
+  [
+   "IBS<0.15 above_prev_high all",
+   990,
+   34.25,
+   4.02
+  ],
+  [
+   "IBS<0.10 close_2 all",
+   949,
+   27.97,
+   4.0
+  ],
+  [
+   "IBS<0.25 ibs_over_half trend",
+   1079,
+   16.64,
+   3.97
+  ],
+  [
+   "IBS<0.20 above_prev_high trend",
+   818,
+   26.35,
+   3.95
+  ],
+  [
+   "IBS<0.20 close_2 all",
+   1424,
+   22.6,
+   3.93
+  ],
+  [
+   "IBS<0.25 close_2 all",
+   1634,
+   20.69,
+   3.84
+  ],
+  [
+   "IBS<0.20 ibs_over_half trend",
+   935,
+   17.43,
+   3.83
+  ],
+  [
+   "IBS<0.30 close_2 all",
+   1861,
+   18.86,
+   3.79
+  ],
+  [
+   "IBS<0.15 above_prev_high trend",
+   684,
+   26.83,
+   3.72
+  ],
+  [
+   "IBS<0.25 close_1 all",
+   1914,
+   12.15,
+   3.66
+  ],
+  [
+   "IBS<0.10 above_prev_high trend",
+   561,
+   31.44,
+   3.64
+  ],
+  [
+   "IBS<0.20 close_1 all",
+   1631,
+   13.31,
+   3.64
+  ],
+  [
+   "IBS<0.30 close_1 all",
+   2210,
+   11.16,
+   3.6
+  ],
+  [
+   "IBS<0.20 close_3 all",
+   1266,
+   26.93,
+   3.59
+  ],
+  [
+   "IBS<0.30 ibs_over_half trend",
+   1238,
+   14.67,
+   3.57
+  ],
+  [
+   "IBS<0.15 close_3 all",
+   1076,
+   29.13,
+   3.56
+  ],
+  [
+   "IBS<0.25 close_3 all",
+   1433,
+   24.65,
+   3.55
+  ],
+  [
+   "IBS<0.25 close_3 trend",
+   1043,
+   19.56,
+   3.53
+  ],
+  [
+   "IBS<0.25 close_2 trend",
+   1182,
+   15.94,
+   3.49
+  ],
+  [
+   "IBS<0.15 close_1 all",
+   1319,
+   15.05,
+   3.47
+  ],
+  [
+   "IBS<0.15 close_2 all",
+   1181,
+   22.36,
+   3.47
+  ],
+  [
+   "IBS<0.20 close_3 trend",
+   902,
+   20.99,
+   3.38
+  ],
+  [
+   "IBS<0.10 close_3 trend",
+   601,
+   26.07,
+   3.37
+  ],
+  [
+   "IBS<0.25 close_1 trend",
+   1392,
+   9.88,
+   3.32
+  ],
+  [
+   "IBS<0.10 next_open all",
+   1027,
+   9.41,
+   3.27
+  ],
+  [
+   "IBS<0.10 close_1 all",
+   1027,
+   17.32,
+   3.26
+  ],
+  [
+   "IBS<0.15 ibs_over_half trend",
+   762,
+   17.11,
+   3.26
+  ],
+  [
+   "IBS<0.10 ibs_over_half trend",
+   608,
+   19.52,
+   3.21
+  ],
+  [
+   "IBS<0.30 close_1 trend",
+   1631,
+   8.73,
+   3.21
+  ],
+  [
+   "IBS<0.30 close_3 all",
+   1623,
+   21.06,
+   3.2
+  ],
+  [
+   "IBS<0.20 close_2 trend",
+   1009,
+   16.5,
+   3.13
+  ],
+  [
+   "IBS<0.30 close_2 trend",
+   1368,
+   12.98,
+   3.11
+  ],
+  [
+   "IBS<0.20 close_1 trend",
+   1160,
+   10.56,
+   3.09
+  ],
+  [
+   "IBS<0.20 next_open all",
+   1631,
+   6.45,
+   3.07
+  ],
+  [
+   "IBS<0.30 close_3 trend",
+   1202,
+   16.28,
+   3.06
+  ],
+  [
+   "IBS<0.30 next_open all",
+   2210,
+   5.28,
+   3.05
+  ],
+  [
+   "IBS<0.25 next_open all",
+   1914,
+   5.83,
+   2.97
+  ],
+  [
+   "IBS<0.15 close_3 trend",
+   743,
+   19.66,
+   2.87
+  ],
+  [
+   "IBS<0.15 next_open all",
+   1319,
+   7.01,
+   2.86
+  ],
+  [
+   "IBS<0.15 close_1 trend",
+   908,
+   11.22,
+   2.8
+  ],
+  [
+   "IBS<0.10 close_1 trend",
+   693,
+   12.4,
+   2.41
+  ],
+  [
+   "IBS<0.10 close_2 trend",
+   639,
+   14.82,
+   2.29
+  ],
+  [
+   "IBS<0.15 close_2 trend",
+   811,
+   12.51,
+   2.16
+  ]
+ ],
+ "picked": [
+  {
+   "key": "IBS<0.20, exit next_open, above 200d",
+   "in_sample": {
+    "n": 1160,
+    "mean_bp": 9.58,
+    "t": 5.25,
+    "hit": 0.614,
+    "worst_bp": -376.4
+   },
+   "oos": {
+    "n": 501,
+    "mean_bp": 8.92,
+    "t": 2.81,
+    "hit": 0.593,
+    "worst_bp": -348.3
+   },
+   "oos_4bp": {
+    "n": 501,
+    "mean_bp": 6.92,
+    "t": 2.18,
+    "hit": 0.571,
+    "worst_bp": -350.3
+   },
+   "oos_gross": {
+    "n": 501,
+    "mean_bp": 10.92,
+    "t": 3.44,
+    "hit": 0.601,
+    "worst_bp": -346.3
+   },
+   "oos_per_etf_net_bp": {
+    "SPY": 7.5,
+    "QQQ": 13.74,
+    "IWM": 8.66
+   },
+   "oos_sectors_4bp": {
+    "n": 1093,
+    "mean_bp": -0.11,
+    "t": -0.06,
+    "hit": 0.538,
+    "worst_bp": -400.1
+   },
+   "oos_trades": 895,
+   "trades_per_etf_per_year": 33.3,
+   "avg_hold_sessions": 0.3,
+   "net_bp_per_trade": 9.98,
+   "net_bp_per_session_held": 33.26,
+   "pct_per_year_per_etf_slot": 3.33,
+   "worst_trade_bp": -363.0,
+   "dsr_n1112": 0.208,
+   "by_year_net_bp": {
+    "2018": 6.7,
+    "2019": -1.7,
+    "2020": 16.0,
+    "2021": 4.4,
+    "2022": -5.3,
+    "2023": 6.9,
+    "2024": 13.8,
+    "2025": 7.0,
+    "2026": 17.0
+   },
+   "holm_p": 0.0074,
+   "confirmed": false
+  },
+  {
+   "key": "IBS<0.30, exit ibs_over_half, no filter",
+   "in_sample": {
+    "n": 1670,
+    "mean_bp": 23.11,
+    "t": 4.86,
+    "hit": 0.662,
+    "worst_bp": -1924.3
+   },
+   "oos": {
+    "n": 684,
+    "mean_bp": 18.25,
+    "t": 2.79,
+    "hit": 0.637,
+    "worst_bp": -1155.5
+   },
+   "oos_4bp": {
+    "n": 684,
+    "mean_bp": 16.25,
+    "t": 2.48,
+    "hit": 0.633,
+    "worst_bp": -1157.5
+   },
+   "oos_gross": {
+    "n": 684,
+    "mean_bp": 20.25,
+    "t": 3.09,
+    "hit": 0.652,
+    "worst_bp": -1153.5
+   },
+   "oos_per_etf_net_bp": {
+    "SPY": 20.12,
+    "QQQ": 30.84,
+    "IWM": 11.25
+   },
+   "oos_sectors_4bp": {
+    "n": 1328,
+    "mean_bp": 9.65,
+    "t": 1.78,
+    "hit": 0.599,
+    "worst_bp": -1495.0
+   },
+   "oos_trades": 1270,
+   "trades_per_etf_per_year": 47.3,
+   "avg_hold_sessions": 1.77,
+   "net_bp_per_trade": 20.65,
+   "net_bp_per_session_held": 11.67,
+   "pct_per_year_per_etf_slot": 9.77,
+   "worst_trade_bp": -1183.0,
+   "dsr_n1112": 0.288,
+   "by_year_net_bp": {
+    "2018": -18.0,
+    "2019": 20.5,
+    "2020": 56.4,
+    "2021": 14.9,
+    "2022": 4.8,
+    "2023": 21.6,
+    "2024": 13.2,
+    "2025": 28.0,
+    "2026": 17.9
+   },
+   "holm_p": 0.0074,
+   "confirmed": true
+  },
+  {
+   "key": "IBS<0.25, exit above_prev_high, no filter",
+   "in_sample": {
+    "n": 1283,
+    "mean_bp": 32.76,
+    "t": 4.73,
+    "hit": 0.677,
+    "worst_bp": -1924.3
+   },
+   "oos": {
+    "n": 555,
+    "mean_bp": 24.77,
+    "t": 2.13,
+    "hit": 0.663,
+    "worst_bp": -2306.6
+   },
+   "oos_4bp": {
+    "n": 555,
+    "mean_bp": 22.77,
+    "t": 1.96,
+    "hit": 0.661,
+    "worst_bp": -2308.6
+   },
+   "oos_gross": {
+    "n": 555,
+    "mean_bp": 26.77,
+    "t": 2.3,
+    "hit": 0.67,
+    "worst_bp": -2304.6
+   },
+   "oos_per_etf_net_bp": {
+    "SPY": 27.16,
+    "QQQ": 40.96,
+    "IWM": 26.41
+   },
+   "oos_sectors_4bp": {
+    "n": 1147,
+    "mean_bp": 14.47,
+    "t": 1.71,
+    "hit": 0.624,
+    "worst_bp": -1950.5
+   },
+   "oos_trades": 965,
+   "trades_per_etf_per_year": 36.0,
+   "avg_hold_sessions": 3.08,
+   "net_bp_per_trade": 31.41,
+   "net_bp_per_session_held": 10.18,
+   "pct_per_year_per_etf_slot": 11.29,
+   "worst_trade_bp": -2305.0,
+   "dsr_n1112": 0.223,
+   "by_year_net_bp": {
+    "2018": -18.1,
+    "2019": 43.9,
+    "2020": 67.1,
+    "2021": 47.1,
+    "2022": -7.5,
+    "2023": 29.9,
+    "2024": 9.4,
+    "2025": 23.8,
+    "2026": 16.8
+   },
+   "holm_p": 0.0166,
+   "confirmed": true
+  }
+ ]
+}

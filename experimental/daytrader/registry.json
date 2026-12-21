@@ -434,5 +434,13 @@
   "cost": "measured NBBO at both ends",
   "survivorship": "current symbols + 6,052 recovered old symbols; other delistings missing",
   "family": "program-14 (2 trials); cumulative daytrader N=1,052"
+ },
+ {
+  "id": "DT-17",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-15.md",
+  "status": "2 of 3 picked variants confirmed out of sample (refinements of the weak-close trade)",
+  "claim": "Of 60 threshold/exit/trend variants of the ETF weak-close trade ranked in sample (2001-2017), the top three by t with different exits are positive out of sample (2018 on).",
+  "family": "60 variants; cumulative daytrader N=1,112"
  }
 ]
