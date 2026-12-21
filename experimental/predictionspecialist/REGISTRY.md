@@ -68,3 +68,5 @@ Registered 2026-12-21. Parent: none. Family: favourite (20 cells: 5 lead times x
 - **data**: Kalshi public /markets, /markets/candlesticks (keyless)
 
 *Amendment (before data)* 2026-12-21, before any candle was fetched: the batch candle endpoint caps tickers x minutes at 10,000, so the final 12 minutes are pulled in groups of 11 close times across the five series. Group B (hourly ladders of ETH, SOL, XRP, DOGE) is deferred: at this read budget it is about a day of calls. The primary cell is group A and is unaffected.
+
+*Amendment (before data)* 2026-12-21, still before any candle was fetched: measured budget is about one Kalshi call a minute, so the full set (423 blocks) is 7+ hours. The 423 blocks of 11 consecutive close times are shuffled with seed 20261221 and pulled in that order. The verdict is scored ONCE, on the first 190 blocks (about 2,090 close times, 10,000 markets), a size fixed now; no earlier look at returns. If the pull continues past 190 blocks, the all-data row is reported as a replication row and does not replace the verdict. 'No sampling for group A' in the trial is superseded by this.

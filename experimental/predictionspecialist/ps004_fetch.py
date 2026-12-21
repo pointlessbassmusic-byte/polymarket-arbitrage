@@ -1,6 +1,7 @@
 """PS-004 fetch: every settled market of the group A series in the registered window, plus final-minutes candles.
 Resume-safe; raw output under $PS_DATA_DIR/ps004 (not in git)."""
 import json
+import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -41,13 +42,23 @@ for s in SERIES:
 log("close times", len(by_close))
 cf = OUT / "candles.jsonl"
 done = {json.loads(l)["ticker"] for l in cf.read_text().splitlines()} if cf.exists() else set()
-closes = sorted(c for c in by_close if not all(t in done for t in by_close[c]))
-i = 0
-while i < len(closes):
-    ch = [closes[i]]
-    while i + len(ch) < len(closes) and closes[i + len(ch)] - ch[0] <= 150 * 60 and len(ch) < 11:
-        ch.append(closes[i + len(ch)])
+# Blocks of up to 11 consecutive close times, fixed from the full list, then shuffled with the registered seed so
+# that any prefix of the pull is a random sample of blocks (amendment of 2026-12-21, before any candle was read).
+allc = sorted(by_close)
+blocks, i = [], 0
+while i < len(allc):
+    ch = [allc[i]]
+    while i + len(ch) < len(allc) and allc[i + len(ch)] - ch[0] <= 150 * 60 and len(ch) < 11:
+        ch.append(allc[i + len(ch)])
+    blocks.append(ch)
     i += len(ch)
+import random
+random.Random(20261221).shuffle(blocks)
+NB = int(os.environ.get("PS004_BLOCKS", "190"))
+log("blocks", len(blocks), "pulling first", NB)
+for bi, ch in enumerate(blocks[:NB]):
+    if all(t in done for c in ch for t in by_close[c]):
+        continue
     tick = [t for c in ch for t in by_close[c]]
     j = kx.g("/markets/candlesticks", {"market_tickers": ",".join(tick), "start_ts": ch[0] - 12 * 60, "end_ts": ch[-1], "period_interval": 1}) or {}
     got = {x["market_ticker"]: x["candlesticks"] for x in j.get("markets", [])}
@@ -55,6 +66,5 @@ while i < len(closes):
         for t in tick:
             c = [[k["end_period_ts"], (k.get("yes_bid") or {}).get("close_dollars"), (k.get("yes_ask") or {}).get("close_dollars"), k.get("volume_fp")] for k in got.get(t, [])]
             f.write(json.dumps({"ticker": t, "c": c}) + "\n")
-    if (i // 11) % 5 == 0:
-        log("candles", i, "/", len(closes), "n", sum(len(v) for v in got.values()))
+    log("block", bi, "/", NB, "n", sum(len(v) for v in got.values()))
 log("finished")
