@@ -2093,3 +2093,13 @@ one-point gap as in sample, and the taker fee (about 0.7% of the stake)
 takes it. First half +1.1% / +0.8%, second half -0.4% / -0.3%. What is
 left to test is the same bet entered with a resting order, which pays
 no fee on this series, on days not yet looked at.
+
+**The resting-order variant: killed the same day.**
+`kalshi-btc-hourly-favourite-maker-oos` ran the October maker rule,
+unchanged, on the same two unseen months: -2.07% per $ at 30 minutes
+(t -2.6) and -3.86% at 15 minutes (t -3.9), negative in both halves and
+every price bucket. Favourites bought at the ask win 93.7%; the ones a
+resting bid is filled on win 88 to 90%. With October's -1.7% / -3.4%
+this is two samples: the fill is the bad news. The hourly favourite is
+closed at both ends: the taker pays the edge away in fees and the maker
+is picked off.

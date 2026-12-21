@@ -1155,9 +1155,9 @@
   test: "cryptobot.hourly_favourite_read maker: binary_tails_study.trades(rule='maker'), the code written on 2026-10-13 and unchanged since, on the pull already on the server for kalshi-btc-hourly-favourite-oos (34,603 traded hourly contracts, 2026-10-18 to 2026-12-13). A fill is counted only when a later minute's last trade is a cent or more through the bid; unfilled orders are no trade. Net per dollar, t clustered by the hour, halves split at 2026-11-13. Registered before the maker rule was run on this window; the taker result on the same window has been seen (+0.12% / +0.15%), the maker result has not. One trial. Known limits, stated before the run: minute closes miss trades inside the minute and carry no queue position, so real fills would differ in both directions."
   success: "Written before the run, the same bar as the taker read: CANDIDATE for the runner's paper stage if at BOTH decision times net > 0 with cluster t >= 2.0 over >= 1,000 hours and both halves positive; KILLED if net is negative at both times (the second sample to say resting orders fill when they are wrong); otherwise inconclusive."
   data: "state/hourly_fav/kalshi_binaries (on the server)"
-  result: "PRE-REGISTERED 2026-12-21; not yet run (./desk.sh hourlyfav maker)"
-  verdict: inconclusive
-  regime: "not yet run"
+  result: "READ 2026-12-21 on the server (./desk.sh hourlyfav maker): KILLED. 30 minutes before: 3,746 fills in 1,225 hours, net -2.07% per $ (cluster t -2.57), hit 89.8% against 92.2% implied, halves -0.67% / -2.86%, every price bucket negative (-1.86% / -2.15% / -2.17%). 15 minutes before: 2,103 fills in 1,103 hours, net -3.86% (t -3.85), hit 88.1% against 92.1%, halves -2.91% / -4.38%, every bucket negative. The same favourites bought at the ask win 93.7% of the time; the ones a resting bid gets filled on win 88 to 90%. The second sample, after 2026-10-13 (-1.7% / -3.4%), to say the fill is the bad news: a resting bid a cent under the ask is hit when the price is already falling through it."
+  verdict: killed
+  regime: "2026-10-18 to 2026-12-13; negative in both halves, at both times, in every price bucket"
   rerun: "python -m cryptobot.hourly_favourite_read maker --state state/hourly_fav"
   preregistered: true
-  trials_run: 0
+  trials_run: 1
