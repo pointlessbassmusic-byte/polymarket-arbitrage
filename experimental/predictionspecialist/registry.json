@@ -198,6 +198,26 @@
     "controls": "(1) Mandel's three conditions as above. (2) No orders are placed, so queue position is unknown: joining at the best is assumed to rest behind the displayed size, which the touch definition treats as filled when the level clears; the strict definition is the lower bound on fills. (3) 15 s snapshots miss fills that touch and revert inside the interval; the touch definition does not see them either, so both fill rates are lower bounds and the result is biased toward a pass; a pass is therefore only a candidate. (4) The fee: makers pay none; maker rebates need $10M of volume and are taken as zero. (5) Rule 4: a net above a few dollars a day on a $40 pool is arithmetic error until shown otherwise.",
     "data": "gateway.polymarket.us (keyless): /v1/markets/{slug}/book, /v1/events/slug/{slug}, /v1/asset-prices/history; program terms from /v1/incentives and polymarket.us/rewards"
    }
+  },
+  {
+   "id": "PS-009",
+   "slug": "previous-window-continuation-15m",
+   "brief_item": "new (user request 2026-12-21 to widen the search)",
+   "parent": "none",
+   "family": "window-to-window dependence (2 directions, pooled over 5 series)",
+   "registered_at": "2026-12-21",
+   "prior": 0.03,
+   "status": "registered",
+   "claim": "Usable-edge claim: three minutes into a Kalshi 15-minute crypto window, buying the side that won the previous window (continuation) or the side that lost it (reversal) at the ask earns a positive settled return after the taker fee. Expected (prior 0.97): neither does; the book prices whatever dependence exists and the spread plus fee is the loss.",
+   "trial": {
+    "statistic": "per market with a settled previous window in the same series: entry at the 1-minute candle ending 12 minutes before the close (3 minutes into the window), YES at yes_ask or NO at 1 - yes_bid, price within 0.05-0.95, held to settlement; return per contract net of the 100-lot taker fee; mean, standard error clustered by close time; one-contract fee ceiling beside it.",
+    "null": "mean <= 0 or clustered t < 3.0 for both directions (the 3.0 bar covers the two directions)",
+    "procedure": "Data already in hand: the first 190 seeded blocks of the PS-004 candle pull (BTC, ETH, SOL, XRP, DOGE 15-minute markets, 2026-10-28 to 2026-12-15) and the market listings with results. Those candles were read for PS-004 only at 10, 5, 3, 2, 1 minutes before the close and only for favourites priced 0.95-0.99; nothing conditional on the previous window has been looked at. The PS-005 hold-out blocks are not read. Scored once with ps009_score.py as committed.",
+    "min_n": "5,000 entries over 1,000 close times per direction",
+    "pass": "one direction: mean > 0 with clustered t >= 3.0, positive in both halves (split 2026-11-21T12:00Z) and in at least 4 of 5 series. Per-series rows are descriptive.",
+    "controls": "Entry 3 minutes in means the quote already contains 3 minutes of the new window; the previous outcome is public at that time (settlement is posted within minutes; if it is not, the rule is unusable and that is stated). Windows in the same close time are one cluster. Quotes carry no size.",
+    "data": "Kalshi public /markets and /markets/candlesticks (already pulled)"
+   }
   }
  ]
 }
