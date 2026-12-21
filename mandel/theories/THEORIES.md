@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `f759040d27bd366e`). 891 theories. supported 66, not_supported 349, inconclusive 59, untested 96, blocked 298, parked 23.
+Rendered from `registry.json` (hash `375fe049b5a1f1ff`). 892 theories. supported 66, not_supported 349, inconclusive 59, untested 96, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -8654,7 +8654,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: price_ranges confirmed per market; bandwidth fixed now; realized-spread row reported, not judged
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (298)
+## Blocked (299)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -12808,6 +12808,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: registered 2026-12-21, the day T-955 passed, before any paper order for GLD nights exists; one share fixed; never borrows; loss response only reduces; T-935 found the gain is not in the fund's NAV night, so the forward day leg is the control that separates a night effect from holding gold; SLV is left out because its quoted spread is several times GLD's
 - blocked on: GLD nights added to the paper runner on the box (a code change and a new pin the user installs)
 - note: pre-registered 2026-12-21 before any GLD night order exists: T-955 passed at quotes (+5.4 bp a night for GLD, NW t 3.3, about 1 bp of quoted spread a round trip). The backlog rule is that a supported result gets a forward arm; this fixes its reads first.
+
+### T-958 · fomc-pairs-paper-arm
+
+**Claim.** On scheduled FOMC decision days, four equal-dollar long-short ETF pairs (EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU; long the first, short the second) held from the prior session's closing auction to the decision day's closing auction earn a positive mean pair return at the paper fills, and the ten auction orders fill within 1.5 bp per side of the official closing prints. XLY-XLP is traded and reported the same way as a separate column.
+
+- kind: forward · origin: T-858, Guide programs 1 and 2
+- statistic: (a) execution, at 8 decision days: mean |fill - official closing print| in bp per leg-side with its 95% upper bound, and the share of auction orders filled, pooled over all legs; (b) return, basket: the per-meeting mean over the four pairs of (long leg return - short leg return) at the fills, in bp, one-sample t over meetings; (c) return, XLY-XLP: the same for the one pair
+- null: (a) mean gap > 1.5 bp, upper bound > 2.5 bp or fill share < 95%; (b) mean <= 0 or t < 2 at 24 decision days; (c) mean <= 0 or t < 2 at 16 decision days
+- procedure: Events: scheduled FOMC decision days only, from the Federal Reserve's published calendar, starting with 2027-01-27; unscheduled meetings excluded. On the session before the decision day, in the closing auction: buy the long leg and sell short the short leg of each pair, equal dollars per leg (300 dollars, whole shares, rounded down, at least one share). On the decision day, in the closing auction: close every leg. No beta hedge, no stop, no skip rule. A leg that cannot be borrowed or does not fill voids that pair for that meeting (the other leg is closed at the next auction and the meeting is reported as incomplete for that pair, never backfilled). Read (a) once at 8 decision days, (b) once at 24, (c) once at 16; interim t_fw goes to link weights only.
+- data: the paper journal and print.official rows; dividend-adjusted closes for a check of the fills against the backtest definition · min n: 24
+- pass: (a), (b) and (c) are read apart. (a) says the auctions deliver the close at this size; it says nothing about return. (b) or (c) passing supports a paper sleeve; live needs the pre-live-gate checklist and the user
+- controls: registered 2026-12-21 before any order exists and before the first tradeable meeting; pair list, direction, legs, event set and return definition are Guide's as tested (programs 1 and 2), not re-chosen here; the backtest charged no cost, so ten legs at two auctions is the cost this arm measures; shorts need a margin paper account and a locate, checked per leg per meeting; XLY-XLP kept out of the basket statistic as in Guide's forward record; eight meetings a year, so (b) reads in about three years: this is a slow test and is reported as one
+- blocked on: the pairs order path in the paper runner (auction shorts and the per-meeting schedule), then a new pin on the paper box
+- note: pre-registered 2026-12-21 before any pairs order exists: Guide proposed it on 2026-12-21 so that real auction fills exist long before the 16- and 24-meeting reads; Mandel accepted in principle the same day (ledger decision row).
 
 ## Parked (23)
 

@@ -203,6 +203,26 @@
   "weight": null
  },
  {
+  "id": "T-958",
+  "owner": "Mandel",
+  "mode": "paper",
+  "strategy": "FOMC pairs: 5 long-short ETF pairs, close before to close of each decision day",
+  "venue": "Alpaca paper (own account)",
+  "n_now": 0,
+  "n_target": 24,
+  "progress": 0.0,
+  "pnl_usd": null,
+  "state": "running",
+  "status": "registered: order logic built and tested; waits on its own paper account and an installer (first meeting 2027-01-27)",
+  "next_step": "Mandel: installer and journal import; user: a second Alpaca paper account for it",
+  "decision": "fills <= 1.5 bp at 8 meetings; basket mean > 0 with t >= 2 at 24; XLY-XLP at 16",
+  "as_of": "2026-12-21",
+  "grade": "D",
+  "why": "waits on a person before it can count",
+  "links": [],
+  "weight": null
+ },
+ {
   "id": "H-2s10s-xlf",
   "owner": "Hurst",
   "mode": "paper",

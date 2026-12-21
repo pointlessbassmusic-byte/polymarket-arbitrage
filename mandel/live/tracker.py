@@ -63,6 +63,9 @@ MANDEL_TESTS = {
     "T-957": {"strategy": "GLD overnight: 1 share, every close to the next open", "venue": "Alpaca paper", "mode": "paper",
               "unit": "nights with a fill", "n_target": 60,
               "decision": "fill gap <= 1.5 bp/side at 60 nights; mean night > 0 and above GLD's day at 500"},
+    "T-958": {"strategy": "FOMC pairs: 5 long-short ETF pairs, close before to close of each decision day", "venue": "Alpaca paper (own account)",
+              "mode": "paper", "unit": "decision days", "n_target": 24,
+              "decision": "fills <= 1.5 bp at 8 meetings; basket mean > 0 with t >= 2 at 24; XLY-XLP at 16"},
     "T-744": {"strategy": "Calendar sleeve LIVE execution test (1 share QQQM / SPYM, auction orders)", "venue": "Alpaca live",
               "mode": "live", "unit": "sessions with a fill", "n_target": 60,
               "decision": "fill gap <= 1.5 bp/side, upper95 <= 2.5 bp, >= 95% of auction orders filled at 60 sessions; P&L reported only"},
@@ -72,7 +75,7 @@ MANDEL_TESTS = {
 }
 REGISTERED = {"T-541": "2026-10-15", "T-542": "2026-10-14", "T-543": "2026-10-15", "T-559": "2026-10-20", "T-560": "2026-10-20",
               "T-565": "2026-10-20", "T-566": "2026-10-20", "T-567": "2026-10-20", "T-568": "2026-10-20", "T-573": "2026-10-20", "T-576": "2026-10-20",
-              "T-744": "2026-11-03", "T-931": "2026-12-21", "T-957": "2026-12-21"}
+              "T-744": "2026-11-03", "T-931": "2026-12-21", "T-957": "2026-12-21", "T-958": "2026-12-21"}
 QE_SHADOW_FROM = "2026-12-30"     # the session before the first forward quarter end (2026-12-31)
 LIVE_JOURNAL = MANDEL_ROOT / "state" / "linode" / "live_journal" / "journal.jsonl"      # branch live/journal (import_linode)
 
@@ -677,6 +680,13 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                                   if blocked and cal["old_code"] else "run deploy/paper/install.sh on the Linode"
                                   if not (cal["n_now"] or journal) else "reconcile fills daily"),
                        started=None if not cal["n_now"] else REGISTERED[tid], source="paper journal")
+        elif tid == "T-958":
+            pj = _jsonl(MANDEL_ROOT / "state" / "linode" / "pairs_journal" / "journal.jsonl")
+            done = {str(r.get("day")) for r in pj if r.get("kind") == "pairs.decision" and r.get("action") == "exit" and not r.get("dry_run")}
+            row.update(n_now=len(done), status=f"running: {len(done)} decision day(s) closed" if pj else
+                       "registered: order logic built and tested; waits on its own paper account and an installer (first meeting 2027-01-27)",
+                       next_step="none: runs on its timers" if pj else "Mandel: installer and journal import; user: a second Alpaca paper account for it",
+                       started=REGISTERED[tid] if pj else None, source="pairs journal")
         elif tid == "T-957":
             on = bool(gld["fills"])
             row.update(n_now=len({fill_day(f) for f in _sleeve_fills(gld_journal) if f.get("side") == "sell"}) if on else 0,

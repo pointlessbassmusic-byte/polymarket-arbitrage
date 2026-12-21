@@ -2,7 +2,7 @@
  "day": "2026-12-21",
  "grades": {
   "F": 1,
-  "D": 7,
+  "D": 8,
   "C": 12,
   "B": 8,
   "A": 6,
@@ -473,6 +473,12 @@
   },
   {
    "id": "T-957",
+   "owner": "Mandel",
+   "grade": "D",
+   "why": "waits on a person before it can count"
+  },
+  {
+   "id": "T-958",
    "owner": "Mandel",
    "grade": "D",
    "why": "waits on a person before it can count"

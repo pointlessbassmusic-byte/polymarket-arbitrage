@@ -306,6 +306,14 @@
    "state": "running"
   },
   {
+   "id": "T-958",
+   "kind": "strategy",
+   "owner": "Mandel",
+   "label": "FOMC pairs: 5 long-short ETF pairs, close before to close of each decision day",
+   "mode": "paper",
+   "state": "running"
+  },
+  {
    "id": "T-744",
    "kind": "strategy",
    "owner": "Mandel",
