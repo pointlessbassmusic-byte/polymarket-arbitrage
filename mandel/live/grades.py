@@ -20,7 +20,6 @@ import json
 import re
 from datetime import date
 from pathlib import Path
-from typing import Optional
 
 MANDEL_ROOT = Path(__file__).resolve().parents[1]
 TRACKER = MANDEL_ROOT / "state" / "tracker"
@@ -144,7 +143,7 @@ def feedback(graded: list, conv: dict) -> dict:
             "backlog_options": len([b for b in conv["backlog"] if b["kind"] == "options-strategy"])}
 
 
-def forward_stat(journal: list[dict]) -> Optional[dict]:
+def forward_stat(journal: list[dict]) -> dict | None:
     """Interim forward effect of a share sleeve, for link weights only (never a verdict; the registered reads stand).
 
     One observation per exit day: the mean return of that day's closed round trips the rules asked for (outage trips
@@ -170,7 +169,7 @@ FORWARD_JOURNALS = {"T-559": MANDEL_ROOT / "state" / "linode" / "paper_journal" 
                     "T-744": MANDEL_ROOT / "state" / "linode" / "live_journal" / "journal.jsonl"}
 
 
-def build(today: date, tracker_dir: Path = TRACKER, journals: Optional[dict] = None) -> dict:
+def build(today: date, tracker_dir: Path = TRACKER, journals: dict | None = None) -> dict:
     from mandel.live import conversions as cv
     rows = json.loads((tracker_dir / "strategies.json").read_text())
     ap = tracker_dir / "alerts.json"

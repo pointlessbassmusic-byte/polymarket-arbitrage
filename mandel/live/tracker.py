@@ -70,6 +70,7 @@ MANDEL_TESTS = {
 REGISTERED = {"T-541": "2026-10-15", "T-542": "2026-10-14", "T-543": "2026-10-15", "T-559": "2026-10-20", "T-560": "2026-10-20",
               "T-565": "2026-10-20", "T-566": "2026-10-20", "T-567": "2026-10-20", "T-568": "2026-10-20", "T-573": "2026-10-20", "T-576": "2026-10-20",
               "T-744": "2026-11-03", "T-931": "2026-12-21"}
+QE_SHADOW_FROM = "2026-12-30"     # the session before the first forward quarter end (2026-12-31)
 LIVE_JOURNAL = MANDEL_ROOT / "state" / "linode" / "live_journal" / "journal.jsonl"      # branch live/journal (import_linode)
 
 
@@ -492,6 +493,13 @@ def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
     for tid, flag in (("T-567", "pre_holiday_next"), ("T-576", "month_end_next")):
         out[tid] = {"days": len({r.get("day") for r in dec}), "n_now": sum(1 for r in dec if r.get(flag)),
                     "last": dec[-1].get("day") if dec else None}
+    # Shadow column for T-859 (decision recorded 2026-12-21, from 2026-12-31 on): T-576's signal days again with the
+    # quarter-end month ends (Mar, Jun, Sep, Dec) removed. It only removes holds; T-576's own count and read are
+    # untouched. Days before 2026-12-31 are not counted: the column is forward only.
+    qe = [str(r.get("day")) for r in dec if r.get("month_end_next") and str(r.get("day")) >= QE_SHADOW_FROM]
+    out["T-576"]["shadow_from"] = QE_SHADOW_FROM
+    out["T-576"]["shadow_signal_days"] = len(qe)
+    out["T-576"]["shadow_kept_ex_quarter_end"] = sum(1 for d in qe if int(d[5:7]) not in (3, 6, 9, 12))
     fills = [r for r in wide if r.get("kind") == "order.fill" and "-open-" in str(r.get("client_order_id", ""))]
     normal, outage = spread_closes(wide, "-close-")
     # Distinct order ids: the early reconcile journaled some fills up to three times (5 filled and 18 expired rows for
@@ -687,7 +695,9 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                        started=p["first"], source="capture box shadow.jsonl")
         elif tid in ("T-567", "T-576"):
             p = box[tid]
-            row.update(n_now=p["n_now"], status=(f"running: {p['days']} session(s) decided, {p['n_now']} signal day(s) so far"
+            shadow = (f"; quarter-end shadow (T-859) from {p['shadow_from']}: {p['shadow_kept_ex_quarter_end']} of "
+                      f"{p['shadow_signal_days']} hold(s) kept" if tid == "T-576" and p.get("shadow_signal_days") else "")
+            row.update(n_now=p["n_now"], status=(f"running: {p['days']} session(s) decided, {p['n_now']} signal day(s) so far" + shadow
                                                  if p["days"] else "installed: first record after tonight's run"),
                        next_step="none: runs on its timers", started=REGISTERED.get(tid) if p["days"] else None,
                        source="capture box wide-journal.jsonl")

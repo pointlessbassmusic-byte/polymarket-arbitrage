@@ -36,3 +36,16 @@ def test_feedback_links_arms_to_results_and_lists_attention():
 def test_forward_stat_is_none_without_two_days():
     from mandel.live.grades import forward_stat
     assert forward_stat([]) is None
+
+
+def test_quarter_end_shadow_counts_forward_days_only(tmp_path):
+    import json
+
+    from mandel.live import tracker as T
+    rows = [{"kind": "close.decision", "day": "2026-11-27", "month_end_next": True},      # before the column starts
+            {"kind": "close.decision", "day": "2026-12-30", "month_end_next": True},      # December: removed
+            {"kind": "close.decision", "day": "2027-01-28", "month_end_next": True},      # January: kept
+            {"kind": "close.decision", "day": "2027-01-29", "month_end_next": False}]
+    (tmp_path / "wide-journal.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    p = T.linode_progress(tmp_path)["T-576"]
+    assert p["n_now"] == 3 and p["shadow_signal_days"] == 2 and p["shadow_kept_ex_quarter_end"] == 1
