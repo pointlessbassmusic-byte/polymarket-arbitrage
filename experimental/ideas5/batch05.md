@@ -21,3 +21,17 @@ Reported: the level-fill gross figure rebuilt from minute bars (to compare with 
 fill against the level in bp, longs and shorts apart, years one by one.
 A fund that passes goes to a forward record under this exact rule with the conservative fill. A fund that fails stays
 parked. Accounting as in batch 3.
+
+## After scoring (2026-12-21)
+Both fail, in the wrong direction. The breakout family stays parked and 4.1's pass is not recommended (note row
+4.1-note in results.json; the original row is unchanged).
+- 5.1 SLV: conservative fill net -4.31 bp a trade (t -2.12); worst-case fill -8.41 bp; 2016-2020 -4.40 bp.
+- 5.2 GLD: conservative fill net -2.58 bp (t -2.48); worst-case -4.80 bp; 2016-2020 -1.43 bp.
+Two things made the half-hour result look better than it is:
+1. Slippage. A stop triggered in a minute fills, on average, 4.7 bp beyond the level on SLV and 2.4 bp on GLD at the
+   minute's close (8.8 and 4.6 bp at the minute's extreme). That alone exceeds the gross gain.
+2. Dropped whipsaw days. Batches 3-4 skipped days where one half-hour bar broke both sides (about 150 a fund). Those
+   are the days a breakout trader loses on. With minute bars they are traded, and the gross gain at the level falls
+   from +6.30 to +2.41 bp on SLV and from +4.09 to +1.79 bp on GLD (t 1.2 and 1.7).
+Lesson for the method: a rule that skips ambiguous bars removes its own losing days. Coarse bars cannot test a stop
+order; use bars fine enough to order the events, and fill at the next observable price, before calling a pass.

@@ -236,10 +236,49 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "5.1",
+   "idea": "SLV opening-range breakout at realistic fills from one-minute bars, net of 2 bp (A conservative fill, B worst-case fill, C conservative 2016-2020)",
+   "stat": "A -4.31 t -2.12 n 2653 | B -8.41 t -4.13 n 2653 | C -4.40 t -1.82 n 1217",
+   "p": 0.9831188996269189,
+   "p_B": 0.999981994819515,
+   "p_C": 0.9659419577071628,
+   "own_pass": false,
+   "reported": "level fill gross +2.41 bp, t +1.18, n 2653; mean slippage vs level: conservative 4.72 bp, worst case 8.81 bp; conservative net 2021-2026 -4.24 bp, t -1.35, n 1436; longs -3.49 bp, t -1.28, n 1311; shorts -5.11 bp, t -1.70, n 1342; days 2653 (both sides in one minute 1, no break 67); by year net (bp): 2016 -0.7; 2017 -12.9; 2018 -5.2; 2019 -3.4; 2020 +0.1; 2021 -10.8; 2022 +2.5; 2023 -0.3; 2024 -8.9; 2025 -3.7; 2026 -4.3",
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.2",
+   "idea": "GLD opening-range breakout at realistic fills from one-minute bars, net of 2 bp (A conservative fill, B worst-case fill, C conservative 2016-2020)",
+   "stat": "A -2.58 t -2.48 n 2678 | B -4.80 t -4.62 n 2678 | C -1.43 t -1.04 n 1233",
+   "p": 0.9934268050814353,
+   "p_B": 0.9999981046892301,
+   "p_C": 0.8501825541464771,
+   "own_pass": false,
+   "reported": "level fill gross +1.79 bp, t +1.71, n 2678; mean slippage vs level: conservative 2.36 bp, worst case 4.59 bp; conservative net 2021-2026 -3.55 bp, t -2.33, n 1445; longs -1.67 bp, t -1.12, n 1341; shorts -3.49 bp, t -2.40, n 1337; days 2678 (both sides in one minute 3, no break 40); by year net (bp): 2016 +1.7; 2017 -3.0; 2018 -3.8; 2019 -2.5; 2020 +0.3; 2021 -4.5; 2022 -1.0; 2023 -1.4; 2024 -3.9; 2025 -3.8; 2026 -7.0",
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "4.1-note",
+   "idea": "note on 4.1 (SLV opening-range breakout): not recommended",
+   "stat": "batch 5 refilled the rule from one-minute bars: SLV net -4.31 bp (t -2.12) at a conservative fill, GLD -2.58 bp (t -2.48). The half-hour test dropped days that broke both sides in one bar (whipsaw days, which lose) and assumed a fill at the level; mean slippage is 4.7 bp on SLV and 2.4 bp on GLD.",
+   "p": null,
+   "own_pass": false,
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 17,
+ "n_tests": 19,
  "bh_cutoff_rank": 4,
- "joint_n": 175,
+ "joint_n": 177,
  "joint_cutoff_rank": 35
 }
