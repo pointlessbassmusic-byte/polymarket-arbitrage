@@ -30,7 +30,7 @@
   "group": "Paper",
   "progress": 0.4,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-560",
@@ -55,7 +55,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-542",
@@ -80,7 +80,7 @@
   "group": "Forward record",
   "progress": 0.1,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-541",
@@ -105,7 +105,7 @@
   "group": "Forward record",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-543",
@@ -130,7 +130,7 @@
   "group": "Forward record",
   "progress": 0.1333,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-565",
@@ -155,7 +155,7 @@
   "group": "Forward record",
   "progress": 0.75,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-566",
@@ -180,7 +180,7 @@
   "group": "Forward record",
   "progress": 0.135,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-573",
@@ -205,7 +205,7 @@
   "group": "Forward record",
   "progress": 0.135,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-576",
@@ -230,7 +230,7 @@
   "group": "Paper",
   "progress": 0.0417,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-567",
@@ -255,7 +255,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-568",
@@ -280,7 +280,34 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
+ },
+ {
+  "id": "T-957",
+  "owner": "Mandel",
+  "strategy": "GLD overnight: 1 share, every close to the next open",
+  "venue": "Alpaca paper",
+  "mode": "paper",
+  "registry_status": "blocked",
+  "unit": "nights with a fill",
+  "n_target": 60,
+  "decision": "fill gap <= 1.5 bp/side at 60 nights; mean night > 0 and above GLD's day at 500",
+  "started": null,
+  "read_date": null,
+  "pnl_usd": null,
+  "fills": 0,
+  "verified": "Mandel records",
+  "source": "paper journal",
+  "n_now": 0,
+  "fill_gap_bp_mean": null,
+  "fill_gap_bp_upper95": null,
+  "status": "registered: waits on the paper box's new pin and the env line MANDEL_PAPER_GLD_NIGHT=1",
+  "next_step": "user: re-run deploy/paper/install.sh with the new PIN, then add the env line",
+  "state": "running",
+  "group": "Paper",
+  "progress": 0.0,
+  "days_to_read": null,
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-744",
@@ -323,7 +350,39 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
+ },
+ {
+  "id": "T-931",
+  "owner": "Mandel",
+  "strategy": "LIVE extension: 1 share IEF at month-end, 1 share IWM pre-holiday (opt-in)",
+  "venue": "Alpaca live",
+  "mode": "live",
+  "registry_status": "blocked",
+  "unit": "auction fills",
+  "n_target": 20,
+  "decision": "fill gap <= 1.5 bp/side, upper95 <= 2.5 bp, >= 95% filled at 20 fills; P&L reported only",
+  "started": null,
+  "read_date": null,
+  "pnl_usd": null,
+  "fills": 0,
+  "verified": "Mandel records",
+  "source": "live journal (branch live/journal), IEF and IWM rows",
+  "n_now": 0,
+  "capital_usd": null,
+  "fill_gap_bp_mean": null,
+  "fill_gap_bp_upper95": null,
+  "fill_gap_n": 0,
+  "auction_fill_share": null,
+  "unfilled": 0,
+  "realised_pnl_usd": null,
+  "status": "off: the user enables it with MANDEL_LIVE_WIDE=1 in /etc/mandel-live.env",
+  "next_step": "the user's choice, after T-744 is running",
+  "state": "running",
+  "group": "Live money",
+  "progress": 0.0,
+  "days_to_read": null,
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-bounce-short",
@@ -349,7 +408,7 @@
   "group": "Live money",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-orb-qqq",
@@ -375,7 +434,7 @@
   "group": "Paper",
   "progress": 0.0833,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-2s10s-xlf",
@@ -401,7 +460,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-btc-us500-lead",
@@ -426,8 +485,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 1.0,
-  "days_to_read": -44,
-  "as_of": "2026-12-19"
+  "days_to_read": -46,
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-book-imbalance",
@@ -452,8 +511,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": -37,
-  "as_of": "2026-12-19"
+  "days_to_read": -39,
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-btc-favourite",
@@ -478,8 +537,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.8833,
-  "days_to_read": 54,
-  "as_of": "2026-12-19"
+  "days_to_read": 52,
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-hype-fade",
@@ -504,8 +563,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": 24,
-  "as_of": "2026-12-19"
+  "days_to_read": 22,
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-ibit-carry",
@@ -530,8 +589,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.4667,
-  "days_to_read": 55,
-  "as_of": "2026-12-19"
+  "days_to_read": 53,
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-ibit-ladder",
@@ -556,8 +615,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": 286,
-  "as_of": "2026-12-19"
+  "days_to_read": 284,
+  "as_of": "2026-12-21"
  },
  {
   "id": "K-maker-kalshi",
@@ -583,7 +642,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "K-tennis-longshot-no",
@@ -609,7 +668,7 @@
   "group": "Forward record",
   "progress": 0.6533,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "B-maker-pmus",
@@ -635,7 +694,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "B-paper-book",
@@ -661,7 +720,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "S-fed-g10",
@@ -687,7 +746,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-btc-tom",
@@ -713,7 +772,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-us500-overnight",
@@ -739,7 +798,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-gold-perp-carry",
@@ -765,7 +824,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "B-longshot-calibration",
@@ -791,7 +850,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "K-thin-queue-maker",
@@ -817,7 +876,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "S-kalshi-crypto-short",
@@ -843,7 +902,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "S-macro-buckets",
@@ -869,7 +928,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "K-queue-markov-fill",
@@ -895,7 +954,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "H-meme-judge",
@@ -921,7 +980,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "B-book-lines",
@@ -947,7 +1006,7 @@
   "group": "Forward record",
   "progress": 0.15,
   "days_to_read": null,
-  "as_of": "2026-12-19"
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-858",
@@ -972,8 +1031,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1108,
-  "as_of": "2026-12-19"
+  "days_to_read": 1106,
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-859",
@@ -998,8 +1057,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1108,
-  "as_of": "2026-12-19"
+  "days_to_read": 1106,
+  "as_of": "2026-12-21"
  },
  {
   "id": "T-860",
@@ -1024,7 +1083,7 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1108,
-  "as_of": "2026-12-19"
+  "days_to_read": 1106,
+  "as_of": "2026-12-21"
  }
 ]

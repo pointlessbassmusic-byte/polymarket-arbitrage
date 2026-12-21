@@ -458,3 +458,13 @@ Remote stop: `python3 -m mandel.live.control halt paper|live --reason "..."` wri
 create KILL files. Mandel uses it when the user says so in chat, or when the watchdog finds the account does not match
 the records. Clearing the flag resumes nothing: the user removes the KILL file on the box. Going live, sizes and loss
 halts are never set from here.
+
+### GLD overnight paper arm (T-957)
+
+Off by default. The paper runner buys one share of GLD at every close and sells it at the next open only when
+`/etc/mandel-paper.env` holds `MANDEL_PAPER_GLD_NIGHT=1`. It never runs on the live account. It buys only when the
+account holds no GLD share, never sells GLD at the close, and at the open sells only a share its own closing order
+bought: GLD shares from an assigned put spread of the wide sleeve are left for a person. The tracker scores GLD rows
+apart from T-559 (`tracker.split_syms`). To start it: re-run `deploy/paper/install.sh` with the new PIN after a
+session's reconcile, then add the env line. To stop it: remove the line; a share already held is sold at the next
+open only while the line is present, so remove it after an open, or sell the share by hand.

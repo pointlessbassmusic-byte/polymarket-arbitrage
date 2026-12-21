@@ -20,11 +20,23 @@
   "action": "run the pre-registered read; size only through checkpoint_size on its result"
  },
  {
+  "id": "stream:stream:fred-DTB3",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:fred-DTB3",
+  "message": "fred-DTB3: no data since 2026-12-17 (4 days); it also holds back 28 blocked theories (T-111, T-112, T-117, T-553, T-565, T-591...)",
+  "affected": "H-gold-perp-carry",
+  "n_affected": 1,
+  "action": "restart the capture",
+  "latest": "2026-12-17",
+  "theories_held": 28
+ },
+ {
   "id": "stream:stream:finra-short-interest",
   "severity": "warning",
   "kind": "stream",
   "node": "stream:finra-short-interest",
-  "message": "finra-short-interest: no data since 2026-09-30 (80 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
+  "message": "finra-short-interest: no data since 2026-09-30 (82 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -46,7 +58,7 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:coinbase-products",
-  "message": "coinbase-products: no data since 2026-10-16 (64 days); it also holds back 1 blocked theory (T-609)",
+  "message": "coinbase-products: no data since 2026-10-16 (66 days); it also holds back 1 blocked theory (T-609)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",

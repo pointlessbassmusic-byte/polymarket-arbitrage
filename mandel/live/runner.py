@@ -141,10 +141,25 @@ def live_wide() -> bool:
     return os.environ.get("MANDEL_LIVE_WIDE") == "1"
 
 
+# T-957 (2026-12-21): one share of GLD from every close to the next open, PAPER ONLY, opt-in by the env line
+# MANDEL_PAPER_GLD_NIGHT=1 (default off, so an install that does not ask for it is unchanged). The live account never
+# trades it: `sleeve_syms(True)` cannot return it. The wide sleeve holds GLD put spreads in the same paper account; an
+# assignment there can put 100 GLD shares in the account, so this rule buys only when no GLD share is held, never
+# sells at the close, and sells at most GLD_NIGHT_SHARES at the open. Shares it did not buy are left for a person.
+GLD_NIGHT_SYM, GLD_NIGHT_SHARES = "GLD", 1
+
+
+def paper_gld_night() -> bool:
+    return os.environ.get("MANDEL_PAPER_GLD_NIGHT") == "1"
+
+
 def sleeve_syms(live: bool) -> tuple:
     """The symbols the sleeve owns in this account: the T-744 pair, plus IEF and IWM on the live account when the user
-    has opted in. The paper account's IEF and IWM belong to the wide sleeve (mandel/live/wide.py), never to this one."""
-    return SLEEVE_SYMS + WIDE_SYMS if live and live_wide() else SLEEVE_SYMS
+    has opted in, or GLD on the paper account when T-957 is switched on. The paper account's IEF and IWM belong to the
+    wide sleeve (mandel/live/wide.py), never to this one."""
+    if live:
+        return SLEEVE_SYMS + WIDE_SYMS if live_wide() else SLEEVE_SYMS
+    return SLEEVE_SYMS + (GLD_NIGHT_SYM,) if paper_gld_night() else SLEEVE_SYMS
 
 
 def wide_targets(today: date, cal: dict) -> tuple:
@@ -414,10 +429,15 @@ def phase_close(api, dry: bool) -> None:
     capital = calendar_capital(equity, cash, own_value)
     dec = S.close_decision(today, sessions, capital, bar, _mtd(bars.get("SPY", []), today), _mtd(bars.get("TLT", []), today))
     targets, reasons = dict(dec.targets), dec.reasons
-    if syms != SLEEVE_SYMS:                                # live, opted in: T-931
+    wide_on = bool(api.live) and live_wide()
+    gld_on = not api.live and paper_gld_night()
+    if wide_on:                                            # live, opted in: T-931
         wt, wr = wide_targets(today, cal)
         targets.update(wt)
         reasons = {**reasons, **wr}
+    if gld_on:                                             # paper, opted in: T-957 (a share count, not dollars)
+        targets[GLD_NIGHT_SYM] = float(GLD_NIGHT_SHARES)
+        reasons = {**reasons, GLD_NIGHT_SYM: "T-957: one share every night, sold at the next open"}
     orders = []
     skipped = {}
     spend = 0.0
@@ -431,6 +451,10 @@ def phase_close(api, dry: bool) -> None:
             elif want > held.get(sym, 0) and cash - spend < want * px * 1.01:
                 skipped[sym] = f"cash does not cover {want} x {px:.2f}: no buy (never borrow)"   # no cash figure: the live journal is public
                 want = held.get(sym, 0)
+        elif sym == GLD_NIGHT_SYM:                         # T-957: buy only from flat; never sell GLD at the close
+            if held.get(sym, 0):
+                skipped[sym] = "GLD already held (an unsold share, or shares this rule did not buy): no order"
+            want = held.get(sym, 0) or GLD_NIGHT_SHARES
         else:
             want = S.shares_for(usd, px)
         delta = want - held.get(sym, 0)
@@ -447,7 +471,7 @@ def phase_close(api, dry: bool) -> None:
                                 "shares_per_symbol": LIVE_SHARES if api.live else None, "skipped": skipped or None,
                                 "halted": lv["halted"] if api.live else None,
                                 "targets": targets, "reasons": reasons, "held": held, "orders": orders,
-                                "wide": syms != SLEEVE_SYMS,
+                                "wide": wide_on, "gld_night": gld_on,
                                 "close_time": cal[today]}, dry)
     for o in orders:
         _send(api, o, dry)
@@ -477,10 +501,30 @@ def phase_open(api, dry: bool) -> None:
     held = lv["held"] if api.live else {p["symbol"]: int(float(p["qty"])) for p in api.positions()}
     q = held.get("QQQM", 0)                                # live: q <= LIVE_SHARES here, and a halt never stops this sale
     orders = [api_order("QQQM", -q, "opg", today, not api.live)] if q > 0 else []
+    if not api.live and paper_gld_night() and _gld_night_bought(today):      # T-957: sell what last night's close bought
+        g = min(held.get(GLD_NIGHT_SYM, 0), GLD_NIGHT_SHARES)
+        if g > 0:
+            orders.append(api_order(GLD_NIGHT_SYM, -g, "opg", today, True))
     _journal("open.decision", {"day": today, "held": held, "orders": orders, "live": bool(api.live),
                                "halted": lv["halted"] if api.live else None}, dry)
     for o in orders:
         _send(api, o, dry)
+
+
+def _gld_night_bought(today: date) -> bool:
+    """True when the journal holds a T-957 closing BUY of GLD on a day before ``today`` that is newer than the last
+    T-957 opening sale: the open phase sells only a share this rule bought, never GLD that came from elsewhere."""
+    last_buy = last_sell = ""
+    for r in _rows():
+        o = r.get("order") if r.get("kind") == "order.sent" else None
+        if not isinstance(o, dict) or o.get("symbol") != GLD_NIGHT_SYM:
+            continue
+        cid = str(o.get("client_order_id", ""))
+        if cid.startswith(f"m-cls-{GLD_NIGHT_SYM}-") and o.get("side") == "buy":
+            last_buy = max(last_buy, cid[len(f"m-cls-{GLD_NIGHT_SYM}-"):][:10])
+        elif cid.startswith(f"m-opg-{GLD_NIGHT_SYM}-") and o.get("side") == "sell":
+            last_sell = max(last_sell, cid[len(f"m-opg-{GLD_NIGHT_SYM}-"):][:10])
+    return bool(last_buy) and last_buy < str(today) and last_buy >= last_sell
 
 
 def api_order(sym: str, delta: int, when: str, day: date, paper: bool = False) -> dict:

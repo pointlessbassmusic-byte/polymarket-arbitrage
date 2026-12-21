@@ -2,14 +2,14 @@
  "day": "2026-12-21",
  "grades": {
   "F": 1,
-  "D": 6,
-  "C": 11,
+  "D": 7,
+  "C": 12,
   "B": 8,
   "A": 6,
   "-": 7
  },
  "supported": 66,
- "converted": 10,
+ "converted": 15,
  "reaching_live": 6,
  "lineage": [
   {
@@ -52,6 +52,12 @@
      "grade": "D",
      "progress": 0.0,
      "mode": "live"
+    },
+    {
+     "id": "T-931",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "live"
     }
    ],
    "weakest": "D"
@@ -69,6 +75,12 @@
     {
      "id": "T-744",
      "grade": "D",
+     "progress": 0.0,
+     "mode": "live"
+    },
+    {
+     "id": "T-931",
+     "grade": "C",
      "progress": 0.0,
      "mode": "live"
     }
@@ -90,6 +102,12 @@
      "grade": "D",
      "progress": 0.0,
      "mode": "live"
+    },
+    {
+     "id": "T-931",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "live"
     }
    ],
    "weakest": "D"
@@ -103,6 +121,12 @@
      "grade": "C",
      "progress": 0.0,
      "mode": "paper"
+    },
+    {
+     "id": "T-931",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "live"
     }
    ],
    "weakest": "C"
@@ -153,6 +177,12 @@
      "grade": "D",
      "progress": 0.0,
      "mode": "live"
+    },
+    {
+     "id": "T-931",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "live"
     }
    ],
    "weakest": "D"
@@ -192,9 +222,80 @@
      "grade": "A",
      "progress": 0.0417,
      "mode": "paper"
+    },
+    {
+     "id": "T-931",
+     "grade": "C",
+     "progress": 0.0,
+     "mode": "live"
     }
    ],
-   "weakest": "A"
+   "weakest": "C"
+  },
+  {
+   "theory": "T-891",
+   "slug": "gold-miners-cef-overnight-post-2018",
+   "arms": [
+    {
+     "id": "T-957",
+     "grade": "D",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "D"
+  },
+  {
+   "theory": "T-918",
+   "slug": "miners-overnight-vol-matched-placebo",
+   "arms": [
+    {
+     "id": "T-957",
+     "grade": "D",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "D"
+  },
+  {
+   "theory": "T-920",
+   "slug": "overnight-premium-quote-based-open-recheck",
+   "arms": [
+    {
+     "id": "T-957",
+     "grade": "D",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "D"
+  },
+  {
+   "theory": "T-934",
+   "slug": "miners-night-gold-silver-attribution-oos-beta",
+   "arms": [
+    {
+     "id": "T-957",
+     "grade": "D",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "D"
+  },
+  {
+   "theory": "T-955",
+   "slug": "gld-slv-overnight-quote-open",
+   "arms": [
+    {
+     "id": "T-957",
+     "grade": "D",
+     "progress": 0.0,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "D"
   }
  ],
  "attention": [
@@ -239,6 +340,12 @@
    "owner": "Mandel",
    "grade": "D",
    "why": "waits on a person before it can count"
+  },
+  {
+   "id": "T-957",
+   "owner": "Mandel",
+   "grade": "D",
+   "why": "waits on a person before it can count"
   }
  ],
  "backlog_underlying": [
@@ -250,10 +357,7 @@
   "T-552",
   "T-555",
   "T-556",
-  "T-570",
-  "T-891",
-  "T-918",
-  "T-934"
+  "T-570"
  ],
  "backlog_options": 31
 }

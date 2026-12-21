@@ -60,6 +60,9 @@ MANDEL_TESTS = {
               "unit": "holiday events", "n_target": 27, "decision": "fills <= 1.5 bp at 10 events; mean net > 0 at 27"},
     "T-568": {"strategy": "GLD / TLT / USO put spreads (9-24 day holds)", "venue": "Alpaca paper", "mode": "paper",
               "unit": "closed spreads", "n_target": 36, "decision": "mean P&L per spread > 0, no loss beyond max"},
+    "T-957": {"strategy": "GLD overnight: 1 share, every close to the next open", "venue": "Alpaca paper", "mode": "paper",
+              "unit": "nights with a fill", "n_target": 60,
+              "decision": "fill gap <= 1.5 bp/side at 60 nights; mean night > 0 and above GLD's day at 500"},
     "T-744": {"strategy": "Calendar sleeve LIVE execution test (1 share QQQM / SPYM, auction orders)", "venue": "Alpaca live",
               "mode": "live", "unit": "sessions with a fill", "n_target": 60,
               "decision": "fill gap <= 1.5 bp/side, upper95 <= 2.5 bp, >= 95% of auction orders filled at 60 sessions; P&L reported only"},
@@ -69,7 +72,7 @@ MANDEL_TESTS = {
 }
 REGISTERED = {"T-541": "2026-10-15", "T-542": "2026-10-14", "T-543": "2026-10-15", "T-559": "2026-10-20", "T-560": "2026-10-20",
               "T-565": "2026-10-20", "T-566": "2026-10-20", "T-567": "2026-10-20", "T-568": "2026-10-20", "T-573": "2026-10-20", "T-576": "2026-10-20",
-              "T-744": "2026-11-03", "T-931": "2026-12-21"}
+              "T-744": "2026-11-03", "T-931": "2026-12-21", "T-957": "2026-12-21"}
 QE_SHADOW_FROM = "2026-12-30"     # the session before the first forward quarter end (2026-12-31)
 LIVE_JOURNAL = MANDEL_ROOT / "state" / "linode" / "live_journal" / "journal.jsonl"      # branch live/journal (import_linode)
 
@@ -610,6 +613,22 @@ def split_wide(journal: list[dict]) -> tuple:
     return base, wide
 
 
+GLD_NIGHT_SYMS = ("GLD",)           # T-957: the opt-in paper GLD night (runner.GLD_NIGHT_SYM); scored apart from T-559
+
+
+def split_syms(journal: list[dict], syms: tuple) -> tuple:
+    """(rows without ``syms``, rows of ``syms``): order, fill and print rows go to the side their symbol belongs to,
+    every other row to both. T-559 was registered on QQQM and SPYM, so GLD fills must not move its counts."""
+    base, other = [], []
+    for r in journal:
+        sym = _row_symbol(r) if str(r.get("kind", "")).startswith(("order.", "print.")) else None
+        if sym is None:
+            base.append(r); other.append(r)
+        else:
+            (other if sym in syms else base).append(r)
+    return base, other
+
+
 def live_progress(journal: list[dict], today: Optional[date] = None) -> dict:
     """T-744 from the live journal: the calendar accounting plus the arming and halt records. ``unfilled`` (orders that
     ended canceled, expired or rejected after Alpaca accepted them, plus orders rejected at submission), the sessions
@@ -629,7 +648,8 @@ def live_progress(journal: list[dict], today: Optional[date] = None) -> dict:
 
 def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: Path = LIVE_JOURNAL) -> list[dict]:
     reg = _registry()
-    journal = _journal(journal_path)
+    journal, gld_journal = split_syms(_journal(journal_path), GLD_NIGHT_SYMS)
+    gld = calendar_progress(gld_journal, today)
     live_base, live_wide = split_wide(_journal(live_journal_path))
     live, wide = live_progress(live_base, today), live_progress(live_wide, today)
     bundles = _bundles()
@@ -657,6 +677,15 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                                   if blocked and cal["old_code"] else "run deploy/paper/install.sh on the Linode"
                                   if not (cal["n_now"] or journal) else "reconcile fills daily"),
                        started=None if not cal["n_now"] else REGISTERED[tid], source="paper journal")
+        elif tid == "T-957":
+            on = bool(gld["fills"])
+            row.update(n_now=len({fill_day(f) for f in _sleeve_fills(gld_journal) if f.get("side") == "sell"}) if on else 0,
+                       fills=gld["fills"], pnl_usd=gld["pnl_usd"] if on else None,
+                       fill_gap_bp_mean=gld["fill_gap_bp_mean"], fill_gap_bp_upper95=gld["fill_gap_bp_upper95"],
+                       status=("running" + trouble(gld, orders=False)) if on else
+                              "registered: waits on the paper box's new pin and the env line MANDEL_PAPER_GLD_NIGHT=1",
+                       next_step="reconcile fills daily" if on else "user: re-run deploy/paper/install.sh with the new PIN, then add the env line",
+                       started=REGISTERED[tid] if on else None, source="paper journal")
         elif tid == "T-560":
             row.update(n_now=spr["n_now"], status=(f"running: {spr['opened']} opening order(s), {spr['filled']} filled, "
                                                    f"{spr['expired']} expired at the mid" if spr["opened"] else
