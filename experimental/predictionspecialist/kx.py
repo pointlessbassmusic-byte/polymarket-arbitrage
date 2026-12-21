@@ -13,28 +13,36 @@ from pathlib import Path
 
 B = "https://api.elections.kalshi.com/trade-api/v2"
 DATA = Path(os.environ.get("PS_DATA_DIR", "ps_data"))
-PACE = float(os.environ.get("PS_PACE", "1.0"))
+PACE = float(os.environ.get("PS_PACE", "8.0"))
+PMIN, PMAX = 3.0, 60.0
+_clean = [0]
 _last = [0.0]
 stats = {"calls": 0, "429": 0}
 
 
-def g(path, params=None, pace=None, base=B):
-    """GET JSON. 429 -> sleep 45 s, 90 s, 180 s, then 300 s each try. 404 -> None."""
+def g(path, params=None, base=B):
+    """GET JSON at an adaptive pace (starts at 8 s a call; x1.5 after any 429, x0.85 after 25 clean calls).
+    429 -> also sleep 45 s, 90 s, 180 s, then 300 s each try. 404 -> None."""
     if params:
         path += "?" + urllib.parse.urlencode(params)
-    pace = PACE if pace is None else pace
+    global PACE
     for i in range(30):
-        w = pace - (time.time() - _last[0])
+        w = PACE - (time.time() - _last[0])
         if w > 0:
             time.sleep(w)
         _last[0] = time.time()
         stats["calls"] += 1
         try:
             req = urllib.request.Request(base + path, headers={"User-Agent": "research-reader/1.0", "Accept": "application/json"})
-            return json.load(urllib.request.urlopen(req, timeout=120))
+            out = json.load(urllib.request.urlopen(req, timeout=120))
+            _clean[0] += 1
+            if _clean[0] >= 25:  # a long clean run: speed up a little
+                PACE, _clean[0] = max(PMIN, PACE * 0.85), 0
+            return out
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 stats["429"] += 1
+                PACE, _clean[0] = min(PMAX, PACE * 1.5), 0  # slow down for good, then back off
                 time.sleep(min(300, 45 * 2 ** i))
                 continue
             if e.code == 404:
