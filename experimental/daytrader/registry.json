@@ -235,5 +235,18 @@
   "cost": "30 bp round trip per replaced name (50 bp sensitivity)",
   "survivorship": "today's 20 coins listed on Alpaca and Coinbase",
   "family": "program-7 (2 trials, Holm one-sided 0.05); cumulative daytrader N=44"
+ },
+ {
+  "id": "DT-10a",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-8.md",
+  "status": "registered",
+  "claim": "US stocks (non-ETF, prior close > $5, ADV14 >= 1M): buying at the close before an out-of-hours Item 2.02 earnings release and selling at the next open has a positive mean net return, above the same night's non-event stocks.",
+  "statistic": "OOS (2024-01-02 on) per-night mean close-to-open return of event stocks net of 10 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0, t>=2; in-sample net>0; OOS excess over same-night non-event gap, paired t>=2; OOS>0 on Nasdaq-listed and other-listed; >=1000 OOS events; DSR(N=45)>=0.95",
+  "cost": "10 bp round trip (20 bp sensitivity)",
+  "survivorship": "today's names only",
+  "caveat": "release date taken from the filing; a live rule needs a forward earnings calendar",
+  "family": "1 trial; cumulative daytrader N=45"
  }
 ]
