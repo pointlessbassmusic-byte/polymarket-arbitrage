@@ -40,3 +40,12 @@ months. Three-part bar as PROGRAM.md.
     hv_current; top three minus bottom three, 4.2's put. A: first-of-month, monthly mean > 0, t >= 2. B: mid-month,
     t >= 1. C: the -0.50 delta put, t >= 1.
 Family note: 4.1-4.3 extend program 3's 4.2/5.4 family (now seven put-premium tests); the BH family is the program's.
+
+## Amendment before any price was read (2026-12-21; the fetch is running, no quote has been looked at)
+The spot rule above (strike of the -0.50 delta put) would put up to 1-2% of strike-grid error into every settle price,
+which is large against a 5% out-of-the-money put. Tighter rule, same purpose: ratio = (strike of the -0.50 delta put)
+/ (archive close at entry), snapped to the nearest of 0.5, 1, 2, 3, 4 when within 6% of it (a fund-date that snaps to
+none is dropped and counted). Spot at entry = archive close x snapped ratio; settle = archive close at expiry x the
+same ratio. A split inside the trade is detected as a different snapped ratio on the first fetched date on or after
+the expiry (the last fetched date when there is none); such trades are dropped and counted.
+4.4's clustered t is the dummy coefficient of an OLS of the return on (rank >= 0.5), standard errors clustered by month.
