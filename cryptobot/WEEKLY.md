@@ -27,6 +27,7 @@ Forward reads due: none (next: btc-leads-us500-intraday about 2026-11-05).
 - Server, 18:47 UTC (operator's paste): desk up after the update, preflight NOT ready only for funding ($0.77 of $1,000); majors-breakout in paper, no closed trades; kalshi-btc-hourly-favourite-oos READ: inconclusive (+0.12% / +0.15% per $ at t 0.25 / 0.28; hit 93.7% against 92.7% implied; second half negative). Sim book: 1 closed, +$19.36. ORB paper pilot 17 of 60 traded sessions, +0.30 R. Meme judge: 1,709 BUYs with a 4h outcome at mean -30.7% (all clean pools -9.4%), 23 of 45 days; read not before 2027-01-13.
 - kalshi-btc-hourly-favourite-maker-oos (resting bid a cent under the ask, same server pull): KILLED, -2.07% / -3.86% per $ (t -2.6 / -3.9), hit 88-90% against 92% implied.
 - kalshi-favourite-all-categories: KILLED (-5.99% per $ at 2h over 953 events, t -4.3; -5.75% at 24h; favourites win about 5 points less than priced outside crypto). kalshi-bucket-arithmetic: KILLED (7 of 2,689 range events, none lasting two hour ends).
+- Operator decision: the bounce-short's real-money start is delayed (goal is frequent trading with live feedback, not a slow bet). perp-rule-tournament-2026-12 registered and built: 12 hourly variants on 8 Kalshi perps, paper only, weekly cut/replace/flag by written rules; first read 2027-02-15.
 
 ## 2026-12-14 (scheduled Monday check)
 

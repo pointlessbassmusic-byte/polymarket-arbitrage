@@ -39,6 +39,7 @@
 #   ./desk.sh strategy NAME STAGE   move a strategy to off | paper | micro | real (real stages are refused until their gate is met)
 #   ./desk.sh hourlyfav start|status|read|maker   the hourly BTC favourite test (kalshi-btc-hourly-favourite-oos): start the
 #                         background pull (7 to 10 hours, survives closing the terminal), check it, read the verdict; maker = the resting-order variant
+#   ./desk.sh tournament  the paper tournament's scoreboard: every rule variant's trades, profit after costs, cuts and flags
 #   ./desk.sh lateday     the late-day momentum backtest on SPY and QQQ (late-day-momentum-etf): pulls six years of bars, about 10 minutes
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
@@ -463,6 +464,7 @@ case "${1:-}" in
   orbcheck) dc run --rm desk python -m cryptobot.orb_bot --state /data --check ;;
   stocks) dc run --rm desk python -m cryptobot.daytrade_stocks_study --cache /data/stocks --fetch ;;
   hourlyfav) cmd_hourlyfav "${2:-status}" ;;
+  tournament) dc run --rm desk python -m cryptobot.tournament --state /data --report ;;
   lateday) dc run --rm desk python -m cryptobot.late_day_study --cache /data/late_day --fetch ;;
   strategies) dc run --rm desk python -m cryptobot.strategy_runner --state /data --report ;;
   strategy) cmd_strategy "${2:-}" "${3:-}" ;;
@@ -485,5 +487,5 @@ case "${1:-}" in
   polyus) cmd_polyus ;;
   polyhistory) dc run --rm desk python -m cryptobot.polymarket_us_history --out /data/polymarket_us_record.json ;;
   digest) dc run --rm desk python -m cryptobot.desk --digest --state-dir /data ;;
-  *) sed -n '2,42p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,43p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

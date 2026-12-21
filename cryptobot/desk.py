@@ -1076,6 +1076,12 @@ async def _main(args) -> int:
             tasks.append(runner.run_forever(alerter))
             logger.info("strategy runner on: %s", ", ".join(f"{n} ({runner.stage(n)})" for n in runner.specs))
     if args.state_dir:
+        from .tournament import build as build_tournament
+        tour = build_tournament(cfg, Path(args.state_dir))
+        if tour is not None:
+            tasks.append(tour.run_forever(alerter))
+            logger.info("paper tournament on (PAPER ONLY): %d variants", len(tour.book.roster()["active"]))
+    if args.state_dir:
         from .review import review_loop
         tasks.append(review_loop(Path(args.state_dir), alerter))
         logger.info("weekly review on: Mondays 13:10 UTC through the alerter, warning check daily")

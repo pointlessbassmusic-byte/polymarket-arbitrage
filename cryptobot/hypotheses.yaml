@@ -1161,3 +1161,17 @@
   rerun: "python -m cryptobot.hourly_favourite_read maker --state state/hourly_fav"
   preregistered: true
   trials_run: 1
+
+- id: perp-rule-tournament-2026-12
+  title: "Paper tournament: twelve hourly rule variants on eight Kalshi perps, scored on live quotes, cut and replaced weekly by written rules"
+  source: "Operator direction 2026-12-21 (trade often, improve from live results, not a one-time bet); kalshi-perps-hourly-rules (inconclusive on history) and the day's seven dead backtests as the prior: fast rules on these venues have died on cost. White 2000 and Harvey, Liu & Zhu 2016 for why a winner among many variants needs a higher bar"
+  claim: "At least one of a written family of hourly breakout, breakdown, fade and momentum rules on Kalshi's eight liquid perps (BTC, ETH, SOL, XRP, DOGE, kSHIB, gold, US500) nets > 0 after the quoted spread and 4 bp a side, on live quotes going forward, by enough to stand out from twenty tries."
+  test: "cryptobot.tournament, running inside the desk; paper only (the module has no order path). Variants, cut and flag rules, and the reserve queue were all written before the first paper trade (ACTIVE and RESERVE in the module: 12 active, 8 in reserve, 20 in all). Signals on Kalshi's own closed hourly bars; paper fills at the bar's closing quotes (buy the ask, sell the bid) with 4 bp a side; $100 a position; one position per coin and variant; held H hours or stopped at 2 sigma x sqrt(H). Weekly review by rule: CUT at 30+ closed trades with day-clustered t <= -2.0, or 100+ trades with mean <= 0; each cut slot goes to the next reserve variant in written order; FLAG at 100+ trades, mean > 0, day-clustered t >= 3.0. No parameter is changed in response to results. Known limits, stated before the first trade: a fill at the bar's closing quote assumes the order goes in at the hour; perp funding is not charged; trades on different coins the same day are one cluster, and the variants overlap, so the effective number of independent bets is far below the trade count."
+  success: "Written before the first trade: a FLAG (100+ trades, t >= 3.0, the bar for one winner among twenty tries) makes a variant a candidate for its own registered confirmation on the following 100 trades; only a variant that also passes that confirmation (mean > 0, t >= 2.0) may be proposed for the runner's micro stage. KILLED for the family if every one of the twenty variants is cut. Otherwise inconclusive while it runs; first read after 8 weeks (2027-02-15)."
+  data: "state/tournament/trades.jsonl, roster.json, log.jsonl (on the server)"
+  result: "PRE-REGISTERED 2026-12-21; paper trading starts with the next ./desk.sh update"
+  verdict: inconclusive
+  regime: "not yet run"
+  rerun: "python -m cryptobot.tournament --state state --report"
+  preregistered: true
+  trials_run: 0

@@ -49,6 +49,7 @@ FORWARD = (
     ("meme-judge-forward", "memecoin launch judge (paper, new solana/base pools)", None, "200 BUYs with a 4h outcome and 45 recorded days (about 2027-01-13 at the earliest)"),
     ("macro pilot (2s10s -> XLF)", "macro paper pilot", None, "20 closed trades"),
     ("late-day-momentum-etf", "late-day momentum on SPY and QQQ", None, "READ 2026-12-21: killed (-3 to -4 bp a trade on both, every year negative)"),
+    ("perp-rule-tournament-2026-12", "paper tournament: 12 hourly rule variants on 8 perps", dt.date(2027, 2, 15), "8 weeks of paper trades (./desk.sh tournament)"),
     ("kalshi-btc-hourly-favourite-oos", "hourly BTC favourite, out of sample", None, "READ 2026-12-21: inconclusive (+0.12% per $ at t 0.25; the fee takes the one-point edge)"),
 )
 
@@ -202,6 +203,12 @@ def render(state: Path, bench: dict, today: Optional[dt.date] = None) -> str:
         from .strategy_runner import report as runner_report
         o.append(runner_report(state))
     except Exception:                 # the review never fails on a research line
+        pass
+    try:
+        from .tournament import report as tournament_report
+        if (state / "tournament").exists():
+            o.append(tournament_report(state))
+    except Exception:
         pass
     return "\n".join(o)
 

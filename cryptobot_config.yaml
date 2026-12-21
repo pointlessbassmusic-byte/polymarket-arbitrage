@@ -262,6 +262,12 @@ strategies:
       micro_max_loss_usd: 60
       real_max_loss_usd: 250
 
+# Paper tournament (cryptobot.tournament; registry perp-rule-tournament-2026-12):
+# 12 hourly rule variants on 8 Kalshi perps, scored on live quotes, cut and
+# replaced weekly by written rules. No order path: paper only.
+tournament:
+  enabled: true
+
 # Brokers outside the crypto desk (python -m cryptobot.brokers). Nothing
 # here trades on its own: these are the accounts the equity and options
 # items in the investigation queue would use once a rule passes.
