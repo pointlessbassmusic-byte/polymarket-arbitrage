@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `a78d1fbff65b57b9`). 901 theories. supported 69, not_supported 356, inconclusive 59, untested 95, blocked 299, parked 23.
+Rendered from `registry.json` (hash `d8805ceef641c627`). 903 theories. supported 70, not_supported 356, inconclusive 59, untested 96, blocked 299, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (69)
+## Supported (70)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1100,6 +1100,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-1fb33055: error — harness raised ValueError
 - result X-b6a0d288: supported — fit 2026-06..12, scored once on unread 2026-01-02..05-31 (71112 coin-windows): 6 logistic on moves, levels and patterns 53.19% (t 11.2, n 71112); 7 boosted trees on moves, levels and patterns 51.57% (t 5.3, n 71112); 8 boosted trees, most confident fifth 53.09% (t 3.5, n 6861); 9 boosted trees, most confident twentieth 54.22% (t 1.8, n 941). Passing the 52% bar: 6 logistic on moves, levels and patterns, 8 boosted trees, most confident fifth
 - note: pre-registered 2026-12-21: the user asked to overlay moves and levels over eleven horizons on the ten-window patterns, to measure how the coins' windows move together, and to attach confidence to signals
+
+### T-969 · updown15-within-window-comebacks
+
+**Claim.** Inside a 15-minute window, the side that is trailing with a fair chance of 35% or less comes back to win more often than its fair chance says, in states that can be named in advance, so switching to the trailing side there beats holding.
+
+- kind: underlying-strategy · origin: user-2026-12-21-15m-markets, T-965, T-966
+- statistic: per cell: mean of (trailing side won minus its fair chance) on the scoring sample, averaged within each window time first, with a one-sided t-test against zero
+- null: mean (won minus fair chance) <= 0
+- procedure: Coinbase one-minute candles for BTC, ETH, SOL, XRP and DOGE. Fit sample 2026-01-03..2026-06-30, scoring sample 2026-07-01..2026-12-20, scored once; the within-window minute paths of neither have been read. Checkpoints at 3, 5, 8, 10 and 12 minutes elapsed. At a checkpoint, d is the log move since the window's open, sigma the coin's per-minute volatility (root mean square of its last 96 quarter-hour returns before the window, divided by root 15), and z = d / (sigma * sqrt(minutes left)). Fair chance of finishing up = logistic(a_m * z), with one a_m per checkpoint fitted on the fit sample; so the baseline is calibrated to the distance from the open and the time left and nothing else. A state is kept when the trailing side's fair chance is between 0.05 and 0.35. One Holm family of three cells: (1) divergence: at least three of the other four coins are, at the same checkpoint, on the trailing side's direction since their own opens; (2) streak: the coin's previous three or more windows all finished in the leading side's direction, so the trailing side is the reversal; (3) fitted: a logistic regression on the fit sample of the trailing side winning on its fair log-odds, the divergence count, the streak flag, the last minute's move toward the trailing side in sigmas, the price's position in its 6-hour range oriented to the trailing side, and minutes elapsed; the cell is the fifth of states with the largest fitted chance minus fair chance, the cut taken from the fit sample. Reported, not judged: calibration of the baseline by fair-chance band; how often a side at 35% or less at one checkpoint stands at 80% or more at a later one, and how often it then wins; and the value per contract of three policies against holding the leading side to the end, all at fair prices with no spread or fee: flip at every such state, flip only in cell 1, flip only in cell 3.
+- data: Coinbase Exchange public one-minute candles (local-only bundles) · min n: 3000
+- pass: a cell passes with mean (won minus fair chance) >= 0.03, Holm-adjusted one-sided p < 0.05, and a positive mean in each half of the scoring sample by date. Supported if any cell passes. A pass is about the coins at fair prices; the venue test is win rate against the trailing side's ask plus fee, which belongs to the prediction specialist's fair-value recorder
+- controls: registered 2026-12-21 before any within-window path was computed; checkpoints, features and bands fixed here; the baseline already contains distance and time, so a cell measures only what the named state adds; by construction a side at 35% wins about 35% of the time, so large swings are expected and are not by themselves evidence of anything; minute closes stand in for the 60-second settlement average
+- harness: b17_updown15_comebacks
+- result X-92c578a9: supported — fit 2026-01-03..06-30, scored once on 2026-07-01..12-20 (198944 states with a side at 5-35%, fair prices, no spread or fee): 1 divergence: 3+ of the other 4 coins on the trailing side: won 24.1% vs fair 23.5% (+2.61 pt, t 5.5, n 14873); 2 streak: trailing side is the reversal of a 3+ streak: won 22.9% vs fair 20.1% (+6.51 pt, t 11.4, n 19799); 3 fitted: top fifth of fitted uplift: won 17.9% vs fair 14.9% (+3.22 pt, t 11.4, n 42426). Passing: 2 streak: trailing side is the reversal of a 3+ streak, 3 fitted: top fifth of fitted uplift
+- note: pre-registered 2026-12-21: the user observed that a 15-minute market often moves from under 35% to over 80% within minutes and asked whether shifting the bet in that window beats holding and losing
 
 ## Not Supported (356)
 
@@ -7558,7 +7573,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (95)
+## Untested (96)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8794,6 +8809,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: mean 60-second markout > 0 with clustered t >= 2.0 at 150 fills, and settlement profit per fill not below -1c. A pass moves the rule to a larger paper book and a second 150-fill read; it does not by itself size anything up. A fail parks the rule
 - controls: registered 2026-12-21 before any shadow or live order; budget cap 50 US dollars of total realised loss, which halts the test for good; stored quotes bound the result between +2.74c (every bid filled) and -6.27c (bids price traded through) per PS-014, and this test exists to find where real fills fall; markout is the judged statistic because settlement profit on 150 half-dollar binaries cannot separate these cases; taker entry is not tested here (PS-014: -1.08c)
 - note: pre-registered 2026-12-21: the user offered 50 dollars of live money on 2026-12-21 to refine a 15-minute strategy; PS-014 showed the only open version of the streak reversal is a resting order, which stored quotes cannot settle
+
+### T-968 · tennis-head-to-head-underdog-value
+
+**Claim.** A tennis underdog priced at 35% or less wins more often than the price implies when the two players' own past meetings are level or favour the underdog, so the head-to-head record carries information the closing price lacks.
+
+- kind: underlying-strategy · origin: user-2026-12-21-risk-reward
+- statistic: per cell: the underdog's win rate minus its mean de-vigged closing probability, with a one-sided t-test on the per-match difference (won minus implied); and the return per unit staked on the underdog at the closing decimal odds
+- null: win rate minus implied probability <= 0
+- procedure: tennis-data.co.uk ATP and WTA match files, 2010 to 2026, completed matches only. Closing price: Pinnacle (PSW, PSL) when both are present, else Bet365 (B365W, B365L); the two odds are de-vigged by simple normalisation. The underdog is the player with the lower de-vigged probability; matches where it is above 0.35 are out. Head-to-head is counted from earlier completed matches in the same files (same tour, back to 2005 so the record has history), strictly before the match date. One Holm family of three cells: (1) at least 2 prior meetings and the underdog won at least half of them; (2) at least 3 prior meetings and the underdog won more than half; (3) at least 2 prior meetings on the same surface and the underdog won at least half of those. Reported as controls, not judged: the same price band with no prior meeting, and with the underdog having won under half; each cell split by price band 0.05-0.20 and 0.20-0.35; and the calibration slope of outcome on price with a head-to-head share term added.
+- data: tennis-data.co.uk public yearly match files with bookmaker closing odds (local-only bundle) · min n: 300
+- pass: a cell passes with win rate minus implied >= 0.03, Holm-adjusted one-sided p < 0.05, a positive difference in each half of the sample by date, and a positive return at the closing odds. Supported if any cell passes. A pass is about a sportsbook close; a prediction-market version needs its own forward record
+- controls: registered 2026-12-21 before any file was fetched; rules fixed, nothing fitted; closing prices only, so no stale-print or look-ahead; walkovers and retirements excluded by the Comment field; prior evidence leans against the claim (liquid sports prices are calibrated and longshots lose more, EDGE_VERDICT), which is why the bar is three points
+- note: pre-registered 2026-12-21: the user asked on 2026-12-21 whether a price far from a simple history-based rate, such as a 30% price on a player who is 1-1 against the opponent, is an exploitable risk-reward gap, in tennis or elsewhere
 
 ## Blocked (299)
 

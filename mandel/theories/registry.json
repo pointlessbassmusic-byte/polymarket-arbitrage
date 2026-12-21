@@ -41561,11 +41561,15 @@
     "pass": "a cell passes with mean (won minus fair chance) >= 0.03, Holm-adjusted one-sided p < 0.05, and a positive mean in each half of the scoring sample by date. Supported if any cell passes. A pass is about the coins at fair prices; the venue test is win rate against the trailing side's ask plus fee, which belongs to the prediction specialist's fair-value recorder",
     "controls": "registered 2026-12-21 before any within-window path was computed; checkpoints, features and bands fixed here; the baseline already contains distance and time, so a cell measures only what the named state adds; by construction a side at 35% wins about 35% of the time, so large swings are expected and are not by themselves evidence of anything; minute closes stand in for the 60-second settlement average"
    },
-   "experiments": [],
+   "experiments": [
+    "b17_updown15_comebacks"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-92c578a9"
+   ],
    "notes": "pre-registered 2026-12-21: the user observed that a 15-minute market often moves from under 35% to over 80% within minutes and asked whether shifting the bet in that window beats holding and losing"
   }
  ]

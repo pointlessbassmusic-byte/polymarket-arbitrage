@@ -130,3 +130,24 @@ def test_overlay_features_have_one_length_for_btc_itself():
     rng = np.random.default_rng(2)
     px = {c: 100 * np.exp(np.cumsum(rng.normal(0, 1e-3, 6000))) for c in b.COINS_964}
     assert len(b.overlay_features(px, 0, 5000 * 60, "BTC-USD")) == 30
+
+
+def test_comeback_states_ignore_everything_after_the_checkpoint_except_the_result():
+    import numpy as np
+    rng = np.random.default_rng(3)
+    n, base = 14000, 0                                                    # 120 windows: the volatility needs 96
+    px = {c: 100 * np.exp(np.cumsum(rng.normal(0, 1e-3, n))) for c in b.COINS_964}
+    op = {c: np.concatenate([[100.0], px[c][:-1]]) for c in b.COINS_964}
+    lo, hi = 6000 * 60, 6000 * 60 + 900 * 120
+    st = b.comeback_states(px, op, base, lo, hi)
+    assert st["d"].shape == (5, 120, 5) and np.isfinite(st["z"][:, 96:, :]).all()
+    px2 = {c: v.copy() for c, v in px.items()}
+    w = 119; i0 = (lo + 900 * w) // 60
+    for c in px2:
+        px2[c][i0 + 12:] *= 1.5                                              # after the 12-minute checkpoint of the last window
+    st2 = b.comeback_states(px2, op, base, lo, hi)
+    for key in ("d", "z", "last", "lvl", "div"):
+        assert np.allclose(st[key][:, w, :], st2[key][:, w, :])
+    assert np.array_equal(st["streak"], st2["streak"]) and (st2["y"][:, w] == 1).all()
+    # div counts the OTHER coins on the trailing side: with all five moving the same way it is zero
+    assert ((st["div"] >= 0) & (st["div"] <= 4)).all()

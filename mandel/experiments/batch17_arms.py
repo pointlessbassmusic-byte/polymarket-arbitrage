@@ -843,3 +843,152 @@ def b17_updown15_overlay(archive):
 
 HARNESSES.update({"b17_updown15_overlay": b17_updown15_overlay})
 THEORY_MAP.update({"T-966": "b17_updown15_overlay"})
+
+
+# ------------------------------------------------------------------------ T-969: comebacks inside the window
+BASE_969, END_969 = 1767225600, 1797811200                                   # 2026-01-01 .. 2026-12-21 UTC
+FIT_969, SCORE_969 = (1767398400, 1782864000), (1782864000, 1797724800)      # 01-03..06-30 and 07-01..12-20
+CHECKS_969 = (3, 5, 8, 10, 12)
+ALL_MONTHS_969 = tuple(f"2026-{i:02d}" for i in range(1, 13))
+
+
+def comeback_states(px: dict, op: dict, base: int, lo: int, hi: int) -> dict:
+    """Per coin x window x checkpoint arrays. Everything at a checkpoint uses minutes closed by then; `won_up` is the
+    only field that looks at the window's end."""
+    import pandas as pd
+    coins = list(px)
+    i0 = (np.arange(lo, hi, 900) - base) // 60
+    W, M, C = len(i0), len(CHECKS_969), len(coins)
+    d = np.full((C, W, M), np.nan); z = d.copy(); last = d.copy(); lvl = d.copy()
+    y = np.zeros((C, W)); streak = np.zeros((C, W))
+    for c, coin in enumerate(coins):
+        p = px[coin]
+        o = np.where(op[coin][i0] == op[coin][i0], op[coin][i0], p[i0 - 1])
+        fin = p[i0 + 14]
+        y[c] = np.sign(fin - o)
+        prev = np.log(p[i0 - 1] / p[i0 - 16])                                # the window that ended as this one opens
+        sq = pd.Series(prev ** 2).rolling(96, min_periods=96).mean().to_numpy()
+        sig = np.sqrt(sq / 15.0)
+        ps = pd.Series(np.sign(prev))
+        run = ps.groupby((ps != ps.shift()).cumsum()).cumcount().to_numpy() + 1
+        streak[c] = run * np.sign(prev)
+        s = pd.Series(p)
+        mn, mx = s.rolling(361, min_periods=361).min().to_numpy(), s.rolling(361, min_periods=361).max().to_numpy()
+        for k, m in enumerate(CHECKS_969):
+            j = i0 + m - 1
+            d[c, :, k] = np.log(p[j] / o)
+            z[c, :, k] = d[c, :, k] / (sig * math.sqrt(15 - m))
+            last[c, :, k] = np.log(p[j] / p[j - 1]) / sig
+            lvl[c, :, k] = np.where(mx[j] > mn[j], (p[j] - mn[j]) / np.where(mx[j] > mn[j], mx[j] - mn[j], 1.0), 0.5)
+    sd = np.sign(d)
+    ups, dns = (sd > 0).sum(axis=0), (sd < 0).sum(axis=0)
+    div = np.where(sd > 0, dns, ups) - 0                                     # other coins on the trailing side's direction
+    return {"t": np.arange(lo, hi, 900), "d": d, "z": z, "y": y, "streak": streak, "last": last, "lvl": lvl, "div": div, "coins": coins}
+
+
+def _flat(st: dict, a: dict) -> dict:
+    """Kept states as flat arrays, oriented to the trailing side. `a` maps checkpoint index to the fitted slope."""
+    C, W, M = st["d"].shape
+    sd = np.sign(st["d"])
+    az = np.stack([a[k] * np.abs(st["z"][:, :, k]) for k in range(M)], axis=2)
+    fair = 1.0 / (1.0 + np.exp(az))                                          # trailing side's fair chance
+    ok = (sd != 0) & (st["y"][:, :, None] != 0) & np.isfinite(st["z"]) & np.isfinite(st["lvl"]) & (fair >= 0.05) & (fair <= 0.35)
+    ci, wi, ki = np.nonzero(ok)
+    lead = sd[ci, wi, ki]
+    stk = st["streak"][ci, wi]
+    return {"t": st["t"][wi], "c": ci, "w": wi, "k": ki, "fair": fair[ci, wi, ki], "won": (st["y"][ci, wi] == -lead).astype(float),
+            "div": st["div"][ci, wi, ki].astype(float), "streak_rev": ((np.abs(stk) >= 3) & (np.sign(stk) == lead)).astype(float),
+            "last": -lead * st["last"][ci, wi, ki], "lvl": np.where(lead > 0, st["lvl"][ci, wi, ki], 1 - st["lvl"][ci, wi, ki]),
+            "m": np.array(CHECKS_969, dtype=float)[ki], "az": az[ci, wi, ki]}
+
+
+def _resid_by_time(f: dict, mask) -> dict:
+    """Mean of (won - fair) with one observation per window time."""
+    import pandas as pd
+    if mask.sum() < 30:
+        return {"n": int(mask.sum())}
+    g = pd.DataFrame({"t": f["t"][mask], "r": (f["won"] - f["fair"])[mask]}).groupby("t")["r"].mean()
+    x = g.to_numpy(); n = len(x); h = n // 2
+    t = float(x.mean() / (x.std(ddof=1) / math.sqrt(n)))
+    return {"n": int(mask.sum()), "n_times": n, "mean": float(x.mean()), "t": t, "p_one": 0.5 * math.erfc(t / math.sqrt(2)),
+            "halves": [float(x[:h].mean()), float(x[h:].mean())], "win_rate": float(f["won"][mask].mean()), "fair": float(f["fair"][mask].mean())}
+
+
+def comeback_family(fit_st: dict, sc_st: dict) -> dict:
+    from sklearn.linear_model import LogisticRegression
+    a = {}
+    for k in range(len(CHECKS_969)):
+        zz, yy = fit_st["z"][:, :, k].ravel(), fit_st["y"][:, :, None].repeat(1, axis=2)[:, :, 0].ravel()
+        ok = np.isfinite(zz) & (yy != 0)
+        a[k] = float(LogisticRegression(fit_intercept=False, C=1e6, max_iter=500).fit(zz[ok].reshape(-1, 1), (yy[ok] > 0).astype(int)).coef_[0][0])
+    ff, fs = _flat(fit_st, a), _flat(sc_st, a)
+
+    def X(f):
+        return np.column_stack([-f["az"], f["div"], f["streak_rev"], np.clip(f["last"], -6, 6), f["lvl"], f["m"]])
+    lr = LogisticRegression(max_iter=2000).fit(X(ff), ff["won"].astype(int))
+    upf, ups = lr.predict_proba(X(ff))[:, 1] - ff["fair"], lr.predict_proba(X(fs))[:, 1] - fs["fair"]
+    cut = float(np.quantile(upf, 0.8))
+    masks = {"1 divergence: 3+ of the other 4 coins on the trailing side": fs["div"] >= 3,
+             "2 streak: trailing side is the reversal of a 3+ streak": fs["streak_rev"] > 0,
+             "3 fitted: top fifth of fitted uplift": ups >= cut}
+    cells = {k: _resid_by_time(fs, m) for k, m in masks.items()}
+    ranked = sorted((v["p_one"], k) for k, v in cells.items() if "p_one" in v)
+    run = 0.0
+    for i, (p, k) in enumerate(ranked):
+        run = max(run, min(1.0, p * (len(ranked) - i)))
+        cells[k]["holm_p"] = run
+        cells[k]["passes"] = bool(cells[k]["mean"] >= 0.03 and run < 0.05 and min(cells[k]["halves"]) > 0)
+    # ---- descriptive
+    calib = []
+    for lo_, hi_ in ((0.05, 0.10), (0.10, 0.20), (0.20, 0.30), (0.30, 0.35)):
+        mk = (fs["fair"] >= lo_) & (fs["fair"] < hi_ + (1e-9 if hi_ == 0.35 else 0))
+        calib.append([f"{lo_:.2f}-{hi_:.2f}", round(float(fs["fair"][mk].mean()), 4), round(float(fs["won"][mk].mean()), 4), int(mk.sum())])
+    # swings: a kept state whose trailing side stands at a fair chance of 0.80 or more at a later checkpoint
+    M = len(CHECKS_969)
+    sd = np.sign(sc_st["d"])
+    later_fair = np.zeros(len(fs["t"]))
+    for k2 in range(M):
+        zt = -np.sign(sc_st["d"][fs["c"], fs["w"], fs["k"]]) * sc_st["z"][fs["c"], fs["w"], k2]      # z toward the trailing side
+        f2 = 1.0 / (1.0 + np.exp(-a[k2] * zt))
+        later_fair = np.where((k2 > fs["k"]) & np.isfinite(f2), np.maximum(later_fair, f2), later_fair)
+    sw = later_fair >= 0.80
+    first = np.ones(len(fs["t"]), dtype=bool)                                # first kept state per coin-window
+    key = fs["c"] * 10 ** 7 + fs["w"]
+    _, idx = np.unique(key, return_index=True)
+    first[:] = False; first[idx] = True
+    pol = {"flip at every first such state": first, "flip only on divergence": first & (fs["div"] >= 3), "flip only on streak reversal": first & (fs["streak_rev"] > 0),
+           "flip only in the fitted top fifth": first & (ups >= cut)}
+    policies = {k: {"n": int(m.sum()), "gain_per_contract_vs_holding_cents": round(200 * float((fs["won"] - fs["fair"])[m].mean()), 3)} for k, m in pol.items() if m.sum()}
+    n_win = int((np.isfinite(sc_st["z"][:, :, 0]) & (sc_st["y"] != 0)).sum())
+    return {"cells": cells, "slopes": {str(CHECKS_969[k]): round(v, 4) for k, v in a.items()}, "fit_states": int(len(ff["t"])), "score_states": int(len(fs["t"])),
+            "calibration_fair_vs_won": calib,
+            "coin_windows_scored": n_win, "coin_windows_with_a_side_at_35pct_or_less": int(first.sum()),
+            "swing_to_80pct_share_of_states": round(float(sw.mean()), 4), "swing_then_won": round(float(fs["won"][sw].mean()), 4) if sw.any() else None,
+            "won_without_swing": round(float(fs["won"][~sw].mean()), 4),
+            "policies_at_fair_prices": policies,
+            "coef": {k: round(float(v), 4) for k, v in zip(("fair_log_odds", "div", "streak_rev", "last_minute", "range_level", "minute"), lr.coef_[0])}}
+
+
+def b17_updown15_comebacks(archive):
+    """T-969: does the trailing side come back more often than distance and time say, in states named in advance?"""
+    need = [f"coinbase-1m-{c}-{m}" for c in COINS_964 for m in ALL_MONTHS_969]
+    miss = _need(archive, need)
+    if miss:
+        return _out({"missing": miss[:5], "n_missing": len(miss)}, 0, "inconclusive", f"not archived: {len(miss)} one-minute bundles (rule 9)")
+    n = (END_969 - BASE_969) // 60
+    px, op = {}, {}
+    for c in COINS_964:
+        px[c], op[c] = _minute_closes(archive, c, ALL_MONTHS_969, BASE_969, n)
+    fam = comeback_family(comeback_states(px, op, BASE_969, *FIT_969), comeback_states(px, op, BASE_969, *SCORE_969))
+    ns = fam["score_states"]
+    if ns < 3000:
+        return _out(fam, ns, "inconclusive", f"{ns} scored states < min_n 3000")
+    passed = [k for k, v in fam["cells"].items() if v.get("passes")]
+    txt = "; ".join(f"{k}: won {v['win_rate'] * 100:.1f}% vs fair {v['fair'] * 100:.1f}% ({v['mean'] * 100:+.2f} pt, t {v['t']:.1f}, n {v['n']})" for k, v in fam["cells"].items() if "mean" in v)
+    return _out(fam, ns, "supported" if passed else "not_supported",
+                f"fit 2026-01-03..06-30, scored once on 2026-07-01..12-20 ({ns} states with a side at 5-35%, fair prices, no spread or fee): {txt}. "
+                + (f"Passing: {', '.join(passed)}" if passed else "No named state lifts the trailing side by 3 points"))
+
+
+HARNESSES.update({"b17_updown15_comebacks": b17_updown15_comebacks})
+THEORY_MAP.update({"T-969": "b17_updown15_comebacks"})
