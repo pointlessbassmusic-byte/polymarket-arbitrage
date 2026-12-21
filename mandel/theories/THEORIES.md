@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `b5cfb0525163735a`). 888 theories. supported 63, not_supported 345, inconclusive 58, untested 102, blocked 297, parked 23.
+Rendered from `registry.json` (hash `7b6b0d8ab12b7aa1`). 888 theories. supported 63, not_supported 346, inconclusive 59, untested 100, blocked 297, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1010,7 +1010,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9ee5f92: supported — miners minus a volatility-matched placebo (EWZ+TAN+FXI, 2010-2017 overnight SD nearest the miners' 141 bp), beta-adjusted simple overnight +11.58 bp a night, NW t 3.48, n 2050; halves +7.34 / +16.92 bp; placebo's own excess -1.96 bp; bar: t >= 2.0 and both halves > 0
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (345)
+## Not Supported (346)
 
 ### T-02 · longshot-bias
 
@@ -6366,6 +6366,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-c82323e3: not_supported — slope of the 2018-2026 overnight-minus-intraday gap on log 2010-2017 overnight SD -1.0 bp per log unit, n 41 ETFs, bootstrap p 0.7654; without metal funds -2.1 bp (p 0.9823); metal dummy +6.50 bp, 95% CI [-0.62, +13.93]; in log returns -1.3 bp; bar: p < 0.025 and the no-metals slope > 0
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-925 · rainm-early-determination-stale-above-strikes
+
+**Claim.** On Kalshi monthly rain ladders, after an NWS CLI issuance whose month-to-date precipitation passes an above/at-least strike, taker-YES prints at <= 0.96 on that strike occur before the market closes, and buying at those print prices nets > 0 after the taker fee.
+
+- kind: market-structure · origin: web sweep 2026-12-20 (precipitation): Above-strikes lag the published month-to-date CLI that triggers early determination, https://assets.kalshi.com/contract_terms/RAINM.pdf, https://www.cftc.gov/filings/orgrules/rules11102650793.pdf, https://mesonet.agron.iastate.edu/api/1/nws/afos/list.json?pil=CLILAX&date=2026-12-10, https://mesonet.agron.iastate.edu/json/cli.py?station=KLAX&year=2026
+- statistic: Episode count with at least one taker-YES print <= 0.96 between the CLI's AFOS entered time + 2 min and market close; mean net per contract of those prints (1 - price - 0.07 p(1-p)), settled on Kalshi's result.
+- null: Fewer than 10% of qualifying episodes have a qualifying print, or mean net per contract <= 0.
+- procedure: For every settled RAINM/RAINNYCM event, list every CLI issuance from the IEM AFOS archive with its entered time; parse MONTH TO DATE precipitation from each text product; an episode starts at the first issuance whose month-to-date passes a strike (> for above, >= for at least). From the Kalshi public trade tape take every print on that strike from entered time + 2 min to close_time; count taker-YES prints at <= 0.96; score them at their price with the fee. Report separately the share of episodes where the strike already traded >= 0.97 before the issuance.
+- data: IEM AFOS text archive (CLIxxx products with entered times); Kalshi /events, /markets, /markets/trades (keyless). · min n: 60
+- pass: At least 60 qualifying episodes, >= 10% with a qualifying print, and mean net per printed contract > 0 with t >= 2.0 clustered by episode.
+- controls: Point-in-time CLI text only; the +2 min buffer for retrieval; exclude episodes Kalshi deferred under the material-error clause; prints, not assumed size.
+- harness: b16_rainm_post_cli
+- result X-eb966df2: not_supported — 513 CLI strike-crossing episodes on 37 stations: 17 (3.3%) had a taker-YES print <= 0.96 after the issuance + 2 min (bar 10%); those prints net -0.0777 per contract after fee, episode-clustered t -2.48 on 45384 contracts; 74% of strikes already traded >= 0.97 before the issuance; Kalshi result not YES in 2 (a CLI later corrected, the material-error class); excluding those, 15 episodes net +0.0738, t 4.68
+- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-929 · daily-rain-low-pop-wet-bias-no-side
 
 **Claim.** On Kalshi KXRAIN daily rain markets, YES priced 0.05-0.30 at 12:00 station-local standard time the day before settles YES less often than its price by more than the fee, so NO bought at the ask nets > 0.
@@ -6381,7 +6396,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-682320ce: not_supported — NO bought at the ask when YES mid is 0.05-0.30 at noon local standard time the day before: -0.014 per contract after fee, date-clustered t -1.41, n 966 on 384 dates; YES settled 0.124 against a mean mid 0.141; bar: t >= 2.0
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (58)
+## Inconclusive (59)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -7269,6 +7284,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-69cc44c3: inconclusive — RVX^2 minus 21-session realised IWM variance (sessions t+1..t+21, adjclose log returns), every entry day 2010-01-04..2026-09-14 (4194 entries, 357 treated), 17 years: treated mean g +205.2 vs untreated +112.7 vol-pt^2 (all days +120.5, the T-65 baseline); mean d_y +90.4 (bootstrap-t 95% CI [-6.3, +289.3]), 11 of 17 years positive, one-sided p 0.0375 (MC +/-0.0037) (p_less 0.9630 (MC +/-0.0037)); halves +35.8 / +138.9; opex-matched +138.2 (9 of 17 years positive; leave-one-year-out +2.3 (without 2020) to +165.5 (without 2016); the criterion is the registered point mean > 0); 42-day block alternative p 0.0494 (MC +/-0.0013) on the pre-run pooled reading (decisive), year-weighted reading (mean = mean d_y +90.4, reported only) p 0.0516 (MC +/-0.0016), decided >= 0.05; leave-one-year-out mean d_y +37.7 (without 2020) to +116.7 (without 2016); 2016 d -330.3, 2020 d +933.9. Recon dates = FTSE Russell's published calendar (identical to the fourth Friday in 2010-2026: True); RVX closes at 16:15 ET, 15 minutes after IWM, a small look-ahead only if read as a tradable entry IV; a statistic, not a trade (no costs); 5 IWM sessions without an RVX print are not entries — implemented criteria pass; not implemented: one-sided 95% lower bound of mean d_y > 0 (studentized bootstrap over 17 years: mean +90.4 vol-pt^2, bootstrap-t one-sided lower bound +7.2, p 0.0375 (MC +/-0.0037)) with the circular 42-day block bootstrap of the daily treated-minus-untreated contrast agreeing (pooled difference +92.6 vol-pt^2, p 0.0494 (MC +/-0.0013); rule 11: both must pass) (undecided: the rule-11/12 readings disagree or a Monte-Carlo band of p still straddles 0.05 at the escalation cap, so the criterion is computed but not decided)
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-906 · kxhigh-post-peak-observed-bucket-favourite
+
+**Claim.** On Kalshi KXHIGH* daily-high markets at 19:00 station-local standard time on the target date, the bucket containing the running maximum of routine METAR temperatures valid at or before 18:40 local, with >= 1F margin to both edges, when its two-sided YES ask is in [0.85, 0.98], earns > 0 per dollar bought at the ask plus the 10-contract ceil fee, held to settlement.
+
+- kind: market-structure · origin: web sweep 2026-12-19 (kalshifavourite): Weather favourite after the daily peak is observed, https://mesonet.agron.iastate.edu/request/asos/1min.phtml, https://api.elections.kalshi.com/trade-api/v2/series/KXBTCD, https://arxiv.org/abs/2610.13593
+- statistic: City-day-clustered mean net per dollar; settle rate vs mean ask.
+- null: Mean <= 0.
+- procedure: Running max from IEM routine METAR rows only; bucket edges from the market; candle ask at or before 19:00 local; hold to Kalshi result; report the rate at which the observed bucket is not the settled bucket.
+- data: Kalshi KXHIGH* candles, /series and results (keyless); IEM ASOS routine hourly download (keyless). · min n: 300
+- pass: Mean > 0 with city-day-clustered t >= 2.0 over >= 300 city-days and no city > 25% of P&L; any pass goes to a paper record only.
+- controls: Only observations public before the snapshot; station-local standard time; settlement source per city; one-minute archive used only as a check.
+- harness: b16_kxhigh_post_peak
+- result X-4a600a25: inconclusive — 51 city-days in the 0.85-0.98 band, under the registered 300; so far -0.0015 per dollar, t -0.05, settle rate 0.961 vs mean ask 0.959
+- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-911 · bond-month-end-post-publication-decay
 
 **Claim.** Pooled over IEF, TLT, TIP and LQD, the last-session excess return (last session minus other-session mean) after 2019-12-01 is less than half its 2003-01..2019-11 value.
@@ -7284,7 +7314,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (102)
+## Untested (100)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8222,19 +8252,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Trades strictly before entry; 70% threshold fixed; Holm with the lane.
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-906 · kxhigh-post-peak-observed-bucket-favourite
-
-**Claim.** On Kalshi KXHIGH* daily-high markets at 19:00 station-local standard time on the target date, the bucket containing the running maximum of routine METAR temperatures valid at or before 18:40 local, with >= 1F margin to both edges, when its two-sided YES ask is in [0.85, 0.98], earns > 0 per dollar bought at the ask plus the 10-contract ceil fee, held to settlement.
-
-- kind: market-structure · origin: web sweep 2026-12-19 (kalshifavourite): Weather favourite after the daily peak is observed, https://mesonet.agron.iastate.edu/request/asos/1min.phtml, https://api.elections.kalshi.com/trade-api/v2/series/KXBTCD, https://arxiv.org/abs/2610.13593
-- statistic: City-day-clustered mean net per dollar; settle rate vs mean ask.
-- null: Mean <= 0.
-- procedure: Running max from IEM routine METAR rows only; bucket edges from the market; candle ask at or before 19:00 local; hold to Kalshi result; report the rate at which the observed bucket is not the settled bucket.
-- data: Kalshi KXHIGH* candles, /series and results (keyless); IEM ASOS routine hourly download (keyless). · min n: 300
-- pass: Mean > 0 with city-day-clustered t >= 2.0 over >= 300 city-days and no city > 25% of P&L; any pass goes to a paper record only.
-- controls: Only observations public before the snapshot; station-local standard time; settlement source per city; one-minute archive used only as a check.
-- note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-907 · tip-month-end-extension-auction-dose
 
 **Claim.** On TIP (2003-12..2026-11, adjusted closes), the last-NYSE-session return exceeds the mean of other sessions by at least 3 bp net of 1 bp a side, positive in both halves. Reported alongside: the residual TIP minus beta x IEF on that session exceeds its other-session mean, and the last-session residual rises with the month's TIPS supply dose.
@@ -8324,19 +8341,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Yahoo daily OHLC and dividends (keyless) for GDX and the holdings; holdings weights read once from the sponsor's public page. · min n: 2000
 - pass: Mean > 0 with NW t >= 2.0, and positive in 2018-2022 and in 2023-2026.
 - controls: Survivorship disclosed (biases against a pass); same nights only. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
-- note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-925 · rainm-early-determination-stale-above-strikes
-
-**Claim.** On Kalshi monthly rain ladders, after an NWS CLI issuance whose month-to-date precipitation passes an above/at-least strike, taker-YES prints at <= 0.96 on that strike occur before the market closes, and buying at those print prices nets > 0 after the taker fee.
-
-- kind: market-structure · origin: web sweep 2026-12-20 (precipitation): Above-strikes lag the published month-to-date CLI that triggers early determination, https://assets.kalshi.com/contract_terms/RAINM.pdf, https://www.cftc.gov/filings/orgrules/rules11102650793.pdf, https://mesonet.agron.iastate.edu/api/1/nws/afos/list.json?pil=CLILAX&date=2026-12-10, https://mesonet.agron.iastate.edu/json/cli.py?station=KLAX&year=2026
-- statistic: Episode count with at least one taker-YES print <= 0.96 between the CLI's AFOS entered time + 2 min and market close; mean net per contract of those prints (1 - price - 0.07 p(1-p)), settled on Kalshi's result.
-- null: Fewer than 10% of qualifying episodes have a qualifying print, or mean net per contract <= 0.
-- procedure: For every settled RAINM/RAINNYCM event, list every CLI issuance from the IEM AFOS archive with its entered time; parse MONTH TO DATE precipitation from each text product; an episode starts at the first issuance whose month-to-date passes a strike (> for above, >= for at least). From the Kalshi public trade tape take every print on that strike from entered time + 2 min to close_time; count taker-YES prints at <= 0.96; score them at their price with the fee. Report separately the share of episodes where the strike already traded >= 0.97 before the issuance.
-- data: IEM AFOS text archive (CLIxxx products with entered times); Kalshi /events, /markets, /markets/trades (keyless). · min n: 60
-- pass: At least 60 qualifying episodes, >= 10% with a qualifying print, and mean net per printed contract > 0 with t >= 2.0 clustered by episode.
-- controls: Point-in-time CLI text only; the +2 min buffer for retrieval; exclude episodes Kalshi deferred under the material-error clause; prints, not assumed size.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-926 · monthly-rain-remaining-days-nowcast-vs-ladder

@@ -945,3 +945,118 @@ def b16_quarter_end_bond_by_gap(archive):
 
 HARNESSES.update({"b16_friday_month_end_bond": b16_friday_month_end_bond, "b16_quarter_end_bond_by_gap": b16_quarter_end_bond_by_gap})
 THEORY_MAP.update({"T-912": "b16_friday_month_end_bond", "T-910": "b16_quarter_end_bond_by_gap"})
+
+
+# ------------------------------------------- T-906, T-925 (observed-value tests: KXHIGH post-peak, monthly rain post-CLI)
+def _ratio_cluster(groups: list) -> tuple[float, float]:
+    """Contract-weighted mean of per-group (sum, count) with its cluster-robust t (ratio estimator)."""
+    S = sum(s for s, _ in groups)
+    N = sum(n for _, n in groups)
+    if N <= 0:
+        return float("nan"), float("nan")
+    m = S / N
+    k = len(groups)
+    v = sum((s - m * n) ** 2 for s, n in groups) / N ** 2 * (k / max(k - 1, 1))
+    return m, (m / math.sqrt(v) if v > 0 else float("nan"))
+
+
+def _ceil_fee_10(p: float) -> float:
+    """Kalshi taker fee per contract on a 10-contract order: ceil(0.07 * 10 * p * (1 - p)) cents over 10."""
+    return math.ceil(round(0.07 * 10 * p * (1 - p) * 100, 6)) / 100 / 10
+
+
+def b16_kxhigh_post_peak(archive):
+    """T-906: the bucket holding the 18:40 running METAR max, >= 1F inside both edges, YES ask 0.85-0.98 at 19:00 LST."""
+    miss = _need(archive, ["kalshi-high-observed-1900"])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    rows = [r["value"] for r in archive.load("kalshi-high-observed-1900")]
+    scanned = len(rows)
+    margin_ok = [v for v in rows if v.get("margin") is not None and v["margin"] >= 1.0 and v.get("result") in ("yes", "no")]
+    quoted = [v for v in margin_ok if v.get("quote") and 0 < v["quote"]["bid"] < v["quote"]["ask"] < 1]
+    band = [v for v in quoted if 0.85 <= v["quote"]["ask"] <= 0.98]
+    per_city, nets, groups = {}, [], []
+    miss_obs = 0
+    for v in band:
+        p = v["quote"]["ask"]
+        cost = p + _ceil_fee_10(p)
+        pay = 1.0 if v["result"] == "yes" else 0.0
+        net = (pay - cost) / cost
+        nets.append(net)
+        groups.append((net, 1))
+        per_city[v["cli"]] = per_city.get(v["cli"], 0.0) + net
+        if v.get("settled_bucket") != v["ticker"]:
+            miss_obs += 1
+    n = len(band)
+    stat = {"city_days_scanned": scanned, "margin_ok": len(margin_ok), "two_sided_quote": len(quoted), "in_band": n,
+            "cities": len(per_city), "observed_not_settled_rate": (miss_obs / n if n else None),
+            "mean_ask": (float(np.mean([v["quote"]["ask"] for v in band])) if n else None),
+            "settle_rate": (float(np.mean([v["result"] == "yes" for v in band])) if n else None),
+            "pnl_by_city": {k: round(x, 4) for k, x in sorted(per_city.items())}}
+    if not n:
+        return _out(stat, 0, "inconclusive", f"no city-day in the band out of {scanned} scanned")
+    m, t = _ratio_cluster(groups)
+    pos = sum(x for x in per_city.values() if x > 0)
+    top = max(per_city.values()) / pos if pos > 0 else None
+    stat.update({"mean_net_per_dollar": m, "t_cityday": t, "top_city_share_of_positive_pnl": top})
+    if n < 300:
+        return _out(stat, n, "inconclusive",
+                    f"{n} city-days in the 0.85-0.98 band, under the registered 300; so far {m:+.4f} per dollar, t {t:.2f}, "
+                    f"settle rate {stat['settle_rate']:.3f} vs mean ask {stat['mean_ask']:.3f}")
+    ok = m > 0 and t >= 2.0 and (top is not None and top <= 0.25)
+    reason = (f"{n} city-days over {len(per_city)} cities: YES at the 19:00 LST ask plus the 10-lot fee nets {m:+.4f} per dollar, "
+              f"city-day t {t:.2f}; settle rate {stat['settle_rate']:.3f} vs mean ask {stat['mean_ask']:.3f}; observed bucket "
+              f"not the settled bucket in {stat['observed_not_settled_rate']:.1%}; largest city "
+              f"{'n/a' if top is None else f'{top:.0%}'} of positive P&L (bar 25%); bar: mean > 0, t >= 2.0")
+    return _out(stat, n, "supported" if ok else "not_supported", reason)
+
+
+def b16_rainm_post_cli(archive):
+    """T-925: taker-YES prints <= 0.96 on a monthly rain strike after the CLI month-to-date passes it."""
+    miss = _need(archive, ["kalshi-rainm-cli-episodes"])
+    if miss:
+        return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
+    import datetime as _dt
+    ts = lambda s: _dt.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+    eps = [r["value"] for r in archive.load("kalshi-rainm-cli-episodes")]
+    groups, pre97, not_yes, open_after, groups_ok = [], 0, 0, 0, []
+    for e in eps:
+        iss, cl = ts(e["issued"]), ts(e["close"])
+        if cl > iss + 120:
+            open_after += 1
+        if e["result"] != "yes":
+            not_yes += 1
+        if any(t["p"] >= 0.97 for t in e["trades"] if ts(t["t"]) < iss):
+            pre97 += 1
+        settle = 1.0 if e["result"] == "yes" else 0.0
+        q = [t for t in e["trades"] if iss + 120 <= ts(t["t"]) <= cl and t["side"] == "yes" and t["p"] <= 0.96]
+        if q:
+            g_ = (sum(t["n"] * (settle - t["p"] - 0.07 * t["p"] * (1 - t["p"])) for t in q), sum(t["n"] for t in q))
+            groups.append(g_)
+            if e["result"] == "yes":
+                groups_ok.append(g_)
+    n = len(eps)
+    m_ok, t_ok = _ratio_cluster(groups_ok) if groups_ok else (float("nan"), float("nan"))
+    k = len(groups)
+    m, t = _ratio_cluster(groups) if groups else (float("nan"), float("nan"))
+    stat = {"episodes": n, "events": len({e["event"] for e in eps}), "stations": len({e["station"] for e in eps}),
+            "market_open_after_issuance_plus_2min": open_after, "kalshi_result_not_yes": not_yes,
+            "share_traded_ge_0.97_before_issuance": (pre97 / n if n else None), "episodes_with_qualifying_print": k,
+            "share_with_print": (k / n if n else None), "contracts": sum(c for _, c in groups),
+            "mean_net_per_contract": m, "t_episode": t,
+            "variant_excluding_result_contradicts_cli": {"episodes_with_print": len(groups_ok), "mean_net_per_contract": m_ok,
+                                                         "t_episode": t_ok}}
+    if n < 60:
+        return _out(stat, n, "inconclusive", f"{n} episodes, under the registered 60")
+    share = k / n
+    ok = share >= 0.10 and k > 0 and m > 0 and t >= 2.0
+    reason = (f"{n} CLI strike-crossing episodes on {stat['stations']} stations: {k} ({share:.1%}) had a taker-YES print <= 0.96 "
+              f"after the issuance + 2 min (bar 10%); those prints net {m:+.4f} per contract after fee, episode-clustered t "
+              f"{t:.2f} on {stat['contracts']:.0f} contracts; {stat['share_traded_ge_0.97_before_issuance']:.0%} of strikes "
+              f"already traded >= 0.97 before the issuance; Kalshi result not YES in {not_yes} (a CLI later corrected, the "
+              f"material-error class); excluding those, {len(groups_ok)} episodes net {m_ok:+.4f}, t {t_ok:.2f}")
+    return _out(stat, n, "supported" if ok else "not_supported", reason)
+
+
+HARNESSES.update({"b16_kxhigh_post_peak": b16_kxhigh_post_peak, "b16_rainm_post_cli": b16_rainm_post_cli})
+THEORY_MAP.update({"T-906": "b16_kxhigh_post_peak", "T-925": "b16_rainm_post_cli"})

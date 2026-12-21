@@ -38839,11 +38839,15 @@
     "pass": "Mean > 0 with city-day-clustered t >= 2.0 over >= 300 city-days and no city > 25% of P&L; any pass goes to a paper record only.",
     "controls": "Only observations public before the snapshot; station-local standard time; settlement source per city; one-minute archive used only as a check."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_kxhigh_post_peak"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-4a600a25"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "kalshifavourite",
@@ -39771,11 +39775,15 @@
     "pass": "At least 60 qualifying episodes, >= 10% with a qualifying print, and mean net per printed contract > 0 with t >= 2.0 clustered by episode.",
     "controls": "Point-in-time CLI text only; the +2 min buffer for retrieval; exclude episodes Kalshi deferred under the material-error clause; prints, not assumed size."
    },
-   "experiments": [],
+   "experiments": [
+    "b16_rainm_post_cli"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-eb966df2"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "precipitation",
