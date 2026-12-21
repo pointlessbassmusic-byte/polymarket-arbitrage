@@ -114,3 +114,8 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 - 2026-12-21, CS-003, pull detail fixed before any result was scored: games are listed through the venue's series
   filter (`seriesId` 2 = nfl-2025, 4 = nba-2025) instead of the all-events listing, which was too slow. A game whose
   scheduled start falls on a date is taken on that date in UTC.
+- 2026-12-21, CS-003, harness fix made on the fit sample before any hold-out game was pulled: the registered
+  cross-check of results against the final score disagreed on 26 of 333 games, all NFL totals. Cause: the market
+  filter for "full-game total" also matched NFL team-total markets. The filter now takes only the three exact
+  full-game types; the NFL fit games were pulled again and the cross-check agrees on 333 of 333. The first, wrong
+  table is kept as `reports/CS-003_fit_v1_nfl_total_bug.txt`. NBA rows did not change.
