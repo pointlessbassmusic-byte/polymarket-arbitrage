@@ -51,3 +51,11 @@ Rank weighs two things: prior evidence, and whether free data can test the idea 
    contract per side. Mid result shown only as a comparison.
 4. Trial count kept in the ledger; the pass bar is corrected for it.
 5. A hold-out t above 5 against a liquid market is treated as a leak until the leak is found.
+
+## Added 2026-12-21 at the user's request: buying cheap out-of-the-money options
+
+The question: is the chance of a large gain worth the risk of the option expiring worthless, for calls on a
+bitcoin-linked stock (MSTR) when bitcoin is at a local low, and for SPY calls and puts and VIX options?
+Registered as **OD-004** (four trials, hold to expiry, bought at the ask). VIX options are parked: neither free
+source quotes them. A current-day table of MSTR calls (price, break-even, what bitcoin move that needs) goes in the
+report as information; it is not a test and not a recommendation.
