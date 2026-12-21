@@ -1,0 +1,26 @@
+# Program 3, batch 2 (written before any fetch or score, 2026-12-21)
+
+Registry check (harness names and claim text, ledger fetched today): no theory on perpetual-funding settlement hours,
+the CME bitcoin weekend gap, Treasury bill auction concessions (b13_calendar_a_pre_auction_concession is about coupon
+auctions), withheld-tax receipts as a payroll nowcast, or ETF short volume as a positive signal.
+Three-part bar (PROGRAM.md): A meets its bar; B and C point the same way at |t| >= 1.
+
+2.1 Reversed 1.3, on a fresh era: ETF short-volume ratio z (same 16 ETFs, same construction) leads HIGHER 5-session
+    returns. A: 2019-01 to 2021-12 (new FINRA download), slope t >= 2. B: the 12 equity ETFs alone in A's window, t >= 1.
+    C: TLT IEF GLD SLV alone in A's window, t >= 1.
+2.2 Perpetual-funding settlement hours: most perpetual futures settle funding at 00:00, 08:00 and 16:00 UTC; payers
+    close before. Per UTC day, the mean Coinbase BTC-USD return of the three hours ending at those times minus the mean
+    of the other 21. A: 2022-2026, t <= -2. B: 2019-2021 (new download), t <= -1. C: ETH-USD 2024-2026, t <= -1.
+    Description: the same for absolute returns (volatility control).
+2.3 CME bitcoin weekend gap fill: CME futures close Friday and reopen Sunday; traders expect the weekend move to reverse.
+    Weekend move = BTC-USD Friday 22:00 UTC to Sunday 22:00 UTC; next = Sunday 22:00 to Monday 22:00 UTC. OLS of next on
+    weekend move. A: 2022-2026, slope t <= -2. B: 2019-2021, t <= -1. C: ETH-USD 2024-2026, t <= -1.
+2.4 Bill auction concession: 13-week bill auction high investment rate minus the previous business day's DTB3 (bp).
+    SPY's next 5 sessions after auctions in the top decile of concession (trailing 104 auctions) against the others.
+    A: 2008-2026, Welch t <= -2. B: 1994-2007, t <= -1. C: QQQ 2008-2026, t <= -1.
+2.5 Withheld taxes as a payroll nowcast (unrelated to prior themes): from the Daily Treasury Statement, withheld income
+    and employment taxes summed over the 20 business days before each payrolls release, growth against the same window a
+    year earlier, minus its trailing 12-release mean. TLT close-to-close return on the release day on that surprise.
+    A: 2008-2026, slope t <= -2 (strong withholding, strong payrolls, bonds fall). B: 2-year yield change (DGS2) on the
+    release day, slope t >= 1 (the same mechanism in yields). C: IEF... not fresh; C = SPY return on the release day,
+    slope t >= 1 (a strong labour market lifts stocks).
