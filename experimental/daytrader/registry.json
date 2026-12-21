@@ -137,5 +137,17 @@
   "data": "branch capture/quotes (Mandel's quote job), Yahoo daily",
   "min_n": 300,
   "cost": "09:31 half-spread measured; MOC 1 bp/side (2 bp sensitivity)"
+ },
+ {
+  "id": "DT-5",
+  "runs": "T-670 (Mandel's registered claim, unchanged)",
+  "registered": "2026-12-21",
+  "program": "PROGRAM-3.md",
+  "claim": "Over US stocks priced above $5 with 14-day ADV >= 1M shares and ATR14 > $0.50, 2020-08..latest (2024-01 on out of sample), the up to 20 names with the highest first-5-minute relative volume (>= 1.0), traded by a stop at the first bar's extreme in its direction, stop 10% ATR14, exit at the close, earn a positive mean net R per trade and beat a random-direction benchmark.",
+  "statistic": "OOS mean net R per trade (block-bootstrap p), daily Sharpe, excess over 1,000 random-direction books, DSR at N=24",
+  "pass_bar": "OOS mean net R > 0 with p < 0.05; excess over random > 0; DSR >= 0.95; n >= 2000; survivorship-capped at inconclusive (delistings only partly included)",
+  "cost": "1 tick per stop fill + measured half-spread (2,000-trade quote sample) + SEC fee; MOC close exit",
+  "status": "registered",
+  "family": "T-670's 24 cells; cumulative daytrader N=37"
  }
 ]
