@@ -74,7 +74,7 @@ for i, s in enumerate(SYMS, 1):
     for d, v in b.items():
         allB.setdefault(d, []).append(v["ret"])
     cost = np.mean([(v["midc"] - v["credit"]) / v["midc"] for v in a.values() if v["midc"] > 0])
-    comm = np.mean([(v["pay"] - 0.026) / (v["width"] - v["credit"]) for v in a.values()])   # $0.65 x 2 legs x 2 sides per 100 shares
+    comm = np.mean([(v["pay"] - 0.013) / (v["width"] - v["credit"]) for v in a.values()])   # $0.65 x 2 legs at entry per 100 shares; expiry is free
     three(f"2.{i}", f"{s} bull put spread at real bid/ask (short -0.25 delta, long -0.10, ~30 days) earns > 0 on max loss; B mid-month; C -0.30/-0.15",
           mt(rets(a)), mt(rets(b)), mt(rets(c)),
           f"at mids {np.mean(rets(m)):+.3f} (n {len(m)}); quoted cost {cost:.0%} of mid credit; with commissions {comm:+.3f}; win rate {np.mean([r > 0 for r in rets(a)]):.0%}; "
