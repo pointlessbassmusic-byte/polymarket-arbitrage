@@ -63,3 +63,29 @@ recorded or printed for 6.1 either (the scorer prints only after all tests are r
   12-month window, correlation with SPY 0.42 (the put spread's 0.39 carries most of it). The Sharpe is an upper bound
   by construction (each sleeve was chosen on this history). The finding that selection does not inflate much: the
   four are close to uncorrelated, so they are worth holding together if they hold up forward. No sizing is derived.
+
+## M1 cost map, measured (2026-12-21): costmap.json
+Median quoted spread, bp of mid (30 sessions, 2024-06 to 2026-11):
+| fund | 08:00 | 09:31 | 10:00 | 12:00 | 15:00 | 15:55 | 16:30 | 19:00 |
+|---|---|---|---|---|---|---|---|---|
+| SPY | 0.7 | 0.3 | 0.9 | 0.2 | 0.2 | 0.2 | 0.5 | 0.7 |
+| QQQ | 0.8 | 0.5 | 1.6 | 0.2 | 0.3 | 0.4 | 0.6 | 1.0 |
+| IWM | 1.7 | 0.8 | 1.8 | 0.5 | 0.4 | 0.4 | 1.0 | 2.6 |
+| TLT | 1.2 | 1.1 | 1.2 | 1.1 | 1.1 | 1.1 | 1.2 | 4.5 |
+| IEF | 3.2 | 1.1 | 1.1 | 1.1 | 1.1 | 1.1 | 2.2 | 13.7 |
+| GLD | 4.7 | 1.4 | 2.0 | 0.7 | 0.5 | 0.4 | 1.9 | 7.7 |
+| SLV | 3.6 | 3.4 | 3.3 | 2.8 | 2.9 | 2.8 | 3.8 | 7.0 |
+| XLY | 21.0 | 5.2 | 2.7 | 0.9 | 0.8 | 0.7 | 56.9 | 39.5 |
+| XLP | 27.3 | 1.8 | 1.3 | 1.2 | 1.2 | 1.2 | 33.0 | 21.7 |
+| USO | 4.0 | 2.5 | 5.3 | 1.5 | 1.4 | 1.4 | 4.1 | 9.3 |
+Reading:
+- The regular session from noon to the close costs 0.2 to 0.5 bp on SPY, QQQ, IWM and GLD, about 1.1 bp on TLT, IEF and
+  XLP (a one-cent tick), and about 2.8 bp on SLV (a one-cent tick on a cheaper share). A round trip costs the full
+  spread if both sides cross.
+- Outside the session the sector funds are untradeable (20 to 57 bp, and a third or more of cells had no valid quote);
+  GLD, SLV, IEF and USO are 2 to 12 times wider than midday.
+- Caveat on the 10:00 column: the first session of a month is usually the day of a 10:00 economic release, so 10:00
+  spreads here are wider than on a normal day. The day choice was fixed before the pull; it is left as it is.
+- Earlier flat charges compared with this: 1 bp a side at the auctions was fair or generous for all but SLV; 3 bp a
+  round trip inside the session was too high for SPY, QQQ and GLD and too low for SLV.
+From the next batch, costs are charged per fund and time from this table: half the spread a side.
