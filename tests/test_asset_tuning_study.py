@@ -63,3 +63,13 @@ def test_walk_forward_finds_a_planted_per_asset_edge(monkeypatch):
             or "range_20" in pick or "ret_5" in pick), pick
     assert res["verdict"][0] in ("candidate", "inconclusive", "killed")
     assert "verdict:" in A.render(res)
+
+
+def test_frozen_stretch_is_dropped():
+    d0 = dt.date(2020, 1, 1)
+    rows = [(d0 + dt.timedelta(days=i), 1.0 + 0.01 * i, 1.0) for i in range(5)]
+    rows += [(d0 + dt.timedelta(days=5 + i), 1.04, 1.0) for i in range(12)]          # frozen
+    rows += [(d0 + dt.timedelta(days=17 + i), 1.05 + 0.01 * i, 1.0) for i in range(5)]
+    kept = A.drop_frozen(rows)
+    assert kept[0][1] == 1.05 and len(kept) == 5
+    assert A.drop_frozen(rows[:5]) == rows[:5]

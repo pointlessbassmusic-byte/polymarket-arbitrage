@@ -136,6 +136,22 @@ def _coinbase(c, sym: str, pace: float) -> list:
     return [[d, cl, v] for d, (cl, v) in sorted(rows.items())]
 
 
+FROZEN_RUN = 10   # consecutive unchanged closes = a halted or delisted stretch
+
+
+def drop_frozen(rows: list) -> list:
+    """Amendment 2026-12-21, written after the fetch and before any result:
+    Coinbase kept printing XRP's last price through its 2021-01-20 to
+    2023-07-12 delisting (903 unchanged days). A series starts after the
+    last run of FROZEN_RUN or more unchanged closes; only XRP has one."""
+    cut, run = 0, 0
+    for i in range(1, len(rows)):
+        run = run + 1 if rows[i][1] == rows[i - 1][1] else 0
+        if run >= FROZEN_RUN:
+            cut = i + 1
+    return rows[cut:]
+
+
 def load(scratch: Path) -> dict[str, list[tuple[dt.date, float, float]]]:
     out = {}
     for a in CLASS_OF:
@@ -143,6 +159,7 @@ def load(scratch: Path) -> dict[str, list[tuple[dt.date, float, float]]]:
         if p.exists():
             rows = [(dt.date.fromisoformat(d), float(cl), float(v)) for d, cl, v in json.loads(p.read_text())
                     if START <= d <= END and cl > 0]
+            rows = drop_frozen(rows)
             if rows:
                 out[a] = rows
     return out
