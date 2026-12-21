@@ -15,6 +15,20 @@ Each closed hourly bar, per coin and variant (one position at a time):
 Paper fills are the bar's own closing quotes: buy at the ask, sell at
 the bid, 4 bp fee a side, $100 a position.
 
+AMENDMENT 2026-12-21 (b), written before any trade under it:
+  markets   37 more perps, picked by one rule from Kalshi's list at 20:45
+            UTC that day: active, quoted spread 6 bp or less, $250k or
+            more traded in 24 hours; all such crypto, energy, currency,
+            index and metal perps, and the 20 most traded single stocks
+            (SPY and QQQ left out as copies of the index perps)
+  xsmom / xsrev N   once a day at the 00:00 UTC bar, among the crypto
+            perps: long the two strongest over N hours and short the two
+            weakest (xsmom) or the reverse (xsrev); held 24 hours, no stop
+  fund N k  short when the funding paid by longs over the last N hours
+            adds up to k or more, long when it is -k or less; held 72 hours
+  funding   every closed trade is charged or credited the funding prints
+            that fell inside it (longs pay a positive rate)
+
 Every Monday (or after 7 days) the written review runs:
     CUT        30+ closed trades with a day-clustered t of -2.0 or less,
                or 100+ trades with a mean at or below zero
@@ -45,8 +59,23 @@ from typing import Optional
 logger = logging.getLogger(__name__)
 UTC = dt.timezone.utc
 CANDLES = "https://external-api.kalshi.com/trade-api/v2/margin/markets/{ticker}/candlesticks"
-COINS = {"BTC": "KXBTCPERP", "ETH": "KXETHPERP", "SOL": "KXSOLPERP", "XRP": "KXXRPPERP", "DOGE": "KXDOGEPERP",
-         "kSHIB": "KXKSHIBPERP", "GOLD": "KXGOLDPERP", "US500": "KXUS500PERP"}
+FUNDING = "https://external-api.kalshi.com/trade-api/v2/margin/funding_rates/historical"
+CORE = {"BTC": "KXBTCPERP", "ETH": "KXETHPERP", "SOL": "KXSOLPERP", "XRP": "KXXRPPERP", "DOGE": "KXDOGEPERP",
+        "kSHIB": "KXKSHIBPERP", "GOLD": "KXGOLDPERP", "US500": "KXUS500PERP"}
+ADDED = {  # amendment 2026-12-21 (b)
+    "crypto": {"BNB": "KXBNBPERP", "HYPE": "KXHYPEPERP", "UNI": "KXUNIPERP"},
+    "energy": {"WTI": "KXWTIFUTURE", "BRENT": "KXBRENTFUTURE", "DIESEL": "KXDIESELFUTURE", "RBOB": "KXRBOBFUTURE"},
+    "fx": {"EURUSD": "KXEURUSDPERP", "USDJPY": "KXUSDJPYPERP", "AUDUSD": "KXAUDUSDPERP", "USDCAD": "KXUSDCADPERP"},
+    "index": {"USTECH100": "KXUSTECH100PERP", "US2000": "KXUS2000PERP"},
+    "metals": {"SILVER": "KXSILVERPERP", "PLATINUM": "KXPLATINUMPERP", "PALLADIUM": "KXPALLADIUMPERP", "COPPER": "KXCOPPERPERP"},
+    "stocks": {t: f"KX{t}PERP" for t in ("INTC AVGO MU NVDA META ANT SPCX AMD TSLA SNDK TSM PLTR ORCL BKNG AMZN SKHY NFLX "
+                                          "GOOGL MSFT VZ").split()},
+}
+COINS = {**CORE, **{k: v for g in ADDED.values() for k, v in g.items()}}
+CLASS_OF = {**{c: "crypto" for c in ("BTC", "ETH", "SOL", "XRP", "DOGE", "kSHIB")}, "GOLD": "metals", "US500": "index",
+            **{k: g for g, d in ADDED.items() for k in d}}
+XS_GROUP = tuple(c for c, g in CLASS_OF.items() if g == "crypto")
+XS_LEGS = 2
 FEE_SIDE = 0.0004
 USD = 100.0
 SIGMA_BARS = 168
@@ -60,14 +89,15 @@ REVIEW_EVERY_S = 7 * 86400
 
 @dataclass(frozen=True)
 class Variant:
-    kind: str          # brk | brkdn | fade | mom
+    kind: str          # brk | brkdn | fade | mom | xsmom | xsrev | fund
     n: int             # lookback, bars
     hold: int          # hours
     k: float = 0.0
 
     @property
     def name(self) -> str:
-        return f"{self.kind}-{self.n}h-hold{self.hold}h" + (f"-k{self.k:g}" if self.k else "")
+        k = f"-k{self.k * 1e4:g}bp" if self.kind == "fund" else (f"-k{self.k:g}" if self.k else "")
+        return f"{self.kind}-{self.n}h-hold{self.hold}h{k}"
 
 
 ACTIVE = (Variant("brk", 24, 4), Variant("brk", 72, 24), Variant("brk", 480, 72),
@@ -76,7 +106,9 @@ ACTIVE = (Variant("brk", 24, 4), Variant("brk", 72, 24), Variant("brk", 480, 72)
           Variant("mom", 4, 4, 1.5), Variant("mom", 24, 24, 1.5), Variant("mom", 72, 72, 1.5))
 RESERVE = (Variant("brk", 168, 24), Variant("brkdn", 168, 24), Variant("fade", 1, 1, 3.0), Variant("fade", 4, 24, 2.5),
            Variant("fade", 72, 72, 2.0), Variant("mom", 1, 4, 2.0), Variant("mom", 24, 72, 2.0), Variant("brk", 48, 12))
-BY_NAME = {v.name: v for v in ACTIVE + RESERVE}
+AMENDED = {"2026-12-21b": (Variant("xsmom", 24, 24), Variant("xsrev", 24, 24), Variant("xsmom", 168, 24),
+                           Variant("fund", 24, 72, 0.0003), Variant("fund", 72, 72, 0.0006))}
+BY_NAME = {v.name: v for v in ACTIVE + RESERVE + tuple(x for vs in AMENDED.values() for x in vs)}
 
 
 # ------------------------------------------------------------------ signal
@@ -91,7 +123,7 @@ def sigma(mids: list[float]) -> Optional[float]:
 
 def signal(v: Variant, mids: list[float]) -> int:
     """+1 long, -1 short, 0 nothing, read at the last bar."""
-    if len(mids) < max(v.n, SIGMA_BARS) + 2:
+    if v.kind in ("xsmom", "xsrev", "fund") or len(mids) < max(v.n, SIGMA_BARS) + 2:
         return 0
     c = mids[-1]
     if v.kind in ("brk", "brkdn"):
@@ -107,6 +139,29 @@ def signal(v: Variant, mids: list[float]) -> int:
         return 0
     side = 1 if z > 0 else -1
     return side if v.kind == "mom" else -side
+
+
+def fund_signal(v: Variant, prints: list, ts: int) -> int:
+    """prints: [(time, rate)], positive = longs pay. Short a crowded long side, long a crowded short side."""
+    total = sum(r for t, r in prints if ts - v.n * 3600 < t <= ts)
+    return -1 if total >= v.k else (1 if total <= -v.k else 0)
+
+
+def xs_legs(v: Variant, mids_by_coin: dict[str, list], ts_by_coin: dict[str, int], ts: int) -> dict[str, int]:
+    """{coin: side} for the daily cross-section, or {} when fewer than six coins have the bar."""
+    rets = {c: math.log(m[-1] / m[-v.n - 1]) for c, m in mids_by_coin.items()
+            if c in XS_GROUP and ts_by_coin.get(c) == ts and len(m) > v.n + 1}
+    if len(rets) < 3 * XS_LEGS:
+        return {}
+    ranked = sorted(rets, key=lambda c: (rets[c], c))
+    weak, strong = ranked[:XS_LEGS], ranked[-XS_LEGS:]
+    sign = 1 if v.kind == "xsmom" else -1
+    return {**{c: sign for c in strong}, **{c: -sign for c in weak}}
+
+
+def funding_cost(side: int, prints: list, opened: float, closed: float) -> float:
+    """Fraction of notional paid (positive) or received over the holding period."""
+    return side * sum(r for t, r in prints if opened < t <= closed)
 
 
 def day_t(trades: list[dict]) -> float:
@@ -158,8 +213,13 @@ class Book:
         (self.dir / name).write_text(json.dumps(obj, indent=1))
 
     def roster(self) -> dict:
-        return self._load("roster.json", {"active": [v.name for v in ACTIVE], "cut": {}, "flagged": {}, "next_reserve": 0,
-                                          "last_review": 0.0, "started": time.time()})
+        r = self._load("roster.json", {"active": [v.name for v in ACTIVE], "cut": {}, "flagged": {}, "next_reserve": 0,
+                                       "last_review": 0.0, "started": time.time()})
+        for tag, vs in AMENDED.items():                    # a dated amendment joins once, whenever the book first sees it
+            if tag not in r.setdefault("amendments", {}):
+                r["active"] += [v.name for v in vs if v.name not in r["active"] and v.name not in r["cut"]]
+                r["amendments"][tag] = time.time()
+        return r
 
     def save_roster(self, r: dict) -> None:
         self._save("roster.json", r)
@@ -207,31 +267,77 @@ async def kalshi_bars(coin: str, now: Optional[float] = None) -> list[list]:
     return sorted(out)
 
 
+async def kalshi_funding(coin: str) -> list:
+    """[(time, rate)] of the perp's recent funding prints; positive = longs pay."""
+    import httpx
+    async with httpx.AsyncClient(timeout=30) as c:
+        r = await c.get(FUNDING, params={"ticker": COINS[coin], "limit": 200})
+        r.raise_for_status()
+    out = []
+    for x in r.json().get("funding_rates") or []:
+        try:
+            out.append((dt.datetime.fromisoformat(x["funding_time"].replace("Z", "+00:00")).timestamp(), float(x.get("funding_rate") or 0.0)))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return sorted(out)
+
+
 # ------------------------------------------------------------------ engine
 
 class Tournament:
-    def __init__(self, state_dir: Path, bars=None, coins=None, clock=time.time):
+    def __init__(self, state_dir: Path, bars=None, coins=None, clock=time.time, funding=None):
         self.book = Book(state_dir)
         self.bars = bars or kalshi_bars
+        self.funding = funding or kalshi_funding
         self.coins = tuple(coins or COINS)
         self.clock = clock
+        self._next: dict[str, float] = {}                   # per coin: no bar request before this time
+        self._fund: dict[str, tuple[float, list]] = {}
+
+    async def _prints(self, coin: str, now: float) -> list:
+        hit = self._fund.get(coin)
+        if hit and now - hit[0] < 1800:
+            return hit[1]
+        try:
+            rows = await self.funding(coin)
+        except Exception as exc:                            # noqa: BLE001 - a missing funding feed books zero funding
+            logger.warning("tournament %s: funding failed: %s", coin, exc)
+            rows = hit[1] if hit else []
+        self._fund[coin] = (now, rows)
+        return rows
 
     async def step(self) -> list[str]:
         notes: list[str] = []
         now = self.clock()
         roster, positions, seen = self.book.roster(), self.book.positions(), self.book.seen()
+        self.book.save_roster(roster)                       # keeps the start time and any amendment that just joined
+        active = [BY_NAME[n] for n in roster["active"] if n in BY_NAME]
+        fresh: dict[str, tuple] = {}                        # coin -> (ts, bid, ask, mids) for bars not yet handled
+        mids_by, ts_by = {}, {}
         for coin in self.coins:
+            if now < self._next.get(coin, 0.0):
+                continue
             try:
                 bars = await self.bars(coin)
             except Exception as exc:                        # noqa: BLE001 - one coin down must not stop the rest
                 logger.warning("tournament %s: bars failed: %s", coin, exc)
+                self._next[coin] = now + 600
                 continue
             if len(bars) < SIGMA_BARS + 2:
+                self._next[coin] = now + 3600
                 continue
             ts, bid, ask = bars[-1]
-            if seen.get(coin) == ts or now - ts > MAX_BAR_AGE_S:
-                continue
             mids = [(b + a) / 2 for _, b, a in bars]
+            mids_by[coin], ts_by[coin] = mids, ts
+            if now - ts > MAX_BAR_AGE_S:                    # the market is shut: look again in a quarter of an hour
+                self._next[coin] = now + 900
+                continue
+            if seen.get(coin) == ts:                        # the next bar is not out yet
+                self._next[coin] = ts + 3630 if now < ts + 3630 else now + 120
+                continue
+            self._next[coin] = ts + 3600 + 30
+            fresh[coin] = (ts, bid, ask, mids)
+        for coin, (ts, bid, ask, mids) in fresh.items():
             s = sigma(mids)
             closed_now = set()                              # no re-entry by the same variant on its exit bar
             for key in [k for k in positions if k.startswith(coin + "|")]:
@@ -239,24 +345,36 @@ class Tournament:
                 why = self._exit(p, ts, mids[-1])
                 if why:
                     px = bid if p["side"] > 0 else ask
-                    gross = p["side"] * (px / p["entry"] - 1)
-                    net = gross - 2 * FEE_SIDE
-                    self.book.add_trade({"variant": p["variant"], "coin": coin, "side": p["side"], "opened": p["opened"], "closed": ts,
-                                         "entry": p["entry"], "exit": px, "why": why, "net": net, "usd": net * USD})
+                    fund = funding_cost(p["side"], await self._prints(coin, now), p["opened"], ts)
+                    net = p["side"] * (px / p["entry"] - 1) - 2 * FEE_SIDE - fund
+                    self.book.add_trade({"variant": p["variant"], "coin": coin, "class": CLASS_OF.get(coin, "?"), "side": p["side"],
+                                         "opened": p["opened"], "closed": ts, "entry": p["entry"], "exit": px, "why": why,
+                                         "funding": fund, "net": net, "usd": net * USD})
                     positions.pop(key)
                     closed_now.add(p["variant"])
                     notes.append(f"tournament {p['variant']} {coin}: closed {'long' if p['side'] > 0 else 'short'} ({why}) {net * 1e4:+.0f} bp")
             if s is not None:
-                for name in roster["active"]:
-                    key = f"{coin}|{name}"
-                    if key in positions or name in closed_now:
+                for v in active:
+                    key = f"{coin}|{v.name}"
+                    if key in positions or v.name in closed_now or v.kind in ("xsmom", "xsrev"):
                         continue
-                    side = signal(BY_NAME[name], mids)
+                    side = fund_signal(v, await self._prints(coin, now), ts) if v.kind == "fund" else signal(v, mids)
                     if side:
-                        v = BY_NAME[name]
-                        positions[key] = {"variant": name, "side": side, "entry": ask if side > 0 else bid, "mid": mids[-1], "opened": ts,
+                        positions[key] = {"variant": v.name, "side": side, "entry": ask if side > 0 else bid, "mid": mids[-1], "opened": ts,
                                           "due": ts + v.hold * 3600, "stop": STOP_SIGMA * s * math.sqrt(v.hold)}
             seen[coin] = ts
+        # the daily cross-section: only on the bar that ends at 00:00 UTC, and only for coins that have it
+        day_ts = {ts for ts, *_ in fresh.values() if ts % 86400 == 0}
+        for ts in day_ts:
+            for v in active:
+                if v.kind not in ("xsmom", "xsrev") or any(k.endswith("|" + v.name) for k in positions):
+                    continue
+                for coin, side in xs_legs(v, mids_by, ts_by, ts).items():
+                    if coin not in fresh:
+                        continue
+                    _, bid, ask, mids = fresh[coin]
+                    positions[f"{coin}|{v.name}"] = {"variant": v.name, "side": side, "entry": ask if side > 0 else bid, "mid": mids[-1],
+                                                     "opened": ts, "due": ts + v.hold * 3600, "stop": 9.0}
         self.book.save_positions(positions)
         self.book.save_seen(seen)
         notes += self.review(now)
@@ -330,13 +448,19 @@ def report(state_dir: Path) -> str:
     al = score(trades)
     o = [f"paper tournament (perp-rule-tournament-2026-12): {len(roster['active'])} variants on {len(COINS)} Kalshi perps, "
          f"day {days:.0f}; ${USD:.0f} a paper position; no real orders",
-         f"  all variants: {al['n']} closed trades, {al['mean'] * 1e4:+.1f} bp a trade after costs, ${al['usd']:+.2f}; {len(positions)} open"]
+         f"  all variants: {al['n']} closed trades, {al['mean'] * 1e4:+.1f} bp a trade after costs and funding, ${al['usd']:+.2f}; {len(positions)} open"]
     rows = sorted(roster["active"], key=lambda n: -score(by[n])["usd"])
     for name in rows:
         s = score(by[name])
         tag = "  FLAGGED" if name in roster["flagged"] else ""
-        o.append(f"  {name:22s} {s['n']:4d} trades  {s['mean'] * 1e4:+7.1f} bp  t {s['t']:+5.1f}  {s['wins']:4d} winners  ${s['usd']:+8.2f}{tag}"
-                 if s["n"] else f"  {name:22s}    no closed trades yet")
+        o.append(f"  {name:24s} {s['n']:4d} trades  {s['mean'] * 1e4:+7.1f} bp  t {s['t']:+5.1f}  {s['wins']:4d} winners  ${s['usd']:+8.2f}{tag}"
+                 if s["n"] else f"  {name:24s}    no closed trades yet")
+    cls = defaultdict(list)
+    for t in trades:
+        cls[t.get("class") or CLASS_OF.get(t["coin"], "?")].append(t)
+    if cls:
+        o.append("  by market type (for information; cuts and flags use the pooled line): "
+                 + ", ".join(f"{k} {score(v)['mean'] * 1e4:+.1f} bp x{len(v)}" for k, v in sorted(cls.items())))
     for name, c in roster["cut"].items():
         o.append(f"  cut: {name} ({c['n']} trades, {c['mean'] * 1e4:+.1f} bp, t {c['t']:+.1f}) on {dt.datetime.fromtimestamp(c['at'], UTC).date()}")
     nxt = (roster["last_review"] or roster["started"]) + REVIEW_EVERY_S

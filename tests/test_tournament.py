@@ -35,7 +35,11 @@ def test_paper_round_trip_at_the_quotes_with_fees(tmp_path):
 
     async def feed(coin):
         return bars
-    tour = T.Tournament(tmp_path, bars=feed, coins=("BTC",), clock=lambda: now["t"])
+    t_print = bars[-1][0] + 2 * 3600
+
+    async def prints(coin):
+        return [(t_print, 0.0005)]                          # one funding print, longs pay 5 bp
+    tour = T.Tournament(tmp_path, bars=feed, coins=("BTC",), clock=lambda: now["t"], funding=prints)
     asyncio.run(tour.step())
     pos = tour.book.positions()
     p = pos["BTC|brk-24h-hold4h"]
@@ -50,7 +54,9 @@ def test_paper_round_trip_at_the_quotes_with_fees(tmp_path):
         asyncio.run(tour.step())
     tr = {t["variant"]: t for t in tour.book.trades()}
     long = tr["brk-24h-hold4h"]
-    assert long["why"] == "time" and abs(long["net"] - (bars[-1][1] / p["entry"] - 1 - 2 * T.FEE_SIDE)) < 1e-12
+    assert long["why"] == "time" and abs(long["funding"] - 0.0005) < 1e-12
+    assert abs(long["net"] - (bars[-1][1] / p["entry"] - 1 - 2 * T.FEE_SIDE - 0.0005)) < 1e-12
+    assert abs(tr["fade-1h-hold4h-k2"]["funding"] + 0.0005) < 1e-12        # the short is paid it
     assert long["net"] < 0 and "BTC|brk-24h-hold4h" not in tour.book.positions()
 
 
@@ -69,3 +75,43 @@ def test_review_cuts_replaces_and_flags(tmp_path):
     rep = T.report(tmp_path)
     assert "FLAGGED" in rep and f"cut: {bad}" in rep and "no real orders" in rep
     assert T.decide({"n": 29, "t": -5.0, "mean": -0.01}) is None           # too few trades to cut
+
+
+def test_amendment_rules_and_roster(tmp_path):
+    assert len(T.COINS) == 45 and T.CLASS_OF["WTI"] == "energy" and len(T.XS_GROUP) == 9
+    v = T.Variant("fund", 24, 72, 0.0003)
+    assert v.name == "fund-24h-hold72h-k3bp"
+    now = 1_800_000_000
+    crowded = [(now - 3600 * h, 0.00012) for h in (1, 9, 17, 25)]          # three prints inside 24 hours: 3.6 bp
+    assert T.fund_signal(v, crowded, now) == -1 and T.fund_signal(v, [(t, -r) for t, r in crowded], now) == 1
+    assert T.fund_signal(v, crowded[:2], now) == 0
+    assert T.funding_cost(-1, crowded, now - 10 * 3600, now) == -2 * 0.00012
+    mids = {c: [100.0] * 30 + [100.0 + i] for i, c in enumerate(T.XS_GROUP)}  # each coin a little stronger than the last
+    ts = {c: 86400 * 20000 for c in T.XS_GROUP}
+    legs = T.xs_legs(T.Variant("xsmom", 24, 24), mids, ts, 86400 * 20000)
+    assert sorted(c for c, s in legs.items() if s > 0) == sorted(T.XS_GROUP[-2:]) and sum(legs.values()) == 0
+    assert T.xs_legs(T.Variant("xsrev", 24, 24), mids, ts, 86400 * 20000)[T.XS_GROUP[0]] == 1
+    assert T.xs_legs(T.Variant("xsmom", 24, 24), {c: mids[c] for c in T.XS_GROUP[:4]}, ts, 86400 * 20000) == {}
+    book = T.Book(tmp_path)
+    book.save_roster({"active": [v.name for v in T.ACTIVE], "cut": {}, "flagged": {}, "next_reserve": 0, "last_review": 5.0, "started": 1.0})
+    r = book.roster()                                                      # a book from before the amendment picks it up once
+    assert len(r["active"]) == 17 and "xsrev-24h-hold24h" in r["active"] and "2026-12-21b" in r["amendments"]
+    book.save_roster(r)
+    assert len(book.roster()["active"]) == 17
+
+
+def test_daily_cross_section_opens_four_legs(tmp_path):
+    t0 = 86400 * 20000 - 3600 * 299                                        # the 300th bar ends at 00:00 UTC
+    feeds = {c: _bars(300, seed=i + 1, t0=t0) for i, c in enumerate(T.XS_GROUP)}
+
+    async def feed(coin):
+        return feeds[coin]
+
+    async def none(coin):
+        return []
+    tour = T.Tournament(tmp_path, bars=feed, coins=T.XS_GROUP, clock=lambda: 86400 * 20000 + 60, funding=none)
+    asyncio.run(tour.step())
+    legs = [p for k, p in tour.book.positions().items() if k.endswith("|xsmom-24h-hold24h")]
+    assert len(legs) == 4 and sum(p["side"] for p in legs) == 0 and all(p["due"] == 86400 * 20001 for p in legs)
+    asyncio.run(tour.step())                                               # throttled: no second request this hour
+    assert all(v > 86400 * 20000 + 60 for v in tour._next.values())
