@@ -1,0 +1,103 @@
+{
+ "first_day": "1998-12-22",
+ "in_sample": {
+  "long-short, formation 1d, hold next open": {
+   "n": 4785,
+   "mean_bp": -7.84,
+   "t": -8.52,
+   "hit": 0.417
+  },
+  "long-short, formation 1d, hold 1 close": {
+   "n": 4785,
+   "mean_bp": -1.9,
+   "t": -1.14,
+   "hit": 0.489
+  },
+  "long-short, formation 1d, hold 2 closes": {
+   "n": 2393,
+   "mean_bp": 2.7,
+   "t": 0.79,
+   "hit": 0.504
+  },
+  "long-short, formation 1d, hold 5 closes": {
+   "n": 957,
+   "mean_bp": 6.44,
+   "t": 0.78,
+   "hit": 0.488
+  },
+  "long-short, formation 5d, hold next open": {
+   "n": 4781,
+   "mean_bp": -7.12,
+   "t": -7.47,
+   "hit": 0.421
+  },
+  "long-short, formation 5d, hold 1 close": {
+   "n": 4781,
+   "mean_bp": -2.9,
+   "t": -1.77,
+   "hit": 0.48
+  },
+  "long-short, formation 5d, hold 2 closes": {
+   "n": 2391,
+   "mean_bp": 2.74,
+   "t": 0.9,
+   "hit": 0.494
+  },
+  "long-short, formation 5d, hold 5 closes": {
+   "n": 957,
+   "mean_bp": 13.33,
+   "t": 1.85,
+   "hit": 0.498
+  },
+  "long-only vs mean, formation 1d, hold next open": {
+   "n": 4785,
+   "mean_bp": -3.94,
+   "t": -7.2,
+   "hit": 0.431
+  },
+  "long-only vs mean, formation 1d, hold 1 close": {
+   "n": 4785,
+   "mean_bp": -1.53,
+   "t": -1.59,
+   "hit": 0.483
+  },
+  "long-only vs mean, formation 1d, hold 2 closes": {
+   "n": 2393,
+   "mean_bp": 2.83,
+   "t": 1.46,
+   "hit": 0.511
+  },
+  "long-only vs mean, formation 1d, hold 5 closes": {
+   "n": 957,
+   "mean_bp": 4.25,
+   "t": 0.88,
+   "hit": 0.505
+  },
+  "long-only vs mean, formation 5d, hold next open": {
+   "n": 4781,
+   "mean_bp": -2.93,
+   "t": -5.23,
+   "hit": 0.435
+  },
+  "long-only vs mean, formation 5d, hold 1 close": {
+   "n": 4781,
+   "mean_bp": -0.58,
+   "t": -0.59,
+   "hit": 0.487
+  },
+  "long-only vs mean, formation 5d, hold 2 closes": {
+   "n": 2391,
+   "mean_bp": 3.52,
+   "t": 1.92,
+   "hit": 0.504
+  },
+  "long-only vs mean, formation 5d, hold 5 closes": {
+   "n": 957,
+   "mean_bp": 7.23,
+   "t": 1.76,
+   "hit": 0.514
+  }
+ },
+ "picked": {},
+ "verdict": "not supported (nothing passes in sample; out of sample not read)"
+}
