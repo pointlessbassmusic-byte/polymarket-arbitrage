@@ -1,4 +1,4 @@
-# Ideas program 5 (execution first): summary (draft 2026-12-22; closes when test 8.1 is scored)
+# Ideas program 5 (execution first): summary (closed 2026-12-22)
 
 {N} tests in 10 batches. The theme limits were relaxed; the safety and pre-registration rules were not. Every test named
 its fills and one part was net of costs. **Two passed the bar. One was an artefact and is withdrawn; the other is a marginal
@@ -29,6 +29,8 @@ and {JK} of {JN} jointly with programs 1 to 4.
   two-sigma moves. None passed; most lost 1 to 5 bp a fill after costs.
 - Night-against-day sorts across funds, down-gap buying, bond night to stock day, metal night reversal.
 - Drift after earnings and run-up before earnings in 28 very large stocks.
+- Selling the earnings straddle on the same stocks: -44 bp of strike an event at the bid (t -1.82), -86 bp since 2023. At mids
+  it is about zero, and buying it at the ask loses too.
 - An event calendar scan: 11 candidates from 108 cells on 2016-2020, none confirmed on 2021-2026.
 
 ## Useful by-products

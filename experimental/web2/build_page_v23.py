@@ -52,8 +52,8 @@ rows = [
      "caveat": "at one-minute fills SLV -4.3 bp, GLD -2.6 bp; resting orders at prior highs, lows, closes and implied-move levels lose 1 to 3 bp", "status": "REJECT", "status_label": "rejected"},
     {"idea": "Event calendar scan (11 event types, 5 series, night and day)", "evidence": "11 candidates on 2016-20 from 108 cells",
      "caveat": "none confirmed on 2021-26; gold nights into long-bond auction days came closest (t 1.79) and get a free forward read", "status": "REJECT", "status_label": "rejected"},
-    {"idea": "Earnings drift and run-up in large stocks", "evidence": "+8 bp over 20 days (t +0.4); run-up +5 bp (t +0.3)",
-     "caveat": "no drift to trade in very large stocks", "status": "REJECT", "status_label": "rejected"},
+    {"idea": "Earnings in large stocks: drift, run-up, selling the straddle", "evidence": "drift +8 bp over 20 days (t +0.4); run-up +5 bp (t +0.3); straddle sold at the bid -44 bp of strike (t -1.8)",
+     "caveat": "straddles are fairly priced at mids; seller and buyer both lose to the spread", "status": "REJECT", "status_label": "rejected"},
     {"idea": "Every Kalshi bucket bet, either direction", "evidence": "-48.5% to -2.9% a dollar over 7 tests", "caveat": "the spread beats both sides; ladder width test pending at Mandel",
      "status": "REJECT", "status_label": "rejected"},
 ]
@@ -108,7 +108,7 @@ data["fwd"] = {"cards": [
     "note": "Each bucket counts once, at its first fire. Return per dollar uses the recorded cost (ask plus fee where logged). Small samples: these rows are a record, not a verdict."}
 lead = ("Five pre-registered programs ran " + str(n_tests) + " tests against a false-discovery control, then fresh-data checks and Mandel's reproduction. "
         "Mandel registered two forward: a Fed-day risk-on basket (T-858) and a quarter-end skip for the bond month-end rule (T-859). Four more are on forward record here: "
-        "XLY minus XLP on Fed days, gold plus silver overnight, an SPY put spread at real option quotes, and a long-bond auction-day rule from program 4. Program 3's 30 forced-flow tests all failed a stricter three-part bar; program 4's 29 intraday tests passed three and showed the gold after-hours gain is real but smaller than the evening spread. Program 5 started from how trades are filled: one marginal pass (the SPY put spread entered weekly), while breakouts, price levels, an event scan and earnings drift all failed. Every Kalshi bucket bet lost to the spread. Version 2.2's links and verdicts below are unchanged.")
+        "XLY minus XLP on Fed days, gold plus silver overnight, an SPY put spread at real option quotes, and a long-bond auction-day rule from program 4. Program 3's 30 forced-flow tests all failed a stricter three-part bar; program 4's 29 intraday tests passed three and showed the gold after-hours gain is real but smaller than the evening spread. Program 5 started from how trades are filled: one marginal pass (the SPY put spread entered weekly), while breakouts, price levels, an event scan and three earnings trades all failed. Every Kalshi bucket bet lost to the spread. Version 2.2's links and verdicts below are unchanged.")
 tpl2 = open(os.path.join(HERE, "page_template_v23.html")).read().replace("LEAD;", json.dumps(lead) + ";")
 open(os.path.join(HERE, "web-v23.html"), "w").write(tpl2.replace("/*DATA*/null", json.dumps(data)))
 print("written; fires:", fires)

@@ -1,9 +1,9 @@
-# Ideas program 5 (execution first): summary (draft 2026-12-22; closes when test 8.1 is scored)
+# Ideas program 5 (execution first): summary (closed 2026-12-22)
 
-43 tests in 10 batches. The theme limits were relaxed; the safety and pre-registration rules were not. Every test named
+44 tests in 10 batches. The theme limits were relaxed; the safety and pre-registration rules were not. Every test named
 its fills and one part was net of costs. **Two passed the bar. One was an artefact and is withdrawn; the other is a marginal
 pass on forward paper record.** Nothing here is ready for money. BH at q 0.10 keeps 5 p-values within program 5
-and 35 of 201 jointly with programs 1 to 4.
+and 35 of 202 jointly with programs 1 to 4.
 
 ## What passed
 - **6.1 SPY put spread entered every week (FORWARD, experimental/forward/PUTSPREAD_W.md): a marginal pass.** Selling the
@@ -29,6 +29,8 @@ and 35 of 201 jointly with programs 1 to 4.
   two-sigma moves. None passed; most lost 1 to 5 bp a fill after costs.
 - Night-against-day sorts across funds, down-gap buying, bond night to stock day, metal night reversal.
 - Drift after earnings and run-up before earnings in 28 very large stocks.
+- Selling the earnings straddle on the same stocks: -44 bp of strike an event at the bid (t -1.82), -86 bp since 2023. At mids
+  it is about zero, and buying it at the ask loses too.
 - An event calendar scan: 11 candidates from 108 cells on 2016-2020, none confirmed on 2021-2026.
 
 ## Useful by-products
@@ -76,6 +78,7 @@ and 35 of 201 jointly with programs 1 to 4.
 | 7.3 | fade the prior day's range, exit at the close of the next half-hour bar, net; A SPY, B QQQ, C GLD | A -0.86 t -1.21 n 2623; B +0.22 t +0.22 n 2644; C -1.49 t -1.93 n 2607 | 0.887 | fail |  |
 | 7.4 | prior close as a level after a gap (limit at the prior close, exit 16:00), net; A SPY, B QQQ, C GLD | A -2.23 t -1.13 n 1579; B -3.47 t -1.44 n 1619; C +0.73 t +0.46 n 1173 | 0.871 | fail |  |
 | 7.5 | weekly open as a level (limit at the week's open, exit 16:00), net; A SPY, B QQQ, C TLT | A -3.11 t -1.08 n 719; B -5.12 t -1.41 n 694; C -3.68 t -1.68 n 577 | 0.859 | fail |  |
+| 8.1 | selling the earnings straddle at archived bids on the 2019 Dow stocks (return on strike, bp; t clustered by expiry month); B 2023-2026; C minus a non-earnings placebo | A -44.25 t -1.82 n 709; B -85.99 t -2.68 n 417; C -21.50 t -0.89 n 709 | 0.966 | fail |  |
 | 8.2 | drift after earnings: sign of the two-day reaction, held 20 days, stock minus SPY, net of 4 bp; B /reaction/ >= 3%; C 2023-2026 | A +8.07 t +0.38 n 729; B +31.79 t +1.01 n 350; C +22.93 t +0.82 n 433 | 0.353 | fail |  |
 | 8.3 | run-up before earnings: stock minus SPY over the 5 days before, net of 4 bp; B 2023-2026; C minus a placebo window 30 days later | A +4.76 t +0.33 n 729; B -8.62 t -0.45 n 433; C -4.45 t -0.27 n 729 | 0.370 | fail |  |
 | 9.1 | buy the one-sigma (VIX-implied) drop with a resting limit, exit 16:00, net; A SPY, B QQQ, C SPY 2021-2026 | A +0.50 t +0.11 n 454; B -4.98 t -0.99 n 535; C +0.34 t +0.06 n 255 | 0.457 | fail |  |
@@ -93,4 +96,3 @@ and 35 of 201 jointly with programs 1 to 4.
 | 10.9 | event scan: E10 session after a holiday, IWM-SPY, day window, lower than other sessions (A 2021-2026 confirmation, B 2016-2020 discovery, C partner fund) | A +11.42 t +1.21 n 52; B +24.94 t +2.66 n 40; C -18.32 t -1.24 n 92 | 0.114 | fail |  |
 | 10.10 | event scan: E11 long-bond auction day, GLD, night window, higher than other sessions (A 2021-2026 confirmation, B 2016-2020 discovery, C partner fund) | A +11.12 t +1.79 n 210; B +15.92 t +2.65 n 128; C +28.73 t +3.44 n 338 | 0.037 | fail |  |
 | 10.11 | event scan: E11 long-bond auction day, GLD, day window, lower than other sessions (A 2021-2026 confirmation, B 2016-2020 discovery, C partner fund) | A -0.83 t -0.17 n 210; B +15.53 t +2.60 n 128; C +13.11 t +1.83 n 338 | 0.566 | fail |  |
-| 8.1 | selling the earnings straddle at archived bids | quotes still downloading | | not scored | |

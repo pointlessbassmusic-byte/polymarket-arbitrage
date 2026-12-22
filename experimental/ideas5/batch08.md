@@ -48,3 +48,16 @@ Both fail.
 - 8.3 Run-up before earnings: +4.76 bp over 5 days net (t 0.33); 2023-2026 -8.62 bp; no excess over a placebo window.
 Fetch note for 8.1: the first run was stopped by hand to time the source (about 45 s a query whatever the filter); the
 truncated file tail was repaired, and the fetcher now keeps whole lines on resume.
+
+## After scoring 8.1 (2026-12-22, all 599 snapshot dates fetched, one of them empty)
+Fails. Selling the straddle at the bid loses 44.3 bp of strike an event (t -1.82, 709 events); 2023-2026 loses 86.0 bp
+(t -2.68); it does 21.5 bp worse than the same trade away from earnings (t -0.89).
+- At mids it loses 8.6 bp, so the option price is about fair and the spread is the cost.
+- It wins 54% of the time (median +42 bp) and loses on the tail. Worst: INTC, April 2026, -78% of strike (the stock went
+  from about 67 to 125 by expiry, over many days; checked in the bars, not a data error).
+- Checks after scoring (`check08.py`, records nothing): without the worst event -33.2 bp (t -1.46); trimming 1% each side
+  -26.4 bp (t -1.43). No outlier decides the verdict.
+- The other side does not work either. Buying at the ask loses 27.1 bp (t -1.07); 2023 on it makes +19.7 bp (t 0.67),
+  before 2023 it loses 93.9 bp. The inverse is seen on the same data and is not a candidate.
+- Limit: these are the 28 largest stocks of a 2019 list, held about 14 days to expiry. An exit the morning after the
+  report was not tested; it would pay the spread twice.

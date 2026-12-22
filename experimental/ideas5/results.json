@@ -611,10 +611,24 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "8.1",
+   "idea": "selling the earnings straddle at archived bids on the 2019 Dow stocks (return on strike, bp; t clustered by expiry month); B 2023-2026; C minus a non-earnings placebo",
+   "stat": "A -44.25 t -1.82 n 709 | B -85.99 t -2.68 n 417 | C -21.50 t -0.89 n 709",
+   "p": 0.9658941953566035,
+   "p_B": 0.9963719484230188,
+   "p_C": 0.8122157936906967,
+   "own_pass": false,
+   "reported": "at mids -8.6 bp; placebo -22.8 bp (n 700); mean credit 542 bp of strike (placebo 382); mean days held 14.0 (placebo 13.9); win rate 54%; worst event -7842 bp; skipped earnings {'no expiry': 4, 'split inside': 1}, placebo {'no expiry': 9}",
+   "batch": 8,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 43,
+ "n_tests": 44,
  "bh_cutoff_rank": 5,
- "joint_n": 201,
+ "joint_n": 202,
  "joint_cutoff_rank": 35
 }

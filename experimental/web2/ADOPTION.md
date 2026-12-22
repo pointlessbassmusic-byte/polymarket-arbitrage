@@ -288,3 +288,10 @@ it says nothing against T-170.
   and loses 2.5 to 6.3 bp when the spread is crossed. No new forward record. It supports holding to the next open
   (Mandel's T-955 and T-957) and argues against any evening exit. Sent to Mandel.
 - Program 4 closed: experimental/ideas4/SUMMARY.md.
+
+## 2026-12-22: program 5 closed (experimental/ideas5/SUMMARY.md)
+- 44 tests. Nothing for adoption. 6.1 (SPY put spread entered weekly) is a marginal pass on forward record
+  (forward/PUTSPREAD_W.md, amendment A1). 4.1 (SLV breakout) passed on half-hour bars and failed on one-minute fills: the code
+  still flags it, and it is not recommended.
+- Last test, 8.1: selling earnings straddles on 28 large stocks loses 44 bp of strike at the bid (t -1.82), about zero at mids.
+- Link weights and verdicts on the page are unchanged.
