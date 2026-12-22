@@ -1,0 +1,140 @@
+{
+ "DT-32 buy at 15:50 on the 15:50 signal": {
+  "in_sample": {
+   "n": 448,
+   "mean_bp": 22.95,
+   "t": 3.19,
+   "hit": 0.665
+  },
+  "oos": {
+   "n": 365,
+   "mean_bp": 15.94,
+   "t": 2.0,
+   "hit": 0.627
+  },
+  "oos_4bp": {
+   "n": 365,
+   "mean_bp": 13.94,
+   "t": 1.75,
+   "hit": 0.619
+  },
+  "oos_per_etf_net_bp": {
+   "SPY": 16.52,
+   "QQQ": 19.54,
+   "IWM": 5.03
+  },
+  "y2026_per_trade_net_bp": 15.1,
+  "dsr": 0.068
+ },
+ "buy at 15:30 on the 15:30 signal": {
+  "in_sample": {
+   "n": 442,
+   "mean_bp": 19.83,
+   "t": 3.25,
+   "hit": 0.624
+  },
+  "oos": {
+   "n": 379,
+   "mean_bp": 16.59,
+   "t": 2.11,
+   "hit": 0.615
+  },
+  "oos_4bp": {
+   "n": 379,
+   "mean_bp": 14.59,
+   "t": 1.86,
+   "hit": 0.604
+  },
+  "oos_per_etf_net_bp": {
+   "SPY": 10.12,
+   "QQQ": 19.2,
+   "IWM": 7.56
+  },
+  "y2026_per_trade_net_bp": 7.7,
+  "dsr": 0.084
+ },
+ "buy the close on the 15:50 signal": {
+  "in_sample": {
+   "n": 448,
+   "mean_bp": 25.75,
+   "t": 3.58,
+   "hit": 0.667
+  },
+  "oos": {
+   "n": 365,
+   "mean_bp": 15.19,
+   "t": 1.95,
+   "hit": 0.636
+  },
+  "oos_4bp": {
+   "n": 365,
+   "mean_bp": 13.19,
+   "t": 1.69,
+   "hit": 0.622
+  },
+  "oos_per_etf_net_bp": {
+   "SPY": 15.28,
+   "QQQ": 19.11,
+   "IWM": 3.47
+  },
+  "y2026_per_trade_net_bp": 15.5,
+  "dsr": 0.062
+ },
+ "buy the close on the 15:30 signal": {
+  "in_sample": {
+   "n": 442,
+   "mean_bp": 22.29,
+   "t": 3.48,
+   "hit": 0.656
+  },
+  "oos": {
+   "n": 379,
+   "mean_bp": 12.75,
+   "t": 1.7,
+   "hit": 0.62
+  },
+  "oos_4bp": {
+   "n": 379,
+   "mean_bp": 10.75,
+   "t": 1.43,
+   "hit": 0.604
+  },
+  "oos_per_etf_net_bp": {
+   "SPY": 6.56,
+   "QQQ": 15.35,
+   "IWM": 4.16
+  },
+  "y2026_per_trade_net_bp": -2.4,
+  "dsr": 0.036
+ },
+ "buy the close on the close signal": {
+  "in_sample": {
+   "n": 461,
+   "mean_bp": 20.99,
+   "t": 2.85,
+   "hit": 0.655
+  },
+  "oos": {
+   "n": 368,
+   "mean_bp": 16.35,
+   "t": 2.21,
+   "hit": 0.633
+  },
+  "oos_4bp": {
+   "n": 368,
+   "mean_bp": 14.35,
+   "t": 1.94,
+   "hit": 0.62
+  },
+  "oos_per_etf_net_bp": {
+   "SPY": 16.2,
+   "QQQ": 18.36,
+   "IWM": 3.5
+  },
+  "y2026_per_trade_net_bp": 18.5,
+  "dsr": 0.077
+ },
+ "share_1550_signals_still_weak_at_close": 0.846,
+ "share_close_signals_seen_at_1550": 0.819,
+ "verdict": "supported"
+}

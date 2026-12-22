@@ -718,5 +718,17 @@
   "cost": "10 bp round trip",
   "survivorship": "point in time, delisted names where Alpaca serves them",
   "family": "1 trial; cumulative daytrader N=1,210"
+ },
+ {
+  "id": "DT-32",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-31.md",
+  "status": "supported",
+  "claim": "SPY/QQQ/IWM: buying at 15:50 when the day's range position so far is below 0.30 and selling at the first later close with IBS>0.5 (max 5 sessions) has a positive mean net return.",
+  "statistic": "OOS (2022 on) per-entry-day mean net of 2 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0, t>=2; in-sample net>0; 2 of 3 ETFs; >0 at 4 bp",
+  "cost": "2 bp round trip",
+  "survivorship": "funds that exist today",
+  "family": "1 trial; cumulative daytrader N=1,211"
  }
 ]
