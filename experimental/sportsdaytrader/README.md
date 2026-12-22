@@ -26,7 +26,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-015 | pre-game drift, a day out into the start | 0.05 | FAIL | no predictability (slope 0.011, t 0.2); momentum -1.60c, fade -1.17c net of fee |
 | SDT-016 | head-to-head underdog, NBA and NHL (user's line, via Mandel) | 0.03 | INCONCLUSIVE | n 95 of 100; H underdogs win 22.1% at 25.4%, same shortfall as controls; all underdogs -3.51c (t -2.2) |
 | SDT-017 | tennis micro-stake paper book ($10, $0.50 a bet) with state tags: underdog, set margin, phase, momentum | 0.05 | recording | `harness/micro_paper.py`; reads the SDT-007 tick file, forward only |
-| SDT-018 | table-tennis underdog swing: $10 paper book, 8-minute holds, head-to-head and in-match tags, integrity screen (brief rule 9: any edge suspect) | 0.04 | recording | `harness/tt_paper.py`; session recorder |
+| SDT-018 | table-tennis underdog swing: $10 paper book, 8-minute holds, head-to-head and in-match tags, integrity screen (brief rule 9: any edge suspect) | 0.04 | **FAIL** | re-priced +3.3% a dollar, t 0.36 (n 97); second half negative; paper +31.9% was stale quotes. `reports/SDT-018_table_tennis_upset_swing.md` |
 | SDT-019 | table-tennis game momentum: exchangeability test on 12,612 results, no prices | 0.35 | FAIL | previous game's winner wins game 3 at 1-1 48.9% (n 5,756), game 5 at 2-2 48.4% (n 3,945); Holm 0.09; no momentum, reversal lean not established |
 | SDT-020 | table-tennis pre-match drift against the favourite (follow the money), plus the plain inverse of SDT-018 (user's idea, via Mandel) | 0.05 | recording | `rec_ttpre/` rules version 2 (registry seq 38); `harness/tt_pre.py` rows are not scored |
 | SDT-021 | table-tennis contrarian: follow in-play price jumps that defy the score (user's strategy) | 0.04 | recording | `harness/tt_contrarian.py`; first look 76 matches: 1 signal; plain inverse of SDT-018 -20.4c a share (n 43), -14.4c 30 s later |
@@ -61,6 +61,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     python3 h2h.py prep && python3 h2h.py                          # SDT-016
     python3 micro_paper.py run            # SDT-017 book (needs live_paper.py run alongside)
     python3 tt_paper.py history 30 && python3 tt_paper.py run     # SDT-018 results history, then recorder
+    python3 verdict_books.py && python3 tt_verdict.py             # SDT-018 verdict tables
     python3 tt_momentum.py                # SDT-019
     python3 fresh_book.py run             # first order book that postdates each paper signal
     python3 stale_fill.py                 # paper books re-priced at a later quote
