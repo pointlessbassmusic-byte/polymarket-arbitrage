@@ -30,6 +30,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-019 | table-tennis game momentum: exchangeability test on 12,612 results, no prices | 0.35 | FAIL | previous game's winner wins game 3 at 1-1 48.9% (n 5,756), game 5 at 2-2 48.4% (n 3,945); Holm 0.09; no momentum, reversal lean not established |
 | SDT-020 | table-tennis pre-match drift against the favourite (follow the money), plus the plain inverse of SDT-018 (user's idea, via Mandel) | 0.05 | recording | `rec_ttpre/` rules version 2 (registry seq 38); `harness/tt_pre.py` rows are not scored |
 | SDT-021 | table-tennis contrarian: follow in-play price jumps that defy the score (user's strategy) | 0.04 | recording | `harness/tt_contrarian.py`; first look 76 matches: 1 signal; plain inverse of SDT-018 -20.4c a share (n 43), -14.4c 30 s later |
+| SDT-022 | tennis exit rules: six variants on one set of entries (user request) | 0.04 | recording | `harness/exit_rules.py`; first look: no stop helps, `reports/SDT-022_first_look.md` |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | recording | `harness/live_paper.py`; needs a hosted process to reach its n |
 
 ## Layout
