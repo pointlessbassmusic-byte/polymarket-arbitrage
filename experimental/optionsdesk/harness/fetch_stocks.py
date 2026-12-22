@@ -19,7 +19,7 @@ def one(d):
     p = os.path.join(OUT, d + ".json")
     have = json.load(open(p)) if os.path.exists(p) else {}
     need = [s for s in fetch.UNIVERSE if s not in have]
-    todo = [need[i:i + 10] for i in range(0, len(need), 10)]
+    todo = [need[i:i + 5] for i in range(0, len(need), 5)]
     while todo:
         grp = todo.pop()
         st, rows = fetch.dolt("options", "SELECT act_symbol, expiration, strike, call_put, bid, ask, delta FROM option_chain "

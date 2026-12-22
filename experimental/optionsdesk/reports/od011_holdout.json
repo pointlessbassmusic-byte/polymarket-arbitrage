@@ -1,0 +1,284 @@
+{
+ "fit 2020-2023": {
+  "quote cost (printed before payoffs)": {
+   "call 0.20": {
+    "entries": 1385,
+    "half_spread_share_of_mid": 0.049,
+    "mean_ask_usd": 380.1,
+    "mean_distance_from_spot": 0.114
+   },
+   "call 0.10": {
+    "entries": 1344,
+    "half_spread_share_of_mid": 0.09,
+    "mean_ask_usd": 171.1,
+    "mean_distance_from_spot": 0.171
+   },
+   "call 0.05": {
+    "entries": 1165,
+    "half_spread_share_of_mid": 0.155,
+    "mean_ask_usd": 83.5,
+    "mean_distance_from_spot": 0.209
+   },
+   "put 0.20": {
+    "entries": 1386,
+    "half_spread_share_of_mid": 0.038,
+    "mean_ask_usd": 498.2,
+    "mean_distance_from_spot": 0.1
+   },
+   "put 0.10": {
+    "entries": 1370,
+    "half_spread_share_of_mid": 0.061,
+    "mean_ask_usd": 239.4,
+    "mean_distance_from_spot": 0.164
+   },
+   "put 0.05": {
+    "entries": 1288,
+    "half_spread_share_of_mid": 0.11,
+    "mean_ask_usd": 119.8,
+    "mean_distance_from_spot": 0.221
+   }
+  },
+  "results": {
+   "call 0.20": {
+    "n": 48,
+    "mean": 0.3457,
+    "sd": 1.619,
+    "t": 1.48,
+    "entries": 1385,
+    "share_in_money": 0.222,
+    "share_profitable": 0.191,
+    "pooled_mean": 0.353,
+    "pooled_mean_without_best_1pct": 0.129,
+    "best": 37.6,
+    "mean_mid": 0.423,
+    "months_positive": 0.438,
+    "mean_stock_return": 0.0184
+   },
+   "call 0.10": {
+    "n": 48,
+    "mean": 0.3961,
+    "sd": 2.2303,
+    "t": 1.23,
+    "entries": 1344,
+    "share_in_money": 0.111,
+    "share_profitable": 0.095,
+    "pooled_mean": 0.411,
+    "pooled_mean_without_best_1pct": -0.002,
+    "best": 63.8,
+    "mean_mid": 0.527,
+    "months_positive": 0.333,
+    "mean_stock_return": 0.0184
+   },
+   "call 0.05": {
+    "n": 48,
+    "mean": 0.4221,
+    "sd": 2.7551,
+    "t": 1.06,
+    "entries": 1165,
+    "share_in_money": 0.052,
+    "share_profitable": 0.051,
+    "pooled_mean": 0.44,
+    "pooled_mean_without_best_1pct": -0.203,
+    "best": 106.4,
+    "mean_mid": 0.669,
+    "months_positive": 0.312,
+    "mean_stock_return": 0.021
+   },
+   "put 0.20": {
+    "n": 48,
+    "mean": -0.1067,
+    "sd": 2.5968,
+    "t": -0.28,
+    "entries": 1386,
+    "share_in_money": 0.167,
+    "share_profitable": 0.135,
+    "pooled_mean": -0.117,
+    "pooled_mean_without_best_1pct": -0.382,
+    "best": 41.8,
+    "mean_mid": -0.083,
+    "months_positive": 0.208,
+    "mean_stock_return": 0.0184
+   },
+   "put 0.10": {
+    "n": 48,
+    "mean": -0.011,
+    "sd": 4.5258,
+    "t": -0.02,
+    "entries": 1370,
+    "share_in_money": 0.057,
+    "share_profitable": 0.053,
+    "pooled_mean": -0.086,
+    "pooled_mean_without_best_1pct": -0.563,
+    "best": 139.0,
+    "mean_mid": 0.024,
+    "months_positive": 0.104,
+    "mean_stock_return": 0.02
+   },
+   "put 0.05": {
+    "n": 47,
+    "mean": 0.3157,
+    "sd": 7.2132,
+    "t": 0.3,
+    "entries": 1288,
+    "share_in_money": 0.026,
+    "share_profitable": 0.025,
+    "pooled_mean": -0.183,
+    "pooled_mean_without_best_1pct": -0.797,
+    "best": 139.0,
+    "mean_mid": 0.394,
+    "months_positive": 0.085,
+    "mean_stock_return": 0.0188
+   }
+  },
+  "skipped": {
+   "C 0.05 no strike that far out": 223,
+   "P 0.05 no strike that far out": 100,
+   "C 0.1 no strike that far out": 44,
+   "no chain": 46,
+   "P 0.1 no strike that far out": 18,
+   "split between entry and expiry": 12,
+   "C 0.2 no strike that far out": 3,
+   "P 0.2 no strike that far out": 2
+  }
+ },
+ "hold-out 2024-2026": {
+  "quote cost (printed before payoffs)": {
+   "call 0.20": {
+    "entries": 978,
+    "half_spread_share_of_mid": 0.071,
+    "mean_ask_usd": 374.8,
+    "mean_distance_from_spot": 0.121
+   },
+   "call 0.10": {
+    "entries": 884,
+    "half_spread_share_of_mid": 0.133,
+    "mean_ask_usd": 160.7,
+    "mean_distance_from_spot": 0.175
+   },
+   "call 0.05": {
+    "entries": 723,
+    "half_spread_share_of_mid": 0.248,
+    "mean_ask_usd": 78.2,
+    "mean_distance_from_spot": 0.211
+   },
+   "put 0.20": {
+    "entries": 978,
+    "half_spread_share_of_mid": 0.055,
+    "mean_ask_usd": 451.5,
+    "mean_distance_from_spot": 0.091
+   },
+   "put 0.10": {
+    "entries": 967,
+    "half_spread_share_of_mid": 0.094,
+    "mean_ask_usd": 211.2,
+    "mean_distance_from_spot": 0.15
+   },
+   "put 0.05": {
+    "entries": 883,
+    "half_spread_share_of_mid": 0.202,
+    "mean_ask_usd": 107.0,
+    "mean_distance_from_spot": 0.202
+   }
+  },
+  "results": {
+   "call 0.20": {
+    "n": 33,
+    "mean": 0.6352,
+    "sd": 1.6385,
+    "t": 2.23,
+    "entries": 978,
+    "share_in_money": 0.224,
+    "share_profitable": 0.206,
+    "pooled_mean": 0.636,
+    "pooled_mean_without_best_1pct": 0.367,
+    "best": 39.0,
+    "mean_mid": 0.722,
+    "months_positive": 0.545,
+    "mean_stock_return": 0.0299
+   },
+   "call 0.10": {
+    "n": 33,
+    "mean": 0.5823,
+    "sd": 2.2754,
+    "t": 1.47,
+    "entries": 884,
+    "share_in_money": 0.113,
+    "share_profitable": 0.105,
+    "pooled_mean": 0.659,
+    "pooled_mean_without_best_1pct": 0.203,
+    "best": 72.4,
+    "mean_mid": 0.691,
+    "months_positive": 0.424,
+    "mean_stock_return": 0.0288
+   },
+   "call 0.05": {
+    "n": 33,
+    "mean": 0.0175,
+    "sd": 2.1833,
+    "t": 0.05,
+    "entries": 723,
+    "share_in_money": 0.053,
+    "share_profitable": 0.047,
+    "pooled_mean": 0.156,
+    "pooled_mean_without_best_1pct": -0.461,
+    "best": 91.2,
+    "mean_mid": 0.194,
+    "months_positive": 0.303,
+    "mean_stock_return": 0.0254
+   },
+   "put 0.20": {
+    "n": 33,
+    "mean": -0.3562,
+    "sd": 0.8404,
+    "t": -2.43,
+    "entries": 978,
+    "share_in_money": 0.165,
+    "share_profitable": 0.139,
+    "pooled_mean": -0.354,
+    "pooled_mean_without_best_1pct": -0.479,
+    "best": 20.6,
+    "mean_mid": -0.313,
+    "months_positive": 0.182,
+    "mean_stock_return": 0.0299
+   },
+   "put 0.10": {
+    "n": 33,
+    "mean": -0.4944,
+    "sd": 0.8639,
+    "t": -3.29,
+    "entries": 967,
+    "share_in_money": 0.063,
+    "share_profitable": 0.058,
+    "pooled_mean": -0.5,
+    "pooled_mean_without_best_1pct": -0.711,
+    "best": 41.9,
+    "mean_mid": -0.447,
+    "months_positive": 0.182,
+    "mean_stock_return": 0.0308
+   },
+   "put 0.05": {
+    "n": 33,
+    "mean": -0.5618,
+    "sd": 0.9758,
+    "t": -3.31,
+    "entries": 883,
+    "share_in_money": 0.024,
+    "share_profitable": 0.024,
+    "pooled_mean": -0.585,
+    "pooled_mean_without_best_1pct": -0.897,
+    "best": 60.8,
+    "mean_mid": -0.507,
+    "months_positive": 0.121,
+    "mean_stock_return": 0.0275
+   }
+  },
+  "skipped": {
+   "C 0.05 no strike that far out": 255,
+   "split between entry and expiry": 14,
+   "P 0.05 no strike that far out": 95,
+   "C 0.1 no strike that far out": 94,
+   "no chain": 5,
+   "P 0.1 no strike that far out": 11
+  }
+ }
+}
