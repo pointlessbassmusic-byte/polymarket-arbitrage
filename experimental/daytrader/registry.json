@@ -802,5 +802,17 @@
   "cost": "12 bp round trip including the hedge",
   "survivorship": "funds that exist today",
   "family": "6 candidates; cumulative daytrader N=1,223"
+ },
+ {
+  "id": "DT-39",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-39.md",
+  "status": "not_supported",
+  "claim": "Holding IBIT from the close to the next open or one or two closes when BTC shows short-horizon momentum at 15:00 ET (best of four signals, picked on BTC 2019-2023) has a positive mean net return.",
+  "statistic": "IBIT 2024-01 on, mean net of 6 bp; NW t (5 lags, unrounded)",
+  "pass_bar": "net>0, t>=2, above no-signal holds, >0 at 12 bp, ETHA >0",
+  "cost": "6 bp round trip (assumed fund cost)",
+  "survivorship": "coins with US spot funds today",
+  "family": "12 candidates; cumulative daytrader N=1,235"
  }
 ]
