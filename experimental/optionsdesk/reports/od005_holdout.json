@@ -1,0 +1,138 @@
+{
+ "fit 2020-2023": {
+  "e pooled": {
+   "n": 0
+  },
+  "e month-clustered": {
+   "n": 0,
+   "mean": null,
+   "t": null
+  },
+  "e by stock": {
+   "MARA": {
+    "n": 0
+   },
+   "COIN": {
+    "n": 0
+   }
+  },
+  "f bitcoin >= 20% below 90-day high": {
+   "n": 0
+  },
+  "f month-clustered": {
+   "n": 0,
+   "mean": null,
+   "t": null
+  },
+  "f other months": {
+   "n": 0
+  },
+  "f other month-clustered": {
+   "n": 0,
+   "mean": null,
+   "t": null
+  },
+  "f welch_t (months)": null,
+  "skipped": {
+   "MARA no chain": 54,
+   "COIN no chain": 65
+  }
+ },
+ "hold-out 2024-2026": {
+  "e pooled": {
+   "n": 43,
+   "mean": -0.1374,
+   "sd": 3.7064,
+   "t": -0.24,
+   "median": -1.0,
+   "share_in_money": 0.163,
+   "share_profitable": 0.14,
+   "mean_without_best": -0.6816,
+   "best": 22.72,
+   "mean_mid": -0.1178,
+   "half_spread_share": 0.063,
+   "mean_ask_usd": 286.7
+  },
+  "e month-clustered": {
+   "n": 27,
+   "mean": -0.2079,
+   "sd": 2.4621,
+   "t": -0.44
+  },
+  "e by stock": {
+   "MARA": {
+    "n": 27,
+    "mean": -0.5461,
+    "sd": 1.2336,
+    "t": -2.3,
+    "median": -1.001,
+    "share_in_money": 0.185,
+    "share_profitable": 0.148,
+    "mean_without_best": -0.7419,
+    "best": 4.54,
+    "mean_mid": -0.5334,
+    "half_spread_share": 0.059,
+    "mean_ask_usd": 93.0
+   },
+   "COIN": {
+    "n": 16,
+    "mean": 0.5522,
+    "sd": 5.9176,
+    "t": 0.37,
+    "median": -1.0,
+    "share_in_money": 0.125,
+    "share_profitable": 0.125,
+    "mean_without_best": -0.9255,
+    "best": 22.72,
+    "mean_mid": 0.5837,
+    "half_spread_share": 0.07,
+    "mean_ask_usd": 613.4
+   }
+  },
+  "f bitcoin >= 20% below 90-day high": {
+   "n": 13,
+   "mean": -0.2855,
+   "sd": 1.6399,
+   "t": -0.63,
+   "median": -1.0,
+   "share_in_money": 0.231,
+   "share_profitable": 0.231,
+   "mean_without_best": -0.688,
+   "best": 4.54,
+   "mean_mid": -0.2646,
+   "half_spread_share": 0.122,
+   "mean_ask_usd": 275.1
+  },
+  "f month-clustered": {
+   "n": 7,
+   "mean": -0.1487,
+   "sd": 1.2808,
+   "t": -0.31
+  },
+  "f other months": {
+   "n": 30,
+   "mean": -0.0733,
+   "sd": 4.3323,
+   "t": -0.09,
+   "median": -1.0,
+   "share_in_money": 0.133,
+   "share_profitable": 0.1,
+   "mean_without_best": -0.8592,
+   "best": 22.72,
+   "mean_mid": -0.0541,
+   "half_spread_share": 0.038,
+   "mean_ask_usd": 291.7
+  },
+  "f other month-clustered": {
+   "n": 20,
+   "mean": -0.2287,
+   "sd": 2.7885,
+   "t": -0.37
+  },
+  "f welch_t (months)": 0.1,
+  "skipped": {
+   "MARA no chain": 54,
+   "COIN no chain": 65
+  }
+ }
+}

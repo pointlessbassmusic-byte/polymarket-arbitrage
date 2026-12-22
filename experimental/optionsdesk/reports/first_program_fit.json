@@ -1,0 +1,172 @@
+[
+ {
+  "period": "fit 2025",
+  "OD-001": {
+   "days": 237,
+   "signal_days": 29,
+   "skipped": {
+    "A leg missing": 226,
+    "B leg missing": 229,
+    "no chain": 13
+   },
+   "stock_bp_signal": {
+    "n": 29,
+    "mean": 4.5059,
+    "sd": 148.1298,
+    "t": 0.16
+   },
+   "stock_bp_other": {
+    "n": 208,
+    "mean": 3.6732,
+    "sd": 120.4692,
+    "t": 0.44
+   },
+   "A": {
+    "signal": {
+     "n": 2,
+     "mean": 142.4,
+     "sd": 371.2311,
+     "t": 0.54
+    },
+    "other": {
+     "n": 9,
+     "mean": -218.9889,
+     "sd": 198.9287,
+     "t": -3.3
+    },
+    "welch_t": 1.33,
+    "signal_mid": {
+     "n": 2,
+     "mean": 149.25,
+     "sd": 374.413,
+     "t": 0.56
+    },
+    "all_days_quote": {
+     "n": 11,
+     "mean": -153.2818,
+     "sd": 258.4774,
+     "t": -1.97
+    },
+    "all_days_mid": {
+     "n": 11,
+     "mean": -148.2727,
+     "sd": 259.7856,
+     "t": -1.89
+    },
+    "mean_premium_usd": 811.5
+   },
+   "B": {
+    "signal": {
+     "n": 2,
+     "mean": 80.3,
+     "sd": 149.1995,
+     "t": 0.76
+    },
+    "other": {
+     "n": 6,
+     "mean": -95.7,
+     "sd": 185.6209,
+     "t": -1.26
+    },
+    "welch_t": 1.35,
+    "signal_mid": {
+     "n": 2,
+     "mean": 87.0,
+     "sd": 147.7853,
+     "t": 0.83
+    },
+    "all_days_quote": {
+     "n": 8,
+     "mean": -51.7,
+     "sd": 185.5494,
+     "t": -0.79
+    },
+    "all_days_mid": {
+     "n": 8,
+     "mean": -38.5625,
+     "sd": 171.4725,
+     "t": -0.64
+    },
+    "mean_credit_quote_usd": 256.2,
+    "mean_credit_mid_usd": 259.9,
+    "mean_width_usd": 1675.0
+   }
+  },
+  "OD-002": {
+   "events_scored": 19,
+   "skipped": {
+    "002 leg missing": 97,
+    "002 non-positive bid or ask": 1,
+    "002 no chain": 1
+   },
+   "short": {
+    "n": 17,
+    "mean": -0.0711,
+    "sd": 0.1896,
+    "t": -1.55,
+    "events": 19
+   },
+   "short_hi": {
+    "n": 17,
+    "mean": -0.0816,
+    "sd": 0.1945,
+    "t": -1.73,
+    "events": 19
+   },
+   "short_mid": {
+    "n": 17,
+    "mean": 0.1659,
+    "sd": 0.2052,
+    "t": 3.33,
+    "events": 19
+   },
+   "long": {
+    "n": 17,
+    "mean": -0.2959,
+    "sd": 0.2221,
+    "t": -5.49,
+    "events": 19
+   },
+   "long_hi": {
+    "n": 17,
+    "mean": -0.304,
+    "sd": 0.2225,
+    "t": -5.63,
+    "events": 19
+   },
+   "long_mid": {
+    "n": 17,
+    "mean": -0.1443,
+    "sd": 0.1806,
+    "t": -3.29,
+    "events": 19
+   },
+   "entry_cost_share_of_mid_credit": 0.123,
+   "mean_mid_credit_usd": 1125.3,
+   "mean_width_usd": 1910.5
+  },
+  "OD-003": {
+   "events_scored": 1,
+   "skipped": {
+    "003 leg missing": 114,
+    "003 no chain": 3
+   },
+   "r": {
+    "n": 1,
+    "mean": -0.446778042959427,
+    "t": null
+   },
+   "r_hi": {
+    "n": 1,
+    "mean": -0.4529832935560858,
+    "t": null
+   },
+   "r_mid": {
+    "n": 1,
+    "mean": -0.4270072992700728,
+    "t": null
+   },
+   "round_trip_cost_share_of_premium": 0.028
+  }
+ }
+]

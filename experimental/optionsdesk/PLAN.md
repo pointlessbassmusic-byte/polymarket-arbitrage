@@ -59,3 +59,9 @@ bitcoin-linked stock (MSTR) when bitcoin is at a local low, and for SPY calls an
 Registered as **OD-004** (four trials, hold to expiry, bought at the ask). VIX options are parked: neither free
 source quotes them. A current-day table of MSTR calls (price, break-even, what bitcoin move that needs) goes in the
 report as information; it is not a test and not a recommendation.
+
+## Update 2026-12-22
+
+See `reports/REPORT-2026-12-22.md`. DoltHub can score hold-to-expiry structures only, so ideas 1-3 as first written
+are blocked; ideas 5, 6, 7 and a hold-to-expiry form of idea 2 are the ones free history can test. Ideas 1, 4 and 10
+need a forward capture of Alpaca snapshots.

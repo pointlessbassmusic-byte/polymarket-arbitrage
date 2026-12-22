@@ -1,0 +1,123 @@
+{
+ "fit 2020-2023": {
+  "a MSTR 0.20-delta call": {
+   "n": 20,
+   "mean": 1.1785,
+   "sd": 4.5715,
+   "t": 1.15,
+   "median": -1.0,
+   "share_in_money": 0.25,
+   "share_profitable": 0.25,
+   "mean_without_best": 0.5312,
+   "best": 13.48,
+   "mean_mid": 2.08,
+   "half_spread_share": 0.322,
+   "mean_ask_usd": 1954.0
+  },
+  "b MSTR call, bitcoin >= 20% below 90-day high": {
+   "n": 6,
+   "mean": -1.0001,
+   "sd": 0.0001,
+   "t": -25313.64,
+   "median": -1.0,
+   "share_in_money": 0,
+   "share_profitable": 0,
+   "mean_without_best": -1.0001,
+   "best": -1.0,
+   "mean_mid": -1.0,
+   "half_spread_share": 0.245,
+   "mean_ask_usd": 2864.2
+  },
+  "b other months": {
+   "n": 14,
+   "mean": 2.1121,
+   "sd": 5.2359,
+   "t": 1.51,
+   "median": -1.0,
+   "share_in_money": 0.357,
+   "share_profitable": 0.357,
+   "mean_without_best": 1.238,
+   "best": 13.48,
+   "mean_mid": 3.4,
+   "half_spread_share": 0.355,
+   "mean_ask_usd": 1563.9
+  },
+  "b welch_t": -2.22,
+  "c SPY 0.20-delta call": {
+   "n": 47,
+   "mean": 0.0214,
+   "sd": 2.1089,
+   "t": 0.07,
+   "median": -1.0,
+   "share_in_money": 0.255,
+   "share_profitable": 0.234,
+   "mean_without_best": -0.1505,
+   "best": 7.93,
+   "mean_mid": 0.0299,
+   "half_spread_share": 0.007,
+   "mean_ask_usd": 242.0
+  },
+  "d SPY 0.20-delta put": {
+   "n": 47,
+   "mean": -0.2256,
+   "sd": 2.7362,
+   "t": -0.57,
+   "median": -1.0,
+   "share_in_money": 0.106,
+   "share_profitable": 0.106,
+   "mean_without_best": -0.5614,
+   "best": 15.22,
+   "mean_mid": -0.2209,
+   "half_spread_share": 0.004,
+   "mean_ask_usd": 433.5
+  },
+  "skipped": {
+   "MSTR no chain": 61,
+   "SPY stale": 1
+  }
+ },
+ "hold-out 2024-2026": {
+  "a MSTR 0.20-delta call": {
+   "n": 0
+  },
+  "b MSTR call, bitcoin >= 20% below 90-day high": {
+   "n": 0
+  },
+  "b other months": {
+   "n": 0
+  },
+  "b welch_t": null,
+  "c SPY 0.20-delta call": {
+   "n": 33,
+   "mean": 0.5027,
+   "sd": 3.4684,
+   "t": 0.83,
+   "median": -1.0,
+   "share_in_money": 0.273,
+   "share_profitable": 0.242,
+   "mean_without_best": 0.0208,
+   "best": 15.92,
+   "mean_mid": 0.5144,
+   "half_spread_share": 0.006,
+   "mean_ask_usd": 324.8
+  },
+  "d SPY 0.20-delta put": {
+   "n": 33,
+   "mean": -0.748,
+   "sd": 1.1596,
+   "t": -3.71,
+   "median": -1.0,
+   "share_in_money": 0.091,
+   "share_profitable": 0.061,
+   "mean_without_best": -0.9462,
+   "best": 5.59,
+   "mean_mid": -0.7471,
+   "half_spread_share": 0.004,
+   "mean_ask_usd": 521.4
+  },
+  "skipped": {
+   "MSTR no chain": 61,
+   "SPY stale": 1
+  }
+ }
+}

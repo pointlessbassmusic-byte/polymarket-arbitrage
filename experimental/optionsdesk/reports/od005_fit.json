@@ -1,0 +1,41 @@
+{
+ "fit 2020-2023": {
+  "e pooled": {
+   "n": 0
+  },
+  "e month-clustered": {
+   "n": 0,
+   "mean": null,
+   "t": null
+  },
+  "e by stock": {
+   "MARA": {
+    "n": 0
+   },
+   "COIN": {
+    "n": 0
+   }
+  },
+  "f bitcoin >= 20% below 90-day high": {
+   "n": 0
+  },
+  "f month-clustered": {
+   "n": 0,
+   "mean": null,
+   "t": null
+  },
+  "f other months": {
+   "n": 0
+  },
+  "f other month-clustered": {
+   "n": 0,
+   "mean": null,
+   "t": null
+  },
+  "f welch_t (months)": null,
+  "skipped": {
+   "MARA no chain": 54,
+   "COIN no chain": 65
+  }
+ }
+}
