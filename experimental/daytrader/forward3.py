@@ -8,7 +8,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from experimental.daytrader.forward1 import SYMS, START, ledger, summary
+from experimental.daytrader.forward1 import SYMS, START, ledger
+from experimental.daytrader.forward_common import update
 from experimental.daytrader.program1 import OUT
 from experimental.daytrader.sip import Client
 
@@ -44,12 +45,8 @@ def main():
     allr = [dict(r, sym=s) for s in SYMS for r in ledger(sessions10(raw.get(s, []), now), start)]
     for r in allr:
         r["pos_1550"] = r.pop("pos_1530")
-    allr.sort(key=lambda r: (r["entry_day"], r["sym"]))
-    out = {"id": "FWD-3", "start": start, "built_utc": now.strftime("%Y-%m-%dT%H:%MZ"), "summary": summary(allr),
-           "closed": sum(r["status"] == "closed" for r in allr), "open": sum(r["status"] == "open" for r in allr), "trades": allr}
-    if start == START:
-        (OUT / "forward3.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps({k: v for k, v in out.items() if k != "trades"}, indent=1))
+    out = update(OUT / "forward3.json", "FWD-3", start, allr, ["net_bp_primary", "net_bp_secondary"], write=start == START)
+    print(json.dumps({k: v for k, v in out.items() if k != "events"}, indent=1))
 
 
 if __name__ == "__main__":

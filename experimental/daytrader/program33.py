@@ -39,13 +39,14 @@ def main():
 
     def st(lo, hi, c=2):
         x = np.array([v for d, v in S.items() if lo <= d < hi]) - c
-        return {"n": int(len(x)), "mean_bp": round(float(x.mean()), 2), "t": round(float(nw_t(list(x))), 2), "hit": round(float((x > 0).mean()), 3)}
+        t = float(nw_t(list(x)))
+        return {"n": int(len(x)), "mean_bp": round(float(x.mean()), 2), "t": round(t, 2), "t_unrounded": t, "hit": round(float((x > 0).mean()), 3)}
     per = {s: round(float(np.mean([r for d, h, r in T[s] if d >= OOS0])) - 2, 2) for s in MAIN}
     a = {"in_sample": st(0, OOS0), "oos": st(OOS0, 10**9), "oos_4bp": st(OOS0, 10**9, 4), "oos_per_etf_net_bp": per,
          "avg_hold_sessions": round(float(np.mean([h for s in MAIN for d, h, r in T[s]])), 2),
          "y2026_per_trade_net_bp": round(float(np.mean([r for s in MAIN for d, h, r in T[s] if d >= 20260101])) - 2, 1),
          "dsr": round(dsr([v - 2 for d, v in S.items() if d >= OOS0], N_TRIALS), 3)}
-    ok = a["oos"]["mean_bp"] > 0 and a["oos"]["t"] >= 2 and a["in_sample"]["mean_bp"] > 0 and sum(v > 0 for v in per.values()) >= 2 and a["oos_4bp"]["mean_bp"] > 0
+    ok = a["oos"]["mean_bp"] > 0 and a["oos"]["t_unrounded"] >= 2 and a["in_sample"]["mean_bp"] > 0 and sum(v > 0 for v in per.values()) >= 2 and a["oos_4bp"]["mean_bp"] > 0
     out = {"DT-34 entry and exit at 15:50": a, "DT-32 entry 15:50, exit on close signal": view(D, K1550, "slot"), "verdict": "supported" if ok else "not supported"}
     (OUT / "program33.json").write_text(json.dumps(out, indent=1))
     for k, v in out.items():

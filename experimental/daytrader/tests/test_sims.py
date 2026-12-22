@@ -163,3 +163,19 @@ def test_forward4_ledger_exits_on_1550_position():
     assert rows[0]["exit_day"] == 3 and rows[0]["sessions"] == 2
     assert abs(rows[0]["net_bp"] - (1e4 * __import__("math").log(1.02) - 2)) < 0.06
     assert rows[1]["status"] == "open" and rows[1]["entry_day"] == 4
+
+
+def test_forward_common_append_only_and_mismatch():
+    from experimental.daytrader.forward_common import to_events, merge, stat
+    t1 = [{"sym": "SPY", "entry_day": 1, "pos_1550": 0.1, "status": "open"}]
+    ev, app, mm = merge([], to_events(t1, ["net_bp"]))
+    assert len(ev) == 1 and len(app) == 1 and not mm and "written_utc" in ev[0]
+    t2 = [{"sym": "SPY", "entry_day": 1, "pos_1550": 0.1, "status": "closed", "exit_day": 3, "sessions": 2, "net_bp": 12.0}]
+    ev2, app2, mm2 = merge(ev, to_events(t2, ["net_bp"]))
+    assert len(ev2) == 2 and len(app2) == 1 and not mm2 and ev2[0] is ev[0]
+    t3 = [dict(t2[0], net_bp=40.0)]
+    ev3, app3, mm3 = merge(ev2, to_events(t3, ["net_bp"]))
+    assert not app3 and mm3 and [e for e in ev3 if e["type"] == "exit"][0]["net_bp"] == 12.0
+    ev4, app4, mm4 = merge(ev2, [])
+    assert len(ev4) == 2 and len(mm4) == 2
+    assert stat(ev2, "net_bp")["closed_trades"] == 1

@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 
 from experimental.daytrader.program1 import OUT
 from experimental.daytrader.sip import Client
+from experimental.daytrader.forward_common import update
 
 NY = ZoneInfo("America/New_York")
 SYMS = ["SPY", "QQQ", "IWM"]
@@ -82,14 +83,8 @@ def main():
     raw = Client().bars(SYMS, "30Min", d0.strftime("%Y-%m-%d"), (now - timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ"), "split")
     L = {s: ledger(sessions(raw.get(s, []), now), start) for s in SYMS}
     allr = [dict(r, sym=s) for s in SYMS for r in L[s]]
-    allr.sort(key=lambda r: (r["entry_day"], r["sym"]))
-    out = {"id": "FWD-1", "start": start, "built_utc": now.strftime("%Y-%m-%dT%H:%MZ"), "summary": summary(allr),
-           "closed": sum(r["status"] == "closed" for r in allr), "open": sum(r["status"] == "open" for r in allr), "trades": allr}
-    if start == START:
-        (OUT / "forward1.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps({k: v for k, v in out.items() if k != "trades"}, indent=1))
-    for r in allr[-6:]:
-        print(r)
+    out = update(OUT / "forward1.json", "FWD-1", start, allr, ["net_bp_primary", "net_bp_secondary"], write=start == START)
+    print(json.dumps({k: v for k, v in out.items() if k != "events"}, indent=1))
 
 
 if __name__ == "__main__":

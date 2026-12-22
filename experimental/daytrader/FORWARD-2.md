@@ -30,3 +30,8 @@ in-window, and this book is how it gets checked on new data. No parameter change
 starts a new record.
 
 `python3 -m experimental.daytrader.forward2` rebuilds `out/forward2.json` from stored bars.
+
+## Amendment 1, 2026-12-22
+
+FWD-2 is **descriptive only** and is labelled so in every report. It is rebuilt whole from stored
+bars (an account curve, not a test) and promotes nothing.

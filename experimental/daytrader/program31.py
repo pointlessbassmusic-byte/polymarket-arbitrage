@@ -76,7 +76,8 @@ def view(D, sig_slot, fill, cost=2):
 
     def st(lo, hi, c=cost):
         x = np.array([v for d, v in S.items() if lo <= d < hi]) - c
-        return {"n": int(len(x)), "mean_bp": round(float(x.mean()), 2), "t": round(float(nw_t(list(x))), 2), "hit": round(float((x > 0).mean()), 3)}
+        t = float(nw_t(list(x)))
+        return {"n": int(len(x)), "mean_bp": round(float(x.mean()), 2), "t": round(t, 2), "t_unrounded": t, "hit": round(float((x > 0).mean()), 3)}
     return {"in_sample": st(0, OOS0), "oos": st(OOS0, 10**9), "oos_4bp": st(OOS0, 10**9, 4),
             "oos_per_etf_net_bp": {s: round(float(np.mean([r for d, r in T[s] if d >= OOS0])) - cost, 2) for s in MAIN},
             "y2026_per_trade_net_bp": round(float(np.mean([r for s in MAIN for d, r in T[s] if d >= 20260101])) - cost, 1),
@@ -93,7 +94,7 @@ def main():
            "buy the close on the close signal": view(D, None, "close"),
            "share_1550_signals_still_weak_at_close": round(float(np.mean([np.mean((D[s]["ibs"] < 0.30)[D[s]["pos"][:, K1550] < 0.30]) for s in MAIN])), 3),
            "share_close_signals_seen_at_1550": round(float(np.mean([np.mean((D[s]["pos"][:, K1550] < 0.30)[D[s]["ibs"] < 0.30]) for s in MAIN])), 3)}
-    ok = a["oos"]["mean_bp"] > 0 and a["oos"]["t"] >= 2 and a["in_sample"]["mean_bp"] > 0 and sum(v > 0 for v in a["oos_per_etf_net_bp"].values()) >= 2 and a["oos_4bp"]["mean_bp"] > 0
+    ok = a["oos"]["mean_bp"] > 0 and a["oos"]["t_unrounded"] >= 2 and a["in_sample"]["mean_bp"] > 0 and sum(v > 0 for v in a["oos_per_etf_net_bp"].values()) >= 2 and a["oos_4bp"]["mean_bp"] > 0
     out["verdict"] = "supported" if ok else "not supported"
     (OUT / "program31.json").write_text(json.dumps(out, indent=1))
     for k, v in out.items():

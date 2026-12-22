@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 from experimental.daytrader.forward1 import SYMS, START, THR, MAXH, COST
 from experimental.daytrader.forward3 import sessions10
+from experimental.daytrader.forward_common import update
 from experimental.daytrader.program1 import OUT
 
 
@@ -41,16 +42,9 @@ def main():
     now = datetime.now(timezone.utc)
     d0 = datetime.strptime(str(start), "%Y%m%d") - timedelta(days=3)
     raw = Client().bars(SYMS, "10Min", d0.strftime("%Y-%m-%d"), (now - timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ"), "split")
-    allr = sorted((dict(r, sym=s) for s in SYMS for r in ledger4(sessions10(raw.get(s, []), now), start)), key=lambda r: (r["entry_day"], r["sym"]))
-    x = [r["net_bp"] for r in allr if r["status"] == "closed"]
-    summ = {"n": len(x)}
-    if len(x) >= 2:
-        m = sum(x) / len(x); sd = (sum((v - m) ** 2 for v in x) / (len(x) - 1)) ** .5
-        summ.update({"mean": round(m, 1), "t": round(m / (sd / len(x) ** .5), 2) if sd else None, "hit": round(sum(v > 0 for v in x) / len(x), 3), "worst": min(x)})
-    out = {"id": "FWD-4", "start": start, "built_utc": now.strftime("%Y-%m-%dT%H:%MZ"), "summary": summ, "open": sum(r["status"] == "open" for r in allr), "trades": allr}
-    if start == START:
-        (OUT / "forward4.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps({k: v for k, v in out.items() if k != "trades"}, indent=1))
+    allr = [dict(r, sym=s) for s in SYMS for r in ledger4(sessions10(raw.get(s, []), now), start)]
+    out = update(OUT / "forward4.json", "FWD-4", start, allr, ["net_bp"], write=start == START)
+    print(json.dumps({k: v for k, v in out.items() if k != "events"}, indent=1))
 
 
 if __name__ == "__main__":
