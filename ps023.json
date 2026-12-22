@@ -1,0 +1,484 @@
+{
+ "test": "PS-023",
+ "status": "complete",
+ "calls_this_run": 509,
+ "rows": {
+  "windows": 26080,
+  "first_close": 1793145600,
+  "last_close": 1797896700,
+  "entries": 26023,
+  "dropped": {
+   "no previous window": 45,
+   "ask outside 0.05-0.95": 12
+  },
+  "PRIMARY streak>=3": {
+   "mean_ask": 0.5194,
+   "win_rate": 0.5315,
+   "taker": {
+    "n": 6118,
+    "close_times": 2674,
+    "mean_c": -0.41,
+    "se_c": 0.918,
+    "t": -0.45
+   },
+   "maker_every_bid_filled": {
+    "n": 6118,
+    "close_times": 2674,
+    "mean_c": 2.346,
+    "se_c": 0.917,
+    "t": 2.56
+   },
+   "maker_through": {
+    "n": 3386,
+    "close_times": 1708,
+    "mean_c": -7.169,
+    "se_c": 1.17,
+    "t": -6.13
+   },
+   "maker_touch": {
+    "n": 3578,
+    "close_times": 1788,
+    "mean_c": -6.592,
+    "se_c": 1.14,
+    "t": -5.78
+   },
+   "maker_never_touched": {
+    "n": 2540,
+    "close_times": 1354,
+    "mean_c": 14.938,
+    "se_c": 1.266,
+    "t": 11.8
+   }
+  },
+  "streak>=3 first half": {
+   "mean_ask": 0.5216,
+   "win_rate": 0.5392,
+   "taker": {
+    "n": 3058,
+    "close_times": 1307,
+    "mean_c": 0.145,
+    "se_c": 1.324,
+    "t": 0.11
+   },
+   "maker_every_bid_filled": {
+    "n": 3058,
+    "close_times": 1307,
+    "mean_c": 2.968,
+    "se_c": 1.324,
+    "t": 2.24
+   },
+   "maker_through": {
+    "n": 1708,
+    "close_times": 825,
+    "mean_c": -7.971,
+    "se_c": 1.682,
+    "t": -4.74
+   },
+   "maker_touch": {
+    "n": 1790,
+    "close_times": 861,
+    "mean_c": -7.849,
+    "se_c": 1.637,
+    "t": -4.79
+   },
+   "maker_never_touched": {
+    "n": 1268,
+    "close_times": 643,
+    "mean_c": 18.237,
+    "se_c": 1.79,
+    "t": 10.19
+   }
+  },
+  "streak>=3 second half": {
+   "mean_ask": 0.5172,
+   "win_rate": 0.5239,
+   "taker": {
+    "n": 3060,
+    "close_times": 1367,
+    "mean_c": -0.965,
+    "se_c": 1.272,
+    "t": -0.76
+   },
+   "maker_every_bid_filled": {
+    "n": 3060,
+    "close_times": 1367,
+    "mean_c": 1.725,
+    "se_c": 1.271,
+    "t": 1.36
+   },
+   "maker_through": {
+    "n": 1678,
+    "close_times": 883,
+    "mean_c": -6.353,
+    "se_c": 1.626,
+    "t": -3.91
+   },
+   "maker_touch": {
+    "n": 1788,
+    "close_times": 927,
+    "mean_c": -5.335,
+    "se_c": 1.584,
+    "t": -3.37
+   },
+   "maker_never_touched": {
+    "n": 1272,
+    "close_times": 711,
+    "mean_c": 11.648,
+    "se_c": 1.786,
+    "t": 6.52
+   }
+  },
+  "streak=3": {
+   "mean_ask": 0.5173,
+   "win_rate": 0.5305,
+   "taker": {
+    "n": 3261,
+    "close_times": 1661,
+    "mean_c": -0.299,
+    "se_c": 1.188,
+    "t": -0.25
+   },
+   "maker_every_bid_filled": {
+    "n": 3261,
+    "close_times": 1661,
+    "mean_c": 2.461,
+    "se_c": 1.188,
+    "t": 2.07
+   },
+   "maker_through": {
+    "n": 1807,
+    "close_times": 1038,
+    "mean_c": -7.685,
+    "se_c": 1.495,
+    "t": -5.14
+   },
+   "maker_touch": {
+    "n": 1909,
+    "close_times": 1092,
+    "mean_c": -7.224,
+    "se_c": 1.458,
+    "t": -4.96
+   },
+   "maker_never_touched": {
+    "n": 1352,
+    "close_times": 787,
+    "mean_c": 16.136,
+    "se_c": 1.644,
+    "t": 9.81
+   }
+  },
+  "streak=4": {
+   "mean_ask": 0.5213,
+   "win_rate": 0.5193,
+   "taker": {
+    "n": 1525,
+    "close_times": 896,
+    "mean_c": -1.825,
+    "se_c": 1.685,
+    "t": -1.08
+   },
+   "maker_every_bid_filled": {
+    "n": 1525,
+    "close_times": 896,
+    "mean_c": 0.913,
+    "se_c": 1.685,
+    "t": 0.54
+   },
+   "maker_through": {
+    "n": 850,
+    "close_times": 531,
+    "mean_c": -7.106,
+    "se_c": 2.224,
+    "t": -3.2
+   },
+   "maker_touch": {
+    "n": 896,
+    "close_times": 555,
+    "mean_c": -6.255,
+    "se_c": 2.166,
+    "t": -2.89
+   },
+   "maker_never_touched": {
+    "n": 629,
+    "close_times": 417,
+    "mean_c": 11.124,
+    "se_c": 2.384,
+    "t": 4.67
+   }
+  },
+  "streak>=5": {
+   "mean_ask": 0.5223,
+   "win_rate": 0.548,
+   "taker": {
+    "n": 1332,
+    "close_times": 807,
+    "mean_c": 0.937,
+    "se_c": 1.791,
+    "t": 0.52
+   },
+   "maker_every_bid_filled": {
+    "n": 1332,
+    "close_times": 807,
+    "mean_c": 3.705,
+    "se_c": 1.792,
+    "t": 2.07
+   },
+   "maker_through": {
+    "n": 729,
+    "close_times": 478,
+    "mean_c": -5.964,
+    "se_c": 2.299,
+    "t": -2.59
+   },
+   "maker_touch": {
+    "n": 773,
+    "close_times": 501,
+    "mean_c": -5.424,
+    "se_c": 2.243,
+    "t": -2.42
+   },
+   "maker_never_touched": {
+    "n": 559,
+    "close_times": 380,
+    "mean_c": 16.329,
+    "se_c": 2.42,
+    "t": 6.75
+   }
+  },
+  "CONTROL streak 1-2": {
+   "mean_ask": 0.5048,
+   "win_rate": 0.5044,
+   "taker": {
+    "n": 19905,
+    "close_times": 4928,
+    "mean_c": -1.661,
+    "se_c": 0.525,
+    "t": -3.16
+   },
+   "maker_every_bid_filled": {
+    "n": 19905,
+    "close_times": 4928,
+    "mean_c": 1.105,
+    "se_c": 0.525,
+    "t": 2.1
+   },
+   "maker_through": {
+    "n": 11156,
+    "close_times": 3894,
+    "mean_c": -9.075,
+    "se_c": 0.669,
+    "t": -13.57
+   },
+   "maker_touch": {
+    "n": 11747,
+    "close_times": 3995,
+    "mean_c": -8.422,
+    "se_c": 0.653,
+    "t": -12.9
+   },
+   "maker_never_touched": {
+    "n": 8158,
+    "close_times": 3256,
+    "mean_c": 14.824,
+    "se_c": 0.759,
+    "t": 19.52
+   }
+  },
+  "streak>=3 btc": {
+   "mean_ask": 0.5213,
+   "win_rate": 0.5264,
+   "taker": {
+    "n": 1231,
+    "close_times": 1231,
+    "mean_c": -1.124,
+    "se_c": 1.372,
+    "t": -0.82
+   },
+   "maker_every_bid_filled": {
+    "n": 1231,
+    "close_times": 1231,
+    "mean_c": 1.51,
+    "se_c": 1.372,
+    "t": 1.1
+   },
+   "maker_through": {
+    "n": 680,
+    "close_times": 680,
+    "mean_c": -8.575,
+    "se_c": 1.822,
+    "t": -4.71
+   },
+   "maker_touch": {
+    "n": 728,
+    "close_times": 728,
+    "mean_c": -8.231,
+    "se_c": 1.771,
+    "t": -4.65
+   },
+   "maker_never_touched": {
+    "n": 503,
+    "close_times": 503,
+    "mean_c": 15.609,
+    "se_c": 2.011,
+    "t": 7.76
+   }
+  },
+  "streak>=3 eth": {
+   "mean_ask": 0.5234,
+   "win_rate": 0.5264,
+   "taker": {
+    "n": 1214,
+    "close_times": 1214,
+    "mean_c": -1.33,
+    "se_c": 1.383,
+    "t": -0.96
+   },
+   "maker_every_bid_filled": {
+    "n": 1214,
+    "close_times": 1214,
+    "mean_c": 1.344,
+    "se_c": 1.383,
+    "t": 0.97
+   },
+   "maker_through": {
+    "n": 666,
+    "close_times": 666,
+    "mean_c": -8.025,
+    "se_c": 1.855,
+    "t": -4.32
+   },
+   "maker_touch": {
+    "n": 705,
+    "close_times": 705,
+    "mean_c": -7.754,
+    "se_c": 1.806,
+    "t": -4.29
+   },
+   "maker_never_touched": {
+    "n": 509,
+    "close_times": 509,
+    "mean_c": 13.945,
+    "se_c": 2.025,
+    "t": 6.88
+   }
+  },
+  "streak>=3 sol": {
+   "mean_ask": 0.5137,
+   "win_rate": 0.5367,
+   "taker": {
+    "n": 1211,
+    "close_times": 1211,
+    "mean_c": 0.675,
+    "se_c": 1.375,
+    "t": 0.49
+   },
+   "maker_every_bid_filled": {
+    "n": 1211,
+    "close_times": 1211,
+    "mean_c": 3.502,
+    "se_c": 1.375,
+    "t": 2.55
+   },
+   "maker_through": {
+    "n": 679,
+    "close_times": 679,
+    "mean_c": -5.77,
+    "se_c": 1.838,
+    "t": -3.14
+   },
+   "maker_touch": {
+    "n": 723,
+    "close_times": 723,
+    "mean_c": -4.316,
+    "se_c": 1.789,
+    "t": -2.41
+   },
+   "maker_never_touched": {
+    "n": 488,
+    "close_times": 488,
+    "mean_c": 15.086,
+    "se_c": 2.04,
+    "t": 7.39
+   }
+  },
+  "streak>=3 xrp": {
+   "mean_ask": 0.5233,
+   "win_rate": 0.5289,
+   "taker": {
+    "n": 1227,
+    "close_times": 1227,
+    "mean_c": -1.06,
+    "se_c": 1.37,
+    "t": -0.77
+   },
+   "maker_every_bid_filled": {
+    "n": 1227,
+    "close_times": 1227,
+    "mean_c": 1.733,
+    "se_c": 1.369,
+    "t": 1.27
+   },
+   "maker_through": {
+    "n": 687,
+    "close_times": 687,
+    "mean_c": -7.626,
+    "se_c": 1.815,
+    "t": -4.2
+   },
+   "maker_touch": {
+    "n": 725,
+    "close_times": 725,
+    "mean_c": -7.596,
+    "se_c": 1.766,
+    "t": -4.3
+   },
+   "maker_never_touched": {
+    "n": 502,
+    "close_times": 502,
+    "mean_c": 15.205,
+    "se_c": 2.023,
+    "t": 7.52
+   }
+  },
+  "streak>=3 doge": {
+   "mean_ask": 0.5152,
+   "win_rate": 0.5393,
+   "taker": {
+    "n": 1235,
+    "close_times": 1235,
+    "mean_c": 0.787,
+    "se_c": 1.378,
+    "t": 0.57
+   },
+   "maker_every_bid_filled": {
+    "n": 1235,
+    "close_times": 1235,
+    "mean_c": 3.64,
+    "se_c": 1.377,
+    "t": 2.64
+   },
+   "maker_through": {
+    "n": 674,
+    "close_times": 674,
+    "mean_c": -5.85,
+    "se_c": 1.85,
+    "t": -3.16
+   },
+   "maker_touch": {
+    "n": 697,
+    "close_times": 697,
+    "mean_c": -5.024,
+    "se_c": 1.823,
+    "t": -2.76
+   },
+   "maker_never_touched": {
+    "n": 538,
+    "close_times": 538,
+    "mean_c": 14.864,
+    "se_c": 2.002,
+    "t": 7.42
+   }
+  }
+ },
+ "note": "returns in cents per contract held to settlement; taker net of the Kalshi 100-lot fee; maker fee 0; clusters = close times"
+}
