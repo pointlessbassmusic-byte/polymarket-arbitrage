@@ -124,6 +124,33 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
   the resolved markets (the event carries no half-time or per-team check beyond the final score, which checks the
   team totals and the game total but not the first half).
 
+## CS-005 · A pricing rule for two-coin 15-minute crypto combos at any minute of the window
+
+- registered: 2026-12-22, before any within-window price (minute 1 to 14) was read. Declared: the window results
+  and the opening asks of these windows were read in CS-002, both samples. What is new here is the relation
+  between the legs' prices inside the window and the joint result, which has not been looked at.
+- why: the CS-002 table is a fair value at the open, when both legs are near 0.50. A quote seen in the app arrives
+  at any minute, when the legs may be at 0.20 and 0.70. The user asked (2026-12-22) to be told as soon as anything
+  is worth real money; that needs a rule that turns two live leg prices into a fair combo price.
+- rule: fair value of "A Up and B Up" = bivariate normal probability that both latent variables are positive, with
+  marginals set to the two legs' mid prices and correlation r_AB. r_AB is fixed from the fit dates only, as
+  cos(pi x (1 - s_AB)) where s_AB is the pair's same-direction share in CS-002's fit sample. The other three
+  direction mixes follow from the same joint. No other parameter.
+- claim: on hold-out dates the rule is calibrated and beats both naive prices.
+- data: BTC, ETH, SOL, XRP windows starting at minute 00 of even UTC hours (the CS-002 quote sample), leg prices
+  from `/v1/price-history` at minutes 0, 5 and 10 after the scheduled start (first observation at or after that
+  minute and within 60 s of it); mid = (Up ask + 1 - Down ask) / 2. Six pairs. Fit dates 2026-10-16 to 2026-11-25
+  set r; hold-out 2026-11-26 to 2026-12-20 scores.
+- statistic: on the hold-out, pooled over pairs and the three minutes, for the both-Up combo: (i) mean predicted
+  minus realised frequency in each third of the predictions; (ii) Brier score of the rule, of the product of the
+  two mids, and of the smaller of the two mids, with the difference tested by a t-test clustered by date.
+- pass bar: every third within 3 percentage points, and the rule's Brier score lower than both naive prices with
+  clustered t >= 2 against each. Reported: the same at each minute, and for the mixed combo (A Up and B Down).
+- family: 1 judged claim (calibration and both Brier comparisons together). Running count of registered cells: 29.
+- limits: mids, not executable prices, are the inputs, because the rule is a fair value and not a trade; a real
+  quote still has to be read by a person before anything is scored as a trade. The hold-out dates were already
+  used once for CS-002's frequencies, so this is a second use of those dates for a different question.
+
 ---
 
 ## Verdicts (append only)
