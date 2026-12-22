@@ -757,6 +757,27 @@
     "controls": "statistics and code reused unchanged from tests already scored on other series, so there is no tuning here; one read; windows that are not listed (overnight or weekend gaps on FX and gold) break a streak instead of bridging it; minute-candle stamps may be about 30 s off.",
     "data": "Kalshi /series, /markets and /markets/candlesticks through the box's signed read-only reader"
    }
+  },
+  {
+   "id": "PS-028",
+   "slug": "polymarket-hourly-updown-calibration",
+   "brief_item": "new (the hourly horizon the user asked for; first settled read on metals and energy)",
+   "parent": "PS-012 to PS-014 (same method, 15-minute crypto)",
+   "family": "40 taker cells, fit/hold-out",
+   "registered_at": "2026-12-22",
+   "prior": 0.06,
+   "status": "registered",
+   "claim": "Usable-edge claim: on Polymarket US hourly Up/Down markets (BTC, ETH, SOL, XRP; gold, silver, WTI, natural gas) some price band at 15, 30 or 45 minutes in, or the reversal side after three same-direction hours, earns a positive settled return for a taker after the API fee. Prior 0.06: every 15-minute crypto book was calibrated to within the fee; the commodity books are thinner and less watched, which could leave a mispricing or only a wider spread.",
+   "trial": {
+    "statistic": "per side of each window: buy at the stored ask of the minute AFTER the one that sets the condition (0.02 to 0.98), hold to settlement, net of 0.0695 p(1-p). Outcome = Up when the index value one second before the close is at or above the one before the open. Mean with standard error clustered by close time.",
+    "cells": "price: group {crypto, commodity} x minute {15, 30, 45} x ask band {0.05-0.20, 0.20-0.35, 0.35-0.50, 0.50-0.65, 0.65-0.80, 0.80-0.95} = 36; streak: reversal side after three same-direction hours x group x minute {2, 5} = 4.",
+    "how_the_sample_is_treated": "2026-10-16 to 2026-12-20, whatever the venue stores (WTI and natural gas start between 11-10 and 11-24; commodity hours only when listed). FIT: opens before 2026-12-01; selected with n >= 300, mean > 0, clustered t >= 3.0 (one-sided 5% over 40 cells), at most three. HOLD-OUT: the rest, read once and only for selected cells. Before registration only the EXISTENCE of prices was probed (six dates per asset, point counts printed, no price or outcome).",
+    "null": "no selected cell has hold-out mean > 0 with clustered t >= 2.5",
+    "min_n": "200 hold-out entries in a selected cell",
+    "pass": "hold-out n >= 200, mean > 0, t >= 2.5. A pass is a price without size: it needs book depth and a forward read next, and goes to Mandel.",
+    "controls": "outcomes come from the index, so 160 seeded events are fetched to check strike, settlement and outcome; if fewer than 98% agree the test is not scored until the outcome source is replaced. Stored points carry an unknown second inside the minute. Per-asset rows are not computed unless a cell passes.",
+    "data": "gateway.polymarket.us price history, index history, events (keyless, at most 5 calls a second)"
+   }
   }
  ]
 }
