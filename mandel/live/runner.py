@@ -808,11 +808,19 @@ def phase_options(api, dry: bool) -> None:
             # No order is priced without a quote. Until 2026-12-15 the limit fell back to the spread's full width (the
             # most it can ever cost, offered as a debit) the first time the 21-day rule fired on a leg with no quote.
             row["no_order"] = "a leg has no quote: no closing order is sent without a price; checked again next session"
+        if why and mid is not None:
+            # closer to expiry the limit moves from the mid toward the quoted cost (sleeves.closing_limit)
+            try:
+                ask_side = round(float(qs["ap"]) - float(ql["bp"]), 2) if float(qs["ap"]) > 0 and float(ql["ap"]) > 0 else None
+            except (KeyError, TypeError, ValueError):
+                ask_side = None
+            limit, how = S.closing_limit(today, exp, mid, ask_side, abs(S.occ_strike(st["short"]) - S.occ_strike(st["long"])))
+            row.update({"buyback_ask_side": ask_side, "closing_limit": limit, "closing_price_rule": how})
         _journal("spread.check", row, dry)
         if why and mid is not None:
             cid = f"m-xsp-close-{today}"
             # never a debit when the two mids say the book would pay to close (a negative mid went out as its absolute value)
-            _send(api, spread_order(st["short"], st["long"], 1, max(mid, 0.0), False, cid), dry)
+            _send(api, spread_order(st["short"], st["long"], 1, limit, False, cid), dry)
             if not dry:
                 # The state stays, with the closing order's id, until the account shows the spread gone. A day limit at
                 # the mid can expire unfilled (both closing orders in the widened record did); renamed 'closed' at the

@@ -502,3 +502,23 @@ ask, `quoted_width` and `credit_bid_side` (short bid minus long ask), and each `
 `buyback_ask_side` (short ask minus long bid). The order still goes at the mid; nothing about an order changes. The
 tracker's T-568 row reports how many plans carry quotes and the bid-side credit as a share of the mid credit. T-568's
 read uses the bid-side column, never the mid alone: on DIA, XBI and KRE a put spread that paid at mids lost at quotes.
+
+## Closing spreads earlier in expiry week (2026-12-22, the user's instruction)
+
+Both option sleeves (the paper XSP sleeve in `runner.py` and the wide sleeve in `wide.py`) used to send every closing
+order as a day limit at the mid. A mid order can sit unfilled for weeks: GLD 340/335 had closing orders at the mid on
+2026-11-05 and on each of 2026-12-15..18, none filled, and on its expiry day the broker closed both legs itself for
+5.22 on a 5.00-wide spread.
+
+`sleeves.closing_limit` now prices the closing order by days to expiry:
+
+| Days to expiry | Limit |
+|---|---|
+| more than 10 | the mid, as before |
+| 6 to 10 | halfway between the mid and the quoted cost |
+| 5 or fewer | the quoted cost: the short leg's ask minus the long leg's bid |
+
+Never above the spread's width, never below zero; with no two-sided quote on both legs the mid is used and the row says
+so. Each `spread.check` row that sends an order carries `closing_limit` and `closing_price_rule`. Nothing else in the
+exit rule changed: the 21-day and 50%-of-credit triggers are as they were. The change reaches a box only when the
+user re-pins it.

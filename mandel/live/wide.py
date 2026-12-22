@@ -547,11 +547,15 @@ def phase_options(api, dry: bool, now: Optional[datetime] = None) -> None:
                 # (5.00 on GLD: the most the spread can ever cost, offered as a debit) the first time the 21-day rule
                 # fired on a leg with no quote. The check is made again next session.
                 row["no_order"] = "a leg has no quote: no closing order is sent without a price; checked again next session"
+            if why and mid is not None:
+                # closer to expiry the limit moves from the mid toward the quoted cost (sleeves.closing_limit)
+                limit, how = S.closing_limit(today, exp, mid, row.get("buyback_ask_side"), abs(S.occ_strike(st["short"]) - S.occ_strike(st["long"])))
+                row.update({"closing_limit": limit, "closing_price_rule": how})
             _journal("spread.check", row, dry)
             if why and mid is not None:
                 cid = f"w-{u}-close-{today}"
                 # never a debit when the two mids say the book would pay to close (a negative mid went out as its absolute value)
-                _send(api, spread_order(st["short"], st["long"], 1, max(mid, 0.0), False, cid), dry)
+                _send(api, spread_order(st["short"], st["long"], 1, limit, False, cid), dry)
                 if not dry:
                     # The state stays, with the closing order's id, until the account shows the spread gone: a day limit
                     # at the mid can expire (USO 2026-10-30 and GLD 2026-11-05 both did, and each spread then sat in the

@@ -41,6 +41,8 @@ SPREAD_WIDTH = 3.0             # XSP points; max loss (width - credit) x 100
 SPREAD_DTE = (30, 45)
 SPREAD_TAKE_PROFIT = 0.5       # close when the spread can be bought back for <= 50% of the credit
 SPREAD_EXIT_DTE = 21
+SPREAD_STEP_DTE = 10           # from 10 days to expiry the closing limit steps halfway from the mid to the quoted cost
+SPREAD_CROSS_DTE = 5           # in expiry week it pays the quoted cost: the short leg's ask minus the long leg's bid
 
 
 # ----------------------------------------------------------------------------------------------- calendar --
@@ -195,6 +197,38 @@ def spread_exit(today: date, expiry: date, credit: float, debit_to_close_mid: Op
     if debit_to_close_mid is not None and debit_to_close_mid <= SPREAD_TAKE_PROFIT * credit:
         return f"buy-back mid {debit_to_close_mid} <= {SPREAD_TAKE_PROFIT:.0%} of the credit {credit}"
     return None
+
+
+def occ_strike(sym: str) -> float:
+    """Strike from an OCC option symbol (its last eight digits are the strike times 1000)."""
+    return int(str(sym)[-8:]) / 1000.0
+
+
+def closing_limit(today: date, expiry: date, mid: Optional[float], ask_side: Optional[float], width: float) -> tuple:
+    """(limit, how) for a closing order, the user's instruction of 2026-12-22: close spreads earlier in expiry week.
+
+    A day limit at the mid can sit unfilled for weeks: GLD 340/335 had closing orders at the mid on 2026-11-05 and on
+    each of 2026-12-15..18, none filled, and on its expiry day the broker closed both legs itself for 5.22 on a
+    5.00-wide spread. So the price now moves toward what the book asks as expiry nears:
+      * more than SPREAD_STEP_DTE days out: the mid, as before;
+      * SPREAD_STEP_DTE down to SPREAD_CROSS_DTE + 1 days: halfway between the mid and the quoted cost;
+      * SPREAD_CROSS_DTE days or fewer (expiry week): the quoted cost, a price the book shows it would take.
+    Never above the spread's width (the most it is worth at expiry), never below zero. Without a two-sided quote on both
+    legs (ask_side None) the mid is used and the row says so."""
+    if mid is None:
+        return None, "no quote"
+    days = (expiry - today).days
+    lim, how = max(mid, 0.0), "mid"
+    if days <= SPREAD_STEP_DTE:
+        if ask_side is None:
+            how = "mid (no two-sided quote to step toward)"
+        elif days <= SPREAD_CROSS_DTE:
+            lim, how = max(ask_side, mid, 0.0), f"quoted cost, {days} days to expiry <= {SPREAD_CROSS_DTE}"
+        else:
+            lim, how = max((mid + max(ask_side, mid)) / 2, 0.0), f"halfway to the quoted cost, {days} days to expiry <= {SPREAD_STEP_DTE}"
+    if lim > width:
+        lim, how = width, how + f"; capped at the width {width:g}"
+    return round(lim, 2), how
 
 
 def occ_symbol(root: str, expiry: date, kind: str, strike: float) -> str:

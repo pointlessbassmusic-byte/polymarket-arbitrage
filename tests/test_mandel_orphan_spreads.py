@@ -217,7 +217,9 @@ def test_the_options_run_restores_the_unnamed_gld_spread_and_closes_it_instead_o
     gld = api.sent[0]
     assert [(leg["symbol"], leg["side"], leg["position_intent"]) for leg in gld["legs"]] == [
         ("GLD261218P00340000", "buy", "buy_to_close"), ("GLD261218P00335000", "sell", "sell_to_close")]
-    assert gld["limit_price"] == "0.20" and gld["qty"] == "1"      # (0.30+0.40)/2 - (0.10+0.20)/2
+    # four days to expiry: the quoted cost (short ask 0.40 minus long bid 0.10), not the mid 0.20 (rule of 2026-12-22)
+    assert gld["limit_price"] == "0.30" and gld["qty"] == "1"
+    assert rows[2]["closing_limit"] == 0.30 and rows[2]["closing_price_rule"].startswith("quoted cost")
     assert json.loads((tmp_path / "spread-GLD.json").read_text()) == {**restored, "closing": ["w-GLD-close-2026-11-05", "w-GLD-close-2026-12-14"]}
     assert json.loads((tmp_path / "spread-GLD-unfilled-2026-12-14.json").read_text()) == GLD_335
     assert json.loads((tmp_path / "spread-USO-unfilled-2026-12-14.json").read_text()) == USO_132
