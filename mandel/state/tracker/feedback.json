@@ -1,14 +1,14 @@
 {
- "day": "2026-12-21",
+ "day": "2026-12-22",
  "grades": {
   "F": 1,
-  "D": 5,
-  "C": 17,
+  "D": 4,
+  "C": 18,
   "B": 8,
   "A": 6,
   "-": 7
  },
- "supported": 67,
+ "supported": 70,
  "converted": 26,
  "reaching_live": 6,
  "lineage": [
@@ -51,7 +51,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4,
+     "progress": 0.4167,
      "mode": "paper"
     },
     {
@@ -185,7 +185,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4,
+     "progress": 0.4167,
      "mode": "paper"
     },
     {
@@ -222,7 +222,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4,
+     "progress": 0.4167,
      "mode": "paper"
     },
     {
@@ -310,19 +310,19 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4,
+     "progress": 0.4167,
      "mode": "paper"
     },
     {
      "id": "T-566",
      "grade": "A",
-     "progress": 0.135,
+     "progress": 0.14,
      "mode": "forward"
     },
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.135,
+     "progress": 0.14,
      "mode": "forward"
     },
     {
@@ -359,7 +359,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.135,
+     "progress": 0.14,
      "mode": "forward"
     }
    ],
@@ -372,7 +372,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.135,
+     "progress": 0.14,
      "mode": "forward"
     }
    ],
@@ -403,12 +403,12 @@
    "arms": [
     {
      "id": "T-957",
-     "grade": "D",
+     "grade": "C",
      "progress": 0.0,
      "mode": "paper"
     }
    ],
-   "weakest": "D"
+   "weakest": "C"
   },
   {
    "theory": "T-907",
@@ -429,12 +429,12 @@
    "arms": [
     {
      "id": "T-957",
-     "grade": "D",
+     "grade": "C",
      "progress": 0.0,
      "mode": "paper"
     }
    ],
-   "weakest": "D"
+   "weakest": "C"
   },
   {
    "theory": "T-920",
@@ -442,12 +442,12 @@
    "arms": [
     {
      "id": "T-957",
-     "grade": "D",
+     "grade": "C",
      "progress": 0.0,
      "mode": "paper"
     }
    ],
-   "weakest": "D"
+   "weakest": "C"
   },
   {
    "theory": "T-934",
@@ -455,12 +455,12 @@
    "arms": [
     {
      "id": "T-957",
-     "grade": "D",
+     "grade": "C",
      "progress": 0.0,
      "mode": "paper"
     }
    ],
-   "weakest": "D"
+   "weakest": "C"
   },
   {
    "theory": "T-955",
@@ -468,12 +468,12 @@
    "arms": [
     {
      "id": "T-957",
-     "grade": "D",
+     "grade": "C",
      "progress": 0.0,
      "mode": "paper"
     }
    ],
-   "weakest": "D"
+   "weakest": "C"
   },
   {
    "theory": "T-556",
@@ -500,7 +500,7 @@
    "id": "H-book-imbalance",
    "owner": "Hurst",
    "grade": "D",
-   "why": "action due: Order-book imbalance, 8 Kalshi perps has reached its decision point (None/None days; read 2026-11-12)"
+   "why": "action due: Order-book imbalance, 8 Kalshi perps has reached its decision point (48/None days; read 2026-11-12)"
   },
   {
    "id": "K-maker-kalshi",
@@ -515,12 +515,6 @@
    "why": "waits on a person before it can count"
   },
   {
-   "id": "T-957",
-   "owner": "Mandel",
-   "grade": "D",
-   "why": "waits on a person before it can count"
-  },
-  {
    "id": "T-958",
    "owner": "Mandel",
    "grade": "D",
@@ -528,9 +522,12 @@
   }
  ],
  "backlog_underlying": [
-  "T-552"
+  "T-552",
+  "T-965",
+  "T-966",
+  "T-969"
  ],
  "backlog_options": 15,
  "findings": 25,
- "tradeable": 42
+ "tradeable": 45
 }
