@@ -34,3 +34,8 @@ d+1's close as "after" (trading days).
 Accounting: 8.1 is uncovered short options; the return is on the strike (stock value), not on margin, and has an
 unbounded worst case. Dividends inside the holding period are small against the straddle and ignored (stated).
 Early exercise ignored. 8.2 and 8.3 use dividend-adjusted closes.
+
+## Amendment A1 (2026-12-22, before any return is computed): scoring in two steps
+The option source answers in about 45 seconds a query today, so the 8.1 pull (about 650 queries) takes roughly eight
+hours. 8.2 and 8.3 use only daily bars and share nothing with 8.1. They are scored now (batch08.py) and 8.1 is scored
+when its quotes are complete (batch08_opt.py). The tests, samples and bars are unchanged.
