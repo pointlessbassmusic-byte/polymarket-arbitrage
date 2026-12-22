@@ -20,3 +20,16 @@ Fill rule as batch 7: a resting limit fills at the level in the first bar that t
     B: 2021-2026, t >= 1. C: exit at the next session's 16:00 instead, t >= 1.
 Reported: share of days filled; fills at the open (gaps) apart from fills inside the session.
 A pass goes to a one-minute refill before any forward record.
+
+## After scoring (2026-12-22)
+All four fail. Net bp a filled order:
+- 9.1 Buy the one-sigma drop, exit 16:00: SPY +0.50 (t 0.11, 454 fills), QQQ -4.98, SPY 2021-2026 +0.34.
+- 9.2 Sell the one-sigma rise: SPY -1.85 (t -0.48), QQQ -9.20 (t -2.28).
+- 9.3 Buy the one-sigma drop, hold to the next close: SPY +12.80 (t 1.43), QQQ +3.66; SPY's excess over an ordinary
+  day is +6.82 bp (t 0.74).
+- 9.4 Buy the two-sigma drop: +15.07 bp (t 1.38, 119 days); 2021-2026 +8.05 (t 0.46); held to the next close +20.25
+  (t 1.03).
+Reading: a volatility-scaled level is no better a place to rest an order than a fixed one. The only positive numbers
+are buying large drops and holding overnight, which point the same way as the known rebound after weak days (Mandel's
+supported IBS and VIX-spike rules) at t 1.0 to 1.4 here: no new information, no pass. Fading up-moves loses.
+Open interest and option volume are not in the archive, so strike-pinning stays untested.

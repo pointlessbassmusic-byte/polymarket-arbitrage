@@ -373,10 +373,66 @@
    "bh_survives": false,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "9.1",
+   "idea": "buy the one-sigma (VIX-implied) drop with a resting limit, exit 16:00, net; A SPY, B QQQ, C SPY 2021-2026",
+   "stat": "A +0.50 t +0.11 n 454 | B -4.98 t -0.99 n 535 | C +0.34 t +0.06 n 255",
+   "p": 0.45719282123107563,
+   "p_B": 0.8381059565083039,
+   "p_C": 0.47721201953465103,
+   "own_pass": false,
+   "reported": "SPY filled on 454 of 2719 days; fills at the open +12.39 bp, t +0.65, n 63; fills inside the session -1.42 bp, t -0.32, n 391",
+   "batch": 9,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "9.2",
+   "idea": "sell the one-sigma rise with a resting limit, exit 16:00, net; A SPY, B QQQ, C SPY 2021-2026",
+   "stat": "A -1.85 t -0.48 n 435 | B -9.20 t -2.28 n 515 | C -1.76 t -0.32 n 232",
+   "p": 0.6846536851154843,
+   "p_B": 0.9885708106830979,
+   "p_C": 0.6272114172464197,
+   "own_pass": false,
+   "reported": "SPY filled on 435 of 2719 days; fills at the open +6.52 bp, t +0.27, n 42; fills inside the session -2.74 bp, t -0.80, n 393",
+   "batch": 9,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "9.3",
+   "idea": "buy the one-sigma drop, exit the next session's 16:00, net; A SPY, B QQQ, C SPY minus the unconditional daily mean",
+   "stat": "A +12.80 t +1.43 n 454 | B +3.66 t +0.43 n 535 | C +6.82 t +0.74 n 454",
+   "p": 0.07631087533011074,
+   "p_B": 0.3353690897130726,
+   "p_C": 0.22925711996849127,
+   "own_pass": false,
+   "reported": "SPY unconditional close-to-close +5.98 bp a day",
+   "batch": 9,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "9.4",
+   "idea": "buy the two-sigma drop, exit 16:00, SPY and QQQ pooled by day; B 2021-2026; C exit next 16:00",
+   "stat": "A +15.07 t +1.38 n 119 | B +8.05 t +0.46 n 51 | C +20.25 t +1.03 n 119",
+   "p": 0.08379827089100456,
+   "p_B": 0.3216960527559026,
+   "p_C": 0.15236029067300833,
+   "own_pass": false,
+   "reported": "days with a two-sigma fill 119",
+   "batch": 9,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 26,
+ "n_tests": 30,
  "bh_cutoff_rank": 5,
- "joint_n": 184,
+ "joint_n": 188,
  "joint_cutoff_rank": 36
 }
