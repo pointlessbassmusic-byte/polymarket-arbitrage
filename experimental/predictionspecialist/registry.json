@@ -701,6 +701,26 @@
     "controls": "the price traded is one minute after the price that sets the condition; both books come from the same candle stamps, so the roughly 30 s stamp uncertainty is common to leader and follower; fit/hold-out split by date fixed before the fit; the family is finite and in the code.",
     "data": "the box cache of PS-023 (no new calls)"
    }
+  },
+  {
+   "id": "PS-026",
+   "slug": "streak5-mid-window-polymarket-check",
+   "brief_item": "new (second-venue check of the one positive direction in PS-024's fit half)",
+   "parent": "PS-024 (Kalshi fit half: streak 5+, reversal side, bid at minute 5 or 8, about +3c per order, t about 1.3), PS-014, PS-019",
+   "family": "2 judged cells (minute 5, minute 8)",
+   "registered_at": "2026-12-22",
+   "prior": 0.08,
+   "status": "registered",
+   "claim": "Usable-edge claim: on Polymarket US 15-minute crypto windows, after five or more same-direction settled windows, buying the reversal side at the ask stored 5 (or 8) minutes into the window earns a positive settled return after the 0.0695 fee.",
+   "trial": {
+    "statistic": "streaks from the venue's own results; reversal side bought at the stored one-minute point at 300 s (and 480 s), ask between 0.05 and 0.95, held to settlement, net of 0.0695 p(1-p); mean, standard error clustered by close time; both date halves (split 2026-11-25). Beside it: maker with every bid filled, maker per order under through fill (the next stored ask below the bid), and the streak 3+ rows (descriptive).",
+    "null": "mean <= 0 or clustered t < 2.5 in both judged cells",
+    "procedure": "ps026_score.py as committed, once, on the PS-012 fetch (BTC, ETH, SOL, XRP, 2026-10-16 to 2026-12-20). Disclosed: this sample has been read by PS-012 to PS-019, including minute-1 streak rows (PS-014: streak 5+ at minute 1 was seen) and the trailing reversal side at minutes 3 to 12 when its ask was 0.35 or less (PS-019). The minute-5 and minute-8 streak cells with no price condition have not been computed. The stored points carry an unknown second inside the minute.",
+    "min_n": "500 entries in a judged cell",
+    "pass": "a judged cell with mean > 0 and clustered t >= 2.5 (two cells), positive in both halves. A pass makes the Kalshi hint a two-venue candidate for the nightly forward record; it changes no live parameter. A fail means the hint has no support outside Kalshi's fit half.",
+    "controls": "no price condition, so the point that sets the entry is the point traded with no selection on it; second venue and partly different dates (10-16 to 10-27 are not in the Kalshi sample).",
+    "data": "gateway.polymarket.us stored price history already fetched (not in git)"
+   }
   }
  ]
 }
