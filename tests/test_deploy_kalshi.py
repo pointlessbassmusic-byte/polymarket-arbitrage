@@ -107,6 +107,7 @@ APPROVED = {
     "ps024_job.py": {"d353355b8d6006103936df1d65259f03f82bf21907227c6bf2744323c6bcfa52"},
     "ps024_nightly.py": {"804c6ec8127ed34d8bbfa05fee617e084f8d145f0c93ea58d54ad7a85cf7244a"},
     "ps025_job.py": {"d1233beb2a5ae04a0ce0dfcb1bb0004c13f512e61600dcfddd1f77f32f8f0b46"},
+    "ps029_job.py": {"3ee9fb26c224f5462ad0b9da7f2b282a8444c1fbc3d6268c8c3323f794d3ec9c"},
     "ps027_job.py": {"e8fcbfefa356bc38da45fad39a8415818ec8a47c7b0810251ebffbfca71b9bfd"},
     "kalshi_job_cs012.py": {"805f1ce7594ede73f3f41773b81713b2be5c87b0226f0f06e8b5307c9b5ecbf4"},
     "cs012.py": {"805f1ce7594ede73f3f41773b81713b2be5c87b0226f0f06e8b5307c9b5ecbf4"},

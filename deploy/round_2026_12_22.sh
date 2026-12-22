@@ -34,6 +34,7 @@ jobs_dir() {
   rm -rf "$new"; mkdir -p "$new/draws"; cd "$new" || return 1
   local f
   for f in ps001_job ps004b_job ps022_job ps023_job ps024_job ps024_nightly ps025_job ps027_job; do curl -fsSL -o "$f.py" "$RAW/$p/$f.py" || return 1; done
+  curl -fsSL -o ps029_job.py "$RAW/4efeebafaef46a8066c6361bae1b9848e9aff01c/experimental/predictionspecialist/ps029_job.py" || return 1
   curl -fsSL -o draws/ps001_hourly_events.json "$RAW/$p/draws/ps001_hourly_events.json" || return 1
   curl -fsSL -o kalshi_job_cs012.py "$RAW/$c/kalshi_job_cs012.py" || return 1
   for f in t981_candle_clock t990_exit_flip; do curl -fsSL -o "$f.py" "$RAW/$PIN/mandel/live/kalshi_jobs/$f.py" || return 1; done
@@ -50,7 +51,7 @@ if step kalshi-jobs jobs_dir && step kalshi-reader installer kalshi; then
 #!/usr/bin/env bash
 # The waiting read-only research jobs, one after another. Stops at a refusal, a ceiling or a file mismatch.
 cd "$HOME/mandel-kalshi" || exit 1
-for j in t981_candle_clock ps027_job ps025_job ps004b_job kalshi_job_cs012 ps001_job; do
+for j in t981_candle_clock ps027_job ps025_job ps004b_job kalshi_job_cs012 ps001_job ps029_job; do
   echo "== $j $(date -u +%FT%TZ)"
   MANDEL_KALSHI_DATA="$HOME/mandel-kalshi-data" MANDEL_KALSHI_JOBS="$HOME/mandel-kalshi-jobs" .venv/bin/python -m mandel.live.kalshi_read job "$j"; rc=$?
   echo "   exit $rc"

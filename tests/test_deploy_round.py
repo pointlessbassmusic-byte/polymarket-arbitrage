@@ -21,7 +21,8 @@ def _box(tmp_path, bad_job=False):
     cs = raw / "ac2582370d6639d93bbf61d43948fe4795281187/experimental/combospecialist/harness"
     mj = raw / PIN / "mandel/live/kalshi_jobs"
     for base, names in ((ps, ["ps001_job.py", "ps004b_job.py", "ps022_job.py", "ps023_job.py", "ps024_job.py", "ps024_nightly.py", "ps025_job.py",
-                              "ps027_job.py", "draws/ps001_hourly_events.json"]), (cs, ["kalshi_job_cs012.py"]), (mj, ["t981_candle_clock.py", "t990_exit_flip.py"])):
+                              "ps027_job.py", "draws/ps001_hourly_events.json"]), (cs, ["kalshi_job_cs012.py"]), (mj, ["t981_candle_clock.py", "t990_exit_flip.py"]),
+                        (raw / "4efeebafaef46a8066c6361bae1b9848e9aff01c/experimental/predictionspecialist", ["ps029_job.py"])):
         for n in names:
             f = base / n
             f.parent.mkdir(parents=True, exist_ok=True)
@@ -62,5 +63,5 @@ def test_a_changed_job_file_stops_the_kalshi_part_and_leaves_the_old_directory(t
 def test_the_approved_list_names_every_file_the_round_saves():
     listed = (ROOT / "deploy/kalshi/approved_jobs.sha256").read_text()
     for n in ("ps001_job.py", "draws/ps001_hourly_events.json", "ps004b_job.py", "ps022_job.py", "ps023_job.py", "ps024_job.py", "ps024_nightly.py",
-              "ps025_job.py", "ps027_job.py", "kalshi_job_cs012.py", "t981_candle_clock.py", "t990_exit_flip.py"):
+              "ps025_job.py", "ps027_job.py", "ps029_job.py", "kalshi_job_cs012.py", "t981_candle_clock.py", "t990_exit_flip.py"):
         assert f"  {n}\n" in listed, n
