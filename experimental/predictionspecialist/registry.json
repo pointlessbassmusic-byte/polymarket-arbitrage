@@ -834,7 +834,7 @@
    "family": "at most 280 cells: 33 match-run, 9 fade-after-match, 14 odd-one-out/all-agree, up to 210 ordered asset pairs, up to 14 large-BTC-window follows",
    "registered_at": "2026-12-22",
    "prior": 0.04,
-   "status": "registered",
+   "status": "not_supported",
    "claim": "Usable-edge claim: some joint pattern of the last 15-minute windows of BTC, ETH and SOL, or the last window of one asset, predicts another asset's next window well enough that buying the indicated side one minute in earns a positive settled return after the fee on the venue's stored quotes. Prior 0.04: PS-012 and PS-013 found nothing in the nearest cells (BTC's last window into the alts, the majority of four coins), and any statistical lean of a point or two is smaller than the cost of taking.",
    "trial": {
     "statistic": "Per cell, the rate of the named event in the next window, t clustered by UTC day. F1: after k consecutive windows in which a pair (BTC-ETH, BTC-SOL, ETH-SOL) closed the same way (k 1..7, 8+) or different ways (1, 2, 3+), the rate at which the next window differs, against that pair's overall rate in the same span; beside it the excess over the pair's rate in the previous 96 windows. F2: after a matched run (1-2, 3-4, 5+), both coins reverse the last direction. F3: two agree and one differs (each coin as the odd one, once or twice running): the odd one goes the majority way; the other two reverse; all three agree (1+, 3+): reverse. F4: asset A's last window, asset B's next, every ordered pair with data. F5: a BTC window in the top tenth of size for the previous 7 days, every other asset follows. F2-F5 against 50%.",
@@ -844,7 +844,14 @@
     "pass": "a surviving cell with priced taker return > 0 and t >= 3.0. A pass is a candidate for one forward read, not a rule. A real pattern without a priced profit is recorded as 'real, not usable'.",
     "controls": "Outcomes come from Alpaca quote bars, not trades, so there is no bid-ask bounce; the last-minute average stands in for the 60 s settlement average, and its agreement with the venue's own results is reported. Averaging two overlapping-free minutes 15 minutes apart still adds a small follow bias (under a point) shared by all assets, as the real contract has. Gold, silver, oil and gas are represented by GLD, SLV, USO, UNG in US stock hours only (SPY for the index); currencies and yields are not covered. The priced days have been read before by PS-012 to PS-019 for other cells, so this is not a clean read. 'Next window differs' has no contract of its own: a YES on one coin with a NO on the other pays 2, 1 or 0, so F1 can only matter through F2/F3.",
     "data": "data.alpaca.markets one-minute crypto bars and 15-minute fund bars; Polymarket US stored windows from PS-012"
-   }
+   },
+   "results": [
+    {
+     "at": "2026-12-22",
+     "verdict": "NOT SUPPORTED (a small reversal is there; it does not pay)",
+     "summary": "Fit 2023-2025: 152 cells had 2,000+ entries, 11 cleared |t| 3.8, every one a reversal (the best known: all three coins agreeing 3+ windows, reverse 58.2%, n 4,092). Hold-out 2026-01..10-15: two of 11 kept, ETH's last window against BTC's next (48.62%, t -2.93, n 10,559) and against DOGE's next (48.67%, t -2.14); the all-three-agree cell fell to 51.7% (t 0.6, n 1,068). Priced on Polymarket US 2026-10-16..12-20: buying BTC against ETH's last window loses 2.00c a contract after the fee (se 0.60, t -3.35, n 6,191); a resting bid would have made +0.59c if every bid filled (t 0.98) and lost 8.17c on through-fills. DOGE has no stored prices here. The user's match-run question: BTC and ETH close differently 17.4% of the time (fit) and after 8+ matching windows 15.7%, so a long match run does not make a mismatch more likely; against the previous day's own rate the excess is +1.1 pts (t 2.5), below the bar, and on the venue's results +0.8 (t 1.0). Odd one out: no cell reaches |t| 3 in the fit. No fund (gold, silver, oil, gas, S&P) says anything about a coin's next window or the reverse at the bar. Since ETH and BTC close together about five times in six, the surviving cell is mostly BTC's own one-window reversal seen through ETH. Limits: the source has no quote in many quiet minutes, so 40% of BTC windows and more of the others are missing (hold-out ETH 10,772 of 27,600), which favours active hours; ADA and HYPE have no fit data, BNB and ZEC none at all; currencies and yields not covered. The stand-in outcome equals the venue's in 96.6% of 25,037 windows. Output: reports/PS-030_fit.txt, PS-030_holdout.txt, PS-030_venue.txt."
+    }
+   ]
   }
  ]
 }

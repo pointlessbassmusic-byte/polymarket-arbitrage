@@ -1,0 +1,11 @@
+dropped F2 BTC-ETH matched 1-2 -> both reverse: 49.77% against 50.00%, t -0.29, n 7028
+dropped F2 BTC-ETH matched 5+ -> both reverse: 51.20% against 50.00%, t +1.16, n 3330
+dropped F3 all three agree 3+ -> reverse: 51.69% against 50.00%, t +0.62, n 1068
+dropped F4 BCH last -> BTC follows: 49.11% against 50.00%, t -1.84, n 10581
+dropped F4 BCH last -> ETH follows: 49.30% against 50.00%, t -1.07, n 5870
+dropped F4 BTC last -> ETH follows: 49.57% against 50.00%, t -0.95, n 10569
+dropped F4 DOGE last -> BTC follows: 49.19% against 50.00%, t -1.62, n 11276
+dropped F4 DOGE last -> ETH follows: 49.34% against 50.00%, t -1.14, n 6469
+KEPT    F4 ETH last -> BTC follows: 48.62% against 50.00%, t -2.93, n 10559
+KEPT    F4 ETH last -> DOGE follows: 48.67% against 50.00%, t -2.14, n 6495
+dropped F4 GLD last -> SLV follows: 49.53% against 50.00%, t -0.68, n 4862

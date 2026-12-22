@@ -1,0 +1,63 @@
+outcome check: stand-in equals the venue's result in 96.6% of 25037 windows
+
+F1-F3 on the venue's own results (descriptive)
+  F1 BTC-ETH differed 1 -> differ: 15.30% against 15.58%, t -0.26, n 817 | against the last 96 windows -1.34 pts, t -1.14
+  F1 BTC-ETH differed 2 -> differ: 21.60% against 15.58%, t +1.44, n 125 | against the last 96 windows +4.70 pts, t +1.11
+  F1 BTC-ETH differed 3+ -> differ: 18.18% against 15.58%, t +0.46, n 33 | against the last 96 windows +0.44 pts, t +0.07
+  F1 BTC-ETH matched 1 -> differ: 16.02% against 15.58%, t +0.35, n 824 | against the last 96 windows -0.60 pts, t -0.46
+  F1 BTC-ETH matched 2 -> differ: 17.66% against 15.58%, t +1.39, n 691 | against the last 96 windows +1.26 pts, t +0.88
+  F1 BTC-ETH matched 3 -> differ: 14.76% against 15.58%, t -0.56, n 569 | against the last 96 windows -1.36 pts, t -0.93
+  F1 BTC-ETH matched 4 -> differ: 15.05% against 15.58%, t -0.34, n 485 | against the last 96 windows -1.04 pts, t -0.71
+  F1 BTC-ETH matched 5 -> differ: 14.36% against 15.58%, t -0.70, n 411 | against the last 96 windows -1.29 pts, t -0.71
+  F1 BTC-ETH matched 6 -> differ: 16.81% against 15.58%, t +0.68, n 351 | against the last 96 windows +1.36 pts, t +0.78
+  F1 BTC-ETH matched 7 -> differ: 17.81% against 15.58%, t +1.08, n 292 | against the last 96 windows +2.62 pts, t +1.23
+  F1 BTC-ETH matched 8+ -> differ: 14.26% against 15.58%, t -1.48, n 1669 | against the last 96 windows +0.77 pts, t +1.04
+  F1 BTC-SOL differed 1 -> differ: 20.95% against 20.02%, t +0.71, n 993 | against the last 96 windows -0.06 pts, t -0.04
+  F1 BTC-SOL differed 2 -> differ: 21.74% against 20.02%, t +0.72, n 207 | against the last 96 windows +0.09 pts, t +0.04
+  F1 BTC-SOL differed 3+ -> differ: 18.18% against 20.02%, t -0.41, n 55 | against the last 96 windows -3.20 pts, t -0.66
+  F1 BTC-SOL matched 1 -> differ: 20.70% against 20.02%, t +0.52, n 1000 | against the last 96 windows -0.37 pts, t -0.31
+  F1 BTC-SOL matched 2 -> differ: 19.95% against 20.02%, t -0.05, n 792 | against the last 96 windows -0.70 pts, t -0.54
+  F1 BTC-SOL matched 3 -> differ: 21.04% against 20.02%, t +0.59, n 632 | against the last 96 windows +0.61 pts, t +0.37
+  F1 BTC-SOL matched 4 -> differ: 20.04% against 20.02%, t +0.01, n 499 | against the last 96 windows -0.05 pts, t -0.03
+  F1 BTC-SOL matched 5 -> differ: 22.11% against 20.02%, t +0.88, n 398 | against the last 96 windows +2.25 pts, t +1.00
+  F1 BTC-SOL matched 6 -> differ: 19.35% against 20.02%, t -0.31, n 310 | against the last 96 windows -0.06 pts, t -0.03
+  F1 BTC-SOL matched 7 -> differ: 17.74% against 20.02%, t -0.99, n 248 | against the last 96 windows -1.19 pts, t -0.51
+  F1 BTC-SOL matched 8+ -> differ: 17.84% against 20.02%, t -2.07, n 1132 | against the last 96 windows +0.23 pts, t +0.23
+  F1 ETH-SOL differed 1 -> differ: 18.96% against 18.75%, t +0.16, n 939 | against the last 96 windows -0.72 pts, t -0.61
+  F1 ETH-SOL differed 2 -> differ: 24.72% against 18.75%, t +1.88, n 178 | against the last 96 windows +3.53 pts, t +1.08
+  F1 ETH-SOL differed 3+ -> differ: 24.14% against 18.75%, t +1.12, n 58 | against the last 96 windows +1.26 pts, t +0.26
+  F1 ETH-SOL matched 1 -> differ: 20.55% against 18.75%, t +1.27, n 944 | against the last 96 windows +1.11 pts, t +0.78
+  F1 ETH-SOL matched 2 -> differ: 18.69% against 18.75%, t -0.05, n 749 | against the last 96 windows -0.73 pts, t -0.54
+  F1 ETH-SOL matched 3 -> differ: 18.56% against 18.75%, t -0.13, n 609 | against the last 96 windows -0.48 pts, t -0.31
+  F1 ETH-SOL matched 4 -> differ: 17.74% against 18.75%, t -0.60, n 496 | against the last 96 windows -1.01 pts, t -0.62
+  F1 ETH-SOL matched 5 -> differ: 18.87% against 18.75%, t +0.06, n 408 | against the last 96 windows +0.48 pts, t +0.26
+  F1 ETH-SOL matched 6 -> differ: 16.72% against 18.75%, t -1.17, n 329 | against the last 96 windows -1.83 pts, t -1.07
+  F1 ETH-SOL matched 7 -> differ: 16.85% against 18.75%, t -0.94, n 273 | against the last 96 windows -0.99 pts, t -0.46
+  F1 ETH-SOL matched 8+ -> differ: 17.48% against 18.75%, t -1.30, n 1287 | against the last 96 windows +0.51 pts, t +0.57
+  F2 BTC-ETH matched 1-2 -> both reverse: 50.30% against 50.00%, t +0.28, n 3030
+  F2 BTC-ETH matched 3-4 -> both reverse: 49.57% against 50.00%, t -0.33, n 2108
+  F2 BTC-ETH matched 5+ -> both reverse: 52.26% against 50.00%, t +2.42, n 5446
+  F2 BTC-SOL matched 1-2 -> both reverse: 50.70% against 50.00%, t +0.68, n 3584
+  F2 BTC-SOL matched 3-4 -> both reverse: 51.33% against 50.00%, t +1.14, n 2262
+  F2 BTC-SOL matched 5+ -> both reverse: 50.91% against 50.00%, t +1.04, n 4176
+  F2 ETH-SOL matched 1-2 -> both reverse: 51.92% against 50.00%, t +1.97, n 3386
+  F2 ETH-SOL matched 3-4 -> both reverse: 51.45% against 50.00%, t +1.05, n 2210
+  F2 ETH-SOL matched 5+ -> both reverse: 50.04% against 50.00%, t +0.05, n 4594
+  F3 BTC odd one out once -> BTC goes the majority way: 53.41% against 50.00%, t +1.74, n 528
+  F3 BTC odd one out once -> the other two reverse: 46.12% against 50.00%, t -2.04, n 1056
+  F3 BTC odd one out twice -> BTC goes the majority way: 62.26% against 50.00%, t +1.82, n 53
+  F3 BTC odd one out twice -> the other two reverse: 55.66% against 50.00%, t +1.00, n 106
+  F3 ETH odd one out once -> ETH goes the majority way: 52.13% against 50.00%, t +0.94, n 447
+  F3 ETH odd one out once -> the other two reverse: 49.33% against 50.00%, t -0.34, n 894
+  F3 ETH odd one out twice -> ETH goes the majority way: 48.39% against 50.00%, t -0.16, n 31
+  F3 ETH odd one out twice -> the other two reverse: 45.16% against 50.00%, t -0.66, n 62
+  F3 SOL odd one out once -> SOL goes the majority way: 50.48% against 50.00%, t +0.30, n 727
+  F3 SOL odd one out once -> the other two reverse: 50.96% against 50.00%, t +0.55, n 1454
+  F3 SOL odd one out twice -> SOL goes the majority way: 56.47% against 50.00%, t +0.97, n 85
+  F3 SOL odd one out twice -> the other two reverse: 51.18% against 50.00%, t +0.24, n 170
+  F3 all three agree 1+ -> reverse: 51.27% against 50.00%, t +2.03, n 13692
+  F3 all three agree 3+ -> reverse: 53.70% against 50.00%, t +2.00, n 1728
+
+PRICED (survivors of fit and hold-out; point stored 60 s into the window)
+  F4 ETH last -> BTC follows (opposite): taker n   6191 clusters  6191 mean -2.00c se 0.60 t -3.35 | maker every bid filled n   6191 clusters  6191 mean +0.59c se 0.60 t +0.98 | through-fills n   2963 clusters  2963 mean -8.17c se 0.85 t -9.65
+  F4 ETH last -> DOGE follows (opposite): taker no prices (not one of the four priced coins, or not a direction)
