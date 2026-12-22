@@ -10,6 +10,7 @@ key that carries any write scope, so even a mistake elsewhere cannot place, canc
     python -m mandel.live.kalshi_read verify            # the key signs, and it is read-only
     python -m mandel.live.kalshi_read probe             # which data the key reaches; writes a summary with no account data
     python -m mandel.live.kalshi_read get /markets status=open limit=5 --out markets.json
+    python -m mandel.live.kalshi_read job some.reviewed.module     # runs its job(reader, out_dir)
 
 Environment (from /etc/mandel-kalshi.env, mode 600): KALSHI_KEY_ID, KALSHI_KEY_FILE (a PEM file, mode 600).
 Raw responses stay in MANDEL_KALSHI_DATA/raw on the box; only MANDEL_KALSHI_DATA/summary is pushed (kalshi/status).
@@ -160,6 +161,15 @@ def main(argv: Optional[list] = None) -> int:
                 print(f"get: wrote raw/{Path(out).name} ({len(json.dumps(body))} bytes); it stays on this box")
             else:
                 print(json.dumps(body)[:2000])
+            return 0
+        if cmd == "job" and len(a) == 2:
+            # A reviewed research job: `job(reader, out_dir)` in a module Mandel read at the pinned commit. It gets the
+            # reader (GET only) and the data directory, nothing else; only out_dir/summary is ever pushed.
+            import importlib
+            (data / "raw").mkdir(parents=True, exist_ok=True)
+            (data / "summary").mkdir(parents=True, exist_ok=True)
+            importlib.import_module(a[1]).job(r, data)
+            print(f"job {a[1]}: done, {r.calls} calls")
             return 0
     except WriteScope as e:
         print(f"REFUSED: {e}")

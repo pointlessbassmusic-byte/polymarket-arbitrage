@@ -83,3 +83,17 @@ def test_every_command_checks_the_scopes_first(monkeypatch, tmp_path, capsys):
     monkeypatch.setenv("MANDEL_KALSHI_DATA", str(tmp_path))
     assert K.main(["get", "/markets"]) == 3 and len(http.seen) == 1
     assert "REFUSED" in capsys.readouterr().out
+
+
+def test_a_job_gets_the_reader_and_the_data_directory_after_the_scope_check(monkeypatch, tmp_path):
+    import sys
+    import types
+    seen = {}
+    mod = types.ModuleType("fake_job")
+    mod.job = lambda reader, out: seen.update(calls=reader.calls, out=out)
+    monkeypatch.setitem(sys.modules, "fake_job", mod)
+    r, http, _ = _reader([Resp(200, {"api_keys": [{"api_key_id": "kid", "scopes": ["read"]}]})])
+    monkeypatch.setattr(K, "_reader", lambda: r)
+    monkeypatch.setenv("MANDEL_KALSHI_DATA", str(tmp_path))
+    assert K.main(["job", "fake_job"]) == 0
+    assert seen == {"calls": 1, "out": tmp_path} and (tmp_path / "summary").is_dir()
