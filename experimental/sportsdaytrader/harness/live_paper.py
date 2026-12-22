@@ -244,6 +244,8 @@ def settle(S: dict, slug: str, gs: dict) -> None:
         px = bbo(slug)["settle"]
     except Exception:  # noqa: BLE001
         px = None
+    if px not in (0.0, 1.0):                                  # a mark such as 0.99 is not a final settlement
+        px = None
     if px is None:
         st = parse_score(str(gs.get("score") or "")) if gs.get("ended") else None
         if st and max(st["sets_a"], st["sets_b"]) >= 2:
