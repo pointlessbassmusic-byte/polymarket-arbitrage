@@ -30,6 +30,18 @@ logger = logging.getLogger(__name__)
 LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "[::1]", "::1"}
 
 
+async def gated_set_mode(bot, mode: str) -> tuple[bool, str]:
+    """Every dashboard's way to change a bot's mode. A bot with a `real_gate`
+    (the bounce-short's preflight) must pass it to go real; going back to
+    paper is never gated."""
+    gate = getattr(bot, "real_gate", None)
+    if mode == "real" and gate is not None and getattr(bot, "real_armed", True):
+        ok, why = await gate()
+        if not ok:
+            return False, why
+    return bot.set_mode(mode)
+
+
 class ModeRequest(BaseModel):
     """Body of POST /api/mode. Defined at module scope because FastAPI
     resolves endpoint annotations against module globals."""
@@ -83,7 +95,7 @@ def create_app(scanner, token: str | None = None,
     async def set_mode(req: ModeRequest) -> dict:
         """Switch the active book. Real mode is refused unless the executor
         is genuinely armed — this endpoint cannot arm anything itself."""
-        ok, why = scanner.set_mode(req.mode)
+        ok, why = await gated_set_mode(scanner, req.mode)
         return {"ok": ok, "mode": scanner.mode, "error": why}
 
     @app.get("/", response_class=HTMLResponse)

@@ -34,9 +34,13 @@ In the Kalshi app or kalshi.com, all from the phone:
 2. **Perpetuals enabled.** Kalshi rolls perps access out per member;
    the preflight asks the API whether it is on. If the app shows no
    perpetuals section, request access from Kalshi support tonight.
-3. Move the trading amount to the **perps (margin) balance**: $100–250.
-   DOGE and SHIB contracts are about $5–8 each at 2–3x margin, so $100
-   already holds every slot whole. Keep the rest of your money out of
+3. Move the trading amount to the **perps (margin) balance**. The desk
+   splits half the bankroll (while it is learning) over two coins, so a
+   slot is a quarter of it, and a slot must buy one whole contract: the
+   minimum is four times the dearer contract, about $20 at the prices of
+   2026-12-22 (DOGE about $4.75, SHIB about $3.15). It rises with the
+   coins' prices; `./desk.sh status` checks it live. The balance must
+   also be at least `risk.bankroll_usd`. Keep the rest of your money out of
    that account; the desk only ever sees the perps balance.
 4. Account > API keys > create. Kalshi gives a key id and a private
    key file (PEM). Download or copy the PEM now; it is shown once.
@@ -68,7 +72,12 @@ The lines that matter and what fixes them:
 | perps balance >= the need | step 3.3 |
 | inactive Kalshi markets excluded | informational: PEPE is listed but inactive, the desk skips it |
 | orders fit under max_trade_usd | leave `max_trade_usd: 500` as is |
-| each live slot buys at least one contract | fund at least $100 |
+| each live slot buys at least one contract | raise the bankroll to four times the contract it names |
+
+The checklist is enforced: `./desk.sh real` and the dashboards refuse to
+switch the bounce-short to real while any Kalshi, funding or arming line
+fails, or when the balance cannot be read. It is asked only when
+switching on. It never blocks a stop, a target or a return to paper.
 
 ## 6. One dashboard address for the desktop and the phone
 

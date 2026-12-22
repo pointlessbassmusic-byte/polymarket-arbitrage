@@ -757,3 +757,20 @@ def test_entry_gate_sees_the_per_contract_fee_floor():
     rt = cm.round_trip_fraction(159.0, 5e6, CHAIN, lots=3)
     assert rt == pytest.approx(2 * (0.60 / 159.0 + PB.SLIPPAGE + 159.0 / 5e6), rel=1e-6)
     assert cm.net_risk_reward(0.20, 0.10, 159.0, 5e6, CHAIN, lots=3) < cm.net_risk_reward(0.20, 0.10, 159.0, 5e6, CHAIN)
+
+
+def test_the_wait_after_an_entry_survives_a_restart(monkeypatch, tmp_path):
+    fired = TestPerpBot()._fired_bot if "TestPerpBot" in globals() else next(
+        c()._fired_bot for c in list(globals().values()) if isinstance(c, type) and hasattr(c, "_fired_bot"))
+    bot, _ = fired(monkeypatch, tmp=tmp_path, executor=FakeExecutor(armed=True))
+    bot.set_mode("real")
+    asyncio.run(bot.run_daily())
+    key = f"{CHAIN}:A"
+    pos = bot.books["real"].portfolio.positions[key]
+    bot.books["real"].portfolio.close(key, pos.entry_price * 1.10, "stop_loss")
+    ex = FakeExecutor(armed=True)
+    again, _ = fired(monkeypatch, tmp=tmp_path, executor=ex)              # an update restarts the desk after the stop-out
+    again.restore_mode()
+    assert again.eligible_at[f"real:{key}"] == pytest.approx(pos.opened_at + again.cfg.hold_days * 86400)
+    asyncio.run(again.run_daily())
+    assert ex.calls == [] and key not in again.books["real"].portfolio.positions

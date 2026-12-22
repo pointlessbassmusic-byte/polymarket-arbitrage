@@ -321,7 +321,7 @@ cmd_status() {
   cmd_url | sed "s/?t=.*/?t=<token: .\/desk.sh url>/; s/^/dashboard /"
   echo
   if have_docker && dc ps --status running 2>/dev/null | grep -q desk; then
-    echo "preflight:"; dc run --rm desk python -m cryptobot.desk --preflight 2>/dev/null | sed 's/^/  /'
+    echo "preflight:"; dc run --rm desk python -m cryptobot.desk --state-dir /data --preflight 2>/dev/null | sed 's/^/  /'
     echo
     echo "research data:"; dc run --rm desk python -m cryptobot.vrp_collect --state /data --report 2>/dev/null | head -4 | sed 's/^/  /'
     dc run --rm desk python -m cryptobot.orb_bot --state /data --report 2>/dev/null | sed 's/^/  /'

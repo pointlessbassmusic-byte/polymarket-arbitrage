@@ -176,7 +176,7 @@ def reports(state: Path) -> dict[str, str]:
     def preflight():
         import sys
         from cryptobot import desk
-        old, sys.argv = sys.argv, ["cryptobot.desk", "--preflight"]
+        old, sys.argv = sys.argv, ["cryptobot.desk", "--state-dir", s, "--preflight"]
         try:
             desk.main()
         finally:

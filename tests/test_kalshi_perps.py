@@ -290,3 +290,80 @@ def test_long_orders_are_dry_run_when_not_armed(monkeypatch):
     ex = KalshiPerpsExecutor(KalshiExecConfig(live=True), client=FakeHttp({}), key_id="kid", key_pem="pem")
     fill = asyncio.run(ex.open_long("ETH", 40.0, 3000.0))
     assert fill.dry_run and ex._c.calls == []
+
+
+LIVE45 = {"perp": {"venue": "kalshi", "live": True, "max_trade_usd": 500},
+          "allocation": {"carry": 0.0, "bounce_short": 1.0}, "risk": {"bankroll_usd": 45}}
+LIVE_ENV = {"CRYPTOBOT_ARM_LIVE": "yes", "CRYPTOBOT_KALSHI_KEY_ID": "k", "CRYPTOBOT_KALSHI_KEY_PEM": "p"}
+SIZES = {"DOGE": 4.75, "kSHIB": 3.13, "US500": 12.92, "BTC": 4.48, "_inactive": ["kPEPE"], "_enabled": True}
+
+
+def _gate_inputs(monkeypatch, sizes, balances):
+    from cryptobot import desk as D
+
+    async def prices(cfg, env):
+        return sizes
+
+    async def bal(cfg, env):
+        return balances
+    monkeypatch.setattr(D, "kalshi_contract_prices", prices)
+    monkeypatch.setattr(D, "read_balances", bal)
+    return D
+
+
+def test_preflight_ignores_contracts_the_bounce_short_never_trades():
+    from cryptobot import desk as D
+    assert all(ok for _, ok, _ in D.preflight(LIVE45, LIVE_ENV, {"kalshi_usd": 52.0}, SIZES))      # US500 at 12.92 > the 11.25 slot
+    assert not all(ok for _, ok, _ in D.preflight(LIVE45, LIVE_ENV, {"kalshi_usd": 52.0}, {**SIZES, "DOGE": 11.30}))
+
+
+@pytest.mark.asyncio
+async def test_real_gate_enforces_the_preflight_and_fails_closed(monkeypatch):
+    D = _gate_inputs(monkeypatch, SIZES, {"kalshi_usd": 52.0})
+    assert await D.real_gate(LIVE45, LIVE_ENV) == (True, "")
+    _gate_inputs(monkeypatch, SIZES, {"kalshi_usd": 30.0})
+    ok, why = await D.real_gate(LIVE45, LIVE_ENV)
+    assert not ok and "kalshi_usd >= $45.00" in why
+    _gate_inputs(monkeypatch, SIZES, {})                                                            # balance unreadable
+    assert not (await D.real_gate(LIVE45, LIVE_ENV))[0]
+    _gate_inputs(monkeypatch, {k: v for k, v in SIZES.items() if k != "DOGE"}, {"kalshi_usd": 52.0})
+    assert "no Kalshi price for DOGE" in (await D.real_gate(LIVE45, LIVE_ENV))[1]
+
+
+@pytest.mark.asyncio
+async def test_gate_stands_on_every_switch_to_real_and_never_on_paper():
+    from fastapi.testclient import TestClient
+    from cryptobot import desk as D
+    from cryptobot.dashboard import create_app, gated_set_mode
+
+    class Bot:
+        mode, real_armed = "sim", True
+
+        def set_mode(self, mode):
+            self.mode = mode
+            return True, ""
+
+        def state(self):
+            return {}
+
+        async def real_gate(self):
+            return False, "preflight not passed: x"
+    bot = Bot()
+    assert await gated_set_mode(bot, "real") == (False, "preflight not passed: x") and bot.mode == "sim"
+    h = {"x-dashboard-token": "tok"}
+    c = TestClient(D.create_desk_app({"bounce": bot}, "tok", {"testserver"}))
+    r = c.post("/api/strategy_mode", json={"strategy": "bounce", "mode": "real"}, headers=h)
+    assert r.status_code == 400 and "preflight" in r.json()["error"] and bot.mode == "sim"
+    r = c.post("/bounce/api/mode", json={"mode": "real"}, headers=h)                                # the bot's own page
+    assert r.json()["ok"] is False and bot.mode == "sim"
+    bot.mode = "real"
+    assert c.post("/api/strategy_mode", json={"strategy": "bounce", "mode": "sim"}, headers=h).json()["mode"] == "sim"
+
+
+def test_status_says_when_the_bounce_short_is_already_real(tmp_path):
+    from cryptobot import desk as D
+    assert D.real_mode_now(LIVE45, LIVE_ENV, tmp_path) is False
+    (tmp_path / "perp_mode.json").write_text('{"mode": "real"}')
+    assert D.real_mode_now(LIVE45, LIVE_ENV, tmp_path) is True and D.real_mode_now(LIVE45, {}, tmp_path) is False
+    out = D.render_preflight(LIVE45, [("x", False, "fix")], True)
+    assert "NOT ready" in out and "REAL mode now" in out and "paper trading only" not in out

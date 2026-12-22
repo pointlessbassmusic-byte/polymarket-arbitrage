@@ -147,6 +147,7 @@ class PerpBot:
                                        cfg.state_dir, executes_onchain=True,
                                        breakeven_ratchet=False),
         }
+        self._restore_waits()
         # Real positions the executor opened, keyed like the portfolio, so a
         # close knows the quantity to flatten.
         self.mode = "sim"
@@ -161,6 +162,15 @@ class PerpBot:
         self.equity_curve: deque = deque(maxlen=2000)
         self.cuts: dict[str, list[float]] = {}
         self.history_days: int = 0
+
+    def _restore_waits(self) -> None:
+        """Rebuild each coin's wait from the saved books. It lived only in
+        memory until 2026-12-22, so a restart (every `./desk.sh update`)
+        after a stop-out let the same squeeze be shorted again at once."""
+        for name, book in self.books.items():
+            for t in list(book.portfolio.positions.values()) + list(book.portfolio.closed):
+                k = f"{name}:{CHAIN}:{t.symbol}"
+                self.eligible_at[k] = max(self.eligible_at.get(k, 0.0), t.opened_at + self.cfg.hold_days * 86400)
 
     # -- mode --------------------------------------------------------------
 

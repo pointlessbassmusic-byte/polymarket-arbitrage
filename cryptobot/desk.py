@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import logging
 import os
 import secrets
@@ -494,7 +495,7 @@ def create_desk_app(bots: dict, token: Optional[str], extra_hosts: Optional[set]
     import secrets as _s
     from fastapi import FastAPI
     from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
-    from .dashboard import LOOPBACK_HOSTS, create_app
+    from .dashboard import LOOPBACK_HOSTS, create_app, gated_set_mode
 
     app = FastAPI(title="Trading Desk", docs_url=None, redoc_url=None)
     allowed = LOOPBACK_HOSTS | (extra_hosts or set())
@@ -556,7 +557,7 @@ def create_desk_app(bots: dict, token: Optional[str], extra_hosts: Optional[set]
         bot = bots.get(body.get("strategy"))
         if bot is None:
             return JSONResponse({"error": "unknown strategy"}, status_code=404)
-        ok, why = bot.set_mode(body.get("mode", "sim"))
+        ok, why = await gated_set_mode(bot, body.get("mode", "sim"))
         if not ok:
             return JSONResponse({"error": why}, status_code=400)
         return {"ok": True, "mode": bot.mode}
@@ -798,8 +799,12 @@ def preflight(cfg: dict, env: dict, balances: Optional[dict] = None,
                            f"the $0.20 per-contract floor on a ${v:,.0f} contract is {100 * fee:.2f}% per side; "
                            f"the rule's +2.76%/trade edge is measured at 0.20-0.30% round trip"))
     if plan["venue"] == "kalshi" and contract_usd:
-        from .execution.kalshi_perps import CONTRACTS as K_CONTRACTS
-        sizes = {c: v for c, v in contract_usd.items() if c in K_CONTRACTS}
+        # Only the bounce-short's own coins: the contract table also lists
+        # markets other strategies trade (US500, BTC), and their size says
+        # nothing about whether this one can trade.
+        from .execution.kalshi_perps import US_COINS as K_COINS
+        coins = tuple(perp.get("coins") or K_COINS)
+        sizes = {c: v for c, v in contract_usd.items() if c in coins}
         if sizes:
             worst_coin = max(sizes, key=sizes.get)
             checks.append((f"each live slot (${plan['live_slot']:.0f} at {100 * plan['deploy_fraction']:.0f}% deployed) "
@@ -897,7 +902,39 @@ async def read_balances(cfg: dict, env: dict) -> dict:
     return out
 
 
-def render_preflight(cfg: dict, checks: list) -> str:
+def real_mode_now(cfg: dict, env: dict, state_dir: Path) -> bool:
+    """Whether the running desk trades the bounce-short for real: the saved choice, and still armed."""
+    try:
+        want = json.loads((Path(state_dir) / "perp_mode.json").read_text()).get("mode")
+    except (OSError, ValueError):
+        return False
+    return want == "real" and bool(cfg.get("perp", {}).get("live")) and env.get("CRYPTOBOT_ARM_LIVE", "").lower() == "yes"
+
+
+async def real_gate(cfg: dict, env: dict) -> tuple[bool, str]:
+    """May the bounce-short be switched to real? The preflight, enforced.
+    Fails closed: a balance or price that cannot be read is a no. Asked only
+    when switching to real, so it can never stand between an open position
+    and its stop."""
+    if venue(cfg) != "kalshi":
+        return True, ""                      # the other venues keep the executor's own arming check
+    from .execution.kalshi_perps import US_COINS as K_COINS
+    coins = tuple(cfg.get("perp", {}).get("coins") or K_COINS)
+    try:
+        sizes = await kalshi_contract_prices(cfg, env)
+    except Exception as exc:                 # noqa: BLE001
+        return False, f"preflight could not read Kalshi's prices ({exc}); try again"
+    missing = [c for c in coins if c not in sizes]
+    if missing:
+        return False, f"preflight: no Kalshi price for {', '.join(missing)}; try again"
+    balances = await read_balances(cfg, env)
+    if "kalshi_usd" not in balances:
+        return False, "preflight could not read the perps balance; try again"
+    bad = [f"{name} ({fix})" for name, ok, fix in preflight(cfg, env, balances, sizes) if not ok]
+    return (not bad), ("preflight not passed: " + "; ".join(bad) if bad else "")
+
+
+def render_preflight(cfg: dict, checks: list, real_now: bool = False) -> str:
     plan = capital_plan(cfg)
     out = [f"real bankroll ${plan['bankroll']:.2f}: carry ${plan['carry_capital']:.2f}, "
            f"bounce-short ${plan['bounce_capital']:.2f} on {plan['venue']}"]
@@ -914,7 +951,10 @@ def render_preflight(cfg: dict, checks: list) -> str:
     for name, ok, fix in checks:
         out.append(f"  [{'ok' if ok else '  '}] {name}" + ("" if ok else f"  -> {fix}"))
     ready = all(ok for _, ok, _ in checks)
-    out.append("\nREADY for real money" if ready else "\nNOT ready: paper trading only until every box is ticked")
+    out.append("\nREADY for real money" if ready else "\nNOT ready: switching the bounce-short to real is refused until every box is ticked")
+    if real_now:
+        out.append("The bounce-short is in REAL mode now: its next signal sends real orders."
+                   + ("" if ready else " It was switched on earlier; ./desk.sh paper stops new real trades."))
     return "\n".join(out)
 
 
@@ -997,10 +1037,13 @@ async def _main(args) -> int:
             extra.append(skew_check(await clock_skew_s()))
         except Exception as exc:
             logger.warning("clock check unavailable: %s", exc)
-        print(render_preflight(cfg, preflight(cfg, env, balances or None, sizes) + extra))
+        print(render_preflight(cfg, preflight(cfg, env, balances or None, sizes) + extra,
+                               real_mode_now(cfg, env, args.state_dir)))
         return 0
     args.state_dir.mkdir(parents=True, exist_ok=True)
     bots = build(cfg, args.state_dir)
+    if "bounce" in bots:
+        bots["bounce"].real_gate = lambda: real_gate(cfg, dict(os.environ))
     alerter = attach_alerts(bots)
     if args.digest:
         print(digest(bots, since=time.time() - 86400, state_dir=args.state_dir))
