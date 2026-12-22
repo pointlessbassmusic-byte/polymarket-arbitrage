@@ -339,3 +339,7 @@ Trial counter after this row: 44 registered, 32 judged, 12 not run (CS-001 block
 
 One quote is one quote. It is the first evidence on the question this desk could not answer from public data, and it
 says the simple hope (makers price crypto combos near the leg product) is wrong on this venue.
+- 2026-12-22, correction to the observed-quote row for TOR at WAS: the game's scheduled start is 2026-12-23 00:00Z
+  (7:00 PM ET), not 22:00Z as written there. Nothing else in the row depends on it.
+- 2026-12-22, 04:43Z: reads of gateway.polymarket.us resumed with one worker at one call a second, per Mandel's
+  limits. CS-007's remaining games and CS-010 are pulled in one pass per game (`harness/cs010_pull.py`).

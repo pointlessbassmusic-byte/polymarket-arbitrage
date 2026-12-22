@@ -53,3 +53,31 @@ tests and verdicts are in `LEDGER.md`; venue facts and their sources are in `VEN
 4. A conditional version of CS-002: does the same-direction share move with realised volatility or with the size of
    BTC's move in the previous window? A maker using one number would be wrong in a predictable direction. Cheap,
    public data, and only worth doing if step 2 shows quotes near the unconditional value.
+
+## Addendum, 2026-12-22: what three real quotes changed, and what is being tried next
+
+The user read three combo slips off the Polymarket US app (LEDGER.md, "Observed quotes"). The maker's price was on
+fair value for BTC Up + ETH Up, at or just under the leg product for an in-play half-spread pair, and well above a
+rough fair value for "team wins + team wins the second half". None was cheap for a buyer. That demotes every
+buy-side idea above and promotes the sell side.
+
+On hedging (the user's question): a hedge or an early exit reshapes risk and adds a spread and a fee each time. It
+does not add return. A combo should be exited through its legs, which are liquid, and not by selling the combo
+back at the maker's bid.
+
+| idea | status |
+|---|---|
+| Streak fade on two coins as one combo (CS-009) | Not supported: +8.8 points on the fit dates, -6.3 on the hold-out |
+| One coin's price lagging another's inside the window (CS-011) | Not supported: -1.8 and -1.5 cents, no lag at minute resolution |
+| Crypto correlation moving with volatility (CS-006) | Not supported: too small to matter |
+| Same-game pricing rule on unseen games (CS-008) | Beats the leg product, misses its calibration bar; margin 7 cents |
+| Game result with a half result (CS-010) | Registered; pull running. It measures the shape of the overpriced slip |
+| Player points with team and game results (CS-007) | Registered; pull running |
+| **Sell an overpriced shape and hedge with its cheapest leg.** Short "A and B" plus long A can never lose more than the net cost, and pays when A happens without B | Needs a way to sell near the maker's ask: an account, API access, and a look at which combos trade. Not testable from public data |
+| **Rest offers on a combo's own book, just inside the maker's ask**, pre-game sports only | Same requirement. The venue's documents say a requester's order can fill against resting orders at the same or a better price. A resting order has no last look, so legs that move quickly rule it out |
+| **Route any real order through the API** | A cost saving, not an edge: API coefficient 0.0695 against the app's 0.11, and 70% of the fee back through 2026-12-31 |
+| **Wide single markets** (half and quarter winners; one three-way market's asks summed to 129%) | CS-010's pull records the three asks of each half-winner market at the scheduled start; a maker test there belongs with predictionspecialist or sportsdaytrader |
+| Kalshi combo credit programme | Mandel's rows; eligibility unconfirmed |
+
+The step that would move the two selling ideas from thought to test is unchanged: an authenticated, read-only pull
+of Polymarket US RFQ fills (reports/RFQ_READ_NOTE.md). That is the user's decision.

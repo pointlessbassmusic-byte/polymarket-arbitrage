@@ -24,9 +24,9 @@ def buy_below(fair, margin, theta=0.11):
 
 def line(name, p1, p2, r, margin):
     f = both(p1, p2, r)
-    return f"| {name} | {p1:.2f} | {p2:.2f} | {p1*p2:.3f} | **{f:.3f}** | {buy_below(f, margin):.3f} |"
+    return f"| {name} | {p1:.2f} | {p2:.2f} | {p1*p2:.3f} | **{f:.3f}** | {1/f:.2f}x | {1/max(f - margin, 0.01):.2f}x |"
 
-HEAD = "| combo | leg 1 mid | leg 2 mid | legs multiplied | fair value | a buy is worth a look only below |\n|---|---|---|---|---|---|"
+HEAD = "| combo | leg 1 mid | leg 2 mid | legs multiplied | fair value | payout at fair value, before fee | worth a minimum-size test only if the app shows at least |\n|---|---|---|---|---|---|---|"
 
 def crypto():
     now = dt.datetime.now(dt.timezone.utc); t = now.replace(minute=now.minute // 15 * 15, second=0, microsecond=0)
@@ -64,7 +64,7 @@ def main_line(mk):
     best = min(cands, key=lambda i: abs(mid(i) - 0.5))
     return mk[best], cache[best]
 
-def nba(maxgames=4):
+def nba(maxgames=2):
     now = dt.datetime.now(dt.timezone.utc)
     d = get("/v1/events", {"seriesId": "4", "closed": "false", "limit": 100, "startTimeMin": (now - dt.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")})
     ev = sorted([e for e in (d or {}).get("events", []) if e.get("startTime") and not e.get("live") and not e.get("ended")
@@ -103,6 +103,6 @@ if __name__ == "__main__":
     a = sys.argv[1:] or ["crypto", "nba"]
     print(f"# Live combo sheet, {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M:%S')} UTC\n")
     print("Leg prices are public quotes read this minute. Fair value is this desk's estimate (good to about 3 to 7 cents). "
-          "The last column already takes off the app's first-tier combo fee and the error margin. Prices move: a sheet older than a minute or two is stale for crypto.")
+          "The app's payout already includes its fee, so compare the last column with the payout the app shows; it allows for the error margin. Prices move: a sheet older than a minute or two is stale for crypto.")
     if "crypto" in a: crypto()
     if "nba" in a: nba()
