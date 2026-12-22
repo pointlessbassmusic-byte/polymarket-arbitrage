@@ -4,10 +4,14 @@
 #   * it never removes a KILL file (resuming is the user's own `rm` on this box);
 #   * it never touches keys, env files, the live switch, sizes or units;
 #   * a failed or malformed read changes nothing.
-# Usage: poll.sh [paper state dir] [live state dir]
+# Usage: poll.sh [paper state dir] [live state dir] [another paper order-placing state dir ...]
+# "halt paper" stops EVERY paper program that places orders, not only the runner: until 2026-12-22 it wrote the KILL
+# file in the runner's directory alone, and the wide sleeves (GLD, TLT, USO, IWM, IEF) and the pairs arm, which read
+# their own KILL files, would have kept trading through a remote halt. A directory that does not exist is skipped.
 set -uo pipefail
 PAPER=${1:-$HOME/mandel-paper-state}
 LIVE=${2:-$HOME/mandel-live-state}
+if [ $# -gt 2 ]; then MORE=("${@:3}"); else MORE=("$HOME/mandel-capture-data/wide" "$HOME/mandel-pairs-state"); fi
 URL=${MANDEL_CONTROL_URL:-https://raw.githubusercontent.com/pointlessbassmusic-byte/polymarket-arbitrage/control/desk/control.json}
 BODY=$(curl -fsS -m 20 "$URL?t=$(date +%s)" 2>/dev/null) || { echo "$(date -u +%FT%TZ) control: read failed, nothing changed"; exit 0; }
 read -r HP HL REASON < <(printf '%s' "$BODY" | python3 -c '
@@ -27,6 +31,9 @@ halt() {  # <state dir> <name>
     echo "$(date -u +%FT%TZ) control: wrote $1/KILL ($2; $REASON)"
   fi
 }
-[ "$HP" = 1 ] && halt "$PAPER" paper
+if [ "$HP" = 1 ]; then
+  halt "$PAPER" paper
+  for d in "${MORE[@]}"; do halt "$d" paper; done
+fi
 [ "$HL" = 1 ] && halt "$LIVE" live
 exit 0

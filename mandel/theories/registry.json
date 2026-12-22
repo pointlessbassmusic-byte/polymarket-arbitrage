@@ -41236,11 +41236,11 @@
     "controls": "registered 2026-12-21, the day T-955 passed, before any paper order for GLD nights exists; one share fixed; never borrows; loss response only reduces; T-935 found the gain is not in the fund's NAV night, so the forward day leg is the control that separates a night effect from holding gold; SLV is left out because its quoted spread is several times GLD's"
    },
    "experiments": [],
-   "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "GLD nights added to the paper runner on the box (a code change and a new pin the user installs)",
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
    "results": [],
-   "notes": "pre-registered 2026-12-21 before any GLD night order exists: T-955 passed at quotes (+5.4 bp a night for GLD, NW t 3.3, about 1 bp of quoted spread a round trip). The backlog rule is that a supported result gets a forward arm; this fixes its reads first."
+   "notes": "pre-registered 2026-12-21 before any GLD night order exists: T-955 passed at quotes (+5.4 bp a night for GLD, NW t 3.3, about 1 bp of quoted spread a round trip). The backlog rule is that a supported result gets a forward arm; this fixes its reads first. | running on the paper box since 2026-12-21 (first buy filled 20:44Z); amended 2026-12-22: on paper read (a) is reported, not a pass or fail leg, because the paper path sends day orders, not auction orders"
   },
   {
    "id": "T-958",
@@ -41261,11 +41261,11 @@
     "controls": "registered 2026-12-21 before any order exists and before the first tradeable meeting; pair list, direction, legs, event set and return definition are Guide's as tested (programs 1 and 2), not re-chosen here; the backtest charged no cost, so ten legs at two auctions is the cost this arm measures; shorts need a margin paper account and a locate, checked per leg per meeting; XLY-XLP kept out of the basket statistic as in Guide's forward record; eight meetings a year, so (b) reads in about three years: this is a slow test and is reported as one"
    },
    "experiments": [],
-   "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "the pairs order path in the paper runner (auction shorts and the per-meeting schedule), then a new pin on the paper box",
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
    "results": [],
-   "notes": "pre-registered 2026-12-21 before any pairs order exists: Guide proposed it on 2026-12-21 so that real auction fills exist long before the 16- and 24-meeting reads; Mandel accepted in principle the same day (ledger decision row)."
+   "notes": "pre-registered 2026-12-21 before any pairs order exists: Guide proposed it on 2026-12-21 so that real auction fills exist long before the 16- and 24-meeting reads; Mandel accepted in principle the same day (ledger decision row). | installed on the second paper account per the user (2026-12-22); first orders are due at the close of 2027-01-26 for the 2027-01-27 decision; nothing leaves the box until then"
   },
   {
    "id": "T-959",
@@ -41742,9 +41742,9 @@
     "controls": "min_n counts session dates; tick size read per market; the 2026-12-22 sample excluded; December 24 to January 1 reported apart as holiday books; shares by hour shown so an evening edge cannot pass as a daily one"
    },
    "experiments": [],
-   "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "A 15-day recorder; nothing historical",
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -41766,7 +41766,7 @@
      "reason": "Sound and cheap, and it supplies the number the replay's break-even share is compared with. Fixes: 50,000 seconds are heavily autocorrelated, so the sample is days, not seconds; ten days is thin for a day bootstrap, so 15; one asset failing should not void the rest; the alt pool is one $150 pool shared by three markets, per the rewards page. The floors are judged per program. It is stage 1 of T-820 moved to daily programs and narrower than the 2026-12-16 pmus-reward-yield-census candidate, which was sports only."
     }
    },
-   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep. | recorder installed on the box 2026-12-22T05:17Z at commit cbee8c0 and writing; first summary push due 2026-12-23T03:43Z on branch rec/pmus-pools; 15 session dates into mid-January"
   },
   {
    "id": "T-974",

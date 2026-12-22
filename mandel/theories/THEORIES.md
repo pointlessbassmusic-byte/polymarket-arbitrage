@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `9e989a0e9d4a1e48`). 923 theories. supported 71, not_supported 357, inconclusive 60, untested 108, blocked 304, parked 23.
+Rendered from `registry.json` (hash `13305fb4bf69fec4`). 923 theories. supported 71, not_supported 357, inconclusive 60, untested 111, blocked 301, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7618,7 +7618,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-9bfeef7c: inconclusive — 92 settled windows, fills capped at 10% of each window's volume, marked six minutes on: gold needs 4.8% of its pool (95% 1.9 to 6.4), 2863 contracts filled a window, loss 1.69c a filled contract; silver needs 2.1% of its pool (95% 1.2 to 2.9), 1492 contracts filled a window, loss 1.34c a filled contract; wti needs 3.4% of its pool (95% 0.6 to 4.7), 956 contracts filled a window, loss 1.48c a filled contract; natgas needs 0.8% of its pool (95% 0.4 to 1.4), 365 contracts filled a window, loss 0.88c a filled contract. Neither bar is met. An estimate from minute points, not a bound
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (108)
+## Untested (111)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8816,6 +8816,32 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: price_ranges confirmed per market; bandwidth fixed now; realized-spread row reported, not judged
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-957 · gld-overnight-paper-arm
+
+**Claim.** Holding one share of GLD from the closing auction to the next opening auction on Alpaca paper fills within 1.5 bp per side of the official auction prints, and over 500 nights the mean night return at the fills is above zero and above GLD's own open-to-close return on the same sessions.
+
+- kind: forward · origin: T-955, T-934, T-935
+- statistic: (a) at 60 nights with a fill: mean |fill - official auction print| in bp per side with its 95% upper bound, and the share of orders filled; (b) at 500 nights: mean close-to-open return at the fills in bp with a Newey-West t (5 lags), and the paired mean of night minus the same session's official open-to-close return
+- null: (a) mean gap > 1.5 bp, upper bound > 2.5 bp or fill share < 95%; (b) mean night <= 0, or NW t < 1.65, or night minus day <= 0
+- procedure: Every session: buy 1 GLD market-on-close, sell it market-on-open the next session, same order path and journal as the paper calendar sleeve. No signal, no skip rule, no stop. Early-close days use the early close. A missed or failed phase is journalled and the night is excluded, never backfilled. Read (a) once at 60 nights and (b) once at 500; interim t_fw goes to the link weights only.
+- data: the paper journal and print.official rows (paper/journal branch); GLD daily prints for the day leg · min n: 500
+- pass: (a) and (b) both pass. (a) alone says the auctions deliver the quoted result at one share; it says nothing about return. A pass on (b) is a long-gold-at-night result in a period when gold rose, so it supports a paper sleeve, not a live one, until the night-minus-day gap holds forward
+- controls: registered 2026-12-21, the day T-955 passed, before any paper order for GLD nights exists; one share fixed; never borrows; loss response only reduces; T-935 found the gain is not in the fund's NAV night, so the forward day leg is the control that separates a night effect from holding gold; SLV is left out because its quoted spread is several times GLD's
+- note: pre-registered 2026-12-21 before any GLD night order exists: T-955 passed at quotes (+5.4 bp a night for GLD, NW t 3.3, about 1 bp of quoted spread a round trip). The backlog rule is that a supported result gets a forward arm; this fixes its reads first. | running on the paper box since 2026-12-21 (first buy filled 20:44Z); amended 2026-12-22: on paper read (a) is reported, not a pass or fail leg, because the paper path sends day orders, not auction orders
+
+### T-958 · fomc-pairs-paper-arm
+
+**Claim.** On scheduled FOMC decision days, four equal-dollar long-short ETF pairs (EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU; long the first, short the second) held from the prior session's closing auction to the decision day's closing auction earn a positive mean pair return at the paper fills, and the ten auction orders fill within 1.5 bp per side of the official closing prints. XLY-XLP is traded and reported the same way as a separate column.
+
+- kind: forward · origin: T-858, Guide programs 1 and 2
+- statistic: (a) execution, at 8 decision days: mean |fill - official closing print| in bp per leg-side with its 95% upper bound, and the share of auction orders filled, pooled over all legs; (b) return, basket: the per-meeting mean over the four pairs of (long leg return - short leg return) at the fills, in bp, one-sample t over meetings; (c) return, XLY-XLP: the same for the one pair
+- null: (a) mean gap > 1.5 bp, upper bound > 2.5 bp or fill share < 95%; (b) mean <= 0 or t < 2 at 24 decision days; (c) mean <= 0 or t < 2 at 16 decision days
+- procedure: Events: scheduled FOMC decision days only, from the Federal Reserve's published calendar, starting with 2027-01-27; unscheduled meetings excluded. On the session before the decision day, in the closing auction: buy the long leg and sell short the short leg of each pair, equal dollars per leg (300 dollars, whole shares, rounded down, at least one share). On the decision day, in the closing auction: close every leg. No beta hedge, no stop, no skip rule. A leg that cannot be borrowed or does not fill voids that pair for that meeting (the other leg is closed at the next auction and the meeting is reported as incomplete for that pair, never backfilled). Read (a) once at 8 decision days, (b) once at 24, (c) once at 16; interim t_fw goes to link weights only.
+- data: the paper journal and print.official rows; dividend-adjusted closes for a check of the fills against the backtest definition · min n: 24
+- pass: (a), (b) and (c) are read apart. (a) says the auctions deliver the close at this size; it says nothing about return. (b) or (c) passing supports a paper sleeve; live needs the pre-live-gate checklist and the user
+- controls: registered 2026-12-21 before any order exists and before the first tradeable meeting; pair list, direction, legs, event set and return definition are Guide's as tested (programs 1 and 2), not re-chosen here; the backtest charged no cost, so ten legs at two auctions is the cost this arm measures; shorts need a margin paper account and a locate, checked per leg per meeting; XLY-XLP kept out of the basket statistic as in Guide's forward record; eight meetings a year, so (b) reads in about three years: this is a slow test and is reported as one
+- note: pre-registered 2026-12-21 before any pairs order exists: Guide proposed it on 2026-12-21 so that real auction fills exist long before the 16- and 24-meeting reads; Mandel accepted in principle the same day (ledger decision row). | installed on the second paper account per the user (2026-12-22); first orders are due at the close of 2027-01-26 for the 2027-01-27 decision; nothing leaves the box until then
+
 ### T-959 · ibs-two-session-shadow
 
 **Claim.** On the sessions where the paper calendar sleeve's 15:45 ET snapshot reads SPYM internal bar strength below 0.2, holding from that session's official close to the official close two sessions later earns more per signal, net of 2 bp, than the sleeve's own one-session hold on the same signals.
@@ -8867,6 +8893,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: a cell passes with win rate minus implied >= 0.03, Holm-adjusted one-sided p < 0.05, a positive difference in each half of the sample by date, and a positive return at the closing odds. Supported if any cell passes. A pass is about a sportsbook close; a prediction-market version needs its own forward record
 - controls: registered 2026-12-21 before any file was fetched; rules fixed, nothing fitted; closing prices only, so no stale-print or look-ahead; walkovers and retirements excluded by the Comment field; prior evidence leans against the claim (liquid sports prices are calibrated and longshots lose more, EDGE_VERDICT), which is why the bar is three points
 - note: pre-registered 2026-12-21: the user asked on 2026-12-21 whether a price far from a simple history-based rate, such as a 30% price on a player who is 1-1 against the opponent, is an exploitable risk-reward gap, in tennis or elsewhere
+
+### T-973 · pmus-daily-pool-marginal-share-census
+
+**Claim.** Averaged over full trading windows, the pool share of a marginal 100-contract two-sided touch quote is at least 1% in each of the Polymarket US gold, silver, WTI and natural gas daily programs, and at least 5% in each of the ETH, SOL and XRP daily markets.
+
+- kind: market-structure · origin: web sweep 2026-12-22 (pmuspools): Hour-by-hour marginal pool share census of the daily programs, https://docs.polymarket.us/incentives/liquidity.md, https://gateway.polymarket.us/v1/incentives, https://gateway.polymarket.us/v1/markets/cpausp-gold-updown-1d-2026-12-21-2315z/book, https://polymarket.us/rewards
+- statistic: Time-averaged marginal share per market, by ET hour, with a session-date bootstrap 95% interval; implied dollars per window after the pool split
+- null: Share below the stated floor, judged per market
+- procedure: Snapshot each daily book at a random second in every 10-second block for 15 full windows. Add 100 contracts at best bid and best ask, walk whole price levels to Target Size, apply the discount per tick, apply the Max Spread test, score zero for failed seconds. Average over all seconds of the window. For the alts, divide the $150 pool by three when stating dollars.
+- data: Polymarket US gateway books; /v1/incentives saved at window open · min n: 15
+- pass: Per market: lower 95% bound above its floor over at least 15 session dates. The claim is supported if at least 5 of 7 markets pass, with every market reported
+- controls: min_n counts session dates; tick size read per market; the 2026-12-22 sample excluded; December 24 to January 1 reported apart as holiday books; shares by hour shown so an evening edge cannot pass as a daily one
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep. | recorder installed on the box 2026-12-22T05:17Z at commit cbee8c0 and writing; first summary push due 2026-12-23T03:43Z on branch rec/pmus-pools; 15 session dates into mid-January
 
 ### T-975 · pmus-daily-quote-lag-to-reference
 
@@ -9024,7 +9063,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: registered 2026-12-22 after one probe call that returned only nicknames, ranks and values, and before any account history was read; a top-50 list is a survivor sample, so every descriptive table is reported beside the profit concentration of the same accounts and nothing descriptive is called an edge; an account whose three best trades carry over half its profit is labelled draw-like; counting an unseen account as not positive biases against the claim; if the endpoint serves no per-account history the descriptive part is reported as not possible rather than inferred
 - note: pre-registered 2026-12-22: the user asked on 2026-12-22 to study Kalshi's 30-day leaderboards for crypto, commodities, finance and sports, to learn how winning accounts trade and build the desk's own strategies from it, not to copy them
 
-## Blocked (304)
+## Blocked (301)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -13165,34 +13204,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: T-744 passing at 60 sessions with a fill (the user has not armed the live switch yet), then the user's own edit of MANDEL_LIVE_SHARES for each step
 - note: pre-registered 2026-12-21 before the live switch was armed: the research-to-live plan committed to fixing the ramp before T-744's 60-session read, so that a good or bad first read cannot shape the next size.
 
-### T-957 · gld-overnight-paper-arm
-
-**Claim.** Holding one share of GLD from the closing auction to the next opening auction on Alpaca paper fills within 1.5 bp per side of the official auction prints, and over 500 nights the mean night return at the fills is above zero and above GLD's own open-to-close return on the same sessions.
-
-- kind: forward · origin: T-955, T-934, T-935
-- statistic: (a) at 60 nights with a fill: mean |fill - official auction print| in bp per side with its 95% upper bound, and the share of orders filled; (b) at 500 nights: mean close-to-open return at the fills in bp with a Newey-West t (5 lags), and the paired mean of night minus the same session's official open-to-close return
-- null: (a) mean gap > 1.5 bp, upper bound > 2.5 bp or fill share < 95%; (b) mean night <= 0, or NW t < 1.65, or night minus day <= 0
-- procedure: Every session: buy 1 GLD market-on-close, sell it market-on-open the next session, same order path and journal as the paper calendar sleeve. No signal, no skip rule, no stop. Early-close days use the early close. A missed or failed phase is journalled and the night is excluded, never backfilled. Read (a) once at 60 nights and (b) once at 500; interim t_fw goes to the link weights only.
-- data: the paper journal and print.official rows (paper/journal branch); GLD daily prints for the day leg · min n: 500
-- pass: (a) and (b) both pass. (a) alone says the auctions deliver the quoted result at one share; it says nothing about return. A pass on (b) is a long-gold-at-night result in a period when gold rose, so it supports a paper sleeve, not a live one, until the night-minus-day gap holds forward
-- controls: registered 2026-12-21, the day T-955 passed, before any paper order for GLD nights exists; one share fixed; never borrows; loss response only reduces; T-935 found the gain is not in the fund's NAV night, so the forward day leg is the control that separates a night effect from holding gold; SLV is left out because its quoted spread is several times GLD's
-- blocked on: GLD nights added to the paper runner on the box (a code change and a new pin the user installs)
-- note: pre-registered 2026-12-21 before any GLD night order exists: T-955 passed at quotes (+5.4 bp a night for GLD, NW t 3.3, about 1 bp of quoted spread a round trip). The backlog rule is that a supported result gets a forward arm; this fixes its reads first.
-
-### T-958 · fomc-pairs-paper-arm
-
-**Claim.** On scheduled FOMC decision days, four equal-dollar long-short ETF pairs (EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU; long the first, short the second) held from the prior session's closing auction to the decision day's closing auction earn a positive mean pair return at the paper fills, and the ten auction orders fill within 1.5 bp per side of the official closing prints. XLY-XLP is traded and reported the same way as a separate column.
-
-- kind: forward · origin: T-858, Guide programs 1 and 2
-- statistic: (a) execution, at 8 decision days: mean |fill - official closing print| in bp per leg-side with its 95% upper bound, and the share of auction orders filled, pooled over all legs; (b) return, basket: the per-meeting mean over the four pairs of (long leg return - short leg return) at the fills, in bp, one-sample t over meetings; (c) return, XLY-XLP: the same for the one pair
-- null: (a) mean gap > 1.5 bp, upper bound > 2.5 bp or fill share < 95%; (b) mean <= 0 or t < 2 at 24 decision days; (c) mean <= 0 or t < 2 at 16 decision days
-- procedure: Events: scheduled FOMC decision days only, from the Federal Reserve's published calendar, starting with 2027-01-27; unscheduled meetings excluded. On the session before the decision day, in the closing auction: buy the long leg and sell short the short leg of each pair, equal dollars per leg (300 dollars, whole shares, rounded down, at least one share). On the decision day, in the closing auction: close every leg. No beta hedge, no stop, no skip rule. A leg that cannot be borrowed or does not fill voids that pair for that meeting (the other leg is closed at the next auction and the meeting is reported as incomplete for that pair, never backfilled). Read (a) once at 8 decision days, (b) once at 24, (c) once at 16; interim t_fw goes to link weights only.
-- data: the paper journal and print.official rows; dividend-adjusted closes for a check of the fills against the backtest definition · min n: 24
-- pass: (a), (b) and (c) are read apart. (a) says the auctions deliver the close at this size; it says nothing about return. (b) or (c) passing supports a paper sleeve; live needs the pre-live-gate checklist and the user
-- controls: registered 2026-12-21 before any order exists and before the first tradeable meeting; pair list, direction, legs, event set and return definition are Guide's as tested (programs 1 and 2), not re-chosen here; the backtest charged no cost, so ten legs at two auctions is the cost this arm measures; shorts need a margin paper account and a locate, checked per leg per meeting; XLY-XLP kept out of the basket statistic as in Guide's forward record; eight meetings a year, so (b) reads in about three years: this is a slow test and is reported as one
-- blocked on: the pairs order path in the paper runner (auction shorts and the per-meeting schedule), then a new pin on the paper box
-- note: pre-registered 2026-12-21 before any pairs order exists: Guide proposed it on 2026-12-21 so that real auction fills exist long before the 16- and 24-meeting reads; Mandel accepted in principle the same day (ledger decision row).
-
 ### T-970 · pmus-fomc-pool-futures-filtered-quote
 
 **Claim.** On Polymarket US FOMC decision buckets, a paper 100-contract post-only touch quote shown only on a side where the fed-funds-futures probability gives at least 3c of edge has a positive mean 24-hour markout per strict fill, and that markout is at least 1c above the same quote shown without the filter. Pool income is reported apart and is expected to be near zero after the $1.00 floor.
@@ -13219,20 +13230,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: At least 40 windows for the asset, mean net > 0 with t >= 2.5 (Holm over 4 assets) under the strict rule, and mean net still > 0 when each strict fill is taken at the full 100 contracts
 - controls: Own size added to the book; per-ET-date floor; holidays excluded in advance; result reported with zero pool income if the minimum volume term is found to apply and the arm has too few fills; a net above 10% a day on collateral is treated as a fault until the fill model is audited; paper only
 - blocked on: Second-level books (about 8 weeks at five windows a week). An earlier Mandel lane recorded an optional 0.01% minimum volume term in the November filing; whether it is live is unknown.
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-973 · pmus-daily-pool-marginal-share-census
-
-**Claim.** Averaged over full trading windows, the pool share of a marginal 100-contract two-sided touch quote is at least 1% in each of the Polymarket US gold, silver, WTI and natural gas daily programs, and at least 5% in each of the ETH, SOL and XRP daily markets.
-
-- kind: market-structure · origin: web sweep 2026-12-22 (pmuspools): Hour-by-hour marginal pool share census of the daily programs, https://docs.polymarket.us/incentives/liquidity.md, https://gateway.polymarket.us/v1/incentives, https://gateway.polymarket.us/v1/markets/cpausp-gold-updown-1d-2026-12-21-2315z/book, https://polymarket.us/rewards
-- statistic: Time-averaged marginal share per market, by ET hour, with a session-date bootstrap 95% interval; implied dollars per window after the pool split
-- null: Share below the stated floor, judged per market
-- procedure: Snapshot each daily book at a random second in every 10-second block for 15 full windows. Add 100 contracts at best bid and best ask, walk whole price levels to Target Size, apply the discount per tick, apply the Max Spread test, score zero for failed seconds. Average over all seconds of the window. For the alts, divide the $150 pool by three when stating dollars.
-- data: Polymarket US gateway books; /v1/incentives saved at window open · min n: 15
-- pass: Per market: lower 95% bound above its floor over at least 15 session dates. The claim is supported if at least 5 of 7 markets pass, with every market reported
-- controls: min_n counts session dates; tick size read per market; the 2026-12-22 sample excluded; December 24 to January 1 reported apart as holiday books; shares by hour shown so an evening edge cannot pass as a daily one
-- blocked on: A 15-day recorder; nothing historical
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-974 · pmus-forfeited-seconds-fast-markets
