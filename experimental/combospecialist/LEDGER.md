@@ -151,6 +151,47 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
   quote still has to be read by a person before anything is scored as a trade. The hold-out dates were already
   used once for CS-002's frequencies, so this is a second use of those dates for a different question.
 
+## CS-006 · Does the cross-coin same-direction share move with recent volatility?
+
+- registered: 2026-12-22, before any conditional split was computed. Declared: the unconditional frequencies of
+  these windows were read in CS-002 and CS-005, both samples.
+- why: CS-005's rule uses one correlation per pair and ran 6.6 points high in its top third on the fit dates. If
+  the correlation moves with something known at the open, a flat quote is rich or cheap in a predictable way.
+- claim: pooled over the six pairs of BTC, ETH, SOL, XRP, the same-direction share is at least 4 percentage points
+  higher in windows that open after high BTC volatility than after low.
+- conditioner: V = mean of |ln(settlement price / price to beat)| for BTC over the four windows before the one
+  scored, from the venue's own figures. Windows with fewer than four prior BTC windows in a row are dropped.
+  Tercile cuts are taken from the fit dates and applied unchanged to the hold-out.
+- statistic: same-direction share in the top tercile minus the bottom tercile, pooled over pairs, standard error
+  clustered by day.
+- pass bar: fit difference >= 0.04 with clustered t >= 3, and hold-out difference >= 0.03 with the same sign.
+- reported, not judged: the share by tercile for each pair; the share by UTC hour block (13 to 21 against the
+  rest); the both-Up frequency by tercile.
+- family: 1 cell. Running count of registered cells: 30.
+
+## CS-007 · NBA same-game pairs with a player's points (the most common leg in the Kalshi tape slice)
+
+- registered: 2026-12-22, before any player market's price or result was read, with one exception declared: the
+  market list of OKC-SA 2026-10-20 was printed to learn the shape, and it showed one result (one bench player's
+  10+ points market resolved No).
+- claim: for each fixed pair below, the frequency with which both legs win differs from the product of the legs'
+  own frequencies by 3 percentage points or more.
+- legs: on each team the "star" is the player with the highest listed points threshold in
+  `basketball_player_points` (ties: the earlier player code alphabetically); the "second" is the player with the
+  next highest. Each player's leg is "at least N points", N being that player's listed threshold whose pre-game
+  mid is nearest 0.50. Favourite, game total and team totals as in CS-003 and CS-004. Pre-game price as in CS-003.
+- pairs (expected sign): 1 favourite's star Yes + favourite wins (+); 2 favourite's star Yes + game Over (+);
+  3 favourite's star Yes + favourite's second Yes (either sign); 4 favourite's star Yes + underdog's star Yes (+);
+  5 favourite's star Yes + favourite's team total Over (+); 6 underdog's star Yes + underdog wins (+).
+- sample and split: the CS-003 NBA games; fit through 2026-11-25, hold-out from 2026-11-26, read once after the fit
+  table is committed. D and its date-clustered error as in CS-003.
+- pass bar: |D| >= 0.03 in the stated direction (either direction for pair 3), Holm p < 0.05 over the six cells on
+  the fit sample, and the same sign with |D| >= 0.02 on the hold-out; at least 60 games in each sample.
+- reported: both-win frequency minus the product of the two asks, before and after the combo taker fee.
+- family: 6 cells. Running count of registered cells: 36.
+- limits: thresholds step by 5 points, so a "main" line can sit far from 0.50; a player who does not play settles
+  under the market's own rule (legs not resolved at 0 or 1 are dropped and counted); no combo quote is public.
+
 ---
 
 ## Verdicts (append only)
