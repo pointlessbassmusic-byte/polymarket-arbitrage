@@ -3,6 +3,7 @@ Usage: ps020_score.py            (run once, when the 24 hours end)"""
 import json
 import math
 import os
+from datetime import datetime
 from collections import Counter
 from pathlib import Path
 
@@ -29,6 +30,13 @@ for l in (OUT / "polls.jsonl").read_text().splitlines():
     yb, nb = best(ob.get("yes_dollars")), best(ob.get("no_dollars"))
     if not yb or not nb or not p["bids"] or not p["offers"]:
         drop["one-sided"] += 1
+        continue
+    if not p.get("tt"):                                   # rows before the 2026-12-22 amendment: the book cannot be dated
+        drop["undated (before amendment)"] += 1
+        continue
+    age = k["sent"] - datetime.fromisoformat(p["tt"][:26].rstrip("Z") + "+00:00").timestamp()
+    if not (-2.0 <= age <= 2.0):
+        drop["Polymarket US copy older than 2 s"] += 1
         continue
     t0 = min(k["sent"], p["sent"])
     if max(k["got"], p["got"]) - t0 > 2.0:

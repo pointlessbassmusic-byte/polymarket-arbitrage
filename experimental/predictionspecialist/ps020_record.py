@@ -1,5 +1,5 @@
 """PS-020 recorder: one simultaneous read of the Kalshi and Polymarket US books for the live BTC 15-minute window
-every 120 s, for 24 hours. Read-only, keyless, no orders. One Kalshi call per poll; the first Kalshi 429 stops the
+every 120 s, for 24 hours (paired read made just after the Polymarket US copy refreshes; see the amendment). Read-only, keyless, no orders. One Kalshi call per poll; the first Kalshi 429 stops the
 recorder for good (a STOP file), with no retry. Output: $PS_DATA_DIR/ps020/polls.jsonl (not in git)."""
 import json
 import os
@@ -42,8 +42,20 @@ while time.time() < end and not STOP.exists():
         break
     time.sleep(max(0, t - time.time()))
     w = (t // 900) * 900
-    if not (60 <= t - w <= 840):                          # first and final minute of the window are not polled
+    if not (60 <= t - w <= 800):                          # first and final minute of the window are not polled
         continue
+    # 2026-12-22 amendment: the keyless Polymarket US book is a copy refreshed every 30 s. Read it once a second
+    # (no Kalshi call) until its transactTime changes, then make the paired read at once, so the copy is fresh.
+    pslug = "cpc-" + datetime.fromtimestamp(w, timezone.utc).strftime("btc-updown-15m-%Y-%m-%d-%H%Mz")
+    first, waited = None, 0
+    while waited < 36:
+        tt = ((get(f"{G}/v1/markets/{pslug}/book").get("j") or {}).get("marketData") or {}).get("transactTime")
+        if first is None:
+            first = tt
+        elif tt and tt != first:
+            break
+        waited += 1
+        time.sleep(1.0)
     close = datetime.fromtimestamp(w + 900, ET)
     tick = "KXBTC15M-" + close.strftime("%y%b%d%H%M").upper() + close.strftime("-%M")
     slug = "cpc-" + datetime.fromtimestamp(w, timezone.utc).strftime("btc-updown-15m-%Y-%m-%d-%H%Mz")
@@ -59,8 +71,8 @@ while time.time() < end and not STOP.exists():
     [x.start() for x in th]
     [x.join() for x in th]
     pm = (res["p"].get("j") or {}).get("marketData") or {}
-    row = dict(t=t, w=w, tick=tick, k=res["k"],
-               p=dict(sent=res["p"]["sent"], got=res["p"]["got"], err=res["p"].get("err"),
+    row = dict(t=t, w=w, tick=tick, k=res["k"], waited=waited,
+               p=dict(tt=pm.get("transactTime"), sent=res["p"]["sent"], got=res["p"]["got"], err=res["p"].get("err"),
                       bids=[[x["px"]["value"], x["qty"]] for x in (pm.get("bids") or [])[:5]],
                       offers=[[x["px"]["value"], x["qty"]] for x in (pm.get("offers") or [])[:5]]))
     with (OUT / "polls.jsonl").open("a") as f:

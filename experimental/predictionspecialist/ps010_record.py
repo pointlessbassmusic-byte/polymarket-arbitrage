@@ -48,7 +48,7 @@ def markets():
 def book(item):
     prog, slug = item
     j = r8.get(f"/v1/markets/{slug}/book", 4).get("marketData") or {}
-    return dict(p=prog, m=slug, t=round(time.time(), 2), b=r8.near(j.get("bids"), 1), o=r8.near(j.get("offers"), -1), ok=bool(j))
+    return dict(p=prog, m=slug, t=round(time.time(), 2), b=r8.near(j.get("bids"), 1), o=r8.near(j.get("offers"), -1), tt=j.get("transactTime"), ok=bool(j))
 
 
 if __name__ == "__main__":

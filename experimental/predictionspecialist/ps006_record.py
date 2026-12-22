@@ -41,7 +41,7 @@ while time.time() < end:
     with (OUT / "books.jsonl").open("a") as f:
         for c in COINS:
             j = get(f"/v1/markets/{'cpc' if c == 'btc' else 'cpc' + c}-{slug(c, w)}/book").get("marketData") or {}
-            f.write(json.dumps(dict(coin=c, w=w, minute_end=m, t=round(time.time(), 2), bids=lv(j.get("bids")), offers=lv(j.get("offers")), ok=bool(j))) + "\n")
+            f.write(json.dumps(dict(coin=c, w=w, minute_end=m, t=round(time.time(), 2), bids=lv(j.get("bids")), offers=lv(j.get("offers")), tt=j.get("transactTime"), ok=bool(j))) + "\n")
     if m % 900 == 0:
         pending.append((w, m + 240))
     for w0, due in [p for p in pending if time.time() >= p[1]]:

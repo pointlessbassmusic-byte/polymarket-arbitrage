@@ -36,7 +36,7 @@ def lv(side):
 def book(c, w):
     t0 = time.time()
     j = get(f"/v1/markets/{'cpc' if c == 'btc' else 'cpc' + c}-{slug(c, w)}/book", 1.8).get("marketData") or {}
-    return dict(coin=c, w=w, t0=round(t0, 3), t1=round(time.time(), 3), bids=lv(j.get("bids")), offers=lv(j.get("offers")), ok=bool(j))
+    return dict(coin=c, w=w, t0=round(t0, 3), t1=round(time.time(), 3), bids=lv(j.get("bids")), offers=lv(j.get("offers")), tt=j.get("transactTime"), ok=bool(j))
 
 
 def after(w):

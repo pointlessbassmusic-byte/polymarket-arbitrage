@@ -35,14 +35,15 @@ def eslug(c, w):
 
 
 def boundary(c, T):
-    """Mean of the 60 one-second index closes stamped T-60..T-1 (and T-59..T), or None if incomplete."""
+    """(the index candle stamped T-1, the mean of the 60 candles T-60..T-1). Since the 2026-12-22 amendment the first
+    is the boundary value: the keyless one-second candle is already the trailing 60 s settlement average, and the candle
+    stamped T-1 equalled the venue's settlement value in 185 of 185 recorded windows. The mean is kept for comparison."""
     for _ in range(3):
         j = get(f"/v1/asset-prices/history?assets=crypto:{c}&from={T - 60}&to={T + 1}&bucket=ASSET_PRICE_BUCKET_1S", 6)
         d = {int(k["timestamp"]): float(k["close"]) for s in j.get("series", []) for k in s.get("candles", [])}
         a = [d.get(t) for t in range(T - 60, T)]
         if all(x is not None for x in a):
-            b = [d.get(t) for t in range(T - 59, T + 1)]
-            return sum(a) / 60, (sum(b) / 60 if all(x is not None for x in b) else None)
+            return a[-1], sum(a) / 60
         time.sleep(1.2)
     return None, None
 
@@ -54,7 +55,7 @@ def snap(c, w):
     b, o = md.get("bids") or [], md.get("offers") or []
     return dict(coin=c, w=w, t=round(time.time(), 3), rt=round(time.time() - t0, 3),
                 bid=b and [b[0]["px"]["value"], b[0]["qty"]], ask=o and [o[0]["px"]["value"], o[0]["qty"]],
-                ltp=(st.get("lastTradePx") or {}).get("value"), ltq=st.get("lastTradeQty"), ltt=st.get("lastTradeSetTime"), vol=st.get("sharesTraded"))
+                ltp=(st.get("lastTradePx") or {}).get("value"), ltq=st.get("lastTradeQty"), ltt=st.get("lastTradeSetTime"), vol=st.get("sharesTraded"), tt=md.get("transactTime"))
 
 
 def settle(sig):

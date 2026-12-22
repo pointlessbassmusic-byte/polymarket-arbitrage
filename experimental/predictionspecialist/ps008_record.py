@@ -44,7 +44,7 @@ def near(side, sign):
 def book(item):
     prog, slug = item
     j = get(f"/v1/markets/{slug}/book", 3).get("marketData") or {}
-    return dict(p=prog, m=slug, t=round(time.time(), 2), b=near(j.get("bids"), 1), o=near(j.get("offers"), -1), ok=bool(j))
+    return dict(p=prog, m=slug, t=round(time.time(), 2), b=near(j.get("bids"), 1), o=near(j.get("offers"), -1), tt=j.get("transactTime"), ok=bool(j))
 
 
 def ladder(expiry):
