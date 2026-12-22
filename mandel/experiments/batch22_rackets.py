@@ -19,7 +19,7 @@ BUNDLE = "pmus-rackets-minute-2026-12-22"
 SPLIT = "2026-11-11"
 SPORTS = {"tennis": dict(wait=20, back=10), "table-tennis": dict(wait=5, back=5)}
 CELLS = ("U1", "U2", "F1", "F2", "D3", "D6", "H", "UL", "UB", "PF", "PD")
-FEE, FEE_APP, MAX_SPREAD, MIN_N, T_FIT, KEEP = 0.0695, 0.11, 0.03, 300, 2.0, 4
+FEE, FEE_APP, MAX_SPREAD, MOVED, MIN_N, T_FIT, KEEP = 0.0695, 0.11, 0.03, 0.05, 300, 2.0, 4
 EPS = 1e-9
 
 
@@ -61,13 +61,18 @@ def entries(row: dict, tag: str) -> dict:
         return {}
     pre = [t for t in q if t + 60 <= t0]
     b = q[max(pre)] if pre else None
-    out = {}
+    out, lo0, hi0 = {}, 9.0, -9.0
     for t in sorted(q):
+        if t0 <= t < t0 + 60 * cfg["wait"]:
+            m0 = (q[t][0] + 1 - q[t][1]) / 2
+            lo0, hi0 = min(lo0, m0), max(hi0, m0)
         if t < t0 + 60 * cfg["wait"]:
             continue
         n = q.get(t + 60)
-        back = [q[u] for u in range(t - 60 * cfg["back"], t + 1, 60) if u in q]
-        if n is None or n[0] + n[1] - 1 > MAX_SPREAD + EPS or len(back) < cfg["back"]:
+        m0 = (q[t][0] + 1 - q[t][1]) / 2
+        lo0, hi0 = min(lo0, m0), max(hi0, m0)
+        back = [q[u] for u in range(t - 60 * cfg["back"], t + 1, 60) if u in q and q[u][0] + q[u][1] - 1 <= MAX_SPREAD + EPS]
+        if n is None or n[0] + n[1] - 1 > MAX_SPREAD + EPS or len(back) < cfg["back"] or back[-1] is not q[t] or hi0 - lo0 < MOVED - EPS:
             continue
         for s in (0, 1):
             mids = [(x[s] + 1 - x[1 - s]) / 2 for x in back]
@@ -76,7 +81,7 @@ def entries(row: dict, tag: str) -> dict:
                 p = n[s]
                 if c not in out and 0.05 <= p <= 0.95:
                     w = won if s == 0 else 1 - won
-                    out[c] = dict(p=p, win=w, hour=t0 // 3600, r=w - p - FEE * p * (1 - p), r_app=w - p - FEE_APP * p * (1 - p))
+                    out[c] = dict(p=p, win=w, hour=t0 // 3600, day=t0 // 86400, r=w - p - FEE * p * (1 - p), r_app=w - p - FEE_APP * p * (1 - p))
     return out
 
 
@@ -84,13 +89,18 @@ def stat(v: list) -> dict:
     n = len(v)
     if n < 2:
         return {"n": n}
-    m, cl = sum(x["r"] for x in v) / n, defaultdict(float)
-    for x in v:
-        cl[x["hour"]] += x["r"] - m
-    G = len(cl)
-    se = math.sqrt(sum(e * e for e in cl.values()) * G / max(1, G - 1)) / n
+    m = sum(x["r"] for x in v) / n
+
+    def se_by(key: str) -> tuple:
+        cl = defaultdict(float)
+        for x in v:
+            cl[x[key]] += x["r"] - m
+        G = len(cl)
+        return math.sqrt(sum(e * e for e in cl.values()) * G / max(1, G - 1)) / n, G
+    (sh, G), (sd, days) = se_by("hour"), se_by("day")
+    se = max(sh, sd)                                                   # the harder of the two clusterings decides
     t = m / se if se else 0.0
-    return {"n": n, "hours": G, "price": round(sum(x["p"] for x in v) / n, 4), "won": round(sum(x["win"] for x in v) / n, 4), "mean_c": round(100 * m, 3),
+    return {"n": n, "hours": G, "days": days, "price": round(sum(x["p"] for x in v) / n, 4), "won": round(sum(x["win"] for x in v) / n, 4), "mean_c": round(100 * m, 3),
             "se_c": round(100 * se, 3), "t": t, "p_one": 0.5 * math.erfc(t / math.sqrt(2)), "mean_c_app_fee": round(100 * sum(x["r_app"] for x in v) / n, 3)}
 
 

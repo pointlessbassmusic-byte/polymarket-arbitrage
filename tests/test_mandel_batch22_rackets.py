@@ -7,9 +7,14 @@ from mandel.experiments import batch22_rackets as b
 T0 = 1_796_860_800
 
 
-def _row(prices, px="1", tag="tennis", start=T0, pre=(0.5, 0.51), slug="m", day="2026-10-01"):
+def _moved(p):
+    """The first minutes swing 6c, so the match counts as under way."""
+    return [0.53, 0.47] + p[2:]
+
+
+def _row(prices, px="1", tag="tennis", start=T0, pre=(0.5, 0.51), slug="m", day="2026-10-01", moved=True):
     """prices: long-side asks, one a minute from the start; the short ask leaves a one-cent spread."""
-    q = [[start - 120, *pre]] + [[start + 60 * i, p, round(1.01 - p, 4)] for i, p in enumerate(prices)]
+    q = [[start - 120, *pre]] + [[start + 60 * i, p, round(1.01 - p, 4)] for i, p in enumerate(_moved(prices) if moved else prices)]
     return {"slug": slug, "px": px, "t0": start, "q": q, "tag": tag, "day": day}
 
 
@@ -65,3 +70,20 @@ def test_fair_prices_select_nothing_and_an_edge_is_found_then_confirmed():
 def test_a_match_listed_twice_counts_once():
     w = _world(0.0, 10)
     assert b.evaluate(w + w)["matches"] == 10
+
+
+def test_a_price_that_has_not_moved_since_the_scheduled_start_is_not_in_play():
+    assert b.entries(_row([0.70] * 30, moved=False), "tennis") == {}
+
+
+def test_a_wide_minute_sets_no_high():
+    r = _row([0.5] * 5 + [0.70] * 14 + [0.70] * 6)
+    r["q"][16][2] = 0.10                                               # long mid jumps to 0.80 on a 20c-wide book
+    r["q"][16][1] = 0.70
+    assert "D6" not in b.entries(r, "tennis") and "D3" not in b.entries(r, "tennis")
+
+
+def test_the_harder_clustering_decides():
+    v = [dict(r=(1 if i // 24 % 2 else -1) * 0.1 + 0.01, r_app=0, p=0.5, win=1, hour=i, day=i // 24) for i in range(480)]
+    hourly = [dict(x, day=x["hour"]) for x in v]
+    assert b.stat(v)["se_c"] > 3 * b.stat(hourly)["se_c"]
