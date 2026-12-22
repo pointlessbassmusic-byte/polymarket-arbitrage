@@ -127,3 +127,13 @@ needs a registration before its data is read. Ordered by what I would run first.
     ladder pays $40 a day, the BTC 1h Up/Down $25, gold 15m $15. The ceiling for every short-horizon program
     together is a few hundred dollars a day for all makers; a small quote's share is cents to dollars, against
     pick-off on every fill. Registered as PS-008 (pool share as a range, minus fill losses on the same books).
+
+21. **The keyless Polymarket US book is a copy refreshed every 30 seconds** (found by Mandel's sweep, reproduced here
+    2026-12-22: every interval between book changes in one-second reads was exactly 30 s). Each response carries
+    `transactTime`; date every quote by it. A book read "now" can be 30 s old, which manufactures lags, cross-venue gaps
+    and stale-quote edges. Right after a refresh the copy is about 1 s old, so a reader can wait for the refresh.
+    Whether the authenticated feed is live is not known to this desk.
+22. **The keyless one-second index candle is the trailing 60-second settlement average, not spot.** The candle stamped
+    one second before a close is the settlement value, and the one before an open is the strike (185 of 185 windows).
+    Useful: the settlement value and the next strike are readable about 1 to 3 s after the boundary, before the venue
+    publishes the result. Harmful: read as spot it is about 30 s behind. Take spot from an exchange.
