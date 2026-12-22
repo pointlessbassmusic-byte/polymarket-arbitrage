@@ -61,10 +61,13 @@ class T(unittest.TestCase):
         self.run_for(h.Loop(h.Rec(self.dir)), 3600)
         g = [t for t, u in self.calls if GW in u]
         self.assertGreaterEqual(min(b - a for a, b in zip(g, g[1:])), 1.0)
-        self.assertLess(len(g) / 60, 30)
+        self.assertLess(len(g) / 60, 50)
+        copies = [t for t, u in self.calls if "cpausp-gold-updown-1h" in u and "/book" in u]
+        self.assertGreater(len(copies), 100)               # of 120 copies in the hour
+        self.assertLessEqual(max(b - a for a, b in zip(copies, copies[1:])), 95)
         self.assertFalse([u for _, u in self.calls if "updown-1d" in u])
         s = self.summary()
-        self.assertEqual(set(s["counts"]), {"crypto15", "daily", "windows", "coinbase"})
+        self.assertEqual(set(s["counts"]), {"crypto15", "daily", "windows", "coinbase", "hourly", "hourly_outcomes"})
         self.assertEqual((s["gaps"], s["failed"], s["malformed"]), ([], {}, {}))
         self.assertEqual(len([u for _, u in self.calls if CB in u]), 5 * 4)
 
@@ -113,6 +116,19 @@ class T(unittest.TestCase):
         self.assertEqual(s["gaps"], [])
         self.assertEqual(sum(s["failed"]["crypto15"].values()), 10)
         self.assertEqual(sum(s["counts"]["crypto15"].values()), 70)
+
+    def test_closed_hourly_market_is_asked_every_five_minutes(self):
+        self.fail = {"cpwtif": 404}
+        self.run_for(h.Loop(h.Rec(self.dir)), 3600)
+        self.assertLessEqual(sum("cpwtif" in u for _, u in self.calls), 13)
+        self.assertFalse([u for _, u in self.calls if "/events/slug/wti" in u])
+
+    def test_hourly_outcome_is_read_once_after_expiry(self):
+        t0 = self.t[0] // 3600 * 3600
+        self.run_for(h.Loop(h.Rec(self.dir)), 2 * 3600)
+        g = [t for t, u in self.calls if "/events/slug/btc-updown-1h" in u]
+        self.assertTrue(all((t - t0) % 3600 >= 300 for t in g))
+        self.assertEqual(len(g), len({u for t, u in self.calls if "/events/slug/btc-updown-1h" in u}))
 
     def test_failed_reads_do_not_move_last_write(self):
         loop = h.Loop(h.Rec(self.dir))

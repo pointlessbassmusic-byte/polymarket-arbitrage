@@ -13,10 +13,13 @@ What it records (all from https://gateway.polymarket.us unless said):
   daily      the books of the 7 BTC and 5 ETH above-day strikes nearest the index that carry an incentive program
              (PS-010), each about every 90 s. The eight daily Up/Down pools are NOT read here: the installed
              mandel.recorders.pmus_pools already stores them every 30 s with full depth and transactTime.
+  hourly     the books of the ten Up/Down markets with a small incentive pool (PS-008: BTC ETH SOL XRP, gold, silver,
+             WTI and natural gas 1h; gold and silver 15m), once per 30 s copy; outcomes five minutes after expiry in
+             hourly_outcomes. A market that does not answer (closed hours) is asked again after five minutes.
   coinbase   one read of the newest public trades for five coins one second before each window opens (PS-017),
              from https://api.exchange.coinbase.com.
 
-Rate: never more than ONE gateway call a second (a single paced caller); about 25 a minute in steady state. Coinbase:
+Rate: never more than ONE gateway call a second (a single paced caller); about 45 a minute in steady state. Coinbase:
 five calls per 15 minutes. Refusals are per host and saved in summary.json, so a restart does not shorten them: 401 or
 403 stops that host for 24 hours; 429 for 5 minutes, doubling to an hour; a 5xx or network error for one minute. Every
 stand-down and every restart is written as a gap; nothing is filled in afterwards. A failed or malformed read is
@@ -43,6 +46,10 @@ G = "https://gateway.polymarket.us"
 CB = "https://api.exchange.coinbase.com"
 COINS = ["btc", "eth", "sol", "xrp", "doge", "bnb", "hype", "zec"]
 CBP = {"btc": "BTC-USD", "eth": "ETH-USD", "sol": "SOL-USD", "xrp": "XRP-USD", "doge": "DOGE-USD"}
+HOURLY = {"btc_updown_1h": ("cpc", "btc", "1h"), "eth_updown_1h": ("cpceth", "eth", "1h"), "sol_updown_1h": ("cpcsol", "sol", "1h"),
+          "xrp_updown_1h": ("cpcxrp", "xrp", "1h"), "gold_updown_1h": ("cpausp", "gold", "1h"), "silver_updown_1h": ("cpagsp", "silver", "1h"),
+          "wti_updown_1h": ("cpwtif", "wti", "1h"), "natgas_updown_1h": ("cpngf", "natgas", "1h"),
+          "gold_updown_15m": ("cpausp", "gold", "15m"), "silver_updown_15m": ("cpagsp", "silver", "15m")}
 MIN_GAP = 1.05           # seconds between gateway calls
 DAILY_PER_CYCLE = 4      # above-day books read in each 30 s cycle, so each of the 12 about every 90 s
 REFUSED_S = 24 * 3600    # a 401 or 403 stops that host for a day
@@ -243,6 +250,13 @@ def p_window(c, w):
     return f
 
 
+def p_outcome(prog, slug):
+    def f(j):
+        ms = (j.get("event") or {}).get("markets") or []
+        return ms and dict(p=prog, m=slug, status=ms[0].get("status"), prices=ms[0].get("outcomePrices"))
+    return f
+
+
 def p_coinbase(c, w):
     def f(j):
         return j and dict(c=c, w=w, t=round(clock(), 2), tr=[[x["time"], x["side"], x["size"], x["price"]] for x in j])
@@ -252,6 +266,7 @@ def p_coinbase(c, w):
 class Loop:
     def __init__(self, r):
         self.r, self.daily, self.daily_at, self.di, self.pending, self.cb_done = r, [], 0.0, 0, [], None
+        self.quiet, self.open = {}, {}                     # hourly: slug -> ask again at; (prog, event slug) -> expiry
 
     def cycle(self):
         """One 30 s cycle (the caller sleeps out the rest of it)."""
@@ -263,7 +278,22 @@ class Loop:
             self.pending.append(w)                         # its events are read four minutes after it closes
         for c in COINS:                                    # eight books, one per coin, once per 30 s copy
             r.record("crypto15", f"{G}/v1/markets/{mslug(c, w)}/book", p_crypto15(c, w))
+        due = [p for p in self.pending if clock() >= p + 900 + 240]
         if not soon and not r.down(G):
+            for prog, (pre, a, span) in HOURLY.items():
+                secs = 3600 if span == "1h" else 900
+                x = int(clock() // secs) * secs
+                ev = datetime.fromtimestamp(x, timezone.utc).strftime(f"{a}-updown-{span}-%Y-%m-%d-%H%Mz")
+                if clock() < self.quiet.get(prog, 0):
+                    continue
+                if r.record("hourly", f"{G}/v1/markets/{pre}-{ev}/book", p_daily(prog, f"{pre}-{ev}")):
+                    self.open[(prog, pre, ev)] = x + secs
+                else:
+                    self.quiet[prog] = min(clock() + 300, x + secs)
+            for k in [k for k, x in self.open.items() if clock() >= x + 300]:
+                x = self.open.pop(k)
+                if clock() < x + 7200:
+                    r.record("hourly_outcomes", f"{G}/v1/events/slug/{k[2]}", p_outcome(k[0], f"{k[1]}-{k[2]}"), 8)
             if clock() - self.daily_at > 600:
                 self.daily_at = clock()
                 try:
@@ -271,11 +301,11 @@ class Loop:
                 except Exception as e:
                     r.bump("malformed", "ladder")
                     r.s["last_malformed"] = f"{r.iso(clock())} ladder {type(e).__name__}: {str(e)[:80]}"
-            for _ in range(min(DAILY_PER_CYCLE, len(self.daily))):
+            for _ in range(0 if due else min(DAILY_PER_CYCLE, len(self.daily))):
                 prog, slug = self.daily[self.di % len(self.daily)]
                 self.di += 1
                 r.record("daily", f"{G}/v1/markets/{slug}/book", p_daily(prog, slug))
-            for w0 in [p for p in self.pending if clock() >= p + 900 + 240]:
+            for w0 in due:
                 self.pending.remove(w0)
                 for c in COINS:
                     r.record("windows", f"{G}/v1/events/slug/{eslug(c, w0)}", p_window(c, w0), 8)

@@ -1,8 +1,13 @@
 """PS-008 score: what a small resting quote would earn from Polymarket US liquidity pools, against what its fills
-lose. Written before any recorded book was read. Usage: python3 ps008_score.py"""
+lose. Written before any recorded book was read. Usage: python3 ps008_score.py program [program ...]
+2026-12-22 amendment, before any scoring: income and the per-day scaling use the actual seconds between two reads
+instead of a fixed 15; standard errors are clustered by expiry time (strikes and coins of one hour share one move);
+only the named programs are computed, and only once each has 100 settled markets."""
 import json
 import math
 import os
+import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -56,8 +61,9 @@ def run():
     rows = []  # one per (market, snapshot, side, q): income range and fill losses
     cov = defaultdict(lambda: defaultdict(int))
     for (prog, m), bs in books.items():
+        if prog not in PROG:
+            continue
         pool, target, d, ms, nm = PROG[prog]
-        rate = pool / 86400 / nm / 2 * DT        # dollars for a full share of one side of one market for one interval
         bs.sort(key=lambda r: r["t"])
         mids, j = {}, 0
         if H is not None:   # mid of the first two-sided snapshot at least H seconds later
@@ -68,8 +74,10 @@ def run():
                     mids[r["t"]] = (float(bs[j]["b"][0][0]) + float(bs[j]["o"][0][0])) / 2
         for a, b in zip(bs, bs[1:]):
             cov[prog]["snapshots"] += 1
-            if b["t"] - a["t"] > 2.7 * DT:
+            dt = b["t"] - a["t"]
+            if dt > 2.7 * DT:
                 continue
+            rate = pool / 86400 / nm / 2 * dt    # dollars for a full share of one side of one market for this interval
             if not a["b"] or not a["o"]:
                 cov[prog]["one_sided"] += 1
                 continue
@@ -91,17 +99,22 @@ def run():
                     lo = rate * q * d * d / (sc + q * d * d) if qual else 0.0
                     # a quote of q below target cannot make a failing second qualify; that case earns nothing
                     loss = None if settle is None else q * ((P - settle) if side == "bid" else (settle - P))
-                    rows.append(dict(p=prog, m=m, t=a["t"], q=q, hi=hi, lo=lo, thr=thr, tch=thr or tch, loss=loss,
+                    rows.append(dict(p=prog, m=m, x=expiry(m), dt=dt, t=a["t"], q=q, hi=hi, lo=lo, thr=thr, tch=thr or tch, loss=loss,
                                      spread=ba - bb, best_sz=float((a["b"] if side == "bid" else a["o"])[0][1])))
     return rows, cov
 
 
+def expiry(m):
+    s = re.search(r"\d{4}-\d\d-\d\d(-\d{4}z?)?", m)
+    return s.group(0) if s else m
+
+
 def per_day(rows, key, fills):
-    """Mean dollars per quoted interval x intervals a day, clustered by market."""
+    """Mean dollars per quoted interval x intervals a day, clustered by expiry time."""
     x = [r for r in rows if r["loss"] is not None]
     if not x:
         return None
-    v = [(r[key] - (r["loss"] if r[fills] else 0.0), r["m"]) for r in x]
+    v = [(r[key] - (r["loss"] if r[fills] else 0.0), r["x"]) for r in x]
     n = len(v)
     mean = sum(a for a, _ in v) / n
     cl = defaultdict(float)
@@ -109,13 +122,13 @@ def per_day(rows, key, fills):
         cl[m] += a - mean
     G = len(cl)
     se = math.sqrt(sum(c * c for c in cl.values()) * G / max(G - 1, 1)) / n
-    k = 86400 / DT
+    k = 86400 * n / sum(r["dt"] for r in x)
     return mean * k, se * k, mean / se if se else float("nan"), n, G
 
 
-def main():
+def main(progs=None):
     rows, cov = run()
-    for prog in PROG:
+    for prog in progs or PROG:
         pr = [r for r in rows if r["p"] == prog]
         if not pr:
             continue
@@ -125,7 +138,7 @@ def main():
         for q in Q:
             x = [r for r in pr if r["q"] == q]
             n = len(x)
-            k = 86400 / DT / 2  # per side
+            k = 86400 * n / sum(r["dt"] for r in x) / 2  # per side
             inc_hi, inc_lo = sum(r["hi"] for r in x) / n * k * 2, sum(r["lo"] for r in x) / n * k * 2
             thr, tch = sum(r["thr"] for r in x) / n, sum(r["tch"] for r in x) / n
             fl = [r for r in x if r["loss"] is not None]
@@ -137,10 +150,10 @@ def main():
             for name, key, fills in (("best case (income at best, strict through-fills)", "hi", "thr"), ("PRIMARY (income two ticks back, touch fills)", "lo", "tch")):
                 s = per_day(x, key, fills)
                 if s:
-                    print(f"    net {name}: ${s[0]:+.2f} a day per market-side, se {s[1]:.2f}, t {s[2]:+.2f}, intervals {s[3]}, markets {s[4]}")
+                    print(f"    net {name}: ${s[0]:+.2f} a day per market-side, se {s[1]:.2f}, t {s[2]:+.2f}, intervals {s[3]}, expiry times {s[4]}")
                     if H is not None and key == "lo":   # cost of closing a filled position: half the spread at fill time
                         fl2 = [r for r in x if r["loss"] is not None]
-                        close = sum(q * r["spread"] / 2 for r in fl2 if r[fills]) / max(len(fl2), 1) * 86400 / DT
+                        close = sum(q * r["spread"] / 2 for r in fl2 if r[fills]) / sum(r["dt"] for r in fl2) * 86400
                         print(f"      less half-spread to close: ${s[0] - close:+.2f} a day (closing cost ${close:.2f})")
                     ts = sorted(r["t"] for r in x)
                     half = ts[len(ts) // 2]
@@ -151,4 +164,13 @@ def main():
 
 
 if __name__ == "__main__":
+    want = [p for p in sys.argv[1:] if p in PROG]
+    if not want:
+        raise SystemExit("name at least one program")
+    out, books = load()
+    n = {p: len({m for q, m in books if q == p and m in out}) for p in want}
+    short = {p: c for p, c in n.items() if c < 100}
+    if short:
+        raise SystemExit(f"below 100 settled markets, not scored: {short}")
+    PROG = {p: PROG[p] for p in want}
     main()
