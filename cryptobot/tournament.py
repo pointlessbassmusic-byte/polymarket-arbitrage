@@ -29,6 +29,18 @@ AMENDMENT 2026-12-21 (b), written before any trade under it:
   funding   every closed trade is charged or credited the funding prints
             that fell inside it (longs pay a positive rate)
 
+AMENDMENT 2026-12-22 (c), written before any trade under it:
+  pair N/H k  six pairs of related perps (WTI/Brent, gold/silver,
+            platinum/palladium, Nvidia/AMD, US500/US Tech 100, BTC/ETH):
+            when the log ratio is k sigma from its mean over the last N
+            common bars, short the rich leg and buy the cheap one; out
+            when the ratio is back at its mean, or after H hours
+  orb       the desk's QQQ opening-range rule on the 20 stock and 3 index
+            perps: the direction of the 09:30-09:35 New York bar, entered
+            at the quotes of the first minute bar after it, stop 0.1 of
+            the 14-day average range away, target 10 times the stop, flat
+            at 15:55; read from Kalshi's one-minute candles
+
 Every Monday (or after 7 days) the written review runs:
     CUT        30+ closed trades with a day-clustered t of -2.0 or less,
                or 100+ trades with a mean at or below zero
@@ -55,9 +67,11 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 logger = logging.getLogger(__name__)
 UTC = dt.timezone.utc
+ET = ZoneInfo("America/New_York")
 CANDLES = "https://external-api.kalshi.com/trade-api/v2/margin/markets/{ticker}/candlesticks"
 FUNDING = "https://external-api.kalshi.com/trade-api/v2/margin/funding_rates/historical"
 CORE = {"BTC": "KXBTCPERP", "ETH": "KXETHPERP", "SOL": "KXSOLPERP", "XRP": "KXXRPPERP", "DOGE": "KXDOGEPERP",
@@ -76,6 +90,11 @@ CLASS_OF = {**{c: "crypto" for c in ("BTC", "ETH", "SOL", "XRP", "DOGE", "kSHIB"
             **{k: g for g, d in ADDED.items() for k in d}}
 XS_GROUP = tuple(c for c, g in CLASS_OF.items() if g == "crypto")
 XS_LEGS = 2
+PAIRS = (("WTI", "BRENT"), ("GOLD", "SILVER"), ("PLATINUM", "PALLADIUM"), ("NVDA", "AMD"), ("US500", "USTECH100"), ("BTC", "ETH"))
+ORB_COINS = tuple(c for c, g in CLASS_OF.items() if g in ("stocks", "index"))
+ORB_STOP_ATR, ORB_TARGET_R, ORB_ATR_DAYS = 0.1, 10.0, 14
+NYSE_CLOSED = {"2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05",
+               "2027-09-06", "2027-11-25", "2027-12-24"}
 FEE_SIDE = 0.0004
 USD = 100.0
 SIGMA_BARS = 168
@@ -89,13 +108,15 @@ REVIEW_EVERY_S = 7 * 86400
 
 @dataclass(frozen=True)
 class Variant:
-    kind: str          # brk | brkdn | fade | mom | xsmom | xsrev | fund
+    kind: str          # brk | brkdn | fade | mom | xsmom | xsrev | fund | pair | orb
     n: int             # lookback, bars
     hold: int          # hours
     k: float = 0.0
 
     @property
     def name(self) -> str:
+        if self.kind == "orb":
+            return "orb-5m-open"
         k = f"-k{self.k * 1e4:g}bp" if self.kind == "fund" else (f"-k{self.k:g}" if self.k else "")
         return f"{self.kind}-{self.n}h-hold{self.hold}h{k}"
 
@@ -107,7 +128,9 @@ ACTIVE = (Variant("brk", 24, 4), Variant("brk", 72, 24), Variant("brk", 480, 72)
 RESERVE = (Variant("brk", 168, 24), Variant("brkdn", 168, 24), Variant("fade", 1, 1, 3.0), Variant("fade", 4, 24, 2.5),
            Variant("fade", 72, 72, 2.0), Variant("mom", 1, 4, 2.0), Variant("mom", 24, 72, 2.0), Variant("brk", 48, 12))
 AMENDED = {"2026-12-21b": (Variant("xsmom", 24, 24), Variant("xsrev", 24, 24), Variant("xsmom", 168, 24),
-                           Variant("fund", 24, 72, 0.0003), Variant("fund", 72, 72, 0.0006))}
+                           Variant("fund", 24, 72, 0.0003), Variant("fund", 72, 72, 0.0006)),
+           "2026-12-22c": (Variant("pair", 72, 24, 2.0), Variant("pair", 240, 72, 2.0), Variant("orb", 5, 6))}
+SPECIAL = ("xsmom", "xsrev", "pair", "orb")          # kinds the per-coin bar loop does not open
 BY_NAME = {v.name: v for v in ACTIVE + RESERVE + tuple(x for vs in AMENDED.values() for x in vs)}
 
 
@@ -123,7 +146,7 @@ def sigma(mids: list[float]) -> Optional[float]:
 
 def signal(v: Variant, mids: list[float]) -> int:
     """+1 long, -1 short, 0 nothing, read at the last bar."""
-    if v.kind in ("xsmom", "xsrev", "fund") or len(mids) < max(v.n, SIGMA_BARS) + 2:
+    if v.kind in SPECIAL + ("fund",) or len(mids) < max(v.n, SIGMA_BARS) + 2:
         return 0
     c = mids[-1]
     if v.kind in ("brk", "brkdn"):
@@ -157,6 +180,60 @@ def xs_legs(v: Variant, mids_by_coin: dict[str, list], ts_by_coin: dict[str, int
     weak, strong = ranked[:XS_LEGS], ranked[-XS_LEGS:]
     sign = 1 if v.kind == "xsmom" else -1
     return {**{c: sign for c in strong}, **{c: -sign for c in weak}}
+
+
+def pair_z(v: Variant, bars_a: list, bars_b: list, ts: int) -> Optional[float]:
+    """z of log(A/B) at `ts` against its last v.n common bars before it."""
+    b = {t: (bid + ask) / 2 for t, bid, ask in bars_b}
+    xs = [math.log((bid + ask) / 2 / b[t]) for t, bid, ask in bars_a if t in b and t <= ts]
+    if len(xs) < v.n + 1 or not bars_a or bars_a[-1][0] != ts or ts not in b:
+        return None
+    hist = xs[-v.n - 1:-1]
+    sd = statistics.pstdev(hist)
+    return (xs[-1] - statistics.fmean(hist)) / sd if sd > 0 else None
+
+
+def orb_session(now: float) -> Optional[dict]:
+    """Today's New York session clock, or None on a weekend or exchange holiday."""
+    t = dt.datetime.fromtimestamp(now, ET)
+    if t.weekday() >= 5 or t.date().isoformat() in NYSE_CLOSED:
+        return None
+    at = lambda h, m: dt.datetime.combine(t.date(), dt.time(h, m), ET).timestamp()   # noqa: E731
+    return {"date": t.date().isoformat(), "open": at(9, 30), "range_end": at(9, 35), "last_entry": at(9, 50), "flat": at(15, 55)}
+
+
+def orb_decision(minutes: list, atr: Optional[float], sess: dict) -> Optional[dict]:
+    """minutes: [[end_ts, bid_open, bid_high, bid_low, bid_close, ask_open, ask_high, ask_low, ask_close]].
+    Direction of the 09:30-09:35 bar; entry at the quotes of the first minute bar after it."""
+    rng = [m for m in minutes if sess["open"] < m[0] <= sess["range_end"]]
+    after = [m for m in minutes if m[0] > sess["range_end"]]
+    if len(rng) < 4 or not after or not atr or atr <= 0:
+        return None
+    o, c = (rng[0][1] + rng[0][5]) / 2, (rng[-1][4] + rng[-1][8]) / 2
+    if abs(c / o - 1) < 1e-5:
+        return None                                        # a doji: no trade
+    side = 1 if c > o else -1
+    e = after[0]
+    entry = e[8] if side > 0 else e[4]
+    risk = ORB_STOP_ATR * atr
+    mid = (e[4] + e[8]) / 2
+    return {"side": side, "entry": entry, "mid": mid, "opened": e[0], "stop_px": mid - side * risk, "target_px": mid + side * ORB_TARGET_R * risk}
+
+
+def orb_exit(p: dict, minutes: list, now: float):
+    """(reason, price, ts) once the stop, the target or 15:55 is reached on the minute bars after the entry."""
+    side = p["side"]
+    for m in minutes:
+        if m[0] <= p["checked"]:
+            continue
+        lo, hi, half = (m[3] + m[7]) / 2, (m[2] + m[6]) / 2, (m[8] - m[4]) / 2
+        if m[0] >= p["flat"]:
+            return "close", (m[4] if side > 0 else m[8]), m[0]
+        if (side > 0 and lo <= p["stop_px"]) or (side < 0 and hi >= p["stop_px"]):
+            return "stop", p["stop_px"] - side * half, m[0]            # filled through the stop by half the spread
+        if (side > 0 and hi >= p["target_px"]) or (side < 0 and lo <= p["target_px"]):
+            return "target", p["target_px"] - side * half, m[0]
+    return None
 
 
 def funding_cost(side: int, prints: list, opened: float, closed: float) -> float:
@@ -267,6 +344,41 @@ async def kalshi_bars(coin: str, now: Optional[float] = None) -> list[list]:
     return sorted(out)
 
 
+async def kalshi_minutes(coin: str, start: float, end: float) -> list:
+    """One-minute bars [[end_ts, bid o/h/l/c, ask o/h/l/c]] between start and end."""
+    import httpx
+    async with httpx.AsyncClient(timeout=30) as c:
+        r = await c.get(CANDLES.format(ticker=COINS[coin]), params={"period_interval": 1, "start_ts": int(start), "end_ts": int(end)})
+        r.raise_for_status()
+    out = []
+    for b in r.json().get("candlesticks", []):
+        try:
+            row = [int(b["end_period_ts"])] + [float(b[q][k]) for q in ("bid", "ask") for k in ("open", "high", "low", "close")]
+        except (KeyError, TypeError, ValueError):
+            continue
+        if 0 < row[4] <= row[8]:
+            out.append(row)
+    return sorted(out)
+
+
+async def kalshi_atr(coin: str, now: float) -> Optional[float]:
+    """Mean true range of the last 14 completed daily bars, in price units."""
+    import httpx
+    async with httpx.AsyncClient(timeout=30) as c:
+        r = await c.get(CANDLES.format(ticker=COINS[coin]), params={"period_interval": 1440, "start_ts": int(now) - 40 * 86400, "end_ts": int(now)})
+        r.raise_for_status()
+    rows = []
+    for b in r.json().get("candlesticks", []):
+        try:
+            if int(b["end_period_ts"]) <= now:
+                rows.append((int(b["end_period_ts"]), float(b["price"]["high"]), float(b["price"]["low"]), float(b["price"]["close"])))
+        except (KeyError, TypeError, ValueError):
+            continue
+    rows.sort()
+    trs = [max(h - lo, abs(h - pc), abs(lo - pc)) for (_, _, _, pc), (_, h, lo, _) in zip(rows, rows[1:])]
+    return statistics.fmean(trs[-ORB_ATR_DAYS:]) if len(trs) >= ORB_ATR_DAYS else None
+
+
 async def kalshi_funding(coin: str) -> list:
     """[(time, rate)] of the perp's recent funding prints; positive = longs pay."""
     import httpx
@@ -285,10 +397,12 @@ async def kalshi_funding(coin: str) -> list:
 # ------------------------------------------------------------------ engine
 
 class Tournament:
-    def __init__(self, state_dir: Path, bars=None, coins=None, clock=time.time, funding=None):
+    def __init__(self, state_dir: Path, bars=None, coins=None, clock=time.time, funding=None, minutes=None, atr=None):
         self.book = Book(state_dir)
         self.bars = bars or kalshi_bars
         self.funding = funding or kalshi_funding
+        self.minutes = minutes or kalshi_minutes
+        self.atr = atr or kalshi_atr
         self.coins = tuple(coins or COINS)
         self.clock = clock
         self._next: dict[str, float] = {}                   # per coin: no bar request before this time
@@ -313,7 +427,8 @@ class Tournament:
         self.book.save_roster(roster)                       # keeps the start time and any amendment that just joined
         active = [BY_NAME[n] for n in roster["active"] if n in BY_NAME]
         fresh: dict[str, tuple] = {}                        # coin -> (ts, bid, ask, mids) for bars not yet handled
-        mids_by, ts_by = {}, {}
+        mids_by, ts_by, bars_by = {}, {}, {}
+        closed: dict[str, set] = defaultdict(set)           # coin -> variants closed on this bar: no re-entry on it
         for coin in self.coins:
             if now < self._next.get(coin, 0.0):
                 continue
@@ -328,7 +443,7 @@ class Tournament:
                 continue
             ts, bid, ask = bars[-1]
             mids = [(b + a) / 2 for _, b, a in bars]
-            mids_by[coin], ts_by[coin] = mids, ts
+            mids_by[coin], ts_by[coin], bars_by[coin] = mids, ts, bars
             if now - ts > MAX_BAR_AGE_S:                    # the market is shut: look again in a quarter of an hour
                 self._next[coin] = now + 900
                 continue
@@ -339,24 +454,16 @@ class Tournament:
             fresh[coin] = (ts, bid, ask, mids)
         for coin, (ts, bid, ask, mids) in fresh.items():
             s = sigma(mids)
-            closed_now = set()                              # no re-entry by the same variant on its exit bar
             for key in [k for k in positions if k.startswith(coin + "|")]:
                 p = positions[key]
                 why = self._exit(p, ts, mids[-1])
                 if why:
-                    px = bid if p["side"] > 0 else ask
-                    fund = funding_cost(p["side"], await self._prints(coin, now), p["opened"], ts)
-                    net = p["side"] * (px / p["entry"] - 1) - 2 * FEE_SIDE - fund
-                    self.book.add_trade({"variant": p["variant"], "coin": coin, "class": CLASS_OF.get(coin, "?"), "side": p["side"],
-                                         "opened": p["opened"], "closed": ts, "entry": p["entry"], "exit": px, "why": why,
-                                         "funding": fund, "net": net, "usd": net * USD})
-                    positions.pop(key)
-                    closed_now.add(p["variant"])
-                    notes.append(f"tournament {p['variant']} {coin}: closed {'long' if p['side'] > 0 else 'short'} ({why}) {net * 1e4:+.0f} bp")
+                    closed[coin].add(p["variant"])
+                    notes.append(await self._close(positions, key, coin, ts, bid if p["side"] > 0 else ask, why, now))
             if s is not None:
                 for v in active:
                     key = f"{coin}|{v.name}"
-                    if key in positions or v.name in closed_now or v.kind in ("xsmom", "xsrev"):
+                    if key in positions or v.name in closed[coin] or v.kind in SPECIAL:
                         continue
                     side = fund_signal(v, await self._prints(coin, now), ts) if v.kind == "fund" else signal(v, mids)
                     if side:
@@ -375,9 +482,86 @@ class Tournament:
                     _, bid, ask, mids = fresh[coin]
                     positions[f"{coin}|{v.name}"] = {"variant": v.name, "side": side, "entry": ask if side > 0 else bid, "mid": mids[-1],
                                                      "opened": ts, "due": ts + v.hold * 3600, "stop": 9.0}
+        # pairs: both legs need a fresh bar with the same time
+        for v in active:
+            if v.kind != "pair":
+                continue
+            for a, b in PAIRS:
+                if a not in fresh or b not in fresh or fresh[a][0] != fresh[b][0]:
+                    continue
+                ts = fresh[a][0]
+                z = pair_z(v, bars_by[a], bars_by[b], ts)
+                if z is None:
+                    continue
+                ka, kb = f"{a}|{v.name}", f"{b}|{v.name}"
+                if ka in positions or kb in positions:
+                    held = positions.get(ka) or positions.get(kb)
+                    if held["z_side"] * z <= 0:             # the ratio is back at its mean: both legs out
+                        for coin, key in ((a, ka), (b, kb)):
+                            if key in positions:
+                                side = positions[key]["side"]
+                                closed[coin].add(v.name)
+                                notes.append(await self._close(positions, key, coin, ts, fresh[coin][1] if side > 0 else fresh[coin][2], "converged", now))
+                    continue
+                if abs(z) < v.k or v.name in closed[a] or v.name in closed[b]:
+                    continue
+                z_side = 1 if z > 0 else -1                 # +1: A is rich against B
+                for coin, side in ((a, -z_side), (b, z_side)):
+                    _, bid, ask, mids = fresh[coin]
+                    positions[f"{coin}|{v.name}"] = {"variant": v.name, "side": side, "entry": ask if side > 0 else bid, "mid": mids[-1],
+                                                     "opened": ts, "due": ts + v.hold * 3600, "stop": 9.0, "z_side": z_side, "pair": f"{a}/{b}"}
+        if any(v.kind == "orb" for v in active) or any(p.get("orb") for p in positions.values()):
+            notes += await self._orb(positions, now, any(v.kind == "orb" for v in active))
         self.book.save_positions(positions)
         self.book.save_seen(seen)
         notes += self.review(now)
+        return notes
+
+    async def _close(self, positions: dict, key: str, coin: str, ts: float, px: float, why: str, now: float) -> str:
+        p = positions.pop(key)
+        fund = funding_cost(p["side"], await self._prints(coin, now), p["opened"], ts)
+        net = p["side"] * (px / p["entry"] - 1) - 2 * FEE_SIDE - fund
+        self.book.add_trade({"variant": p["variant"], "coin": coin, "class": CLASS_OF.get(coin, "?"), "side": p["side"],
+                             "opened": p["opened"], "closed": ts, "entry": p["entry"], "exit": px, "why": why,
+                             "funding": fund, "net": net, "usd": net * USD})
+        return f"tournament {p['variant']} {coin}: closed {'long' if p['side'] > 0 else 'short'} ({why}) {net * 1e4:+.0f} bp"
+
+    async def _orb(self, positions: dict, now: float, entries: bool) -> list[str]:
+        """The opening-range rule on one-minute candles: exits for open positions, then today's entries."""
+        notes: list[str] = []
+        name = Variant("orb", 5, 6).name
+        for key in [k for k, p in positions.items() if p.get("orb")]:
+            p, coin = positions[key], key.split("|")[0]
+            try:
+                mins = await self.minutes(coin, p["checked"], now)
+            except Exception as exc:                        # noqa: BLE001
+                logger.warning("tournament orb %s: minutes failed: %s", coin, exc)
+                continue
+            hit = orb_exit(p, mins, now)
+            if hit:
+                notes.append(await self._close(positions, key, coin, hit[2], hit[1], hit[0], now))
+            elif mins:
+                p["checked"] = mins[-1][0]
+        sess = orb_session(now)
+        if not entries or sess is None or not (sess["range_end"] + 60 <= now <= sess["last_entry"]):
+            return notes
+        done = self.book._load("orb_days.json", {})
+        for coin in ORB_COINS:
+            if coin not in self.coins or done.get(coin) == sess["date"]:
+                continue
+            try:
+                mins = await self.minutes(coin, sess["open"], now)
+                if not any(m[0] > sess["range_end"] for m in mins):
+                    continue                                # the first bar after the range is not out yet: try again next pass
+                d = orb_decision(mins, await self.atr(coin, sess["open"]), sess)
+            except Exception as exc:                        # noqa: BLE001
+                logger.warning("tournament orb %s: %s", coin, exc)
+                continue
+            done[coin] = sess["date"]
+            if d:
+                positions[f"{coin}|{name}"] = {"variant": name, "orb": True, **d, "checked": d["opened"], "flat": sess["flat"],
+                                               "due": sess["flat"] + 3 * 3600, "stop": 9.0}
+        self.book._save("orb_days.json", done)
         return notes
 
     @staticmethod

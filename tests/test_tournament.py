@@ -95,9 +95,10 @@ def test_amendment_rules_and_roster(tmp_path):
     book = T.Book(tmp_path)
     book.save_roster({"active": [v.name for v in T.ACTIVE], "cut": {}, "flagged": {}, "next_reserve": 0, "last_review": 5.0, "started": 1.0})
     r = book.roster()                                                      # a book from before the amendment picks it up once
-    assert len(r["active"]) == 17 and "xsrev-24h-hold24h" in r["active"] and "2026-12-21b" in r["amendments"]
+    assert len(r["active"]) == 20 and "xsrev-24h-hold24h" in r["active"] and "2026-12-21b" in r["amendments"]
+    assert "orb-5m-open" in r["active"] and "pair-72h-hold24h-k2" in r["active"] and "2026-12-22c" in r["amendments"]
     book.save_roster(r)
-    assert len(book.roster()["active"]) == 17
+    assert len(book.roster()["active"]) == 20
 
 
 def test_daily_cross_section_opens_four_legs(tmp_path):
@@ -115,3 +116,76 @@ def test_daily_cross_section_opens_four_legs(tmp_path):
     assert len(legs) == 4 and sum(p["side"] for p in legs) == 0 and all(p["due"] == 86400 * 20001 for p in legs)
     asyncio.run(tour.step())                                               # throttled: no second request this hour
     assert all(v > 86400 * 20000 + 60 for v in tour._next.values())
+
+
+def test_pair_spread_opens_two_legs_and_closes_on_convergence(tmp_path):
+    a, b = _bars(300, seed=5), _bars(300, seed=5)
+    a[-1][1] *= 1.03; a[-1][2] *= 1.03                                     # WTI jumps 3% against Brent
+    feeds = {"WTI": a, "BRENT": b}
+    now = {"t": a[-1][0] + 60}
+
+    async def feed(coin):
+        return feeds[coin]
+
+    async def none(coin):
+        return []
+    v = T.Variant("pair", 72, 24, 2.0)
+    assert T.pair_z(v, a, b, a[-1][0]) is None                             # identical history: no spread to measure
+    for i, row in enumerate(a[:-1]):                                       # give the ratio some ordinary wobble
+        k = 1 + 0.0005 * ((i % 5) - 2)
+        row[1] *= k; row[2] *= k
+    assert T.pair_z(v, a, b, a[-1][0]) > 10
+    tour = T.Tournament(tmp_path, bars=feed, coins=("WTI", "BRENT"), clock=lambda: now["t"], funding=none)
+    asyncio.run(tour.step())
+    pos = tour.book.positions()
+    assert pos["WTI|pair-72h-hold24h-k2"]["side"] == -1 and pos["BRENT|pair-72h-hold24h-k2"]["side"] == 1
+    ts = a[-1][0] + 3600                                                   # next hour the ratio is back under its mean
+    a.append([ts, b[-1][1] * 0.998, b[-1][2] * 0.998]); b.append([ts, b[-1][1], b[-1][2]])
+    now["t"] = ts + 60
+    asyncio.run(tour.step())
+    tr = [t for t in tour.book.trades() if t["variant"] == "pair-72h-hold24h-k2"]
+    assert len(tr) == 2 and {t["why"] for t in tr} == {"converged"} and sum(t["net"] for t in tr) > 0.02
+    assert not [k for k in tour.book.positions() if "pair-72h" in k]
+
+
+def test_opening_range_rule(tmp_path):
+    import datetime as dt
+    assert T.orb_session(dt.datetime(2026, 12, 25, 15, 0, tzinfo=T.UTC).timestamp()) is None       # holiday
+    assert T.orb_session(dt.datetime(2026, 12, 26, 15, 0, tzinfo=T.UTC).timestamp()) is None       # Saturday
+    now = dt.datetime(2026, 12, 22, 14, 37, tzinfo=T.UTC).timestamp()                              # 09:37 New York
+    sess = T.orb_session(now)
+    assert sess["open"] == dt.datetime(2026, 12, 22, 14, 30, tzinfo=T.UTC).timestamp()
+
+    def bar(ts, lo, hi, close, op=None):
+        op = close if op is None else op
+        return [ts, op - .01, hi - .01, lo - .01, close - .01, op + .01, hi + .01, lo + .01, close + .01]
+    o = sess["open"]
+    mins = [bar(o + 60 * i, 100 + .1 * i - .05, 100 + .1 * i + .05, 100 + .1 * i, 100 + .1 * (i - 1)) for i in range(1, 7)]
+    d = T.orb_decision(mins, 2.0, sess)                                    # the 5-minute bar is up: long
+    assert d["side"] == 1 and d["entry"] == mins[5][8] and abs(d["stop_px"] - (mins[5][4] + .01 - .2)) < 1e-9
+    assert abs(d["target_px"] - (100.6 + 2.0)) < 1e-9 and T.orb_decision(mins[:5], 2.0, sess) is None
+    p = {**d, "checked": d["opened"], "flat": sess["flat"]}
+    assert T.orb_exit(p, [bar(o + 480, 100.5, 100.7, 100.6)], now) is None
+    why, px, _ = T.orb_exit(p, [bar(o + 540, 100.3, 100.6, 100.35)], now)
+    assert why == "stop" and abs(px - (d["stop_px"] - .01)) < 1e-9          # sold half a spread under the stop
+    assert T.orb_exit(p, [bar(o + 540, 100.5, 103.0, 102.9)], now)[0] == "target"
+    assert T.orb_exit(p, [bar(sess["flat"], 100.5, 100.7, 100.6)], now)[0] == "close"
+
+    async def minutes(coin, start, end):
+        return [m for m in mins + [bar(o + 540, 100.3, 100.6, 100.35)] if start < m[0] <= end or m[0] > start]
+
+    async def atr(coin, at):
+        return 2.0
+
+    async def nobars(coin):
+        return []
+    clock = {"t": now}
+    tour = T.Tournament(tmp_path, bars=nobars, coins=("NVDA",), clock=lambda: clock["t"], funding=nobars, minutes=minutes, atr=atr)
+    asyncio.run(tour.step())
+    assert tour.book.positions()["NVDA|orb-5m-open"]["side"] == 1
+    clock["t"] = now + 300
+    asyncio.run(tour.step())
+    tr = tour.book.trades()
+    assert len(tr) == 1 and tr[0]["why"] == "stop" and tr[0]["net"] < 0 and tour.book.positions() == {}
+    asyncio.run(tour.step())                                               # one entry a day
+    assert tour.book.positions() == {}
