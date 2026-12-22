@@ -1,0 +1,12 @@
+## CS007 fit: 262 NBA games pulled; dropped: {"underdog's star leg missing or unresolved": 6, "favourite's star leg missing or unresolved": 3}
+
+| pair | expected sign | games | leg 1 freq | leg 2 freq | both | product | D | z | Holm p | latent r | both at r 0.707 | mean ask product | both - ask product | after combo fee | t |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 fav star Yes + fav wins | + | 259 | 0.564 | 0.695 | 0.436 | 0.392 | +0.045 | +3.23 | 0.0049 | +0.31 | 0.501 | 0.354 | +0.082 | +0.063 | +2.34 |
+| 2 fav star Yes + game Over | + | 259 | 0.564 | 0.467 | 0.332 | 0.263 | +0.069 | +3.89 | 0.0005 | +0.43 | 0.385 | 0.262 | +0.070 | +0.052 | +1.79 |
+| 3 fav star Yes + fav second Yes | either | 254 | 0.559 | 0.535 | 0.303 | 0.299 | +0.004 | +0.26 | 1.0000 | +0.02 | 0.423 | 0.261 | +0.042 | +0.025 | +0.72 |
+| 4 fav star Yes + dog star Yes | + | 254 | 0.567 | 0.484 | 0.283 | 0.275 | +0.009 | +0.53 | 1.0000 | +0.06 | 0.397 | 0.266 | +0.018 | -0.000 | -0.00 |
+| 5 fav star Yes + fav team total Over | + | 259 | 0.564 | 0.498 | 0.359 | 0.281 | +0.078 | +4.76 | 0.0000 | +0.48 | 0.404 | 0.267 | +0.092 | +0.074 | +3.08 |
+| 6 dog star Yes + dog wins | + | 256 | 0.484 | 0.309 | 0.168 | 0.149 | +0.018 | +1.30 | 0.5815 | +0.13 | 0.257 | 0.168 | +0.000 | -0.013 | -0.64 |
+
+Favourite star's chosen line: mean pre-game mid 0.507; 0% sit more than 15 cents from 0.50

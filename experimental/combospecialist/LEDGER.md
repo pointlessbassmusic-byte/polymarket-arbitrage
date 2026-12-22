@@ -354,6 +354,22 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 - pull: results only (no price history), by the event listing for the series; one worker, one call a second,
   after the CS-007/CS-010 fit pull and before their hold-out pull.
 
+## CS-015 · NBA favourite's top scorer, "at least N points" bought as a single leg
+
+- registered: 2026-12-22, after the CS-007 fit table was read and before any hold-out player market was pulled.
+  Declared: on the fit dates the favourite's star leg (as defined in CS-007: the line whose pre-game mid is nearest
+  0.50) won 56.4% of 259 games against a mean mid of 0.507. That observation is the reason for this cell, so the fit
+  number is not evidence; only the hold-out is.
+- claim: buying that leg's Yes at its pre-game ask returns more than the single-leg taker fee on unseen games.
+- statistic: on the CS-007 hold-out games, mean of (result - ask - fee), fee = 0.0695 x ask x (1 - ask), standard
+  error clustered by date.
+- pass bar: mean >= +0.02 per $1 of payout with clustered t >= 2, at least 100 games.
+- reported: the same for the underdog's star and both second scorers; the win rate against the mid; the result by
+  whether the chosen line is the player's lowest, a middle or highest listed line.
+- family: 1 cell. Running count of registered cells: 48.
+- limits: a leak to rule out before any use: the line is chosen by its mid at the scheduled start, and a player
+  ruled out late may leave stale quotes; legs not resolved at 0 or 1 are dropped and counted.
+
 ---
 
 ## Verdicts (append only)

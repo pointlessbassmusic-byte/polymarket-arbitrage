@@ -1,0 +1,15 @@
+## CS010 fit: 262 NBA games pulled; dropped: {'h1 market not listed': 3, 'h2 market not listed': 3, 'h1 has no pre-game price': 7, 'h2 has no pre-game price': 5}
+first-half winner market, sum of the three asks at the scheduled start: median 1.05, 96% of games at 1.10 or under, 3% at 1.50 or over (252 games)
+second-half winner market, sum of the three asks at the scheduled start: median 1.13, 24% of games at 1.10 or under, 4% at 1.50 or over (254 games)
+
+| pair | expected sign | games | leg 1 freq | leg 2 freq | both | product | D | z | Holm p | latent r | both at r 0.707 | mean ask product | both - ask product | after combo fee | t |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 fav wins + fav wins 2nd half | + | 254 | 0.701 | 0.634 | 0.535 | 0.444 | +0.091 | +7.90 | 0.0000 | +0.62 | 0.551 | 0.450 | +0.086 | +0.066 | +2.33 |
+| 2 dog wins + dog wins 2nd half | + | 254 | 0.299 | 0.327 | 0.193 | 0.098 | +0.095 | +8.12 | 0.0000 | +0.66 | 0.202 | 0.152 | +0.041 | +0.028 | +1.24 |
+| 3 fav wins + fav wins 1st half | + | 252 | 0.698 | 0.619 | 0.556 | 0.432 | +0.123 | +10.67 | 0.0000 | +0.78 | 0.540 | 0.446 | +0.110 | +0.090 | +4.13 |
+| 4 dog wins + dog wins 1st half | + | 252 | 0.302 | 0.341 | 0.218 | 0.103 | +0.115 | +10.09 | 0.0000 | +0.75 | 0.209 | 0.130 | +0.088 | +0.076 | +3.39 |
+| 5 fav wins 1st half + dog wins 2nd half | either | 251 | 0.618 | 0.331 | 0.199 | 0.204 | -0.005 | -0.44 | 0.6584 | -0.04 | 0.302 | 0.280 | -0.081 | -0.099 | -3.77 |
+
+1 fav wins + fav wins 2nd half, only games where the three asks sum to 1.15 or under (188 games): both 0.537, ask product 0.443, copula at r 0.707 on the leg frequencies 0.557
+
+2 dog wins + dog wins 2nd half, only games where the three asks sum to 1.15 or under (188 games): both 0.176, ask product 0.140, copula at r 0.707 on the leg frequencies 0.189
