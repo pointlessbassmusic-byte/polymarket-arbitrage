@@ -7,8 +7,8 @@ import fetch
 from fetch_stocks import dates
 
 OUT = os.path.join(fetch.DATA, "ivhv"); os.makedirs(OUT, exist_ok=True)
-START = [("A", "B"), ("B", "C"), ("C", "D"), ("D", "F"), ("F", "H"), ("H", "K"), ("K", "M"), ("M", "N"), ("N", "P"), ("P", "R"),
-         ("R", "S"), ("S", "T"), ("T", "V"), ("V", "[")]
+VOL_START = [('A', 'KM'), ('KM', '[')]
+PUT_START = [('A', 'AL'), ('AL', 'AT'), ('AT', 'BM'), ('BM', 'CE'), ('CE', 'CP'), ('CP', 'DD'), ('DD', 'EL'), ('EL', 'FD'), ('FD', 'GI'), ('GI', 'HN'), ('HN', 'IP'), ('IP', 'KM'), ('KM', 'LW'), ('LW', 'MO'), ('MO', 'NM'), ('NM', 'OS'), ('OS', 'PO'), ('PO', 'RL'), ('RL', 'SI'), ('SI', 'SX'), ('SX', 'TR'), ('TR', 'VA'), ('VA', 'WN'), ('WN', '[')]      # about 70 symbols each on the 2020-01-04 universe
 
 
 def _num(x):
@@ -37,7 +37,7 @@ def one(d):
     p = os.path.join(OUT, d + ".json")
     st_ = json.load(open(p)) if os.path.exists(p) else {"vol": {}, "puts": {}, "done": [], "failed": []}
     for kind in ("vol", "puts"):
-        todo = [r for r in START if [kind, *r] not in st_["done"]]
+        todo = [r for r in (VOL_START if kind == "vol" else PUT_START)]
         st_["failed"] = [f for f in st_["failed"] if f[0] != kind]
         while todo:
             lo, hi = todo.pop()
@@ -71,7 +71,7 @@ def one(d):
 
 if __name__ == "__main__":
     ds = dates()
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for i, r in enumerate(ex.map(one, ds)):
             print(i, r, fetch.CALLS, flush=True)
     print("done", fetch.CALLS)
