@@ -42633,6 +42633,31 @@
    "results": [],
    "parent": "",
    "notes": "Registered 2026-12-22 after reading the shape of two price-history answers and before any match outcome was joined to a price."
+  },
+  {
+   "id": "T-993",
+   "slug": "tennis-inplay-player-traits-and-price-path",
+   "kind": "microstructure",
+   "claim": "In play on Polymarket US tennis moneylines, a player's record before the match (comebacks after a lost first set, deciding sets and tiebreaks, recent form, head to head, shared opponents) together with the price path since the start carries information the current price lacks, enough to earn more than zero at the ask after the fee.",
+   "origin": [
+    "user instruction 2026-12-22: for tennis use slow starters, locking in when tight, ranking, head to head, shared opponents, price movement since the start and where the price sits against the start"
+   ],
+   "trial": {
+    "statistic": "mean of (settlement minus ask minus 0.0695 x p x (1-p)) per share, one entry a match, on second-period matches; beside it the log-loss of the model minus that of the price alone",
+    "null": "mean <= 0",
+    "procedure": "Prices: the T-992 tennis bundle. Traits: every finished tennis match the venue lists from 2026-07-01, final set scores, using only matches whose scheduled start is at least 24 hours before the start of the match being priced. Decision minutes 30, 60 and 90 after the scheduled start, only once the mid has ranged 5c since the start, spread at most 3c, mid 0.10 to 0.90. Logistic regression with the logit of the mid as offset and no intercept, ridge penalty 10 on standardised features, fitted once on matches before 2026-11-11. Features, long side minus short side: logit of the mid; form, set one win rate and tight-set win rate, each shrunk by 4 pseudo-matches at one half; comeback rate of the side that is 5c or more below its start price, shrunk by 5 pseudo-matches at 0.25, minus 0.25, signed to that side; head to head net wins over n + 2; mean result difference over shared opponents times k/(k+2); logit move since the start; logit move over the last 10 minutes. Trade: at the first decision minute where the model beats the ask plus fee by 3c on either side, buy at the ask of the next minute if the spread there is at most 3c; hold to the end.",
+    "data": "gateway.polymarket.us events and price-history, keyless, one request a second",
+    "min_n": 200,
+    "pass": "second period: at least 200 entries, mean > 0 with t >= 2 (the larger of the hour and day errors), and the model's log-loss below the price's",
+    "controls": "One model, one threshold, one reading. Ranking is reported in a second fit that does not count, because the venue may show today's ranking and not the ranking on the day. No serve statistics and no score inside the match: this history does not hold them, the sports desk's recorder does. Earlier tennis models carried nothing the price lacked (EDGE_VERDICT Results 8 and 9): prior 0.05"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-992",
+   "notes": "Registered 2026-12-22 before any settlement was joined to a price or a trait."
   }
  ]
 }
