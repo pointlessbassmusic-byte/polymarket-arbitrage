@@ -65,3 +65,14 @@ report as information; it is not a test and not a recommendation.
 See `reports/REPORT-2026-12-22.md`. DoltHub can score hold-to-expiry structures only, so ideas 1-3 as first written
 are blocked; ideas 5, 6, 7 and a hold-to-expiry form of idea 2 are the ones free history can test. Ideas 1, 4 and 10
 need a forward capture of Alpaca snapshots.
+
+## Update 2026-12-22 (after reading Guide's ideas5 batch 6)
+
+- Guide already holds the SPY bull put spread at archived bid/ask, monthly and weekly (weekly 5%/10%: +4% of max loss
+  a trade, t 2.44 with expiry-month clusters; the 10-day 2%/4% version fails; DIA, XBI, KRE negative). optionsdesk
+  does not repeat SPY put-spread entry variants. Idea 5 (early exits) is also unscorable on DoltHub and moves to the
+  forward capture.
+- Guide's cost map is quoted spreads on fund shares, not on options. Idea 4 here (option quote width on QQQ, IWM,
+  GLD, TLT, USO at midday, for the put-spread structure) is therefore still open and is the next registration.
+- The second open question from Mandel, a put spread as a cheaper weak-close expression than shares, is OD-001,
+  blocked on history; it can only be answered by forward capture.
