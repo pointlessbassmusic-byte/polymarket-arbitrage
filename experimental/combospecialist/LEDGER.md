@@ -273,6 +273,41 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 - limits: mids, not asks, so a pass is a candidate and not a result at executable prices; minute marks, so a lag
   shorter than a minute is invisible; one window in eight.
 
+## CS-012 · Kalshi combo prints against the product of their legs' asks, by signed read on the user's machine
+
+- registered: 2026-12-22, before any Kalshi object is read by the job. Declared: CS-001 read one tape slice
+  (1,000 trades spanning 3.4 seconds, 171 combo prints on 137 combos) and those combos' objects, never a leg quote.
+  CS-001 stays BLOCKED as recorded; this is the same claim by a new route, counted as a new cell.
+- route: Mandel's read-only reader on the user's machine (`mandel/live/kalshi_read.py`, GET only, two calls a second
+  at most, stops on a refusal). This session writes the job (`harness/kalshi_job_cs012.py`), never sees the key, and
+  receives only the summary file. No keyless Kalshi call is made from the cloud.
+- claim: on Kalshi combos bought before any leg's scheduled start, with every leg on a different game, a taker who
+  buys YES pays more than the product of the selected-side asks of the legs: median R > 1, R = print price divided
+  by the product of leg asks.
+- procedure: 60 polls of `GET /markets/trades?limit=1000`, one a minute. After each poll, for combo tickers (prefix
+  KXMVE) not seen before, read the combo's market object and then its legs' market objects with
+  `GET /markets?tickers=`. One row per combo market: its first taker-YES print in the polls. Leg ask of the selected
+  side: YES leg = yes ask, NO leg = 1 - yes bid. A combo is dropped (and counted by reason) if it allows missed legs,
+  if any leg is not active or lacks a two-sided quote, or if any leg was read more than 120 seconds after the print.
+  Scheduled start of a leg = start date of the Kalshi milestone that lists the leg's event ticker (one paged read of
+  `GET /milestones` at the start). Game key of a leg = its event ticker after the first hyphen. Cell A: every leg
+  has a scheduled start later than the print and all game keys differ. Cell B: every leg pre-start, two or more share
+  a game key. Everything else (a leg in play, or no scheduled start found) is reported apart and not judged.
+- pass bar: at least 100 combo markets in cell A; median R >= 1.02; bootstrap over combo markets (2,000 draws, fixed
+  seed) 95% lower bound > 1.00; and median R > 1 in at least two of the three 20-minute thirds of the run taken
+  alone. Fewer than 100: inconclusive.
+- reported, not judged: cell B; median R by number of legs; share of prints above the smallest leg ask; taker-NO
+  prints against one minus the product of leg bids; the taker fee (0.07 x p x (1 - p)) as a share of the price;
+  read-lag distribution; share of combo markets showing a resting two-sided quote; drop reasons; which leg series
+  are most common; cell A without scheduled starts, using each leg's expected expiration minus four hours, as a
+  cross-check if the milestone read finds too few starts.
+- family: 1 judged cell. Running count of registered cells: 45.
+- limits known in advance: executed prints, not quotes; one hour of one day, so combos share legs and games and the
+  bootstrap interval is too narrow; the tape is busy (1,000 trades covered 3.4 seconds in CS-001's slice), so one
+  poll a minute samples the tape and does not cover it; R says what buyers paid against independence, not whether
+  either side profits; for same-game combos R mixes markup with correlation.
+- cost: 60 tape calls, at most 40 milestone pages and the object reads, capped in the code at 900 calls in all.
+
 ---
 
 ## Verdicts (append only)
