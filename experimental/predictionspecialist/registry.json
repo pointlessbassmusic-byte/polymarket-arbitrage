@@ -571,6 +571,27 @@
    "amendments": [
     "2026-12-22: Two measurement faults in Polymarket US keyless data, reported by Mandel and reproduced here on 2026-12-22: (1) the one-second index candle is already the trailing 60 s settlement average, not spot: the candle stamped T-1 equalled the venue's settlement value in 185 of 185 PS-007 windows and the candle stamped open-1 equalled the strike in 185 of 185, while the mean of 60 candles matched 7; (2) the keyless book is a copy refreshed every 30 s: in the PS-016 one-second ticks every interval between book changes was exactly 30 s (54 of 54), and 25 live one-second reads returned two transactTime values with the age climbing from 1 s to 31 s. Before any row was scored (the parser has not been run): the recorder now reads the Polymarket US book once a second after each grid time, with no Kalshi call, until its transactTime changes, then makes the paired read at once; the Kalshi cadence stays one call per 120 s and the 24 hours still run from the first poll. A poll is valid only if the Polymarket US transactTime is within 2.0 s of the Kalshi send time, in addition to the registered conditions. The rows recorded before this amendment (about 30) have no transactTime and are not counted. Grid polls later than 800 s into a window are not made, so the wait cannot run into the final minute."
    ]
+  },
+  {
+   "id": "PS-021",
+   "slug": "final-minute-average-dated-books",
+   "brief_item": "new (replaces PS-007, void)",
+   "parent": "PS-007; the 2026-12-22 data-fault audit",
+   "family": "final-minute average (3 margin cells; the 5 bp cell is primary)",
+   "registered_at": "2026-12-22",
+   "prior": 0.05,
+   "status": "registered",
+   "claim": "Usable-edge claim: 15 to 45 seconds before a Polymarket US 15-minute crypto window closes, part of the 60-second settlement average is already fixed. When the average projected from the public index is at least 5 bp on one side of the strike, buying that side at the ask of the book copy dated at that moment, if it is between 0.50 and 0.97, earns a positive settled return after the 0.11 taker fee. Prior 0.05: PS-004 and PS-005 found the Kalshi twin calibrated to within the fee at 3 and 5 minutes, and the market makers here see the same index.",
+   "trial": {
+    "statistic": "per coin-window (BTC, ETH, SOL, XRP, DOGE): the one book copy whose transactTime tau falls in [close - 45 s, close - 15 s). Index known at tau = candles stamped up to u = floor(tau) - 3 (each candle is the trailing 60 s average). Spot estimate s = 2 c(u) - c(u-30); slope = (c(u) - c(u-30))/30; with L = seconds of the settlement minute elapsed at u, projected settlement E = [L (s - slope (L-1)/2) + (60 - L) s]/60. Margin m = (E - strike)/strike. Side = Up if m >= 0. Entry at that copy's ask for the side when 0.50 <= ask <= 0.97, held to settlement, net of 0.11 p(1-p) (0.0695 beside it); mean, standard error clustered by close time, both halves.",
+    "cells": "|m| >= 3, 5 (primary), 10 bp; a reference row with no margin condition.",
+    "null": "primary mean <= 0 or clustered t < 3.0",
+    "procedure": "ps007_record.py as amended (book every 2 s in the final 75 s with transactTime; index and result fetched after the close). Forward only: windows opening at or after 2026-12-22T05:00Z; nothing recorded earlier is used (those rows have no transactTime, and their index and settlement values were read during the audit). Scored once with ps021_score.py as committed.",
+    "min_n": "300 primary entries over 150 close times; if not reached by 2027-01-05, scored on what exists and labelled under-powered",
+    "pass": "primary cell mean > 0 with clustered t >= 3.0 and positive in both halves. A pass is a price at a true book with information dated 3 s earlier; it has no size beyond the best quote and no fill test. A keyless reader cannot see that book live (the public copy is up to 30 s old), so acting on a pass needs the venue's authenticated feed, which is the user's decision through Mandel's gate.",
+    "controls": "one decision copy per window by rule, not by choice; the index used is strictly older than the book; quotes above 0.97 are not bought (fee and tick leave nothing); a result that looks very good is checked first for a dating error (transactTime is assumed to be the time the copy was taken).",
+    "data": "gateway.polymarket.us public book, event and index history (keyless)"
+   }
   }
  ]
 }
