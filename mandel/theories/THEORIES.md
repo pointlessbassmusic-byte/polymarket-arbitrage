@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `dc0f38f294c82f02`). 924 theories. supported 72, not_supported 358, inconclusive 65, untested 102, blocked 302, parked 25.
+Rendered from `registry.json` (hash `f2dd14a7263e7b6c`). 924 theories. supported 73, not_supported 358, inconclusive 65, untested 101, blocked 302, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (72)
+## Supported (73)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1130,6 +1130,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b17_updown15_comebacks
 - result X-92c578a9: supported — fit 2026-01-03..06-30, scored once on 2026-07-01..12-20 (198944 states with a side at 5-35%, fair prices, no spread or fee): 1 divergence: 3+ of the other 4 coins on the trailing side: won 24.1% vs fair 23.5% (+2.61 pt, t 5.5, n 14873); 2 streak: trailing side is the reversal of a 3+ streak: won 22.9% vs fair 20.1% (+6.51 pt, t 11.4, n 19799); 3 fitted: top fifth of fitted uplift: won 17.9% vs fair 14.9% (+3.22 pt, t 11.4, n 42426). Passing: 2 streak: trailing side is the reversal of a 3+ streak, 3 fitted: top fifth of fitted uplift
 - note: pre-registered 2026-12-21: the user observed that a 15-minute market often moves from under 35% to over 80% within minutes and asked whether shifting the bet in that window beats holding and losing
+
+### T-979 · pmus-index-candle-is-trailing-average
+
+**Claim.** For BTC, ETH, SOL and XRP, the Polymarket US 1S index candle stamped T-1, rounded to the market's decimals, equals the settlement value at T in at least 99.5% of 15-minute windows, while the mean of the 60 candles before T (the documented recipe) equals it in under 10%.
+
+- kind: market-structure · origin: web sweep 2026-12-22 (samepayoff): The published index candle is already the settlement average, https://docs.polymarket.us/api-reference/asset-prices/overview.md, https://gateway.polymarket.us/v1/asset-prices/history, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=settled&limit=24, https://docs.kalshi.com/websockets/cfbenchmarks-value.md
+- statistic: exact-match share per coin for four conventions: candle T-1, candle T, mean of [T-60, T-1], mean of [T-59, T]
+- null: candle T-1 match share < 99.5%
+- procedure: Draw 500 settled windows a coin from 2026-10-20 to 2026-12-21 with a frozen seed, excluding the 30 a coin the verifier already read (2026-10-20, 11-17 and 12-21 at 02, 08, 14, 17 and 20Z, two windows each). Compare with assetPriceTerms.settlementPrice at priceDecimals. List every child test that read this endpoint (PS-007, PS-012 fair-value cell, any later one) with the convention it used and mark it void if it read the candle as spot or averaged it.
+- data: Polymarket US /v1/asset-prices/history and /v1/market/slug/{slug} (both keyless); 100 Kalshi expiration_value rows if budget allows · min n: 500
+- pass: candle T-1 matches in >= 99.5% of >= 500 windows for each of the four coins; every mismatch listed with its tickCount
+- controls: four conventions fixed in advance; no price or outcome used; coarse-decimal coins (SOL, two decimals) can match by chance, so the recipe bar is 10%
+- harness: b20_pmus_index_candle_settlement
+- result X-0dcac455: supported — 2000 settled windows, 500 a coin, drawn by a frozen seed from 2026-10-20 to 2026-12-21 with the verifier's 30 a coin left out. Every candle is the one-second bucket (ASSET_PRICE_BUCKET_1S) of the index history. The candle stamped T-1 equals the settlement value in BTC 500 of 500, ETH 500 of 500, SOL 500 of 500, XRP 500 of 500 windows; the candle stamped T in BTC 5 of 500, ETH 120 of 500, SOL 75 of 500, XRP 190 of 500; the mean of the 60 candles before T (the documented recipe) in BTC 0 of 500, ETH 12 of 500, SOL 8 of 500, XRP 4 of 500; the mean of T-59 to T in BTC 0 of 500, ETH 11 of 500, SOL 7 of 500, XRP 6 of 500. There is no candle T-1 mismatch to list. The candle at T-1 carries tickCount 60 in 2000 of 2000 windows. Passed over in draw order: 9 windows with no market. Both bars are met for every coin: at least 99.5% for the candle at T-1, under 10% for each mean. Not done: the optional 100 Kalshi expiration_value rows; child tests are listed in the lane report, not marked void here.
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-984 · weak-close-nondown-day-letf-sign-flip
 
@@ -7724,7 +7739,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-35f09cfb: inconclusive — Arithmetic benchmark, stated first: on a random walk the shared boundary minute alone gives a neighbour correlation of +0.0114 and +0.36 points of continuation for a true 60-second mean; for the stand-in itself the same arithmetic gives +0.0162 and +0.52 points, 1.43 times as much. Stop rule: the Coinbase stand-in, (open + high + low + close) / 4 of the minute ending at the boundary, gives the same window direction as the Polymarket US index candle stamped T-1 (public history, one-second bucket) in 10420 of 10735 BTC windows from 2026-09-01 to 2026-12-21 (97.07%; bar 98%). 9 windows the stand-in could not score count as disagreements; 17 of 10752 windows have no index candle at one of their boundaries and are not counted. The stamp was checked on settled events drawn at random: the venue's strike for the window that starts at T equals the candle stamped T-1 in 58 of 61, and its settlement equals the candle stamped one second before the window's end in 57 of 61. The strike equals the candle stamped T in 6 of the same events and the candle stamped T-2 in 0; the candle stamped T-1 is used over the whole span, as registered. For scale, on a made-up one-second random walk the same stand-in agrees with the true mean of the SAME prices in 97.90% of 400000 windows. The stand-in is below the bar, so the test stops as registered: the difference between the two scorings was not computed, and n is the number of BTC windows checked. Settled-value rate alone (BTC index candle stamped T-1, the venue's tie rule): 52.08% reversals on 2552 streak windows (standard error 0.99 points). The 2026 Coinbase months are a declared re-read of the sample that T-964, T-965 and T-966 read on closes.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (102)
+## Untested (101)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8959,19 +8974,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Coinbase Exchange trades (keyless), Polymarket US 1S index history (keyless), Kalshi trades for jump windows only (keyless) · min n: 250
 - pass: slope > 1 with lower 95% clustered bound > 1 on >= 250 jumps, and the same sign of (slope - 1) in both coins. The trade row must also be > 0 before any trade rule is registered.
 - controls: threshold fixed in local sd; equal-size jumps 5 to 10 minutes before the close as placebo, scored against the ordinary digital value; slope through the reverse regression reported because noise in the fair value pulls the slope below 1
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-979 · pmus-index-candle-is-trailing-average
-
-**Claim.** For BTC, ETH, SOL and XRP, the Polymarket US 1S index candle stamped T-1, rounded to the market's decimals, equals the settlement value at T in at least 99.5% of 15-minute windows, while the mean of the 60 candles before T (the documented recipe) equals it in under 10%.
-
-- kind: market-structure · origin: web sweep 2026-12-22 (samepayoff): The published index candle is already the settlement average, https://docs.polymarket.us/api-reference/asset-prices/overview.md, https://gateway.polymarket.us/v1/asset-prices/history, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=settled&limit=24, https://docs.kalshi.com/websockets/cfbenchmarks-value.md
-- statistic: exact-match share per coin for four conventions: candle T-1, candle T, mean of [T-60, T-1], mean of [T-59, T]
-- null: candle T-1 match share < 99.5%
-- procedure: Draw 500 settled windows a coin from 2026-10-20 to 2026-12-21 with a frozen seed, excluding the 30 a coin the verifier already read (2026-10-20, 11-17 and 12-21 at 02, 08, 14, 17 and 20Z, two windows each). Compare with assetPriceTerms.settlementPrice at priceDecimals. List every child test that read this endpoint (PS-007, PS-012 fair-value cell, any later one) with the convention it used and mark it void if it read the candle as spot or averaged it.
-- data: Polymarket US /v1/asset-prices/history and /v1/market/slug/{slug} (both keyless); 100 Kalshi expiration_value rows if budget allows · min n: 500
-- pass: candle T-1 matches in >= 99.5% of >= 500 windows for each of the four coins; every mismatch listed with its tickCount
-- controls: four conventions fixed in advance; no price or outcome used; coarse-decimal coins (SOL, two decimals) can match by chance, so the recipe bar is 10%
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-980 · pmus-keyless-book-cache-staleness

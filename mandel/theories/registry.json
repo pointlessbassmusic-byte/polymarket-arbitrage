@@ -42054,11 +42054,15 @@
     "pass": "candle T-1 matches in >= 99.5% of >= 500 windows for each of the four coins; every mismatch listed with its tickCount",
     "controls": "four conventions fixed in advance; no price or outcome used; coarse-decimal coins (SOL, two decimals) can match by chance, so the recipe bar is 10%"
    },
-   "experiments": [],
+   "experiments": [
+    "b20_pmus_index_candle_settlement"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-0dcac455"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "samepayoff",
