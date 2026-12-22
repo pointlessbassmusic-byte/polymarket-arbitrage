@@ -1,0 +1,51 @@
+correlations from the fit dates: btc-eth 0.884, btc-sol 0.826, btc-xrp 0.756, eth-sol 0.847, eth-xrp 0.781, sol-xrp 0.809
+
+### fit, both Up, all three minutes pooled (the judged cell on the hold-out): 8740 observations
+| third of predictions | mean predicted | realised | gap |
+|---|---|---|---|
+| 1 | 0.090 | 0.085 | +0.006 |
+| 2 | 0.332 | 0.327 | +0.005 |
+| 3 | 0.682 | 0.616 | +0.066 |
+Brier, rule: 0.1648
+Brier, product of the two mids: 0.1703; naive minus rule +0.0056, clustered t +1.5; mean naive price 0.277 against realised 0.343
+Brier, smaller of the two mids: 0.1692; naive minus rule +0.0044, clustered t +3.0; mean naive price 0.406 against realised 0.343
+
+registered bar: thirds within 3 points no; beats product no; beats min yes -> FAIL
+
+### fit, both Up, minute 0: 2911 observations
+| third of predictions | mean predicted | realised | gap |
+|---|---|---|---|
+| 1 | 0.226 | 0.204 | +0.022 |
+| 2 | 0.375 | 0.355 | +0.020 |
+| 3 | 0.554 | 0.468 | +0.086 |
+Brier, rule: 0.2131
+Brier, product of the two mids: 0.2200; naive minus rule +0.0070, clustered t +1.2; mean naive price 0.251 against realised 0.342
+Brier, smaller of the two mids: 0.2231; naive minus rule +0.0100, clustered t +3.3; mean naive price 0.450 against realised 0.342
+
+### fit, both Up, minute 5: 2913 observations
+| third of predictions | mean predicted | realised | gap |
+|---|---|---|---|
+| 1 | 0.101 | 0.085 | +0.016 |
+| 2 | 0.315 | 0.353 | -0.038 |
+| 3 | 0.676 | 0.589 | +0.087 |
+Brier, rule: 0.1743
+Brier, product of the two mids: 0.1815; naive minus rule +0.0072, clustered t +1.8; mean naive price 0.271 against realised 0.343
+Brier, smaller of the two mids: 0.1768; naive minus rule +0.0025, clustered t +1.8; mean naive price 0.398 against realised 0.343
+
+### fit, both Up, minute 10: 2916 observations
+| third of predictions | mean predicted | realised | gap |
+|---|---|---|---|
+| 1 | 0.020 | 0.024 | -0.004 |
+| 2 | 0.234 | 0.217 | +0.017 |
+| 3 | 0.815 | 0.789 | +0.026 |
+Brier, rule: 0.1070
+Brier, product of the two mids: 0.1096; naive minus rule +0.0025, clustered t +1.3; mean naive price 0.311 against realised 0.343
+Brier, smaller of the two mids: 0.1079; naive minus rule +0.0009, clustered t +1.6; mean naive price 0.370 against realised 0.343
+
+### fit, A Up and B Down, pooled: 8740 observations
+| third of predictions | mean predicted | realised | gap |
+|---|---|---|---|
+| 1 | 0.015 | 0.018 | -0.003 |
+| 2 | 0.068 | 0.085 | -0.017 |
+| 3 | 0.199 | 0.225 | -0.026 |
+Brier, rule: 0.0844
