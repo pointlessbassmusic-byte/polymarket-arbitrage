@@ -1,0 +1,73 @@
+{
+ "fit 2025": {
+  "events_scored": 116,
+  "skipped": {
+   "short: credit <= 0 or max loss <= 0": 1,
+   "non-positive bid or ask": 2
+  },
+  "short": {
+   "n": 73,
+   "mean": -0.1547,
+   "sd": 0.6529,
+   "t": -2.02,
+   "events": 115,
+   "win_rate": 0.383,
+   "worst": -1.0,
+   "event_level": {
+    "n": 115,
+    "mean": -0.1691,
+    "sd": 0.7193,
+    "t": -2.52
+   }
+  },
+  "short_mid": {
+   "n": 73,
+   "mean": -0.0177,
+   "sd": 0.7531,
+   "t": -0.2,
+   "events": 116,
+   "win_rate": 0.466,
+   "worst": -1.0,
+   "event_level": {
+    "n": 116,
+    "mean": -0.0112,
+    "sd": 0.8691,
+    "t": -0.14
+   }
+  },
+  "long": {
+   "n": 73,
+   "mean": -0.1086,
+   "sd": 0.4316,
+   "t": -2.15,
+   "events": 116,
+   "win_rate": 0.483,
+   "worst": -0.99,
+   "event_level": {
+    "n": 116,
+    "mean": -0.1099,
+    "sd": 0.4735,
+    "t": -2.5
+   }
+  },
+  "long_mid": {
+   "n": 73,
+   "mean": -0.0188,
+   "sd": 0.4636,
+   "t": -0.35,
+   "events": 116,
+   "win_rate": 0.534,
+   "worst": -0.99,
+   "event_level": {
+    "n": 116,
+    "mean": -0.0142,
+    "sd": 0.508,
+    "t": -0.3
+   }
+  },
+  "entry_cost_share_of_mid_credit": 0.121,
+  "mean_days_to_expiry": 15.1,
+  "mean_abs_move_entry_to_expiry": 0.0774,
+  "mean_mid_credit_share_of_width": 0.609
+ }
+}
