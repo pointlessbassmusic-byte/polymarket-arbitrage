@@ -210,6 +210,28 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 - limits: 158 hold-out games, so 948 game-shape observations that share games; the correlations are in-sample for
   the fit games and that table is shown only for comparison.
 
+## CS-009 · Streak fade on two coins at once, expressed as a combo
+
+- registered: 2026-12-22, before any streak was computed on this desk's data. Declared: window results and opening
+  asks were read in CS-002 and CS-005; Mandel's T-965 and predictionspecialist's PS-014 measured the single-coin
+  streak fade (54.75% on Coinbase candles; reversal-side opening ask 0.524 at streak 3 on this venue).
+- why: the user asked (2026-12-22) how combos could raise return per unit of risk. One route is leverage on a
+  signal the desk already has. The one crypto quote seen sat on the CS-005 fair value, so the question is whether
+  that fair value understates the joint result when the signal fires on both coins.
+- signal: on a coin, the last three or more settled 15-minute windows on this venue all finished the same way; the
+  call is the opposite side for the next window. A double signal is two coins with the same call in the same window.
+- statistic: over double signals in the CS-002 quote sample (windows starting at minute 00 of even UTC hours, where
+  opening leg prices exist), y = both called sides win; pred = CS-005 rule on the two called sides' opening mids.
+  Primary: mean(y - pred), standard error clustered by day.
+- pass bar: fit dates mean >= +0.03 with clustered t >= 2, and hold-out mean >= +0.02. At least 100 double-signal
+  observations on the fit dates, or the result is inconclusive.
+- reported: the single-coin version (called side wins minus its opening mid and minus its opening ask); the combo's
+  return per dollar if bought at the rule's price, under the app fee (0.11), the API fee (0.0695) and the API fee
+  with the 70% rebate that ends 2026-12-31.
+- family: 1 cell. Running count of registered cells: 38.
+- limits: one window in eight has a stored opening price here, so the sample is small; pair observations in one
+  window share coins; a pass would still need a real quote at or below the rule's price.
+
 ---
 
 ## Verdicts (append only)
