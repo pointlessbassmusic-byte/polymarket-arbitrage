@@ -1,0 +1,94 @@
+{
+ "first_day": {
+  "SPY": 20180301,
+  "SVXY": 20180301,
+  "VXX": 20180301
+ },
+ "in_sample": {
+  "night, every session": {
+   "hedged_net": {
+    "n": 1031,
+    "mean_bp": -13.63,
+    "t": -4.672282752562916,
+    "sd_bp": 80.6
+   },
+   "raw_gross": {
+    "n": 1031,
+    "mean_bp": 3.82,
+    "t": 0.776677401047183,
+    "sd_bp": 170.3
+   }
+  },
+  "night, after weak SPY close": {
+   "hedged_net": {
+    "n": 273,
+    "mean_bp": -9.35,
+    "t": -1.8058310378237807,
+    "sd_bp": 78.0
+   },
+   "raw_gross": {
+    "n": 273,
+    "mean_bp": 6.44,
+    "t": 0.629345915233878,
+    "sd_bp": 195.6
+   }
+  },
+  "day, every session": {
+   "hedged_net": {
+    "n": 1031,
+    "mean_bp": -13.62,
+    "t": -3.32264475089832,
+    "sd_bp": 134.2
+   },
+   "raw_gross": {
+    "n": 1031,
+    "mean_bp": -0.85,
+    "t": -0.15667449179505105,
+    "sd_bp": 192.2
+   }
+  },
+  "day, after weak SPY close": {
+   "hedged_net": {
+    "n": 273,
+    "mean_bp": -12.65,
+    "t": -1.6127024213190957,
+    "sd_bp": 151.5
+   },
+   "raw_gross": {
+    "n": 273,
+    "mean_bp": 11.67,
+    "t": 1.0606738223525123,
+    "sd_bp": 209.0
+   }
+  },
+  "24h, every session": {
+   "hedged_net": {
+    "n": 1031,
+    "mean_bp": -16.81,
+    "t": -3.7930395107056714,
+    "sd_bp": 155.4
+   },
+   "raw_gross": {
+    "n": 1031,
+    "mean_bp": 2.99,
+    "t": 0.3900556802897801,
+    "sd_bp": 255.5
+   }
+  },
+  "24h, after weak SPY close": {
+   "hedged_net": {
+    "n": 273,
+    "mean_bp": -10.38,
+    "t": -1.1480493882830805,
+    "sd_bp": 186.3
+   },
+   "raw_gross": {
+    "n": 273,
+    "mean_bp": 17.96,
+    "t": 1.180575507337887,
+    "sd_bp": 278.8
+   }
+  }
+ },
+ "verdict": "not supported (nothing passes in sample; out of sample not read)"
+}

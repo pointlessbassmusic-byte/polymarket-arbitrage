@@ -790,5 +790,17 @@
   "cost": "4 bp round trip",
   "survivorship": "funds that exist today",
   "family": "1 trial; cumulative daytrader N=1,217"
+ },
+ {
+  "id": "DT-38",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-38.md",
+  "status": "not_supported",
+  "claim": "SVXY held for the night, the day or 24 hours, every session or after a weak SPY close, earns a positive mean net return beyond its SPY exposure.",
+  "statistic": "in-sample gate NW t>=2.5 on hedged net return, then OOS",
+  "pass_bar": "OOS hedged net>0, t>=2, >0 at 20 bp, VXX short >0",
+  "cost": "12 bp round trip including the hedge",
+  "survivorship": "funds that exist today",
+  "family": "6 candidates; cumulative daytrader N=1,223"
  }
 ]
