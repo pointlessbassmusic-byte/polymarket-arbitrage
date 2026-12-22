@@ -710,7 +710,7 @@
    "family": "2 judged cells (minute 5, minute 8)",
    "registered_at": "2026-12-22",
    "prior": 0.08,
-   "status": "registered",
+   "status": "not_supported",
    "claim": "Usable-edge claim: on Polymarket US 15-minute crypto windows, after five or more same-direction settled windows, buying the reversal side at the ask stored 5 (or 8) minutes into the window earns a positive settled return after the 0.0695 fee.",
    "trial": {
     "statistic": "streaks from the venue's own results; reversal side bought at the stored one-minute point at 300 s (and 480 s), ask between 0.05 and 0.95, held to settlement, net of 0.0695 p(1-p); mean, standard error clustered by close time; both date halves (split 2026-11-25). Beside it: maker with every bid filled, maker per order under through fill (the next stored ask below the bid), and the streak 3+ rows (descriptive).",
@@ -720,7 +720,14 @@
     "pass": "a judged cell with mean > 0 and clustered t >= 2.5 (two cells), positive in both halves. A pass makes the Kalshi hint a two-venue candidate for the nightly forward record; it changes no live parameter. A fail means the hint has no support outside Kalshi's fit half.",
     "controls": "no price condition, so the point that sets the entry is the point traded with no selection on it; second venue and partly different dates (10-16 to 10-27 are not in the Kalshi sample).",
     "data": "gateway.polymarket.us stored price history already fetched (not in git)"
-   }
+   },
+   "results": [
+    {
+     "at": "2026-12-22",
+     "verdict": "NOT SUPPORTED",
+     "summary": "Scored once (reports/PS-026_output.txt). Streak of 5 or more, reversal side, Polymarket US stored points, fee 0.0695. Minute 5: n 1,202 over 792 close times, ask 0.535, won 54.0%, taker -0.77c (t -0.51); to 11-25 -0.37c, after -1.31c. Minute 8: n 998, ask 0.513, won 51.7%, taker -0.77c (t -0.47); -0.26c then -1.41c. Maker with every bid filled +2.94c (t 1.9) and +2.82c (t 1.7), the same upper bound as everywhere else; per order under the next-point through rule -2.41c and -4.23c (pessimistic: one stored point a minute). Streak 3+ rows are the same shape (taker -1.2c and -1.4c). So the reversal side still wins about half a point more than its ask five minutes in, which is less than the fee, and the Kalshi fit-half hint (+3c per order at t 1.3) has no support on the second venue as a taker and is not distinguishable from the generic every-bid-filled bound as a maker. It stays on the nightly forward record only."
+    }
+   ]
   }
  ]
 }
