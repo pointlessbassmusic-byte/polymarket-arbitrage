@@ -1,0 +1,9 @@
+## fit: 262 games; dropped {"underdog's star: not resolved at 0 or 1": 6, "favourite's second: not resolved at 0 or 1": 5, "underdog's second: not resolved at 0 or 1": 17, "favourite's star: not resolved at 0 or 1": 3}
+
+| leg | games | won | mean mid | mean ask | Yes: result - ask - fee | t by date | No: same | t |
+|---|---|---|---|---|---|---|---|---|
+| favourite's star | 259 | 0.564 | 0.507 | 0.516 | +0.030 | +1.0 | -0.082 | -2.8 |
+| underdog's star | 256 | 0.484 | 0.506 | 0.515 | -0.048 | -1.6 | -0.004 | -0.1 |
+| favourite's second | 257 | 0.533 | 0.496 | 0.505 | +0.012 | +0.4 | -0.063 | -2.1 |
+| underdog's second | 245 | 0.547 | 0.500 | 0.509 | +0.021 | +0.6 | -0.074 | -2.0 |
+
