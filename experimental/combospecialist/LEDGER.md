@@ -329,6 +329,31 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 - limits: frequencies at the window open only (legs near 50%), not conditional on leg prices; no four-leg quote
   has been seen, so a pass says where to ask for a quote, not that a trade exists.
 
+## CS-014 · 15-minute crypto with the 5-minute windows inside it (measurement for a new combo shape)
+
+- registered: 2026-12-22, before any 5-minute market's result or price was read. Declared: the app lists
+  "Up or Down 5m" markets next to the 15-minute ones (seen in a user screenshot, one price visible, no result).
+- why: a 15-minute result is the sum of three 5-minute moves, so "first 5 minutes Up + the 15 minutes Up" is a
+  strongly related pair on one coin. If the maker prices it nearer the leg product than the truth, it is a buyer's
+  shape; if it prices it correctly, the pair is closed like the others. Either way a fair value is needed first.
+- prediction fixed in advance (three equal independent moves): correlation of a 5-minute move with the 15-minute
+  move = 1/sqrt(3) = 0.577, so both Up = 0.25 + asin(0.577)/(2 pi) = 0.348, the same for the first, middle and
+  last 5 minutes.
+- statistic: for BTC, ETH, SOL, XRP, over 15-minute windows whose three 5-minute windows all resolved:
+  J_k = share of windows where 5-minute window k (k = 1, 2, 3) and the 15-minute window finish the same way.
+  Primary cell: k = 1 pooled over the four coins; same-way share against the predicted 2 x 0.348 = 0.696.
+- pass bar (for "the simple model is good enough to price with"): fit dates |J_1 - 0.696| <= 0.02 and hold-out
+  |J_1 - 0.696| <= 0.03. Otherwise the measured value replaces the model and the gap is reported.
+- reported: k = 2 and 3; by coin; the same across coins (BTC 5-minute window 1 with ETH 15-minute); whether the
+  5-minute and 15-minute markets settle on the same price source and the same boundary prices (read from the
+  market rules; if they differ, the first window's start price and the 15-minute start price can differ, and the
+  pair is a suspect match until shown otherwise).
+- sample and split: as CS-002 (fit through 2026-11-25, hold-out from 2026-11-26), or from the first date the
+  5-minute series exists if later, recorded as an amendment before the hold-out is read.
+- family: 1 cell. Running count of registered cells: 47.
+- pull: results only (no price history), by the event listing for the series; one worker, one call a second,
+  after the CS-007/CS-010 fit pull and before their hold-out pull.
+
 ---
 
 ## Verdicts (append only)
@@ -415,3 +440,11 @@ says the simple hope (makers price crypto combos near the leg product) is wrong 
   correlation of 0.71; 0.38 to 0.43 for correlations from 0.6 to 0.8. So the maker's price net of fee (0.389) is
   about 1 cent under the model, and the buyer's all-in cost (0.418) is about 2 cents over it, 4% of the stake.
   The reading is unchanged: on fair value within the error, no trade.
+- 2026-12-22, scenario (not a test, no verdict): `reports/SELL_SCENARIO.txt`, what a seller of four same-game
+  shapes would have made on the 158 hold-out games at this desk's fair value plus 0, 2, 4 and 7 cents, unhedged
+  and hedged with one leg bought at its ask. Readings: (1) on the two negatively related shapes a seller needs
+  about 4 cents over the rule just to break even, which is where the one observed quote of that shape sat, so
+  the maker's margin there is not shown to be profit; (2) on the two positively related shapes a seller at the
+  rule's price made 3 to 7 cents (t 0.9 and 1.9), which is the same leg bias CS-008 found and not a separate
+  result; (3) hedging with a leg cut the swing from 0.48 to 0.29 on first-half Over + game Over but cost about
+  8 cents, because the hedge leg pays its own spread and fee and, in this sample, lost. 24 rows, counted as trials.
