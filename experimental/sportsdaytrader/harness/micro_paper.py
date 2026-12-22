@@ -86,6 +86,8 @@ def on_tick(S: dict, r: dict) -> None:
         return
     if t - (iso_ts(r.get("state_at")) or 0) > 180 or t - M.get("exit_t", 0) < COOLDOWN:
         return
+    if st["sets_a"] == 1 and st["sets_b"] == 1:               # amendment 1: no entry at one set all (match tiebreaks)
+        return
     side = "long" if f - ask - fee(ask) >= EDGE else "short" if bid - f - fee(bid) >= EDGE else None
     if side is None:
         return
