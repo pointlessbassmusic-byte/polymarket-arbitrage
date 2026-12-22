@@ -1,0 +1,15 @@
+## holdout
+
+| market | outcome | quotes | seller's margin at the ask | t | buyer's margin at the bid | t | mean width (ask - bid) |
+|---|---|---|---|---|---|---|---|
+| second-half winner | all | 362 | +0.014 | +4.2 | +0.032 | +7.2 | 0.046 |
+| second-half winner | favourite | 158 | +0.105 | +2.9 | -0.054 | -1.5 | 0.051 |
+| second-half winner | underdog | 158 | -0.080 | -2.2 | +0.130 | +3.6 | 0.050 |
+| second-half winner | tie | 46 | +0.025 | +1.2 | -0.009 | -0.4 | 0.016 |
+| second-half winner | share of resolved outcomes with a two-sided quote | 362 of 474 | | | | | |
+| first-half winner | all | 377 | +0.019 | +2.4 | +0.006 | +0.8 | 0.026 |
+| first-half winner | favourite | 158 | +0.028 | +0.7 | +0.000 | +0.0 | 0.029 |
+| first-half winner | underdog | 158 | +0.006 | +0.1 | +0.021 | +0.5 | 0.027 |
+| first-half winner | tie | 61 | +0.032 | +2.2 | -0.017 | -1.1 | 0.015 |
+| first-half winner | share of resolved outcomes with a two-sided quote | 377 of 474 | | | | | |
+

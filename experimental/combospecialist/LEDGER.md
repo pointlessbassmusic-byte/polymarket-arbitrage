@@ -406,6 +406,20 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
   volume or fill data is used. A wide market with no takers earns nothing. A pass says "worth measuring the flow",
   not "worth posting orders".
 
+## CS-018 · NBA second scorers, "at least N points" Yes as a single leg (fresh games only)
+
+- registered: 2026-12-22, after the CS-015 tables of both samples were read. Declared: this cell was chosen because
+  it was the best-looking of the four reported there. Result less ask less fee was +0.012 and +0.021 (favourite's and
+  underdog's second scorer, fit) and +0.050 and +0.037 (hold-out); no t above 1.6. Neither sample is evidence here.
+- claim: buying Yes on the second scorer's line (CS-007 definition, both teams pooled) at its pre-game ask returns
+  more than the single taker fee.
+- statistic: mean of (result - ask - fee), fee = 0.0695 x ask x (1 - ask), standard error clustered by date.
+- sample: only NBA games starting 2026-12-22 23:00Z through 2027-01-20, read once on or after 2027-01-21.
+- pass bar: mean >= +0.02 with clustered t >= 2, at least 200 legs. One read; no extension if it falls short.
+- limits: legs not resolved at 0 or 1 (mostly players who did not play) are dropped and counted; a buyer could not
+  have known to drop them, so their settlement value must be read before any use.
+- family: 1 cell. Running count of registered cells: 51.
+
 ---
 
 ## Verdicts (append only)
@@ -450,6 +464,12 @@ Trial counter after this row: 48 registered cells (34 judged, 14 not run) plus 3
 | 2026-12-22 | CS-016 | NOT SUPPORTED (the opposite sign) | Coins finish 5-minute windows together slightly MORE often than 15-minute windows, not less: the same-way share is higher by 0.4 to 1.6 points in all six pairs on the fit dates (9,842 five-minute windows) and by 0.6 to 1.5 points in all six on the hold-out (7,154). Zero of six pairs are lower by 2 points. Latent correlations for pricing a 5-minute pair, fit / hold-out: BTC-ETH 0.90 / 0.89, BTC-SOL 0.84 / 0.80, BTC-XRP 0.78 / 0.78, ETH-SOL 0.87 / 0.83, ETH-XRP 0.81 / 0.79, SOL-XRP 0.83 / 0.81. All four the same way: 67.0% and 64.8%. A 5-minute pair is worth the 15-minute pair's value plus about half a cent. Not checked: whether ties (settled as Up on equal prices) add to the 5-minute figure. | (this commit) |
 
 Trial counter after this row: 49 registered cells (35 judged, 14 not run) plus 60 exploratory and scenario rows; 109 trials in all.
+| 2026-12-22 | CS-010 | cells 1 to 4 PASS on the re-used hold-out, confirmation pending; cell 5 not supported | A game result and a half result of the same team go together. D fit / hold-out: favourite wins + wins 2nd half +0.091 / +0.115; underdog the same +0.095 / +0.114; favourite wins + wins 1st half +0.123 / +0.100; underdog the same +0.115 / +0.080 (254 and 252 fit games, 158 hold-out; every Holm p < 0.0001). First-half winner with the opposite second-half winner: -0.005 / +0.028, no link shown. This is a fair-value fact, not a trade: "both minus ask product" is a gain only if a maker sold at the leg product, and the one quote of this shape was far above it. | (this commit) |
+| 2026-12-22 | CS-007 | cells 1, 2, 5 PASS by letter on the re-used hold-out, confirmation pending; cells 3, 4, 6 not supported | D fit / hold-out: favourite's star + favourite wins +0.045 / +0.021; + game Over +0.069 / +0.050; + favourite's team total Over +0.078 / +0.042. All three shrank by a quarter to a half, and on the hold-out alone none has Holm p < 0.05 (0.63, 0.19, 0.19). Star with second scorer +0.004 / -0.033; two stars +0.009 / +0.013; underdog's star + underdog wins +0.018 / +0.015. | (this commit) |
+| 2026-12-22 | CS-015 | NOT SUPPORTED | Favourite's top scorer Yes at the ask: hold-out 157 games, won 52.9% against a mean ask of 0.517, -0.005 after fee (t -0.1); bar +0.02 with t 2. The fit figure was +0.030 (t 1.0). The 56.4% that prompted the test did not repeat. | (this commit) |
+| 2026-12-22 | CS-017 | NOT SUPPORTED | Seller's margin at the ask in second-half winner markets: fit +0.052 (521 quotes, t 7.6), hold-out +0.014 (362 quotes, t 4.2) against a bar of +0.02. The markets tightened: mean width 0.116 on the fit dates, 0.046 on the hold-out; the median sum of three asks went from 1.13 to 1.06. The margin is about half the width by construction when prices are centred, so it shrank with the width. Fills were never measured. | (this commit) |
+
+Trial counter after these rows: 51 registered cells (48 judged, 3 not run: CS-001 blocked, CS-012 with the user, CS-018 waiting for fresh games) plus 60 exploratory and scenario rows; 111 trials in all.
 
 ## Amendments (append only)
 
