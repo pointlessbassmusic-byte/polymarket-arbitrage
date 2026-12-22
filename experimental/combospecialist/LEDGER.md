@@ -464,3 +464,8 @@ says the simple hope (makers price crypto combos near the leg product) is wrong 
   rule's price made 3 to 7 cents (t 0.9 and 1.9), which is the same leg bias CS-008 found and not a separate
   result; (3) hedging with a leg cut the swing from 0.48 to 0.29 on first-half Over + game Over but cost about
   8 cents, because the hedge leg pays its own spread and fee and, in this sample, lost. 24 rows, counted as trials.
+- 2026-12-22, CS-014 before its hold-out is read: the 5-minute series' first complete 15-minute window is
+  2026-10-22 16:30Z, so the fit sample runs from there through 2026-11-25 (13,112 coin-windows). Contract terms
+  read for a 5-minute and a 15-minute BTC market of the same start: same source (CF Benchmarks BRTI), same rule
+  for the boundary price (average of 60 prices in the last minute before the time), Up on greater-or-equal. The
+  first 5-minute window and the 15-minute window therefore share their start price. Fit table committed at 64cccbd.
