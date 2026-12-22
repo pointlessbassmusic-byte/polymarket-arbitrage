@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `6fef22aeb9bb2b52`). 922 theories. supported 71, not_supported 357, inconclusive 59, untested 108, blocked 304, parked 23.
+Rendered from `registry.json` (hash `38efdc6a4dbe372e`). 922 theories. supported 71, not_supported 357, inconclusive 60, untested 107, blocked 304, parked 23.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -6685,7 +6685,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-db1b5767: not_supported — 2016 on, 1083 weak-close dates: night +9.6 bp and next day +8.5 bp after a weak close, against +3.5 and -1.7 after other closes; night minus day differs by -1.0 bp (t -0.20); 2016-2020 -6.2, 2021-2026 +3.2. The rebound is not concentrated in the night
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (59)
+## Inconclusive (60)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -7603,7 +7603,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (108)
+### T-971 · pmus-daily-stale-touch-pickoff-replay
+
+**Claim.** On settled Polymarket US daily gold, silver, WTI and natural gas up/down windows, a 100-contract two-sided touch quote refreshed once a minute needs a median pool share of at least 5% to pay for its estimated fill losses, on at least three of the four assets.
+
+- kind: market-structure · origin: web sweep 2026-12-22 (pmuspools): Pick-off loss of a naive touch quote on settled daily windows, https://docs.polymarket.us/api-reference/price-history/get-price-history.md, https://docs.polymarket.us/faqs/metals-faqs.md, https://docs.polymarket.us/faqs/oil-gas-faqs.md, https://gateway.polymarket.us/v1/incentives
+- statistic: Median over windows of s* = estimated fill loss / window pool, by asset; secondary: loss one tick back divided by loss at the touch
+- null: Median s* < 5% on two or more assets
+- procedure: For each settled window since each pool's start, place 100 at best bid and best ask at minute t. If the ask at t+1 is at or below the bid of t, book a buy fill at the old bid and mark at the t+6 mid; mirror for sells. Inventory limit 500 net contracts. Score twice: total fills capped at 100% and at 10% of the window's public sharesTraded, taking fills in time order. Second mark: held to settlement. Window pool = daily pool x 81,900/86,400. Repeat with both quotes one tick back. Maker fee 0. Also report loss per filled contract beside pool dollars per contract.
+- data: GET /v1/price-history (one-minute best ask and one minus best bid), /v1/markets/{slug}/book stats for volume, /v1/markets/{slug}/settlement, all keyless · min n: 90
+- pass: Supported if the median s* is >= 5% under the 10% volume cap on at least 3 of 4 assets, with the lower 95% session-date bootstrap bound >= 2%, over at least 90 windows. Refuted if the median is below 2% on 3 of 4 with an upper bound below 5%. Anything else is inconclusive.
+- controls: Bootstrap by session date, since the four assets share dates; minutes with spread over 10c or a gap over 2 minutes dropped; stamps checked against live books first; the result is an estimate, not a bound, and is stated that way
+- harness: b19_pmus_pickoff_replay
+- result X-9bfeef7c: inconclusive — 92 settled windows, fills capped at 10% of each window's volume, marked six minutes on: gold needs 4.8% of its pool (95% 1.9 to 6.4), 2863 contracts filled a window, loss 1.69c a filled contract; silver needs 2.1% of its pool (95% 1.2 to 2.9), 1492 contracts filled a window, loss 1.34c a filled contract; wti needs 3.4% of its pool (95% 0.6 to 4.7), 956 contracts filled a window, loss 1.48c a filled contract; natgas needs 0.8% of its pool (95% 0.4 to 1.4), 365 contracts filled a window, loss 0.88c a filled contract. Neither bar is met. An estimate from minute points, not a bound
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (107)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8852,19 +8867,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: a cell passes with win rate minus implied >= 0.03, Holm-adjusted one-sided p < 0.05, a positive difference in each half of the sample by date, and a positive return at the closing odds. Supported if any cell passes. A pass is about a sportsbook close; a prediction-market version needs its own forward record
 - controls: registered 2026-12-21 before any file was fetched; rules fixed, nothing fitted; closing prices only, so no stale-print or look-ahead; walkovers and retirements excluded by the Comment field; prior evidence leans against the claim (liquid sports prices are calibrated and longshots lose more, EDGE_VERDICT), which is why the bar is three points
 - note: pre-registered 2026-12-21: the user asked on 2026-12-21 whether a price far from a simple history-based rate, such as a 30% price on a player who is 1-1 against the opponent, is an exploitable risk-reward gap, in tennis or elsewhere
-
-### T-971 · pmus-daily-stale-touch-pickoff-replay
-
-**Claim.** On settled Polymarket US daily gold, silver, WTI and natural gas up/down windows, a 100-contract two-sided touch quote refreshed once a minute needs a median pool share of at least 5% to pay for its estimated fill losses, on at least three of the four assets.
-
-- kind: market-structure · origin: web sweep 2026-12-22 (pmuspools): Pick-off loss of a naive touch quote on settled daily windows, https://docs.polymarket.us/api-reference/price-history/get-price-history.md, https://docs.polymarket.us/faqs/metals-faqs.md, https://docs.polymarket.us/faqs/oil-gas-faqs.md, https://gateway.polymarket.us/v1/incentives
-- statistic: Median over windows of s* = estimated fill loss / window pool, by asset; secondary: loss one tick back divided by loss at the touch
-- null: Median s* < 5% on two or more assets
-- procedure: For each settled window since each pool's start, place 100 at best bid and best ask at minute t. If the ask at t+1 is at or below the bid of t, book a buy fill at the old bid and mark at the t+6 mid; mirror for sells. Inventory limit 500 net contracts. Score twice: total fills capped at 100% and at 10% of the window's public sharesTraded, taking fills in time order. Second mark: held to settlement. Window pool = daily pool x 81,900/86,400. Repeat with both quotes one tick back. Maker fee 0. Also report loss per filled contract beside pool dollars per contract.
-- data: GET /v1/price-history (one-minute best ask and one minus best bid), /v1/markets/{slug}/book stats for volume, /v1/markets/{slug}/settlement, all keyless · min n: 90
-- pass: Supported if the median s* is >= 5% under the 10% volume cap on at least 3 of 4 assets, with the lower 95% session-date bootstrap bound >= 2%, over at least 90 windows. Refuted if the median is below 2% on 3 of 4 with an upper bound below 5%. Anything else is inconclusive.
-- controls: Bootstrap by session date, since the four assets share dates; minutes with spread over 10c or a gap over 2 minutes dropped; stamps checked against live books first; the result is an estimate, not a bound, and is stated that way
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-975 · pmus-daily-quote-lag-to-reference
 

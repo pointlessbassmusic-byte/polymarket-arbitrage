@@ -41641,11 +41641,15 @@
     "pass": "Supported if the median s* is >= 5% under the 10% volume cap on at least 3 of 4 assets, with the lower 95% session-date bootstrap bound >= 2%, over at least 90 windows. Refuted if the median is below 2% on 3 of 4 with an upper bound below 5%. Anything else is inconclusive.",
     "controls": "Bootstrap by session date, since the four assets share dates; minutes with spread over 10c or a gap over 2 minutes dropped; stamps checked against live books first; the result is an estimate, not a bound, and is stated that way"
    },
-   "experiments": [],
+   "experiments": [
+    "b19_pmus_pickoff_replay"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-9bfeef7c"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "pmuspools",
