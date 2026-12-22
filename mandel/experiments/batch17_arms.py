@@ -707,7 +707,7 @@ HORIZONS_966 = (1, 3, 5, 15, 30, 45, 60, 180, 360, 720, 1440)                # m
 LEVELS_966 = tuple(h for h in HORIZONS_966 if h >= 15)
 
 
-def _minute_closes(archive, coin: str, months: tuple, base: int, n: int):
+def _minute_grid(archive, coin: str, months: tuple, base: int, n: int):
     """Forward-filled minute closes on a fixed grid: index i is the minute that opens at base + 60 i."""
     px = np.full(n, np.nan)
     op = np.full(n, np.nan)
@@ -748,7 +748,7 @@ def overlay_features(px: dict, base: int, t: int, coin: str):
 def overlay_rows(archive, months: tuple, lo: int, hi: int) -> list:
     """pattern_rows plus overlay features; one extra day of minutes before `lo` is read when archived."""
     base, n = lo - 2 * 86400, (hi - lo) // 60 + 2 * 1440
-    px = {c: _minute_closes(archive, c, months, base, n)[0] for c in COINS_964}
+    px = {c: _minute_grid(archive, c, months, base, n)[0] for c in COINS_964}
     rows = pattern_rows({c: _signs(archive, c, months, lo, hi) for c in COINS_964})
     out = []
     for r in rows:
@@ -978,7 +978,7 @@ def b17_updown15_comebacks(archive):
     n = (END_969 - BASE_969) // 60
     px, op = {}, {}
     for c in COINS_964:
-        px[c], op[c] = _minute_closes(archive, c, ALL_MONTHS_969, BASE_969, n)
+        px[c], op[c] = _minute_grid(archive, c, ALL_MONTHS_969, BASE_969, n)
     fam = comeback_family(comeback_states(px, op, BASE_969, *FIT_969), comeback_states(px, op, BASE_969, *SCORE_969))
     ns = fam["score_states"]
     if ns < 3000:

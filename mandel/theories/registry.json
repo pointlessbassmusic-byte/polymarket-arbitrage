@@ -42262,11 +42262,15 @@
     "pass": "Verdict A, selling not necessary: non-down excess > 0 with t >= 2.0 and positive in both halves. Verdict B, down-day pressure kept: down minus non-down > 0 with t >= 2.0 both raw and volatility-scaled. Neither: inconclusive, which is the likeliest outcome",
     "controls": "Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). State power first: 341 entries on 264 dates, standard error about 9 bp on the non-down mean and 10 bp on the difference, so only effects near 20 bp can be seen. B does not single out leveraged funds from other down-day sellers. No cut-point is tuned."
    },
-   "experiments": [],
+   "experiments": [
+    "b18_weak_close_nondown"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-2159b783"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "weakcloseflow",
@@ -42406,11 +42410,15 @@
     "pass": "Difference > 0 with t >= 2.0 and positive in 2016-2020 and 2021-2026",
     "controls": "Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Diagnostic: one trial, licenses no trade. Power: 1,083 signal dates, night-minus-day sd 141 bp, standard error about 4.3 bp before the comparison group. Overlaps DT-4a/4c dates, so it is a re-read, not a replication."
    },
-   "experiments": [],
+   "experiments": [
+    "b18_weak_close_clock"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-db1b5767"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "weakcloseflow",
