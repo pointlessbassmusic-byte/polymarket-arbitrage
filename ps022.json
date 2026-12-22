@@ -1,0 +1,10 @@
+{
+ "test": "PS-022",
+ "status": "running",
+ "kalshi_calls_total": 0,
+ "public_calls_total": 0,
+ "polls": 0,
+ "valid_polls": 0,
+ "windows": 0,
+ "dropped": {}
+}
