@@ -766,5 +766,29 @@
   "cost": "2 bp round trip",
   "survivorship": "funds that exist today",
   "family": "1 trial; cumulative daytrader N=1,215"
+ },
+ {
+  "id": "DT-36",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-35.md",
+  "status": "not_supported",
+  "claim": "SPY/QQQ/IWM weak-close trades entered with SPY below its 200-day average earn less than the others.",
+  "statistic": "Welch t on the difference in mean net trade return, 2002-2026",
+  "pass_bar": "t<=-2, same sign in 2002-2013 and 2014-2026",
+  "cost": "2 bp round trip",
+  "survivorship": "funds that exist today",
+  "family": "1 trial; cumulative daytrader N=1,216"
+ },
+ {
+  "id": "DT-37",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-36.md",
+  "status": "supported",
+  "claim": "Sector SPDR weak-close trades entered with SPY below its 200-day average earn more than those entered above it.",
+  "statistic": "Welch t on per-entry-day mean net returns (4 bp), 2002-2026, unrounded",
+  "pass_bar": "diff>0, t>=2, same sign in 2002-2013 and 2014-2026, above-average trades mean>0",
+  "cost": "4 bp round trip",
+  "survivorship": "funds that exist today",
+  "family": "1 trial; cumulative daytrader N=1,217"
  }
 ]

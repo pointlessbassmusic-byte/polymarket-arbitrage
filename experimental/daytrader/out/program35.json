@@ -1,0 +1,67 @@
+{
+ "2002-2013": {
+  "spy_above_200d": {
+   "trades": 1082,
+   "mean_bp": 15.0,
+   "sd_bp": 127.0,
+   "worst_bp": -735.0,
+   "hit": 0.657
+  },
+  "spy_below_200d": {
+   "trades": 651,
+   "mean_bp": 44.1,
+   "sd_bp": 255.0,
+   "worst_bp": -1248.0,
+   "hit": 0.654
+  },
+  "diff_below_minus_above_bp": 29.1,
+  "welch_t": 2.716
+ },
+ "2014-2026": {
+  "spy_above_200d": {
+   "trades": 1473,
+   "mean_bp": 10.5,
+   "sd_bp": 148.0,
+   "worst_bp": -1188.0,
+   "hit": 0.637
+  },
+  "spy_below_200d": {
+   "trades": 321,
+   "mean_bp": 60.3,
+   "sd_bp": 271.0,
+   "worst_bp": -871.0,
+   "hit": 0.648
+  },
+  "diff_below_minus_above_bp": 49.8,
+  "welch_t": 3.184
+ },
+ "all": {
+  "spy_above_200d": {
+   "trades": 2555,
+   "mean_bp": 12.4,
+   "sd_bp": 139.0,
+   "worst_bp": -1188.0,
+   "hit": 0.645
+  },
+  "spy_below_200d": {
+   "trades": 972,
+   "mean_bp": 49.5,
+   "sd_bp": 261.0,
+   "worst_bp": -1248.0,
+   "hit": 0.652
+  },
+  "diff_below_minus_above_bp": 37.1,
+  "welch_t": 4.209
+ },
+ "account_all_entries": {
+  "return_per_year_pct": 11.41,
+  "max_drawdown_pct": -24.2,
+  "trades_per_year": 142
+ },
+ "account_skip_below_200d": {
+  "return_per_year_pct": 4.43,
+  "max_drawdown_pct": -15.2,
+  "trades_per_year": 103
+ },
+ "verdict": "not supported"
+}

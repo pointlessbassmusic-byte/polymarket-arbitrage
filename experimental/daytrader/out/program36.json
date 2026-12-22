@@ -1,0 +1,51 @@
+{
+ "2002-2013": {
+  "spy_above_200d": {
+   "entry_days": 1128,
+   "mean_bp": 10.8,
+   "nw_t": 2.9,
+   "sd_bp": 113.0
+  },
+  "spy_below_200d": {
+   "entry_days": 470,
+   "mean_bp": 27.9,
+   "nw_t": 1.95,
+   "sd_bp": 259.0
+  },
+  "diff_bp": 17.1,
+  "welch_t_day_means": 1.3763919123146304
+ },
+ "2014-2026": {
+  "spy_above_200d": {
+   "entry_days": 1643,
+   "mean_bp": 3.6,
+   "nw_t": 0.97,
+   "sd_bp": 126.0
+  },
+  "spy_below_200d": {
+   "entry_days": 244,
+   "mean_bp": 39.5,
+   "nw_t": 1.96,
+   "sd_bp": 270.0
+  },
+  "diff_bp": 35.9,
+  "welch_t_day_means": 2.04373168078133
+ },
+ "all": {
+  "spy_above_200d": {
+   "entry_days": 2771,
+   "mean_bp": 6.5,
+   "nw_t": 2.45,
+   "sd_bp": 121.0
+  },
+  "spy_below_200d": {
+   "entry_days": 714,
+   "mean_bp": 31.9,
+   "nw_t": 2.73,
+   "sd_bp": 263.0
+  },
+  "diff_bp": 25.3,
+  "welch_t_day_means": 2.5087407084115325
+ },
+ "verdict": "supported"
+}
