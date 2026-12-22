@@ -706,5 +706,17 @@
   "cost": "50 bp round trip",
   "survivorship": "coins listed today",
   "family": "9 candidates; cumulative daytrader N=1,209"
+ },
+ {
+  "id": "DT-31",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-30.md",
+  "status": "not_supported",
+  "claim": "On SPY weak-close days, the 50 biggest one-day losers among the 500 most-traded stocks, held to the confirmed rule's exit, beat SPY over the same windows.",
+  "statistic": "OOS (2024 on) mean of basket net (10 bp) minus SPY net (2 bp); NW t",
+  "pass_bar": "excess>0, t>=2; same sign in sample; basket net>0; excess>0 at 20 bp",
+  "cost": "10 bp round trip",
+  "survivorship": "point in time, delisted names where Alpaca serves them",
+  "family": "1 trial; cumulative daytrader N=1,210"
  }
 ]
