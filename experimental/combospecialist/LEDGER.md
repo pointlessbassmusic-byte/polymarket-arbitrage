@@ -257,6 +257,22 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
   gateway.polymarket.us. Games where a half-winner market is not listed or has no pre-game price are dropped and
   counted.
 
+## CS-011 · Inside the window, does one coin's price lag another's?
+
+- registered: 2026-12-22, before the relation between one coin's mid and another coin's result was computed.
+  Declared: these mids (minutes 0, 5, 10) and results were used in CS-005 for the joint result only.
+- why: a combo was one way to express a view on two coins. A cheaper one is a single leg: if coin A has already
+  moved and coin B's price has not caught up, buy B. This is the single-leg version of the cross-coin correlation.
+- rule: at minute 5 or 10 of a window, for an ordered pair (A, B) with mid_A - mid_B >= 0.15, call B Up; with
+  mid_A - mid_B <= -0.15, call B Down. Edge of an observation = result of the called side minus its mid.
+- statistic: mean edge pooled over the twelve ordered pairs and both minutes, standard error clustered by day.
+- pass bar: fit dates mean >= 0.04 with clustered t >= 3; hold-out mean >= 0.03. The 4 cents is the cost of taking
+  a single leg: about 1 cent of half-spread plus up to 1.7 cents of API fee, with a margin.
+- reported: the same with thresholds 0.10 and 0.25; by minute; with BTC as A only.
+- family: 1 cell. Running count of registered cells: 44.
+- limits: mids, not asks, so a pass is a candidate and not a result at executable prices; minute marks, so a lag
+  shorter than a minute is invisible; one window in eight.
+
 ---
 
 ## Verdicts (append only)
