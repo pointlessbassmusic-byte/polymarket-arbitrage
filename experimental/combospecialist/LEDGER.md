@@ -169,6 +169,9 @@ outside the control cell passed. Nothing here is selected from a search: every c
 Trial counter after this row: 28 registered, 27 judged, 1 not run (CS-001). Passes: the CS-003 control and the five
 CS-004 cells, all of them dependence that follows from how the legs are built. No cell is a result at a quoted
 combo price.
+| 2026-12-22 | CS-005 | NOT SUPPORTED (fails one of three parts) | Hold-out 2026-11-26 to 2026-12-20, 5,241 pair-observations at minutes 0, 5 and 10. Calibration passes: predicted against realised both-Up by thirds 0.122 / 0.104, 0.373 / 0.384, 0.709 / 0.685, largest gap 2.3 points (bar 3). Beats the product of the mids: Brier 0.1687 against 0.1783, clustered t 2.3 (bar 2). Does not beat the smaller of the two mids by the bar: 0.1687 against 0.1715, t 1.7. Mean prices against a realised 0.391: rule 0.401, product 0.307, smaller leg 0.439. So the product is about 8 cents too low, the smaller leg about 5 cents too high, and the rule about 1 cent too high; the rule is usable as a fair value with a 3-point margin but is not shown to be better than "smaller leg minus 5 cents". On the fit dates (in sample for the correlation) the top third was 6.6 points too high, so the 3-point margin is not safe in every stretch. | (this commit) |
+
+Trial counter after this row: 29 registered, 28 judged, 1 not run (CS-001).
 
 ## Amendments (append only)
 
