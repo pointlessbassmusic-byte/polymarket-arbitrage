@@ -316,6 +316,9 @@
      "verdict": "VOID AS REGISTERED (measurement fault; not scored)",
      "summary": "Two measurement faults in Polymarket US keyless data, reported by Mandel and reproduced here on 2026-12-22: (1) the one-second index candle is already the trailing 60 s settlement average, not spot: the candle stamped T-1 equalled the venue's settlement value in 185 of 185 PS-007 windows and the candle stamped open-1 equalled the strike in 185 of 185, while the mean of 60 candles matched 7; (2) the keyless book is a copy refreshed every 30 s: in the PS-016 one-second ticks every interval between book changes was exactly 30 s (54 of 54), and 25 live one-second reads returned two transactTime values with the age climbing from 1 s to 31 s. PS-011 read the one-second index as spot and the minute-end book as current; the first is about 30 s behind spot and the second up to 30 s old, so a 'lag' between them is built in. Not scored. A corrected version needs Coinbase spot and transactTime-dated books and its own registration."
     }
+   ],
+   "amendments": [
+    "2026-12-22, index buckets measured: for crypto the ONE-SECOND candle is the trailing 60 s settlement average, but the 5-second and 1-minute buckets close on raw spot (5-second closes against live Coinbase trades: sd 0.8, 1.8 and 1.6 bp for BTC, ETH and SOL at zero lag, against 2.9, 5.4 and 5.2 bp for the one-second candle; the mean of twelve 5-second closes reproduces the one-second candle to 0.2 to 0.35 bp). PS-011 stays void (it read the one-second candle and an undated book), but a replacement no longer needs an exchange feed for spot: the 5-second bucket serves."
    ]
   },
   {
@@ -354,6 +357,11 @@
      "at": "2026-12-22",
      "verdict": "NOTE: fair-value cells UNTESTED, other cells stand",
      "summary": "Two measurement faults in Polymarket US keyless data, reported by Mandel and reproduced here on 2026-12-22: (1) the one-second index candle is already the trailing 60 s settlement average, not spot: the candle stamped T-1 equalled the venue's settlement value in 185 of 185 PS-007 windows and the candle stamped open-1 equalled the strike in 185 of 185, while the mean of 60 candles matched 7; (2) the keyless book is a copy refreshed every 30 s: in the PS-016 one-second ticks every interval between book changes was exactly 30 s (54 of 54), and 25 live one-second reads returned two transactTime values with the age climbing from 1 s to 31 s. The PS-012 cells that compared the stored quote with a fair value built from the index (read as spot) used a reference about 30 s stale and equal to the strike at the open; those cells are marked untested, not failed. The cells built on venue prices and outcomes alone stand."
+    },
+    {
+     "at": "2026-12-22",
+     "verdict": "CORRECTION: the fair-value cells stand as NOT SUPPORTED",
+     "summary": "2026-12-22, index buckets measured: for crypto the ONE-SECOND candle is the trailing 60 s settlement average, but the 5-second and 1-minute buckets close on raw spot (5-second closes against live Coinbase trades: sd 0.8, 1.8 and 1.6 bp for BTC, ETH and SOL at zero lag, against 2.9, 5.4 and 5.2 bp for the one-second candle; the mean of twelve 5-second closes reproduces the one-second candle to 0.2 to 0.35 bp). PS-012 read the 5-second buckets, so its fair-value cells did use spot. This morning's note marking them untested was wrong: it assumed that every bucket was the trailing average. The original verdict applies to all 29 cells."
     }
    ]
   },
@@ -777,7 +785,10 @@
     "pass": "hold-out n >= 200, mean > 0, t >= 2.5. A pass is a price without size: it needs book depth and a forward read next, and goes to Mandel.",
     "controls": "outcomes come from the index, so 160 seeded events are fetched to check strike, settlement and outcome; if fewer than 98% agree the test is not scored until the outcome source is replaced. Stored points carry an unknown second inside the minute. Per-asset rows are not computed unless a cell passes.",
     "data": "gateway.polymarket.us price history, index history, events (keyless, at most 5 calls a second)"
-   }
+   },
+   "amendments": [
+    "2026-12-22, index buckets measured: for crypto the ONE-SECOND candle is the trailing 60 s settlement average, but the 5-second and 1-minute buckets close on raw spot (5-second closes against live Coinbase trades: sd 0.8, 1.8 and 1.6 bp for BTC, ETH and SOL at zero lag, against 2.9, 5.4 and 5.2 bp for the one-second candle; the mean of twelve 5-second closes reproduces the one-second candle to 0.2 to 0.35 bp). Found by this test's own outcome check before any return was computed: with one-minute bucket closes as the boundary, outcomes agreed in 105 of 106 events but strike and settlement in only 30. Boundary source replaced: the one-second candle stamped one second before the hour for crypto, and the one stamped on the hour for commodities (which settle on the price at the hour, not an average). The check is rerun and must reach 98% on strike and settlement and on outcomes before scoring. Cells, split, bars and price data are unchanged. The fee field reads 0.11 (the app rate) on both groups; the registered 0.0695 API fee is kept."
+   ]
   }
  ]
 }

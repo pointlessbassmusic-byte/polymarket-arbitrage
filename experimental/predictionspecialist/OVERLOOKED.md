@@ -136,4 +136,7 @@ needs a registration before its data is read. Ordered by what I would run first.
 22. **The keyless one-second index candle is the trailing 60-second settlement average, not spot.** The candle stamped
     one second before a close is the settlement value, and the one before an open is the strike (185 of 185 windows).
     Useful: the settlement value and the next strike are readable about 1 to 3 s after the boundary, before the venue
-    publishes the result. Harmful: read as spot it is about 30 s behind. Take spot from an exchange.
+    publishes the result. Harmful: read as spot it is about 30 s behind. Take spot from the 5-second bucket.
+    CORRECTED 2026-12-22: this holds for the one-second bucket only. The 5-second and 1-minute buckets close on raw
+    spot (within 1 to 2 bp of Coinbase), so spot IS available here without a key. Commodities settle on the price at the
+    exact time, not an average. The `assets` parameter can be repeated: one call returns all eight assets.

@@ -32,10 +32,10 @@ def stat(v):
 
 def load():
     B = {}
-    for r in map(json.loads, (D / "index.jsonl").open()):
-        for t, v in r["v"].items():
+    for r in map(json.loads, (D / "bounds.jsonl").open()):
+        for a, v in r["v"].items():
             if v is not None:
-                B[(r["a"], int(t))] = float(v)
+                B[(a, r["w"])] = float(v)
     W = {}
     for r in map(json.loads, (D / "windows.jsonl").open()):
         k = (r["a"], r["w"])
