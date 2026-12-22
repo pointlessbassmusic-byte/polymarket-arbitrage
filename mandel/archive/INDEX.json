@@ -9089,10 +9089,10 @@
    "name": "hourly-XLK",
    "kind": "data",
    "path": "mandel/archive/data/hourly-XLK.jsonl.gz",
-   "created_at": "2026-10-15T23:01:32.658331+00:00",
+   "created_at": "2026-12-22T21:39:44.977906+00:00",
    "rows": 5072,
-   "bytes": 164191,
-   "sha256": "ff7e61434cb479acff7bb125a854075f007fa726cfdb13c2298112fb0d30b09b",
+   "bytes": 164299,
+   "sha256": "b9dd45411e7a15e4767ae8c674c7252d1fa2661292e8b1005f51de334281a650",
    "tags": [
     "hourly",
     "prices"
@@ -9123,10 +9123,10 @@
    "name": "hourly-XLU",
    "kind": "data",
    "path": "mandel/archive/data/hourly-XLU.jsonl.gz",
-   "created_at": "2026-10-15T23:01:36.537537+00:00",
+   "created_at": "2026-12-22T21:39:47.023877+00:00",
    "rows": 5072,
-   "bytes": 160893,
-   "sha256": "efdb6fc565a9c01eaec077a12ebf36cbc46b33e8562e2ba4028c1d98ad68640c",
+   "bytes": 160452,
+   "sha256": "18d9389165b8b8ab87cb0f52c50f5e4eabf1c64da6fd36d097cd705f9f064be5",
    "tags": [
     "hourly",
     "prices"
@@ -74759,6 +74759,74 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "per account descriptive row"
+  },
+  "hourly-EFA": {
+   "name": "hourly-EFA",
+   "kind": "data",
+   "path": "mandel/archive/data/hourly-EFA.jsonl.gz",
+   "created_at": "2026-12-22T21:39:36.802590+00:00",
+   "rows": 5072,
+   "bytes": 158288,
+   "sha256": "c653a2b27fd55daa4c9af4ddefd298d4740f6aec5a5e2aa05ea629a851acc519",
+   "tags": [
+    "hourly",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/EFA?range=730d&interval=1h, merged with earlier captures (bar time = bar start); via mandel.data.market_history.fetch_hourly_histories; a bar still in progress at the fetch is left out; for EQUITY/ETF listings Yahoo's zero-volume close print (a bar at the regular-session end, 16:00 ET, served for the current session only) is dropped, so every session ends on its last regular hourly bar (15:30 ET); Yahoo serves 1h bars for about 730 sessions only (730 calendar days for crypto); meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 998919000, \"instrumentType\": \"ETF\", \"longName\": \"iShares MSCI EAFE ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t (bar start, unix), open, high, low, close, volume}"
+  },
+  "hourly-SLV": {
+   "name": "hourly-SLV",
+   "kind": "data",
+   "path": "mandel/archive/data/hourly-SLV.jsonl.gz",
+   "created_at": "2026-12-22T21:39:38.591328+00:00",
+   "rows": 5072,
+   "bytes": 170585,
+   "sha256": "7c72057ef04a7c9ab211c4fb888a3641ae15dec188edb76fd4cb02fb2efaf50e",
+   "tags": [
+    "hourly",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SLV?range=730d&interval=1h, merged with earlier captures (bar time = bar start); via mandel.data.market_history.fetch_hourly_histories; a bar still in progress at the fetch is left out; for EQUITY/ETF listings Yahoo's zero-volume close print (a bar at the regular-session end, 16:00 ET, served for the current session only) is dropped, so every session ends on its last regular hourly bar (15:30 ET); Yahoo serves 1h bars for about 730 sessions only (730 calendar days for crypto); meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1146231000, \"instrumentType\": \"ETF\", \"longName\": \"iShares Silver Trust\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t (bar start, unix), open, high, low, close, volume}"
+  },
+  "hourly-SPHB": {
+   "name": "hourly-SPHB",
+   "kind": "data",
+   "path": "mandel/archive/data/hourly-SPHB.jsonl.gz",
+   "created_at": "2026-12-22T21:39:40.548087+00:00",
+   "rows": 5076,
+   "bytes": 152434,
+   "sha256": "6842ba271d995f353292049b5ad81ed626c7e31d5c42008bf1aee74277396f7a",
+   "tags": [
+    "hourly",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SPHB?range=730d&interval=1h, merged with earlier captures (bar time = bar start); via mandel.data.market_history.fetch_hourly_histories; a bar still in progress at the fetch is left out; for EQUITY/ETF listings Yahoo's zero-volume close print (a bar at the regular-session end, 16:00 ET, served for the current session only) is dropped, so every session ends on its last regular hourly bar (15:30 ET); Yahoo serves 1h bars for about 730 sessions only (730 calendar days for crypto); meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1304602200, \"instrumentType\": \"ETF\", \"longName\": \"Invesco S&P 500 High Beta ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t (bar start, unix), open, high, low, close, volume}"
+  },
+  "hourly-SPLV": {
+   "name": "hourly-SPLV",
+   "kind": "data",
+   "path": "mandel/archive/data/hourly-SPLV.jsonl.gz",
+   "created_at": "2026-12-22T21:39:42.491488+00:00",
+   "rows": 5073,
+   "bytes": 152942,
+   "sha256": "f6f255c4db924f73535e012864eee52256f13328ac1b9a82c4d748fcea845a62",
+   "tags": [
+    "hourly",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SPLV?range=730d&interval=1h, merged with earlier captures (bar time = bar start); via mandel.data.market_history.fetch_hourly_histories; a bar still in progress at the fetch is left out; for EQUITY/ETF listings Yahoo's zero-volume close print (a bar at the regular-session end, 16:00 ET, served for the current session only) is dropped, so every session ends on its last regular hourly bar (15:30 ET); Yahoo serves 1h bars for about 730 sessions only (730 calendar days for crypto); meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1304602200, \"instrumentType\": \"ETF\", \"longName\": \"Invesco S&P 500 Low Volatility ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t (bar start, unix), open, high, low, close, volume}"
   }
  }
 }

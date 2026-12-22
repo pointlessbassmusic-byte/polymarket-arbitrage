@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `f2dd14a7263e7b6c`). 924 theories. supported 73, not_supported 358, inconclusive 65, untested 101, blocked 302, parked 25.
+Rendered from `registry.json` (hash `d8c566d2051282f5`). 925 theories. supported 73, not_supported 359, inconclusive 65, untested 101, blocked 302, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1161,7 +1161,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2159b783: supported — close-read rule 2006-07 on: non-down entries 340 on 263 dates earn +3.6 bp over matched drift (t 0.39, halves +2.6/+4.6); down entries 2486 earn +29.0 bp (t 6.09); down minus non-down +25.4 bp (t 2.46), per unit of volatility t 2.37. Verdict B: down days earn more. Earns a forward shadow at most; every period has been read by the family
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (358)
+## Not Supported (359)
 
 ### T-02 · longshot-bias
 
@@ -6729,6 +6729,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b18_weak_close_clock
 - result X-db1b5767: not_supported — 2016 on, 1083 weak-close dates: night +9.6 bp and next day +8.5 bp after a weak close, against +3.5 and -1.7 after other closes; night minus day differs by -1.0 bp (t -0.20); 2016-2020 -6.2, 2021-2026 +3.2. The rebound is not concentrated in the night
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-991 · fomc-pairs-pre-statement-split-hourly
+
+**Claim.** On scheduled FOMC decision days in the last two to three years, the equal-weight basket EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU earns its excess over other days between the prior close and 13:30 New York time, before the 14:00 statement, and not from 13:30 to the close.
+
+- kind: calendar · origin: T-864 (X-24d2f47d, 2026-12-22): the European technology minus utilities pair earned +35.7 bp on FOMC days with Xetra shut before the statement, and nothing the next day, T-861 asks the same forward only and needs until 2029; hourly bars answer a coarser version now
+- statistic: event minus other mean of the basket's log return in the pre window (prior official close to the open of the 13:30 bar) and in the post window (that open to the official close); Welch t on each; paired pre minus post on event days, each net of its own other-day mean
+- null: pre difference <= 0, or pre no larger than post
+- procedure: Yahoo 60-minute bars (stamped by start) for the eight legs; official closes and dividends from the daily bundles: the overnight leg is corrected by the change in the adjusted-to-raw close ratio. Full sessions only, all eight legs present at 13:30, no early closes. Events are scheduled meetings with the statement at 14:00. Days next to an event (the day before and after) leave the comparison set. Cost line of 2 bp a side per leg reported, not judged. XLY-XLP reported apart if stored.
+- data: hourly-EFA, SPY, SLV, GLD, SPHB, SPLV, XLK, XLU (six to fetch); the eight daily-history bundles; fomc-meetings · min n: 16
+- pass: pre difference > 0 with one-sided p < 0.05 AND the paired pre-minus-post mean > 0 with one-sided p < 0.10. The reverse (post > 0 with p < 0.05 and pre <= 0) is recorded as 'statement response' and is not a pass
+- controls: The daily event-day excess of this basket was seen before, on days that include these events, so a pass splits a known total and is not independent evidence that it exists. About 20 events give a minimum detectable pre difference near 35 bp at 80% power if the daily spread is 60 bp: state the realised figure. One reading, no other cut time tried. A pass changes nothing in T-958; it may add an earlier exit as a separately registered paper column
+- harness: b21_fomc_pairs_pre_statement
+- result X-df667448: not_supported — 24 scheduled FOMC decision days 2024-01-31 to 2026-12-09 against 642 other full sessions (days next to a meeting left out). Prior close to 13:30: +18.7 bp over other days (t 1.19, one-sided p 0.116). 13:30 to the close: +2.2 bp (t 0.20, p 0.421). Pre minus post on event days +16.4 bp (t 0.78, p 0.219). The pre window does not clear both bars. Smallest pre difference this many events could show at 80% power: 39 bp. Cost line, not judged: 8 bp a round trip on a pair. The daily total on these days was seen before, so this is where it sits, not new evidence that it exists. Not done: XLY minus XLP (no hourly bars asked for)
+- note: Registered 2026-12-22 before any of the six missing hourly series was fetched.
 
 ## Inconclusive (65)
 

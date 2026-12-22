@@ -2115,3 +2115,7 @@ mandel/archive/data/daily-events-EXV3.DE.jsonl.gz
 mandel/archive/data/daily-history-EXH9.DE.jsonl.gz
 mandel/archive/data/daily-history-EXV3.DE.jsonl.gz
 mandel/archive/data/pmus-index-boundary-seconds-btc-2026-12-22.jsonl.gz
+mandel/archive/data/hourly-EFA.jsonl.gz
+mandel/archive/data/hourly-SLV.jsonl.gz
+mandel/archive/data/hourly-SPHB.jsonl.gz
+mandel/archive/data/hourly-SPLV.jsonl.gz

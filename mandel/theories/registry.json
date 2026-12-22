@@ -42578,6 +42578,36 @@
    "results": [],
    "parent": "T-967",
    "notes": "A pass is a candidate for a registered amendment and the user's own switch, not a live change by itself. Switching never raises the stake: loss response may only hold or reduce risk."
+  },
+  {
+   "id": "T-991",
+   "slug": "fomc-pairs-pre-statement-split-hourly",
+   "kind": "calendar",
+   "claim": "On scheduled FOMC decision days in the last two to three years, the equal-weight basket EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU earns its excess over other days between the prior close and 13:30 New York time, before the 14:00 statement, and not from 13:30 to the close.",
+   "origin": [
+    "T-864 (X-24d2f47d, 2026-12-22): the European technology minus utilities pair earned +35.7 bp on FOMC days with Xetra shut before the statement, and nothing the next day",
+    "T-861 asks the same forward only and needs until 2029; hourly bars answer a coarser version now"
+   ],
+   "trial": {
+    "statistic": "event minus other mean of the basket's log return in the pre window (prior official close to the open of the 13:30 bar) and in the post window (that open to the official close); Welch t on each; paired pre minus post on event days, each net of its own other-day mean",
+    "null": "pre difference <= 0, or pre no larger than post",
+    "procedure": "Yahoo 60-minute bars (stamped by start) for the eight legs; official closes and dividends from the daily bundles: the overnight leg is corrected by the change in the adjusted-to-raw close ratio. Full sessions only, all eight legs present at 13:30, no early closes. Events are scheduled meetings with the statement at 14:00. Days next to an event (the day before and after) leave the comparison set. Cost line of 2 bp a side per leg reported, not judged. XLY-XLP reported apart if stored.",
+    "data": "hourly-EFA, SPY, SLV, GLD, SPHB, SPLV, XLK, XLU (six to fetch); the eight daily-history bundles; fomc-meetings",
+    "min_n": 16,
+    "pass": "pre difference > 0 with one-sided p < 0.05 AND the paired pre-minus-post mean > 0 with one-sided p < 0.10. The reverse (post > 0 with p < 0.05 and pre <= 0) is recorded as 'statement response' and is not a pass",
+    "controls": "The daily event-day excess of this basket was seen before, on days that include these events, so a pass splits a known total and is not independent evidence that it exists. About 20 events give a minimum detectable pre difference near 35 bp at 80% power if the daily spread is 60 bp: state the realised figure. One reading, no other cut time tried. A pass changes nothing in T-958; it may add an earlier exit as a separately registered paper column"
+   },
+   "experiments": [
+    "b21_fomc_pairs_pre_statement"
+   ],
+   "testable_now": true,
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "X-df667448"
+   ],
+   "parent": "T-861",
+   "notes": "Registered 2026-12-22 before any of the six missing hourly series was fetched."
   }
  ]
 }

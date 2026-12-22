@@ -202,6 +202,8 @@ THEORY_NEEDS: dict[str, dict] = {
     # about 730 days and the window rolls a day a day: the trials start in late July 2024 and on 2026-12-22 the feed
     # already began at 2024-08-01, so every week without a merge loses nights that cannot be fetched again.
     "T-893": {"hourly": ["GC=F", "SI=F"]},
+    # The FOMC pairs basket (T-858, T-958) split at 13:30 New York time.
+    "T-991": {"hourly": ["EFA", "SLV", "SPHB", "SPLV", "XLK", "XLU"]},
 }
 
 
@@ -231,6 +233,8 @@ HOURLY_VERIFIED: dict[str, tuple[str, str, str]] = {
     "SOL-USD": ("Solana USD", "CCC", "USD"), "DOGE-USD": ("Dogecoin USD", "CCC", "USD"),
     "AAPL": ("Apple Inc.", "NMS", "USD"), "AMZN": ("Amazon.com, Inc.", "NMS", "USD"), "GOOG": ("Alphabet Inc.", "NMS", "USD"),
     "GOOGL": ("Alphabet Inc.", "NMS", "USD"), "USO": ("United States Oil Fund, LP", "PCX", "USD"),
+    "EFA": ("iShares MSCI EAFE ETF", "PCX", "USD"), "SLV": ("iShares Silver Trust", "PCX", "USD"),
+    "SPHB": ("Invesco S&P 500 High Beta ETF", "PCX", "USD"), "SPLV": ("Invesco S&P 500 Low Volatility ETF", "PCX", "USD"),
     "EEM": ("iShares MSCI Emerging Markets ETF", "PCX", "USD"),
     **{s: (f"State Street {n} Select Sector SPDR ETF", "PCX", "USD") for s, n in
        (("XLB", "Materials"), ("XLE", "Energy"), ("XLF", "Financial"), ("XLI", "Industrial"), ("XLK", "Technology"),
