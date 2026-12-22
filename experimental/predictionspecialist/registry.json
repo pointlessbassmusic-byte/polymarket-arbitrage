@@ -620,6 +620,26 @@
     "controls": "the copy is fresh by construction (read within about a second of its refresh) and its age is stored; sizes on both sides; strike equality of the polled windows was 235 of 235 in PS-006 and is not rechecked here (stated). One coin, about a day: a first read.",
     "data": "Kalshi /markets/{ticker}/orderbook through the box's signed read-only reader; gateway.polymarket.us public book through reader.public_get (keyless)"
    }
+  },
+  {
+   "id": "PS-023",
+   "slug": "kalshi-15m-streak-reversal",
+   "brief_item": "new (venue replication of PS-014 / T-967, now that the live test is moving to Kalshi)",
+   "parent": "PS-014 (Polymarket US: reversal side won 52.85% against an ask of 0.524; taker -1.08c; maker upper bound +2.74c), T-965, T-967",
+   "family": "streak reversal on Kalshi (primary: taker; maker rows are bounds, not cells)",
+   "registered_at": "2026-12-22",
+   "prior": 0.06,
+   "status": "registered (job ps023_job.py awaiting a run on the box reader)",
+   "claim": "Usable-edge claim: on Kalshi's 15-minute crypto markets (BTC, ETH, SOL, XRP, DOGE), after three or more consecutive windows settled in the same direction, buying the reversal side at the ask one minute into the next window and holding to settlement earns a positive return after Kalshi's taker fee. Prior 0.06: on Polymarket US the opening quote already leaned against the streak and the taker lost about 1c; Kalshi's book is tighter (0.8c spread in PS-006), so the taker cost is lower, but the same market makers quote both.",
+   "trial": {
+    "statistic": "streak = consecutive settled windows of the same series with the same result ending at the window just closed, from Kalshi's own `result` (every window in the run must be in the listing). Reversal side = YES after a run of NO, NO after a run of YES. Quote = bid/ask close of the one-minute candle ending 60 s after the open, two-sided only, reversal-side ask between 0.05 and 0.95. Taker return = payoff - ask - ceil(7 x 100 x p x (1-p))/100 cents. Mean with standard error clustered by close time (coins pooled), both halves, by streak length (3, 4, 5+), by coin, and a control (streaks of 1 or 2, same rule). Maker rows, all at the reversal-side bid with no fee: every bid filled (upper bound), filled only if the reversal-side ask at minute 2 or 3 closed below the bid (through), at or below (touch), and the bids never touched (what a maker misses).",
+    "null": "primary taker mean <= 0 or clustered t < 3.0",
+    "procedure": "ps023_job.py as committed, on the box's reader: listings of the five series for closes in [2026-10-28, 2026-12-22), one batch candle call per 11 consecutive close times; at most 1,200 calls. The job writes the statistic itself; the summary is read once. Markets Kalshi has moved behind its historical cutoff may be missing from /markets; the summary reports the first and last close listed, and whatever is listed is the sample (no second pull is added after the summary is read).",
+    "min_n": "2,000 primary entries over 800 close times",
+    "pass": "primary taker mean > 0 with clustered t >= 3.0, positive in both halves and in at least 4 of the 5 coins. The maker rows cannot pass anything: 'every bid filled' is an upper bound and the through/touch rows are selected on later quotes; they are reported to size the fill-selection problem for T-967's live stage, where real fills answer it.",
+    "controls": "no outcome filter; streaks from the venue's own results; the quote is a minute candle whose stamp may be up to about 30 s off (PS-006), which blurs the entry price but does not use the future beyond that; the control row shows the plain cost of taking at minute 1.",
+    "data": "Kalshi /markets and /markets/candlesticks through the box's signed read-only reader"
+   }
   }
  ]
 }
