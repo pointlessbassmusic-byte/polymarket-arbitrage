@@ -798,6 +798,26 @@
      "summary": "Outcome check after the boundary fix: 106 of 106 events agree on strike and settlement (within 1 bp; the only differences are rounding of some SOL strikes) and on outcome. 8,768 usable hourly windows, 5,772 in the fit part (opens before 2026-12-01). 39 of 40 cells lost money and none came near t 3.0. The one positive cell: crypto, minute 30, ask 0.65-0.80, +0.38c (t 0.27). Bands below 0.50 did worst: crypto -5.4c to -10.2c with t from -3.1 to -9.0, commodities -2.2c to -9.7c. Favourites at 0.80-0.95 were close to fair on crypto (-0.3c to -2.0c) and lost 3.1c to 5.5c on commodities. Reversal after three same-direction hours: crypto -2.9c (t -1.4), commodities -3.8c (t -1.2). So the hourly books are dearer to take than the 15-minute ones, and the commodity books are not a softer target. Thin cells: commodity rows have 155 to 641 entries and seven fall below the 300 minimum; WTI and natural gas contribute only from mid-November, so the commodity rows are mostly gold and silver. Descriptive only, not a finding: at minutes 15 and 30 the crypto underdog side lost more than the favourite side, which would fit prices leaning toward the underdog; at minute 45 that is not clear. The December hold-out was not read and stays available for one registered follow-up. Output: reports/PS-028_output.txt."
     }
    ]
+  },
+  {
+   "id": "PS-029",
+   "slug": "kalshi-15m-commodities-altcoins",
+   "brief_item": "3 (series never tested) and Mandel's T-989 pointer",
+   "parent": "PS-027 (code and statistics unchanged), PS-023, PS-004/PS-005",
+   "family": "two judged cells (streak taker; favourite with 3 minutes left) on eight series; third use of these two cells after PS-023/PS-005 and PS-027; liveness is descriptive",
+   "registered_at": "2026-12-22",
+   "prior": 0.05,
+   "status": "registered (job ps029_job.py awaiting review and a run on the box reader)",
+   "claim": "The two usable-edge claims of PS-027 on KXSILVER15M, KXWTI15M, KXBRENT15M, KXNATGAS15M, KXHYPE15M, KXBNB15M, KXZEC15M and KXADA15M, 2026-10-28 to 2026-12-21: (b) after a streak of 3 or more, buying the reversal side at the minute-1 ask earns a positive return after the taker fee; (c) buying the favourite at an ask of 0.95-0.99 with 3 minutes left earns a positive return after the fee. Prior 0.05: both failed on the five large coins. Registered before any price or outcome on these series was read and before any PS-027 result. Leaderboard money seen in silver (Mandel, T-989) is self-selected and is not evidence.",
+   "trial": {
+    "statistic": "(a) per series: windows listed, windows a day, contracts traded, share of windows with a two-sided quote and the spread at minutes 1, 5, 10, 14. (b) exactly ps023_job.score: streaks from Kalshi results over consecutive listed windows, reversal side at the minute-1 candle ask (0.05-0.95), taker net of ceil(7 x 100 x p x (1-p))/100 cents, clustered by close time, halves, by streak length, by series, control, and the maker bound rows. (c) favourite side with an ask of 0.95-0.99 at the candle ending 5, 3, 2, 1 minutes before the close, held to settlement, same fee, clustered by close time; halves and by series for the 3-minute cell.",
+    "null": "(b) primary taker mean <= 0 or clustered t < 3.2; (c) 3-minute cell mean <= 0 or clustered t < 3.2",
+    "procedure": "ps029_job.py as committed, on the box's reader, at most 2,500 calls; the summary is read once, when its status is complete. A series not on the standard quadratic x1 fee is flagged and not judged until recomputed under a registered amendment.",
+    "min_n": "(b) 1,000 primary entries over 500 close times; (c) 500 entries over 300 close times in the 3-minute cell. Below that the row is 'too thin', which for these series is itself the finding (usable needs size).",
+    "pass": "(b) mean > 0, t >= 3.2 (raised from 3.0 because the same cell is judged a third time), both halves, at least 6 of the 8 series positive. (c) mean > 0, t >= 3.2, both halves. A pass is a candidate for one held-out read on later dates plus a size check at the quote; it goes to Mandel. Single-series rows, the other lead times and the maker rows gate nothing.",
+    "controls": "statistics and code reused unchanged from tests already scored on other series, so there is no tuning here; one read; windows that are not listed (overnight or weekend gaps on the commodities) break a streak instead of bridging it; minute-candle stamps may be about 30 s off.",
+    "data": "Kalshi /series, /markets and /markets/candlesticks through the box's signed read-only reader"
+   }
   }
  ]
 }
