@@ -1,0 +1,51 @@
+{
+ "at": "2026-12-22T05:37:32Z",
+ "endpoints": {
+  "/exchange/status": {
+   "ok": true,
+   "keys": [
+    "exchange_active",
+    "exchange_index_statuses",
+    "intra_exchange_transfers_active",
+    "trading_active"
+   ]
+  },
+  "/series/KXBTC15M": {
+   "ok": true,
+   "keys": [
+    "series"
+   ]
+  },
+  "/markets": {
+   "ok": true,
+   "keys": [
+    "cursor",
+    "markets"
+   ]
+  },
+  "/markets/trades": {
+   "ok": true,
+   "keys": [
+    "cursor",
+    "trades"
+   ]
+  },
+  "/events/multivariate": {
+   "ok": true,
+   "keys": [
+    "cursor",
+    "events"
+   ]
+  },
+  "/historical/cutoff": {
+   "ok": true,
+   "keys": [
+    "market_positions_last_updated_ts",
+    "market_settled_ts",
+    "orders_updated_ts",
+    "trades_created_ts"
+   ]
+  }
+ },
+ "calls": 7
+}
