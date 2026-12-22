@@ -74742,6 +74742,23 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "one row a drawn window: asset, slug, rank (draw order), start, drawn_end, end (the market's windowEnd, unix s), status (settled | no_market | no_settlement), market_http, market (id, status, dates, outcomePrices, feeCoefficient), terms (assetPriceTerms without the chart block), settlement, price_to_beat, decimals, history_http, series_from, series_to, candles [[stamp, open, high, low, close, tickCount], ...] for end-65..end+5 with prices as published strings, fetched_at"
+  },
+  "kalshi-leaderboard-tables-2026-12-22": {
+   "name": "kalshi-leaderboard-tables-2026-12-22",
+   "kind": "data",
+   "path": "mandel/archive/data/kalshi-leaderboard-tables-2026-12-22.jsonl.gz",
+   "created_at": "2026-12-22T11:47:30.265932+00:00",
+   "rows": 32,
+   "bytes": 3312,
+   "sha256": "4f2847c10fb52acb9c2531d06d3dbe8eb13f47a21c4b2ceef635660e1919c36d",
+   "tags": [
+    "T-989",
+    "leaderboard"
+   ],
+   "recipe": "lb_code/tables.py over the T-989 pull; salted hashes, salt kept local",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "per account descriptive row"
   }
  }
 }
