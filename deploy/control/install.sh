@@ -34,6 +34,12 @@ WantedBy=timers.target
 UNIT
 sudo systemctl daemon-reload
 sudo systemctl enable --now mandel-control.timer
+# the route that still works when the repository is private: say now whether it does
+if MANDEL_CONTROL_URL=file:///nonexistent bash "$DEST/poll.sh" "$DEST/none" "$DEST/none" "$DEST/none"; then
+  echo "private-repository route: OK"
+else
+  echo "private-repository route: NOT WORKING. Do not make the repository private yet; send this output to Mandel."
+fi
 bash "$DEST/poll.sh" "$HOME/mandel-paper-state" "$HOME/mandel-live-state" "$HOME/mandel-capture-data/wide" "$HOME/mandel-pairs-state"
 for d in "$HOME/mandel-paper-state" "$HOME/mandel-capture-data/wide" "$HOME/mandel-pairs-state" "$HOME/mandel-live-state"; do
   if [ -d "$d" ]; then echo "covered: $d"; else echo "not on this box (skipped until it exists): $d"; fi

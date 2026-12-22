@@ -81,3 +81,39 @@ def test_every_module_with_a_kill_file_is_named_by_the_switch():
         assert name in unit, name
     assert "mandel-capture-data" in (root / "deploy" / "capture" / "install.sh").read_text()   # where the wide state lives
     assert "mandel-pairs-state" in (root / "deploy" / "pairs" / "install.sh").read_text()
+
+
+def _origin(tmp_path, body):
+    g = lambda *a, cwd: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@localhost", *a], cwd=cwd, check=True, capture_output=True)
+    w = tmp_path / "origin"
+    w.mkdir()
+    g("init", "-q", "-b", "control/desk", cwd=w)
+    (w / "control.json").write_text(body)
+    g("add", "-A", cwd=w)
+    g("commit", "-q", "-m", "x", cwd=w)
+    return w
+
+
+def _private(tmp_path, repo, key=True):
+    paper, home = tmp_path / "paper", tmp_path / "home"
+    paper.mkdir(exist_ok=True)
+    (home / "mandel-control").mkdir(parents=True, exist_ok=True)
+    k = tmp_path / "key"
+    if key:
+        k.write_text("not a key")
+    env = {**os.environ, "HOME": str(home), "MANDEL_CONTROL_URL": f"file://{tmp_path}/absent.json", "MANDEL_CONTROL_KEY": str(k),
+           "MANDEL_CONTROL_SSH_REPO": str(repo)}
+    return paper, subprocess.run(["bash", str(POLL), str(paper), str(tmp_path / "live")], env=env, capture_output=True, text=True, check=False)
+
+
+def test_a_private_repository_is_read_with_the_deploy_key(tmp_path):
+    repo = _origin(tmp_path, json.dumps({"halt_paper": True, "halt_live": False, "reason": "drill"}))
+    paper, r = _private(tmp_path, repo)
+    assert r.returncode == 0 and (paper / "KILL").exists()
+
+
+def test_failing_both_routes_changes_nothing_and_shows(tmp_path):
+    paper, r = _private(tmp_path, tmp_path / "absent-repo")
+    assert r.returncode == 1 and "both routes" in r.stdout and not (paper / "KILL").exists()
+    paper, r = _private(tmp_path, tmp_path / "absent-repo", key=False)
+    assert r.returncode == 1 and not (paper / "KILL").exists()

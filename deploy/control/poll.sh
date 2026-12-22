@@ -13,7 +13,19 @@ PAPER=${1:-$HOME/mandel-paper-state}
 LIVE=${2:-$HOME/mandel-live-state}
 if [ $# -gt 2 ]; then MORE=("${@:3}"); else MORE=("$HOME/mandel-capture-data/wide" "$HOME/mandel-pairs-state"); fi
 URL=${MANDEL_CONTROL_URL:-https://raw.githubusercontent.com/pointlessbassmusic-byte/polymarket-arbitrage/control/desk/control.json}
-BODY=$(curl -fsS -m 20 "$URL?t=$(date +%s)" 2>/dev/null) || { echo "$(date -u +%FT%TZ) control: read failed, nothing changed"; exit 0; }
+# A private repository answers a keyless read with 404, so the second route is git over SSH with this box's own deploy
+# key (the one the journal pushes use). A failure of both changes nothing and exits 1, so the unit shows it.
+KEY=${MANDEL_CONTROL_KEY:-$HOME/.ssh/mandel_journal}
+SSH_REPO=${MANDEL_CONTROL_SSH_REPO:-git@github.com:pointlessbassmusic-byte/polymarket-arbitrage.git}
+over_ssh() {
+  [ -f "$KEY" ] || return 1
+  local c=$HOME/mandel-control/desk.git
+  export GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -i '$KEY' -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15"
+  [ -d "$c" ] || git init -q --bare "$c" || return 1
+  timeout 60 git -C "$c" fetch -q --depth 1 "$SSH_REPO" control/desk 2>/dev/null && git -C "$c" show FETCH_HEAD:control.json
+}
+BODY=$(curl -fsS -m 20 "$URL?t=$(date +%s)" 2>/dev/null) || BODY=$(over_ssh) || {
+  echo "$(date -u +%FT%TZ) control: read failed on both routes, nothing changed"; exit 1; }
 read -r HP HL REASON < <(printf '%s' "$BODY" | python3 -c '
 import json, re, sys
 try:
