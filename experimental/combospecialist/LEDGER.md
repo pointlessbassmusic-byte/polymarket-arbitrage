@@ -408,6 +408,9 @@ Trial counter after this row: 44 registered, 32 judged, 12 not run (CS-001 block
 | 2026-12-22 | exploration (not a registered test) | nothing consistent | `reports/EXPLORE_single_legs.txt`: what buying each single pre-game leg at its ask returned after the single-leg fee, 36 rows (18 leg types, two samples). No leg type has the same sign with |t| >= 2 in both samples. The nearest is NBA first-half Under (won 52.7% and 55.7% against asks of 0.509 and 0.504; 0.0% and +6.9% per dollar after fee, t 0.0 and 1.2). Counted as 36 trials. Not a finding; a candidate at most. | (this commit) |
 
 Trial counter after these rows: 46 registered cells (33 judged, 13 not run) plus 36 exploratory rows; 82 trials in all.
+| 2026-12-22 | CS-014 | SUPPORTED (the simple model is good enough to price with) | A coin's first 5-minute window and its 15-minute window finished the same way in 70.4% of 13,112 fit coin-windows and 69.7% of 9,536 hold-out coin-windows, against 69.6% from the model of three equal independent moves (gaps +0.8 and +0.1 points; bars 2 and 3). Both Up: 33.5% and 34.5% against 34.8%. Reported: the middle window 69.3% and 68.1%, the last window 67.1% and 67.1% (the last five minutes matter a little less than a third, about 2.5 points under the model in both samples). Across coins, one coin's first 5 minutes with another coin's 15 minutes: 64% to 68%, nearly as strong as the same coin. Contract terms read and identical (amendment above). Fair value at the open for "first 5 minutes Up + 15 minutes Up" with both legs at 50%: 0.35, a payout of 2.86x before fee; the legs multiplied give 0.25 (4.00x). No quote of this shape has been seen, so this is a fair value and not a trade. | (this commit) |
+
+Trial counter after this row: 48 registered cells (34 judged, 14 not run) plus 36 exploratory and 24 scenario rows; 108 trials in all.
 
 ## Amendments (append only)
 

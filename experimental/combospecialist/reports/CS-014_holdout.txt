@@ -1,0 +1,9 @@
+## holdout: first 15-minute window with all three 5-minute results: 2026-11-26-0000z; model same-way share 0.696 (both Up 0.348)
+5-minute window 1 with its 15-minute window, four coins pooled: same way 0.6966 (day-clustered se 0.0071, n 9536); both Up 0.3453; gap to model +0.0006
+   by coin: BTC 0.697, ETH 0.708, SOL 0.694, XRP 0.688
+5-minute window 2 with its 15-minute window, four coins pooled: same way 0.6805 (day-clustered se 0.0080, n 9536); both Up 0.3249; gap to model -0.0155
+   by coin: BTC 0.678, ETH 0.676, SOL 0.682, XRP 0.686
+5-minute window 3 with its 15-minute window, four coins pooled: same way 0.6705 (day-clustered se 0.0075, n 9536); both Up 0.3239; gap to model -0.0255
+   by coin: BTC 0.658, ETH 0.663, SOL 0.674, XRP 0.688
+first 5-minute window of one coin with the 15-minute window of another, same way: BTC>ETH 0.677, BTC>SOL 0.652, BTC>XRP 0.649, ETH>BTC 0.675, ETH>SOL 0.652, ETH>XRP 0.644, SOL>BTC 0.651, SOL>ETH 0.668, SOL>XRP 0.646, XRP>BTC 0.648, XRP>ETH 0.655, XRP>SOL 0.651
+

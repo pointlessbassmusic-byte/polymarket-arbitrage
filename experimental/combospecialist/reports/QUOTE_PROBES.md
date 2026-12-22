@@ -34,6 +34,17 @@ For legs away from 50%, `python3 harness/check_quote.py` gives the same judgemen
 Probes 6 and 7 matter most for the selling ideas: they measure the maker's margin directly, which is the most a
 resting sell order inside the maker's price could earn.
 
+## Probe 10: a coin's first 5 minutes with its 15 minutes (measured, CS-014)
+
+In the first seconds of a 15-minute window, pair "BTC Up or Down 5m: Up" with "BTC Up or Down 15m: Up" (the 5-minute
+window that starts at the same time). Both legs should show near 50%.
+
+- fair value 0.35, a payout of 2.86x before fee;
+- a payout of 3.1x or more would be a buyer's price (cost at or under 0.32);
+- a payout near 4x would mean the maker multiplies the legs and ignores that one window sits inside the other.
+
+The same reading holds for the other three coins. If the app refuses to combine the two, that is an answer too.
+
 ## Probe 9: the four-corner check (needs no model at all)
 
 Take two matches or games that have not started, each a two-way market (A or B, C or D). Build the four combos one
