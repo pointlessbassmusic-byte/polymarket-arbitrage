@@ -634,5 +634,17 @@
   "cost": "8 bp long-short, 4 bp long-only",
   "survivorship": "funds that exist today",
   "family": "16 candidates; cumulative daytrader N=1,179"
+ },
+ {
+  "id": "DT-25",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-23.md",
+  "status": "not_supported",
+  "claim": "SPY/QQQ/IWM: with IBS and the volatility-scaled day return in one regression of the next two sessions' return, the day-return term is negative with |t|>=2 on 2006-2017 and on 2018 onward.",
+  "statistic": "pooled OLS, ETF intercepts, date-clustered NW (5 lags)",
+  "pass_bar": "day-return coefficient <0, |t|>=2 in both periods",
+  "cost": "n/a (diagnostic)",
+  "survivorship": "funds that exist today",
+  "family": "1 trial; cumulative daytrader N=1,180"
  }
 ]

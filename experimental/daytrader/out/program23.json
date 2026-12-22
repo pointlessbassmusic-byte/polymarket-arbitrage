@@ -1,0 +1,139 @@
+{
+ "2006-2017": {
+  "n": 8685,
+  "both": {
+   "ibs": {
+    "coef": -34.8,
+    "t": -2.36
+   },
+   "day_ret_z": {
+    "coef": -0.13,
+    "t": -0.03
+   }
+  },
+  "ibs_alone": {
+   "ibs": {
+    "coef": -35.14,
+    "t": -3.27
+   }
+  },
+  "day_alone": {
+   "day_ret_z": {
+    "coef": -6.67,
+    "t": -2.14
+   }
+  },
+  "cells_2session_bp": {
+   "IBS<0.30, day<-0.5sd": {
+    "n": 1524,
+    "mean_bp": 30.2
+   },
+   "IBS<0.30, day>=-0.5sd": {
+    "n": 712,
+    "mean_bp": 15.4
+   },
+   "IBS>=0.30, day<-0.5sd": {
+    "n": 743,
+    "mean_bp": 3.0
+   },
+   "IBS>=0.30, day>=-0.5sd": {
+    "n": 5706,
+    "mean_bp": 1.6
+   }
+  },
+  "corr_ibs_day": 0.7
+ },
+ "2018 on": {
+  "n": 6744,
+  "both": {
+   "ibs": {
+    "coef": -40.49,
+    "t": -2.69
+   },
+   "day_ret_z": {
+    "coef": 3.3,
+    "t": 0.8
+   }
+  },
+  "ibs_alone": {
+   "ibs": {
+    "coef": -32.29,
+    "t": -3.04
+   }
+  },
+  "day_alone": {
+   "day_ret_z": {
+    "coef": -4.05,
+    "t": -1.4
+   }
+  },
+  "cells_2session_bp": {
+   "IBS<0.30, day<-0.5sd": {
+    "n": 1202,
+    "mean_bp": 21.3
+   },
+   "IBS<0.30, day>=-0.5sd": {
+    "n": 682,
+    "mean_bp": 19.5
+   },
+   "IBS>=0.30, day<-0.5sd": {
+    "n": 618,
+    "mean_bp": 8.7
+   },
+   "IBS>=0.30, day>=-0.5sd": {
+    "n": 4242,
+    "mean_bp": 4.5
+   }
+  },
+  "corr_ibs_day": 0.67
+ },
+ "all": {
+  "n": 15429,
+  "both": {
+   "ibs": {
+    "coef": -37.51,
+    "t": -3.57
+   },
+   "day_ret_z": {
+    "coef": 1.43,
+    "t": 0.48
+   }
+  },
+  "ibs_alone": {
+   "ibs": {
+    "coef": -33.86,
+    "t": -4.47
+   }
+  },
+  "day_alone": {
+   "day_ret_z": {
+    "coef": -5.51,
+    "t": -2.55
+   }
+  },
+  "cells_2session_bp": {
+   "IBS<0.30, day<-0.5sd": {
+    "n": 2726,
+    "mean_bp": 26.2
+   },
+   "IBS<0.30, day>=-0.5sd": {
+    "n": 1394,
+    "mean_bp": 17.5
+   },
+   "IBS>=0.30, day<-0.5sd": {
+    "n": 1361,
+    "mean_bp": 5.6
+   },
+   "IBS>=0.30, day>=-0.5sd": {
+    "n": 9948,
+    "mean_bp": 2.9
+   }
+  },
+  "corr_ibs_day": 0.69
+ },
+ "verdict": {
+  "day_return_term_survives": false,
+  "ibs_term_survives": true,
+  "claim": "not supported"
+ }
+}
