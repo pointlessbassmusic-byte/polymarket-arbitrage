@@ -84,6 +84,18 @@
   "note": ""
  },
  {
+  "id": "T-911",
+  "status": "inconclusive",
+  "claim": "Pooled over IEF, TLT, TIP and LQD, the last-session excess return (last session minus other-session mean) after 2019-12-01 is less than half its 2003-01..2019-11 value.",
+  "data_ready": 1.0,
+  "new_data": true,
+  "missing": "",
+  "min_n": 84,
+  "score": 0.675,
+  "unblocked": false,
+  "note": ""
+ },
+ {
   "id": "T-603",
   "status": "inconclusive",
   "claim": "Over 2019-01 to 2026-09, among point-in-time S&P 500 non-financial members (fja-sp500-components; SIC 6000-6999 excluded as in the paper) with usable prices and point-in-time share",
@@ -224,18 +236,6 @@
   "missing": "",
   "min_n": 900,
   "score": 0.575,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-558",
-  "status": "inconclusive",
-  "claim": "On QQQ, IWM and DIA from inception to 2026-09, the mean next-day close-to-close return after an internal bar strength below 0.2 exceeds the unconditional mean next-day return by mo",
-  "data_ready": 1.0,
-  "new_data": true,
-  "missing": "",
-  "min_n": 1000,
-  "score": 0.571,
   "unblocked": false,
   "note": ""
  }

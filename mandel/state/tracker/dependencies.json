@@ -878,7 +878,7 @@
   "kind": "reads",
   "target": "fred-DTB3",
   "target_kind": "stream",
-  "health": "stale",
+  "health": "ok",
   "key": "H-gold-perp-carry|stream:fred-DTB3"
  },
  {

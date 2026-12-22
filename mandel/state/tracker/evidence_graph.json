@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-21",
+ "as_of": "2026-12-22",
  "nodes": [
   {
    "id": "T-559",
@@ -104,7 +104,7 @@
    "kind": "stream",
    "label": "options-chain-SPX",
    "state": "stale",
-   "age_days": 35,
+   "age_days": 36,
    "latest": "2026-11-16",
    "captures": 3
   },
@@ -132,7 +132,7 @@
    "kind": "stream",
    "label": "options-chain-VIX",
    "state": "stale",
-   "age_days": 35,
+   "age_days": 36,
    "latest": "2026-11-16",
    "captures": 3
   },
@@ -141,8 +141,8 @@
    "kind": "stream",
    "label": "cboe-VVIX-history",
    "state": "ok",
-   "age_days": 3,
-   "latest": "2026-12-18",
+   "age_days": 1,
+   "latest": "2026-12-21",
    "captures": null
   },
   {
@@ -163,8 +163,8 @@
    "kind": "stream",
    "label": "deribit-dvol-BTC-history",
    "state": "ok",
-   "age_days": 3,
-   "latest": "2026-12-18",
+   "age_days": 1,
+   "latest": "2026-12-21",
    "captures": null
   },
   {
@@ -172,8 +172,8 @@
    "kind": "stream",
    "label": "fomc-meetings",
    "state": "ok",
-   "age_days": 6,
-   "latest": "2026-12-15",
+   "age_days": 1,
+   "latest": "2026-12-21",
    "captures": null
   },
   {
@@ -181,8 +181,8 @@
    "kind": "stream",
    "label": "macro-release-cpi",
    "state": "ok",
-   "age_days": 6,
-   "latest": "2026-12-15",
+   "age_days": 1,
+   "latest": "2026-12-21",
    "captures": null
   },
   {
@@ -209,8 +209,8 @@
    "kind": "stream",
    "label": "cboe-PUT-history",
    "state": "ok",
-   "age_days": 5,
-   "latest": "2026-12-16",
+   "age_days": 2,
+   "latest": "2026-12-20",
    "captures": null
   },
   {
@@ -306,6 +306,22 @@
    "state": "running"
   },
   {
+   "id": "T-959",
+   "kind": "strategy",
+   "owner": "Mandel",
+   "label": "Shadow: two-session hold on the sleeve's weak-close (IBS) signals, record only",
+   "mode": "paper",
+   "state": "running"
+  },
+  {
+   "id": "T-963",
+   "kind": "strategy",
+   "owner": "Mandel",
+   "label": "Shadow: weak-close entry (IBS < 0.30), exit at the first strong close (IBS > 0.5, max 5 sessions), record only",
+   "mode": "paper",
+   "state": "running"
+  },
+  {
    "id": "T-958",
    "kind": "strategy",
    "owner": "Mandel",
@@ -352,7 +368,7 @@
    "kind": "stream",
    "label": "child:Hurst:kalshi-perp-books",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
@@ -390,7 +406,7 @@
    "kind": "stream",
    "label": "child:Hurst:alpaca-bars",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
@@ -450,7 +466,7 @@
    "kind": "stream",
    "label": "child:Hurst:kalshi-settled-binaries",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
@@ -477,7 +493,7 @@
    "kind": "stream",
    "label": "child:Hurst:hype-signals",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
@@ -498,7 +514,7 @@
    "kind": "stream",
    "label": "child:Hurst:perp-funding",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
@@ -506,7 +522,7 @@
    "kind": "stream",
    "label": "child:Hurst:ibit-surface",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
@@ -546,7 +562,7 @@
    "kind": "stream",
    "label": "child:Kelly:kalshi-books",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
@@ -575,7 +591,7 @@
    "kind": "stream",
    "label": "child:Brier:pmus-books",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
@@ -607,7 +623,7 @@
    "kind": "stream",
    "label": "child:Brier:polymarket-tape",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
@@ -634,7 +650,7 @@
    "kind": "stream",
    "label": "child:Shannon:cb-watch",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
@@ -665,9 +681,9 @@
    "id": "stream:fred-DTB3",
    "kind": "stream",
    "label": "fred-DTB3",
-   "state": "stale",
-   "age_days": 4,
-   "latest": "2026-12-17",
+   "state": "ok",
+   "age_days": 1,
+   "latest": "2026-12-21",
    "captures": null
   },
   {
@@ -704,7 +720,7 @@
    "kind": "stream",
    "label": "child:Shannon:kalshi-crypto-recorder",
    "state": "child",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-16"
   },
   {
