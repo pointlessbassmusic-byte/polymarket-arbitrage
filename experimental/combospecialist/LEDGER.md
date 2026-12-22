@@ -472,3 +472,19 @@ says the simple hope (makers price crypto combos near the leg product) is wrong 
   read for a 5-minute and a 15-minute BTC market of the same start: same source (CF Benchmarks BRTI), same rule
   for the boundary price (average of 60 prices in the last minute before the time), Up on greater-or-equal. The
   first 5-minute window and the 15-minute window therefore share their start price. Fit table committed at 64cccbd.
+- 2026-12-22, hold-out reuse (raised by Mandel, accepted). The 158 NBA hold-out games (2026-11-26 to 2026-12-20)
+  have already been read by CS-003, CS-004, CS-008, the single-leg exploration and the seller scenario. CS-007,
+  CS-010 and CS-015 read new markets (player points, half winners) but on the same games, whose known features
+  (favourites won 59.5% against about 66% priced; Overs ran low) bear on every favourite-side leg. Written before
+  those three hold-outs are scored: (1) their hold-out results will be labelled "re-used hold-out, sixth read of
+  these games" and are not enough on their own to call a cell supported for trading; (2) a fresh confirmation
+  sample is named now: NBA games starting 2026-12-21 through 2027-01-20, pulled and read once on or after
+  2027-01-21, same statistics and bars as each registration's hold-out; (3) a cell counts as confirmed only if it
+  passes on both.
+- 2026-12-22, wording on the observed quote "Wizards to win + Wizards win the second half" (raised by Mandel,
+  accepted): the statement that it was overpriced rests on one quote, the CS-010 fit sample only (hold-out unread
+  at the time of writing) and an assumed price for the second leg, whose market's three asks summed to 129%. It
+  is a hint and not a finding until the hold-out and the fresh sample are read.
+- 2026-12-22, CS-012 status: approved by Mandel at 05:47Z (commit ac25823); the run line is with the user. Its
+  summary will appear on branch kalshi/status. The venue's documented limit for Polymarket US is 25 requests a
+  second per source address (per Mandel; not read by this session); this desk keeps one worker at one call a second.
