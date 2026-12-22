@@ -44,8 +44,8 @@ rows = [
      "caveat": "evening spread is 12 to 19 bp: buying the ask and selling the bid loses 2.5 to 6.3 bp; only the hold to the next open keeps it", "status": "REJECT", "status_label": "rejected as a trade"},
     {"idea": "Sector put premium richer than SPY's", "evidence": "looked 5 times richer (t +5.44)",
      "caveat": "traced to quoted spreads: at mids the gap reverses (t -2.21)", "status": "REJECT", "status_label": "explained away"},
-    {"idea": "SPY put spread entered every week", "evidence": "+4% of maximum loss a trade at real bid/ask, t +2.44 (401 entries, 93 expiry months); unused weeks t +2.42; 2023-26 t +3.87",
-     "caveat": "the monthly premium measured more often, not a second edge; a fall of more than 10% in a month loses every open spread", "status": "FORWARD", "status_label": "forward record here"},
+    {"idea": "SPY put spread entered every week", "evidence": "+4% of maximum loss a trade at real bid/ask, t +2.44 (401 entries, 93 expiry months); a second session's rebuilds give t 1.9 to 2.7; 2019-22 alone t 1.2 to 1.6",
+     "caveat": "marginal pass: leans on 2023-26; the monthly premium measured more often, not a second edge; a fall of more than 10% in a month loses every open spread", "status": "FORWARD", "status_label": "forward record here"},
     {"idea": "Put spreads on other funds (DIA, XBI, KRE) at real bid/ask", "evidence": "-0.4% to -3% a month; positive only at mid prices",
      "caveat": "quoted spread takes 11% to 51% of the premium; GLD, TLT and USO not in the data", "status": "REJECT", "status_label": "rejected"},
     {"idea": "Range breakouts and price levels inside the day", "evidence": "breakouts +2 to +6 bp a trade before costs in bonds, metals and oil",
@@ -101,14 +101,14 @@ data["fwd"] = {"cards": [
     {"t": "Gold + silver overnight", "big": f"{len(mo)} of 250 sessions", "note": "frozen 2026-12-17; daily bars from Alpaca market data"},
     {"t": "XLY minus XLP on FOMC days", "big": f"{len(fx)} of 16 meetings", "note": "first possible row 2027-01-27"},
     {"t": "SPY put spread at real quotes", "big": f"{sum(1 for r in ps if r['kind'] == 'settle')} of 24 months", "note": "one paper spread a month from January 2027; no orders"},
-    {"t": "SPY put spread, weekly entries", "big": f"{sum(1 for r in psw if r['kind'] == 'settle')} of 104 entries", "note": "from the week of 2027-01-04; about four paper spreads open at once; no orders"},
+    {"t": "SPY put spread, weekly entries", "big": f"{sum(1 for r in psw if r['kind'] == 'settle')} of 104 entries", "note": "from the week of 2027-01-04; read as one book with the monthly record; about a 1 in 4 chance of passing even if real"},
     {"t": "Long-bond auction days", "big": f"{len(au)} of 68 auction days", "note": "frozen 2026-12-21; short TLT 09:30 to 13:00, long 13:00 to 16:00, net of 4 bp"},
     {"t": "Mandel's T-858 and T-859", "big": "registered forward", "note": "read at 24 decision days and 36 month ends, on Mandel's side"}],
     "fires": fires,
     "note": "Each bucket counts once, at its first fire. Return per dollar uses the recorded cost (ask plus fee where logged). Small samples: these rows are a record, not a verdict."}
 lead = ("Five pre-registered programs ran " + str(n_tests) + " tests against a false-discovery control, then fresh-data checks and Mandel's reproduction. "
         "Mandel registered two forward: a Fed-day risk-on basket (T-858) and a quarter-end skip for the bond month-end rule (T-859). Four more are on forward record here: "
-        "XLY minus XLP on Fed days, gold plus silver overnight, an SPY put spread at real option quotes, and a long-bond auction-day rule from program 4. Program 3's 30 forced-flow tests all failed a stricter three-part bar; program 4's 29 intraday tests passed three and showed the gold after-hours gain is real but smaller than the evening spread. Program 5 started from how trades are filled: one pass (the SPY put spread entered weekly), while breakouts, price levels, an event scan and earnings drift all failed. Every Kalshi bucket bet lost to the spread. Version 2.2's links and verdicts below are unchanged.")
+        "XLY minus XLP on Fed days, gold plus silver overnight, an SPY put spread at real option quotes, and a long-bond auction-day rule from program 4. Program 3's 30 forced-flow tests all failed a stricter three-part bar; program 4's 29 intraday tests passed three and showed the gold after-hours gain is real but smaller than the evening spread. Program 5 started from how trades are filled: one marginal pass (the SPY put spread entered weekly), while breakouts, price levels, an event scan and earnings drift all failed. Every Kalshi bucket bet lost to the spread. Version 2.2's links and verdicts below are unchanged.")
 tpl2 = open(os.path.join(HERE, "page_template_v23.html")).read().replace("LEAD;", json.dumps(lead) + ";")
 open(os.path.join(HERE, "web-v23.html"), "w").write(tpl2.replace("/*DATA*/null", json.dumps(data)))
 print("written; fires:", fires)

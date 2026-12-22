@@ -50,3 +50,13 @@ This branch never places an order, paper or live, and never holds a trading key.
   long 13:00 to 16:00, +11.5 bp gross a day in sample (t +3.25, 338 days). About 34 events a year; read at 68.
 - Being checked, not yet on the ladder: gold and silver after hours (16:00 to about 20:00). Trade prints show +3.6 and
   +7.0 bp a night at t 8; batch 5 tests it at quoted bid and ask. It would trade every night.
+
+## Update, 2026-12-22 (program 5)
+- New at S1: the SPY put spread entered every week (forward/PUTSPREAD_W.md, amendment A1). Marginal pass: t 2.44 as
+  registered, 1.9 to 2.7 across reasonable versions of the rule, weak in 2019-2022. It shares one exposure with the monthly
+  record and Mandel's T-560 and T-568 arms, so count it as one bet. First entry the week of 2027-01-04; 104 settled entries
+  about 2029-02. That read has about a one in four chance of passing even if the effect is real, so it will probably
+  not open S4 by itself.
+- Near miss with a free read: gold nights into long-bond auction days (forward/AUCTION_GOLD.md, 68 nights, about two years).
+- Taken off the list: opening-range breakouts (lose at one-minute fills), price-level orders, put spreads on other funds.
+- Nothing moved to S3. Nothing here is ready for money.
