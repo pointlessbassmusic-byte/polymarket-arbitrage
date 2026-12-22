@@ -1,5 +1,6 @@
 """PS-008 score: what a small resting quote would earn from Polymarket US liquidity pools, against what its fills
-lose. Written before any recorded book was read. Usage: python3 ps008_score.py program [program ...]
+lose. Written before any recorded book was read. Usage: python3 ps008_score.py fill                    (outcomes the recorder missed; run before scoring)
+       python3 ps008_score.py program [program ...]
 2026-12-22 amendment, before any scoring: income and the per-day scaling use the actual seconds between two reads
 instead of a fixed 15; standard errors are clustered by expiry time (strikes and coins of one hour share one move);
 only the named programs are computed, and only once each has 100 settled markets."""
@@ -8,7 +9,9 @@ import math
 import os
 import re
 import sys
+import time
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 D = Path(os.environ.get("PS_DATA_DIR", "ps_data")) / "ps008"
@@ -54,6 +57,35 @@ def load():
         if len(pr) == 2 and {float(pr[0]), float(pr[1])} == {0.0, 1.0}:
             out[r["m"]] = float(pr[0])
     return out, load_books()
+
+
+def event_slug(prog, m):
+    """The event that holds market m: the strike is cut off a ladder market, the product prefix off every market."""
+    return (m.rsplit("-", 1)[0] if "-above-" in m else m).split("-", 1)[1]
+
+
+def fill(get, now, pause=0.5):
+    """Append the settled outcome of every recorded market that has none (asked too early, or the read failed).
+    get(path) -> decoded JSON or None. Markets expired less than ten minutes ago are left alone."""
+    out, books = load()
+    need = defaultdict(set)
+    for prog, m in books:
+        x = re.search(r"(\d{4}-\d\d-\d\d-\d{4})z", m)
+        if m in out or not x:
+            continue
+        t = datetime.strptime(x.group(1), "%Y-%m-%d-%H%M").replace(tzinfo=timezone.utc).timestamp()
+        t += 0 if "-above-" in m else 900 if "-15m-" in m else 3600     # ladders are stamped with the expiry, the rest with the open
+        if now > t + 600:
+            need[(prog, event_slug(prog, m))].add(m)
+    n = 0
+    with (D / "outcomes.jsonl").open("a") as f:
+        for (prog, ev), ms in sorted(need.items()):
+            for mk in ((get(f"/v1/events/slug/{ev}") or {}).get("event") or {}).get("markets") or []:
+                if mk.get("slug") in ms:
+                    f.write(json.dumps(dict(p=prog, m=mk["slug"], status=mk.get("status"), prices=mk.get("outcomePrices"), filled=True)) + "\n")
+                    n += 1
+            time.sleep(pause)
+    return dict(markets_without_outcome=sum(map(len, need.values())), events_asked=len(need), rows_added=n)
 
 
 def run():
@@ -164,6 +196,10 @@ def main(progs=None):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["fill"]:
+        import ps028_fetch                                # paced, keyless, stops on a refusal
+        print(fill(ps028_fetch.get, time.time()))
+        raise SystemExit
     want = [p for p in sys.argv[1:] if p in PROG]
     if not want:
         raise SystemExit("name at least one program")

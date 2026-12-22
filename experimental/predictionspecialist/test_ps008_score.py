@@ -1,6 +1,9 @@
 """Offline test of ps008_score.py after the 2026-12-22 amendment: hand-computed income and fill loss a day.
 Run: python3 test_ps008_score.py"""
+import tempfile
 import unittest
+from datetime import datetime, timezone
+from pathlib import Path
 
 import ps008_score as s
 
@@ -27,6 +30,22 @@ class T(unittest.TestCase):
             self.assertEqual([x["loss"] for x in r if x["thr"]], [49.0])
             # a day of one market-side: half of (income - 49) an hour, times 24
             self.assertAlmostEqual(s.per_day(r, "hi", "thr")[0], 24 * (25 / 24 * 100 / 5100 - 49) / 2, places=6)
+
+    def test_fill_asks_only_for_missing_settled_markets(self):
+        have, open_ = "cpc-btc-updown-1h-2026-12-22-0700z", "cpc-btc-updown-1h-2026-12-22-0900z"
+        miss, strike = "cpausp-gold-updown-15m-2026-12-22-0815z", "cpc-btc-above-hr-2026-12-22-0800z-45000"
+        with tempfile.TemporaryDirectory() as d:
+            s.D = Path(d)
+            s.load = lambda: ({have: 1.0}, {("btc_updown_1h", have): 0, ("btc_updown_1h", open_): 0, ("gold_updown_15m", miss): 0, ("btc_above_hr", strike): 0})
+            asked = []
+
+            def get(p):
+                asked.append(p.rsplit("/", 1)[1])
+                return {"event": {"markets": [{"slug": miss if "gold" in p else strike, "outcomePrices": '["1","0"]'}, {"slug": "other"}]}}
+            now = datetime(2026, 12, 22, 9, 30, tzinfo=timezone.utc).timestamp()
+            r = s.fill(get, now, 0)
+            self.assertEqual(sorted(asked), ["btc-above-hr-2026-12-22-0800z", "gold-updown-15m-2026-12-22-0815z"])
+            self.assertEqual((r["rows_added"], len((s.D / "outcomes.jsonl").read_text().splitlines())), (2, 2))
 
     def test_strikes_of_one_hour_are_one_cluster(self):
         self.assertEqual(s.expiry("cpc-btc-above-hr-2026-12-22-0900z-45000"), s.expiry("cpc-btc-above-hr-2026-12-22-0900z-45100"))
