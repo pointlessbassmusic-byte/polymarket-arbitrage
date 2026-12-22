@@ -80,7 +80,16 @@ def bars():
 
 
 def opts():
-    P = plan(); have = {json.loads(l)["date"] for l in gzip.open(OPT, "rt")} if os.path.exists(OPT) else set()
+    P = plan(); good = []
+    if os.path.exists(OPT):            # keep whole lines only: a stopped run leaves a truncated gzip tail
+        try:
+            for l in gzip.open(OPT, "rt"):
+                json.loads(l); good.append(l)
+        except Exception:
+            pass
+        with gzip.open(OPT, "wt") as f:
+            f.writelines(good)
+    have = {json.loads(l)["date"] for l in good}
     print("snapshot dates", len(P), "already have", len(have), flush=True)
     with gzip.open(OPT, "at") as f:
         for sd in sorted(P):

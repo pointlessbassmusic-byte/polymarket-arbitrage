@@ -39,3 +39,12 @@ Early exercise ignored. 8.2 and 8.3 use dividend-adjusted closes.
 The option source answers in about 45 seconds a query today, so the 8.1 pull (about 650 queries) takes roughly eight
 hours. 8.2 and 8.3 use only daily bars and share nothing with 8.1. They are scored now (batch08.py) and 8.1 is scored
 when its quotes are complete (batch08_opt.py). The tests, samples and bars are unchanged.
+
+## After scoring 8.2 and 8.3 (2026-12-22; 8.1 follows when its quotes are complete)
+Both fail.
+- 8.2 Drift after earnings: +8.07 bp over 20 days net (t 0.38, 729 events); large reactions +31.79 bp (t 1.01);
+  2023-2026 +22.93 bp (t 0.82). After good reactions the stocks drifted -2.5 bp, after bad ones they rebounded: in
+  these very large stocks there is no drift to trade. The mean two-day reaction is 4.1%.
+- 8.3 Run-up before earnings: +4.76 bp over 5 days net (t 0.33); 2023-2026 -8.62 bp; no excess over a placebo window.
+Fetch note for 8.1: the first run was stopped by hand to time the source (about 45 s a query whatever the filter); the
+truncated file tail was repaired, and the fetcher now keeps whole lines on resume.
