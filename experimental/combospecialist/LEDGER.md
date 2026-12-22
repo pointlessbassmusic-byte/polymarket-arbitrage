@@ -308,6 +308,27 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
   either side profits; for same-game combos R mixes markup with correlation.
 - cost: 60 tape calls, at most 40 milestone pages and the object reads, capped in the code at 900 calls in all.
 
+## CS-013 · Do four coins finish together more often than their pairwise correlations imply?
+
+- registered: 2026-12-22, before any three-coin or four-coin joint frequency was computed. Declared: the pairwise
+  same-direction shares of these windows were measured in CS-002 on both samples.
+- why (a buy-side idea): the one crypto quote seen showed the maker pricing a pair on its pairwise correlation. A
+  maker who builds a three-leg or four-leg price from pairwise correlations (a normal copula) underprices "all
+  Up" or "all Down" if the coins move together in the tails more than that model allows. Then a buyer of the
+  four-leg combo would be paid for it.
+- statistic: over all 15-minute windows where BTC, ETH, SOL and XRP all resolved, y = 1 if all four finished the
+  same way. Prediction = P(all Up) + P(all Down) under a four-variate normal with each coin's Up share and the six
+  pairwise correlations taken from the fit dates (through 2026-11-25), by simulation with a fixed seed (4,000,000
+  draws). Primary: mean(y) - prediction, standard error clustered by day.
+- pass bar: fit dates excess >= 0.02 with clustered t >= 3, and hold-out excess >= 0.015 (prediction still from the
+  fit dates).
+- reported: the same for all Up and all Down apart; for each three-coin subset; the hold-out prediction rebuilt
+  from hold-out pairwise correlations (which separates "correlations rose" from "more joint than pairwise"); what
+  the excess is worth to a buyer of a fairly-pairwise-priced four-leg combo after the combo fee.
+- family: 1 cell. Running count of registered cells: 46.
+- limits: frequencies at the window open only (legs near 50%), not conditional on leg prices; no four-leg quote
+  has been seen, so a pass says where to ask for a quote, not that a trade exists.
+
 ---
 
 ## Verdicts (append only)
