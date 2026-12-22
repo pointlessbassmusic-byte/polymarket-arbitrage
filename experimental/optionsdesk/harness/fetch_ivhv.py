@@ -11,13 +11,26 @@ START = [("A", "B"), ("B", "C"), ("C", "D"), ("D", "F"), ("F", "H"), ("H", "K"),
          ("R", "S"), ("S", "T"), ("T", "V"), ("V", "[")]
 
 
+def _num(x):
+    """A symbol-range bound as a fraction in base 27 (A=1 .. Z=26; '[' is the end of the alphabet)."""
+    if x == "[":
+        return 1.0
+    return sum((ord(c) - 64) / 27 ** (i + 1) for i, c in enumerate(x))
+
+
 def mid(lo, hi):
-    """A split point strictly between two symbol-range bounds (letters only)."""
-    if len(lo) == 1 and len(hi) == 1 and ord(hi) - ord(lo) > 1:
-        return chr((ord(lo) + ord(hi)) // 2)
-    base = lo if len(lo) > 1 or True else lo
-    cand = lo + "M" if not lo.endswith("M") else lo + "M"
-    return cand if lo < cand < hi else None
+    """A letters-only bound strictly between lo and hi, near the middle; None when the range cannot be split further.
+    (Until 2026-12-22 08:00Z this returned None for A..AM, so the first half of a split letter could not be split again.)"""
+    x, out = (_num(lo) + _num(hi)) / 2, ""
+    for _ in range(4):
+        x *= 27
+        k = min(26, int(x))
+        if k < 1:
+            break
+        out += chr(64 + k); x -= k
+        if lo < out < hi:
+            return out
+    return None
 
 
 def one(d):
