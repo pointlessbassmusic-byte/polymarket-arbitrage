@@ -61,7 +61,7 @@
       "real_fills": 0.0
     },
     "report_count": 7,
-    "guidance_count": 8
+    "guidance_count": 9
   },
   "Brier": {
     "name": "Brier",
@@ -198,7 +198,7 @@
       "kalshi_mlb_fee_multiplier": 1.0
     },
     "report_count": 7,
-    "guidance_count": 8
+    "guidance_count": 9
   },
   "Shannon": {
     "name": "Shannon",
