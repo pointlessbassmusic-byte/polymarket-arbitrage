@@ -670,5 +670,29 @@
   "cost": "50 bp round trip",
   "survivorship": "coins listed today",
   "family": "4 candidates; cumulative daytrader N=1,188"
+ },
+ {
+  "id": "DT-28",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-26.md",
+  "status": "not_supported",
+  "claim": "US stocks: buying at the open after a gap of -15%, -25% or -40% and selling at that close or two closes later has a positive mean net return.",
+  "statistic": "in-sample gate NW t>=3, then OOS per-day mean net of 30 bp",
+  "pass_bar": "OOS net>0, t>=2, >0 at 60 bp, median>0, ADV>=$20M subset >0",
+  "cost": "30 bp round trip",
+  "survivorship": "includes delisted names where Alpaca serves them",
+  "family": "6 candidates; cumulative daytrader N=1,194"
+ },
+ {
+  "id": "DT-29",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-27.md",
+  "status": "not_supported",
+  "claim": "US stocks: shorting at the open after an extreme gap-down (threshold picked in sample from -15/-25/-40%) and covering at that close has a positive mean net return.",
+  "statistic": "OOS (2024 on) per-day mean net of 40 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0, t>=2; >0 at 80 bp; median trade >0; ADV>=$20M subset >0; 2 of 3 years positive",
+  "cost": "40 bp round trip",
+  "survivorship": "includes delisted names where Alpaca serves them",
+  "family": "6 mirror candidates; cumulative daytrader N=1,200"
  }
 ]

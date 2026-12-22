@@ -1,0 +1,54 @@
+{
+ "events_total": 4371,
+ "in_sample": {
+  "gap<=-15%, sell same close": {
+   "n": 664,
+   "mean_bp": -183.8,
+   "median_bp": -98.5,
+   "t": -4.97,
+   "hit": 0.434,
+   "trades": 2008
+  },
+  "gap<=-15%, sell close +2": {
+   "n": 664,
+   "mean_bp": -239.3,
+   "median_bp": -162.5,
+   "t": -4.79,
+   "hit": 0.432,
+   "trades": 2003
+  },
+  "gap<=-25%, sell same close": {
+   "n": 400,
+   "mean_bp": -330.1,
+   "median_bp": -181.0,
+   "t": -5.21,
+   "hit": 0.407,
+   "trades": 653
+  },
+  "gap<=-25%, sell close +2": {
+   "n": 400,
+   "mean_bp": -360.1,
+   "median_bp": -306.8,
+   "t": -4.25,
+   "hit": 0.417,
+   "trades": 652
+  },
+  "gap<=-40%, sell same close": {
+   "n": 157,
+   "mean_bp": -536.0,
+   "median_bp": -496.3,
+   "t": -4.33,
+   "hit": 0.363,
+   "trades": 194
+  },
+  "gap<=-40%, sell close +2": {
+   "n": 157,
+   "mean_bp": -441.8,
+   "median_bp": -307.8,
+   "t": -2.65,
+   "hit": 0.439,
+   "trades": 194
+  }
+ },
+ "verdict": "not supported (nothing passes in sample; out of sample not read)"
+}

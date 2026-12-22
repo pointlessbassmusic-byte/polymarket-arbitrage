@@ -1,0 +1,77 @@
+{
+ "in_sample": {
+  "gap<=-15%": {
+   "n": 664,
+   "mean_bp": 113.8,
+   "median_bp": 28.5,
+   "t": 3.07,
+   "hit": 0.523,
+   "worst_bp": -3676.0
+  },
+  "gap<=-25%": {
+   "n": 400,
+   "mean_bp": 260.1,
+   "median_bp": 111.0,
+   "t": 4.11,
+   "hit": 0.547,
+   "worst_bp": -3170.0
+  },
+  "gap<=-40%": {
+   "n": 157,
+   "mean_bp": 466.0,
+   "median_bp": 426.3,
+   "t": 3.76,
+   "hit": 0.618,
+   "worst_bp": -4991.0
+  }
+ },
+ "picked": "gap<=-25%",
+ "oos": {
+  "n": 378,
+  "mean_bp": 198.0,
+  "median_bp": -39.1,
+  "t": 2.25,
+  "hit": 0.484,
+  "worst_bp": -5032.0
+ },
+ "oos_80bp": {
+  "n": 378,
+  "mean_bp": 158.0,
+  "median_bp": -79.1,
+  "t": 1.79,
+  "hit": 0.466,
+  "worst_bp": -5072.0
+ },
+ "oos_trades": {
+  "n": 714,
+  "mean_bp": 244.6,
+  "median_bp": -14.5,
+  "t": 2.75,
+  "hit": 0.493,
+  "worst_bp": -6342.0
+ },
+ "oos_adv_20m_up": {
+  "n": 188,
+  "mean_bp": -34.2,
+  "median_bp": -35.0,
+  "t": -0.49,
+  "hit": 0.473,
+  "worst_bp": -3150.0
+ },
+ "by_year_net_bp": {
+  "2024": 463.4,
+  "2025": 122.0,
+  "2026": 25.1
+ },
+ "trades_per_year": 241,
+ "share_days_worse_than_-5pct": 0.307,
+ "dsr_n1200": 0.095,
+ "checks": [
+  true,
+  true,
+  false,
+  false,
+  true
+ ],
+ "verdict": "not supported"
+}
