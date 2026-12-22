@@ -82,7 +82,7 @@ if __name__ == "__main__":
             items.append((prog, f"{pre}-{stamp(start)}", start + w, f"{pre.split('-', 1)[1]}-{stamp(start)}"))
         exp = (int(tick) // 3600 + 1) * 3600
         if exp not in lad:
-            lad = {exp: ladder(exp)}
+            lad = {exp: []}       # btc_above_hr was scored 2026-12-22 and is no longer read; ladder(exp) records it
         for s in lad[exp]:
             items.append(("btc_above_hr", s, exp, f"btc-above-hr-{stamp(exp)}"))
         with (OUT / "books.jsonl").open("a") as f:

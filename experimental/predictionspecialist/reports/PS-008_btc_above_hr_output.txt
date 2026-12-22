@@ -1,0 +1,16 @@
+
+btc_above_hr: pool $40/day, snapshots 50605, target met both sides 10526, qualifying 1858 (3.7%), one-sided 13527
+  quote 100/side per market: pool income $0.001 to $0.004 a day (two ticks back .. at best); through-fill rate 4.93% of intervals, mean loss +5.53c n 3439; touch rate 16.19%, mean loss +1.33c n 11371
+    net best case (income at best, strict through-fills): $-1551.18 a day per market-side, se 259.98, t -5.97, intervals 70544, expiry times 24
+      first half: $-1851.22 a day, t -4.36
+      second half: $-1219.52 a day, t -4.48
+    net PRIMARY (income two ticks back, touch fills): $-1237.08 a day per market-side, se 439.39, t -2.82, intervals 70544, expiry times 24
+      first half: $-1566.55 a day, t -3.47
+      second half: $-872.88 a day, t -1.10
+  quote 1000/side per market: pool income $0.005 to $0.009 a day (two ticks back .. at best); through-fill rate 4.93% of intervals, mean loss +5.53c n 3439; touch rate 16.19%, mean loss +1.33c n 11371
+    net best case (income at best, strict through-fills): $-15511.87 a day per market-side, se 2599.81, t -5.97, intervals 70544, expiry times 24
+      first half: $-18512.26 a day, t -4.36
+      second half: $-12195.24 a day, t -4.48
+    net PRIMARY (income two ticks back, touch fills): $-12370.81 a day per market-side, se 4393.92, t -2.82, intervals 70544, expiry times 24
+      first half: $-15665.54 a day, t -3.47
+      second half: $-8728.81 a day, t -1.10

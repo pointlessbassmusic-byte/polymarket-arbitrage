@@ -175,6 +175,8 @@ Registered 2026-12-21. Parent: OVERLOOKED.md item 20; approved by Mandel 2026-12
 
 *Amendment (before data)* 2026-12-22, third note, before any scoring (Mandel's review): the recorder asks for an outcome once, five minutes after expiry. `ps008_score.py fill` now fetches every missing outcome of an expired recorded market before a program is scored, so markets are not lost by when they happened to settle.
 
+**Result 2026-12-22: btc_above_hr NOT SUPPORTED (one of 11 programs; the other ten are still recording).** Scored once at 22:55Z on 24.07 recorded hours, 50,605 snapshots, 24 expiry times (nine strikes nearest the index). PRIMARY, 100 contracts a side: -$1,237 a day per market-side if refilled at every snapshot (se 439, t -2.82), negative in both halves (-1,567, -873); best case (income at the best, strict through-fills) -$1,551 (t -5.97). Pool income is $0.001 to $0.004 a day per market-side because only 3.7% of snapshots qualify. A touch fill loses 1.33c a contract (n 11,371), a through-fill 5.53c (n 3,439). The dollar loss scales with the assumed refill at every snapshot and is not a forecast; the conclusion does not depend on it: one 100-contract touch fill loses about $1.33, so the whole $40 daily pool would pay for about 30 fills. Limits: the book is a 30 s copy, so fill timing is known only to within 30 s; the income split across 93 strikes is an assumption; no strikes were recorded from about 21:00 to 22:00Z on either day while the other programs recorded, so the per-day scaling to 24 hours is slightly high. Output: reports/PS-008_btc_above_hr_output.txt.
+
 ## PS-009 previous-window-continuation-15m
 
 Registered 2026-12-21. Parent: none. Family: window-to-window dependence (2 directions, pooled over 5 series).
