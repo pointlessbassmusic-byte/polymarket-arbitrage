@@ -7,7 +7,7 @@
           fav_win+dog_covers, ml+total (independent)
 Leg prices are the price of each leg AS SELECTED. Enter the midpoint of bid and ask; entering the ask makes the
 fair value about 1c too high per leg. --theta 0.11 is the app's first fee tier;
-use 0.0695 for API orders. The margin is the calibration error measured on unseen dates (3 points crypto, 4 sports).
+use 0.0695 for API orders. The margin is the calibration error measured on unseen dates (3 points crypto, 7 sports: CS-008 ran up to 5 points high by thirds and 8 on one shape).
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -36,7 +36,7 @@ def main(a):
         key = f"{c1}-{c2}" if f"{c1}-{c2}" in CRYPTO_R else f"{c2}-{c1}"
         r = CRYPTO_R[key] * (-1 if mixed else 1); margin = 0.03
     else:
-        shape, p1, p2, q = a[1], float(a[2]), float(a[3]), float(a[4]); margin = 0.04
+        shape, p1, p2, q = a[1], float(a[2]), float(a[3]), float(a[4]); margin = 0.07
         r = 0.0 if shape == "ml+total" else solve_r(*NBA_FIT[shape])
     fair = both(p1, p2, r); fee = pmus_combo_taker(q, theta); cost = q + fee
     print(f"legs {p1:.3f} x {p2:.3f}: product {p1*p2:.3f}, smaller leg {min(p1,p2):.3f}, correlation used {r:+.2f}")

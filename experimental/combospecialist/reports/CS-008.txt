@@ -1,0 +1,41 @@
+correlations solved from the fit frequencies: fh_over+game_over +0.78, fh_under+game_over -0.77, fav_win+fav_tt_over +0.69, fav_win+dog_tt_over -0.49, game_over+fav_tt_under -0.81, fav_win+dog_covers -1.00
+
+## holdout: 948 game-shape observations (158 games)
+
+| third of predictions | mean predicted | realised | gap |
+|---|---|---|---|
+| 1 | 0.091 | 0.117 | -0.026 |
+| 2 | 0.218 | 0.203 | +0.015 |
+| 3 | 0.413 | 0.364 | +0.049 |
+
+Brier: rule 0.1646, product of mids 0.1759; product minus rule +0.0113, date-clustered t +3.5
+registered bar: thirds within 4 points no; beats product with t >= 2 yes -> FAIL
+
+| shape | mean predicted | realised | mean product of mids |
+|---|---|---|---|
+| fh_over+game_over | 0.393 | 0.348 | 0.252 |
+| fh_under+game_over | 0.110 | 0.139 | 0.250 |
+| fav_win+fav_tt_over | 0.430 | 0.348 | 0.326 |
+| fav_win+dog_tt_over | 0.256 | 0.222 | 0.328 |
+| game_over+fav_tt_under | 0.100 | 0.139 | 0.251 |
+| fav_win+dog_covers | 0.154 | 0.171 | 0.327 |
+
+## fit: 1572 game-shape observations (262 games)
+
+| third of predictions | mean predicted | realised | gap |
+|---|---|---|---|
+| 1 | 0.095 | 0.088 | +0.007 |
+| 2 | 0.234 | 0.229 | +0.005 |
+| 3 | 0.418 | 0.408 | +0.010 |
+
+Brier: rule 0.1608, product of mids 0.1795; product minus rule +0.0186, date-clustered t +9.1
+registered bar: thirds within 4 points yes; beats product with t >= 2 yes -> PASS
+
+| shape | mean predicted | realised | mean product of mids |
+|---|---|---|---|
+| fh_over+game_over | 0.392 | 0.363 | 0.251 |
+| fh_under+game_over | 0.111 | 0.107 | 0.252 |
+| fav_win+fav_tt_over | 0.440 | 0.450 | 0.341 |
+| fav_win+dog_tt_over | 0.271 | 0.260 | 0.340 |
+| game_over+fav_tt_under | 0.100 | 0.084 | 0.251 |
+| fav_win+dog_covers | 0.179 | 0.187 | 0.339 |

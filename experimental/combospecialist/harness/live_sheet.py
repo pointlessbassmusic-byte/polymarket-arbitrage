@@ -92,12 +92,12 @@ def nba(maxgames=4):
               + " ".join(f"{names[i]} team total {m['line']} (Over {b['mid']:.2f})." for i, (m, b) in tts.items() if m) + "\n")
         print(HEAD)
         if tot and fh:
-            print(line(f"1st-half Over {fh['line']} + game Over {tot['line']}", fq["mid"], tq["mid"], R["fh_over+game_over"], 0.04))
-            print(line(f"1st-half Under {fh['line']} + game Under {tot['line']}", 1 - fq["mid"], 1 - tq["mid"], R["fh_over+game_over"], 0.04))
+            print(line(f"1st-half Over {fh['line']} + game Over {tot['line']}", fq["mid"], tq["mid"], R["fh_over+game_over"], 0.07))
+            print(line(f"1st-half Under {fh['line']} + game Under {tot['line']}", 1 - fq["mid"], 1 - tq["mid"], R["fh_over+game_over"], 0.07))
         if favi in tts and tts[favi][0]:
             m, b = tts[favi]
-            print(line(f"{names[favi]} win + {names[favi]} team total Over {m['line']}", pf, b["mid"], R["fav_win+fav_tt_over"], 0.04))
-        if tot: print(line(f"{names[favi]} win + game Over {tot['line']} (independent)", pf, tq["mid"], 0.0, 0.04))
+            print(line(f"{names[favi]} win + {names[favi]} team total Over {m['line']}", pf, b["mid"], R["fav_win+fav_tt_over"], 0.07))
+        if tot: print(line(f"{names[favi]} win + game Over {tot['line']} (independent)", pf, tq["mid"], 0.0, 0.07))
 
 if __name__ == "__main__":
     a = sys.argv[1:] or ["crypto", "nba"]

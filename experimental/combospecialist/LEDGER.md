@@ -235,6 +235,9 @@ Trial counter after this row: 29 registered, 28 judged, 1 not run (CS-001).
 
 Trial counter after this row: 36 registered, 29 judged, 7 not run (CS-001 blocked by Kalshi; CS-007's six cells
 paused, see the amendment of 2026-12-22).
+| 2026-12-22 | CS-008 | NOT SUPPORTED (fails the calibration part) | Hold-out, 158 NBA games x 6 shapes = 948 observations. Predicted against realised by thirds: 0.091 / 0.117, 0.218 / 0.203, 0.413 / 0.364; the top third is 4.9 points high against a bar of 4. The rule beats the product of the mids: Brier 0.1646 against 0.1759, date-clustered t 3.5. By shape, predicted / realised: first-half Over + game Over 0.393 / 0.348; first-half Under + game Over 0.110 / 0.139; favourite wins + its team total Over 0.430 / 0.348; favourite wins + underdog team total Over 0.256 / 0.222; game Over + favourite team total Under 0.100 / 0.139; favourite wins + underdog covers 0.154 / 0.171. Most of the miss is in the legs, not the correlation: favourites won 59.5% of hold-out games against a pre-game price near 66%. The rule is far better than the leg product and is good to about 5 to 8 cents on 158 games, so the quote checker's sports margin is raised from 4 to 7 cents. | (this commit) |
+
+Trial counter after this row: 37 registered, 30 judged, 7 not run.
 
 ## Amendments (append only)
 
