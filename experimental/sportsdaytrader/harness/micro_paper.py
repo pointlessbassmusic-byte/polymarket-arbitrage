@@ -116,7 +116,7 @@ def settle_gone(S: dict) -> None:
             px = bbo(slug)["settle"]
         except Exception:  # noqa: BLE001
             px = None
-        if px is not None:
+        if px in (0.0, 1.0):                                  # a mark such as 0.99 is not a final settlement
             close(S, slug, px if S["pos"][slug]["side"] == "long" else 1 - px, "settle", now)
 
 
