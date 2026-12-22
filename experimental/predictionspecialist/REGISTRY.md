@@ -202,6 +202,8 @@ Registered 2026-12-21. Parent: PS-008 (same method); OVERLOOKED.md item 20. Fami
 
 *Amendment (before data)* 2026-12-22, hosting: the forward record moves from the chat container to one hosted module, hosted_recorder.py (Mandel's deploy/recorder contract), limited to one gateway call a second. On the host each daily-pool book is read about every 90 s instead of every 30 s, dated by transactTime; with a 1,800 s markout the statistic is unchanged, and through/touch fills are detected on 90 s steps (stated with the result). Rows from the chat container and from the host are pooled; the 5-day minimum counts days with at least 20 hours of rows from either.
 
+*Amendment (before data)* 2026-12-22, hosting, second note (Mandel's review): the hosted recorder reads only the 12 above-day strikes (7 BTC, 5 ETH). The eight daily Up/Down pools are already stored on the box every 30 s with transactTime by mandel.recorders.pmus_pools, so for those the host part of the record is that recorder's raw rows. Statistic and minimum unchanged; its row format still has to be mapped in the box version of the scorer, before anything is scored.
+
 ## PS-011 thin-book-lag-polymarket-us-15m
 
 Registered 2026-12-21. Parent: BRIEF item 4; OVERLOOKED.md item 16. Family: underlying lead (2 coin groups x 1 threshold; alts are the primary, majors the control).

@@ -10,13 +10,17 @@ What it records (all from https://gateway.polymarket.us unless said):
              book's own transactTime (top five levels, last-trade fields). Feeds PS-016, PS-017, PS-021 and the
              forward reads of PS-014/015/019.
   windows    four minutes after each window closes: strike, settlement value and outcome of each coin's event.
-  daily      the books of the daily markets with a liquidity incentive program (PS-010), each about every 90 s.
+  daily      the books of the 7 BTC and 5 ETH above-day strikes nearest the index that carry an incentive program
+             (PS-010), each about every 90 s. The eight daily Up/Down pools are NOT read here: the installed
+             mandel.recorders.pmus_pools already stores them every 30 s with full depth and transactTime.
   coinbase   one read of the newest public trades for five coins one second before each window opens (PS-017),
              from https://api.exchange.coinbase.com.
 
-Rate: never more than ONE gateway call a second (a single paced caller); about 45 a minute in steady state. Coinbase:
-five calls per 15 minutes. A 429 or 403 backs off 5 minutes, doubling to an hour; a 5xx or network error backs off
-one minute. Every backoff and every restart is written as a gap; nothing is filled in afterwards.
+Rate: never more than ONE gateway call a second (a single paced caller); about 25 a minute in steady state. Coinbase:
+five calls per 15 minutes. Refusals are per host and saved in summary.json, so a restart does not shorten them: 401 or
+403 stops that host for 24 hours; 429 for 5 minutes, doubling to an hour; a 5xx or network error for one minute. Every
+stand-down and every restart is written as a gap; nothing is filled in afterwards. A failed or malformed read is
+counted, is not written, and does not move last_write; last_good gives the last good row per stream.
 
 Files under $MANDEL_REC_STATE: <stream>-YYYYMMDD.jsonl (yesterday's files are gzipped at the day change),
 summary.json (counts per stream and day, last write, gaps; a few kB). summary.json carries counts only: every test
@@ -33,30 +37,38 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 G = "https://gateway.polymarket.us"
 CB = "https://api.exchange.coinbase.com"
 COINS = ["btc", "eth", "sol", "xrp", "doge", "bnb", "hype", "zec"]
 CBP = {"btc": "BTC-USD", "eth": "ETH-USD", "sol": "SOL-USD", "xrp": "XRP-USD", "doge": "DOGE-USD"}
-PROGS = {"crypto_btc_updown_1d": "btc_updown_1d", "crypto_alt_updown_1d": "alt_updown_1d", "metals_gold_updown_1d": "gold_updown_1d",
-         "metals_silver_updown_1d": "silver_updown_1d", "energy_wti_up_down_1d": "wti_updown_1d", "energy_natgas_up_down_1d": "natgas_updown_1d",
-         "crypto_btc_above_day": "btc_above_day", "crypto_alt_above_day": "alt_above_day"}
 MIN_GAP = 1.05           # seconds between gateway calls
-DAILY_PER_CYCLE = 13     # daily-pool books read in each 30 s cycle
+DAILY_PER_CYCLE = 4      # above-day books read in each 30 s cycle, so each of the 12 about every 90 s
+REFUSED_S = 24 * 3600    # a 401 or 403 stops that host for a day
+clock, nap = time.time, time.sleep
+
+
+def fetch(url, timeout):
+    """One keyless GET -> decoded JSON. The only network call in this file (replaced in the offline tests)."""
+    req = urllib.request.Request(url, headers={"User-Agent": "research-recorder/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as f:
+        return json.load(f)
 
 
 class Rec:
     def __init__(self, state):
         self.state = Path(state)
         self.state.mkdir(parents=True, exist_ok=True)
-        self.last_call, self.backoff, self.day = 0.0, 0, None
-        sf = self.state / "summary.json"
+        self.last_call, self.day = 0.0, None
         try:
-            self.s = json.loads(sf.read_text())
+            self.s = json.loads((self.state / "summary.json").read_text())
         except Exception:
-            self.s = dict(name="predictionspecialist", started=self.iso(time.time()), counts={}, errors={}, gaps=[], last_write=None)
-        now = time.time()
-        lw = self.s.get("last_write_ts")
+            self.s = dict(name="predictionspecialist", started=self.iso(clock()))
+        for k in ("counts", "failed", "malformed", "errors", "hosts", "last_good"):
+            self.s.setdefault(k, {})                       # hosts: {host: {until, why, backoff}}, read back at start
+        self.s.setdefault("gaps", [])
+        now, lw = clock(), self.s.get("last_write_ts")
         if lw and now - lw > 90:
             self.gap(lw, now, "restart")
         self.s["restarts"] = self.s.get("restarts", 0) + 1
@@ -66,28 +78,55 @@ class Rec:
         return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def gap(self, a, b, why):
-        self.s["gaps"] = (self.s.get("gaps") or [])[-299:] + [dict(start=self.iso(a), end=self.iso(b), seconds=int(b - a), why=why)]
+        self.s["gaps"] = self.s["gaps"][-299:] + [dict(start=self.iso(a), end=self.iso(b), seconds=int(b - a), why=why)]
 
     def save(self):
         tmp = self.state / "summary.json.tmp"
         tmp.write_text(json.dumps(self.s, indent=1))
         tmp.replace(self.state / "summary.json")
 
+    def bump(self, table, stream):
+        """One more event of this stream today; old days are folded into a total so the summary stays small."""
+        day = self.iso(clock())[:10].replace("-", "")
+        c = self.s[table].setdefault(stream, {})
+        c[day] = c.get(day, 0) + 1
+        if len(c) > 45:
+            old = sorted(k for k in c if k != "earlier")[0]
+            c["earlier"] = c.get("earlier", 0) + c.pop(old)
+
     def write(self, stream, row):
-        t = time.time()
-        day = datetime.fromtimestamp(t, timezone.utc).strftime("%Y%m%d")
+        """Append one GOOD row. last_write moves here and nowhere else."""
+        t = clock()
+        day = self.iso(t)[:10].replace("-", "")
         if day != self.day:
-            if self.day:
-                self.rotate(day)
+            self.rotate(day)
             self.day = day
         with (self.state / f"{stream}-{day}.jsonl").open("a") as f:
             f.write(json.dumps(row, separators=(",", ":")) + "\n")
-        c = self.s["counts"].setdefault(stream, {})
-        c[day] = c.get(day, 0) + 1
-        if len(c) > 45:                                    # keep the summary small: fold old days into a total
-            old = sorted(k for k in c if k != "earlier")[0]
-            c["earlier"] = c.get("earlier", 0) + c.pop(old)
+        self.bump("counts", stream)
         self.s["last_write"], self.s["last_write_ts"] = self.iso(t), t
+        self.s["last_good"][stream] = self.iso(t)          # per stream: one live stream cannot hide a dead one
+
+    def record(self, stream, url, parse, timeout=6):
+        """Read, parse, write. A failed read is counted as failed, an unexpected shape as malformed; neither is
+        written, neither moves last_write, and neither ends the process. A host that is stood down is not asked."""
+        if self.down(url):
+            return False
+        j = self.get(url, timeout)
+        if j is None:
+            self.bump("failed", stream)
+            return False
+        try:
+            row = parse(j)
+        except Exception as e:
+            self.bump("malformed", stream)
+            self.s["last_malformed"] = f"{self.iso(clock())} {stream} {type(e).__name__}: {str(e)[:80]}"
+            return False
+        if not row:
+            self.bump("failed", stream)                    # answered, but with nothing in it
+            return False
+        self.write(stream, row)
+        return True
 
     def rotate(self, today):
         for f in self.state.glob("*.jsonl"):
@@ -96,37 +135,46 @@ class Rec:
                     shutil.copyfileobj(a, b)
                 f.unlink()
 
-    def get(self, url, timeout=6, gateway=True):
-        """One paced GET. Returns the decoded JSON, or None after recording the error (and backing off when refused)."""
-        if gateway:
-            w = self.last_call + MIN_GAP - time.time()
+    def down(self, url):
+        return clock() < (self.s["hosts"].get(urlsplit(url).hostname) or {}).get("until", 0)
+
+    def stand_down(self, host, code):
+        """401 and 403 are a refusal: 24 hours. 429: 5 minutes, doubling to an hour. 5xx or network: a minute.
+        Saved at once, so a restart does not shorten it; logged as a gap with its planned end."""
+        h = self.s["hosts"].setdefault(host, {})
+        if code in (401, 403):
+            secs = REFUSED_S
+        elif code == 429:
+            secs = h["backoff"] = min(3600, max(300, 2 * h.get("backoff", 0)))
+        else:
+            secs = 60
+        now = clock()
+        h.update(until=now + secs, until_iso=self.iso(now + secs), why=str(code))
+        self.gap(now, now + secs, f"{host} stood down after {code}")
+        self.save()
+
+    def get(self, url, timeout=6):
+        """One GET, never to a host that is stood down. Decoded JSON, or None after recording the error."""
+        host = urlsplit(url).hostname
+        if self.down(url):
+            return None
+        if host == urlsplit(G).hostname:
+            w = self.last_call + MIN_GAP - clock()
             if w > 0:
-                time.sleep(w)
-            self.last_call = time.time()
+                nap(w)
+            self.last_call = clock()
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "research-recorder/1.0", "Accept": "application/json"})
-            j = json.load(urllib.request.urlopen(req, timeout=timeout))
-            if gateway:
-                self.backoff = 0
+            j = fetch(url, timeout)
+            self.s["hosts"].get(host, {}).pop("backoff", None)
             return j
         except urllib.error.HTTPError as e:
             code = e.code
         except Exception as e:
             code = type(e).__name__
-        self.s["errors"][str(code)] = self.s["errors"].get(str(code), 0) + 1
-        if not gateway or code == 404:
-            return None
-        if code in (429, 403):
-            self.backoff = min(3600, max(300, self.backoff * 2))
-        elif not isinstance(code, int) or code >= 500:
-            self.backoff = 60
-        else:
-            return None
-        a = time.time()
-        self.save()
-        time.sleep(self.backoff)
-        self.gap(a, time.time(), f"backoff after {code}")
-        return None
+        self.s["errors"][f"{host} {code}"] = self.s["errors"].get(f"{host} {code}", 0) + 1
+        if code in (401, 403, 429) or not isinstance(code, int) or code >= 500:
+            self.stand_down(host, code)
+        return None                                        # a 404 or other 4xx is only counted: that item is not there
 
 
 def eslug(c, w):
@@ -148,27 +196,98 @@ def near(side, sign):
     return [[x["px"]["value"], x["qty"]] for x in side if sign * (best - float(x["px"]["value"])) <= 0.0801]
 
 
-def daily_markets(r):
+def ladder(r):
+    """The BTC and ETH above-day strikes nearest the index that carry an incentive program: [(prog, slug)].
+    The index value only chooses strikes. Raises on an unexpected shape; the caller counts it."""
     out = []
-    for q, n in (("updown-1d", 0), ("cpc-btc-above-day", 7), ("cpceth-eth-above-day", 5)):
+    for q, asset, prog, n in (("cpc-btc-above-day", "btc", "btc_above_day", 7), ("cpceth-eth-above-day", "eth", "alt_above_day", 5)):
         j = r.get(f"{G}/v1/incentives?page_size=100&statuses=active&query={q}", 8) or {}
-        ms = []
-        for x in j.get("programs", []):
-            if x.get("instrumentState") != "INSTRUMENT_STATE_OPEN":
-                continue
-            pid = (x.get("timePeriods") or [{}])[0].get("programId", "")
-            prog = next((v for k, v in PROGS.items() if pid.startswith(k)), None)
-            if prog:
-                ms.append((prog, x["marketSlug"]))
-        if n:
-            a = "btc" if "btc" in q else "eth"
-            h = r.get(f"{G}/v1/asset-prices/history?assets=crypto:{a}&from={int(time.time()) - 20}&to=0&bucket=ASSET_PRICE_BUCKET_1S", 8) or {}
-            cs = [k for s in h.get("series", []) for k in s.get("candles", [])]
-            px = float(cs[-1]["close"]) if cs else None
-            ms = [m for m in ms if m[1].rsplit("-", 1)[1].isdigit()]
-            ms = sorted(ms, key=lambda m: abs(float(m[1].rsplit("-", 1)[1]) - px))[:n] if px else []
-        out += ms
+        h = r.get(f"{G}/v1/asset-prices/history?assets=crypto:{asset}&from={int(clock()) - 20}&to=0&bucket=ASSET_PRICE_BUCKET_1S", 8) or {}
+        cs = [k for s in h.get("series", []) for k in s.get("candles", [])]
+        ms = [x["marketSlug"] for x in j.get("programs", []) if x.get("instrumentState") == "INSTRUMENT_STATE_OPEN"
+              and (x.get("timePeriods") or [{}])[0].get("programId", "").startswith("crypto_" + prog)]
+        ms = [m for m in ms if m.rsplit("-", 1)[1].isdigit()]
+        if cs:
+            px = float(cs[-1]["close"])
+            out += [(prog, m) for m in sorted(ms, key=lambda m: abs(float(m.rsplit("-", 1)[1]) - px))[:n]]
     return out
+
+
+def p_crypto15(c, w):
+    def f(j):
+        md = j.get("marketData") or {}
+        if not md:
+            return None
+        st = md.get("stats") or {}
+        return dict(c=c, w=w, t=round(clock(), 2), tt=md["transactTime"], b=levels(md.get("bids")), o=levels(md.get("offers")),
+                    ltp=(st.get("lastTradePx") or {}).get("value"), ltq=st.get("lastTradeQty"), ltt=st.get("lastTradeSetTime"),
+                    vol=st.get("sharesTraded"), oi=st.get("openInterest"))
+    return f
+
+
+def p_daily(prog, slug):
+    def f(j):
+        md = j.get("marketData") or {}
+        return md and dict(p=prog, m=slug, t=round(clock(), 2), tt=md["transactTime"], b=near(md.get("bids"), 1), o=near(md.get("offers"), -1))
+    return f
+
+
+def p_window(c, w):
+    def f(j):
+        mk = ((j.get("event") or {}).get("markets") or [None])[0]
+        if not mk:
+            return None
+        a = mk.get("assetPriceTerms") or {}
+        return dict(c=c, w=w, status=mk.get("status"), strike=(a.get("priceToBeat") or {}).get("value"),
+                    settle=(a.get("settlementPrice") or {}).get("value"), prices=mk.get("outcomePrices"), fee=mk.get("feeCoefficient"))
+    return f
+
+
+def p_coinbase(c, w):
+    def f(j):
+        return j and dict(c=c, w=w, t=round(clock(), 2), tr=[[x["time"], x["side"], x["size"], x["price"]] for x in j])
+    return f
+
+
+class Loop:
+    def __init__(self, r):
+        self.r, self.daily, self.daily_at, self.di, self.pending, self.cb_done = r, [], 0.0, 0, [], None
+
+    def cycle(self):
+        """One 30 s cycle (the caller sleeps out the rest of it)."""
+        r, t0 = self.r, clock()
+        w = int(t0 // 900) * 900
+        nxt = w + 900
+        soon = nxt - t0 < 45                               # the last cycle before an open keeps clear of the open
+        if w not in self.pending:
+            self.pending.append(w)                         # its events are read four minutes after it closes
+        for c in COINS:                                    # eight books, one per coin, once per 30 s copy
+            r.record("crypto15", f"{G}/v1/markets/{mslug(c, w)}/book", p_crypto15(c, w))
+        if not soon and not r.down(G):
+            if clock() - self.daily_at > 600:
+                self.daily_at = clock()
+                try:
+                    self.daily = ladder(r) or self.daily
+                except Exception as e:
+                    r.bump("malformed", "ladder")
+                    r.s["last_malformed"] = f"{r.iso(clock())} ladder {type(e).__name__}: {str(e)[:80]}"
+            for _ in range(min(DAILY_PER_CYCLE, len(self.daily))):
+                prog, slug = self.daily[self.di % len(self.daily)]
+                self.di += 1
+                r.record("daily", f"{G}/v1/markets/{slug}/book", p_daily(prog, slug))
+            for w0 in [p for p in self.pending if clock() >= p + 900 + 240]:
+                self.pending.remove(w0)
+                for c in COINS:
+                    r.record("windows", f"{G}/v1/events/slug/{eslug(c, w0)}", p_window(c, w0), 8)
+        self.pending = self.pending[-8:]                   # after a long stand-down only the last two hours are asked for
+        if nxt - clock() < 32 and self.cb_done != nxt and clock() < nxt + 1:
+            self.cb_done = nxt
+            nap(max(0, nxt - 1.0 - clock()))               # Coinbase trades at open - 1 s; skipped if already late
+            for c, p in CBP.items():
+                r.record("coinbase", f"{CB}/products/{p}/trades?limit=1000", p_coinbase(c, nxt), 5)
+        r.s["daily_markets"], r.s["alive"] = len(self.daily), r.iso(clock())
+        r.save()
+        return t0
 
 
 def main():
@@ -178,49 +297,10 @@ def main():
         r.save()
         raise SystemExit(0)
     signal.signal(signal.SIGTERM, stop)
-    daily, daily_at, di = [], 0.0, 0
-    pending, cb_done, cycle = [], None, 0
+    loop = Loop(r)
     while True:
-        t0 = time.time()
-        w = int(t0 // 900) * 900
-        if w + 900 not in [p[0] for p in pending]:
-            pending.append((w + 900, w))                   # this window's close: read its events four minutes later
-        for c in COINS:                                    # eight books, one per coin, once per 30 s copy
-            md = (r.get(f"{G}/v1/markets/{mslug(c, w)}/book") or {}).get("marketData") or {}
-            st = md.get("stats") or {}
-            r.write("crypto15", dict(c=c, w=w, t=round(time.time(), 2), tt=md.get("transactTime"), b=levels(md.get("bids")), o=levels(md.get("offers")),
-                                     ltp=(st.get("lastTradePx") or {}).get("value"), ltq=st.get("lastTradeQty"), ltt=st.get("lastTradeSetTime"),
-                                     vol=st.get("sharesTraded"), oi=st.get("openInterest"), ok=bool(md)))
-        if time.time() - daily_at > 600 and not w + 900 - time.time() < 45:
-            new = daily_markets(r)
-            daily, daily_at = (new or daily), time.time()
-        nxt = w + 900
-        soon = nxt - time.time() < 32                      # the last cycle before an open keeps clear of the open
-        for _ in range(0 if soon else min(DAILY_PER_CYCLE, len(daily))):
-            prog, slug = daily[di % len(daily)]
-            di += 1
-            md = (r.get(f"{G}/v1/markets/{slug}/book") or {}).get("marketData") or {}
-            r.write("daily", dict(p=prog, m=slug, t=round(time.time(), 2), tt=md.get("transactTime"), b=near(md.get("bids"), 1), o=near(md.get("offers"), -1), ok=bool(md)))
-            if time.time() - t0 > 24:
-                break
-        for close, w0 in [p for p in pending if time.time() >= p[0] + 240]:
-            pending.remove((close, w0))
-            for c in COINS:
-                e = (r.get(f"{G}/v1/events/slug/{eslug(c, w0)}", 8) or {}).get("event") or {}
-                mk = (e.get("markets") or [{}])[0]
-                a = mk.get("assetPriceTerms") or {}
-                r.write("windows", dict(c=c, w=w0, status=mk.get("status"), strike=(a.get("priceToBeat") or {}).get("value"),
-                                        settle=(a.get("settlementPrice") or {}).get("value"), prices=mk.get("outcomePrices"), fee=mk.get("feeCoefficient")))
-        if soon and cb_done != nxt and time.time() < nxt + 1:   # Coinbase trades at open - 1 s; skipped if already late
-            time.sleep(max(0, nxt - 1.0 - time.time()))
-            for c, p in CBP.items():
-                tr = r.get(f"{CB}/products/{p}/trades?limit=1000", 5, gateway=False) or []
-                r.write("coinbase", dict(c=c, w=nxt, t=round(time.time(), 2), tr=[[x["time"], x["side"], x["size"], x["price"]] for x in tr] if isinstance(tr, list) else []))
-            cb_done = nxt
-        cycle += 1
-        r.s["daily_markets"] = len(daily)
-        r.save()
-        time.sleep(max(0, t0 + 30 - time.time()))
+        t0 = loop.cycle()
+        nap(max(0, t0 + 30 - clock()))
 
 
 if __name__ == "__main__":
