@@ -29,6 +29,7 @@ from typing import Optional
 
 BASE = "https://api.elections.kalshi.com"
 PREFIX = "/trade-api/v2"
+PUBLIC_HOSTS = ("gateway.polymarket.us",)      # keyless second-venue reads a job may make; nothing else
 MIN_INTERVAL_S = 0.5               # two calls a second at most: a tenth of the Basic tier's read budget
 
 
@@ -75,6 +76,7 @@ class Reader:
         self.key_id, self.key, self.clock, self.sleep = key_id, key, clock, sleep
         self.http = http
         self.calls, self._last = 0, 0.0
+        self.public_http, self.public_calls, self._last_public = None, 0, 0.0   # a separate client: never the signed one
 
     def get(self, path: str, params: Optional[dict] = None) -> dict:
         """One signed GET under /trade-api/v2. Any other method does not exist here."""
@@ -94,6 +96,26 @@ class Reader:
         self._last, self.calls = self.clock(), self.calls + 1
         if r.status_code in (401, 403, 429):
             raise Refused(f"{r.status_code} on GET {path}: stopped, not retried")
+        r.raise_for_status()
+        return r.json()
+
+    def public_get(self, url: str, params: Optional[dict] = None) -> dict:
+        """One KEYLESS GET to an allowlisted public host, for a job that must read a second venue in the same second.
+        It carries no Kalshi header and no credential of any kind; at most one call a second; a refusal stops the run."""
+        from urllib.parse import urlsplit
+        u = urlsplit(url)
+        if u.scheme != "https" or u.hostname not in PUBLIC_HOSTS:
+            raise ValueError(f"host not allowed for a public read: {u.hostname}")
+        wait = self._last_public + 1.0 - self.clock()
+        if wait > 0:
+            self.sleep(wait)
+        if self.public_http is None:
+            import httpx
+            self.public_http = httpx.Client(timeout=20, headers={"User-Agent": "research-reader", "Accept": "application/json"})
+        r = self.public_http.get(url, params=params or None)
+        self._last_public, self.public_calls = self.clock(), self.public_calls + 1
+        if r.status_code in (401, 403, 429):
+            raise Refused(f"{r.status_code} on public GET {u.hostname}{u.path}: stopped, not retried")
         r.raise_for_status()
         return r.json()
 

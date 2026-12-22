@@ -97,3 +97,16 @@ def test_a_job_gets_the_reader_and_the_data_directory_after_the_scope_check(monk
     monkeypatch.setenv("MANDEL_KALSHI_DATA", str(tmp_path))
     assert K.main(["job", "fake_job"]) == 0
     assert seen == {"calls": 1, "out": tmp_path} and (tmp_path / "summary").is_dir()
+
+
+def test_a_public_read_goes_only_to_an_allowlisted_host_and_carries_no_key():
+    r, http, _ = _reader([])
+    pub = Http([Resp(200, {"ok": 1}), Resp(429, {})])
+    r.public_http = pub
+    assert r.public_get("https://gateway.polymarket.us/v1/markets/x/book") == {"ok": 1}
+    assert pub.seen[0][2] is None and http.seen == []                       # no headers passed, the signed client untouched
+    with pytest.raises(K.Refused):
+        r.public_get("https://gateway.polymarket.us/v1/markets/x/book")
+    for bad in ("https://api.elections.kalshi.com/trade-api/v2/portfolio/orders", "http://gateway.polymarket.us/x", "https://example.com/"):
+        with pytest.raises(ValueError):
+            r.public_get(bad)
