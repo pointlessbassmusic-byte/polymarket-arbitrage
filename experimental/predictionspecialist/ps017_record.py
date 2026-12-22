@@ -42,7 +42,7 @@ if __name__ == "__main__":
                 f.write(json.dumps(r) + "\n")
         time.sleep(max(0, T + 2 - time.time()))
         with (OUT / "ticks.jsonl").open("a") as f:
-            while time.time() < T + 70:
+            while time.time() < T + 100:   # 2026-12-22: to T+100 so the first copy dated after T+60 is always read
                 tick = time.time()
                 for r in pool.map(lambda c: sh.snap(c, T), sh.COINS):
                     f.write(json.dumps(r) + "\n")

@@ -1,13 +1,89 @@
 """PS-016 score: the shadow orders. A shadow bid at the best bid of the reversal side, read at the first tick
 after the open, cancelled 120 s after the open if no public trade printed at or through it.
-Written before any shadow tick was read. Usage: python3 ps016_score.py"""
+Written before any shadow tick was read. Usage: python3 ps016_score.py
+2026-12-22 amendment (before any scoring): the keyless book is a copy refreshed every 30 s, so every tick is dated
+by the book's transactTime (older ticks: by the window's refresh grid, rebuilt from an observed change) and the
+ticks are collapsed to one row per copy. A signal is kept only if the streak recomputed from the index candles
+stamped T-1 (the settlement values) agrees with the side that was logged."""
 import json
 import math
 import os
 from collections import defaultdict
 from pathlib import Path
 
+import time
+import urllib.request
+from datetime import datetime
+
 D = Path(os.environ.get("PS_DATA_DIR", "ps_data")) / "ps016"
+drop = defaultdict(int)
+
+
+def tts(s):
+    return datetime.fromisoformat(s[:26].rstrip("Z") + "+00:00").timestamp()
+
+
+def dated(tk):
+    """Ticks of one window -> one row per book copy, each with 't' replaced by the copy's own time. None if undatable."""
+    tk = sorted(tk, key=lambda r: r["t"])
+    key = lambda r: (r["bid"], r["ask"], r["vol"], r["ltp"], r.get("ltt"))
+    if all(r.get("tt") for r in tk):
+        out = {}
+        for r in tk:
+            out.setdefault(r["tt"], dict(r, t=tts(r["tt"])))
+        return sorted(out.values(), key=lambda r: r["t"])
+    ch = [b["t"] for a, b in zip(tk, tk[1:]) if key(a) != key(b) and b["t"] - a["t"] < 2.5]
+    if not ch:
+        return None
+    ph = (ch[0] - 0.5) % 30          # a change is seen up to one read (1 s) after the refresh
+    out = {}
+    for r in tk:
+        g = math.floor((r["t"] - ph) / 30) * 30 + ph
+        out.setdefault(round(g, 1), dict(r, t=g))
+    return sorted(out.values(), key=lambda r: r["t"])
+
+
+def settle_values(need):
+    """Index candle stamped T-1 for each (coin, T): the settlement value of the window ending at T. Cached."""
+    f = D / "boundary_cache.json"
+    c = json.loads(f.read_text()) if f.exists() else {}
+    for coin, T in sorted(need):
+        k = f"{coin}:{T}"
+        if k in c:
+            continue
+        try:
+            u = f"https://gateway.polymarket.us/v1/asset-prices/history?assets=crypto:{coin}&from={T - 3}&to={T + 1}&bucket=ASSET_PRICE_BUCKET_1S"
+            j = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-reader/1.0"}), timeout=8))
+            d = {int(x["timestamp"]): float(x["close"]) for s_ in j.get("series", []) for x in s_.get("candles", [])}
+            c[k] = d.get(T - 1)
+        except Exception:
+            c[k] = None
+        time.sleep(0.25)
+    f.write_text(json.dumps(c))
+    return c
+
+
+def recheck(sig):
+    """Keep a signal only if the venue-settlement streak ending at its open has length >= 3 and the same side."""
+    c = settle_values({(k[0], k[1] - 900 * i) for k in sig for i in range(0, 10)})
+    keep = {}
+    for k, s_ in sig.items():
+        v = [c.get(f"{k[0]}:{k[1] - 900 * i}") for i in range(0, 10)]
+        outs = []
+        for x, y in zip(v, v[1:]):
+            if x is None or y is None:
+                break
+            outs.append(x >= y)
+        n = 0
+        for u in outs:
+            if u != outs[0]:
+                break
+            n += 1
+        if n >= 3 and ("no" if outs[0] else "yes") == s_["side"]:
+            keep[k] = dict(s_, streak=n)
+        else:
+            drop["signal disagrees with settlement values"] += 1
+    return keep
 
 
 PWIN = {3: 0.523, 4: 0.526, 5: 0.546}   # PS-014 win rate of the reversal side by streak length (5 = 5 or more)
@@ -41,17 +117,31 @@ def stat(v):
 
 if __name__ == "__main__":
     sig = {(r["coin"], r["w"]): r for r in map(json.loads, (D / "signals.jsonl").open()) if r["signal"]}
-    ticks = defaultdict(list)
+    sig = recheck(sig)
+    raw_ticks = defaultdict(list)
     for r in map(json.loads, (D / "ticks.jsonl").open()):
         if r["bid"] and r["ask"]:
-            ticks[(r["coin"], r["w"])].append(r)
+            raw_ticks[(r["coin"], r["w"])].append(r)
+    ticks = {}
+    for k, v in raw_ticks.items():
+        if k not in sig:
+            continue
+        d = dated(v)
+        if d is None:
+            drop["window cannot be dated (no observed change)"] += 1
+            continue
+        d = [r for r in d if r["t"] >= k[1]]          # the order is placed on the first copy dated at or after the open
+        if len(d) < 6 or d[0]["t"] > k[1] + 31 or d[-1]["t"] < k[1] + 180:
+            drop["no two-sided copy dated within 31 s of the open, or fewer than 6 copies"] += 1
+            continue
+        ticks[k] = d
     out = {}
     if (D / "outcomes.jsonl").exists():
         for r in map(json.loads, (D / "outcomes.jsonl").open()):
             pr = json.loads(r["prices"]) if isinstance(r["prices"], str) else (r["prices"] or [])
             if len(pr) == 2 and {float(pr[0]), float(pr[1])} == {0.0, 1.0}:
                 out[(r["coin"], r["w"])] = float(pr[0]) > 0.5
-    raw = {k: kelly(s["streak"], (lambda t, yes: float(t["bid"][0]) if yes else 1 - float(t["ask"][0]))(sorted(ticks[k], key=lambda r: r["t"])[0], s["side"] == "yes")) for k, s in sig.items() if len(ticks.get(k, [])) >= 100}
+    raw = {k: kelly(s["streak"], (lambda t, yes: float(t["bid"][0]) if yes else 1 - float(t["ask"][0]))(sorted(ticks[k], key=lambda r: r["t"])[0], s["side"] == "yes")) for k, s in sig.items() if k in ticks}
     tot = defaultdict(float)
     for k, w in raw.items():
         tot[k[1]] += w
@@ -59,8 +149,8 @@ if __name__ == "__main__":
     W = dict(thr=[], tch=[], settle_thr=[], settle_all=[])
     res = dict(orders=0, thr=[], tch=[], settle_thr=[], settle_all=[], first=[], spread=[], size=[], unfilled_settle=[])
     for k, s in sig.items():
-        tk = sorted(ticks.get(k, []), key=lambda r: r["t"])
-        if len(tk) < 100:
+        tk = ticks.get(k)
+        if not tk:
             continue
         yes = s["side"] == "yes"
         px = lambda r: (float(r["bid"][0]), float(r["ask"][0])) if yes else (1 - float(r["ask"][0]), 1 - float(r["bid"][0]))   # reversal-side bid, ask
@@ -98,7 +188,8 @@ if __name__ == "__main__":
                 res["unfilled_settle"].append((win == yes) - q)
     n = res["orders"]
     med = lambda v: sorted(v)[len(v) // 2] if v else float("nan")
-    print(f"shadow orders {n}; first read {med(res['first']):.1f} s after the open; spread at placement median {100*med(res['spread']):.1f}c; size at the quote median {med(res['size']):.0f}")
+    print("excluded:", dict(drop))
+    print(f"shadow orders {n}; first dated copy {med(res['first']):.1f} s after the open; spread at placement median {100*med(res['spread']):.1f}c; size at the quote median {med(res['size']):.0f}")
     print(f"through fills {len(res['thr'])} ({100*len(res['thr'])/max(n,1):.0f}%): 60 s markout {stat(res['thr'])}; held to settlement {stat(res['settle_thr'])}")
     print(f"touch fills {len(res['tch'])} ({100*len(res['tch'])/max(n,1):.0f}%): 60 s markout {stat(res['tch'])}")
     print(f"every order, as if filled at the bid (upper bound), to settlement: {stat(res['settle_all'])}")

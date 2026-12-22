@@ -1,11 +1,16 @@
 """PS-017 score: do early-window flow signals beat the ask one minute into a Polymarket US 15-minute window?
-Written before any recorded row was read. Usage: python3 ps017_score.py"""
+Written before any recorded row was read. Usage: python3 ps017_score.py
+2026-12-22 amendment (before any scoring): the keyless book is a copy refreshed every 30 s. Ticks are collapsed to
+dated copies (ps016_score.dated). The decision copy is the last one dated at or before open + 60 s; signals use
+copies up to it; the entry price is the next copy's ask (one copy, so the worse-of-two rule no longer applies)."""
 import json
 import math
 import os
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
+
+from ps016_score import dated
 
 D = Path(os.environ.get("PS_DATA_DIR", "ps_data")) / "ps017"
 FEE = 0.0695
@@ -48,14 +53,20 @@ if __name__ == "__main__":
         if buy + sell > 0:
             cbi[(r["coin"], r["w"])] = (buy - sell) / (buy + sell)
     cells = defaultdict(list)
+    skipped = defaultdict(int)
     for k, up in out.items():
-        tk = sorted(ticks.get(k, []), key=lambda r: r["t"])
+        tk = dated(ticks[k]) if ticks.get(k) else None
         w = k[1]
-        e1 = next((r for r in tk if r["t"] >= w + 60), None)
-        e2 = next((r for r in tk if e1 and r["t"] >= e1["t"] + 1.5), None)
-        if not e1 or not e2:
+        if not tk:
+            skipped["undatable or no two-sided ticks"] += 1
             continue
-        ask_y, ask_n = max(float(e1["ask"][0]), float(e2["ask"][0])), max(1 - float(e1["bid"][0]), 1 - float(e2["bid"][0]))
+        e1 = next((r for r in reversed(tk) if r["t"] <= w + 60), None)          # decision copy
+        e2 = next((r for r in tk if e1 and r["t"] > e1["t"] + 1), None)         # entry copy, 30 s later
+        if not e1 or not e2 or e1["t"] < w + 29 or e2["t"] > w + 95:
+            skipped["no decision or entry copy"] += 1
+            continue
+        tk = [r for r in tk if r["t"] <= e1["t"]]
+        ask_y, ask_n = float(e2["ask"][0]), 1 - float(e2["bid"][0])
 
         def trade(cell, yes):
             p = ask_y if yes else ask_n
@@ -85,6 +96,7 @@ if __name__ == "__main__":
             trade("C1 Coinbase pre-open taker imbalance, follow", cbi[k] > 0)
             trade("C2 Coinbase pre-open taker imbalance, fade", cbi[k] < 0)
         trade("REF buy Up one minute in (cost of taking)", True)
+    print("windows skipped:", dict(skipped))
     for c in sorted(cells):
         v = cells[c]
         ts = sorted(t for _, t in v)
