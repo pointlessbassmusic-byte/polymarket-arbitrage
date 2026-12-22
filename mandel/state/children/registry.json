@@ -303,12 +303,12 @@
     "description": "Minute, hourly and same-day trading of US stocks/ETFs and crypto (Alpaca, Coinbase data): pre-registered rules with measured costs, paper arms, candidates for the live stack. Created 2026-12-21 at the user's request; branch claude/daytrader; brief experimental/daytrader/BRIEF.md.",
     "status": "active",
     "registered_at": "2026-12-21T04:57:43.719378+00:00",
-    "last_contact": "2026-12-22T02:42:08.197153+00:00",
+    "last_contact": "2026-12-22T04:10:17.387646+00:00",
     "tags": [
       "experimental"
     ],
     "metrics": {},
-    "report_count": 15,
+    "report_count": 16,
     "guidance_count": 1
   },
   "sportsdaytrader": {
