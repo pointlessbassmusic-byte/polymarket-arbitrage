@@ -385,6 +385,27 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 - reported: the latent correlation per pair for pricing; the all-four-same share.
 - family: 1 cell. Running count of registered cells: 49.
 
+## CS-017 · Thin half-winner markets: what would the side that posts the prices earn per fill?
+
+- registered: 2026-12-22, before any half-winner ask was compared with its own result. Declared: the CS-010 fit
+  table was read (frequencies of half results, and that the three asks of a second-half winner market sum to a
+  median of 1.13 and of a first-half market to 1.05), so a positive answer for the second half is expected; the
+  open question is its size and whether it survives on the other sample.
+- why (from the day's quotes): the maker builds combo prices from the leg prices shown, and the one clearly
+  overpriced slip had a leg in one of these wide markets. Where a market is wide, the edge belongs to whoever
+  posts the prices, on the single market itself, with no combo and no combo fee.
+- statistic: for each outcome (team A, team B, tie) of each NBA half-winner market with a pre-game quote whose Yes
+  ask is under 0.97 and whose Yes bid (1 - No ask) is over 0.03: seller's margin = Yes ask - result;
+  buyer-at-bid margin = result - Yes bid. Pooled over outcomes, standard error clustered by game date.
+- pass bar: second-half markets, mean seller's margin >= 0.03 with clustered t >= 2 on the fit dates and >= 0.02
+  on the hold-out (re-used hold-out, see the amendment of 2026-12-22; the fresh sample applies).
+- reported: first-half markets; by outcome (favourite, underdog, tie); the buyer-at-bid margin; the share of
+  outcomes with a two-sided quote at all; quoted width (ask minus bid).
+- family: 1 cell. Running count of registered cells: 50.
+- limits, decisive: this measures the margin per fill at the posted price, not whether anyone trades there. No
+  volume or fill data is used. A wide market with no takers earns nothing. A pass says "worth measuring the flow",
+  not "worth posting orders".
+
 ---
 
 ## Verdicts (append only)
