@@ -89,3 +89,26 @@ Reading:
 - Earlier flat charges compared with this: 1 bp a side at the auctions was fair or generous for all but SLV; 3 bp a
   round trip inside the session was too high for SPY, QQQ and GLD and too low for SLV.
 From the next batch, costs are charged per fund and time from this table: half the spread a side.
+
+## Note added 2026-12-22: peer replication of 6.1 (verdict unchanged, nothing edited above)
+
+The options-desk session rebuilt 6.1 on the same archive (its OD-014, branch claude/options-desk, commit c126a2f).
+It found a similar mean (+3.35% of max loss a trade after USD 0.10 fees, 397 entries) but a weaker t of 1.89 using one mean per expiry month.
+
+`check06.py` reruns my trades with stricter estimators. It records nothing.
+
+| sample | trades | mean | registered t | one mean per expiry month | one mean per entry month | quarter clusters |
+|---|---|---|---|---|---|---|
+| 2019-2026 | 401 | +3.74% | 2.44 | 2.66 | 2.45 | 2.28 |
+| 2019-2022 | 201 | +3.78% | 1.29 | 1.64 | 1.37 | 1.17 |
+| 2023-2026 | 200 | +3.71% | 3.87 | 2.86 | 3.39 | 4.92 |
+
+What this says:
+
+- On my trade list the estimator is not the cause of the gap. One mean per expiry month gives t 2.66, not 1.89.
+- The fee explains the lower mean (USD 0.10 on about USD 24 of risk is about 0.4 points). It does not explain the lower t.
+- The rest of the gap is unexplained. It must come from which entries and strikes each build picks. Two honest builds of one rule disagree on whether t clears 2.
+- Both builds agree that 2019-2022 alone is weak (t 1.2 to 1.6) and that 5 of the 6 full losses fall there. The pass leans on the calm years.
+
+Consequence: treat 6.1 as a marginal pass, not a firm one. The forward record PUTSPREAD_W is unchanged: its bar (104 settled entries, clustered t of 2 or more) does not depend on this prior.
+The options-desk also found no usable volatility-state filter (Welch t 0.2).
