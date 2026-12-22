@@ -3437,10 +3437,10 @@
    "name": "cboe-PTLT-history",
    "kind": "data",
    "path": "mandel/archive/data/cboe-PTLT-history.jsonl.gz",
-   "created_at": "2026-10-15T14:28:00.116427+00:00",
-   "rows": 5467,
-   "bytes": 37055,
-   "sha256": "a3aeaaf0612adc2a4b3a0d76efa39a981a616ebf17b930122215b2326908efb7",
+   "created_at": "2026-12-22T08:08:56.090426+00:00",
+   "rows": 5514,
+   "bytes": 37480,
+   "sha256": "d512fd1a86f1a01ee0ab247e0ac1676504f16bc562608c357982c9faee0d5eb4",
    "tags": [
     "backtested",
     "cboe",
@@ -3449,7 +3449,7 @@
     "putwrite",
     "strategy-index"
    ],
-   "recipe": "GET https://cdn.cboe.com/api/global/us_indices/daily_prices/PTLT_History.csv (307 -> cdn-api.cboe.com, redirects followed) via mandel.data.cboe_strategy.fetch_cboe_strategy(symbols=['PTLT']); httpx, 0.7s pacing, 4 tries with exponential backoff on 429/5xx/transport errors, 403 = no file. available_at = 19:00 America/New_York on the index date; rows before launch 2021-03-31 are back-tested (backtest=true) and dated as published on 2021-03-31; never after observed_at (fetch time). Methodology: https://cdn-api.cboe.com/api/global/us_indices/governance/Cboe_PutWrite_Indices_Methodology.pdf. Source: Cboe Global Indices, https://www.cboe.com/us/indices/dashboard/PTLT/. Cboe website terms (https://www.cboe.com/terms/, updated 2022-11-16, s.2): personal non-commercial use only; not redistributed; local disk only (in_git=False).",
+   "recipe": "GET https://cdn.cboe.com/api/global/us_indices/daily_prices/PTLT_History.csv (307 -> cdn-api.cboe.com, redirects followed) via mandel.data.cboe_strategy.fetch_cboe_strategy(symbols=['PTLT']); httpx, 1.0s pacing, 1 tries with exponential backoff on 429/5xx/transport errors, 403 = no file. available_at = 19:00 America/New_York on the index date; rows before launch 2021-03-31 are back-tested (backtest=true) and dated as published on 2021-03-31; never after observed_at (fetch time). Methodology: https://cdn-api.cboe.com/api/global/us_indices/governance/Cboe_PutWrite_Indices_Methodology.pdf. Source: Cboe Global Indices, https://www.cboe.com/us/indices/dashboard/PTLT/. Cboe website terms (https://www.cboe.com/terms/, updated 2022-11-16, s.2): personal non-commercial use only; not redistributed; local disk only (in_git=False).",
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {day, close} (open/high/low too for SPRO, SPEN, SPAI, SPATI, LOVOL when published), index level; backtest = day before the index launch (false for VRO); flag = suspect print, known splice, stale settlement or row on a market-closed day (present only when set); VRO rows also carry expiry = VIX final settlement day and carried = repeat of an earlier settlement, not a new print"
@@ -74481,6 +74481,24 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {symbol, t (bar start, unix), open, high, low, close, volume}"
+  },
+  "kalshi-leaderboard-lists-2026-12-22": {
+   "name": "kalshi-leaderboard-lists-2026-12-22",
+   "kind": "data",
+   "path": "mandel/archive/data/kalshi-leaderboard-lists-2026-12-22.jsonl.gz",
+   "created_at": "2026-12-22T08:01:47.966413+00:00",
+   "rows": 6,
+   "bytes": 9382,
+   "sha256": "d5902526f680bc1ddb5da1fdae0a994e6905b2df72fbda24d9e5886edd14884d",
+   "tags": [
+    "T-989",
+    "kalshi",
+    "leaderboard"
+   ],
+   "recipe": "GET api.elections.kalshi.com/v1/social/leaderboard?metric_name=projected_pnl&limit=50&since_day_before=30&category=<list> (keyless website route; one call per 60 s; account names inside, so local only)",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {list, sha256 of the raw body, accounts, body}"
   }
  }
 }
