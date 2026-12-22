@@ -154,3 +154,12 @@ def test_forward2_simulate_cash_accounting():
     r2 = simulate(days, signal, ibs, close, 1e-4, 9000.0)
     assert r2["equity"] < r["equity"]
     assert simulate([], {}, {}, {}, 0.0)["equity"] == 10000.0
+
+
+def test_forward4_ledger_exits_on_1550_position():
+    from experimental.daytrader.forward4 import ledger4
+    S = [(1, 0.1, 100.0, 99, 0.1), (2, 0.4, 100.5, 100, 0.9), (3, 0.7, 102.0, 101, 0.2), (4, 0.2, 101.0, 100, 0.2)]
+    rows = ledger4(S, 1)
+    assert rows[0]["exit_day"] == 3 and rows[0]["sessions"] == 2
+    assert abs(rows[0]["net_bp"] - (1e4 * __import__("math").log(1.02) - 2)) < 0.06
+    assert rows[1]["status"] == "open" and rows[1]["entry_day"] == 4

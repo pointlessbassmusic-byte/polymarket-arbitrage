@@ -1,0 +1,58 @@
+{
+ "DT-34 entry and exit at 15:50": {
+  "in_sample": {
+   "n": 439,
+   "mean_bp": 22.41,
+   "t": 3.61,
+   "hit": 0.633
+  },
+  "oos": {
+   "n": 364,
+   "mean_bp": 14.56,
+   "t": 2.01,
+   "hit": 0.602
+  },
+  "oos_4bp": {
+   "n": 364,
+   "mean_bp": 12.56,
+   "t": 1.73,
+   "hit": 0.599
+  },
+  "oos_per_etf_net_bp": {
+   "SPY": 14.2,
+   "QQQ": 18.21,
+   "IWM": 1.92
+  },
+  "avg_hold_sessions": 1.74,
+  "y2026_per_trade_net_bp": 17.8,
+  "dsr": 0.061
+ },
+ "DT-32 entry 15:50, exit on close signal": {
+  "in_sample": {
+   "n": 448,
+   "mean_bp": 22.95,
+   "t": 3.19,
+   "hit": 0.665
+  },
+  "oos": {
+   "n": 365,
+   "mean_bp": 15.94,
+   "t": 2.0,
+   "hit": 0.627
+  },
+  "oos_4bp": {
+   "n": 365,
+   "mean_bp": 13.94,
+   "t": 1.75,
+   "hit": 0.619
+  },
+  "oos_per_etf_net_bp": {
+   "SPY": 16.52,
+   "QQQ": 19.54,
+   "IWM": 5.03
+  },
+  "y2026_per_trade_net_bp": 15.1,
+  "dsr": 0.068
+ },
+ "verdict": "supported"
+}

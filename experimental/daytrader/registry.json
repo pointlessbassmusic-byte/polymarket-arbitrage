@@ -742,5 +742,17 @@
   "cost": "3 bp round trip",
   "survivorship": "funds that exist today",
   "family": "2 candidates; cumulative daytrader N=1,213"
+ },
+ {
+  "id": "DT-34",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-33.md",
+  "status": "supported",
+  "claim": "SPY/QQQ/IWM: buying at 15:50 when range position so far is below 0.30 and selling at 15:50 of the first later session whose range position so far is above 0.5 (fifth session at the latest) has a positive mean net return.",
+  "statistic": "OOS (2022 on) per-entry-day mean net of 2 bp; NW t (5 lags)",
+  "pass_bar": "OOS net>0, t>=2; in-sample net>0; 2 of 3 ETFs; >0 at 4 bp",
+  "cost": "2 bp round trip",
+  "survivorship": "funds that exist today",
+  "family": "1 trial; cumulative daytrader N=1,214"
  }
 ]
