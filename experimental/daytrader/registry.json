@@ -730,5 +730,17 @@
   "cost": "2 bp round trip",
   "survivorship": "funds that exist today",
   "family": "1 trial; cumulative daytrader N=1,211"
+ },
+ {
+  "id": "DT-33",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-32.md",
+  "status": "not_supported",
+  "claim": "SPY/QQQ/IWM: shorting a close with IBS above 0.80 or 0.90 and covering at the first later close with IBS below 0.5 (max 5 sessions) has a positive mean net return.",
+  "statistic": "in-sample gate NW t>=3, then OOS mean net of 3 bp",
+  "pass_bar": "OOS net>0, t>=2, 2 of 3 funds, >0 at 6 bp, sectors >0",
+  "cost": "3 bp round trip",
+  "survivorship": "funds that exist today",
+  "family": "2 candidates; cumulative daytrader N=1,213"
  }
 ]
