@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `d8c566d2051282f5`). 925 theories. supported 73, not_supported 359, inconclusive 65, untested 101, blocked 302, parked 25.
+Rendered from `registry.json` (hash `0565db560a76fb12`). 927 theories. supported 73, not_supported 359, inconclusive 65, untested 103, blocked 302, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7754,7 +7754,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-35f09cfb: inconclusive — Arithmetic benchmark, stated first: on a random walk the shared boundary minute alone gives a neighbour correlation of +0.0114 and +0.36 points of continuation for a true 60-second mean; for the stand-in itself the same arithmetic gives +0.0162 and +0.52 points, 1.43 times as much. Stop rule: the Coinbase stand-in, (open + high + low + close) / 4 of the minute ending at the boundary, gives the same window direction as the Polymarket US index candle stamped T-1 (public history, one-second bucket) in 10420 of 10735 BTC windows from 2026-09-01 to 2026-12-21 (97.07%; bar 98%). 9 windows the stand-in could not score count as disagreements; 17 of 10752 windows have no index candle at one of their boundaries and are not counted. The stamp was checked on settled events drawn at random: the venue's strike for the window that starts at T equals the candle stamped T-1 in 58 of 61, and its settlement equals the candle stamped one second before the window's end in 57 of 61. The strike equals the candle stamped T in 6 of the same events and the candle stamped T-2 in 0; the candle stamped T-1 is used over the whole span, as registered. For scale, on a made-up one-second random walk the same stand-in agrees with the true mean of the SAME prices in 97.90% of 400000 windows. The stand-in is below the bar, so the test stops as registered: the difference between the two scorings was not computed, and n is the number of BTC windows checked. Settled-value rate alone (BTC index candle stamped T-1, the venue's tie rule): 52.08% reversals on 2552 streak windows (standard error 0.99 points). The 2026 Coinbase months are a declared re-read of the sample that T-964, T-965 and T-966 read on closes.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (101)
+## Untested (103)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9068,6 +9068,32 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: at least one list with share positive >= 0.65 and Holm-adjusted p < 0.05 over at least 100 scored accounts in all. A pass says winners persist; it does not make copying them a strategy (EDGE_VERDICT Result 18: copying informed wallets loses the fee at any delay)
 - controls: registered 2026-12-22 after one probe call that returned only nicknames, ranks and values, and before any account history was read; a top-50 list is a survivor sample, so every descriptive table is reported beside the profit concentration of the same accounts and nothing descriptive is called an edge; an account whose three best trades carry over half its profit is labelled draw-like; counting an unseen account as not positive biases against the claim; if the endpoint serves no per-account history the descriptive part is reported as not possible rather than inferred
 - note: pre-registered 2026-12-22: the user asked on 2026-12-22 to study Kalshi's 30-day leaderboards for crypto, commodities, finance and sports, to learn how winning accounts trade and build the desk's own strategies from it, not to copy them
+
+### T-992 · racket-inplay-underdog-and-favourite-dip
+
+**Claim.** In play on Polymarket US tennis and table tennis moneylines, at least one entry rule fixed in advance (buying the underdog, buying the favourite after a dip instead of at a local high, or buying a pre-match favourite that has fallen behind) earns more than zero per share at the ask one minute after its trigger, after the fee, held to settlement.
+
+- kind: microstructure · origin: user instruction 2026-12-22: shift entries to lower odds, buy favourites on a slight dip and not at a local high, use markers in the prices, judge at real prices
+- statistic: mean of (settlement minus ask minus 0.0695 x p x (1-p)) per share, one entry a match and cell, clustered by start hour; the 0.11 fee reported beside it
+- null: mean <= 0 in every cell
+- procedure: Minute quotes from the venue's own price history: ask of each side; a stored point is the last quote of its labelled minute (T-975). A trigger is read on minute k and bought at the ask stored for minute k+1, from the scheduled start plus 20 minutes in tennis and 5 in table tennis, spread at k+1 at most 3c. Look-back L is 10 minutes in tennis, 5 in table tennis. First trigger of a match only. Cells: U1 ask 0.10-0.25; U2 0.25-0.40; F1 0.60-0.75; F2 0.75-0.90; D3 favourite at 0.60-0.88 whose mid is 3 to under 6c below its L-minute high; D6 the same, 6 to 15c below; H favourite at 0.60-0.88 within 1c of its L-minute high and at least 5c above its L-minute low; UL underdog at 0.12-0.40 within 1c of its L-minute low and at least 5c below its high; UB underdog at 0.12-0.40 at least 3c above its L-minute low and at least 5c under its high; PF a side at 0.25-0.45 whose last mid before the start was 0.65 or more; PD a side at 0.55-0.75 whose last mid before the start was 0.35 or less.
+- data: gateway.polymarket.us events and price-history, keyless, one request a second; 44 days drawn by a frozen seed, half from 2026-09-15 to 2026-11-10, half from 2026-11-11 to 2026-12-21; at most 100 matches a sport and day, drawn by seed; settled at exactly 0 or 1 · min n: 300
+- pass: first period: mean > 0 with t >= 2 on at least 300 entries; those cells only (at most four, by t) are read once on the second period and pass with mean > 0 and Holm p < 0.05
+- controls: 22 cells in all; F1, F2 and H are the reference for the dip and underdog cells; differences D3 minus H, D6 minus H and U2 minus F1 are reported; settlement at 0.50 excluded and counted; matches with no quote before the start leave PF and PD only. Table tennis carries match-fixing risk: a pass there is reported as suspect. A price-only rule starts from a negative base rate (EDGE_VERDICT): prior 0.05
+- note: Registered 2026-12-22 after reading the shape of two price-history answers and before any match outcome was joined to a price.
+
+### T-993 · tennis-inplay-player-traits-and-price-path
+
+**Claim.** In play on Polymarket US tennis moneylines, a player's record before the match (comebacks after a lost first set, deciding sets and tiebreaks, recent form, head to head, shared opponents) together with the price path since the start carries information the current price lacks, enough to earn more than zero at the ask after the fee.
+
+- kind: microstructure · origin: user instruction 2026-12-22: for tennis use slow starters, locking in when tight, ranking, head to head, shared opponents, price movement since the start and where the price sits against the start
+- statistic: mean of (settlement minus ask minus 0.0695 x p x (1-p)) per share, one entry a match, on second-period matches; beside it the log-loss of the model minus that of the price alone
+- null: mean <= 0
+- procedure: Prices: the T-992 tennis bundle. Traits: every finished tennis match the venue lists from 2026-07-01, final set scores, using only matches whose scheduled start is at least 24 hours before the start of the match being priced. Decision minutes 30, 60 and 90 after the scheduled start, only once the mid has ranged 5c since the start, spread at most 3c, mid 0.10 to 0.90. Logistic regression with the logit of the mid as offset and no intercept, ridge penalty 10 on standardised features, fitted once on matches before 2026-11-11. Features, long side minus short side: logit of the mid; form, set one win rate and tight-set win rate, each shrunk by 4 pseudo-matches at one half; comeback rate of the side that is 5c or more below its start price, shrunk by 5 pseudo-matches at 0.25, minus 0.25, signed to that side; head to head net wins over n + 2; mean result difference over shared opponents times k/(k+2); logit move since the start; logit move over the last 10 minutes. Trade: at the first decision minute where the model beats the ask plus fee by 3c on either side, buy at the ask of the next minute if the spread there is at most 3c; hold to the end.
+- data: gateway.polymarket.us events and price-history, keyless, one request a second · min n: 200
+- pass: second period: at least 200 entries, mean > 0 with t >= 2 (the larger of the hour and day errors), and the model's log-loss below the price's
+- controls: One model, one threshold, one reading. Ranking is reported in a second fit that does not count, because the venue may show today's ranking and not the ranking on the day. No serve statistics and no score inside the match: this history does not hold them, the sports desk's recorder does. Earlier tennis models carried nothing the price lacked (EDGE_VERDICT Results 8 and 9): prior 0.05
+- note: Registered 2026-12-22 before any settlement was joined to a price or a trait.
 
 ## Blocked (302)
 
