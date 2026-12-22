@@ -4,3 +4,8 @@ alpaca_*
 # dolt_puts_dia_xbi_kre.jsonl.gz: put quotes from the DoltHub database post-no-preference/options (CC BY-SA 4.0).
 # Attribution: post-no-preference via DoltHub. Changes: put rows only, 18-49 days to expiry, delta -0.40 to -0.03,
 # selected dates, compact JSON. Shared under the same licence.
+
+# dolt_earnings_dow28.jsonl: earnings dates from DoltHub post-no-preference/earnings; licence not checked, not committed.
+dolt_earnings_dow28.jsonl
+# dolt_earnings_straddles.jsonl.gz: near-the-money option quotes from DoltHub post-no-preference/options (CC BY-SA 4.0).
+# Attribution: post-no-preference via DoltHub. Changes: selected dates and stocks, delta 0.30-0.70, compact JSON. Same licence.
