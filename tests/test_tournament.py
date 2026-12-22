@@ -75,6 +75,9 @@ def test_review_cuts_replaces_and_flags(tmp_path):
     rep = T.report(tmp_path)
     assert "FLAGGED" in rep and f"cut: {bad}" in rep and "no real orders" in rep
     assert T.decide({"n": 29, "t": -5.0, "mean": -0.01}) is None           # too few trades to cut
+    for i in range(6):
+        tour.book.add_trade({"variant": T.ACTIVE[2].name, "coin": "BTC", "opened": 86400 * i, "net": 0.03, "usd": 3.0})
+    assert "CHECK QUOTES" in T.report(tmp_path).split(T.ACTIVE[2].name)[1].splitlines()[0]   # an implausible gain is flagged like a loss
 
 
 def test_amendment_rules_and_roster(tmp_path):
@@ -95,11 +98,14 @@ def test_amendment_rules_and_roster(tmp_path):
     book = T.Book(tmp_path)
     book.save_roster({"active": [v.name for v in T.ACTIVE], "cut": {}, "flagged": {}, "next_reserve": 0, "last_review": 5.0, "started": 1.0})
     book.add_trade({"variant": T.ACTIVE[0].name, "coin": "AMD", "opened": 1, "net": -0.07, "usd": -7.0})
+    book.add_trade({"variant": T.ACTIVE[0].name, "coin": "BTC", "class": "crypto", "opened": 1, "net": -0.01, "usd": -1.0})
     book.save_positions({"AMD|x": {"side": 1}})
     r = book.roster()                                                      # a book from before the amendment picks it up once
     assert len(r["active"]) == 24 and "xsrev-24h-hold24h" in r["active"] and "2026-12-21b" in r["amendments"]
-    assert r["voided"] == 1 and book.trades() == [] and book.positions() == {} and r["started"] > 1.0   # pre-fix book set aside
-    assert (tmp_path / "tournament" / "trades_void_fill1.jsonl").exists() and "set aside" in T.report(tmp_path)
+    assert r["voided"] == 2 and book.trades() == [] and book.positions() == {} and r["started"] > 1.0   # pre-fix book set aside
+    rep = T.report(tmp_path)
+    assert (tmp_path / "tournament" / "trades_void_fill1.jsonl").exists() and "set aside" in rep
+    assert "1 were crypto trades on clean quotes at -100.0 bp; including them, all variants: 1 trades" in rep
     assert "orb-5m-open" in r["active"] and "pair-72h-hold24h-k2" in r["active"] and "2026-12-22c" in r["amendments"]
     book.save_roster(r)
     assert len(book.roster()["active"]) == 24

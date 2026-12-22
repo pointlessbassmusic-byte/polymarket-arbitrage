@@ -133,6 +133,7 @@ HISTORY_DAYS = 45
 MAX_QUOTE_SPREAD = 0.0020           # amendment (d): a wider quote is not a tradable price
 FILL_MODEL = 2                      # 2 = wide-quote bars dropped (amendment d)
 MAX_BAR_AGE_S = 2 * 3600            # act only on a bar that closed within the last two hours
+AUDIT_MEAN = 0.0150                 # a variant averaging beyond +/-150 bp a trade gets its quotes checked before it is read
 CUT_N, CUT_T, CUT_N_FLAT = 30, -2.0, 100
 FLAG_N, FLAG_T = 100, 3.0
 REVIEW_EVERY_S = 7 * 86400
@@ -732,6 +733,8 @@ def report(state_dir: Path) -> str:
     for name in rows:
         s = score(by[name])
         tag = "  FLAGGED" if name in roster["flagged"] else ""
+        if s["n"] >= 5 and abs(s["mean"]) > AUDIT_MEAN:
+            tag += "  CHECK QUOTES (too large either way to read as it stands)"
         o.append(f"  {name:24s} {s['n']:4d} trades  {s['mean'] * 1e4:+7.1f} bp  t {s['t']:+5.1f}  {s['wins']:4d} winners  ${s['usd']:+8.2f}{tag}"
                  if s["n"] else f"  {name:24s}    no closed trades yet")
     cls = defaultdict(list)
@@ -743,7 +746,15 @@ def report(state_dir: Path) -> str:
     for name, c in roster["cut"].items():
         o.append(f"  cut: {name} ({c['n']} trades, {c['mean'] * 1e4:+.1f} bp, t {c['t']:+.1f}) on {dt.datetime.fromtimestamp(c['at'], UTC).date()}")
     if roster.get("voided"):
-        o.append(f"  {roster['voided']} trades from before the wide-quote fix (2026-12-22) are set aside and not scored")
+        vf = book.dir / "trades_void_fill1.jsonl"
+        void = [json.loads(x) for x in vf.read_text().splitlines() if x.strip()] if vf.exists() else []
+        clean = [t for t in void if (t.get("class") or CLASS_OF.get(t["coin"])) == "crypto"]     # crypto quotes were never wide
+        o.append(f"  {roster['voided']} trades from before the wide-quote fix (2026-12-22) are set aside and not scored"
+                 + (f": {score(void)['mean'] * 1e4:+.1f} bp a trade" if void else ""))
+        if clean:
+            both = score(trades + clean)
+            o.append(f"  of those, {len(clean)} were crypto trades on clean quotes at {score(clean)['mean'] * 1e4:+.1f} bp; "
+                     f"including them, all variants: {both['n']} trades, {both['mean'] * 1e4:+.1f} bp a trade, ${both['usd']:+.2f}")
     nxt = (roster["last_review"] or roster["started"]) + REVIEW_EVERY_S
     o.append(f"  next review {dt.datetime.fromtimestamp(nxt, UTC).date()}: cut at {CUT_N}+ trades with t <= {CUT_T:g} or {CUT_N_FLAT}+ trades at or under zero; "
              f"flag at {FLAG_N}+ trades with t >= {FLAG_T:g}; {len(RESERVE) - roster['next_reserve']} reserve variants left")

@@ -1913,7 +1913,7 @@ meant to measure anyway.
 
 **For the ten-day plan.** The only strategy with a live go is the
 bounce-short on Kalshi perps. It needs the perps balance funded
-(it read $0.77 on 2026-12-10) and `./desk.sh real`.
+(it was short on 2026-12-10) and `./desk.sh real`.
 
 ## Addendum, 2026-12-19 (36): 120 days is the favourite's last read
 

@@ -176,11 +176,11 @@ committed. Fund only the amount you are prepared to lose.
 
 **Read on 2026-12-10 (server paste after the restore).** The desk has
 never traded real money: no real book file, no fills logged. The Kalshi
-perps balance is $0.77, so preflight says NOT ready and the bounce-short
-runs in sim even though perp.live and CRYPTOBOT_ARM_LIVE are set. Where
-the $1,000 seen on 2026-10-20 went: checked 2026-12-21 with `./desk.sh
-account`, it was moved out of the perps balance on 2026-10-21 for the
-operator's own manual trading, not by the desk. Keep the desk's $1,000
+perps balance is short of the bankroll, so preflight says NOT ready and the bounce-short
+runs in sim even though perp.live and CRYPTOBOT_ARM_LIVE are set. The
+earlier funding: checked 2026-12-21 with `./desk.sh account`, it was
+moved out of the perps balance for the operator's own manual trading,
+not by the desk. Keep the desk's bankroll
 in the perps balance and trade by hand from the main balance only: the
 desk sizes from the perps balance and has no way to tell a transfer
 from a loss. The
@@ -233,7 +233,7 @@ recovery image onto the same address (booted about 01:54 UTC). The disk
 is as it was when the box stopped, so `.env`, the config (armed) and
 `state/` are back. The SSH host keys are new: an SSH client that knew
 the old ones refuses to connect until the old entry is removed
-(`ssh-keygen -R 97.107.138.196` on that computer). The compose file says
+(`ssh-keygen -R <server-ip>` on that computer). The compose file says
 `restart: unless-stopped`, so the desk comes back with Docker, armed.
 
 What the armed bounce-short does when it starts with month-old state:
