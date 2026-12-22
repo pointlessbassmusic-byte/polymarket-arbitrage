@@ -1,0 +1,122 @@
+{
+ "DT-23a leveraged": {
+  "n_days": 343,
+  "n_trades": 585,
+  "net_bp": 41.7,
+  "t": 1.37,
+  "gross_bp": 45.7,
+  "net_bp_double_cost": 37.7,
+  "hit": 0.647,
+  "avg_hold": 1.69,
+  "worst_trade_bp": -3644.0,
+  "by_year_net_bp": {
+   "2016": 128.6,
+   "2017": 55.1,
+   "2018": -66.3,
+   "2019": 40.6,
+   "2020": 79.2
+  },
+  "dsr_n1163": 0.051,
+  "per_symbol_net_bp": {
+   "UPRO": 48.81,
+   "TQQQ": 102.96,
+   "TNA": 23.42
+  },
+  "breadth": "3/3 symbols",
+  "breadth_ok": true,
+  "unlevered_same_rule_2bp": {
+   "n_days": 343,
+   "n_trades": 585,
+   "net_bp": 17.44,
+   "t": 1.68,
+   "gross_bp": 19.44,
+   "net_bp_double_cost": 15.44,
+   "hit": 0.656,
+   "avg_hold": 1.69,
+   "worst_trade_bp": -1183.0,
+   "dsr_n1163": 0.106,
+   "per_symbol_net_bp": {
+    "SPY": 17.47,
+    "QQQ": 39.78,
+    "IWM": 11.17
+   },
+   "breadth": "3/3 symbols",
+   "breadth_ok": true
+  },
+  "holm_p": 0.256,
+  "verdict": "not supported"
+ },
+ "DT-23d commodities": {
+  "n_days": 728,
+  "n_trades": 1739,
+  "net_bp": -4.97,
+  "t": -0.35,
+  "gross_bp": -0.97,
+  "net_bp_double_cost": -8.97,
+  "hit": 0.559,
+  "avg_hold": 1.91,
+  "worst_trade_bp": -5325.0,
+  "by_year_net_bp": {
+   "2016": 15.1,
+   "2017": 14.7,
+   "2018": -1.0,
+   "2019": 2.3,
+   "2020": -128.9
+  },
+  "dsr_n1163": 0.0,
+  "per_symbol_net_bp": {
+   "GLD": 13.33,
+   "SLV": -15.87,
+   "USO": -74.0,
+   "UNG": -36.97,
+   "DBC": -15.31,
+   "GDX": 44.81,
+   "XME": 9.82,
+   "XOP": -26.79
+  },
+  "breadth": "3/8 symbols",
+  "breadth_ok": false,
+  "holm_p": 0.6368,
+  "verdict": "not supported"
+ },
+ "DT-23f us funds": {
+  "n_days": 710,
+  "n_trades": 2951,
+  "net_bp": 7.61,
+  "t": 0.86,
+  "gross_bp": 11.61,
+  "net_bp_double_cost": 3.61,
+  "hit": 0.608,
+  "avg_hold": 1.81,
+  "worst_trade_bp": -1441.0,
+  "by_year_net_bp": {
+   "2016": 12.9,
+   "2017": 13.5,
+   "2018": -23.3,
+   "2019": 6.6,
+   "2020": 63.9
+  },
+  "dsr_n1163": 0.017,
+  "per_symbol_net_bp": {
+   "DIA": 13.4,
+   "MDY": 7.82,
+   "VTI": 13.35,
+   "RSP": 5.16,
+   "SMH": 57.53,
+   "XBI": 4.49,
+   "IBB": 15.61,
+   "KRE": 18.15,
+   "XRT": 4.82,
+   "XHB": 9.82,
+   "IYR": 1.08,
+   "ITB": -1.35,
+   "ARKK": 21.04,
+   "XLC": 25.03,
+   "XLRE": -4.15
+  },
+  "breadth": "13/15 symbols",
+  "breadth_ok": true,
+  "holm_p": 0.3898,
+  "verdict": "not supported"
+ }
+}

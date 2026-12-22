@@ -495,7 +495,7 @@
   "id": "DT-19d",
   "registered": "2026-12-21",
   "program": "PROGRAM-17.md",
-  "status": "inconclusive",
+  "status": "not_supported (inconclusive 2020-2026; failed on 2016-2020, DT-23d)",
   "claim": "The confirmed weak-close rule (buy a close with IBS<0.30, sell the first close with IBS>0.5, max 5 sessions), unchanged, has a positive mean net return on 8 commodity and miner ETFs.",
   "statistic": "per-entry-day mean net return, NW t (5 lags), 2020-06..2026-12",
   "pass_bar": "net>0, Holm p<0.05 across six, >=200 entry days, >0 at double cost, majority breadth",
@@ -586,5 +586,41 @@
   "cost": "50 bp round trip",
   "survivorship": "coins listed today",
   "family": "16 candidates; cumulative daytrader N=1,148 (1,160 with P20)"
+ },
+ {
+  "id": "DT-23a",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-21.md",
+  "status": "not_supported",
+  "claim": "The confirmed weak-close rule, unchanged, has a positive mean net return on the leveraged group of DT-19 over 2016-01..2020-05 (years not read before).",
+  "statistic": "per-entry-day mean net return, NW t (5 lags)",
+  "pass_bar": "net>0, Holm p<0.05 across three, >=200 entry days, >0 at double cost, majority breadth",
+  "cost": "4 bp round trip",
+  "survivorship": "funds that exist today",
+  "family": "3 trials; cumulative daytrader N=1,163"
+ },
+ {
+  "id": "DT-23d",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-21.md",
+  "status": "not_supported",
+  "claim": "The confirmed weak-close rule, unchanged, has a positive mean net return on the commodities group of DT-19 over 2016-01..2020-05 (years not read before).",
+  "statistic": "per-entry-day mean net return, NW t (5 lags)",
+  "pass_bar": "net>0, Holm p<0.05 across three, >=200 entry days, >0 at double cost, majority breadth",
+  "cost": "4 bp round trip",
+  "survivorship": "funds that exist today",
+  "family": "3 trials; cumulative daytrader N=1,163"
+ },
+ {
+  "id": "DT-23f",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-21.md",
+  "status": "not_supported",
+  "claim": "The confirmed weak-close rule, unchanged, has a positive mean net return on the us funds group of DT-19 over 2016-01..2020-05 (years not read before).",
+  "statistic": "per-entry-day mean net return, NW t (5 lags)",
+  "pass_bar": "net>0, Holm p<0.05 across three, >=200 entry days, >0 at double cost, majority breadth",
+  "cost": "4 bp round trip",
+  "survivorship": "funds that exist today",
+  "family": "3 trials; cumulative daytrader N=1,163"
  }
 ]
