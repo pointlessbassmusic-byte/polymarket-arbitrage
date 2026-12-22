@@ -58,6 +58,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     python3 tt_paper.py history 30 && python3 tt_paper.py run     # SDT-018 results history, then recorder
     python3 tt_momentum.py                # SDT-019
     python3 tt_pre.py run                 # SDT-020 pre-match quote recorder
+    MANDEL_REC_STATE=/some/dir python3 -m experimental.sportsdaytrader.rec_ttpre   # SDT-020 hosted recorder (from the repo root)
     python3 break_drift.py                # SDT-013
     SPORTS_REPO=<path to pointless-repo> python3 live_paper.py run   # SDT-007 recorder + paper book
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.
