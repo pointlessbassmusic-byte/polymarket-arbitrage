@@ -122,7 +122,7 @@
    "family": "favourite (the single cell chosen from PS-004's 15)",
    "registered_at": "2026-12-21",
    "prior": 0.2,
-   "status": "registered",
+   "status": "not_supported",
    "claim": "The one cell of PS-004 that looked positive (favourite ask 0.95-0.99 with 5 minutes left, five Kalshi 15-minute crypto series, held to settlement, 100-lot taker fee: +0.78c, t +2.29 in-sample) is positive on the blocks PS-004 never read.",
    "trial": {
     "statistic": "mean net return per contract in cents, exactly as PS-004, for m = 5 minutes and ask in [0.95, 0.99] only; SE clustered by close time.",
@@ -132,7 +132,14 @@
     "pass": "mean > 0 with clustered t >= 3.0 and positive in both date halves. A pass has no size or fill information and only unlocks a forward recorder of quote size. A fail closes the late-window favourite on these series.",
     "controls": "one cell, one read. The in-sample estimate is not pooled into the verdict. If the pull cannot finish, the verdict is deferred, not scored on a prefix.",
     "data": "Kalshi public /markets/candlesticks (keyless), at the shared budget's pace"
-   }
+   },
+   "results": [
+    {
+     "at": "2026-12-22",
+     "verdict": "NOT SUPPORTED",
+     "summary": "Scored once on the 237 held-out blocks (2,600 close times, 1,305 with an entry). Favourite ask 0.95-0.99 with 5 minutes left, five Kalshi 15-minute crypto series, held to settlement, 100-lot taker fee: n 2,698 over 1,305 close times, average ask 0.973, loss rate 2.30% against a break-even of 2.48%, net +0.19c a contract, SE 0.38, t +0.49 (bar 3.0). With the one-contract fee ceiling: -0.63c, t -1.67. Worst close time -390c. The in-sample +0.78c (t 2.29) shrank to a quarter out of sample, as a selected best-of-15 cell is expected to; it is not pooled in. The market is calibrated to within the fee at 5 minutes as at 3. Per the registration, this closes the late-window favourite on these series. No size or fill information. Output: reports/PS-005_output.txt."
+    }
+   ]
   },
   {
    "id": "PS-006",
