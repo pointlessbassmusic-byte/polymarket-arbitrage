@@ -213,6 +213,10 @@ combo price.
 | 2026-12-22 | CS-005 | NOT SUPPORTED (fails one of three parts) | Hold-out 2026-11-26 to 2026-12-20, 5,241 pair-observations at minutes 0, 5 and 10. Calibration passes: predicted against realised both-Up by thirds 0.122 / 0.104, 0.373 / 0.384, 0.709 / 0.685, largest gap 2.3 points (bar 3). Beats the product of the mids: Brier 0.1687 against 0.1783, clustered t 2.3 (bar 2). Does not beat the smaller of the two mids by the bar: 0.1687 against 0.1715, t 1.7. Mean prices against a realised 0.391: rule 0.401, product 0.307, smaller leg 0.439. So the product is about 8 cents too low, the smaller leg about 5 cents too high, and the rule about 1 cent too high; the rule is usable as a fair value with a 3-point margin but is not shown to be better than "smaller leg minus 5 cents". On the fit dates (in sample for the correlation) the top third was 6.6 points too high, so the 3-point margin is not safe in every stretch. | (this commit) |
 
 Trial counter after this row: 29 registered, 28 judged, 1 not run (CS-001).
+| 2026-12-22 | CS-006 | NOT SUPPORTED | Same-direction share, six pairs pooled, high minus low prior-volatility tercile: fit +3.5 points (79.0% low, 82.5% high, day-clustered t 2.8) against a bar of 4 points and t 3; hold-out +1.4 points (78.7% low, 80.1% high, t 0.9) against a bar of 3. By UTC hour block the difference is +1.8 points on the fit dates (t 1.9). The effect has the expected sign and is too small to move a combo's fair value by more than about 2 cents, so one correlation per pair stays. | (this commit) |
+
+Trial counter after this row: 36 registered, 29 judged, 7 not run (CS-001 blocked by Kalshi; CS-007's six cells
+paused, see the amendment of 2026-12-22).
 
 ## Amendments (append only)
 
@@ -229,3 +233,7 @@ Trial counter after this row: 29 registered, 28 judged, 1 not run (CS-001).
   filter for "full-game total" also matched NFL team-total markets. The filter now takes only the three exact
   full-game types; the NFL fit games were pulled again and the cross-check agrees on 333 of 333. The first, wrong
   table is kept as `reports/CS-003_fit_v1_nfl_total_bug.txt`. NBA rows did not change.
+- 2026-12-22, source refusal on Polymarket US: `gateway.polymarket.us` answered 429 on a `/v1/markets/{slug}/book`
+  read at about 03:31Z, while four CS-007 pull workers and a live-quote script were running together. All reads of
+  that host were stopped at once and none was retried. CS-007 has 36 of 262 fit games pulled and nothing scored; it
+  resumes no sooner than an hour later, with one worker. `reports/LIVE_SHEET.md` from that run holds no prices.

@@ -1,0 +1,14 @@
+tercile cuts from the fit dates: mean absolute BTC move over the prior four windows below 0.089% / above 0.165%
+
+## holdout: 2349 windows. Same-direction share, pooled over six pairs: low volatility 0.7872 (n 1842), middle 0.7834, high 0.8009 (n 8148); high minus low +0.0137, day-clustered t +0.9
+| pair | low | middle | high |
+|---|---|---|---|
+| btc-eth | 0.850 | 0.827 | 0.848 |
+| btc-sol | 0.769 | 0.765 | 0.797 |
+| btc-xrp | 0.749 | 0.749 | 0.788 |
+| eth-sol | 0.808 | 0.782 | 0.803 |
+| eth-xrp | 0.769 | 0.778 | 0.788 |
+| sol-xrp | 0.779 | 0.800 | 0.782 |
+by hour: 13-21 UTC 0.7742, other hours 0.8041, difference -0.0299 (t -2.0)
+both-Up frequency by tercile: low 0.3626, middle 0.4059, high 0.3843
+
