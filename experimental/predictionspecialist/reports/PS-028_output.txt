@@ -1,0 +1,44 @@
+events checked 106 strike and settlement within 1 bp 106 | outcome checked 106 equal 106 | fee field {('commodity', 0.11): 26, ('crypto', 0.11): 80} | usable windows 8768
+windows 8768 fit 5772 hold-out 2996 {'btc': 1568, 'eth': 1564, 'sol': 1567, 'xrp': 1564, 'gold': 847, 'silver': 835, 'wti': 472, 'natgas': 351}
+FIT
+  price crypto m=15 ask 0.05-0.20              n    597 closes   272 ask 0.149 win 0.104 net -5.41c se 1.74 t -3.10
+  price crypto m=15 ask 0.20-0.35              n   1356 closes   713 ask 0.283 win 0.217 net -8.04c se 1.47 t -5.49
+  price crypto m=15 ask 0.35-0.50              n   1867 closes   816 ask 0.422 win 0.384 net -5.47c se 1.34 t -4.09
+  price crypto m=15 ask 0.50-0.65              n   1997 closes   718 ask 0.570 win 0.541 net -4.56c se 0.94 t -4.85
+  price crypto m=15 ask 0.65-0.80              n   1708 closes   845 ask 0.713 win 0.704 net -2.33c se 1.38 t -1.70
+  price crypto m=15 ask 0.80-0.95              n   1006 closes   506 ask 0.852 win 0.840 net -2.03c se 1.55 t -1.31
+  price crypto m=30 ask 0.05-0.20              n   1441 closes   670 ask 0.124 win 0.066 net -6.56c se 0.80 t -8.21
+  price crypto m=30 ask 0.20-0.35              n   1226 closes   754 ask 0.277 win 0.208 net -8.20c se 1.36 t -6.03
+  price crypto m=30 ask 0.35-0.50              n   1202 closes   654 ask 0.424 win 0.338 net -10.19c se 1.53 t -6.65
+  price crypto m=30 ask 0.50-0.65              n   1266 closes   558 ask 0.569 win 0.537 net -4.79c se 1.14 t -4.18
+  price crypto m=30 ask 0.65-0.80              n   1291 closes   735 ask 0.719 win 0.737 net +0.38c se 1.39 t +0.27
+  price crypto m=30 ask 0.80-0.95              n   1541 closes   790 ask 0.870 win 0.875 net -0.29c se 1.03 t -0.28
+  price crypto m=45 ask 0.05-0.20              n   1853 closes   913 ask 0.105 win 0.053 net -5.74c se 0.64 t -9.01
+  price crypto m=45 ask 0.20-0.35              n    759 closes   512 ask 0.273 win 0.228 net -5.77c se 1.60 t -3.61
+  price crypto m=45 ask 0.35-0.50              n    665 closes   463 ask 0.420 win 0.347 net -8.85c se 1.89 t -4.68
+  price crypto m=45 ask 0.50-0.65              n    631 closes   364 ask 0.576 win 0.532 net -5.90c se 1.58 t -3.75
+  price crypto m=45 ask 0.65-0.80              n    784 closes   506 ask 0.716 win 0.679 net -5.02c se 1.70 t -2.95
+  price crypto m=45 ask 0.80-0.95              n   1361 closes   816 ask 0.876 win 0.877 net -0.61c se 1.01 t -0.60
+  price commodity m=15 ask 0.05-0.20           n    155 closes   114 ask 0.147 win 0.129 net -2.70c se 3.24 t -0.83
+  price commodity m=15 ask 0.20-0.35           n    431 closes   296 ask 0.276 win 0.193 net -9.67c se 1.99 t -4.86
+  price commodity m=15 ask 0.35-0.50           n    600 closes   385 ask 0.417 win 0.365 net -6.86c se 2.07 t -3.31
+  price commodity m=15 ask 0.50-0.65           n    641 closes   317 ask 0.571 win 0.559 net -2.87c se 1.36 t -2.11
+  price commodity m=15 ask 0.65-0.80           n    534 closes   369 ask 0.717 win 0.697 net -3.45c se 2.16 t -1.60
+  price commodity m=15 ask 0.80-0.95           n    365 closes   252 ask 0.849 win 0.803 net -5.49c se 2.09 t -2.62
+  price commodity m=30 ask 0.05-0.20           n    429 closes   290 ask 0.126 win 0.075 net -5.89c se 1.49 t -3.97
+  price commodity m=30 ask 0.20-0.35           n    431 closes   314 ask 0.265 win 0.218 net -6.01c se 2.11 t -2.84
+  price commodity m=30 ask 0.35-0.50           n    368 closes   267 ask 0.417 win 0.359 net -7.51c se 2.55 t -2.94
+  price commodity m=30 ask 0.50-0.65           n    398 closes   216 ask 0.574 win 0.548 net -4.24c se 1.69 t -2.51
+  price commodity m=30 ask 0.65-0.80           n    384 closes   289 ask 0.724 win 0.703 net -3.43c se 2.37 t -1.45
+  price commodity m=30 ask 0.80-0.95           n    507 closes   337 ask 0.870 win 0.846 net -3.13c se 1.71 t -1.83
+  price commodity m=45 ask 0.05-0.20           n    592 closes   376 ask 0.109 win 0.061 net -5.46c se 0.95 t -5.76
+  price commodity m=45 ask 0.20-0.35           n    260 closes   212 ask 0.262 win 0.188 net -8.63c se 2.30 t -3.76
+  price commodity m=45 ask 0.35-0.50           n    224 closes   180 ask 0.426 win 0.420 net -2.22c se 3.18 t -0.70
+  price commodity m=45 ask 0.50-0.65           n    264 closes   152 ask 0.567 win 0.515 net -6.76c se 1.94 t -3.49
+  price commodity m=45 ask 0.65-0.80           n    241 closes   194 ask 0.720 win 0.705 net -2.74c se 2.90 t -0.95
+  price commodity m=45 ask 0.80-0.95           n    421 closes   308 ask 0.867 win 0.829 net -4.56c se 1.69 t -2.70
+  streak3 crypto m=2                           n   1021 closes   498 ask 0.535 win 0.521 net -2.96c se 2.18 t -1.36
+  streak3 crypto m=5                           n   1023 closes   498 ask 0.534 win 0.521 net -2.88c se 2.08 t -1.38
+  streak3 commodity m=2                        n    287 closes   204 ask 0.548 win 0.526 net -3.81c se 3.29 t -1.16
+  streak3 commodity m=5                        n    287 closes   204 ask 0.549 win 0.526 net -3.80c se 3.18 t -1.19
+nothing selected on the fit part; the hold-out was not read
