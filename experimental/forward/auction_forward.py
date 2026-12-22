@@ -62,3 +62,5 @@ def read():
 
 if __name__ == "__main__":
     {"log": log, "read": read}[sys.argv[1]]()
+    if sys.argv[1] == "read":
+        import auction_gold_read; auction_gold_read.main()

@@ -28,3 +28,18 @@ states the 108 cells scanned so the search is visible.
 Costs: reported net of the cost map (auction fills, half the spread a side: SPY 0.3, TLT 1.1, GLD 0.9, pairs 2 to 3 bp
 a round trip) beside each confirmed cell; the bar is on the gross event-minus-other difference.
 A confirmed cell goes to Mandel's intake as a candidate for a forward record; none is traded on this evidence.
+
+## After scoring (2026-12-22)
+108 cells scanned. 11 were candidates on 2016-2020 (about 5 expected by chance). None was confirmed on 2021-2026 under
+the bar. Ten of the eleven either reversed sign or shrank to nothing, which is what chance candidates do.
+The one near miss, recorded as a fail:
+- 10.10 GLD's night into 10/20/30-year auction sessions: 2016-2020 +15.9 bp over other nights (t 2.65); 2021-2026
+  +11.1 bp (t 1.79, bar 2.0); SLV +28.7 bp (t 3.44). All years: +16.9 bp against +3.9 bp on other nights, 338 events.
+  Possible confound stated: auction days sit near the middle of the month, when CPI is released at 08:30 inside the
+  night window; CPI-day gold nights were not themselves a candidate.
+  It costs nothing to follow: the metals_overnight forward record already logs every gold night. A one-time forward
+  read is registered in experimental/forward/AUCTION_GOLD.md (at 68 auction-day nights, with AUCTION.md).
+Other cells worth a line because the sign held without reaching the bar: TLT's night into CPI days (+15.6 then +6.1 bp;
+IEF t 1.65). Nothing else.
+Lesson: on five years of data a scan of 108 cells produces eleven |t| >= 2 results, and a second five years removes
+them. Program 2 would have sent several of these forward. The split sample costs half the data and is worth it.
