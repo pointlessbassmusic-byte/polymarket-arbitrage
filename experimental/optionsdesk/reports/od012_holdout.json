@@ -1,0 +1,156 @@
+{
+ "fit 2020-2023": {
+  "quote cost (printed before payoffs)": {
+   "a short put: half-spread share of mid": 0.34,
+   "a mean premium usd": 122.741,
+   "b put spread: share of mid credit lost at entry": 0.39,
+   "b mean credit usd": 69.799,
+   "c long call: half-spread share of mid": 0.506,
+   "c mean ask usd": 225.059,
+   "entries": {
+    "a": 2013,
+    "b": 846,
+    "c": 2226
+   }
+  },
+  "results": {
+   "a": {
+    "n": 48,
+    "mean": -0.006,
+    "sd": 0.0494,
+    "t": -0.84,
+    "entries": 2013,
+    "worst_month": -0.311,
+    "months_positive": 0.583,
+    "share_of_entries_losing": 0.16,
+    "worst_entry": -0.8,
+    "mean_mid": 0.005
+   },
+   "b": {
+    "n": 48,
+    "mean": -0.0474,
+    "sd": 0.1897,
+    "t": -1.73,
+    "entries": 846,
+    "worst_month": -1.0,
+    "months_positive": 0.583,
+    "share_of_entries_losing": 0.178,
+    "worst_entry": -1.0,
+    "mean_mid": 0.013
+   },
+   "c": {
+    "n": 48,
+    "mean": -0.3433,
+    "sd": 0.7551,
+    "t": -3.15,
+    "entries": 2226,
+    "worst_month": -1.001,
+    "months_positive": 0.229,
+    "share_of_entries_losing": 0.866,
+    "worst_entry": -1.02,
+    "mean_mid": -0.1187
+   },
+   "a minus delta-matched shares": {
+    "n": 48,
+    "mean": -0.008,
+    "sd": 0.0339,
+    "t": -1.64
+   },
+   "a benchmark (0.20 delta of shares, same cash)": {
+    "n": 48,
+    "mean": 0.002,
+    "sd": 0.0244,
+    "t": 0.58
+   },
+   "equal-weight stock return per period": 0.0078
+  },
+  "skipped": {
+   "spread: no 0.10-delta strike": 438,
+   "call: no 0.20-delta strike": 198,
+   "put: no bid": 249,
+   "put: no 0.20-delta strike": 164,
+   "no closing price (delisted or not traded)": 12,
+   "spread: no positive credit at quotes": 728,
+   "no chain": 438,
+   "split between entry and expiry": 4,
+   "spread: no ask on the long put": 1,
+   "call: bad quote": 2
+  }
+ },
+ "hold-out 2024-2026": {
+  "quote cost (printed before payoffs)": {
+   "a short put: half-spread share of mid": 0.374,
+   "a mean premium usd": 174.275,
+   "b put spread: share of mid credit lost at entry": 0.427,
+   "b mean credit usd": 95.87,
+   "c long call: half-spread share of mid": 0.538,
+   "c mean ask usd": 291.997,
+   "entries": {
+    "a": 920,
+    "b": 377,
+    "c": 1054
+   }
+  },
+  "results": {
+   "a": {
+    "n": 33,
+    "mean": -0.0002,
+    "sd": 0.0146,
+    "t": -0.09,
+    "entries": 920,
+    "worst_month": -0.034,
+    "months_positive": 0.636,
+    "share_of_entries_losing": 0.126,
+    "worst_entry": -0.52,
+    "mean_mid": 0.0099
+   },
+   "b": {
+    "n": 33,
+    "mean": -0.0449,
+    "sd": 0.1372,
+    "t": -1.88,
+    "entries": 377,
+    "worst_month": -0.378,
+    "months_positive": 0.485,
+    "share_of_entries_losing": 0.178,
+    "worst_entry": -1.0,
+    "mean_mid": 0.0253
+   },
+   "c": {
+    "n": 33,
+    "mean": -0.4995,
+    "sd": 0.5344,
+    "t": -5.37,
+    "entries": 1054,
+    "worst_month": -1.001,
+    "months_positive": 0.061,
+    "share_of_entries_losing": 0.897,
+    "worst_entry": -1.01,
+    "mean_mid": -0.3213
+   },
+   "a minus delta-matched shares": {
+    "n": 33,
+    "mean": -0.0022,
+    "sd": 0.0085,
+    "t": -1.5
+   },
+   "a benchmark (0.20 delta of shares, same cash)": {
+    "n": 33,
+    "mean": 0.002,
+    "sd": 0.0139,
+    "t": 0.82
+   },
+   "equal-weight stock return per period": 0.0107
+  },
+  "skipped": {
+   "spread: no positive credit at quotes": 423,
+   "put: no bid": 306,
+   "no chain": 740,
+   "split between entry and expiry": 2,
+   "call: no 0.20-delta strike": 179,
+   "put: no 0.20-delta strike": 7,
+   "spread: no 0.10-delta strike": 120,
+   "no closing price (delisted or not traded)": 5
+  }
+ }
+}
