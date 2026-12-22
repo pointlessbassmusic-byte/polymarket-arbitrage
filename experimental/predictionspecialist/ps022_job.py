@@ -12,6 +12,8 @@ Bounds (totals across reruns, kept in out_dir/raw/ps022/state.json):
   Kalshi   at most 3,000 reader.get calls        (about 110 an hour)
   public   at most 25,000 reader.public_get calls (about 900 an hour, never faster than one a second)
   time     one run ends after 20 hours, or sooner once 80 windows hold a valid poll
+A window in which either read fails with an HTTP or network error other than the reader's Refused is skipped and
+counted (windows_skipped_on_error, last_error in the summary); six failed windows in a row stop the run.
 It is resumable: rows append to out_dir/raw/ps022/polls.jsonl (stays on the box). The summary
 out_dir/summary/ps022.json holds the registered statistic only (a few kB, no account data), and is rewritten every
 ten windows so a stopped run still leaves one.
@@ -110,9 +112,11 @@ def job(reader, out_dir):
     st = json.loads(sf.read_text()) if sf.exists() else dict(k=0, p=0)
     rows = [json.loads(l) for l in pf.read_text().splitlines()] if pf.exists() else []
     status, start, last_tt, last_w, done_w = "running", now(), None, None, -1
+    bad_w, fails = None, 0
 
     def summary(status):
-        s = dict(test="PS-022", status=status, kalshi_calls_total=st["k"], public_calls_total=st["p"], polls=len(rows), **score(rows))
+        s = dict(test="PS-022", status=status, kalshi_calls_total=st["k"], public_calls_total=st["p"], polls=len(rows),
+                 windows_skipped_on_error=st.get("skipped", 0), last_error=st.get("last_error"), **score(rows))
         (out_dir / "summary" / "ps022.json").write_text(json.dumps(s, indent=1))
         sf.write_text(json.dumps(st))
         return s
@@ -136,18 +140,34 @@ def job(reader, out_dir):
                 if nw // 10 > done_w:
                     done_w = nw // 10
                     summary("running")
+            if w == bad_w:                                # this window already failed once: leave it alone
+                nap(5)
+                continue
             tick, slug = names(w)
-            st["p"] += 1
-            md = (reader.public_get(f"{G}/v1/markets/{slug}/book") or {}).get("marketData") or {}
-            tt = md.get("transactTime")
-            if not tt or last_tt is None or tt == last_tt:
-                last_tt = tt or last_tt
-                continue                                  # public_get itself waits out the one-a-second spacing
-            last_tt = tt
-            k_sent = now()
-            st["k"] += 1
-            ob = reader.get(f"/markets/{tick}/orderbook")
-            k_got = now()
+            try:
+                st["p"] += 1
+                md = (reader.public_get(f"{G}/v1/markets/{slug}/book") or {}).get("marketData") or {}
+                tt = md.get("transactTime")
+                if not tt or last_tt is None or tt == last_tt:
+                    last_tt = tt or last_tt
+                    continue                              # public_get itself waits out the one-a-second spacing
+                last_tt = tt
+                k_sent = now()
+                st["k"] += 1
+                ob = reader.get(f"/markets/{tick}/orderbook")
+                k_got = now()
+            except Exception as e:
+                if type(e).__name__ == "Refused":
+                    raise
+                # any other HTTP or network error (a 404 for a window not listed, a 5xx, a timeout): skip this window
+                st["skipped"] = st.get("skipped", 0) + 1
+                st["last_error"] = (type(e).__name__ + ": " + str(e))[:160] + f" | window {tick} / {slug}"
+                bad_w, fails = w, fails + 1
+                if fails >= 6:
+                    status = "stopped: six windows in a row failed (" + st["last_error"] + ")"
+                    break
+                continue
+            fails = 0
             b, o = md.get("bids") or [], md.get("offers") or []
             row = dict(w=w, tt=tts(tt), seen=round(k_sent, 3), k_got=round(k_got, 3), kyes=kbest(ob, "yes"), kno=kbest(ob, "no"),
                        pb=[float(b[0]["px"]["value"]), float(b[0]["qty"])] if b else None,
@@ -181,6 +201,8 @@ class _Fake:
     def get(self, path, params=None):
         self.calls += 1
         self.clk[0] += 0.2
+        if 1797915600 + 2700 <= self.clk[0] < 1797915600 + 3600:
+            raise RuntimeError("simulated 404 for one window")
         p = 0.30 + 0.4 * ((int(self.clk[0] // 30)) % 7) / 7 + (0.05 if int(self.clk[0] // 30) % 50 == 0 else 0.0)
         return dict(orderbook_fp=dict(yes_dollars=[["0.0100", "5"], [f"{p:.4f}", "300"]], no_dollars=[[f"{1 - p - 0.01:.4f}", "200"]]))
 

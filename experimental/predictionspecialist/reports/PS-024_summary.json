@@ -1,0 +1,182 @@
+{
+ "test": "PS-024",
+ "status": "complete",
+ "split": "2026-11-24T12:00Z",
+ "rows": {
+  "cells": 480,
+  "fit_windows": 13040,
+  "holdout_windows": 13040,
+  "lows_in_candles": true,
+  "fit_eligible": 49,
+  "fit_positive": 111,
+  "fit_top10": [
+   {
+    "cell": "side=R min=5 depth=0c cancel=2min filter=any streak>=5",
+    "orders": 606,
+    "fills": 512,
+    "n": 606,
+    "close_times": 350,
+    "mean_c": 3.046,
+    "se_c": 2.329,
+    "t": 1.31
+   },
+   {
+    "cell": "side=R min=5 depth=1c cancel=2min filter=any streak>=5",
+    "orders": 604,
+    "fills": 475,
+    "n": 604,
+    "close_times": 349,
+    "mean_c": 2.903,
+    "se_c": 2.238,
+    "t": 1.3
+   },
+   {
+    "cell": "side=R min=5 depth=2c cancel=2min filter=any streak>=5",
+    "orders": 605,
+    "fills": 440,
+    "n": 605,
+    "close_times": 349,
+    "mean_c": 2.653,
+    "se_c": 2.171,
+    "t": 1.22
+   },
+   {
+    "cell": "side=R min=8 depth=0c cancel=2min filter=any streak>=5",
+    "orders": 527,
+    "fills": 452,
+    "n": 527,
+    "close_times": 320,
+    "mean_c": 2.608,
+    "se_c": 2.23,
+    "t": 1.17
+   },
+   {
+    "cell": "side=R min=8 depth=0c cancel=2min filter=broad streak>=5",
+    "orders": 414,
+    "fills": 359,
+    "n": 414,
+    "close_times": 229,
+    "mean_c": 3.007,
+    "se_c": 2.654,
+    "t": 1.13
+   },
+   {
+    "cell": "side=R min=5 depth=5c cancel=min13 filter=any streak>=5",
+    "orders": 600,
+    "fills": 463,
+    "n": 600,
+    "close_times": 346,
+    "mean_c": 2.475,
+    "se_c": 2.233,
+    "t": 1.11
+   },
+   {
+    "cell": "side=R min=5 depth=0c cancel=2min filter=broad streak>=5",
+    "orders": 481,
+    "fills": 407,
+    "n": 481,
+    "close_times": 251,
+    "mean_c": 2.958,
+    "se_c": 2.745,
+    "t": 1.08
+   },
+   {
+    "cell": "side=R min=5 depth=1c cancel=2min filter=broad streak>=5",
+    "orders": 479,
+    "fills": 380,
+    "n": 479,
+    "close_times": 250,
+    "mean_c": 2.847,
+    "se_c": 2.638,
+    "t": 1.08
+   },
+   {
+    "cell": "side=R min=5 depth=0c cancel=min13 filter=any streak>=5",
+    "orders": 606,
+    "fills": 560,
+    "n": 606,
+    "close_times": 350,
+    "mean_c": 2.387,
+    "se_c": 2.411,
+    "t": 0.99
+   },
+   {
+    "cell": "side=R min=5 depth=2c cancel=2min filter=broad streak>=5",
+    "orders": 480,
+    "fills": 348,
+    "n": 480,
+    "close_times": 250,
+    "mean_c": 2.49,
+    "se_c": 2.549,
+    "t": 0.98
+   }
+  ],
+  "fit_bottom3": [
+   {
+    "cell": "side=C min=1 depth=1c cancel=2min filter=any streak>=3",
+    "orders": 2968,
+    "fills": 2357,
+    "n": 2968,
+    "close_times": 1269,
+    "mean_c": -4.666,
+    "se_c": 1.15,
+    "t": -4.06
+   },
+   {
+    "cell": "side=C min=1 depth=2c cancel=2min filter=any streak>=3",
+    "orders": 2968,
+    "fills": 2216,
+    "n": 2968,
+    "close_times": 1269,
+    "mean_c": -4.439,
+    "se_c": 1.108,
+    "t": -4.01
+   },
+   {
+    "cell": "side=C min=1 depth=2c cancel=min13 filter=any streak>=3",
+    "orders": 2968,
+    "fills": 2639,
+    "n": 2968,
+    "close_times": 1269,
+    "mean_c": -4.825,
+    "se_c": 1.212,
+    "t": -3.98
+   }
+  ],
+  "selected": [],
+  "base_cell_fit": {
+   "orders": 2968,
+   "through_fills": 2480,
+   "per_order_through": {
+    "n": 2968,
+    "close_times": 1269,
+    "mean_c": -0.267,
+    "se_c": 1.199,
+    "t": -0.22
+   },
+   "per_fill_through": {
+    "n": 2480,
+    "close_times": 1125,
+    "mean_c": -0.319,
+    "se_c": 1.435,
+    "t": -0.22
+   },
+   "per_order_touch": {
+    "n": 2968,
+    "close_times": 1269,
+    "mean_c": 0.33,
+    "se_c": 1.241,
+    "t": 0.27
+   },
+   "per_order_every_bid_filled": {
+    "n": 2968,
+    "close_times": 1269,
+    "mean_c": 2.743,
+    "se_c": 1.343,
+    "t": 2.04
+   }
+  },
+  "verdict": "nothing selected on the fit half; the hold-out half was not read for any variant"
+ },
+ "note": "cents per ORDER PLACED (an unfilled order earns 0), through-fill rule, maker fee 0, held to settlement; clusters = close times"
+}
