@@ -1,0 +1,64 @@
+"""OD-015 pull: for the first chain date of each month, every stock's volatility_history row and its puts with delta between
+-0.26 and -0.14. Symbol ranges are split when the 1000-row cap or the server deadline is hit."""
+import json, os, sys
+from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fetch
+from fetch_stocks import dates
+
+OUT = os.path.join(fetch.DATA, "ivhv"); os.makedirs(OUT, exist_ok=True)
+START = [("A", "B"), ("B", "C"), ("C", "D"), ("D", "F"), ("F", "H"), ("H", "K"), ("K", "M"), ("M", "N"), ("N", "P"), ("P", "R"),
+         ("R", "S"), ("S", "T"), ("T", "V"), ("V", "[")]
+
+
+def mid(lo, hi):
+    """A split point strictly between two symbol-range bounds (letters only)."""
+    if len(lo) == 1 and len(hi) == 1 and ord(hi) - ord(lo) > 1:
+        return chr((ord(lo) + ord(hi)) // 2)
+    base = lo if len(lo) > 1 or True else lo
+    cand = lo + "M" if not lo.endswith("M") else lo + "M"
+    return cand if lo < cand < hi else None
+
+
+def one(d):
+    p = os.path.join(OUT, d + ".json")
+    st_ = json.load(open(p)) if os.path.exists(p) else {"vol": {}, "puts": {}, "done": [], "failed": []}
+    for kind in ("vol", "puts"):
+        todo = [r for r in START if [kind, *r] not in st_["done"]]
+        st_["failed"] = [f for f in st_["failed"] if f[0] != kind]
+        while todo:
+            lo, hi = todo.pop()
+            if any(x[0] == kind and x[1] <= lo and hi <= x[2] for x in st_["done"]):
+                continue
+            if kind == "vol":
+                sql = (f"SELECT act_symbol, iv_current, hv_current FROM volatility_history WHERE date = '{d}' AND act_symbol >= '{lo}' "
+                       f"AND act_symbol < '{hi}'")
+            else:
+                sql = (f"SELECT act_symbol, expiration, strike, bid, ask, delta FROM option_chain WHERE date = '{d}' AND act_symbol >= '{lo}' "
+                       f"AND act_symbol < '{hi}' AND call_put = 'Put' AND delta BETWEEN -0.26 AND -0.14")
+            s, rows = fetch.dolt("options", sql)
+            if s != "Success":
+                m = mid(lo, hi)
+                if m:
+                    todo += [(lo, m), (m, hi)]
+                else:
+                    st_["failed"].append([kind, lo, hi, s])
+                continue
+            for r in rows:
+                if kind == "vol":
+                    if r.get("iv_current") is not None and r.get("hv_current") is not None:
+                        st_["vol"][r["act_symbol"]] = [float(r["iv_current"]), float(r["hv_current"])]
+                else:
+                    st_["puts"].setdefault(r["act_symbol"], []).append([r["expiration"][:10], float(r["strike"]), float(r["bid"]), float(r["ask"]), float(r["delta"])])
+            st_["done"].append([kind, lo, hi])
+            json.dump(st_, open(p, "w"))
+    json.dump(st_, open(p, "w"))
+    return d, len(st_["vol"]), len(st_["puts"]), len(st_["failed"])
+
+
+if __name__ == "__main__":
+    ds = dates()
+    with ThreadPoolExecutor(8) as ex:
+        for i, r in enumerate(ex.map(one, ds)):
+            print(i, r, fetch.CALLS, flush=True)
+    print("done", fetch.CALLS)
