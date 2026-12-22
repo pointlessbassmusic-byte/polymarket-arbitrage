@@ -36842,11 +36842,15 @@
     "pass": "Day-t difference > 0 with one-sided p < 0.05 AND day-t+1 difference not significantly positive. The reverse pattern is recorded as 'statement response'.",
     "controls": "European holidays dropped. ECB decision days dummied. Days when XLK-XLU's leg is excluded are not used; the European series stands alone. Reported beside T-858 as a mechanism diagnostic, never a trade."
    },
-   "experiments": [],
+   "experiments": [
+    "b20_europe_tech_utils_fomc"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-24d2f47d"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fomcpremium",
@@ -38180,11 +38184,15 @@
     "pass": "Historical: d > 0 with NW t >= 2.0 for gold. Forward (first 250 sessions after 2026-12-18): d > 0 with one-sided p < 0.10. Silver same sign. Both required; net Asia long reported, not required.",
     "controls": "Per-hour difference neutralises the trend; window fixed from the thesis before looking; overlap with a published 2026 practitioner note disclosed; Holm over two metals."
    },
-   "experiments": [],
+   "experiments": [
+    "b20_gold_asia_window"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-4110932d"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "metalsnight",
@@ -38228,11 +38236,15 @@
     "pass": "Recorded either way: m_fut > 0 with bootstrap 90% lower bound > 0 supports the metal story; d inside +-4 bp at 90% supports 'GLD adds nothing'; d > 0 with lower bound > 0 supports a wrapper/opening story.",
     "controls": "Same-night pairing; roll nights dropped; the 09:00-09:30 gap disclosed and closed forward; no forward-filled bars."
    },
-   "experiments": [],
+   "experiments": [
+    "b20_gold_fut_vs_gld_night"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-774eeb53"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "metalsnight",
@@ -40375,11 +40387,15 @@
     "pass": "m_auc < 0 with NW t <= -2.0, d < 0, same sign in both halves; mismatch shift reported, not judged.",
     "controls": "Clock fixed by IBA times before looking; neighbour-bar placebo; UK-holiday sessions as a no-auction placebo (reported); Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows."
    },
-   "experiments": [],
+   "experiments": [
+    "b20_gold_am_auction_hour"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-71c71903"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "goldsession",
@@ -42322,11 +42338,15 @@
     "pass": "Slope > 0 with one-sided date-clustered p < 0.01, positive in 2006-2015 and 2016-2026, and still positive with QQQ left out",
     "controls": "Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Placebo: repeat with K shifted 250 sessions; the slope must fall. Missing Direxion capital makes the IWM and SPY dose a lower bound with a drifting share, which fund-by-fall terms only partly absorb. If variance inflation exceeds 10, report and do not judge."
    },
-   "experiments": [],
+   "experiments": [
+    "b20_weak_close_letf_dose"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-f43c008e"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "weakcloseflow",

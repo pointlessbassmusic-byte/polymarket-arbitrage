@@ -2109,3 +2109,8 @@ mandel/archive/data/proshares-nav-history-2026-12-22.jsonl.gz
 mandel/archive/data/options-chain-TLT-2026-12-22.jsonl.gz
 mandel/archive/data/pmus-asset-prices-reference-2026-12-22.jsonl.gz
 mandel/archive/data/pmus-15m-settlement-candles-2026-12-22.jsonl.gz
+mandel/archive/data/comex-gold-contracts-daily.jsonl.gz
+mandel/archive/data/daily-events-EXH9.DE.jsonl.gz
+mandel/archive/data/daily-events-EXV3.DE.jsonl.gz
+mandel/archive/data/daily-history-EXH9.DE.jsonl.gz
+mandel/archive/data/daily-history-EXV3.DE.jsonl.gz

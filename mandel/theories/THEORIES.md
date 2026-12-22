@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `26c7e393de3f2c00`). 923 theories. supported 71, not_supported 357, inconclusive 60, untested 109, blocked 301, parked 25.
+Rendered from `registry.json` (hash `934b823d53fc6997`). 923 theories. supported 72, not_supported 358, inconclusive 63, untested 104, blocked 301, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (71)
+## Supported (72)
 
 ### T-06 · price-series-are-multifractal
 
@@ -980,6 +980,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2e6440e4: supported — 1862 feature x class x horizon triples; 604 discovered (BH q < 0.05), 604 judged on unseen periods, 225 confirmed in their sign (+37% vs 5% by chance); intraday 89/246, daily 136/358; strongest: r_sess inverse (crypto 15m x1, IC -0.090 -> -0.070), r_sess inverse (crypto 5m x1, IC -0.051 -> -0.047), r_sess inverse (crypto 30m x1, IC -0.120 -> -0.090), r_sess inverse (crypto 60m x1, IC -0.157 -> -0.122), r_sess inverse (crypto 45m x1, IC -0.139 -> -0.103), vwap_dist inverse (crypto 5m x1, IC -0.046 -> -0.038) — at least one discovered relationship holds out of sample; a correlation is not a trade
 - note: pre-registered before any model was fitted or correlation computed; lockbox 2026-10-01 onward sealed. | Independent refutation 2026-10-20 (verdict stands; mandel.ml.ic_refute): (1) a joint sign-flip null that flips each confirmation period's IC for all 604 triples together, keeping their dependence, gives 30 confirmations on average (95th percentile 79, max 164 in 2000 draws) against 225 observed, p = 0.0005; (2) with the target started one bar (or day) later 142 of 225 confirmed triples still confirm and 218 keep their sign in discovery, so the result is not stale prints or bid-ask bounce, except the intraday cross-asset leads (VIX, QQQ, SPY, BTC), which all die at a one-bar gap; (3) the 225 triples are a handful of effects, all reversals: daily: own past price (inverse) 52 (36 survive the gap); intraday: return since the session open / VWAP (inverse) 45 (37 survive the gap); intraday: own past price (inverse) 36 (22 survive the gap); daily: other asset QQQ (inverse) 24 (18 survive the gap); daily: other asset SPY (inverse) 23 (11 survive the gap); daily: other asset GLD (inverse) 8 (6 survive the gap). A correlation is not a trade: T-577's models carried these inputs and lost the taker cost; a trading successor must be registered on its own (maker or longer-hold execution).
 
+### T-864 · europe-tech-utilities-fomc-timezone-split
+
+**Claim.** Over 2008-01..2026-11, the EXV3.DE-minus-EXH9.DE close-to-close log return on the US FOMC decision day t (Xetra close before the 14:00 ET statement) exceeds its mean on other sessions, while day t+1 shows no excess.
+
+- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): European tech-minus-utilities on the US decision day (time-zone split), https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf, https://ideas.repec.org/a/oup/revfin/v24y2020i2p263-304..html, https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf
+- statistic: Event-minus-other mean of the pair's daily log difference on day t, and separately on day t+1; Welch t and a block bootstrap.
+- null: Day-t difference <= 0.
+- procedure: Yahoo adjusted daily closes of the two Xetra ETFs. Day t is the US decision date and t+1 the next Xetra session. Tickers and start date are fixed now from metadata. No costs (diagnostic). Halves split at 2016-12-31 reported.
+- data: Yahoo daily EXV3.DE, EXH9.DE; fomc-meetings (scheduled). · min n: 120
+- pass: Day-t difference > 0 with one-sided p < 0.05 AND day-t+1 difference not significantly positive. The reverse pattern is recorded as 'statement response'.
+- controls: European holidays dropped. ECB decision days dummied. Days when XLK-XLU's leg is excluded are not used; the European series stands alone. Reported beside T-858 as a mechanism diagnostic, never a trade.
+- harness: b20_europe_tech_utils_fomc
+- result X-24d2f47d: supported — EXV3.DE minus EXH9.DE, adjusted close to close, 146 scheduled FOMC decision days 2008-01-30 to 2026-10-28 against 4345 Xetra sessions that are neither day t, day t+1 nor one of 179 ECB decision days (3 meetings dropped because the funds had no Xetra session that day, 1 because the statement came out during the closing auction). Day t: +35.7 bp with ECB days dummied (t 3.11, one-sided p 0.001), +35.3 bp plain Welch (t 3.08, p 0.001), block bootstrap p 0.001. Day t+1 (n 146, 20 of them ECB days): +2.5 bp with ECB days dummied (t 0.19, one-sided p 0.424), +2.0 bp plain Welch (t 0.15, p 0.439), block bootstrap p 0.423. Halves: to 2016-12-31: day t +40.5 bp (t 2.41, n 70), day t+1 -6.1 bp (t -0.37); after 2016-12-31: day t +31.1 bp (t 1.98, n 76), day t+1 +11.2 bp (t 0.55). With the dropped auction-time meeting kept, day t is +36.0 bp (t 3.16) and day t+1 +2.5 bp (t 0.19). Day t clears one-sided 5% on every test and day t+1 on none: the excess is earned before the statement. Bar: day t above zero at one-sided p < 0.05 and day t+1 not significantly positive, min_n 120. Yahoo's adjusted close carries no distribution before 2013-01-15, so earlier returns are price returns; the issuer lists 16 ex-dates before then and 0 of them fall on a day t or day t+1 session. No costs: a diagnostic beside T-858, not a trade. Not done: no costs and no trade (a diagnostic); XLK and XLU not read; no beta adjustment and no placebo days (none registered); no weekday control (none registered; most decision days are Wednesdays and the baseline is every weekday); unscheduled meetings are not events and their sessions stay in the baseline; no check of the funds' closes against another vendor; the 2008 to 2012 distributions that the adjusted close does not carry were not added back
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-891 · gold-miners-cef-overnight-post-2018
 
 **Claim.** From 2018-01 to 2026-12, an equal-weight GDX+GDXJ+SIL basket's close-to-next-open return minus beta x SPY's same-night return exceeds the same beta-adjusted excess of an equal-weight non-metal sector placebo basket (XLE, XLU, XLB).
@@ -1131,7 +1146,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2159b783: supported — close-read rule 2006-07 on: non-down entries 340 on 263 dates earn +3.6 bp over matched drift (t 0.39, halves +2.6/+4.6); down entries 2486 earn +29.0 bp (t 6.09); down minus non-down +25.4 bp (t 2.46), per unit of volatility t 2.37. Verdict B: down days earn more. Earns a forward shadow at most; every period has been read by the family
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (357)
+## Not Supported (358)
 
 ### T-02 · longshot-bias
 
@@ -6670,6 +6685,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a101e6bf: not_supported — hold-out from 2026-09-30, 38794 coin-windows on minute closes (a proxy for the 60-second settlement average): 1 momentum 48.44% (t -3.9); 2 last three minutes 49.13% (t -2.2); 3 BTC lead (other coins) 48.41% (t -3.4); 4 logistic 51.17% (t 2.9); 5 boosted trees 51.19% (t 3.3); 6 logistic, most confident fifth 51.83% (t 2.3). No predictor reaches 52% with both halves at 51%
 - note: pre-registered 2026-12-21: the user asked to assume a 52% predictor can be found and to start building; this measures whether one exists at the window open, where the venue's price is near 0.50 and about 2c of cost sets the 52% bar
 
+### T-985 · weak-close-letf-demand-residual-dose
+
+**Claim.** Among weak-close entries in SPY, QQQ and IWM from 2006-07 to 2026-12, the net return rises with implied leveraged-ETF selling per dollar of 20-day volume, beyond what the size of the fall explains in each fund and each year.
+
+- kind: flow · origin: web sweep 2026-12-22 (weakcloseflow): Leveraged-ETF selling dose beyond the day's return, https://accounts.profunds.com/etfdata/ByFund/TQQQ-historical_nav.csv, https://academicweb.nd.edu/~zda/intramom.pdf, https://www.alexandria.unisg.ch/server/api/core/bitstreams/5a99db31-0d37-4f86-9502-8cb0f3bff4fe/content, https://www.federalreserve.gov/pubs/feds/2013/201348/201348pap.pdf
+- statistic: Date-clustered slope of the trade's net return on standardised dose, with controls: day return, |negative return|, its interactions with fund and with year, 20-day volatility, fund effects, year trend; variance inflation reported
+- null: Slope <= 0
+- procedure: Base rule, frozen (daytrader P15/DT-20a): SPY, QQQ, IWM; signal when (price - low)/(high - low) < 0.30; exit at the first later close with IBS > 0.5, at most five sessions; one open trade per fund; 2 bp round trip, 4 bp sensitivity. K(t-1) = sum of assets(t-1) x (L^2 - L) over the ProShares funds of that index. Dose = K(t-1) x |min(day return, 0)| / mean dollar volume of t-20..t-1. Close read throughout; the 15:30 read from 2016 is reported beside it.
+- data: daily-history-SPY/QQQ/IWM (archived); ProShares ByFund historical_nav CSVs (SSO UPRO SDS SH SPXU, QLD TQQQ PSQ QID SQQQ, UWM URTY RWM TWM SRTY; keyless, fetched today, not yet archived). Direxion and others are missing, so K is a lower bound · min n: 1500
+- pass: Slope > 0 with one-sided date-clustered p < 0.01, positive in 2006-2015 and 2016-2026, and still positive with QQQ left out
+- controls: Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Placebo: repeat with K shifted 250 sessions; the slope must fall. Missing Direxion capital makes the IWM and SPY dose a lower bound with a drifting share, which fund-by-fall terms only partly absorb. If variance inflation exceeds 10, report and do not judge.
+- harness: b20_weak_close_letf_dose
+- result X-f43c008e: not_supported — Close-read base rule as the desk ran it, entries 2006-07-05 to 2026-12-10: 2844 entries on 1517 dates, 2503 on a down day and 2482 with a dose above zero, mean net +24.6 bp at 2 bp and +22.6 bp at 4 bp. Slope of net return on the standardised dose -2.65 bp per standard deviation (date-clustered standard error 6.26, t -0.42, one-sided p 0.6640; -0.55 bp per 1% of 20-day dollar volume), variance inflation 3.36. By period: 2006-2015 +7.93 on 1314 entries, 2016-2026 -33.51 on 1530; without QQQ -10.51 on 1903. Placebo with K read 250 sessions earlier +1.09 against -2.65 on the same 2844 entries; 250 sessions later +1.32 against -3.13 on 2717. The slope is the same at 4 bp because the cost is one constant. DSR of the dose tilt at N = 1,196: 0.000 (reported, not a bar). Desk check on bars to 2026-12-14: 1270 trades and 684 entry days from 2018-01-02 here against the desk's 1270 and 684; 1670 entry days before it against 1670. Not supported: no slope above zero with one-sided p below 0.01; no positive slope in 2016-2026; no positive slope without QQQ; no fall in the slope under the placebo, both ways. Not done: the 15:30 read from 2016 (its 30-minute bars are not in this archive). K holds ProShares funds only, so the dose is a lower bound
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-987 · weak-close-rebound-window-clock
 
 **Claim.** After weak closes in SPY, QQQ and IWM from 2016-01 to 2026-12, the close-to-next-open return exceeds the following open-to-close return by more than it does after other closes.
@@ -6685,7 +6715,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-db1b5767: not_supported — 2016 on, 1083 weak-close dates: night +9.6 bp and next day +8.5 bp after a weak close, against +3.5 and -1.7 after other closes; night minus day differs by -1.0 bp (t -0.20); 2016-2020 -6.2, 2021-2026 +3.2. The rebound is not concentrated in the night
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (60)
+## Inconclusive (63)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -7573,6 +7603,36 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-69cc44c3: inconclusive — RVX^2 minus 21-session realised IWM variance (sessions t+1..t+21, adjclose log returns), every entry day 2010-01-04..2026-09-14 (4194 entries, 357 treated), 17 years: treated mean g +205.2 vs untreated +112.7 vol-pt^2 (all days +120.5, the T-65 baseline); mean d_y +90.4 (bootstrap-t 95% CI [-6.3, +289.3]), 11 of 17 years positive, one-sided p 0.0375 (MC +/-0.0037) (p_less 0.9630 (MC +/-0.0037)); halves +35.8 / +138.9; opex-matched +138.2 (9 of 17 years positive; leave-one-year-out +2.3 (without 2020) to +165.5 (without 2016); the criterion is the registered point mean > 0); 42-day block alternative p 0.0494 (MC +/-0.0013) on the pre-run pooled reading (decisive), year-weighted reading (mean = mean d_y +90.4, reported only) p 0.0516 (MC +/-0.0016), decided >= 0.05; leave-one-year-out mean d_y +37.7 (without 2020) to +116.7 (without 2016); 2016 d -330.3, 2020 d +933.9. Recon dates = FTSE Russell's published calendar (identical to the fourth Friday in 2010-2026: True); RVX closes at 16:15 ET, 15 minutes after IWM, a small look-ahead only if read as a tradable entry IV; a statistic, not a trade (no costs); 5 IWM sessions without an RVX print are not entries — implemented criteria pass; not implemented: one-sided 95% lower bound of mean d_y > 0 (studentized bootstrap over 17 years: mean +90.4 vol-pt^2, bootstrap-t one-sided lower bound +7.2, p 0.0375 (MC +/-0.0037)) with the circular 42-day block bootstrap of the daily treated-minus-untreated contrast agreeing (pooled difference +92.6 vol-pt^2, p 0.0494 (MC +/-0.0013); rule 11: both must pass) (undecided: the rule-11/12 readings disagree or a Monte-Carlo band of p still straddles 0.05 at the escalation cap, so the criterion is computed but not decided)
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-892 · gold-silver-asia-window-futures-long
+
+**Claim.** On CME gold front-month futures, the mean log return per hour over 18:00-02:00 ET exceeds the mean per hour over 02:00-17:00 ET, on Yahoo 60m GC=F from 2024-07-28 and on forward sessions after 2026-12-18.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-18 (metalsnight): Asian-window long in gold and silver futures, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://en.sge.com.cn/h5_trading_matchingMarket_PhysicalTrading, https://www.forex.com/en/news-and-analysis/gold-outlook-asia-buys-the-dip-us-hammers-the-rip/, https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf
+- statistic: d = r(18:00->02:00)/8 - r(02:00->17:00)/15 per session, from bar opens; NW t. Secondary: net Asia-window long at 1 tick + commission per round trip; SI=F replication.
+- null: d <= 0.
+- procedure: ET with DST; Sunday reopen and CME holiday sessions excluded; sessions whose window contains a contract change in the continuous series excluded; all prices are 60m bar opens.
+- data: Yahoo 60m GC=F, SI=F (keyless), archived daily forward. · min n: 600
+- pass: Historical: d > 0 with NW t >= 2.0 for gold. Forward (first 250 sessions after 2026-12-18): d > 0 with one-sided p < 0.10. Silver same sign. Both required; net Asia long reported, not required.
+- controls: Per-hour difference neutralises the trend; window fixed from the thesis before looking; overlap with a published 2026 practitioner note disclosed; Holm over two metals.
+- harness: b20_gold_asia_window
+- result X-4110932d: inconclusive — 262 historical sessions < min_n 600. The stored bars start 2024-08-01, not the registered 2024-07-28. Yahoo's hourly GC=F is not one contract around a roll (24 bars open 40 bp or more from the bar before inside the roll zones, 0 outside), so sessions on a trade date from three business days before a first notice day to the old contract's last trading day are dropped. Sessions dropped: 200 in a roll zone, 32 CME holiday or early close, 3 no bar at a stamp, 125 Sunday reopen. On 262 historical sessions (2024-08-28 to 2026-11-19) gold made +0.165 bp an hour over 18:00 to 02:00 and -0.457 bp an hour over 02:00 to 17:00: d +0.623 bp an hour, NW t 0.84 (bar: d > 0 with t >= 2.0). The 17:00 price is the close of the 16:00 bar. The Asia long made +1.32 bp a session before costs and +0.90 bp after one tick plus 5 USD a contract (reported). Silver: 252 sessions, d -0.309 bp an hour, NW t -0.20. The forward leg has 0 of 250 sessions after 2026-12-18; the pass needs both legs, so the theory cannot be supported yet.
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-893 · gold-futures-vs-gld-same-window-overnight
+
+**Claim.** On nights from 2024-07-28, the COMEX gold front-month log return from the 16:00 ET bar open to the next NYSE session's 09:00 ET bar open has a positive mean, and GLD's official-close-to-open return exceeds it by less than 2 bp on average.
+
+- kind: market-structure · origin: web sweep 2026-12-18 (metalsnight): Same-window overnight test on gold futures vs GLD, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf, https://www.cmegroup.com/content/dam/cmegroup/market-regulation/files/gold-futures-and-options-fact-card.pdf
+- statistic: m_fut = mean r_fut(16:00->09:00); d = mean[r_GLD(close->open) - r_fut(16:00->09:00)]; block bootstrap 90% CIs (block 5). Forward: r_fut(16:00->09:30) from 5m bars against the GLD opening mid.
+- null: m_fut <= 0 (drift not in the underlying before New York opens).
+- procedure: Same nights only; exclude nights containing a continuous-contract change, CME holidays and NYSE half days; ET with DST; SI=F vs SLV reported the same way.
+- data: Yahoo 60m GC=F, SI=F (keyless); Mandel hourly-GLD and daily GLD/SLV; forward 5m GC=F and Alpaca GLD opening quotes. · min n: 550
+- pass: Recorded either way: m_fut > 0 with bootstrap 90% lower bound > 0 supports the metal story; d inside +-4 bp at 90% supports 'GLD adds nothing'; d > 0 with lower bound > 0 supports a wrapper/opening story.
+- controls: Same-night pairing; roll nights dropped; the 09:00-09:30 gap disclosed and closed forward; no forward-filled bars.
+- harness: b20_gold_fut_vs_gld_night
+- result X-774eeb53: inconclusive — 314 clean gold nights < min_n 550. The stored bars start 2024-08-01, not the registered 2024-07-28. Yahoo's hourly GC=F is not one contract around a roll (24 bars open 40 bp or more from the bar before inside the roll zones, 0 outside), so nights touching a trade date from three business days before a first notice day to the old contract's last trading day are dropped. Gold nights dropped: 257 in a roll zone, 27 CME holiday or early close, 1 NYSE half day. On 314 nights (2024-08-30 to 2026-11-23) gold futures 16:00 to 09:00 averaged +7.47 bp (90% -2.38 to +17.32), GLD close to open +9.07 bp, GLD minus futures +1.60 bp (90% -0.94 to +4.13). Silver, reported: 303 nights, futures +13.18 bp (90% -7.09 to +33.24), SLV minus futures +2.83 bp (90% -2.51 to +8.14). Not done: the 5-minute forward leg and the opening quote, so the 09:00 to 09:30 gap is open (futures 09:00 to 10:00 averaged -1.73 bp on these nights).
+- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-906 · kxhigh-post-peak-observed-bucket-favourite
 
 **Claim.** On Kalshi KXHIGH* daily-high markets at 19:00 station-local standard time on the target date, the bucket containing the running maximum of routine METAR temperatures valid at or before 18:40 local, with >= 1F margin to both edges, when its two-sided YES ask is in [0.85, 0.98], earns > 0 per dollar bought at the ask plus the 10-contract ceil fee, held to settlement.
@@ -7603,6 +7663,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-d45c113e: inconclusive — pooled last-session excess +15.6 bp before 2019-12 (n 203), +4.1 bp after (n 84); D = post - half of pre -3.7 bp, 90% CI [-13.2, +6.2]; decay not resolved (CI spans 0), T-574's weight unchanged
 - note: pre-registered from the 2026-12-19 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-938 · lbma-am-auction-hour-dip-dst-shift
+
+**Claim.** On Yahoo 60m GC=F from 2024-07 and forward, the hourly bar containing the 10:30 London auction (the 05:00 ET bar, or the 06:00 ET bar in US-UK DST mismatch weeks) has a negative mean open-to-next-open log return, below the mean of the two neighbouring bars.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (goldsession): LBMA AM auction hour dip and its DST shift, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://www.ice.com/publicdocs/LBMA_Gold_Price_and_LBMA_Silver_Price_Calculation_Methodology.pdf, https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf
+- statistic: m_auc = mean auction-bar return; d = m_auc - mean(neighbour bars); NW t. Mismatch-week shift (06:00 minus 05:00 bar in mismatch weeks) reported.
+- null: m_auc >= 0 or d >= 0.
+- procedure: Convert bar opens to ET via tzdata; assign the auction bar from the UK and US DST calendars; drop UK bank holidays (no auction), roll nights and CME holidays; split the sample in halves by date.
+- data: Yahoo 60m GC=F (keyless), archived forward daily. · min n: 550
+- pass: m_auc < 0 with NW t <= -2.0, d < 0, same sign in both halves; mismatch shift reported, not judged.
+- controls: Clock fixed by IBA times before looking; neighbour-bar placebo; UK-holiday sessions as a no-auction placebo (reported); Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- harness: b20_gold_am_auction_hour
+- result X-71c71903: inconclusive — 331 clean sessions < min_n 550. The stored bars start 2024-08-01, not July 2024. Yahoo's hourly GC=F is not one contract around a roll (24 bars open 40 bp or more from the bar before inside the roll zones, 0 outside), so sessions on a trade date from three business days before a first notice day to the old contract's last trading day are dropped. Sessions dropped: 260 in a roll zone, 27 CME holiday or early close, 2 no bar at a stamp, 3 UK bank holiday (kept as the placebo). On 331 sessions (2024-08-29 to 2026-11-23) the auction bar returned -0.71 bp (NW t -0.76, one-sided p 0.225); minus its neighbours -0.24 bp (NW t -0.17); the bar before -0.74 bp, the bar after -0.20 bp; halves +1.24 / -2.65 bp (minus neighbours +0.36 / -0.83). Reported, not judged: the 06:00 bar minus the 05:00 bar is -6.33 bp in 40 mismatch-week sessions and -0.16 bp in 291 others; on 3 UK bank holidays with no auction the same bar returned +33.14 bp. The family corrections are not applied.
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-971 · pmus-daily-stale-touch-pickoff-replay
 
 **Claim.** On settled Polymarket US daily gold, silver, WTI and natural gas up/down windows, a 100-contract two-sided touch quote refreshed once a minute needs a median pool share of at least 5% to pay for its estimated fill losses, on at least three of the four assets.
@@ -7618,7 +7693,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-9bfeef7c: inconclusive — 92 settled windows, fills capped at 10% of each window's volume, marked six minutes on: gold needs 4.8% of its pool (95% 1.9 to 6.4), 2863 contracts filled a window, loss 1.69c a filled contract; silver needs 2.1% of its pool (95% 1.2 to 2.9), 1492 contracts filled a window, loss 1.34c a filled contract; wti needs 3.4% of its pool (95% 0.6 to 4.7), 956 contracts filled a window, loss 1.48c a filled contract; natgas needs 0.8% of its pool (95% 0.4 to 1.4), 365 contracts filled a window, loss 0.88c a filled contract. Neither bar is met. An estimate from minute points, not a bound
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (109)
+## Untested (104)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8218,19 +8293,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Series list frozen before reading prices; outcomes clustered by event; report 30-90 and > 90 day buckets; compare with Le's 2025 slope as the pre-period.
 - note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-864 · europe-tech-utilities-fomc-timezone-split
-
-**Claim.** Over 2008-01..2026-11, the EXV3.DE-minus-EXH9.DE close-to-close log return on the US FOMC decision day t (Xetra close before the 14:00 ET statement) exceeds its mean on other sessions, while day t+1 shows no excess.
-
-- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): European tech-minus-utilities on the US decision day (time-zone split), https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf, https://ideas.repec.org/a/oup/revfin/v24y2020i2p263-304..html, https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf
-- statistic: Event-minus-other mean of the pair's daily log difference on day t, and separately on day t+1; Welch t and a block bootstrap.
-- null: Day-t difference <= 0.
-- procedure: Yahoo adjusted daily closes of the two Xetra ETFs. Day t is the US decision date and t+1 the next Xetra session. Tickers and start date are fixed now from metadata. No costs (diagnostic). Halves split at 2016-12-31 reported.
-- data: Yahoo daily EXV3.DE, EXH9.DE; fomc-meetings (scheduled). · min n: 120
-- pass: Day-t difference > 0 with one-sided p < 0.05 AND day-t+1 difference not significantly positive. The reverse pattern is recorded as 'statement response'.
-- controls: European holidays dropped. ECB decision days dummied. Days when XLK-XLU's leg is excluded are not used; the European series stands alone. Reported beside T-858 as a mechanism diagnostic, never a trade.
-- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-865 · french-hitec-utils-fomc-pre1994
 
 **Claim.** Over 1980-01..1993-12, the Ken French 12-industry BusEq-minus-Utils daily return on the last day of each scheduled FOMC meeting exceeds its mean on other days.
@@ -8372,32 +8434,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Alpaca quotes and official closes for PPLT, PALL, CPER, TLT; Yahoo daily OHLC for the descriptive in-sample. · min n: 750
 - pass: At 750 forward sessions: basket net-of-bid mean > 0 with one-sided p < 0.10, and the mid-based mean > 0 in both forward halves. In-sample numbers cannot pass anything.
 - controls: Verifier saw the in-sample raw result (disclosed). Bid exit removes the half-spread bounce. Counts in the calendar-sleeve overnight family (T-348, T-549, T-761, T-860). CPER/TLT placebos.
-- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-892 · gold-silver-asia-window-futures-long
-
-**Claim.** On CME gold front-month futures, the mean log return per hour over 18:00-02:00 ET exceeds the mean per hour over 02:00-17:00 ET, on Yahoo 60m GC=F from 2024-07-28 and on forward sessions after 2026-12-18.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-18 (metalsnight): Asian-window long in gold and silver futures, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://en.sge.com.cn/h5_trading_matchingMarket_PhysicalTrading, https://www.forex.com/en/news-and-analysis/gold-outlook-asia-buys-the-dip-us-hammers-the-rip/, https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf
-- statistic: d = r(18:00->02:00)/8 - r(02:00->17:00)/15 per session, from bar opens; NW t. Secondary: net Asia-window long at 1 tick + commission per round trip; SI=F replication.
-- null: d <= 0.
-- procedure: ET with DST; Sunday reopen and CME holiday sessions excluded; sessions whose window contains a contract change in the continuous series excluded; all prices are 60m bar opens.
-- data: Yahoo 60m GC=F, SI=F (keyless), archived daily forward. · min n: 600
-- pass: Historical: d > 0 with NW t >= 2.0 for gold. Forward (first 250 sessions after 2026-12-18): d > 0 with one-sided p < 0.10. Silver same sign. Both required; net Asia long reported, not required.
-- controls: Per-hour difference neutralises the trend; window fixed from the thesis before looking; overlap with a published 2026 practitioner note disclosed; Holm over two metals.
-- note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-893 · gold-futures-vs-gld-same-window-overnight
-
-**Claim.** On nights from 2024-07-28, the COMEX gold front-month log return from the 16:00 ET bar open to the next NYSE session's 09:00 ET bar open has a positive mean, and GLD's official-close-to-open return exceeds it by less than 2 bp on average.
-
-- kind: market-structure · origin: web sweep 2026-12-18 (metalsnight): Same-window overnight test on gold futures vs GLD, https://openresearch-repository.anu.edu.au/entities/publication/de73fe82-1ae3-48b4-b98f-8cfaf5107c6b, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf, https://www.cmegroup.com/content/dam/cmegroup/market-regulation/files/gold-futures-and-options-fact-card.pdf
-- statistic: m_fut = mean r_fut(16:00->09:00); d = mean[r_GLD(close->open) - r_fut(16:00->09:00)]; block bootstrap 90% CIs (block 5). Forward: r_fut(16:00->09:30) from 5m bars against the GLD opening mid.
-- null: m_fut <= 0 (drift not in the underlying before New York opens).
-- procedure: Same nights only; exclude nights containing a continuous-contract change, CME holidays and NYSE half days; ET with DST; SI=F vs SLV reported the same way.
-- data: Yahoo 60m GC=F, SI=F (keyless); Mandel hourly-GLD and daily GLD/SLV; forward 5m GC=F and Alpaca GLD opening quotes. · min n: 550
-- pass: Recorded either way: m_fut > 0 with bootstrap 90% lower bound > 0 supports the metal story; d inside +-4 bp at 90% supports 'GLD adds nothing'; d > 0 with lower bound > 0 supports a wrapper/opening story.
-- controls: Same-night pairing; roll nights dropped; the 09:00-09:30 gap disclosed and closed forward; no forward-filled bars.
 - note: pre-registered from the 2026-12-18 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-896 · measles-us-venues-follow-deep-intl-book
@@ -8633,19 +8669,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: >= 200 episodes, share >= 0.10, and mean net per printed contract > 0 with t >= 2.0 clustered by date.
 - controls: Availability buffer fixed; local standard time; disagreements counted as losses; prints only.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-938 · lbma-am-auction-hour-dip-dst-shift
-
-**Claim.** On Yahoo 60m GC=F from 2024-07 and forward, the hourly bar containing the 10:30 London auction (the 05:00 ET bar, or the 06:00 ET bar in US-UK DST mismatch weeks) has a negative mean open-to-next-open log return, below the mean of the two neighbouring bars.
-
-- kind: market-structure · origin: web sweep 2026-12-21 (goldsession): LBMA AM auction hour dip and its DST shift, https://research-api.cbs.dk/ws/portalfiles/portal/59803241/651553_Thesis_Contract_13383.pdf, https://www.ice.com/publicdocs/LBMA_Gold_Price_and_LBMA_Silver_Price_Calculation_Methodology.pdf, https://opus.lib.uts.edu.au/bitstream/10453/41414/4/GoldILS%20JFutMkt%20Forthcoming.pdf
-- statistic: m_auc = mean auction-bar return; d = m_auc - mean(neighbour bars); NW t. Mismatch-week shift (06:00 minus 05:00 bar in mismatch weeks) reported.
-- null: m_auc >= 0 or d >= 0.
-- procedure: Convert bar opens to ET via tzdata; assign the auction bar from the UK and US DST calendars; drop UK bank holidays (no auction), roll nights and CME holidays; split the sample in halves by date.
-- data: Yahoo 60m GC=F (keyless), archived forward daily. · min n: 550
-- pass: m_auc < 0 with NW t <= -2.0, d < 0, same sign in both halves; mismatch shift reported, not judged.
-- controls: Clock fixed by IBA times before looking; neighbour-bar placebo; UK-holiday sessions as a no-auction placebo (reported); Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
-- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-940 · kalshi-samegame-combo-house-side
 
@@ -8983,19 +9006,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Coinbase Exchange public one-minute candles (keyless); Polymarket US index history (keyless) · min n: 20000
 - pass: difference <= -0.2 points with the upper 95% bound below 0 on >= 20,000 streak window times, and the same sign in at least four of five coins
 - controls: arithmetic benchmark stated first: overlap alone gives neighbour correlation +0.011 and +0.36 points of continuation on a random walk; the T-965 sample is a declared re-read; no venue price used; minimum detectable difference printed before the result
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-985 · weak-close-letf-demand-residual-dose
-
-**Claim.** Among weak-close entries in SPY, QQQ and IWM from 2006-07 to 2026-12, the net return rises with implied leveraged-ETF selling per dollar of 20-day volume, beyond what the size of the fall explains in each fund and each year.
-
-- kind: flow · origin: web sweep 2026-12-22 (weakcloseflow): Leveraged-ETF selling dose beyond the day's return, https://accounts.profunds.com/etfdata/ByFund/TQQQ-historical_nav.csv, https://academicweb.nd.edu/~zda/intramom.pdf, https://www.alexandria.unisg.ch/server/api/core/bitstreams/5a99db31-0d37-4f86-9502-8cb0f3bff4fe/content, https://www.federalreserve.gov/pubs/feds/2013/201348/201348pap.pdf
-- statistic: Date-clustered slope of the trade's net return on standardised dose, with controls: day return, |negative return|, its interactions with fund and with year, 20-day volatility, fund effects, year trend; variance inflation reported
-- null: Slope <= 0
-- procedure: Base rule, frozen (daytrader P15/DT-20a): SPY, QQQ, IWM; signal when (price - low)/(high - low) < 0.30; exit at the first later close with IBS > 0.5, at most five sessions; one open trade per fund; 2 bp round trip, 4 bp sensitivity. K(t-1) = sum of assets(t-1) x (L^2 - L) over the ProShares funds of that index. Dose = K(t-1) x |min(day return, 0)| / mean dollar volume of t-20..t-1. Close read throughout; the 15:30 read from 2016 is reported beside it.
-- data: daily-history-SPY/QQQ/IWM (archived); ProShares ByFund historical_nav CSVs (SSO UPRO SDS SH SPXU, QLD TQQQ PSQ QID SQQQ, UWM URTY RWM TWM SRTY; keyless, fetched today, not yet archived). Direxion and others are missing, so K is a lower bound · min n: 1500
-- pass: Slope > 0 with one-sided date-clustered p < 0.01, positive in 2006-2015 and 2016-2026, and still positive with QQQ left out
-- controls: Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Placebo: repeat with K shifted 250 sessions; the slope must fall. Missing Direxion capital makes the IWM and SPY dose a lower bound with a drifting share, which fund-by-fall terms only partly absorb. If variance inflation exceeds 10, report and do not judge.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-986 · weak-close-last-hour-signed-volume-vix

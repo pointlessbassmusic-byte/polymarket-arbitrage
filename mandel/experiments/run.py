@@ -49,6 +49,7 @@ from mandel.experiments import batch16_discovery
 from mandel.experiments import batch17_arms
 from mandel.experiments import batch18_weakclose
 from mandel.experiments import batch19_pmus
+from mandel.experiments import batch20_fomc_europe, batch20_gold_hours, batch20_letf_dose
 from mandel.experiments import batch7_cal, batch7_crypto, batch7_pm, batch7_vol
 from mandel.experiments import batch8_markov
 from mandel.experiments import batch9_signal
@@ -1009,10 +1010,12 @@ BATCH_MODULES = (batch4_fomc, batch4_fact, batch4_carry, batch4_ohlc, batch4_vx,
                  batch9_signal, batch10_calib, batch11_xasset, batch12_ml, batch13_calendar_a, batch13_calendar_b, batch13_crossasset_a,
                  batch13_crossasset_b, batch13_cryptoderiv_a, batch13_cryptoderiv_b, batch13_earnings, batch13_flow, batch13_gaps_fx, batch13_gaps_russell,
                  batch13_implied_a, batch13_implied_b, batch13_intraday_a, batch13_intraday_b, batch13_intraday_c, batch13_short_a, batch13_short_b,
-                 batch13_volregime_a, batch13_volregime_b, batch13_volume_a, batch13_volume_b, batch14_review, batch15_discovery, batch16_discovery, batch17_arms, batch18_weakclose, batch19_pmus)
+                 batch13_volregime_a, batch13_volregime_b, batch13_volume_a, batch13_volume_b, batch14_review, batch15_discovery, batch16_discovery, batch17_arms, batch18_weakclose, batch19_pmus,
+                 batch20_fomc_europe, batch20_gold_hours, batch20_letf_dose)
 BATCH_HARNESSES = {h: fn for m in BATCH_MODULES for h, fn in m.HARNESSES.items()}
 BATCH_THEORY = {h: tid for m in BATCH_MODULES for tid, h in m.THEORY_MAP.items()}
 BATCH_BUNDLES = {
+    **{h: sorted(b) for m in (batch20_fomc_europe, batch20_gold_hours, batch20_letf_dose) for h, b in m.BUNDLES.items()},
     "b19_pmus_pickoff_replay": ["pmus-daily-updown-minute-history-2026-12-22"],
     "b18_weak_close_clock": ["daily-history-IWM", "daily-history-QQQ", "daily-history-SPY"],
     "b18_weak_close_nondown": ["daily-history-IWM", "daily-history-QQQ", "daily-history-SPY"],
