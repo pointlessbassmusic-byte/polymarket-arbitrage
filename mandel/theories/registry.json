@@ -41571,6 +41571,915 @@
     "X-92c578a9"
    ],
    "notes": "pre-registered 2026-12-21: the user observed that a 15-minute market often moves from under 35% to over 80% within minutes and asked whether shifting the bet in that window beats holding and losing"
+  },
+  {
+   "id": "T-970",
+   "slug": "pmus-fomc-pool-futures-filtered-quote",
+   "kind": "market-structure",
+   "claim": "On Polymarket US FOMC decision buckets, a paper 100-contract post-only touch quote shown only on a side where the fed-funds-futures probability gives at least 3c of edge has a positive mean 24-hour markout per strict fill, and that markout is at least 1c above the same quote shown without the filter. Pool income is reported apart and is expected to be near zero after the $1.00 floor.",
+   "origin": [
+    "web sweep 2026-12-22 (pmuspools): FOMC bucket pool quoted only on the side fed-funds futures support",
+    "https://docs.polymarket.us/incentives/liquidity.md",
+    "https://gateway.polymarket.us/v1/incentives",
+    "https://gateway.polymarket.us/v1/markets/cpausp-gold-updown-1d-2026-12-21-2315z/book",
+    "/home/user/pointless-repo/docs/LIP_HIST_2026-10-03.md"
+   ],
+   "trial": {
+    "statistic": "Mean signed markout per filled contract to the bucket mid 24 h later, filtered; and filtered minus unfiltered; clustered by day",
+    "null": "Filtered mean <= 0 or difference <= 1c",
+    "procedure": "Record the pooled FOMC books every minute. Compute bucket probabilities from the latest ZQ print or quote stamped before the snapshot and under 15 minutes old. Show 100 contracts at the best bid if futures probability minus bid >= 0.03, and at the best ask if ask minus futures probability >= 0.03; the comparison arm shows both sides always. A fill needs the public trade counter to rise and the later touch to move strictly through the quote; size capped by the rise. Mark at +24 h. Maker fee 0. Pool income per second = (program pool / number of program markets) / 86,400 x half per side x own score share, own order added to the recorded book, whole price levels walked to Target Size; zero when Target Size or Max Spread fails; income summed per market per ET date and set to zero under $1.00.",
+    "data": "Polymarket US gateway books and /v1/incentives (keyless, recorded forward); CME fed-funds futures quotes; venue settlement endpoint",
+    "min_n": 150,
+    "pass": "At least 150 filtered fill episodes over at least 40 days and 2 meetings, mean > 0 with day-clustered t >= 2.0, and difference >= 1c with t >= 1.65",
+    "controls": "One fill episode per market per hour, so a sweep is not counted many times; two-move meetings excluded where the ZQ strip cannot separate 25 and 50 bp buckets; pass never depends on pool income; days with a scheduled Fed release reported apart"
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Forward recorder for the 20 books and time-stamped ZQ quotes",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "pmuspools",
+    "evidence_quality": "mixed",
+    "replication": "None for this venue. The Kalshi LIP test failed on Economics (break-even share 0.46 against 0.021 achieved) without a reference filter.",
+    "extends": "worked",
+    "venue": "Polymarket US",
+    "prior": 0.15,
+    "consistency": "mixed",
+    "priority": 3,
+    "learnings": "Confirmed Fed reference edge covers buckets at 0.90 and up within a week, as a taker. T-790 is the Kalshi maker version at 0.90 and up. The 2026-12-16 sweep's kalshi-fed-long-dated-lip-futures-anchor is the closest earlier proposal. Early-dated buckets are outside the confirmed regime.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (liquidity.md and the incentives API page read in full; live program parameters re-read from the gateway and match); ZQ tick from a search summary of the CME page (snippet)",
+     "replication_concerns": "Bartlett and O'Hara (introduction checked) call Kalshi's pools negligible next to maker trading profit. No study of a futures-filtered maker on this venue.",
+     "data_notes": "Books are keyless. Yahoo returns a last price and time for ZQG27, not a bid and ask, and the contract had traded 420 lots on the day read; use of that feed is a personal-use question. Books must be recorded forward.",
+     "lookahead_risks": "ZQ last price can be stale when its book has moved; require a print under 15 minutes old. Mark at 24 h is after entry and safe.",
+     "reason": "The pool half of the claim fails on arithmetic. The rewards page says a pool is 'shared across the program's markets - never summed per market', so $200 over 20 FOMC markets is $10 a market-day, $5 a side. In my snapshot, no bucket that passed the book test would pay a 100-contract two-sided quote $1.00 for the day, the payout floor (best about $0.6, assuming an equal split and a full day at that share). The 1c filter is also finer than the reference: the standard ZQ tick of 0.5 bp is 2 probability points on a 25 bp move. Rewritten as a futures-filtered maker test on fill markout, filter 3c, pool income a separate column. The research note that every sampled April and June bucket failed no longer holds: cut50 and hike50 passed for both meetings (9 of 20 markets passed overall). Markdown corrected: how a pool is divided, the payout floor, the ET pool day, and the adopted/dropped list."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-971",
+   "slug": "pmus-daily-stale-touch-pickoff-replay",
+   "kind": "market-structure",
+   "claim": "On settled Polymarket US daily gold, silver, WTI and natural gas up/down windows, a 100-contract two-sided touch quote refreshed once a minute needs a median pool share of at least 5% to pay for its estimated fill losses, on at least three of the four assets.",
+   "origin": [
+    "web sweep 2026-12-22 (pmuspools): Pick-off loss of a naive touch quote on settled daily windows",
+    "https://docs.polymarket.us/api-reference/price-history/get-price-history.md",
+    "https://docs.polymarket.us/faqs/metals-faqs.md",
+    "https://docs.polymarket.us/faqs/oil-gas-faqs.md",
+    "https://gateway.polymarket.us/v1/incentives"
+   ],
+   "trial": {
+    "statistic": "Median over windows of s* = estimated fill loss / window pool, by asset; secondary: loss one tick back divided by loss at the touch",
+    "null": "Median s* < 5% on two or more assets",
+    "procedure": "For each settled window since each pool's start, place 100 at best bid and best ask at minute t. If the ask at t+1 is at or below the bid of t, book a buy fill at the old bid and mark at the t+6 mid; mirror for sells. Inventory limit 500 net contracts. Score twice: total fills capped at 100% and at 10% of the window's public sharesTraded, taking fills in time order. Second mark: held to settlement. Window pool = daily pool x 81,900/86,400. Repeat with both quotes one tick back. Maker fee 0. Also report loss per filled contract beside pool dollars per contract.",
+    "data": "GET /v1/price-history (one-minute best ask and one minus best bid), /v1/markets/{slug}/book stats for volume, /v1/markets/{slug}/settlement, all keyless",
+    "min_n": 90,
+    "pass": "Supported if the median s* is >= 5% under the 10% volume cap on at least 3 of 4 assets, with the lower 95% session-date bootstrap bound >= 2%, over at least 90 windows. Refuted if the median is below 2% on 3 of 4 with an upper bound below 5%. Anything else is inconclusive.",
+    "controls": "Bootstrap by session date, since the four assets share dates; minutes with spread over 10c or a gap over 2 minutes dropped; stamps checked against live books first; the result is an estimate, not a bound, and is stated that way"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "pmuspools",
+    "evidence_quality": "mixed",
+    "replication": "Not studied. The Kalshi analogue failed.",
+    "extends": "near-miss",
+    "venue": "Polymarket US",
+    "prior": 0.7,
+    "consistency": "consistent",
+    "priority": 1,
+    "learnings": "Kalshi LIP historical test: FAIL in all 10 categories, break-even share 0.23-0.70 where fills lost money against 0.003-0.09 achieved; T-411 (Kalshi two-sided quoting, not supported); touch maker +0.8c at queue front and 0 on strict fills.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (price-history page read in full; a gold and a WTI window settled 2026-12-18 returned 1,366 points each at 60 s spacing with no gap over 120 s; all four pool-per-contract figures and the medians reproduced exactly: 3.5c, 5.0c, 5.2c, 6.9c over 27, 27, 19 and 19 windows)",
+     "replication_concerns": "Kalshi LIP historical test: FAIL in all 10 categories, break-even share 0.23-0.70 where fills lost money against 0.003-0.09 achieved; Commodities was the worst at 0.70.",
+     "data_notes": "Keyless and public, 20 requests a second. The 2026-11-10 gold and silver windows and the Thanksgiving windows return nothing. History gives best prices only, no depth, so the achieved share cannot be replayed.",
+     "lookahead_risks": "Points are stamped on the minute; confirm against live books whether a stamp is an instant or a bar before scoring. The first point of a window can be a placeholder (a WTI window opened at 0.98/0.98), so drop minutes with a spread over 10c. The volume cap uses the whole window's final count, known only afterwards: fine as a cap, never as a signal.",
+     "reason": "Best row in the lane, but three faults. (1) The minute-crossing rule is not an upper bound: fills that sweep and revert inside a minute are not seen. It is an estimate, bounded only by volume. (2) The bar was nearly certain to be met: a fair up/down price that starts near 0.50 must accumulate about 0.25 of squared price change over 1,365 minutes, roughly 1.35c a minute, so a once-a-minute 1c quote is crossed many times and loses more than $10 a day almost by arithmetic. (3) 90 windows on four assets are only about 27 session dates. Rewritten around the break-even share at 5%, clustered by date, with a participation cap and the one-tick-back ratio folded in from the dropped row. No fill or profit figure was computed by me."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-972",
+   "slug": "pmus-daily-pool-net-paper-quote",
+   "kind": "market-structure",
+   "claim": "On at least one of the Polymarket US daily gold, silver, WTI or natural gas programs, a paper 100-contract two-sided touch quote with a one-second reaction delay earns more from the pool than it loses on strict fills marked at +5 minutes, per window, over 40 or more windows.",
+   "origin": [
+    "web sweep 2026-12-22 (pmuspools): Pool income minus pick-off on the daily commodity windows, forward paper",
+    "https://gateway.polymarket.us/v1/incentives",
+    "https://docs.polymarket.us/incentives/liquidity.md",
+    "https://gateway.polymarket.us/v1/markets/cpausp-gold-updown-1d-2026-12-21-2315z/book",
+    "/home/user/pointless-repo/docs/LIP_HIST_2026-10-03.md"
+   ],
+   "trial": {
+    "statistic": "Per-window net = pool income + fill markout at +5 min; net to settlement as a second row; pool share divided by fill share as a diagnostic; t across windows per asset",
+    "null": "Mean net <= 0 on every asset",
+    "procedure": "Read the four books every second. Quote 100 each side at the previous second's touch, pause a side at 500 contracts of net inventory. Pool income per second = (program pool / number of program markets) / 86,400 x half per side x own score share, own order added to the recorded book, whole price levels walked to Target Size; zero when Target Size or Max Spread fails; income summed per market per ET date and set to zero under $1.00. Fills: strict rule (touch later trades through the price, size capped by the counter rise) decides; queue rule (all size ahead at joining must trade or cancel) is reported. A thin-side-only arm is reported, not tested.",
+    "data": "Polymarket US gateway books and /v1/incentives snapshots saved before each window; settlement endpoint",
+    "min_n": 160,
+    "pass": "At least 40 windows for the asset, mean net > 0 with t >= 2.5 (Holm over 4 assets) under the strict rule, and mean net still > 0 when each strict fill is taken at the full 100 contracts",
+    "controls": "Own size added to the book; per-ET-date floor; holidays excluded in advance; result reported with zero pool income if the minimum volume term is found to apply and the arm has too few fills; a net above 10% a day on collateral is treated as a fault until the fill model is audited; paper only"
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Second-level books (about 8 weeks at five windows a week). An earlier Mandel lane recorded an optional 0.01% minimum volume term in the November filing; whether it is live is unknown.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "pmuspools",
+    "evidence_quality": "mixed",
+    "replication": "The Kalshi analogue failed in all 10 categories. Pools were cut several times in 2026.",
+    "extends": "near-miss",
+    "venue": "Polymarket US",
+    "prior": 0.12,
+    "consistency": "mixed",
+    "priority": 2,
+    "learnings": "Kalshi LIP historical test: FAIL in all 10 categories, break-even share 0.23-0.70 where fills lost money against 0.003-0.09 achieved; touch maker +0.8c at queue front and 0 on strict fills; T-820 is the sports version, blocked.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (liquidity.md and the incentives API page read in full; live program parameters re-read from the gateway and match); pool, target, discount and max spread for all four programs match",
+     "replication_concerns": "Kalshi LIP historical test: FAIL in all 10 categories, break-even share 0.23-0.70 where fills lost money against 0.003-0.09 achieved. Pools were cut on 2026-07-03 and 2026-07-13 (changelog checked), so a pass could expire.",
+     "data_notes": "Four books a second is within the 25-a-second limit the lane quotes. A public counter with no trade sign or price means strict fills are inferred. Recorder needed; no windows on December 25 and January 1.",
+     "lookahead_risks": "Quote decisions must use the previous second's book. Parameters saved before the window opens. The trade counter rise and the touch move must fall in the same interval after the quote is live.",
+     "reason": "Keep the idea, fix the accounting. The API period is midnight to midnight ET while a window runs 6:15 PM to 5:00 PM ET, so one window spans two pool days and one pool day holds parts of two windows. Income and the $1.00 floor must be computed per market and ET date, as the earnings endpoint reports them. How the exchange treats the closed 75 minutes is not stated, so the smaller reading is used. The thin-side quote is folded in as a reported arm. Prior cut: all four assets are digitals with a public reference, where fill loss is structural."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-973",
+   "slug": "pmus-daily-pool-marginal-share-census",
+   "kind": "market-structure",
+   "claim": "Averaged over full trading windows, the pool share of a marginal 100-contract two-sided touch quote is at least 1% in each of the Polymarket US gold, silver, WTI and natural gas daily programs, and at least 5% in each of the ETH, SOL and XRP daily markets.",
+   "origin": [
+    "web sweep 2026-12-22 (pmuspools): Hour-by-hour marginal pool share census of the daily programs",
+    "https://docs.polymarket.us/incentives/liquidity.md",
+    "https://gateway.polymarket.us/v1/incentives",
+    "https://gateway.polymarket.us/v1/markets/cpausp-gold-updown-1d-2026-12-21-2315z/book",
+    "https://polymarket.us/rewards"
+   ],
+   "trial": {
+    "statistic": "Time-averaged marginal share per market, by ET hour, with a session-date bootstrap 95% interval; implied dollars per window after the pool split",
+    "null": "Share below the stated floor, judged per market",
+    "procedure": "Snapshot each daily book at a random second in every 10-second block for 15 full windows. Add 100 contracts at best bid and best ask, walk whole price levels to Target Size, apply the discount per tick, apply the Max Spread test, score zero for failed seconds. Average over all seconds of the window. For the alts, divide the $150 pool by three when stating dollars.",
+    "data": "Polymarket US gateway books; /v1/incentives saved at window open",
+    "min_n": 15,
+    "pass": "Per market: lower 95% bound above its floor over at least 15 session dates. The claim is supported if at least 5 of 7 markets pass, with every market reported",
+    "controls": "min_n counts session dates; tick size read per market; the 2026-12-22 sample excluded; December 24 to January 1 reported apart as holiday books; shares by hour shown so an evening edge cannot pass as a daily one"
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "A 15-day recorder; nothing historical",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "pmuspools",
+    "evidence_quality": "mixed",
+    "replication": "One 19-minute evening sample in this run (35 books a market) gave mean shares of 1.9% gold, 1.8% silver, 2.2% WTI, 5.7% natural gas, 4.3% BTC, 14.6% ETH, 18.9% SOL and 24.2% XRP. It used no US-session hour.",
+    "extends": "method",
+    "venue": "Polymarket US",
+    "prior": 0.4,
+    "consistency": "mixed",
+    "priority": 1,
+    "learnings": "Kalshi LIP forward shares for a 100-lot were 0.003 in sports, 0.09 in crypto and 0.212 in mentions.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (liquidity.md and the incentives API page read in full; live program parameters re-read from the gateway and match); rewards page read as raw text",
+     "replication_concerns": "My single snapshot shows how unstable this is: gold 0.3% bid and 1.4% ask, SOL 2.4% bid and 57% ask. Kalshi LIP historical test: FAIL in all 10 categories, break-even share 0.23-0.70 where fills lost money against 0.003-0.09 achieved.",
+     "data_notes": "Keyless. Needs a forward recorder, so it is not testable from history.",
+     "lookahead_risks": "None if own size is added to the same snapshot being scored. The 19-minute sample set the floors and must be excluded.",
+     "reason": "Sound and cheap, and it supplies the number the replay's break-even share is compared with. Fixes: 50,000 seconds are heavily autocorrelated, so the sample is days, not seconds; ten days is thin for a day bootstrap, so 15; one asset failing should not void the rest; the alt pool is one $150 pool shared by three markets, per the rewards page. The floors are judged per program. It is stage 1 of T-820 moved to daily programs and narrower than the 2026-12-16 pmus-reward-yield-census candidate, which was sports only."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-974",
+   "slug": "pmus-forfeited-seconds-fast-markets",
+   "kind": "market-structure",
+   "claim": "On Polymarket US daily gold, silver, WTI, natural gas and BTC up/down markets, the share of seconds that fail the Target Size or Max Spread test is at least 5 percentage points higher in the 10 minutes after a scheduled US release or a 3-sigma reference minute than in the same clock hour on other days.",
+   "origin": [
+    "web sweep 2026-12-22 (pmuspools): Failed seconds cluster where pick-off is worst",
+    "https://docs.polymarket.us/incentives/liquidity.md",
+    "https://docs.polymarket.us/api-reference/incentives/overview.md",
+    "https://gateway.polymarket.us/v1/markets/cpausp-gold-updown-1d-2026-12-21-2315z/book",
+    "https://docs.polymarket.us/api-reference/asset-prices/overview.md"
+   ],
+   "trial": {
+    "statistic": "Difference in failed-second rate, event windows minus matched control windows, clustered by day",
+    "null": "Difference < 5 points",
+    "procedure": "Record books every second. Flag seconds that fail either test. Event windows: BLS, EIA and FOMC release times fixed from the calendars before the run, plus the 10 minutes after any 1-minute reference move over 3 standard deviations of the prior day. Match each to the same clock time on the nearest non-event day. Overlapping events merged.",
+    "data": "Gateway books (forward); /v1/asset-prices/history 1-second bars; official release calendars",
+    "min_n": 60,
+    "pass": "At least 60 merged event windows on at least 25 days, difference >= 5 points with the lower 95% day-clustered bound above 0",
+    "controls": "Calendar frozen in advance; release and jump events reported apart; missing polls counted as missing, never as failed; the last 30 minutes of a window excluded, since prices near 0 or 1 empty one side"
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Second-level books through releases",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "pmuspools",
+    "evidence_quality": "anecdotal",
+    "replication": "None. In the quiet evening sample every one of the 35 books passed on gold, silver, WTI and natural gas, and 97% passed on BTC.",
+    "extends": "method",
+    "venue": "Polymarket US",
+    "prior": 0.4,
+    "consistency": "consistent",
+    "priority": 4,
+    "learnings": "Results 23, 25 and 27: books reprice within seconds of news. T-852 covers live sports.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (liquidity.md: failed seconds count toward the period and are not redistributed)",
+     "replication_concerns": "None published. A max-spread test was added to programs only in 2026.",
+     "data_notes": "Forward recorder. The asset-prices endpoint gives one-second references without a key. Read depth from the book, since price history has no size.",
+     "lookahead_risks": "Reference candles are stamped at the bucket start (docs), so a 1-minute bar stamped T ends at T+60. Jump minutes chosen from the reference are contemporaneous by design, which is fine for description and not for trading.",
+     "reason": "The mechanism is clear and the rule is confirmed, but the bar is unusable: in the quiet sample the failure rate was zero on four assets, and a ratio to zero is undefined. Rewritten as a difference in failure rates with a floor that matters in dollars. It can only come from the same recorder as the net paper quote."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-975",
+   "slug": "pmus-daily-quote-lag-to-reference",
+   "kind": "underlying-strategy",
+   "claim": "On Polymarket US daily gold and WTI windows, after a reference minute larger than 2 trailing standard deviations, the market mid has completed at least 90% of its eventual 5-minute move by the first stored point after that minute ends, and a taker toward digital fair value does not earn a positive return after the 0.0695 fee.",
+   "origin": [
+    "web sweep 2026-12-22 (pmuspools): How fast the pooled book follows its settlement reference",
+    "https://docs.polymarket.us/faqs/metals-faqs.md",
+    "https://docs.polymarket.us/faqs/oil-gas-faqs.md",
+    "https://docs.polymarket.us/api-reference/asset-prices/overview.md",
+    "https://docs.polymarket.us/api-reference/price-history/get-price-history.md"
+   ],
+   "trial": {
+    "statistic": "Sum of signed mid changes from before the reference minute to the first point after it, divided by the sum to 5 minutes after; and the taker's mean return per $1 with a window-clustered interval",
+    "null": "Completion < 90%",
+    "procedure": "Build the reference from 1-second bars. Event minute = move from T-60 to T over 2 standard deviations of the prior 5 windows at the same clock hour. Book points: last at or before T-60, first at or after T, and first at or after T+300. Sign by the reference move. Taker: fair = normal digital on log(reference/open) with volatility from the prior 20 windows' reference; buy at the first ask stored after T+60 if fair - ask - 0.0695 p(1-p) >= 0.02; hold to settlement.",
+    "data": "Keyless /v1/asset-prices/history (1-second), /v1/price-history (one-minute), settlement endpoint",
+    "min_n": 300,
+    "pass": "At least 300 event minutes over at least 40 windows, completion >= 90% with lower 95% window-clustered bound above 80%, and the taker's t below 1.65. A taker t of 2.0 or more is a separate finding that needs a leak audit and a forward record",
+    "controls": "Endpoint stamps verified on 20 live minutes first; tickCount 0 bars dropped; events under 10 minutes apart merged; mids outside 0.05-0.95 and spreads over 5c excluded; full fee, no promotional rebate"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "pmuspools",
+    "evidence_quality": "none",
+    "replication": "Six measured cousins found no slow book",
+    "extends": "method",
+    "venue": "Polymarket US",
+    "prior": 0.6,
+    "consistency": "consistent",
+    "priority": 2,
+    "learnings": "Result 22 (index hourly ladders, book beats lognormal by t about 8), 21d (BTC/ETH), Result 28 (gas). A ninth non-member is the likely answer.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (asset-prices and price-history pages read in full; candle timestamp documented as bucket start; WTI and gold history returned for late November)",
+     "replication_concerns": "Kalshi's index and crypto hourly ladders gave no slow book. No published test on this venue.",
+     "data_notes": "Keyless. 27 gold and 19 WTI pooled windows exist today, so 40 pooled windows across the two are available now.",
+     "lookahead_risks": "Use the reference close of the candle stamped T-60 s, or 1-second bars, for a book point at T. Volatility from prior windows only. Taker buys at the next stored ask.",
+     "reason": "Testable now and it fixes the refresh speed the other rows assume. The stamp trap is real and confirmed: asset-price candles are stamped at the bucket start, while price-history points sit on the minute, so joining on equal stamps hands the test up to a minute of future reference. The completion ratio per event is also mostly noise on a 1c tick, so it becomes a ratio of sums. 'Mean return <= 0' passes on low power alone, so the taker is reported with an interval."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-976",
+   "slug": "kxbtc15m-final-minute-print-vs-average-value",
+   "kind": "underlying-strategy",
+   "claim": "On Kalshi KXBTC15M and KXETH15M, when the partial-average fair value of a side exceeds the last print's price for that side by at least 3c after the taker fee with 50 to 5 seconds left, buying that side at the next print at least 2 s later (plus one tick if that print hit the bid for that side) earns a positive mean net return per contract to settlement.",
+   "origin": [
+    "web sweep 2026-12-22 (samepayoff): Final-minute Kalshi prints against the same partial-average value",
+    "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=settled&limit=24",
+    "https://docs.kalshi.com/api-reference/market/get-trades.md",
+    "https://docs.kalshi.com/websockets/cfbenchmarks-value.md",
+    "https://gateway.polymarket.us/v1/asset-prices/history"
+   ],
+   "trial": {
+    "statistic": "mean net cents per contract, one entry per coin-window (first signal), averaged within close time, clustered by close time; second statistic: slope of (outcome - price) on (fair - price) over one random print per coin-window",
+    "null": "mean net return <= 0",
+    "procedure": "Fair value: A(t) = published 1S index candle (already the trailing 60-tick mean); C(t) = last Coinbase trade at second t. With n ticks left after t = T-1-n, E[final] = A(t) + (n/60) x (C(t) - mean of C over seconds t-59..t-60+n). sd = sigma x sqrt(n(n+1)(2n+1)/6)/60 with sigma from 1 s Coinbase returns sampled every 5 s over the trailing 60 min (5 s sampling limits bid-ask bounce). Fair Up = Phi((E[final] - floor_strike + 0.005)/sd). Freeze a seed and draw 2,000 close times from 2026-10-28 on, BTC and ETH paired. One bounded trades call per market (min_ts T-60, max_ts T-1), more pages if needed. Drop block prints. Signal: first non-block print with created_time in [T-50, T-5], price 0.05-0.95 for the side, where fair (information stamped at least 2 s before created_time) minus price minus 0.07p(1-p) >= 0.03. Fill at the next print of either side at least 2 s after the signal print and before T-1; if its taker was on the opposite outcome, add one tick. No later print: no trade, counted. Hold to settlement, fee 0.07p(1-p).",
+    "data": "Kalshi /markets/trades and settled /markets (keyless, about one call per two minutes); Polymarket US index history 1S (keyless, BTC from 2026-09-01 04:00Z, ETH from 2026-10-05 15:37Z); Coinbase Exchange trades (keyless)",
+    "min_n": 600,
+    "pass": "mean net > 0 with close-time-clustered t >= 2.5 on >= 600 filled signals over 2,000 drawn close times, both date halves positive, and the regression slope > 0 with lower 95% bound > 0. If fewer than 600 signals fill, the verdict is inconclusive, not supported.",
+    "controls": "signal print itself never scored as the fill (its taker may be the informed party); 0 s and 5 s information-lag rows, an edge only at 0 s is a leak; placebo with A(t) shifted by one minute; all-print return in the same 10c band; one primary cell, BTC and ETH rows reported"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "samepayoff",
+    "evidence_quality": "mixed",
+    "replication": "None found. The vendor study used one-minute, whole-cent candles.",
+    "extends": "worked",
+    "venue": "Kalshi",
+    "prior": 0.1,
+    "consistency": "mixed",
+    "priority": 2,
+    "learnings": "EDGE_VERDICT 21d and PS-004/PS-005 say the book prices late BTC well, all outside the averaging minute. T-953 (untested) uses the same prints without a fair value; share the pull.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (trades endpoint, CRYPTO terms and vendor page opened; settlement convention verified on Polymarket US 120 of 120; Kalshi market read refused with 429)",
+     "replication_concerns": "No published test. Vendor one-minute row: +0.54c, t 0.93 on 2,132 windows.",
+     "data_notes": "The verifier's first keyless Kalshi call was answered 429 and not retried, so Kalshi numbers in this lane were not re-read. Budget: about one call every two minutes from the shared address. The vendor page reports tens of thousands of prints in one window, so the last minute can take several pages of 1,000; 4,000 markets is one to three weeks of budget.",
+     "lookahead_risks": "Handled: 2 s information lag, next-print fill, close_time not expiration_time. Coinbase stamps and Kalshi created_time are different clocks; the 0/5 s rows bound that.",
+     "reason": "Sound idea and the only version that runs on history, but the draft bought the qualifying print itself on the taker's side. That selects prints where an informed taker agreed with the model at that instant, a price a reader two seconds behind cannot get. The next print is now the scored fill, opposite-side prints pay a tick, the 3c threshold is net of fee, and t is 2.5 because 1,500 close times with a per-window sd near 35c could not reach t 3 for any edge under about 2.7c."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-977",
+   "slug": "updown15-late-spot-jump-overshoot-fade",
+   "kind": "market-structure",
+   "claim": "On KXBTC15M and KXETH15M, after a large 5-second Coinbase move with 30 to 8 seconds left, the Kalshi print price moves by more than the change in the partial-average fair value.",
+   "origin": [
+    "web sweep 2026-12-22 (samepayoff): Late spot jumps overshoot because the payoff is an average",
+    "https://arxiv.org/pdf/2606.31675",
+    "https://arxiv.org/pdf/2607.26245",
+    "https://www.cfbenchmarks.com/blog/who-signs-the-price-the-cme-cf-real-time-indices-through-cfb-oracle",
+    "https://gateway.polymarket.us/v1/asset-prices/history"
+   ],
+   "trial": {
+    "statistic": "slope of the print-price change on the fair-value change across jumps, both signed by the jump, clustered by close time; reported, not judged: net return of buying the side against the jump",
+    "null": "slope <= 1",
+    "procedure": "Fair value: A(t) = published 1S index candle (already the trailing 60-tick mean); C(t) = last Coinbase trade at second t. With n ticks left after t = T-1-n, E[final] = A(t) + (n/60) x (C(t) - mean of C over seconds t-59..t-60+n). sd = sigma x sqrt(n(n+1)(2n+1)/6)/60 with sigma from 1 s Coinbase returns sampled every 5 s over the trailing 60 min (5 s sampling limits bid-ask bounce). Fair Up = Phi((E[final] - floor_strike + 0.005)/sd). Jump: absolute 5 s Coinbase log return >= 3 times the trailing-60-minute sd of 5 s returns, first one per coin-window with 30 to 8 s left. Jumps are found from Coinbase alone, so Kalshi is called only for those windows. Price before = last print in the 3 s before the jump starts; price after = first print 2 to 4 s after it ends; both 0.10-0.90. Fair value is computed at the same two print times. Trade row: enter against the jump at the next print at least 1 s after the price-after print, tick added if the taker was opposite, hold to settlement, fee 0.07p(1-p).",
+    "data": "Coinbase Exchange trades (keyless), Polymarket US 1S index history (keyless), Kalshi trades for jump windows only (keyless)",
+    "min_n": 250,
+    "pass": "slope > 1 with lower 95% clustered bound > 1 on >= 250 jumps, and the same sign of (slope - 1) in both coins. The trade row must also be > 0 before any trade rule is registered.",
+    "controls": "threshold fixed in local sd; equal-size jumps 5 to 10 minutes before the close as placebo, scored against the ordinary digital value; slope through the reverse regression reported because noise in the fair value pulls the slope below 1"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "samepayoff",
+    "evidence_quality": "mixed",
+    "replication": "Dai et al.: after the 60-second average replaced a single print, final-ten-second pushes no longer moved spot, reversed or paid. That says the averaging works, not that quotes ignore it.",
+    "extends": "worked",
+    "venue": "Kalshi and Polymarket US",
+    "prior": 0.1,
+    "consistency": "mixed",
+    "priority": 3,
+    "learnings": "PS-018 (minute quotes, calibrated to about 1c); T-950 (maker pick-off after a spot move, untested); Results 23, 25 and 27: fast public information is priced within seconds.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (Dai et al. sections 6.5 and conclusion read: push largely absent at fifteen minutes and after the 60 s average; OpenMarket 347 ms median lag confirmed)",
+     "replication_concerns": "Neither paper says quotes overreact. A 347 ms median quote answer to Binance argues that professionals are active in this window.",
+     "data_notes": "The verifier's first keyless Kalshi call was answered 429 and not retried, so Kalshi numbers in this lane were not re-read. Budget: about one call every two minutes from the shared address.",
+     "lookahead_risks": "The 5 s jump ends before the price-after print; no outcome is used in the slope.",
+     "reason": "Same data and same mispricing as the print test, but it asks a separate question, whether quotes treat the average as a spot price. As drafted it was priced from a fixed 5 bp jump, had no unselected before-price, and chose an opposite-side print to buy. Rewritten as a mechanism test with windows chosen from Coinbase alone, which cuts Kalshi calls from thousands to a few hundred. Run only after or with the print test."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-978",
+   "slug": "kalshi-pmus-15m-triggered-pair-poll-gap",
+   "kind": "market-structure",
+   "claim": "On the identical BTC 15-minute contract, buying Up on the cheaper venue and Down on the other costs at most $0.99 after both taker fees, for at least 100 contracts, in at least 3% of truly simultaneous reads taken 1 to 14 minutes into the window.",
+   "origin": [
+    "web sweep 2026-12-22 (samepayoff): Triggered simultaneous read of both venues",
+    "https://docs.kalshi.com/api-reference/market/get-multiple-market-orderbooks.md",
+    "https://docs.kalshi.com/getting_started/rate_limits.md",
+    "https://gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-22-0330z/book",
+    "https://docs.polymarket.us/api-reference/rate-limits.md"
+   ],
+   "trial": {
+    "statistic": "share of valid BTC pairs whose cost at 100 contracts, both books walked, both full taker fees (0.07 and 0.0695), is <= 0.99; same share at 10 contracts and with the Polymarket US 70% rebate reported; median net gap",
+    "null": "share <= 1%",
+    "procedure": "Per trigger: at least 31 s after this client's last request for that slug, request the Polymarket US book. Quote clock = receive time minus the Age header, checked against transactTime. If both say under 1.5 s, send one Kalshi multi-book call for the BTC, ETH, SOL, XRP and DOGE tickers. Valid pair: the Polymarket US quote clock within 2 s of the Kalshi receive time. Triggers at random seconds between minute 1 and minute 14. At most one Kalshi call per two minutes; at a 429 stop for the hour, no retry. Every hit triggers one extra pair at the next allowed call to see whether the gap persists.",
+    "data": "Polymarket US /v1/markets/{slug}/book (keyless, edge cache 30 s); Kalshi /markets/orderbooks (keyless, up to 100 tickers a call)",
+    "min_n": 1000,
+    "pass": "share >= 3% with the window-clustered lower 95% bound above 1% on >= 1,000 valid BTC pairs from >= 150 windows, both halves above 1%. A pass is a measurement only: legs cannot be sent together, so it unlocks a two-leg latency study, not a trade.",
+    "controls": "valid-pair rule fixed; invalid pairs counted and never scored; the same share with the Kalshi book shifted one trigger, as the size a stale clock would fake; alts reported apart"
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "the forward paired record",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "samepayoff",
+    "evidence_quality": "anecdotal",
+    "replication": "Kalshi against the international Polymarket book on sports showed gaps inside the spread and no taker profit.",
+    "extends": "near-miss",
+    "venue": "Kalshi and Polymarket US",
+    "prior": 0.04,
+    "consistency": "contradicted",
+    "priority": 2,
+    "learnings": "PS-006 (identical contract, 235 of 235; its 37.9% was a clock error); venue lead-lag Result 10 and samples 1 to 6; T-764 and T-203 are identity tests against options.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (multi-book page: keyless, 100 tickers; cache confirmed live; Kalshi headroom not re-read, 429)",
+     "replication_concerns": "Six two-book samples on sports: gaps inside the spread and -1.9 to -2.2 points at every horizon for a taker.",
+     "data_notes": "The verifier's first keyless Kalshi call was answered 429 and not retried, so Kalshi numbers in this lane were not re-read. Budget: about one call every two minutes from the shared address. The verifier's own first call was refused, so 1,000 pairs in 36 to 48 hours is a best case.",
+     "lookahead_risks": "None in outcome; the risk is clocks, which the placebo row sizes.",
+     "reason": "This is the read PS-006 itself said was owed, and nothing else answers it. Fixed the clock: transactTime is the last book change, which on a quiet book can be old while the copy is fresh, so the Age header is needed as well. A 0.99 cost near 50c needs a gross gap near 4.5c, on books that are 1c wide, so a high rate is unlikely."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-979",
+   "slug": "pmus-index-candle-is-trailing-average",
+   "kind": "market-structure",
+   "claim": "For BTC, ETH, SOL and XRP, the Polymarket US 1S index candle stamped T-1, rounded to the market's decimals, equals the settlement value at T in at least 99.5% of 15-minute windows, while the mean of the 60 candles before T (the documented recipe) equals it in under 10%.",
+   "origin": [
+    "web sweep 2026-12-22 (samepayoff): The published index candle is already the settlement average",
+    "https://docs.polymarket.us/api-reference/asset-prices/overview.md",
+    "https://gateway.polymarket.us/v1/asset-prices/history",
+    "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=settled&limit=24",
+    "https://docs.kalshi.com/websockets/cfbenchmarks-value.md"
+   ],
+   "trial": {
+    "statistic": "exact-match share per coin for four conventions: candle T-1, candle T, mean of [T-60, T-1], mean of [T-59, T]",
+    "null": "candle T-1 match share < 99.5%",
+    "procedure": "Draw 500 settled windows a coin from 2026-10-20 to 2026-12-21 with a frozen seed, excluding the 30 a coin the verifier already read (2026-10-20, 11-17 and 12-21 at 02, 08, 14, 17 and 20Z, two windows each). Compare with assetPriceTerms.settlementPrice at priceDecimals. List every child test that read this endpoint (PS-007, PS-012 fair-value cell, any later one) with the convention it used and mark it void if it read the candle as spot or averaged it.",
+    "data": "Polymarket US /v1/asset-prices/history and /v1/market/slug/{slug} (both keyless); 100 Kalshi expiration_value rows if budget allows",
+    "min_n": 500,
+    "pass": "candle T-1 matches in >= 99.5% of >= 500 windows for each of the four coins; every mismatch listed with its tickCount",
+    "controls": "four conventions fixed in advance; no price or outcome used; coarse-decimal coins (SOL, two decimals) can match by chance, so the recipe bar is 10%"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "samepayoff",
+    "evidence_quality": "rigorous",
+    "replication": "Checked here on 24 BTC windows and one documented example. ETH, SOL, XRP and DOGE show tickCount 60 but were not matched to settlements.",
+    "extends": "method",
+    "venue": "Kalshi and Polymarket US",
+    "prior": 0.97,
+    "consistency": "consistent",
+    "priority": 1,
+    "learnings": "PS-006 (235 of 235 equal); PS-003 report named this feed as the final-minute reference; PS-012 cells built on it are suspect.",
+    "verifier": {
+     "decision": "keep",
+     "source_verified": "yes",
+     "replication_concerns": "None. The endpoint may be changed back to raw values without notice, so check the doc example before each use.",
+     "data_notes": "Keyless. BTC history starts 2026-09-01 04:00Z, ETH 2026-10-05 15:37Z.",
+     "lookahead_risks": "none",
+     "reason": "Confirmed independently: 120 of 120 settlements and 120 of 120 strikes match the candle at T-1 (BTC, ETH, SOL, XRP; three dates), the documented recipe matches 2 of 120, with a mean miss of 2 to 3 bp. The documentation's own numbers give it away: the candle stamped 19:00:00 is 85501.37, which the page says is the average of 18:59:01 to 19:00:00. The only changes are the settlement source (Polymarket US, no Kalshi budget) and a 10% chance bar for coarse decimals."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-980",
+   "slug": "pmus-keyless-book-cache-staleness",
+   "kind": "market-structure",
+   "claim": "Polled at least once every two seconds without a key, the Polymarket US 15-minute crypto book is a cached copy with a median age above 10 seconds, and dating the children's recorder rows by quote time instead of receive time moves at least one headline number by at least 1c per contract.",
+   "origin": [
+    "web sweep 2026-12-22 (samepayoff): The keyless Polymarket US book is an edge-cached copy",
+    "https://gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-22-0330z/book",
+    "https://docs.polymarket.us/api-reference/rate-limits.md",
+    "https://docs.polymarket.us/api-reference/websocket/markets.md"
+   ],
+   "trial": {
+    "statistic": "median and 90th percentile of the Age header and of receive time minus transactTime; change in each recorder's headline after re-dating",
+    "null": "median age <= 10 s, or no headline moves by 1c",
+    "procedure": "Poll 20 windows (BTC, ETH, SOL, XRP; five times of day) every 2 s, storing Age, Date, cf-cache-status and transactTime. Separately open the logs of PS-006, PS-007, PS-008, PS-010, PS-016 and PS-017: if transactTime or Age was stored, re-date rows, collapse repeated snapshots and recompute the headline; if neither was, mark seconds-level results void and restart. No cache-busting parameters or altered headers.",
+    "data": "Polymarket US book responses with headers (keyless); the children's recorder logs",
+    "min_n": 2000,
+    "pass": "median age > 10 s over >= 2,000 polls on >= 20 windows, and at least one headline moves by >= 1c. If only the first half holds, record it as supported for the cache and not supported for the effect.",
+    "controls": "Age header used beside transactTime, because transactTime is the last book change and a quiet book can be old while the copy is new; local clock checked against Date"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "samepayoff",
+    "evidence_quality": "rigorous",
+    "replication": "One market, 45 seconds, plus three later snapshots about 30 s apart. Other edges and quieter hours not measured.",
+    "extends": "method",
+    "venue": "Polymarket US",
+    "prior": 0.75,
+    "consistency": "consistent",
+    "priority": 1,
+    "learnings": "Same class of error as PS-006 and the stale last-trade landmine in CLAUDE.md. Hits T-967 stage 1 (PS-016) and PS-007 directly.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (live book and headers; rate-limit page not re-read)",
+     "replication_concerns": "Two markets, one night, one edge location.",
+     "data_notes": "Recorder logs sit on the child branch and were not seen here.",
+     "lookahead_risks": "A cached book makes receive-time tests pair new index data with old quotes: that is a built-in look-ahead that favours any fair-value rule.",
+     "reason": "Reproduced on another window: 45 polls at 2 s gave 5 distinct books, median age 16.0 s, maximum 30.5 s, cache-control public max-age=30, status HIT. The second half of the claim is unmeasured, so the pass now reports the two halves apart. Without the Age header, quiet alt books would be scored as stale by mistake."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-981",
+   "slug": "kalshi-1m-candle-quote-clock-check",
+   "kind": "market-structure",
+   "claim": "Kalshi one-minute candle yes_bid and yes_ask closes are the quote within 5 seconds of end_period_ts, measured against Kalshi's own trade tape, so the 33 second offset in PS-006 does not come from the Kalshi candles.",
+   "origin": [
+    "web sweep 2026-12-22 (samepayoff): Where the 33 seconds in Kalshi candles comes from",
+    "https://docs.kalshi.com/api-reference/market/get-market-candlesticks.md",
+    "https://docs.kalshi.com/api-reference/market/get-trades.md",
+    "https://gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-22-0330z/book"
+   ],
+   "trial": {
+    "statistic": "lag L in [-60, +60] s that minimises mean absolute distance between the candle's yes_bid / yes_ask close and the last print that hit the bid / lifted the ask before end_period_ts + L; share of minutes whose price.close equals the last print before end_period_ts",
+    "null": "absolute best lag > 5 s",
+    "procedure": "Draw 120 settled KXBTC15M windows from 2026-10-28 on with a frozen seed. One candle call covers the window; one trades call each for minutes 5 and 10 (60 s either side of end_period_ts, extra pages if needed). Use taker_book_side, not the deprecated taker_side. Prints more than 3 s before the test instant are dropped. Bootstrap by window.",
+    "data": "Kalshi candlesticks and trades (keyless), about 360 to 700 calls",
+    "min_n": 200,
+    "pass": "best lag within 5 s of zero with a window-bootstrap 95% interval inside [-10, +10] s on >= 200 minutes, and price.close equals the last print in >= 98% of minutes",
+    "controls": "lag grid fixed; minutes with a large move reported apart since only they identify the lag; no outcome used. A fail gives the measured offset, which is then applied to every candle-marked test."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "samepayoff",
+    "evidence_quality": "none",
+    "replication": "none known",
+    "extends": "method",
+    "venue": "Kalshi",
+    "prior": 0.55,
+    "consistency": "mixed",
+    "priority": 1,
+    "learnings": "PS-006 (offset attributed to Kalshi candles); T-933 and T-947 to T-954 depend on candle marks; Deribit and Yahoo open-stamp landmines are the same class.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (candlestick and trades pages opened; no live Kalshi read, 429)",
+     "replication_concerns": "none known",
+     "data_notes": "The verifier's first keyless Kalshi call was answered 429 and not retried, so Kalshi numbers in this lane were not re-read. Budget: about one call every two minutes from the shared address.",
+     "lookahead_risks": "none",
+     "reason": "Useful and cheap insurance: T-947 and its relatives mark at candle closes, so a 30 s error would sit inside their result. The draft's sign argument is right: a Polymarket US copy that is late makes the Kalshi candle look late, not early. Cut from 800-1,400 calls to a feasible number and moved ahead of the T-947 pull."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-982",
+   "slug": "updown15-open-strike-lag-fair-value",
+   "kind": "underlying-strategy",
+   "claim": "On KXBTC15M and KXETH15M, the first prints 2 to 30 seconds after the open underreact to the known gap between spot and the strike: buying the side whose fair value exceeds the print by at least 2c after the fee, at the next print, earns a positive mean 60-second markout net of the taker fee.",
+   "origin": [
+    "web sweep 2026-12-22 (samepayoff): Strike lag at the open",
+    "https://docs.polymarket.us/faqs/crypto-faqs.md",
+    "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=settled&limit=24",
+    "https://gateway.polymarket.us/v1/asset-prices/history",
+    "https://docs.polymarket.us/api-reference/asset-prices/overview.md"
+   ],
+   "trial": {
+    "statistic": "mean net 60 s markout per contract, one entry per coin-window, clustered by open time; second statistic: slope of the next-60-s price change on (fair - price), and slope of price on fair",
+    "null": "mean net markout <= 0",
+    "procedure": "Strike = index candle at T0-1. Basis = mean of (Coinbase last trade) over seconds T0-60..T0-1 minus that candle. Fair Up = Phi((C(t) - basis - strike + 0.005)/(sigma x sqrt(T - t - 39.5))), sigma from 5 s sampled Coinbase returns over the trailing 60 min, information at least 2 s before the print. Signal: first print 2 to 30 s after T0 with fair minus price minus 0.07p(1-p) >= 0.02. Fill at the next print at least 2 s later, one tick added if its taker was opposite. Mark at the average of the last bid-side and last ask-side prints before fill + 60 s. Settlement return reported.",
+    "data": "Kalshi trades T0..T0+100 s (keyless); Polymarket US 1S index history and Coinbase trades (keyless)",
+    "min_n": 500,
+    "pass": "mean net markout > 0 with clustered t >= 2.5 on >= 500 entries, both coins and both date halves positive",
+    "controls": "0, 2 and 5 s information-lag rows; prior streak length as a covariate, to see whether the opening lean of PS-014 follows the strike gap; price-on-fair slope reported with a reverse regression since noise in the fair value biases it below 1"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "samepayoff",
+    "evidence_quality": "none",
+    "replication": "none found; the arithmetic is exact for a random walk",
+    "extends": "near-miss",
+    "venue": "Kalshi and Polymarket US",
+    "prior": 0.07,
+    "consistency": "mixed",
+    "priority": 3,
+    "learnings": "PS-012 (all hold-out cells negative; any fair-value cell has a suspect reference), PS-013, PS-014, PS-009; EDGE_VERDICT 21d.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (FAQ and asset-price page opened; strike equals candle at T0-1 in 120 of 120)",
+     "replication_concerns": "None published. Opening quotes already lean by streak (PS-013, PS-014), a sign that openers look at recent price.",
+     "data_notes": "The verifier's first keyless Kalshi call was answered 429 and not retried, so Kalshi numbers in this lane were not re-read. Budget: about one call every two minutes from the shared address.",
+     "lookahead_risks": "The stamped strike appears a few seconds after the open, but the index candle gives it at T0; keep the 2 s lag.",
+     "reason": "Near-repeat of PS-012: Mandel's request for it listed a digital fair value from the 1-second index at the open, and every hold-out cell lost (the cell list is not in the repo, so whether that one ran is not confirmed). It survives for one reason: that index candle is a trailing average, so at the open it equals the strike almost exactly and the PS-012 fair value would have been about one half every time. The gap in this claim was invisible to it. Settlement PnL is replaced by markout: a 6c signal against a 50c outcome sd needs thousands of windows, while a 60 s markout needs hundreds. The sqrt(860.5) at the open and the 6c figure were re-derived and are right."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-983",
+   "slug": "updown15-streak-reversal-on-settlement-average",
+   "kind": "market-structure",
+   "claim": "For the same 15-minute windows, the reversal rate after three or more same-direction windows is at least 0.2 points lower when windows are scored on a 60-second average than on Coinbase minute closes.",
+   "origin": [
+    "web sweep 2026-12-22 (samepayoff): Streak reversal re-measured on settlement averages",
+    "https://gateway.polymarket.us/v1/asset-prices/history",
+    "https://docs.polymarket.us/faqs/crypto-faqs.md",
+    "https://docs.polymarket.us/api-reference/asset-prices/overview.md"
+   ],
+   "trial": {
+    "statistic": "paired difference in reversal rate (average-scored minus close-scored), averaged over coins within a window time, block bootstrap by day",
+    "null": "difference >= 0",
+    "procedure": "Coinbase one-minute candles for BTC, ETH, SOL, XRP and DOGE, 2023-01 to 2026-12. Close scoring: close of the minute ending at the boundary. Average scoring: (open+high+low+close)/4 of that same minute as a stand-in for its 60-second mean. Streaks of three or more defined inside each scoring; the difference is taken over all window times, each rate on its own streak windows. First validate the stand-in on 2026-09-01..2026-12-21 against the published index candle at T-1: window directions must agree in at least 98% of BTC windows, or the test stops. Also report the settled-value rate alone.",
+    "data": "Coinbase Exchange public one-minute candles (keyless); Polymarket US index history (keyless)",
+    "min_n": 20000,
+    "pass": "difference <= -0.2 points with the upper 95% bound below 0 on >= 20,000 streak window times, and the same sign in at least four of five coins",
+    "controls": "arithmetic benchmark stated first: overlap alone gives neighbour correlation +0.011 and +0.36 points of continuation on a random walk; the T-965 sample is a declared re-read; no venue price used; minimum detectable difference printed before the result"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "samepayoff",
+    "evidence_quality": "mixed",
+    "replication": "T-965 replicated on unread Coinbase data; the venue-settled version is weaker and shorter.",
+    "extends": "method",
+    "venue": "Kalshi and Polymarket US",
+    "prior": 0.6,
+    "consistency": "consistent",
+    "priority": 2,
+    "learnings": "T-965 and T-966 (supported on closes), PS-013 and PS-014 (venue settled rates), T-967 depends on the settled rate.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (index history start read: BTC 2026-09-01 04:00Z; settlement average confirmed)",
+     "replication_concerns": "T-965 passed on Coinbase closes; PS-013 saw 50.2% on settled windows, but over 26 days that is within noise.",
+     "data_notes": "Keyless, several hundred pages of candles per coin. Coinbase candles are stamped by open time.",
+     "lookahead_risks": "Key each minute by its close time: the boundary minute is the one opening at T-60.",
+     "reason": "Right question for T-965 and T-967, wrong sample. About 2,700 streak windows exist in the index history; the two scorings disagree in roughly one window in ten to twenty, so the standard error is near 0.5 points and a 0.3 point bar could not be read. Rebuilt on four years of candles with the index history used only to validate the stand-in. The overlap arithmetic (0.0114, +0.36 points) was checked and is right, so the sign is close to certain on a random walk; the open part is the size on real prices."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-984",
+   "slug": "weak-close-nondown-day-letf-sign-flip",
+   "kind": "flow",
+   "claim": "On SPY, QQQ and IWM from 2006-07 to 2026-12, weak-close entries on days with a return at or above zero, when leveraged funds buy or do nothing, earn a net return above each fund's drift over the same holding length. If they do, leveraged-ETF selling is not necessary for the rebound.",
+   "origin": [
+    "web sweep 2026-12-22 (weakcloseflow): Weak close on a day the index is not down: the leveraged-ETF sign test",
+    "https://accounts.profunds.com/etfdata/ByFund/TQQQ-historical_nav.csv",
+    "https://academicweb.nd.edu/~zda/intramom.pdf",
+    "https://www.federalreserve.gov/pubs/feds/2013/201348/201348pap.pdf",
+    "https://www.aimspress.com/article/id/676a38d5ba35de0ad141c3c3"
+   ],
+   "trial": {
+    "statistic": "Date-clustered mean net return of non-down entries minus the fund's mean return over the same number of sessions from non-signal closes in the same calendar year; and the down-minus-non-down difference in that excess, raw and per unit of trailing 20-day volatility",
+    "null": "Non-down excess <= 0",
+    "procedure": "Base rule, frozen (daytrader P15/DT-20a): SPY, QQQ, IWM; signal when (price - low)/(high - low) < 0.30; exit at the first later close with IBS > 0.5, at most five sessions; one open trade per fund; 2 bp round trip, 4 bp sensitivity. Split entries by the sign of the dividend-adjusted close-to-close return at the signal read. Subtract holding-length-matched drift. Report the close-read version 2006 on and the 15:30-read version 2016 on. Secondary, reported only: non-down entries with return >= 20 bp, where funds clearly buy.",
+    "data": "daily-history-SPY/QQQ/IWM (archived); 30-minute SIP bars from the daytrader branch for the 15:30 read; ProShares files only to confirm the demand sign",
+    "min_n": 300,
+    "pass": "Verdict A, selling not necessary: non-down excess > 0 with t >= 2.0 and positive in both halves. Verdict B, down-day pressure kept: down minus non-down > 0 with t >= 2.0 both raw and volatility-scaled. Neither: inconclusive, which is the likeliest outcome",
+    "controls": "Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). State power first: 341 entries on 264 dates, standard error about 9 bp on the non-down mean and 10 bp on the difference, so only effects near 20 bp can be seen. B does not single out leveraged funds from other down-day sellers. No cut-point is tuned."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "weakcloseflow",
+    "evidence_quality": "mixed",
+    "replication": "No published test found. Lenkey's survey calls LETF effects economically insignificant; Zhao finds no reversal in U.S. index complexes.",
+    "extends": "worked",
+    "venue": "Alpaca (SPY, QQQ, IWM shares; MOC or 15:30-15:50 marketable orders)",
+    "prior": 0.2,
+    "consistency": "no evidence",
+    "priority": 1,
+    "learnings": "DT-20a (+16.7 bp, t 2.12), DT-23f failure to replicate on 15 funds, T-570 (a split of this rule that turned out to be a volatility split), T-658 blocked.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (ProShares TQQQ and SSO files reopened, 2010-02 and 2006-06 to 2026-12-21; Baltussen et al. LETF formula and 16.8% figure checked; Tuzun 2-3% and 18% checked; Lenkey abstract checked)",
+     "replication_concerns": "No published test of the split. Lenkey's survey says most papers have potentially serious method errors and the fears are not supported. Zhao finds no reversal in U.S. index complexes.",
+     "data_notes": "Alpaca SPY/QQQ/IWM shares: US-legal. ProShares CSVs are keyless but only confirm the sign of demand; the test itself needs only the archived daily files. 44% of non-down entries have a day return under 20 bp, where fund demand is near zero rather than buying.",
+     "lookahead_risks": "Close-read IBS is optimistic for MOC entry; DT-20a shows a 15:30 read loses nothing. Asset files must be used at t-1.",
+     "reason": "Sound idea, unsound bar. 'Point difference < 10 bp' is no evidence of equality: recounting the archive (no conditional return read) gives 341 non-down entries on 264 dates, and a standard error of about 10 bp on the difference, so the bar is one standard error wide. The research count (495 of 4,099) is signal fund-days, not trades; I count 503 of 4,127, and only 341 of 2,845 non-overlapping entries. A positive mean on non-down days could also be plain equity drift over about 1.7 sessions. Rewritten to use excess over drift, with a three-way verdict that needs t on each side."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-985",
+   "slug": "weak-close-letf-demand-residual-dose",
+   "kind": "flow",
+   "claim": "Among weak-close entries in SPY, QQQ and IWM from 2006-07 to 2026-12, the net return rises with implied leveraged-ETF selling per dollar of 20-day volume, beyond what the size of the fall explains in each fund and each year.",
+   "origin": [
+    "web sweep 2026-12-22 (weakcloseflow): Leveraged-ETF selling dose beyond the day's return",
+    "https://accounts.profunds.com/etfdata/ByFund/TQQQ-historical_nav.csv",
+    "https://academicweb.nd.edu/~zda/intramom.pdf",
+    "https://www.alexandria.unisg.ch/server/api/core/bitstreams/5a99db31-0d37-4f86-9502-8cb0f3bff4fe/content",
+    "https://www.federalreserve.gov/pubs/feds/2013/201348/201348pap.pdf"
+   ],
+   "trial": {
+    "statistic": "Date-clustered slope of the trade's net return on standardised dose, with controls: day return, |negative return|, its interactions with fund and with year, 20-day volatility, fund effects, year trend; variance inflation reported",
+    "null": "Slope <= 0",
+    "procedure": "Base rule, frozen (daytrader P15/DT-20a): SPY, QQQ, IWM; signal when (price - low)/(high - low) < 0.30; exit at the first later close with IBS > 0.5, at most five sessions; one open trade per fund; 2 bp round trip, 4 bp sensitivity. K(t-1) = sum of assets(t-1) x (L^2 - L) over the ProShares funds of that index. Dose = K(t-1) x |min(day return, 0)| / mean dollar volume of t-20..t-1. Close read throughout; the 15:30 read from 2016 is reported beside it.",
+    "data": "daily-history-SPY/QQQ/IWM (archived); ProShares ByFund historical_nav CSVs (SSO UPRO SDS SH SPXU, QLD TQQQ PSQ QID SQQQ, UWM URTY RWM TWM SRTY; keyless, fetched today, not yet archived). Direxion and others are missing, so K is a lower bound",
+    "min_n": 1500,
+    "pass": "Slope > 0 with one-sided date-clustered p < 0.01, positive in 2006-2015 and 2016-2026, and still positive with QQQ left out",
+    "controls": "Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Placebo: repeat with K shifted 250 sessions; the slope must fall. Missing Direxion capital makes the IWM and SPY dose a lower bound with a drifting share, which fund-by-fall terms only partly absorb. If variance inflation exceeds 10, report and do not judge."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "weakcloseflow",
+    "evidence_quality": "mixed",
+    "replication": "Contested. Baltussen et al. find LETF share raises last-half-hour momentum and equity futures revert within two days. Ivanov-Lenkey and Lenkey call the effect insignificant once fund flows are counted. DT-8 found the last half hour dead in 2022-26.",
+    "extends": "worked",
+    "venue": "Alpaca (SPY, QQQ, IWM shares; MOC or 15:30-15:50 marketable orders)",
+    "prior": 0.07,
+    "consistency": "mixed",
+    "priority": 2,
+    "learnings": "T-658 (blocked) is the same demand variable on the last half hour; this file unblocks its index arm. T-570: volatility proxy trap.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (Baltussen, Barbon, Tuzun, Goel and Zhao opened and the quoted figures found; ProShares and Direxion files opened; Ivanov-Lenkey not opened)",
+     "replication_concerns": "Zhao: no reversal in U.S. index complexes. Lenkey: associations significant, concern not supported. Baltussen: equity-futures reversion within two days, sample to 2020. DT-8: last half hour dead since 2022.",
+     "data_notes": "Alpaca SPY/QQQ/IWM shares: US-legal. ProShares history keyless from inception. Direxion history not keyless; capture forward. Archive with a fetch stamp; licence unstated, so keep local.",
+     "lookahead_risks": "Assets dated t are published after t's close: use t-1. ADV must exclude day t.",
+     "reason": "Kept with changes. The identification worry was overstated: with day return, negative return, volatility, year and fund effects as controls the dose's variance inflation is only about 2, and 3 after interactions. But that leftover variation is mostly QQQ's capital growing (K/ADV 1.6 in 2006-10 to 8.7 in 2022-26), so fund and year interactions with the fall are needed or the slope reads 'QQQ in recent years'. ProShares also misses Direxion: its current files give SPXL+SPXS about $39bn and TNA+TZA about $7.9bn of L^2-L capital against ProShares' $49.8bn and $3.0bn, so the IWM dose is understated by a factor of about 3.6. The 'top tercile beats bottom by 10 bp' arm is a fall-size sort and is removed."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-986",
+   "slug": "weak-close-last-hour-signed-volume-vix",
+   "kind": "flow",
+   "claim": "On SPY, QQQ and IWM weak-close days from 2016-01 to 2026-12, the 15:50-to-next-open return is higher when SPY's 14:50-15:50 signed volume share is in its lowest trailing tercile than otherwise, after controlling for the return over the same hour.",
+   "origin": [
+    "web sweep 2026-12-22 (weakcloseflow): Last-hour signed volume and VIX as the inventory proxy",
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf",
+    "https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/",
+    "https://www.nber.org/papers/w17653",
+    "file:mandel/state/children/daytrader/reports.jsonl"
+   ],
+   "trial": {
+    "statistic": "Date-level mean 15:50-to-next-open net return, lowest signed-volume tercile minus the rest, within weak-close days; and the slope on signed volume with the 14:50-15:50 return, day return and IBS as controls",
+    "null": "Difference <= 0",
+    "procedure": "Signal: IBS read at 15:50 < 0.30 on SPY, QQQ or IWM. Sign each SPY one-minute bar: volume x (2 x normal cdf(minute return / trailing 20-session minute sd) - 1). Sum bars opening 14:50 to 15:49 and divide by their volume. Tercile cut from the trailing 252 sessions. Buy at the 15:50 ask, sell at the next official open; 2 bp round trip, 4 bp sensitivity. VIX above its trailing median: secondary, reported only.",
+    "data": "Alpaca SIP one-minute SPY bars (desk access exists); daily-history files; cboe-VIX-history. ES tick data would match the paper but is paid",
+    "min_n": 600,
+    "pass": "Difference >= 10 bp with t >= 2.0 on 2016-2026, positive on 2021-2026 alone, and the controlled slope keeps its sign with t <= -1.65 (more selling, higher return)",
+    "controls": "Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Power: 1,083 signal dates since 2016 and an overnight sd of about 86 bp give a standard error near 5.6 bp on a one-third split. Placebo: signed volume for 13:15-14:15, which the paper finds insignificant."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "weakcloseflow",
+    "evidence_quality": "rigorous",
+    "replication": "Published in RFS 2023. The same authors report in July 2026 that the 02:00-03:00 drift averaged about zero in 2021-25 and that the imbalance link broke down. That is direct decay evidence against this candidate.",
+    "extends": "worked",
+    "venue": "Alpaca (SPY, QQQ, IWM shares; MOC or 15:30-15:50 marketable orders)",
+    "prior": 0.1,
+    "consistency": "mixed",
+    "priority": 2,
+    "learnings": "T-659 inconclusive; DT-4a (+9.94 bp, t 2.77, DSR 0.70-0.84, 2025 negative); metals-overnight-after-weak-close-imbalance (sweep 2026-12-18) is the same idea on GLD/SLV; T-639/T-674 (off-exchange short volume) failed.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (SR 917: 6.55% and 1.15 bp found in text, imbalances insignificant beyond 14:15; NY Fed post: drift about zero since 2021, dispersion 6.5% to 2.9%, limit orders at the close smaller; Nagel not opened)",
+     "replication_concerns": "Direct post-publication decay reported by its own authors. Mandel's T-659 (02:00-03:00 ES drift after a down closing hour) is inconclusive.",
+     "data_notes": "Alpaca SPY/QQQ/IWM shares: US-legal. SPY one-minute SIP bars need the desk's Alpaca key; not keyless. The published measure is true signed ES volume 15:15-16:15; this is a proxy on another instrument and an earlier window.",
+     "lookahead_risks": "Minute bars are stamped by open time: the last usable bar is 15:49. Do not use the 16:00 auction print in the feature.",
+     "reason": "Best published mechanism, kept with a cleaner bar. The entry time was ambiguous (a close-read signal with a 15:50 order), so the signal is now read at 15:50. The VIX interaction becomes secondary. The survival condition is a control for the 14:50-15:50 return, because bulk classification is built from minute returns."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-987",
+   "slug": "weak-close-rebound-window-clock",
+   "kind": "market-structure",
+   "claim": "After weak closes in SPY, QQQ and IWM from 2016-01 to 2026-12, the close-to-next-open return exceeds the following open-to-close return by more than it does after other closes.",
+   "origin": [
+    "web sweep 2026-12-22 (weakcloseflow): When does the rebound arrive?",
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf",
+    "https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/",
+    "file:mandel/state/children/daytrader/reports.jsonl",
+    "https://www.alexandria.unisg.ch/server/api/core/bitstreams/5a99db31-0d37-4f86-9502-8cb0f3bff4fe/content"
+   ],
+   "trial": {
+    "statistic": "Date-level mean of (night minus day return) on weak-close dates, minus the same mean on other dates",
+    "null": "Difference <= 0",
+    "procedure": "Signal: close IBS < 0.30 on SPY, QQQ or IWM. For each, night = official close to next official open, day = that open to that close, dividends added to the night. No trade and no cost: this names a time, not an edge. Reported only: 16:00-20:00, 20:00-04:00, 04:00-09:30 legs from quote midpoints, and where sessions two to five of the base rule earn.",
+    "data": "daily-history-SPY/QQQ/IWM (archived) for the judged statistic; Alpaca SIP extended-hours bars for the reported legs",
+    "min_n": 800,
+    "pass": "Difference > 0 with t >= 2.0 and positive in 2016-2020 and 2021-2026",
+    "controls": "Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Diagnostic: one trial, licenses no trade. Power: 1,083 signal dates, night-minus-day sd 141 bp, standard error about 4.3 bp before the comparison group. Overlaps DT-4a/4c dates, so it is a re-read, not a replication."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "weakcloseflow",
+    "evidence_quality": "mixed",
+    "replication": "Barbon et al. find closing pressure in stocks reverts at the next open. The European-open window is flat since 2021.",
+    "extends": "method",
+    "venue": "Alpaca (SPY, QQQ, IWM shares; MOC or 15:30-15:50 marketable orders)",
+    "prior": 0.35,
+    "consistency": "consistent",
+    "priority": 2,
+    "learnings": "Near-duplicate of daytrader DT-4a/4c (not in the theory registry); T-549 supported; T-920 every-night hold.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (SR 917 and NY Fed post opened; DT-4a +9.94 and DT-4c +0.60 confirmed in the daytrader reports; Barbon reversal at the next open confirmed)",
+     "replication_concerns": "The 02:00-03:00 part of the published drift is gone since 2021. T-549 finds the overnight-over-day gap on ordinary days too, so non-signal days must be subtracted.",
+     "data_notes": "Alpaca SPY/QQQ/IWM shares: US-legal. Needs the desk's Alpaca key for extended hours. SIP prints exist for 04:00-20:00 only, so 20:00-04:00 is one gap, not a traded window.",
+     "lookahead_risks": "Use quotes or prints inside each window's end, never the next bar's open. The official close differs from the 16:00 bar close.",
+     "reason": "Kept as a diagnostic. A share of a small noisy mean is unstable (the ratio has no finite variance when the denominator is near zero), and 'regular-hours t < 1.5' rewards a small sample. Replaced by the paired night-minus-day difference. The research prior was too high: DT-4a/4c already read most of these days at IBS < 0.2, and the difference has sd 141 bp."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-988",
+   "slug": "weak-close-high-volume-by-1530",
+   "kind": "flow",
+   "claim": "From 2016-01 to 2026-12, base-rule entries on SPY, QQQ and IWM whose volume through 15:30 exceeds 1.2 times the prior 20 sessions' mean to the same time earn more than other entries, beyond what the day's absolute return and trailing volatility explain.",
+   "origin": [
+    "web sweep 2026-12-22 (weakcloseflow): High-volume weak closes only",
+    "https://jonathankinlay.com/?p=2199",
+    "https://arxiv.org/html/2306.12434v1",
+    "https://aeaweb.org/conference/2021/preliminary/paper/H9T4hef7",
+    "file:mandel/state/children/daytrader/reports.jsonl"
+   ],
+   "trial": {
+    "statistic": "Date-clustered coefficient on the high-volume dummy in the trade's net return, with |day return|, 20-day volatility and fund effects; the raw difference is reported",
+    "null": "Coefficient <= 0",
+    "procedure": "Base rule, frozen (daytrader P15/DT-20a): SPY, QQQ, IWM; signal when (price - low)/(high - low) < 0.30; exit at the first later close with IBS > 0.5, at most five sessions; one open trade per fund; 2 bp round trip, 4 bp sensitivity. Read and enter at 15:30. Volume = 30-minute SIP bars opening 09:30 to 15:00, over the mean of the prior 20 full sessions. Threshold 1.2 fixed. 2013-06 to 2015-12 is not used: intraday volume is not on file.",
+    "data": "Alpaca SIP 30-minute bars 2016 on (used by daytrader); daily-history-SPY/QQQ/IWM",
+    "min_n": 600,
+    "pass": "Coefficient > 0 with t >= 2.0, positive in 2016-2020 and 2021-2026, and the high-volume group's net mean > 0 with t >= 2.0 at 4 bp",
+    "controls": "Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Exclude early closes, third Fridays and index-rebalance days, where volume jumps for known reasons. State the detectable gap (about 24 bp) with the result; a null does not refute the claim at 10 bp."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "weakcloseflow",
+    "evidence_quality": "anecdotal",
+    "replication": "Pagonidis (2013), as reported by Kinlay, says the effect works in U.S. index ETFs only on high-volume days. Practitioner work, not refereed, and seen on data to 2013.",
+    "extends": "worked",
+    "venue": "Alpaca (SPY, QQQ, IWM shares; MOC or 15:30-15:50 marketable orders)",
+    "prior": 0.1,
+    "consistency": "mixed",
+    "priority": 3,
+    "learnings": "T-698, T-657 and T-699 not supported; T-570 volatility-proxy trap; DT-20a base.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (Kinlay post opened: 'the IBS effect only appears to work on high-volume days'; Pandey-Joshi opened, IVV Sharpe 0.20 is for the single-fund threshold rule). Pagonidis himself not opened",
+     "replication_concerns": "No later test found. Kinlay shows SPY's version negative in 2015 and early 2016. T-698 (return x volume on S&P 500 stocks) not supported.",
+     "data_notes": "Alpaca SPY/QQQ/IWM shares: US-legal. 30-minute SIP bars need the desk's Alpaca key; the daytrader branch already used them.",
+     "lookahead_risks": "Bars are stamped by open: the 15:00 bar is the last one complete at 15:30. Do not use daily volume. Early closes must be removed.",
+     "reason": "Kept as the one practitioner claim with a public prior and a clean feature known at entry. The 10 bp bar with t >= 2 was not reachable at 10 bp: 834 entry dates since 2016 at a 163 bp sd give a standard error near 12 bp on a one-third split, so the bar in effect is about 24 bp. That is now stated, and the volatility control is made part of the pass."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
   }
  ]
 }

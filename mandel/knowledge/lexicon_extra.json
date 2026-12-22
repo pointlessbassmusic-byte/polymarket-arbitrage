@@ -384,7 +384,7 @@
   "group": "sweep",
   "patterns": [
    "\\bidentical event\\b",
-   "\\bfr[eé]chet bounds?\\b",
+   "\\bfr[e\u00e9]chet bounds?\\b",
    "\\bbracket violations?\\b"
   ],
   "added": "2026-12-15",
@@ -974,7 +974,7 @@
   "patterns": [
    "\\bfedwatch\\b",
    "\\basx tracker\\b",
-   "€strwatch\\b"
+   "\u20acstrwatch\\b"
   ],
   "added": "2026-12-16",
   "from": "discovery sweep 2026-12-16 (cbregime)"
@@ -1849,7 +1849,7 @@
   "label": "Frechet bounds on joint prices",
   "group": "sweep",
   "patterns": [
-   "\\bfr[eé]chet\\b"
+   "\\bfr[e\u00e9]chet\\b"
   ],
   "added": "2026-12-21",
   "from": "discovery sweep 2026-12-21 (kalshicombos)"
@@ -1914,5 +1914,152 @@
   ],
   "added": "2026-12-21",
   "from": "discovery sweep 2026-12-21 (restingside)"
+ },
+ "qualifying_depth": {
+  "label": "Qualifying depth (Target Size walk)",
+  "group": "sweep",
+  "patterns": [
+   "\\bqualifying (depth|score)\\b",
+   "\\btarget size\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:pmuspools"
+ },
+ "subsidy_per_contract": {
+  "label": "Subsidy per contract traded",
+  "group": "sweep",
+  "patterns": [
+   "\\bsubsidy per contract\\b",
+   "\\bpool dollars per contract\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:pmuspools"
+ },
+ "forfeited_seconds": {
+  "label": "Forfeited pool seconds",
+  "group": "sweep",
+  "patterns": [
+   "\\bforfeited (pool )?seconds?\\b",
+   "\\bseconds? (is|are) forfeited\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:pmuspools"
+ },
+ "break_even_pool_share": {
+  "label": "Break-even pool share",
+  "group": "sweep",
+  "patterns": [
+   "\\bbreak-even (pool )?share\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:pmuspools"
+ },
+ "liquidity_migration": {
+  "label": "Liquidity migration between venues",
+  "group": "sweep",
+  "patterns": [
+   "\\bliquidity migrat(ion|es|ed)\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:pmuspools"
+ },
+ "averaging_tail_variance": {
+  "label": "Averaging-tail variance",
+  "group": "sweep",
+  "patterns": [
+   "\\baveraging[- ]tail variance\\b",
+   "\\bpartial[- ]average (fair )?value\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:samepayoff"
+ },
+ "trailing_average_feed": {
+  "label": "Reference feed that is already an average",
+  "group": "sweep",
+  "patterns": [
+   "\\btrailing[- ]average (feed|candles?)\\b",
+   "\\bsmoothed twice\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:samepayoff"
+ },
+ "edge_cache_staleness": {
+  "label": "Edge-cached order book",
+  "group": "sweep",
+  "patterns": [
+   "\\bedge[- ]cached?\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:samepayoff"
+ },
+ "strike_lag": {
+  "label": "Strike lag at the open",
+  "group": "sweep",
+  "patterns": [
+   "\\bstrike[- ]lag\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:samepayoff"
+ },
+ "point_settled_push": {
+  "label": "Push on a point-settled contract",
+  "group": "sweep",
+  "patterns": [
+   "\\bpoint[- ]settled\\b",
+   "\\bsettlement push(es)?\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:samepayoff"
+ },
+ "leveraged_etf_reset": {
+  "label": "Leveraged-ETF daily reset",
+  "group": "sweep",
+  "patterns": [
+   "\\bleveraged[- ]etfs?\\b",
+   "\\bletfs?\\b",
+   "\\bleverage capital\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:weakcloseflow"
+ },
+ "dealer_inventory": {
+  "label": "Dealer inventory risk",
+  "group": "sweep",
+  "patterns": [
+   "\\bdealer inventory\\b",
+   "\\binventory channel\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:weakcloseflow"
+ },
+ "close_location": {
+  "label": "Close location (weak close)",
+  "group": "sweep",
+  "patterns": [
+   "\\binternal[- ]bar[- ]strength\\b",
+   "\\bweak[- ]closes?\\b",
+   "\\bclose[- ]location\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:weakcloseflow"
+ },
+ "vol_control_flow": {
+  "label": "Volatility-control selling",
+  "group": "sweep",
+  "patterns": [
+   "\\bvol(atility)?[- ]control\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:weakcloseflow"
+ },
+ "closing_imbalance": {
+  "label": "Closing order imbalance",
+  "group": "sweep",
+  "patterns": [
+   "\\bclosing (order |auction )?imbalances?\\b",
+   "\\bimbalance (feed|message)s?\\b"
+  ],
+  "added": "2026-12-22",
+  "from": "web_sweep_2026-12-22:weakcloseflow"
  }
 }
