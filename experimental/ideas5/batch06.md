@@ -115,3 +115,7 @@ The options-desk also found no usable volatility-state filter (Welch t 0.2).
 
 Follow-up, same day: the options-desk reconciled the gap (its commit 0336aba). Under my rules it reproduces 6.1 exactly (401 entries, +3.74%, t 2.66 on expiry-month means).
 Its lower t came from choosing strikes before dropping invalid quotes and from keying on the snapshot date. Across reasonable rule sets the full-sample t runs from about 1.9 to 2.7. "Marginal pass" stands.
+
+Second follow-up, same day: the options-desk corrected its diagnosis (its commit 2a7697b). Strike and quote-filter ordering change nothing.
+The t gap comes from keying entries on quote date (mine) against snapshot date, and from dropping stale rows (mine) against whole stale-flagged dates. The range of 1.9 to 2.7 and "marginal pass" stand.
+Its volatility split under my rules is descriptive only: higher-VIX entries earned more in both periods (Welch t 1.00 and 0.23), far from a pass.

@@ -38,3 +38,7 @@ Made after a peer replication of test 6.1 and a brief from Mandel. Nothing above
    Each entry records bid and ask of both legs, the bid/ask credit and the mid credit; each settlement records the return both ways. The verdict uses bid/ask.
 5. Gaps. A scheduled task in one chat session writes the rows, and its container has restarted before. Rows are committed as written.
    A week with no run is a gap in the record. It is never backfilled.
+
+Correction to A1 point 1, same day: the options-desk switched one rule at a time (its commit 2a7697b). The quote-filter ordering changes nothing in the backtest (t stays 1.89).
+The gap came from how entries are dated (quote date against snapshot date) and whether a stale flag drops a row or a whole date.
+The rule in point 1 stands, because it is what 6.1 did. Only the stated reason was wrong. Neither dating choice arises in this forward record: each entry uses the live chain at the run.
