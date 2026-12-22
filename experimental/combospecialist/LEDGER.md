@@ -370,6 +370,21 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 - limits: a leak to rule out before any use: the line is chosen by its mid at the scheduled start, and a player
   ruled out late may leave stale quotes; legs not resolved at 0 or 1 are dropped and counted.
 
+## CS-016 · 5-minute crypto: do coins finish together as often as on 15 minutes?
+
+- registered: 2026-12-22, before any cross-coin share of 5-minute results was computed. Declared: the 5-minute
+  results were read for CS-014 (each coin against its own 15-minute window, and one coin's first 5 minutes against
+  another's 15 minutes).
+- why: the app offers combos of 5-minute markets. A fair value for a 5-minute pair needs its own correlation; a
+  shorter window is noisier, so the 15-minute figure may overstate it.
+- statistic: for each of the six pairs of BTC, ETH, SOL, XRP, the share of 5-minute windows in which both resolved
+  the same way, fit dates (2026-10-22 to 2026-11-25) and hold-out (from 2026-11-26).
+- claim and bar: the 5-minute share is lower than the 15-minute fit share (CS-002) by 2 points or more in at least
+  five of six pairs on the fit dates, and in at least five of six on the hold-out against the 15-minute hold-out
+  share.
+- reported: the latent correlation per pair for pricing; the all-four-same share.
+- family: 1 cell. Running count of registered cells: 49.
+
 ---
 
 ## Verdicts (append only)
