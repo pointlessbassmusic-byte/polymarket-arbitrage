@@ -658,5 +658,17 @@
   "cost": "5 bp round trip",
   "survivorship": "stocks chosen today for their leveraged funds",
   "family": "4 candidates; cumulative daytrader N=1,184"
+ },
+ {
+  "id": "DT-27",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-25.md",
+  "status": "not_supported",
+  "claim": "BTC/ETH/SOL: buying a daily (UTC) close with range position below 0.20 or 0.30 and selling the next close or the first close with position above 0.5 has a positive mean net return.",
+  "statistic": "in-sample gate NW t>=2.5, then OOS per-day mean net of 50 bp",
+  "pass_bar": "OOS net>0, t>=2, 2 of 3 coins, second universe >0",
+  "cost": "50 bp round trip",
+  "survivorship": "coins listed today",
+  "family": "4 candidates; cumulative daytrader N=1,188"
  }
 ]

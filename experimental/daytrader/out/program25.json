@@ -1,0 +1,33 @@
+{
+ "in_sample": {
+  "position<0.2, exit next": {
+   "n": 626,
+   "mean_bp": -29.7,
+   "gross_bp": 20.3,
+   "t": -1.67,
+   "hit": 0.47
+  },
+  "position<0.2, exit pos>0.5": {
+   "n": 489,
+   "mean_bp": -9.5,
+   "gross_bp": 40.5,
+   "t": -0.3,
+   "hit": 0.591
+  },
+  "position<0.3, exit next": {
+   "n": 798,
+   "mean_bp": -23.1,
+   "gross_bp": 26.9,
+   "t": -1.45,
+   "hit": 0.477
+  },
+  "position<0.3, exit pos>0.5": {
+   "n": 584,
+   "mean_bp": -6.0,
+   "gross_bp": 44.0,
+   "t": -0.2,
+   "hit": 0.584
+  }
+ },
+ "verdict": "not supported (nothing passes in sample; out of sample not read)"
+}
