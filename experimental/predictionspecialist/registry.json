@@ -106,7 +106,8 @@
    "amendments": [
     "2026-12-21, before any candle was fetched: the batch candle endpoint caps tickers x minutes at 10,000, so the final 12 minutes are pulled in groups of 11 close times across the five series. Group B (hourly ladders of ETH, SOL, XRP, DOGE) is deferred: at this read budget it is about a day of calls. The primary cell is group A and is unaffected.",
     "2026-12-21, still before any candle was fetched: measured budget is about one Kalshi call a minute, so the full set (423 blocks) is 7+ hours. The 423 blocks of 11 consecutive close times are shuffled with seed 20261221 and pulled in that order. The verdict is scored ONCE, on the first 190 blocks (about 2,090 close times, 10,000 markets), a size fixed now; no earlier look at returns. If the pull continues past 190 blocks, the all-data row is reported as a replication row and does not replace the verdict. 'No sampling for group A' in the trial is superseded by this.",
-    "2026-12-22, before any group B candle is read: group B (hourly ladders KXETHD, KXSOLD, KXXRPD, KXDOGED, every strike, the same rule and cells) can now run as a bounded job on the box's signed read-only reader, ps004b_job.py, at most 2,500 calls, on every close hour of the registered window (no draw needed). These cells belong to the family already judged: the primary cell (group A, m=3) is NOT SUPPORTED and that verdict does not change. Group B is reported as the remaining registered cells against the same deflated bar (t >= 3.0); a cell above it would be a candidate for one held-out read on later dates, as PS-005 was for group A, not a result. On a ladder most strikes far from the money sit above 0.99 and are not entered; strikes of one hour share one move, which the close-time clustering covers."
+    "2026-12-22, before any group B candle is read: group B (hourly ladders KXETHD, KXSOLD, KXXRPD, KXDOGED, every strike, the same rule and cells) can now run as a bounded job on the box's signed read-only reader, ps004b_job.py, at most 2,500 calls, on every close hour of the registered window (no draw needed). These cells belong to the family already judged: the primary cell (group A, m=3) is NOT SUPPORTED and that verdict does not change. Group B is reported as the remaining registered cells against the same deflated bar (t >= 3.0); a cell above it would be a candidate for one held-out read on later dates, as PS-005 was for group A, not a result. On a ladder most strikes far from the money sit above 0.99 and are not entered; strikes of one hour share one move, which the close-time clustering covers.",
+    "2026-12-22: the first run of ps004b_job.py on the box failed with HTTP 414 (too many tickers in one request) before any candle was returned. Code change only: 40 tickers a call; the call bound becomes 6,000 (about 4,000 expected). Nothing was read."
    ],
    "results": [
     {
@@ -728,6 +729,26 @@
      "summary": "Scored once (reports/PS-026_output.txt). Streak of 5 or more, reversal side, Polymarket US stored points, fee 0.0695. Minute 5: n 1,202 over 792 close times, ask 0.535, won 54.0%, taker -0.77c (t -0.51); to 11-25 -0.37c, after -1.31c. Minute 8: n 998, ask 0.513, won 51.7%, taker -0.77c (t -0.47); -0.26c then -1.41c. Maker with every bid filled +2.94c (t 1.9) and +2.82c (t 1.7), the same upper bound as everywhere else; per order under the next-point through rule -2.41c and -4.23c (pessimistic: one stored point a minute). Streak 3+ rows are the same shape (taker -1.2c and -1.4c). So the reversal side still wins about half a point more than its ask five minutes in, which is less than the fee, and the Kalshi fit-half hint (+3c per order at t 1.3) has no support on the second venue as a taker and is not distinguishable from the generic every-bid-filled bound as a maker. It stays on the nightly forward record only."
     }
    ]
+  },
+  {
+   "id": "PS-027",
+   "slug": "kalshi-15m-gold-fx-near",
+   "brief_item": "3 (series never tested) and Mandel's T-989 pointer",
+   "parent": "PS-023 (streak statistic, unchanged), PS-004/PS-005 (late favourite); VENUES.md catalogue",
+   "family": "two judged cells (streak taker; favourite with 3 minutes left) on four series; liveness is descriptive",
+   "registered_at": "2026-12-22",
+   "prior": 0.06,
+   "status": "registered (job ps027_job.py awaiting a run on the box reader)",
+   "claim": "Usable-edge claims on KXGOLD15M, KXEURUSD15M, KXGBPUSD15M and KXNEAR15M, 2026-10-28 to 2026-12-21: (b) after a streak of 3 or more, buying the reversal side at the minute-1 ask earns a positive return after the taker fee; (c) buying the favourite at an ask of 0.95-0.99 with 3 minutes left earns a positive return after the fee. Prior 0.06 each: both failed on the five large coins, but these books are thinner and three of them settle on a Pyth price at the exact close with no 60-second average, so the last minutes carry more risk and possibly a different price for it. The pointer (seven visible leaderboard accounts trading these series) is self-selected and is not evidence.",
+   "trial": {
+    "statistic": "(a) per series: windows listed, windows a day, contracts traded, share of windows with a two-sided quote and the spread at minutes 1, 5, 10, 14. (b) exactly ps023_job.score: streaks from Kalshi results over consecutive listed windows, reversal side at the minute-1 candle ask (0.05-0.95), taker net of ceil(7 x 100 x p x (1-p))/100 cents, clustered by close time, halves, by streak length, by series, control, and the maker bound rows. (c) favourite side with an ask of 0.95-0.99 at the candle ending 5, 3, 2, 1 minutes before the close, held to settlement, same fee, clustered by close time; halves and by series for the 3-minute cell.",
+    "null": "(b) primary taker mean <= 0 or clustered t < 3.0; (c) 3-minute cell mean <= 0 or clustered t < 3.0",
+    "procedure": "ps027_job.py as committed, on the box's reader, at most 1,500 calls; the summary is read once. The fee fields of each series are fetched and reported; if a series is not on the standard quadratic x1 fee its rows are flagged and not judged until recomputed under a registered amendment.",
+    "min_n": "(b) 1,000 primary entries over 500 close times; (c) 500 entries over 300 close times in the 3-minute cell. Below that the row is 'too thin', which for these series is itself the finding (usable needs size).",
+    "pass": "(b) as PS-023: mean > 0, t >= 3.0, both halves, at least 3 of the 4 series positive. (c) mean > 0, t >= 3.0, both halves. A pass is a candidate for one held-out read on later dates plus a size check at the quote; it goes to Mandel. The other favourite lead times and the maker rows gate nothing.",
+    "controls": "statistics and code reused unchanged from tests already scored on other series, so there is no tuning here; one read; windows that are not listed (overnight or weekend gaps on FX and gold) break a streak instead of bridging it; minute-candle stamps may be about 30 s off.",
+    "data": "Kalshi /series, /markets and /markets/candlesticks through the box's signed read-only reader"
+   }
   }
  ]
 }

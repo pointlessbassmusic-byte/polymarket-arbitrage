@@ -7,10 +7,10 @@ late favourite (ask 0.95-0.99, held to settlement, net of the taker fee) on the 
 DOGE (KXETHD, KXSOLD, KXXRPD, KXDOGED; KXBTCD is Hurst's and is not read). Research only: public market data in,
 files out. No order, no account endpoint, no key handling.
 
-Call bound: at most MAX_CALLS = 2,500 reader.get calls (about 20 minutes at two a second). Expected about 1,400:
+Call bound: at most MAX_CALLS = 6,000 reader.get calls (about 50 minutes at two a second). Expected about 4,000:
   listings   4 series, about 150 pages of 1,000 markets in all
-  candles    one batch call per close hour (every strike of the four series, final 12 minutes), about 1,180;
-             a close hour with more than 800 tickers is split so tickers x minutes stays under 10,000
+  candles    the final 12 minutes of every strike, 40 tickers a call (a longer ticker list drew HTTP 414 on the
+             box on 2026-12-22), so about 3 calls per close hour, about 3,700 in all
 Resumable: responses are cached under out_dir/raw/ps004b (stays on the box).
 Summary: out_dir/summary/ps004b.json, the registered cells only (a few kB, no account data).
 """
@@ -26,7 +26,7 @@ SERIES = ["KXETHD", "KXSOLD", "KXXRPD", "KXDOGED"]
 MS = [10, 5, 3, 2, 1]
 BANDS = {"0.95-0.99": (0.95, 0.99), "0.95-0.97": (0.95, 0.9699), "0.97-0.99": (0.97, 0.99)}
 HALF = datetime(2026, 11, 21, 12, tzinfo=timezone.utc).timestamp()
-MAX_CALLS = 2500
+MAX_CALLS = 6000
 
 
 class Budget(RuntimeError):
@@ -90,8 +90,8 @@ def rows(c):
     cov["markets"], cov["close_times"] = len(M), len(by)
     for cl in sorted(by):
         tick = sorted(by[cl])
-        for part in range(0, len(tick), 800):
-            j = c.get(f"cand_{cl}_{part}", "/markets/candlesticks", dict(market_tickers=",".join(tick[part:part + 800]), start_ts=cl - 720, end_ts=cl, period_interval=1))
+        for part in range(0, len(tick), 40):          # 40 tickers a call: longer lists drew HTTP 414 on the box
+            j = c.get(f"cand_{cl}_{part}", "/markets/candlesticks", dict(market_tickers=",".join(tick[part:part + 40]), start_ts=cl - 720, end_ts=cl, period_interval=1))
             for x in j.get("markets") or []:
                 if x.get("market_ticker") not in M:
                     continue
