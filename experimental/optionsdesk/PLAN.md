@@ -76,3 +76,10 @@ need a forward capture of Alpaca snapshots.
   GLD, TLT, USO at midday, for the put-spread structure) is therefore still open and is the next registration.
 - The second open question from Mandel, a put spread as a cheaper weak-close expression than shares, is OD-001,
   blocked on history; it can only be answered by forward capture.
+
+## Update 2026-12-22 (Mandel's note after OD-009)
+
+Across this desk's trials and Guide's, three- and four-leg structures lose 12-17% of the mid credit to the bid/ask and
+the only survivor at quotes is a two-leg SPY spread. Rule for the next registrations: one- and two-leg structures on
+the tightest underlyings first (SPY; QQQ and IWM once quotes exist for them, which today means the forward capture),
+and each registration states that the quoted round-trip cost as a share of premium is reported before any payoff is read.
