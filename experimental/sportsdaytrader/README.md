@@ -64,6 +64,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     python3 tt_momentum.py                # SDT-019
     python3 fresh_book.py run             # first order book that postdates each paper signal
     python3 stale_fill.py                 # paper books re-priced at a later quote
+    python3 fresh_score.py                # paper books re-scored at the first fresh order book
     python3 tt_contrarian.py              # SDT-021 and the plain inverse
     MANDEL_REC_STATE=/some/dir python3 -m experimental.sportsdaytrader.rec_ttpre   # SDT-020 hosted recorder (from the repo root)
     python3 break_drift.py                # SDT-013
