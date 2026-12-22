@@ -1,6 +1,6 @@
 {
- "day": "2026-12-21",
- "grades_at": "820f41e",
+ "day": "2026-12-22",
+ "grades_at": "87c3691",
  "k": 0.4405952708586026,
  "links": [
   {
@@ -136,11 +136,11 @@
    "id": "etf:T-345/prev-close",
    "from": "SPY vs TLT month end (T-345b)",
    "w_v22": 0.06865507361843959,
-   "w_fw": 0.06850184241145656,
+   "w_fw": 0.06853353663516798,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 24,
-   "d_fw": -0.027931889950207026,
+   "n_fw": 25,
+   "d_fw": -0.004477215043467819,
    "arms": [
     {
      "id": "T-744",
@@ -161,13 +161,31 @@
      "mean_bp_fw": null
     },
     {
+     "id": "T-959",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-963",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 24,
+     "n_now": 25,
      "grade": "B",
-     "t_fw": -0.128,
-     "n_fw_obs": 21,
-     "mean_bp_fw": -3.26
+     "t_fw": -0.021,
+     "n_fw_obs": 22,
+     "mean_bp_fw": -0.52
     }
    ],
    "note": "effect from T-559"
@@ -176,11 +194,11 @@
    "id": "etf:T-345/entry-close",
    "from": "SPY vs TLT month end (T-345a)",
    "w_v22": 0.060692336997298535,
-   "w_fw": 0.060582422698266865,
+   "w_fw": 0.060607668040580216,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 24,
-   "d_fw": -0.027931889950207026,
+   "n_fw": 25,
+   "d_fw": -0.004477215043467819,
    "arms": [
     {
      "id": "T-744",
@@ -201,13 +219,31 @@
      "mean_bp_fw": null
     },
     {
+     "id": "T-959",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-963",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 24,
+     "n_now": 25,
      "grade": "B",
-     "t_fw": -0.128,
-     "n_fw_obs": 21,
-     "mean_bp_fw": -3.26
+     "t_fw": -0.021,
+     "n_fw_obs": 22,
+     "mean_bp_fw": -0.52
     }
    ],
    "note": "effect from T-559"
@@ -399,11 +435,11 @@
    "id": "etf:T-332",
    "from": "IBS < 0.2, SPY (T-332)",
    "w_v22": 0.02137214934144136,
-   "w_fw": 0.021319290155793282,
+   "w_fw": 0.02132579915217799,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 24,
-   "d_fw": -0.027931889950207026,
+   "n_fw": 25,
+   "d_fw": -0.004477215043467819,
    "arms": [
     {
      "id": "T-744",
@@ -424,13 +460,31 @@
      "mean_bp_fw": null
     },
     {
+     "id": "T-959",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-963",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 24,
+     "n_now": 25,
      "grade": "B",
-     "t_fw": -0.128,
-     "n_fw_obs": 21,
-     "mean_bp_fw": -3.26
+     "t_fw": -0.021,
+     "n_fw_obs": 22,
+     "mean_bp_fw": -0.52
     }
    ],
    "note": "effect from T-559"
@@ -454,7 +508,7 @@
    "w_fw": 0.01775121091385453,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 27,
+   "n_fw": 28,
    "d_fw": null,
    "arms": [
     {
@@ -476,18 +530,36 @@
      "mean_bp_fw": null
     },
     {
+     "id": "T-959",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-963",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 24,
+     "n_now": 25,
      "grade": "B",
-     "t_fw": -0.128,
-     "n_fw_obs": 21,
-     "mean_bp_fw": -3.26
+     "t_fw": -0.021,
+     "n_fw_obs": 22,
+     "mean_bp_fw": -0.52
     },
     {
      "id": "T-566",
      "mode": "forward",
-     "n_now": 27,
+     "n_now": 28,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -496,7 +568,7 @@
     {
      "id": "T-573",
      "mode": "forward",
-     "n_now": 27,
+     "n_now": 28,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -512,7 +584,7 @@
    "w_fw": 0.017520311977734605,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 27,
+   "n_fw": 28,
    "d_fw": null,
    "arms": [
     {
@@ -534,18 +606,36 @@
      "mean_bp_fw": null
     },
     {
+     "id": "T-959",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-963",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 24,
+     "n_now": 25,
      "grade": "B",
-     "t_fw": -0.128,
-     "n_fw_obs": 21,
-     "mean_bp_fw": -3.26
+     "t_fw": -0.021,
+     "n_fw_obs": 22,
+     "mean_bp_fw": -0.52
     },
     {
      "id": "T-566",
      "mode": "forward",
-     "n_now": 27,
+     "n_now": 28,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -554,7 +644,7 @@
     {
      "id": "T-573",
      "mode": "forward",
-     "n_now": 27,
+     "n_now": 28,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -567,11 +657,11 @@
    "id": "etf:T-59",
    "from": "Turn of month, SPY (T-59)",
    "w_v22": 0.01726818482106277,
-   "w_fw": 0.017239034505730066,
+   "w_fw": 0.017243366860234977,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 24,
-   "d_fw": -0.027931889950207026,
+   "n_fw": 25,
+   "d_fw": -0.004477215043467819,
    "arms": [
     {
      "id": "T-744",
@@ -592,13 +682,31 @@
      "mean_bp_fw": null
     },
     {
+     "id": "T-959",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
+     "id": "T-963",
+     "mode": "paper",
+     "n_now": 0,
+     "grade": "C",
+     "t_fw": null,
+     "n_fw_obs": null,
+     "mean_bp_fw": null
+    },
+    {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 24,
+     "n_now": 25,
      "grade": "B",
-     "t_fw": -0.128,
-     "n_fw_obs": 21,
-     "mean_bp_fw": -3.26
+     "t_fw": -0.021,
+     "n_fw_obs": 22,
+     "mean_bp_fw": -0.52
     },
     {
      "id": "T-576",
@@ -631,13 +739,13 @@
    "w_fw": 0.010981793924739571,
    "ready_v22": false,
    "ready_fw": false,
-   "n_fw": 6,
+   "n_fw": 9,
    "d_fw": null,
    "arms": [
     {
      "id": "S-fed-g10",
      "mode": "forward",
-     "n_now": 6,
+     "n_now": 9,
      "grade": "B",
      "t_fw": null,
      "n_fw_obs": null,
@@ -653,13 +761,13 @@
    "w_fw": 0.009740859664684706,
    "ready_v22": false,
    "ready_fw": false,
-   "n_fw": 15,
+   "n_fw": 18,
    "d_fw": null,
    "arms": [
     {
      "id": "B-book-lines",
      "mode": "forward",
-     "n_now": 15,
+     "n_now": 18,
      "grade": "B",
      "t_fw": null,
      "n_fw_obs": null,
@@ -757,13 +865,13 @@
    "w_fw": -0.01512109375,
    "ready_v22": false,
    "ready_fw": false,
-   "n_fw": 98,
+   "n_fw": 109,
    "d_fw": null,
    "arms": [
     {
      "id": "K-tennis-longshot-no",
      "mode": "forward",
-     "n_now": 98,
+     "n_now": 109,
      "grade": "B",
      "t_fw": null,
      "n_fw_obs": null,
@@ -791,13 +899,13 @@
    "w_fw": -0.028068003196290145,
    "ready_v22": false,
    "ready_fw": false,
-   "n_fw": 6,
+   "n_fw": 9,
    "d_fw": null,
    "arms": [
     {
      "id": "S-fed-g10",
      "mode": "forward",
-     "n_now": 6,
+     "n_now": 9,
      "grade": "B",
      "t_fw": null,
      "n_fw_obs": null,
@@ -817,7 +925,7 @@
    "d_fw": null,
    "arms": [
     {
-     "id": "B-maker-pmus",
+     "id": "K-maker-kalshi",
      "mode": "live",
      "n_now": 0,
      "grade": "D",
@@ -826,10 +934,10 @@
      "mean_bp_fw": null
     },
     {
-     "id": "K-maker-kalshi",
+     "id": "B-maker-pmus",
      "mode": "live",
      "n_now": 0,
-     "grade": "D",
+     "grade": "C",
      "t_fw": null,
      "n_fw_obs": null,
      "mean_bp_fw": null
