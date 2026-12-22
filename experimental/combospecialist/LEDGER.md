@@ -232,6 +232,31 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 - limits: one window in eight has a stored opening price here, so the sample is small; pair observations in one
   window share coins; a pass would still need a real quote at or below the rule's price.
 
+## CS-010 · NBA pairs of a game result with a half result (the shape of an observed quote)
+
+- registered: 2026-12-22, before any half-winner market's price or result was read and before its object shape was
+  looked at (the gateway was paused). Declared: an observed quote of this shape (Wizards to win + Wizards win the
+  second half, 2.13x) was priced with an unmeasured model on 2026-12-22; this test measures it.
+- claim: for each fixed pair, the both-win frequency differs from the product of the legs' frequencies by 3 points
+  or more in the stated direction.
+- legs: favourite and underdog by the pre-game moneyline as in CS-003. Half winners from the venue's
+  `basketball_team_first_half_winner` and `basketball_team_second_half_winner` markets (three outcomes: each team
+  and a tie; a tie loses for both teams). Pre-game price as in CS-003.
+- pairs (expected sign): 1 favourite wins + favourite wins the second half (+); 2 underdog wins + underdog wins the
+  second half (+); 3 favourite wins + favourite wins the first half (+); 4 underdog wins + underdog wins the first
+  half (+); 5 favourite wins the first half + underdog wins the second half (either sign).
+- sample, split, statistic, pass bar: as CS-004 (NBA, fit through 2026-11-25, hold-out from 2026-11-26 read once
+  after the fit table is committed; |D| >= 0.03 with Holm p < 0.05 over five cells on fit; same sign and >= 0.02
+  on hold-out; 60 games minimum per sample).
+- reported: the sum of the three asks in each half-winner market (how wide those markets are); the both-win
+  frequency against the copula rule with the latent correlation fixed at 0.707 (the model used on the observed
+  quote: two independent halves) and against a correlation solved from the fit frequencies; what a buyer charged
+  the price of the observed quote's shape would have made.
+- family: 5 cells. Running count of registered cells: 43.
+- pull: one worker, one call a second, in the same pass as CS-007's remaining games, per Mandel's limits for
+  gateway.polymarket.us. Games where a half-winner market is not listed or has no pre-game price are dropped and
+  counted.
+
 ---
 
 ## Verdicts (append only)
@@ -260,6 +285,9 @@ paused, see the amendment of 2026-12-22).
 | 2026-12-22 | CS-008 | NOT SUPPORTED (fails the calibration part) | Hold-out, 158 NBA games x 6 shapes = 948 observations. Predicted against realised by thirds: 0.091 / 0.117, 0.218 / 0.203, 0.413 / 0.364; the top third is 4.9 points high against a bar of 4. The rule beats the product of the mids: Brier 0.1646 against 0.1759, date-clustered t 3.5. By shape, predicted / realised: first-half Over + game Over 0.393 / 0.348; first-half Under + game Over 0.110 / 0.139; favourite wins + its team total Over 0.430 / 0.348; favourite wins + underdog team total Over 0.256 / 0.222; game Over + favourite team total Under 0.100 / 0.139; favourite wins + underdog covers 0.154 / 0.171. Most of the miss is in the legs, not the correlation: favourites won 59.5% of hold-out games against a pre-game price near 66%. The rule is far better than the leg product and is good to about 5 to 8 cents on 158 games, so the quote checker's sports margin is raised from 4 to 7 cents. | (this commit) |
 
 Trial counter after this row: 37 registered, 30 judged, 7 not run.
+| 2026-12-22 | CS-009 | NOT SUPPORTED | Double streak-fade signals in the quote sample: fit dates 373 pair observations, both called sides won 50.9% against a rule price of 42.2%, +8.8 points (day-clustered t 2.2), which clears the fit bar; hold-out 217 observations, 34.1% against 40.4%, -6.3 points (t -1.2), which fails. The single-coin fade in the same sample: 57.2% on the fit dates (458 signals, mean opening ask 0.527), 43.1% on the hold-out (269 signals, ask 0.503). Bought at the rule's price the combo returned +9% to +16% per dollar on the fit dates and -24% to -28% on the hold-out, whatever the fee. The sign flipped; a combo multiplies whatever the signal does, in both directions. This sample is one window in eight, so it says little about the signal itself, which predictionspecialist measures on every window. | (this commit) |
+
+Trial counter after this row: 38 registered, 31 judged, 7 not run.
 
 ## Amendments (append only)
 

@@ -1,0 +1,14 @@
+## fit: 458 single signals, 373 double signals (pair observations) in the quote sample
+single coin: called side wins 0.5721; mean opening mid 0.5125, ask 0.5274; win minus mid +0.0595 (t +2.0); win minus ask +0.0447 (t +1.5)
+double: both called sides win 0.5094; rule price 0.4216; win minus rule +0.0878 (day-clustered t +2.2)
+  bought at the rule's price, app fee 0.11: return per dollar +9.4% (t +0.9)
+  bought at the rule's price, API fee 0.0695: return per dollar +11.8% (t +1.1)
+  bought at the rule's price, API fee with 70% rebate: return per dollar +15.6% (t +1.4)
+
+## holdout: 269 single signals, 217 double signals (pair observations) in the quote sample
+single coin: called side wins 0.4312; mean opening mid 0.4937, ask 0.5026; win minus mid -0.0624 (t -1.7); win minus ask -0.0714 (t -1.9)
+double: both called sides win 0.3410; rule price 0.4043; win minus rule -0.0633 (day-clustered t -1.2)
+  bought at the rule's price, app fee 0.11: return per dollar -27.9% (t -2.4)
+  bought at the rule's price, API fee 0.0695: return per dollar -26.4% (t -2.3)
+  bought at the rule's price, API fee with 70% rebate: return per dollar -24.0% (t -2.0)
+
