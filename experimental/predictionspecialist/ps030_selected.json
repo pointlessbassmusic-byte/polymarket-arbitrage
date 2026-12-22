@@ -1,0 +1,13 @@
+{
+ "F2 BTC-ETH matched 1-2 -> both reverse": 1,
+ "F2 BTC-ETH matched 5+ -> both reverse": 1,
+ "F3 all three agree 3+ -> reverse": 1,
+ "F4 BCH last -> BTC follows": -1,
+ "F4 BCH last -> ETH follows": -1,
+ "F4 BTC last -> ETH follows": -1,
+ "F4 DOGE last -> BTC follows": -1,
+ "F4 DOGE last -> ETH follows": -1,
+ "F4 ETH last -> BTC follows": -1,
+ "F4 ETH last -> DOGE follows": -1,
+ "F4 GLD last -> SLV follows": -1
+}

@@ -1,0 +1,153 @@
+cells 152, bar |t| >= 3.8
+F4 ETH last -> BTC follows: 48.33% against 50.00%, t -7.70, n 49943
+F3 all three agree 3+ -> reverse: 58.21% against 50.00%, t +6.59, n 4092
+F2 BTC-ETH matched 5+ -> both reverse: 52.54% against 50.00%, t +6.38, n 25038
+F4 BTC last -> ETH follows: 48.59% against 50.00%, t -6.33, n 49927
+F4 DOGE last -> BTC follows: 48.80% against 50.00%, t -5.49, n 49372
+F4 ETH last -> DOGE follows: 48.85% against 50.00%, t -5.45, n 51644
+F4 DOGE last -> ETH follows: 48.83% against 50.00%, t -5.19, n 51686
+F4 BCH last -> ETH follows: 48.81% against 50.00%, t -5.07, n 45612
+F2 BTC-ETH matched 1-2 -> both reverse: 51.62% against 50.00%, t +4.36, n 30770
+F4 GLD last -> SLV follows: 48.43% against 50.00%, t -4.18, n 17735
+F4 BCH last -> BTC follows: 49.09% against 50.00%, t -3.93, n 43898
+F4 SOL last -> ETH follows: 49.01% against 50.00%, t -3.74, n 32154
+F2 ETH-SOL matched 5+ -> both reverse: 51.96% against 50.00%, t +3.72, n 12286
+F5 large BTC window -> ETH follows: 47.76% against 50.00%, t -3.55, n 6192
+F1 BTC-ETH matched 8+ -> differ: 15.74% against 17.36%, t -3.52, n 6716 | against the last 96 windows +1.13 pts, t +2.48
+F4 ETH last -> BCH follows: 49.18% against 50.00%, t -3.44, n 45642
+F3 all three agree 1+ -> reverse: 51.11% against 50.00%, t +3.28, n 46074
+F4 DOGE last -> BCH follows: 49.29% against 50.00%, t -3.27, n 51505
+F4 BTC last -> DOGE follows: 49.29% against 50.00%, t -3.22, n 49387
+F5 large BTC window -> DOGE follows: 48.14% against 50.00%, t -2.90, n 6080
+F4 BTC last -> BCH follows: 49.34% against 50.00%, t -2.87, n 43989
+F3 SOL odd one out once -> the other two reverse: 52.25% against 50.00%, t +2.82, n 5786
+F4 SLV last -> GLD follows: 48.99% against 50.00%, t -2.74, n 17756
+F1 ETH-SOL matched 3 -> differ: 18.76% against 20.75%, t -2.59, n 2852 | against the last 96 windows -2.41 pts, t -2.89
+F1 ETH-SOL matched 8+ -> differ: 18.70% against 20.75%, t -2.48, n 2722 | against the last 96 windows +0.53 pts, t +0.61
+F2 BTC-SOL matched 5+ -> both reverse: 51.44% against 50.00%, t +2.46, n 10358
+F4 USO last -> ETH follows: 49.07% against 50.00%, t -2.42, n 15016
+F4 USO last -> GLD follows: 49.10% against 50.00%, t -2.34, n 18052
+F4 BCH last -> DOGE follows: 49.49% against 50.00%, t -2.32, n 51557
+F2 BTC-ETH matched 3-4 -> both reverse: 51.15% against 50.00%, t +2.31, n 14992
+F4 BCH last -> SOL follows: 49.36% against 50.00%, t -2.25, n 28650
+F1 BTC-ETH matched 5 -> differ: 15.66% against 17.36%, t -2.17, n 2420 | against the last 96 windows -1.23 pts, t -1.52
+F1 ETH-SOL differed 1 -> differ: 22.18% against 20.75%, t +2.07, n 4518 | against the last 96 windows -0.75 pts, t -1.10
+F4 USO last -> BTC follows: 49.19% against 50.00%, t -1.91, n 14593
+F4 DOGE last -> SOL follows: 49.49% against 50.00%, t -1.91, n 34098
+F2 ETH-SOL matched 1-2 -> both reverse: 50.78% against 50.00%, t +1.89, n 21568
+F1 ETH-SOL matched 2 -> differ: 22.06% against 20.75%, t +1.89, n 4261 | against the last 96 windows +1.07 pts, t +1.38
+F4 ETH last -> SOL follows: 49.49% against 50.00%, t -1.85, n 32164
+F4 XRP last -> DOGE follows: 49.31% against 50.00%, t -1.84, n 17575
+F5 large BTC window -> SOL follows: 48.59% against 50.00%, t -1.75, n 3822
+F1 BTC-SOL differed 1 -> differ: 23.19% against 22.08%, t +1.69, n 4527 | against the last 96 windows +0.01 pts, t +0.01
+F4 USO last -> SOL follows: 49.22% against 50.00%, t -1.69, n 9950
+F4 GLD last -> DOGE follows: 50.65% against 50.00%, t +1.64, n 15784
+F2 BTC-SOL matched 3-4 -> both reverse: 50.99% against 50.00%, t +1.62, n 9174
+F3 SOL odd one out once -> SOL goes the majority way: 51.40% against 50.00%, t +1.58, n 2893
+F4 DOGE last -> UNG follows: 50.61% against 50.00%, t +1.54, n 15504
+F4 BTC last -> SOL follows: 49.59% against 50.00%, t -1.53, n 30471
+F4 SOL last -> BTC follows: 49.56% against 50.00%, t -1.53, n 30408
+F4 SPY last -> DOGE follows: 50.59% against 50.00%, t +1.51, n 15974
+F4 UNG last -> BCH follows: 50.60% against 50.00%, t +1.44, n 13519
+F4 USO last -> DOGE follows: 49.43% against 50.00%, t -1.43, n 15653
+F4 BTC last -> USO follows: 50.58% against 50.00%, t +1.43, n 14509
+F4 XRP last -> USO follows: 50.84% against 50.00%, t +1.39, n 5838
+F5 large BTC window -> USO follows: 51.30% against 50.00%, t +1.37, n 2990
+F4 SLV last -> USO follows: 50.50% against 50.00%, t +1.36, n 17567
+F4 SPY last -> BTC follows: 49.46% against 50.00%, t -1.36, n 14902
+F4 DOGE last -> XRP follows: 49.49% against 50.00%, t -1.35, n 17583
+F4 SOL last -> USO follows: 50.61% against 50.00%, t +1.25, n 9923
+F4 USO last -> SPY follows: 49.53% against 50.00%, t -1.25, n 18264
+F4 ETH last -> GLD follows: 49.50% against 50.00%, t -1.20, n 15132
+F4 XRP last -> UNG follows: 50.75% against 50.00%, t +1.20, n 5829
+F1 BTC-ETH differed 1 -> differ: 17.98% against 17.36%, t +1.19, n 6145 | against the last 96 windows -0.54 pts, t -0.94
+F4 DOGE last -> USO follows: 50.46% against 50.00%, t +1.17, n 15655
+F1 BTC-SOL matched 8+ -> differ: 21.08% against 22.08%, t -1.13, n 2154 | against the last 96 windows +1.28 pts, t +1.40
+F4 USO last -> SLV follows: 49.57% against 50.00%, t -1.13, n 17572
+F4 SOL last -> GLD follows: 49.47% against 50.00%, t -1.13, n 10043
+F4 UNG last -> SOL follows: 49.46% against 50.00%, t -1.12, n 9879
+F4 BTC last -> XRP follows: 49.50% against 50.00%, t -1.10, n 12728
+F1 BTC-ETH matched 3 -> differ: 17.99% against 17.36%, t +1.09, n 4336 | against the last 96 windows +0.75 pts, t +1.18
+F4 SOL last -> DOGE follows: 49.71% against 50.00%, t -1.06, n 34016
+F2 ETH-SOL matched 3-4 -> both reverse: 50.60% against 50.00%, t +1.05, n 9804
+F1 BTC-ETH matched 4 -> differ: 16.68% against 17.36%, t -1.03, n 3160 | against the last 96 windows -0.34 pts, t -0.47
+F5 large BTC window -> BCH follows: 49.35% against 50.00%, t -1.00, n 5670
+F4 SOL last -> BCH follows: 49.71% against 50.00%, t -0.99, n 28611
+F4 ETH last -> SLV follows: 49.60% against 50.00%, t -0.97, n 14721
+F4 SOL last -> XRP follows: 49.62% against 50.00%, t -0.96, n 15280
+F4 UNG last -> XRP follows: 49.36% against 50.00%, t -0.93, n 5871
+F4 SPY last -> SOL follows: 49.55% against 50.00%, t -0.92, n 10175
+F1 BTC-ETH matched 2 -> differ: 17.80% against 17.36%, t +0.88, n 6136 | against the last 96 windows +0.27 pts, t +0.47
+F4 SPY last -> BCH follows: 50.36% against 50.00%, t +0.88, n 13947
+F4 SPY last -> ETH follows: 50.33% against 50.00%, t +0.84, n 15322
+F4 BCH last -> GLD follows: 50.35% against 50.00%, t +0.82, n 13828
+F4 UNG last -> SLV follows: 49.69% against 50.00%, t -0.81, n 17431
+F4 UNG last -> SPY follows: 50.31% against 50.00%, t +0.81, n 18128
+F4 BCH last -> USO follows: 50.34% against 50.00%, t +0.79, n 13717
+F4 GLD last -> XRP follows: 49.51% against 50.00%, t -0.78, n 5977
+F4 BCH last -> SPY follows: 49.66% against 50.00%, t -0.78, n 14006
+F4 GLD last -> BCH follows: 50.32% against 50.00%, t +0.77, n 13781
+F4 GLD last -> BTC follows: 50.30% against 50.00%, t +0.75, n 14719
+F1 BTC-SOL matched 1 -> differ: 21.66% against 22.08%, t -0.72, n 6223 | against the last 96 windows -0.65 pts, t -0.96
+F1 BTC-SOL matched 2 -> differ: 22.60% against 22.08%, t +0.72, n 3983 | against the last 96 windows +0.18 pts, t +0.23
+F5 large BTC window -> GLD follows: 49.40% against 50.00%, t -0.70, n 2992
+F2 BTC-SOL matched 1-2 -> both reverse: 50.30% against 50.00%, t +0.70, n 20412
+F4 ETH last -> USO follows: 50.27% against 50.00%, t +0.67, n 14994
+F4 XRP last -> SPY follows: 50.44% against 50.00%, t +0.66, n 5972
+F1 BTC-ETH matched 1 -> differ: 17.61% against 17.36%, t +0.63, n 9249 | against the last 96 windows -0.45 pts, t -0.93
+F4 BCH last -> SLV follows: 49.73% against 50.00%, t -0.62, n 13471
+F4 SOL last -> SLV follows: 49.70% against 50.00%, t -0.59, n 9835
+F4 BCH last -> XRP follows: 49.76% against 50.00%, t -0.56, n 14415
+F4 SOL last -> SPY follows: 50.28% against 50.00%, t +0.55, n 10152
+F4 DOGE last -> SLV follows: 49.79% against 50.00%, t -0.54, n 15376
+F4 UNG last -> USO follows: 50.20% against 50.00%, t +0.54, n 17730
+F4 SPY last -> UNG follows: 49.80% against 50.00%, t -0.53, n 18072
+F4 ETH last -> UNG follows: 50.22% against 50.00%, t +0.52, n 14866
+F4 SLV last -> UNG follows: 49.79% against 50.00%, t -0.52, n 17414
+F5 large BTC window -> SPY follows: 50.48% against 50.00%, t +0.51, n 3047
+F4 USO last -> BCH follows: 49.80% against 50.00%, t -0.46, n 13681
+F4 GLD last -> USO follows: 49.84% against 50.00%, t -0.45, n 18040
+F1 BTC-SOL matched 3 -> differ: 21.70% against 22.08%, t -0.45, n 2696 | against the last 96 windows -0.58 pts, t -0.64
+F4 SLV last -> BCH follows: 49.82% against 50.00%, t -0.41, n 13387
+F4 UNG last -> DOGE follows: 50.15% against 50.00%, t +0.38, n 15502
+F4 XRP last -> SLV follows: 49.76% against 50.00%, t -0.37, n 5826
+F4 SPY last -> XRP follows: 50.22% against 50.00%, t +0.34, n 6017
+F4 SLV last -> ETH follows: 50.14% against 50.00%, t +0.33, n 14707
+F4 SLV last -> BTC follows: 49.87% against 50.00%, t -0.31, n 14324
+F4 XRP last -> GLD follows: 50.20% against 50.00%, t +0.31, n 5932
+F4 SPY last -> GLD follows: 50.11% against 50.00%, t +0.30, n 18418
+F5 large BTC window -> SLV follows: 49.71% against 50.00%, t -0.30, n 2931
+F1 ETH-SOL matched 4 -> differ: 20.49% against 20.75%, t -0.29, n 2050 | against the last 96 windows -0.66 pts, t -0.69
+F4 ETH last -> XRP follows: 50.12% against 50.00%, t +0.29, n 14235
+F4 SLV last -> SPY follows: 50.10% against 50.00%, t +0.27, n 17960
+F4 GLD last -> SPY follows: 49.91% against 50.00%, t -0.24, n 18436
+F4 SPY last -> USO follows: 50.09% against 50.00%, t +0.24, n 18229
+F4 BTC last -> UNG follows: 49.90% against 50.00%, t -0.23, n 14371
+F4 GLD last -> SOL follows: 49.89% against 50.00%, t -0.23, n 10059
+F4 GLD last -> UNG follows: 50.09% against 50.00%, t +0.23, n 17877
+F4 USO last -> XRP follows: 50.14% against 50.00%, t +0.23, n 5883
+F1 ETH-SOL matched 1 -> differ: 20.62% against 20.75%, t -0.22, n 6523 | against the last 96 windows -0.13 pts, t -0.20
+F4 UNG last -> GLD follows: 50.08% against 50.00%, t +0.22, n 17914
+F5 large BTC window -> UNG follows: 49.81% against 50.00%, t -0.21, n 2971
+F4 SLV last -> XRP follows: 50.13% against 50.00%, t +0.20, n 5861
+F3 ETH odd one out once -> the other two reverse: 50.20% against 50.00%, t +0.19, n 3464
+F4 DOGE last -> SPY follows: 49.93% against 50.00%, t -0.18, n 15983
+F4 SLV last -> DOGE follows: 50.07% against 50.00%, t +0.18, n 15364
+F4 UNG last -> BTC follows: 49.94% against 50.00%, t -0.16, n 14458
+F4 BTC last -> GLD follows: 50.06% against 50.00%, t +0.14, n 14631
+F4 BTC last -> SPY follows: 50.05% against 50.00%, t +0.13, n 14804
+F4 XRP last -> ETH follows: 50.05% against 50.00%, t +0.13, n 14281
+F4 SPY last -> SLV follows: 49.97% against 50.00%, t -0.09, n 17922
+F4 XRP last -> BCH follows: 50.03% against 50.00%, t +0.08, n 14468
+F3 BTC odd one out once -> the other two reverse: 50.08% against 50.00%, t +0.08, n 3916
+F4 SLV last -> SOL follows: 49.96% against 50.00%, t -0.07, n 9861
+F4 XRP last -> BTC follows: 50.02% against 50.00%, t +0.04, n 12751
+F4 UNG last -> ETH follows: 50.01% against 50.00%, t +0.03, n 14862
+F4 XRP last -> SOL follows: 49.99% against 50.00%, t -0.03, n 15330
+F4 BCH last -> UNG follows: 50.01% against 50.00%, t +0.03, n 13585
+F4 DOGE last -> GLD follows: 49.99% against 50.00%, t -0.02, n 15803
+F4 SOL last -> UNG follows: 50.01% against 50.00%, t +0.02, n 9860
+F4 GLD last -> ETH follows: 49.99% against 50.00%, t -0.02, n 15142
+F4 USO last -> UNG follows: 49.99% against 50.00%, t -0.02, n 17716
+F4 ETH last -> SPY follows: 50.00% against 50.00%, t +0.01, n 15305
+F4 BTC last -> SLV follows: 50.00% against 50.00%, t +0.00, n 14228
