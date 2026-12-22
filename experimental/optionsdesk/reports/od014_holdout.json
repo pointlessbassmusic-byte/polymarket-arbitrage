@@ -1,0 +1,116 @@
+{
+ "fit 2019-2022": {
+  "all": {
+   "n": 47,
+   "mean": 0.0403,
+   "sd": 0.1796,
+   "t": 1.54,
+   "entries": 203
+  },
+  "VIX above its 252-session median": {
+   "high": {
+    "n": 31,
+    "mean": 0.0303,
+    "sd": 0.2635,
+    "t": 0.64,
+    "entries": 98
+   },
+   "rest": {
+    "n": 30,
+    "mean": 0.0193,
+    "sd": 0.2009,
+    "t": 0.53,
+    "entries": 105
+   },
+   "difference": 0.011,
+   "welch_t": 0.18,
+   "high_mid": 0.0304,
+   "credit_share_high": 0.126,
+   "credit_share_rest": 0.066,
+   "worst_high": -1.0,
+   "win_rate_high": 0.806,
+   "win_rate_rest": 0.943
+  },
+  "VIX above VIX3M": {
+   "high": {
+    "n": 6,
+    "mean": 0.0931,
+    "sd": 0.3108,
+    "t": 0.73,
+    "entries": 12
+   },
+   "rest": {
+    "n": 46,
+    "mean": 0.024,
+    "sd": 0.2094,
+    "t": 0.78,
+    "entries": 191
+   },
+   "difference": 0.0691,
+   "welch_t": 0.53,
+   "high_mid": 0.151,
+   "credit_share_high": 0.192,
+   "credit_share_rest": 0.089,
+   "worst_high": -1.0,
+   "win_rate_high": 0.833,
+   "win_rate_rest": 0.88
+  }
+ },
+ "hold-out 2023-2026": {
+  "all": {
+   "n": 47,
+   "mean": 0.0216,
+   "sd": 0.1246,
+   "t": 1.19,
+   "entries": 194
+  },
+  "VIX above its 252-session median": {
+   "high": {
+    "n": 26,
+    "mean": 0.0277,
+    "sd": 0.1586,
+    "t": 0.89,
+    "entries": 76
+   },
+   "rest": {
+    "n": 39,
+    "mean": 0.0207,
+    "sd": 0.0936,
+    "t": 1.38,
+    "entries": 118
+   },
+   "difference": 0.007,
+   "welch_t": 0.2,
+   "high_mid": 0.0405,
+   "credit_share_high": 0.065,
+   "credit_share_rest": 0.04,
+   "worst_high": -0.99,
+   "win_rate_high": 0.934,
+   "win_rate_rest": 0.966
+  },
+  "VIX above VIX3M": {
+   "high": {
+    "n": 3,
+    "mean": -0.2172,
+    "sd": 0.67,
+    "t": -0.56,
+    "entries": 6
+   },
+   "rest": {
+    "n": 47,
+    "mean": 0.0259,
+    "sd": 0.0901,
+    "t": 1.97,
+    "entries": 188
+   },
+   "difference": -0.2431,
+   "welch_t": -0.63,
+   "high_mid": -0.0169,
+   "credit_share_high": 0.144,
+   "credit_share_rest": 0.047,
+   "worst_high": -0.99,
+   "win_rate_high": 0.833,
+   "win_rate_rest": 0.957
+  }
+ }
+}

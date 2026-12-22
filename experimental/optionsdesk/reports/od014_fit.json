@@ -1,0 +1,59 @@
+{
+ "fit 2019-2022": {
+  "all": {
+   "n": 47,
+   "mean": 0.0403,
+   "sd": 0.1796,
+   "t": 1.54,
+   "entries": 203
+  },
+  "VIX above its 252-session median": {
+   "high": {
+    "n": 31,
+    "mean": 0.0303,
+    "sd": 0.2635,
+    "t": 0.64,
+    "entries": 98
+   },
+   "rest": {
+    "n": 30,
+    "mean": 0.0193,
+    "sd": 0.2009,
+    "t": 0.53,
+    "entries": 105
+   },
+   "difference": 0.011,
+   "welch_t": 0.18,
+   "high_mid": 0.0304,
+   "credit_share_high": 0.126,
+   "credit_share_rest": 0.066,
+   "worst_high": -1.0,
+   "win_rate_high": 0.806,
+   "win_rate_rest": 0.943
+  },
+  "VIX above VIX3M": {
+   "high": {
+    "n": 6,
+    "mean": 0.0931,
+    "sd": 0.3108,
+    "t": 0.73,
+    "entries": 12
+   },
+   "rest": {
+    "n": 46,
+    "mean": 0.024,
+    "sd": 0.2094,
+    "t": 0.78,
+    "entries": 191
+   },
+   "difference": 0.0691,
+   "welch_t": 0.53,
+   "high_mid": 0.151,
+   "credit_share_high": 0.192,
+   "credit_share_rest": 0.089,
+   "worst_high": -1.0,
+   "win_rate_high": 0.833,
+   "win_rate_rest": 0.88
+  }
+ }
+}
