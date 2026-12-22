@@ -694,5 +694,17 @@
   "cost": "40 bp round trip",
   "survivorship": "includes delisted names where Alpaca serves them",
   "family": "6 mirror candidates; cumulative daytrader N=1,200"
+ },
+ {
+  "id": "DT-30",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-28.md",
+  "status": "not_supported",
+  "claim": "BTC/ETH/SOL: buying an hourly close above the prior 24/72/168-hour high and exiting after 24h, 48h or on a half-length low break (max 72h) has a positive mean net return above the coin's own drift.",
+  "statistic": "in-sample gate: net NW t>=3 and excess over drift t>=2; then OOS mean net of 50 bp",
+  "pass_bar": "OOS net>0, t>=2, excess>0, 2 of 3 coins, second universe >0",
+  "cost": "50 bp round trip",
+  "survivorship": "coins listed today",
+  "family": "9 candidates; cumulative daytrader N=1,209"
  }
 ]

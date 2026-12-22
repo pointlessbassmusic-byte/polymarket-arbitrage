@@ -1,0 +1,140 @@
+{
+ "in_sample": {
+  "new 24h high, exit 24h": {
+   "net": {
+    "n": 1213,
+    "mean_bp": -56.2,
+    "t": -4.34,
+    "hit": 0.4
+   },
+   "excess_over_drift_net": {
+    "n": 1213,
+    "mean_bp": -70.1,
+    "t": -5.41,
+    "hit": 0.387
+   },
+   "avg_hours": 24.0
+  },
+  "new 24h high, exit 48h": {
+   "net": {
+    "n": 915,
+    "mean_bp": -35.0,
+    "t": -1.38,
+    "hit": 0.451
+   },
+   "excess_over_drift_net": {
+    "n": 915,
+    "mean_bp": -62.7,
+    "t": -2.47,
+    "hit": 0.43
+   },
+   "avg_hours": 48.0
+  },
+  "new 24h high, exit channel": {
+   "net": {
+    "n": 1128,
+    "mean_bp": -37.5,
+    "t": -3.31,
+    "hit": 0.309
+   },
+   "excess_over_drift_net": {
+    "n": 1128,
+    "mean_bp": -48.5,
+    "t": -4.36,
+    "hit": 0.301
+   },
+   "avg_hours": 19.6
+  },
+  "new 72h high, exit 24h": {
+   "net": {
+    "n": 763,
+    "mean_bp": -35.6,
+    "t": -2.25,
+    "hit": 0.426
+   },
+   "excess_over_drift_net": {
+    "n": 763,
+    "mean_bp": -49.4,
+    "t": -3.13,
+    "hit": 0.412
+   },
+   "avg_hours": 24.0
+  },
+  "new 72h high, exit 48h": {
+   "net": {
+    "n": 608,
+    "mean_bp": 7.9,
+    "t": 0.29,
+    "hit": 0.475
+   },
+   "excess_over_drift_net": {
+    "n": 608,
+    "mean_bp": -19.9,
+    "t": -0.72,
+    "hit": 0.447
+   },
+   "avg_hours": 48.0
+  },
+  "new 72h high, exit channel": {
+   "net": {
+    "n": 541,
+    "mean_bp": 7.3,
+    "t": 0.27,
+    "hit": 0.394
+   },
+   "excess_over_drift_net": {
+    "n": 541,
+    "mean_bp": -20.1,
+    "t": -0.77,
+    "hit": 0.377
+   },
+   "avg_hours": 48.1
+  },
+  "new 168h high, exit 24h": {
+   "net": {
+    "n": 537,
+    "mean_bp": -13.6,
+    "t": -0.7,
+    "hit": 0.438
+   },
+   "excess_over_drift_net": {
+    "n": 537,
+    "mean_bp": -27.4,
+    "t": -1.42,
+    "hit": 0.432
+   },
+   "avg_hours": 24.0
+  },
+  "new 168h high, exit 48h": {
+   "net": {
+    "n": 423,
+    "mean_bp": 25.7,
+    "t": 0.81,
+    "hit": 0.461
+   },
+   "excess_over_drift_net": {
+    "n": 423,
+    "mean_bp": -2.0,
+    "t": -0.06,
+    "hit": 0.44
+   },
+   "avg_hours": 48.0
+  },
+  "new 168h high, exit channel": {
+   "net": {
+    "n": 357,
+    "mean_bp": 88.9,
+    "t": 2.12,
+    "hit": 0.513
+   },
+   "excess_over_drift_net": {
+    "n": 357,
+    "mean_bp": 51.2,
+    "t": 1.23,
+    "hit": 0.493
+   },
+   "avg_hours": 65.3
+  }
+ },
+ "verdict": "not supported (nothing passes in sample; out of sample not read)"
+}
