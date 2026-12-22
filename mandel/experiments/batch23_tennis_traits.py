@@ -116,6 +116,8 @@ def run(pts: list, use_rank: bool = False) -> dict:
     w, sd = fit(X[first], y[first], off[first])
     P = 1 / (1 + np.exp(-(off + (X / sd) @ w)))
     ll = lambda p, k: float(-np.mean(np.where(y[k] == 1, np.log(p[k]), np.log(1 - p[k]))))
+    w1, sd1 = fit(X[first][:, :1], y[first], off[first])
+    slope = 1 / (1 + np.exp(-(off + (X[:, :1] / sd1) @ w1)))           # the price with its slope refitted and no history
     base, tr, done = 1 / (1 + np.exp(-off)), [], set()
     for i in sorted(np.flatnonzero(~first), key=lambda i: (pts[i]["t0"], pts[i]["slug"], pts[i]["minute"])):
         p = pts[i]
@@ -131,7 +133,7 @@ def run(pts: list, use_rank: bool = False) -> dict:
                     tr.append(dict(p=c, win=win, hour=p["t0"] // 3600, day=p["t0"] // 86400, r=win - c - FEE * c * (1 - c), r_app=win - c - FEE_APP * c * (1 - c)))
                 break
     return {"n_fit": int(first.sum()), "n_read": int((~first).sum()), "weights_per_sd": dict(zip(NAMES + (("rank",) if use_rank else ()), (round(float(v), 4) for v in w))),
-            "log_loss_gain": ll(base, ~first) - ll(P, ~first), "trades": stat(tr), "read_matches": len({p["slug"] for p in pts if p["day"] >= SPLIT})}
+            "log_loss_gain": ll(base, ~first) - ll(P, ~first), "log_loss_gain_over_slope": ll(slope, ~first) - ll(P, ~first), "price_slope": 1 + float(w1[0] / sd1[0]), "trades": stat(tr), "read_matches": len({p["slug"] for p in pts if p["day"] >= SPLIT})}
 
 
 def verdict(r: dict) -> tuple:
@@ -142,6 +144,8 @@ def verdict(r: dict) -> tuple:
         return "not_supported", "no gain over the price" if r["log_loss_gain"] <= 0 else "the trades lose"
     if t["n"] < MIN_N:
         return "inconclusive", f"{t['n']} entries < min_n {MIN_N}"
+    if r["log_loss_gain_over_slope"] <= 0:
+        return "not_supported", "the gain is the price's own slope, not history or path"
     return ("supported", "both bars met") if t["t"] >= 2 else ("not_supported", "t below 2")
 
 
@@ -155,7 +159,7 @@ def b23_tennis_traits_inplay(archive):
     t = r["trades"]
     body = f"{t['n']} entries, {t['mean_c']:+.1f}c a share (t {t['t']:.1f}), paid {100 * t['price']:.0f}c, won {100 * t['won']:.0f}%" if t["n"] > 1 else f"{t['n']} entries"
     return _out({"main": r, "with_ranking_not_counted": k}, r.get("read_matches", 0), v, f"Fitted on {r['n_fit']} decision points before {SPLIT}, read on {r['n_read']} after ({r.get('read_matches', 0)} matches). {body}. Log-loss gain over the price "
-                f"{r.get('log_loss_gain', float('nan')):+.5f}. {why[0].upper() + why[1:]}. Weights per standard deviation: {r.get('weights_per_sd')}. Not done: serve points, breaks and the live score (not in this history); ranking is today's and stands apart")
+                f"{r.get('log_loss_gain', float('nan')):+.5f}, over the price with a refitted slope of {r.get('price_slope', float('nan')):.2f}: {r.get('log_loss_gain_over_slope', float('nan')):+.5f} (player history and price path are credited only with this second figure). {why[0].upper() + why[1:]}. Weights per standard deviation: {r.get('weights_per_sd')}. Not done: serve points, breaks and the live score (not in this history); ranking is today's and stands apart")
 
 
 HARNESSES = {"b23_tennis_traits_inplay": b23_tennis_traits_inplay}

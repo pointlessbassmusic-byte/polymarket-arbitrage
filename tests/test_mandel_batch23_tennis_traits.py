@@ -50,6 +50,12 @@ def _world(edge, n=1600, seed=5):
 def test_a_trait_the_price_ignores_is_found_and_paid():
     r = b.run(b.points(*_world(0.2)))
     assert b.verdict(r)[0] == "supported" and r["trades"]["mean_c"] > 10
+    assert r["log_loss_gain_over_slope"] > 0
+
+
+def test_a_gain_that_is_only_the_slope_of_the_price_is_no_pass():
+    r = dict(b.run(b.points(*_world(0.2))), log_loss_gain_over_slope=-0.001)
+    assert b.verdict(r)[0] == "not_supported"
 
 
 def test_a_price_that_holds_everything_gives_no_pass():
