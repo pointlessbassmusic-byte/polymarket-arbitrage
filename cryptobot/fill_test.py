@@ -49,6 +49,13 @@ def _f(x, d: float = 0.0) -> float:
         return d
 
 
+def perps_available(bal: dict) -> float:
+    """Dollars the perps account can trade with, read the way the desk's preflight reads it."""
+    subs = bal.get("subaccount_balances") or []
+    tot = lambda k: sum(_f(x.get(k)) for x in subs)        # noqa: E731
+    return max(tot("available_balance"), tot("account_equity"), tot("cash_balance"), _f(bal.get("settled_funds")))
+
+
 def plan_row(m: dict) -> dict:
     """What the test would do on one market object from GET /margin/markets/{ticker}."""
     bid, ask, tick = _f(m.get("bid")), _f(m.get("ask")), _f(m.get("tick_size"), 0.0001) or 0.0001
@@ -122,10 +129,19 @@ class FillTest:
         """(results, stop message). Sends real orders: the caller has checked the confirmation."""
         if not self.armed:
             return [], "the desk is not armed (./desk.sh arm): nothing sent"
-        bal = await self.request("GET", "/margin/balance")
-        have = sum(_f(s.get("available_balance")) for s in bal.get("subaccount_balances") or [])
+        have = perps_available(await self.request("GET", "/margin/balance"))
         if have < MIN_BALANCE:
-            return [], f"the perps balance has under ${MIN_BALANCE:.0f} available: nothing sent"
+            msg = f"the perps balance reads ${have:.2f}, under the ${MIN_BALANCE:.0f} this needs: nothing sent."
+            try:
+                main = _f((await self.request("GET", "/portfolio/balance")).get("balance")) / 100.0
+            except Exception:                              # noqa: BLE001
+                main = 0.0
+            if main >= MIN_BALANCE:
+                msg += (f" Your main Kalshi balance holds ${main:.2f}: the money is there, not in perps. In the Kalshi app, "
+                        "open Perps and transfer it into the perps balance, then run this again.")
+            else:
+                msg += " If you have just moved money in, run ./desk.sh check and send the GET /margin/balance line."
+            return [], msg
         self.dir.mkdir(parents=True, exist_ok=True)
         results = []
         for t in self.markets:

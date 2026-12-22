@@ -13,7 +13,9 @@ class Exchange:
 
     async def __call__(self, method, path, json=None, auth=True):
         if path == "/margin/balance":
-            return {"subaccount_balances": [{"available_balance": str(self.balance)}]}
+            return {"subaccount_balances": [{"account_equity": str(self.balance)}]}       # no available_balance field at all
+        if path == "/portfolio/balance":
+            return {"balance": 5251}                                                       # cents, in the main account
         if method == "GET":
             return self.quotes[path.rsplit("/", 1)[1]]
         self.orders.append(json)
@@ -56,6 +58,7 @@ def test_nothing_is_sent_unarmed_or_unfunded_and_a_stuck_sell_stops_the_test(tmp
     poor = Exchange(q, balance=3.0)
     res, stop = asyncio.run(F.FillTest(poor, tmp_path, armed=True, sleep=_nosleep).run())
     assert res == [] and "nothing sent" in stop and ex.orders == [] and poor.orders == []
+    assert "reads $3.00" in stop and "main Kalshi balance holds $52.51" in stop and "transfer it into the perps balance" in stop
     stuck = Exchange(q, fill_sell=False)
     res, stop = asyncio.run(F.FillTest(stuck, tmp_path, armed=True, markets=("KXBTCPERP", "KXSOLPERP"), sleep=_nosleep).run())
     assert "STOPPED: 3 contract(s) of KXBTCPERP" in stop and len(stuck.orders) == 4       # one buy, three sell tries, then no SOL order
