@@ -81,3 +81,25 @@ back at the maker's bid.
 
 The step that would move the two selling ideas from thought to test is unchanged: an authenticated, read-only pull
 of Polymarket US RFQ fills (reports/RFQ_READ_NOTE.md). That is the user's decision.
+
+## Addendum 2, 2026-12-22: buy side kept open, new ideas, and the non-buy side
+
+The user's instruction: every buy-side idea so far has failed; keep the three that sit inside the fee in testing,
+look for new buy-side ideas, and keep building the alternatives.
+
+Kept in testing (forward, by quote): BTC + ETH same direction; first-half Over + game Over; favourite to win +
+favourite's team total Over. Thresholds and the two-separate-days rule are in reports/QUOTE_PROBES.md.
+
+New buy-side ideas:
+
+| idea | status |
+|---|---|
+| Four coins together beyond what pairs imply (CS-013) | Not supported; the pairwise model prices four legs within 0.2 points |
+| A biased single leg carried into a combo (exploration of 18 leg types) | Nothing holds in both samples; NBA first-half Under is the nearest and is not a finding |
+| Player points with team and game results (CS-007); game result with half result (CS-010) | Pull running |
+| Kalshi buyers paying less than the leg product on some combo types (the reported cells of CS-012) | Job written, with Mandel for review |
+| Nested crypto windows: a 15-minute result with the hourly or daily result that contains it | To register once the gateway is free: needs the list of crypto series and their settlement rules |
+| Probes 4 to 7 in reports/QUOTE_PROBES.md | Need slips from the app |
+
+Non-buy side: sell-and-hedge and resting offers (need an account; RFQ_READ_NOTE.md); wide half-winner markets
+(CS-010 records their width); Kalshi combo tape (CS-012).

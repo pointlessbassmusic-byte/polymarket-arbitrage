@@ -1,0 +1,42 @@
+# Quote probes: which slips to read off the app, and what each one tells us
+
+Written 2026-12-22. Combo prices on Polymarket US cannot be read without an account, so every real price this desk
+has came from a slip the user built in the app without buying it. Three slips so far (LEDGER.md, "Observed quotes").
+This page lists the slips worth reading next. Each takes under a minute and costs nothing: build it, note the leg
+percentages and the payout, clear it.
+
+The payout the app shows already includes its fee. Cost per $1 of payout = 1 / payout.
+
+## Kept in testing: three shapes with a measured fair value, where a buyer's result depends only on the quote
+
+| # | slip | when | fair payout before fee | a minimum-size test only at |
+|---|---|---|---|---|
+| 1 | BTC Up + ETH Up (or both Down), 15-minute | in the first minute of a window, legs near 50% | about 2.4x | 2.55x or more |
+| 2 | first-half Over + game Over, NBA, main lines | before tip-off | about 2.4x to 2.6x | about 3.1x or more |
+| 3 | favourite to win + favourite's team total Over, NBA | before tip-off | about 2.5x to 2.7x | about 3.2x or more |
+
+Seen so far: shape 1 once, at 2.83x with legs at 39% and 42% (fair for those legs was about 3.1x before fee, so no
+trade). Shapes 2 and 3 never. Rule set in advance: a shape is proposed to the user for a minimum-size test only
+after it clears its last column on two separate days. One quote is one quote.
+
+For legs away from 50%, `python3 harness/check_quote.py` gives the same judgement from the leg percentages.
+
+## New probes: each answers one question about how the maker prices
+
+| # | slip | question it answers | reading |
+|---|---|---|---|
+| 4 | BTC Up + ETH Up + SOL Up + XRP Up, first minute of a window | does the maker handle four correlated legs as well as two? | fair is about 0.31, a payout near 3.2x before fee. 3.6x or more would be a buyer's price; 2.9x or less means four legs are marked up more than two |
+| 5 | first-half Under + game Over, NBA | does the maker price negative correlation? | fair is about 0.11, a payout near 9x. A payout near 4x (the leg product) means the maker ignores it and a buyer overpays more than double |
+| 6 | favourite to win + game Over, NBA | the maker's markup where there is no correlation at all | fair equals the leg product. Whatever the payout falls short of 1 / (leg 1 x leg 2) is pure markup plus fee |
+| 7 | two favourites to win in two different NBA games | markup on a cross-game pair, again with no correlation | as probe 6 |
+| 8 | the same slip as any above, built twice a few minutes apart | how much the quote moves on its own | tells us how stale a screenshot is |
+
+Probes 6 and 7 matter most for the selling ideas: they measure the maker's margin directly, which is the most a
+resting sell order inside the maker's price could earn.
+
+## What a slip does not tell us
+
+- It is the price to buy. The app shows no price to sell a combo you do not hold.
+- It is one maker's answer at one moment and for a small size. A larger order may be quoted worse.
+- The leg percentages on the slip are asking prices. On thin markets (half winners, for example) they can sit far
+  above the true chance: one market's three outcomes summed to 129%.
