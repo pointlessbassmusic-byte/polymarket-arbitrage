@@ -1,0 +1,15 @@
+## fit
+
+| market | outcome | quotes | seller's margin at the ask | t | buyer's margin at the bid | t | mean width (ask - bid) |
+|---|---|---|---|---|---|---|---|
+| second-half winner | all | 521 | +0.052 | +7.6 | +0.064 | +5.7 | 0.116 |
+| second-half winner | favourite | 248 | +0.006 | +0.2 | +0.118 | +3.5 | 0.124 |
+| second-half winner | underdog | 247 | +0.100 | +3.5 | +0.019 | +0.7 | 0.118 |
+| second-half winner | tie | 26 | +0.030 | +0.9 | -0.007 | -0.2 | 0.024 |
+| second-half winner | share of resolved outcomes with a two-sided quote | 521 of 777 | | | | | |
+| first-half winner | all | 538 | +0.019 | +3.3 | +0.030 | +5.3 | 0.049 |
+| first-half winner | favourite | 245 | +0.006 | +0.3 | +0.043 | +1.8 | 0.050 |
+| first-half winner | underdog | 248 | +0.037 | +1.3 | +0.016 | +0.6 | 0.053 |
+| first-half winner | tie | 45 | -0.014 | -0.4 | +0.034 | +1.0 | 0.020 |
+| first-half winner | share of resolved outcomes with a two-sided quote | 538 of 777 | | | | | |
+

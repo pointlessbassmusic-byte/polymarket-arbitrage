@@ -24,9 +24,11 @@ def buy_below(fair, margin, theta=0.11):
 
 def line(name, p1, p2, r, margin):
     f = both(p1, p2, r)
-    return f"| {name} | {p1:.2f} | {p2:.2f} | {p1*p2:.3f} | **{f:.3f}** | {1/f:.2f}x | {1/max(f - margin, 0.01):.2f}x |"
+    # what the app is expected to show: on thirteen quotes the maker priced from the leg asks (mid + about a cent) and the fee came on top
+    fa = both(min(p1 + 0.01, 0.99), min(p2 + 0.01, 0.99), r); exp = 1 / (fa + pmus_combo_taker(fa, 0.11))
+    return f"| {name} | {p1:.2f} | {p2:.2f} | {p1*p2:.3f} | **{f:.3f}** | {1/f:.2f}x | {exp:.2f}x | {1/max(f - margin, 0.01):.2f}x |"
 
-HEAD = "| combo | leg 1 mid | leg 2 mid | legs multiplied | fair value | payout at fair value, before fee | worth a minimum-size test only if the app shows at least |\n|---|---|---|---|---|---|---|"
+HEAD = "| combo | leg 1 mid | leg 2 mid | legs multiplied | fair value | payout at fair value, before fee | payout the app is expected to show | worth a minimum-size test only if the app shows at least |\n|---|---|---|---|---|---|---|---|"
 
 def crypto():
     now = dt.datetime.now(dt.timezone.utc); t = now.replace(minute=now.minute // 15 * 15, second=0, microsecond=0)
