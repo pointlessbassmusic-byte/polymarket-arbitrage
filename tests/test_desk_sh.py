@@ -134,3 +134,21 @@ def test_filltest_is_listed_and_sends_nothing_without_docker(repo):
     assert "filltest" in run(repo, "help").stdout
     r = run(repo, "filltest", stdin="REAL\n")
     assert r.returncode != 0 and "REAL orders" not in r.stdout       # the plan step failed, so the prompt was never reached
+
+
+def test_a_failed_pull_puts_the_local_settings_back(repo):
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=repo, check=True, capture_output=True)  # noqa: E731
+    git("init", "-q", "-b", "main")
+    git("config", "user.name", "t")
+    git("config", "user.email", "t@t")
+    git("add", "-A")
+    git("commit", "-qm", "x")
+    git("remote", "add", "origin", str(repo / "gone"))                 # unreachable, as a private repo is without a key
+    git("config", "branch.main.remote", "origin")
+    git("config", "branch.main.merge", "refs/heads/main")
+    cfg = repo / "cryptobot_config.yaml"
+    cfg.write_text(cfg.read_text() + "\n# local setting\n")
+    r = run(repo, "update")
+    assert r.returncode == 1 and "could not pull" in r.stdout and "rebuilt" not in r.stdout
+    assert cfg.read_text().endswith("# local setting\n")
+    assert subprocess.run(["git", "stash", "list"], cwd=repo, capture_output=True, text=True).stdout == ""

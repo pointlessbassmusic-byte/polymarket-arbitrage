@@ -1358,8 +1358,8 @@ overnight margin per contract.
 **Kalshi as the small-account venue (`perp.venue: kalshi`).** Kalshi,
 a CFTC-regulated exchange, has listed perpetual futures since June 2026:
 DOGE at 100 coins a contract (~$8) and SHIB at one million coins (~$5),
-with PEPE listed but inactive on 2026-10-08. Fees are 4 bp taker / 2 bp
-maker with no per-contract floor, shorts get ~2-3x margin (the bot stays
+with PEPE listed but inactive on 2026-10-08. Fees were taken as 4 bp taker / 2 bp
+maker (real fills on 2026-12-22 were charged 10 bp taker on crypto) with no per-contract floor, shorts get ~2-3x margin (the bot stays
 at 1x) and there is no intraday/overnight margin switch. Contracts fifty
 times smaller than Coinbase's mean a $200 account holds every slot
 whole, so the whole-contract table above does not apply there. Liquidity
@@ -1391,7 +1391,7 @@ borrow as negative funding), and the replay says:
 
 | venue (bounce-short, DOGE/PEPE/SHIB, 2022-2026) | mean net per trade |
 |---|---|
-| Kalshi perps, 4 bp a side | +1.92% |
+| Kalshi perps, 4 bp a side (10 bp as charged on 2026-12-22: about 0.12 points less) | +1.92% |
 | Kraken margin, tier 1 ($0-2.5k a month) | -1.03% |
 | Kraken margin, tier 6 ($100k a month) | about 0% |
 | Kraken margin, tier 12 ($10M a month) | +0.37% |

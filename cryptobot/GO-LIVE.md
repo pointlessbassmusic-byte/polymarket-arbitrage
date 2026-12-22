@@ -300,3 +300,20 @@ covers anything started later too.
 4. Rotate any Kalshi key that was ever printed in a terminal or a chat.
 5. Only after the 2026-12-13 read, and only if it passes: `./desk.sh
    favarm`.
+
+## Private repo: letting the server pull
+
+A private repo needs a login to pull. Use a read-only deploy key: it opens
+this one repo and cannot write to it. Do this on the server:
+
+1. `ssh-keygen -t ed25519 -N "" -f ~/.ssh/desk_deploy`
+2. `cat ~/.ssh/desk_deploy.pub` and copy the line (the `.pub` file only;
+   the file without `.pub` is the private half and never leaves the server)
+3. On GitHub: the repo, Settings, Deploy keys, Add deploy key; paste the
+   line and leave "Allow write access" off
+4. `git config core.sshCommand "ssh -i ~/.ssh/desk_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"`
+5. `git remote set-url origin git@github.com:pointlessbassmusic-byte/polymarket-arbitrage.git`
+6. `git fetch` should return without an error
+
+This can be done before the repo is made private. `./desk.sh pushstatus`
+needs a key with write access; a read-only key is enough for updates.

@@ -387,9 +387,17 @@ cmd_update() {
   if ! git diff --quiet -- cryptobot_config.yaml 2>/dev/null; then
     git stash push -q -- cryptobot_config.yaml && local stashed=1
   fi
-  git pull --ff-only
+  # A failed pull (no login for a private repo, no network) must still put
+  # the local settings back, and must not hang on a password prompt.
+  local pulled=1
+  GIT_TERMINAL_PROMPT=0 git pull --ff-only || pulled=0
   if [ "${stashed:-}" = 1 ]; then
     git stash pop -q || { echo "config merge needs a hand: git stash pop"; exit 1; }
+  fi
+  if [ "$pulled" = 0 ]; then
+    echo "could not pull: nothing was changed, the desk keeps running on the current code and your settings are in place."
+    echo "If the repo was just made private, this server needs a deploy key (GO-LIVE.md, \"Private repo\")."
+    exit 1
   fi
   if have_docker; then
     dc build && dc up -d && echo "rebuilt and restarted"

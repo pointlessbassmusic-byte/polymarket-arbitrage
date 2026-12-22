@@ -152,7 +152,7 @@ perp:
   # of roughly $480 / $440 / $60. The bounce-short on those three coins is
   # 5/5 years positive and beats the unconditional short 5/5 (see README).
   # `kalshi` uses Kalshi's CFTC-approved perpetuals (DOGE 100-coin and
-  # SHIB 1M-coin contracts of ~$5-8, 4 bp taker, ~2-3x margin, no
+  # SHIB 1M-coin contracts of ~$5-8, 10 bp taker, ~2-3x margin, no
   # overnight switch; PEPE listed but inactive). Fifty times finer than
   # Coinbase's contracts, so a $200 account can hold all slots whole.
   venue: kalshi                # $100-250 fits whole contracts only on Kalshi; see README
