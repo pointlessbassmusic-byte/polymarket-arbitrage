@@ -41,9 +41,9 @@ def game(p: float, a: int, b: int) -> float:
 
 
 def match(g: float, ga: int, gb: int) -> float:
-    if ga == 3:
+    if ga >= 3:                                               # >=: a finished match can still be flagged live
         return 1.0
-    if gb == 3:
+    if gb >= 3:
         return 0.0
     return g * match(g, ga + 1, gb) + (1 - g) * match(g, ga, gb + 1)
 
