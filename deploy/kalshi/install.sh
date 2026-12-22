@@ -12,8 +12,9 @@
 #      are removed again, so a key that could trade never stays on this box
 #   4. 'probe': six public reads, summary written to ~/mandel-kalshi-data/summary
 #   5. a nightly push (19:40 New York) of the summary directory only to branch kalshi/status. Raw data stays here.
+#   6. a nightly run (00:20 UTC) of the reviewed job modules listed in ~/mandel-kalshi-jobs/nightly.txt, then a push
 # It installs no trading code, no order timer, and nothing that sends anything but GET.
-# Remove it:  sudo systemctl disable --now mandel-kalshi-push.timer; sudo rm -f /etc/mandel-kalshi.env /etc/mandel-kalshi.pem
+# Remove it:  sudo systemctl disable --now mandel-kalshi-push.timer mandel-kalshi-nightly.timer; sudo rm -f /etc/mandel-kalshi.env /etc/mandel-kalshi.pem
 set -euo pipefail
 
 REPO=${REPO:-https://github.com/pointlessbassmusic-byte/polymarket-arbitrage.git}
@@ -99,7 +100,24 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 UNIT
+$SUDO tee /etc/systemd/system/mandel-kalshi-nightly.service >/dev/null <<UNIT
+[Unit]
+Description=Mandel Kalshi reader: reviewed nightly research jobs (read-only), then push summaries
+[Service]
+Type=oneshot
+User=$USER_NAME
+ExecStart=/bin/bash $DIR/deploy/kalshi/nightly.sh $DIR $DATA $REPO $SSH_REPO
+UNIT
+$SUDO tee /etc/systemd/system/mandel-kalshi-nightly.timer >/dev/null <<UNIT
+[Unit]
+Description=Mandel Kalshi nightly research jobs, 00:20 UTC
+[Timer]
+OnCalendar=*-*-* 00:20 UTC
+Persistent=true
+[Install]
+WantedBy=timers.target
+UNIT
 $SUDO systemctl daemon-reload
-$SUDO systemctl enable -q --now mandel-kalshi-push.timer
+$SUDO systemctl enable -q --now mandel-kalshi-push.timer mandel-kalshi-nightly.timer
 bash "$DIR/deploy/kalshi/push_status.sh" "$DATA" "$REPO" "$SSH_REPO" || echo "   the first push did not go through (no deploy key?); the summary is in $DATA/summary"
 echo "installed: the read-only Kalshi reader. Nothing here can place an order."
