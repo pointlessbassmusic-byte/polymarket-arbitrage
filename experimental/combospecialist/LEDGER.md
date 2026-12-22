@@ -192,6 +192,24 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
 - limits: thresholds step by 5 points, so a "main" line can sit far from 0.50; a player who does not play settles
   under the market's own rule (legs not resolved at 0 or 1 are dropped and counted); no combo quote is public.
 
+## CS-008 · Does the same-game pricing rule hold on unseen games?
+
+- registered: 2026-12-22, before the rule was applied to any game. Declared: the frequencies of these legs on both
+  samples were read in CS-003 and CS-004. What is new is pricing each game from its own leg prices.
+- why: `harness/check_quote.py` prices a same-game pair from the two legs' prices and one correlation per shape. The
+  user is about to read a pre-game quote against it. The rule has to be checked game by game first.
+- rule: fair value = bivariate normal probability that both legs win, marginals = each leg's pre-game mid, one
+  correlation per shape solved from the fit-sample frequencies (leg 1, leg 2, both) and nothing else.
+- shapes: the five of CS-004 and CS-003's "favourite wins + underdog covers". NBA only.
+- statistic, on the hold-out games (2026-11-26 to 2026-12-20), pooled over the six shapes: (i) mean predicted minus
+  realised frequency in each third of the predictions; (ii) Brier score of the rule against the product of the two
+  mids, difference tested with a t-test clustered by date.
+- pass bar: every third within 4 percentage points, and Brier lower than the product with clustered t >= 2.
+  Reported per shape: mean predicted against realised.
+- family: 1 judged claim. Running count of registered cells: 37.
+- limits: 158 hold-out games, so 948 game-shape observations that share games; the correlations are in-sample for
+  the fit games and that table is shown only for comparison.
+
 ---
 
 ## Verdicts (append only)
