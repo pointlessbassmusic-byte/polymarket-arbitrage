@@ -600,6 +600,26 @@
     "controls": "one decision copy per window by rule, not by choice; the index used is strictly older than the book; quotes above 0.97 are not bought (fee and tick leave nothing); a result that looks very good is checked first for a dating error (transactTime is assumed to be the time the copy was taken).",
     "data": "gateway.polymarket.us public book, event and index history (keyless)"
    }
+  },
+  {
+   "id": "PS-022",
+   "slug": "cross-venue-15m-btc-same-second-box-job",
+   "brief_item": "3 (cross-venue), follow-up",
+   "parent": "PS-006, PS-020 (incomplete: keyless Kalshi budget). Reader and second-venue read approved by Mandel 2026-12-22 (reader.get and reader.public_get only)",
+   "family": "cross-venue gap (one primary cell; fee variants descriptive)",
+   "registered_at": "2026-12-22",
+   "prior": 0.05,
+   "status": "registered (job ps022_job.py awaiting a run on the box reader)",
+   "claim": "Usable-edge claim, as PS-020: on the BTC 15-minute Up/Down window (the same contract on both venues, PS-006), the Kalshi and Polymarket US books read in the same second show a locked gap of at least 1c after both taker fees, with at least 10 contracts at both quotes, in >= 1% of polls.",
+   "trial": {
+    "statistic": "per poll: g = 1 - [ask(YES, venue A) + ask(NO, venue B) + fee_A + fee_B], best of the two directions; Kalshi fee ceil(7 x 100 x p x (1-p))/100 cents a contract, Polymarket US fee 0.11 p(1-p) (primary; 0.0695 and 0.0695 with the 70% rebate beside it); size = the smaller of the two quote sizes in the chosen direction. Reported: share of polls with g > 0, g >= 1c, g >= 1c with size >= 10 and >= 100, windows with a gap, the largest gaps, run lengths in consecutive 30 s polls, mid-difference mean and sd, both spreads, the copy's median age, and the primary share in each half.",
+    "null": "share of valid polls with g >= 1c and size >= 10 (fee 0.11) is below 1%",
+    "procedure": "ps022_job.py as committed, run on the box through Mandel's reader: the Polymarket US public book is read once a second; when its transactTime changes the Kalshi order book is read at once; then a 26 s pause. No poll in the first 60 s or the last 65 s of a window. A poll is valid when both books are two-sided and the Kalshi response arrives within 2.5 s after the copy's transactTime. Bounds: 3,000 Kalshi calls, 25,000 public calls, 20 hours a run; it ends itself once 80 windows hold a poll. The 28 dated polls of PS-020 are not used. The job writes the statistic itself; the summary is read once, when its status is 'complete'. The interim summaries it writes every ten windows are for the box operator to see that it is alive and are not a reading of the result by this desk.",
+    "min_n": "1,000 valid polls over 60 windows; a run stopped earlier is 'incomplete' and is resumed, not scored",
+    "pass": "primary share >= 1%, such polls in >= 5 distinct windows and in both halves, and mid-difference sd below 3c (a larger sd means the reads are still not simultaneous: a leak, not a gap). A pass says nothing about legging risk, two funded accounts or seconds of latency; it goes to Mandel as a candidate for a multi-coin recorder with depth, not for an arm. A fail closes cross-venue 15-minute arbitrage for a taker at these fees.",
+    "controls": "the copy is fresh by construction (read within about a second of its refresh) and its age is stored; sizes on both sides; strike equality of the polled windows was 235 of 235 in PS-006 and is not rechecked here (stated). One coin, about a day: a first read.",
+    "data": "Kalshi /markets/{ticker}/orderbook through the box's signed read-only reader; gateway.polymarket.us public book through reader.public_get (keyless)"
+   }
   }
  ]
 }
