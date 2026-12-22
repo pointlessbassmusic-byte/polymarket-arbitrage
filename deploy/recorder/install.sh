@@ -14,6 +14,9 @@
 #
 # The recorder writes whatever it likes under its state directory. Only one small file leaves the box: summary.json,
 # pushed nightly to branch rec/<name> (raw rows stay local; the repository is public).
+# Running this again with a new PIN replaces the code AND restarts the service: a running process keeps the old
+# code in memory until it is restarted, so a new checkout alone changes nothing. The recorder's state directory is
+# kept, and the recorder shows the restart in its next summary.
 #   stop:    sudo systemctl disable --now mandel-rec-<name>.service
 #   logs:    journalctl -u mandel-rec-<name> -n 50
 set -euo pipefail
@@ -47,7 +50,9 @@ done
 echo "== 2. venv (httpx and tzdata only; a recorder that needs more says so in its brief)"
 sudo python3 -m venv "$DIR/.venv"
 sudo "$DIR/.venv/bin/pip" install -q "httpx>=0.25" tzdata ${EXTRA_PIP:-}
-sudo "$DIR/.venv/bin/python" -c "import importlib.util, sys; sys.path.insert(0, '$DIR'); sys.exit(0 if importlib.util.find_spec('$MODULE') else 'module $MODULE not found at this commit')"
+# A file test, not an import: nothing from the checkout is ever executed as root.
+MODPATH=$DIR/${MODULE//.//}
+sudo test -f "$MODPATH.py" || sudo test -f "$MODPATH/__main__.py" || { echo "module $MODULE not found at this commit"; exit 1; }
 
 echo "== 3. service"
 sudo tee "/etc/systemd/system/$UNIT.service" >/dev/null <<UNITFILE
@@ -85,7 +90,11 @@ UNITFILE
 printf '[Unit]\nDescription=Nightly summary push for recorder %s\n[Timer]\nOnCalendar=*-*-* 03:%02d:00 UTC\nUnit=%s-push.service\n[Install]\nWantedBy=timers.target\n' \
   "$NAME" "$(( $(printf '%s' "$NAME" | cksum | cut -d' ' -f1) % 60 ))" "$UNIT" | sudo tee "/etc/systemd/system/$UNIT-push.timer" >/dev/null
 sudo systemctl daemon-reload
-sudo systemctl enable --now "$UNIT.service" "$UNIT-push.timer"
+sudo systemctl enable "$UNIT.service" "$UNIT-push.timer"
+sudo systemctl start "$UNIT-push.timer"
+# restart, not start: a unit that is already running must pick up the code at the new PIN
+sudo systemctl restart "$UNIT.service"
+echo "   $UNIT.service (re)started at $(date -u +%FT%TZ) on $PIN"
 sleep 5
 systemctl --no-pager --lines=5 status "$UNIT.service" || true
 echo "Installed recorder $NAME. Stop: sudo systemctl disable --now $UNIT.service   Logs: journalctl -u $UNIT -n 50"

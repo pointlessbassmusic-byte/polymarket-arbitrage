@@ -35564,9 +35564,9 @@
     "controls": "Label MODEL-PRICED proxy; k fixed before any P&L is computed; one trial added to the VRP family DSR count with T-48..T-67, T-244, T-512; 2022 reported separately"
    },
    "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "a permitted source of TLT at-the-money implied volatility (the Cboe delayed chain is closed, ledger seq 6994); 168 non-overlapping cycles against min_n 240",
    "results": [],
    "parent": "",
    "web_sweep": {

@@ -2104,3 +2104,8 @@ mandel/archive/**/pmus-daily-updown-minute-history-2026-12-22*
 mandel/archive/data/hourly-GC-F.jsonl.gz
 mandel/archive/data/hourly-SI-F.jsonl.gz
 mandel/archive/**/kalshi-leaderboard-*
+mandel/archive/data/coinbase-boundary-minutes-2023-2026.jsonl.gz
+mandel/archive/data/proshares-nav-history-2026-12-22.jsonl.gz
+mandel/archive/data/options-chain-TLT-2026-12-22.jsonl.gz
+mandel/archive/data/pmus-asset-prices-reference-2026-12-22.jsonl.gz
+mandel/archive/data/pmus-15m-settlement-candles-2026-12-22.jsonl.gz

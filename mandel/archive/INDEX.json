@@ -74499,6 +74499,190 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {list, sha256 of the raw body, accounts, body}"
+  },
+  "proshares-nav-history-2026-12-22": {
+   "name": "proshares-nav-history-2026-12-22",
+   "kind": "data",
+   "path": "mandel/archive/data/proshares-nav-history-2026-12-22.jsonl.gz",
+   "created_at": "2026-12-22T08:17:32.750504+00:00",
+   "rows": 71743,
+   "bytes": 1997060,
+   "sha256": "fd0b37d19c311458ddfe9e750cba38ae71dd516043642799e8291c042fd5c187",
+   "tags": [
+    "T-985",
+    "assets",
+    "letf",
+    "nav",
+    "proshares"
+   ],
+   "recipe": "GET https://accounts.profunds.com/etfdata/ByFund/<TICKER>-historical_nav.csv for SSO UPRO SDS SH SPXU QLD TQQQ PSQ QID SQQQ UWM URTY RWM TWM SRTY (keyless, one request a file, 2026-12-22T08:05Z to 08:06Z, plain curl), each parsed as CSV with the header Date,ProShares Name,Ticker,NAV,Prior NAV,NAV Change (%),NAV Change ($),Shares Outstanding (000),Assets Under Management. Rows per file: SSO 5160 (2006-06-19 on, sha256 07d2edf38dad), UPRO 4402 (2009-06-23 on, sha256 69320580d6bb), SDS 5145 (2006-07-11 on, sha256 20a721ce71db), SH 5164 (2006-06-13 on, sha256 9605788954c0), SPXU 4402 (2009-06-23 on, sha256 1b9386275bce), QLD 5160 (2006-06-19 on, sha256 6f58ea01af9f), TQQQ 4243 (2010-02-09 on, sha256 eaea485a047f), PSQ 5160 (2006-06-19 on, sha256 5f9557a76326), QID 5145 (2006-07-11 on, sha256 596414db329f), SQQQ 4243 (2010-02-09 on, sha256 5544b6e69ca1), UWM 5011 (2007-01-23 on, sha256 9ad6df57ac77), URTY 4243 (2010-02-09 on, sha256 3fa3a08a8ba4), RWM 5011 (2007-01-23 on, sha256 66a885bcfe9c), TWM 5011 (2007-01-23 on, sha256 029d64143c63), SRTY 4243 (2010-02-09 on, sha256 34015b3ed998). Licence unstated on the issuer's site, so the bundle is local disk only (in_git=False); rebuild it from this recipe, which returns the history as served that day.",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {ticker, day (NAV date: the close of that session), name, nav, prior_nav, nav_change_pct, nav_change_usd, shares_outstanding_000, assets (USD, the file's Assets Under Management)}; key = ticker; observed_at = available_at = the fetch time (first seen). A row dated D is struck at the close of D and published after it (NAV change on D against the index fund's return on D: correlation 0.997 to 0.999 on five funds, about -0.1 against D-1 and D+1), so a decision on D reads D-1. NAV and shares are split-adjusted by the issuer and can disagree with assets in a fund's first years; assets is the continuous series. History as served on the fetch day, possibly restated"
+  },
+  "coinbase-boundary-minutes-2023-2026": {
+   "name": "coinbase-boundary-minutes-2023-2026",
+   "kind": "data",
+   "path": "mandel/archive/data/coinbase-boundary-minutes-2023-2026.jsonl.gz",
+   "created_at": "2026-12-22T08:51:00.038613+00:00",
+   "rows": 308705,
+   "bytes": 9480987,
+   "sha256": "5065ea4e4246a42ad493a90187586e5472bfe52b381df4fa3e016123537c9375",
+   "tags": [
+    "1m",
+    "boundary",
+    "coinbase",
+    "crypto",
+    "has:BTC-USD-2025",
+    "has:BTC-USD-2026",
+    "has:DOGE-USD-2026",
+    "has:ETH-USD-2025",
+    "has:ETH-USD-2026",
+    "has:SOL-USD-2025",
+    "has:SOL-USD-2026",
+    "has:XRP-USD-2025",
+    "has:XRP-USD-2026",
+    "history",
+    "partial",
+    "prices",
+    "span:2023-01-01..2026-12-21"
+   ],
+   "recipe": "GET https://api.exchange.coinbase.com/products/<PID>/candles?granularity=60&start=<ISO>&end=<ISO> in windows of 300 minutes for BTC-USD, ETH-USD, SOL-USD, XRP-USD, DOGE-USD over 2023-01-01 .. 2026-12-22 (exclusive, UTC), keeping only the candle stamped 60 s before each quarter-hour boundary; months whose whole coinbase-1m-<PID>-<YYYY-MM> bundle was on disk were cut from it. Via mandel.data.coinbase_boundary_minutes (--out <download dir> --store). Licence: Coinbase Exchange public market data, no redistribution right; the repo is public, so the bundle is local disk only (in_git=False); rebuild it from this recipe.",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind bar1m: value = {symbol, t (bar START, unix s; the minute ENDS at t + 60, a quarter-hour boundary), open, high, low, close, volume (base currency)}; only minutes 14, 29, 44 and 59 of each hour; a minute with no trade is absent; observed_at = bar start; available_at = bar start + 60 s. kind coverage: one a coin-month, value = {symbol, month, first_s, end_s (exclusive), requests, minutes_returned, boundary_expected, boundary_kept, from}"
+  },
+  "daily-history-EXV3.DE": {
+   "name": "daily-history-EXV3.DE",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-EXV3.DE.jsonl.gz",
+   "created_at": "2026-12-22T08:24:33.950124+00:00",
+   "rows": 4815,
+   "bytes": 184900,
+   "sha256": "16ade3e2f3e7d7deffc4cfcd2559c3381bbf55f55fb19792449f079efbcc0d16",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/EXV3.DE?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-EXV3.DE; meta {\"currency\": \"EUR\", \"exchangeName\": \"GER\", \"exchangeTimezoneName\": \"Europe/Berlin\", \"firstTradeDate\": 1199260800, \"instrumentType\": \"ETF\", \"longName\": \"iShares STOXX Europe 600 Technology UCITS ETF (DE) EUR dis\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-EXV3.DE": {
+   "name": "daily-events-EXV3.DE",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-EXV3.DE.jsonl.gz",
+   "created_at": "2026-12-22T08:24:34.114239+00:00",
+   "rows": 53,
+   "bytes": 1276,
+   "sha256": "bb9e837d4085d0270e67f9061d39039f96654fb25fbc9f62aa5da2bb4271cfd5",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/EXV3.DE?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-EXV3.DE); available_at = the ex-date bar time; meta {\"currency\": \"EUR\", \"exchangeName\": \"GER\", \"exchangeTimezoneName\": \"Europe/Berlin\", \"firstTradeDate\": 1199260800, \"instrumentType\": \"ETF\", \"longName\": \"iShares STOXX Europe 600 Technology UCITS ETF (DE) EUR dis\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-EXH9.DE": {
+   "name": "daily-history-EXH9.DE",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-EXH9.DE.jsonl.gz",
+   "created_at": "2026-12-22T08:24:34.313880+00:00",
+   "rows": 4816,
+   "bytes": 186758,
+   "sha256": "5b44e9c12396089e30d784f407fa9b0477fe129cf5093da389068f0153f8478b",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/EXH9.DE?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-EXH9.DE; meta {\"currency\": \"EUR\", \"exchangeName\": \"GER\", \"exchangeTimezoneName\": \"Europe/Berlin\", \"firstTradeDate\": 1199260800, \"instrumentType\": \"ETF\", \"longName\": \"iShares STOXX Europe 600 Utilities UCITS ETF (DE)\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-EXH9.DE": {
+   "name": "daily-events-EXH9.DE",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-EXH9.DE.jsonl.gz",
+   "created_at": "2026-12-22T08:24:34.393903+00:00",
+   "rows": 57,
+   "bytes": 1373,
+   "sha256": "ff027804bf675a8980edf62474723238126f45a251c556f064308790ffc6314d",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/EXH9.DE?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-EXH9.DE); available_at = the ex-date bar time; meta {\"currency\": \"EUR\", \"exchangeName\": \"GER\", \"exchangeTimezoneName\": \"Europe/Berlin\", \"firstTradeDate\": 1199260800, \"instrumentType\": \"ETF\", \"longName\": \"iShares STOXX Europe 600 Utilities UCITS ETF (DE)\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "ecb-decision-days": {
+   "name": "ecb-decision-days",
+   "kind": "data",
+   "path": "mandel/archive/data/ecb-decision-days.jsonl.gz",
+   "created_at": "2026-12-22T08:24:34.477676+00:00",
+   "rows": 182,
+   "bytes": 5066,
+   "sha256": "dc205f8fafcafa28705f4f0154f9131c25a5709bc7e9e4b02d78cb948d5c3dc0",
+   "tags": [
+    "calendar",
+    "ecb",
+    "macro"
+   ],
+   "recipe": "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html lists the ECB's monetary policy decisions; it loads one file a year, https://www.ecb.europa.eu/press/govcdec/mopo/<year>/html/index_include.en.html. Fetched for 2008..2026 on 2026-12-22 (19 requests, 1.2 s apart). Each <dt isoDate=...> item whose link is under /press/pr/ is a decision press release and gives its date; the same lists also carry the meeting accounts (/press/accounts/, published four weeks later) and the press conference statement and Q&A of the decision day (/press/press_conference/, /press/pressconf/), which are left out. 190 press releases on 182 dates: every regular Governing Council monetary policy meeting, the 2008-10-08 coordinated rate cut and the 2020-03-18 PEPP announcement (the one date with no release titled 'Monetary policy decisions'). Source: European Central Bank, ecb.europa.eu (free use with the ECB cited as the source, per its disclaimer and copyright page)",
+   "parked_reason": "",
+   "in_git": true,
+   "schema": "value = {decision_day, label (title of the day's main decision press release), regular (a release titled 'Monetary policy decisions' that day), releases [{title, url}], future}; one row per date; observed_at = available_at = the end of that UTC day (the list gives dates, not times; the page says decisions are published at 14:15 CET on the meeting day)"
+  },
+  "pmus-book-age-polls": {
+   "name": "pmus-book-age-polls",
+   "kind": "data",
+   "path": "mandel/archive/data/pmus-book-age-polls.jsonl.gz",
+   "created_at": "2026-12-22T08:30:22.633448+00:00",
+   "rows": 1800,
+   "bytes": 23385,
+   "sha256": "92235d72806b3e0146260347a78c7d1bbd723934d3b52dd31405c4f72249f6a1",
+   "tags": [
+    "T-980",
+    "cache-age",
+    "pmus",
+    "timing"
+   ],
+   "recipe": "python3 -m mandel.data.pmus_book_age --block <label>: GET gateway.polymarket.us /v1/markets/{slug}/book for the current 15-minute up/down window of BTC, ETH, SOL and XRP, keyless, one request per coin every 2 seconds from the window's open to its close; response headers and transactTime only",
+   "parked_reason": "",
+   "in_git": true,
+   "schema": "block, coin, slug, open (window open, epoch s), sent and recv (local clock, epoch s, before the request and after the whole body), status (HTTP, null on a transport error), date, age, cf_cache_status, last_modified (response headers as sent), colo (edge code from CF-RAY), transact_time (marketData.transactTime as sent), err"
+  },
+  "comex-gold-contracts-daily": {
+   "name": "comex-gold-contracts-daily",
+   "kind": "data",
+   "path": "mandel/archive/data/comex-gold-contracts-daily.jsonl.gz",
+   "created_at": "2026-12-22T08:48:20.943996+00:00",
+   "rows": 1100,
+   "bytes": 35691,
+   "sha256": "a54346221592b3def229efb8e4350ad66b3e0409885e9408b93629d2e9c55db2",
+   "tags": [
+    "daily",
+    "futures",
+    "prices",
+    "roll-evidence"
+   ],
+   "recipe": "yahoo /v8/finance/chart/<SYM>?period1=1717200000 (2024-06-01)&period2=now&interval=1d for SYM = GCZ26.CMX (Gold Dec 26, fetched 2026-12-22T08:18Z) and GCG27.CMX (Gold Feb 27, fetched 2026-12-22T08:05Z), one bundle, key = contract symbol; rows as mandel.data.market_history.history_rows (available_at = bar time + 24h; null bars and bars not yet available at the fetch are left out; NYSE half days are stamped 09:30 New York time by Yahoo, other days at New York midnight). Purpose: dating the contract changes of Yahoo's continuous GC=F (the close of daily-history-GC-F against these two) for mandel.experiments.batch20_gold_hours, which reads none of it. Not rebuildable after expiry: Yahoo answers 404 for expired contracts (GCQ24.CMX on 2026-12-22) and GCZ26.CMX stops trading on 2026-12-29. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol (contract), t (bar time, unix), open, high, low, close, volume, adjclose (equal to close)}"
   }
  }
 }

@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `1369a15c76005644`). 923 theories. supported 71, not_supported 357, inconclusive 60, untested 110, blocked 300, parked 25.
+Rendered from `registry.json` (hash `26c7e393de3f2c00`). 923 theories. supported 71, not_supported 357, inconclusive 60, untested 109, blocked 301, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7618,7 +7618,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-9bfeef7c: inconclusive — 92 settled windows, fills capped at 10% of each window's volume, marked six minutes on: gold needs 4.8% of its pool (95% 1.9 to 6.4), 2863 contracts filled a window, loss 1.69c a filled contract; silver needs 2.1% of its pool (95% 1.2 to 2.9), 1492 contracts filled a window, loss 1.34c a filled contract; wti needs 3.4% of its pool (95% 0.6 to 4.7), 956 contracts filled a window, loss 1.48c a filled contract; natgas needs 0.8% of its pool (95% 0.4 to 1.4), 365 contracts filled a window, loss 0.88c a filled contract. Neither bar is met. An estimate from minute points, not a bound
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (110)
+## Untested (109)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8164,19 +8164,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: deribit-option-trades-near-BTC-YYYY-MM, coinbase-hourly-BTC-USD, dolt-chain-SPY, daily-history--GSPC, daily-history-SPY. · min n: 300
 - pass: Mixture minus best component > 0 with DM p < 0.05 in the BTC 1-day and BTC 5-day cells and in the S&P 5-day cell (Holm over the three).
 - controls: The same variance floor and tail treatment in every model. Weights come from past scores only. Option snapshots are timestamped before the forecast origin. Raw risk-neutral density is reported as a fourth model. Results are given by half-sample.
-- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-836 · tlt-two-sided-vrp-call-spread
-
-**Claim.** Over 2004-2026, a model-priced 1-month TLT bear call credit spread (short strike at spot x (1 + 0.75 x sigma x sqrt(21/252)), long strike 5% of spot higher, both legs priced Black-Scholes at sigma = k x VXTLT/100 where k is the ATM-IV/VXTLT ratio measured once on the archived TLT chain captures and then held fixed) has a positive mean P&L per unit of max loss, and its mean is at least half the mirror-image put spread's.
-
-- kind: options-strategy · origin: web sweep 2026-12-15 (vrpext): Treasury VRP on both tails: TLT call-side credit spread, https://wrap.warwick.ac.uk/id/eprint/94008/1/WRAP-bond-variance-risk-premiums-Mueller-2017.pdf, https://afajof.org/management/viewp.php?n=41580, https://www.fmg.ac.uk/sites/default/files/publications/DP699.pdf
-- statistic: Mean P&L per unit max loss of the call spread and of the mirrored put spread, monthly non-overlapping cycles; ratio call-mean / put-mean
-- null: Call-side mean <= 0, or call-side mean < 0.5 x put-side mean
-- procedure: Entry at the close of the first session after each month's third Friday; strikes from the raw TLT close; sigma = k x VXTLT close that day; expiry value from the raw TLT close 21 sessions later; charge 0.03 per leg per share. Same rules for the put spread. Report a flat-VXTLT (k = 1) run as a sensitivity only, the PTLT index's return over the same months as a quoted-price check on the put side, and 2022 as its own year.
-- data: cboe-VXTLT-history, daily-history-TLT, options-chain-TLT-2026-10-14/15 (for k), cboe-PTLT-history (archive, keyless) · min n: 240
-- pass: Call-side mean > 0 with 6-month block-bootstrap one-sided p < 0.05 AND call mean >= 0.5 x put mean, on 2004-2026 and on 2015-2026 separately, at the fixed k (the k = 1 run cannot pass on its own)
-- controls: Label MODEL-PRICED proxy; k fixed before any P&L is computed; one trial added to the VRP family DSR count with T-48..T-67, T-244, T-512; 2022 reported separately
 - note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-846 · fed-rule-exit-before-decision
@@ -9050,7 +9037,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: registered 2026-12-22 after one probe call that returned only nicknames, ranks and values, and before any account history was read; a top-50 list is a survivor sample, so every descriptive table is reported beside the profit concentration of the same accounts and nothing descriptive is called an edge; an account whose three best trades carry over half its profit is labelled draw-like; counting an unseen account as not positive biases against the claim; if the endpoint serves no per-account history the descriptive part is reported as not possible rather than inferred
 - note: pre-registered 2026-12-22: the user asked on 2026-12-22 to study Kalshi's 30-day leaderboards for crypto, commodities, finance and sports, to learn how winning accounts trade and build the desk's own strategies from it, not to copy them
 
-## Blocked (300)
+## Blocked (301)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -12573,6 +12560,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Log score difference > 0 with event-clustered one-sided p < 0.05 over >= 60 settled weekly events, positive in both halves, under both bid-CDF and ask-CDF.
 - controls: Placebo reference: a normal centred on the 14:30 live yield with trailing 20-day realised yield vol (the reference must beat this as well). FOMC, CPI and NFP weeks reported apart. Basis frozen before each event.
 - blocked on: Active Kalshi 10Y weekly ladder; forward CME weekly ZN option settlements; confirmation that capture is within CME's terms.
+- note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-836 · tlt-two-sided-vrp-call-spread
+
+**Claim.** Over 2004-2026, a model-priced 1-month TLT bear call credit spread (short strike at spot x (1 + 0.75 x sigma x sqrt(21/252)), long strike 5% of spot higher, both legs priced Black-Scholes at sigma = k x VXTLT/100 where k is the ATM-IV/VXTLT ratio measured once on the archived TLT chain captures and then held fixed) has a positive mean P&L per unit of max loss, and its mean is at least half the mirror-image put spread's.
+
+- kind: options-strategy · origin: web sweep 2026-12-15 (vrpext): Treasury VRP on both tails: TLT call-side credit spread, https://wrap.warwick.ac.uk/id/eprint/94008/1/WRAP-bond-variance-risk-premiums-Mueller-2017.pdf, https://afajof.org/management/viewp.php?n=41580, https://www.fmg.ac.uk/sites/default/files/publications/DP699.pdf
+- statistic: Mean P&L per unit max loss of the call spread and of the mirrored put spread, monthly non-overlapping cycles; ratio call-mean / put-mean
+- null: Call-side mean <= 0, or call-side mean < 0.5 x put-side mean
+- procedure: Entry at the close of the first session after each month's third Friday; strikes from the raw TLT close; sigma = k x VXTLT close that day; expiry value from the raw TLT close 21 sessions later; charge 0.03 per leg per share. Same rules for the put spread. Report a flat-VXTLT (k = 1) run as a sensitivity only, the PTLT index's return over the same months as a quoted-price check on the put side, and 2022 as its own year.
+- data: cboe-VXTLT-history, daily-history-TLT, options-chain-TLT-2026-10-14/15 (for k), cboe-PTLT-history (archive, keyless) · min n: 240
+- pass: Call-side mean > 0 with 6-month block-bootstrap one-sided p < 0.05 AND call mean >= 0.5 x put mean, on 2004-2026 and on 2015-2026 separately, at the fixed k (the k = 1 run cannot pass on its own)
+- controls: Label MODEL-PRICED proxy; k fixed before any P&L is computed; one trial added to the VRP family DSR count with T-48..T-67, T-244, T-512; 2022 reported separately
+- blocked on: a permitted source of TLT at-the-money implied volatility (the Cboe delayed chain is closed, ledger seq 6994); 168 non-overlapping cycles against min_n 240
 - note: pre-registered from the 2026-12-15 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-838 · zn-futures-option-short-variance-forward
