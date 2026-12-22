@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `13305fb4bf69fec4`). 923 theories. supported 71, not_supported 357, inconclusive 60, untested 111, blocked 301, parked 23.
+Rendered from `registry.json` (hash `1369a15c76005644`). 923 theories. supported 71, not_supported 357, inconclusive 60, untested 110, blocked 300, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7618,7 +7618,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-9bfeef7c: inconclusive — 92 settled windows, fills capped at 10% of each window's volume, marked six minutes on: gold needs 4.8% of its pool (95% 1.9 to 6.4), 2863 contracts filled a window, loss 1.69c a filled contract; silver needs 2.1% of its pool (95% 1.2 to 2.9), 1492 contracts filled a window, loss 1.34c a filled contract; wti needs 3.4% of its pool (95% 0.6 to 4.7), 956 contracts filled a window, loss 1.48c a filled contract; natgas needs 0.8% of its pool (95% 0.4 to 1.4), 365 contracts filled a window, loss 0.88c a filled contract. Neither bar is met. An estimate from minute points, not a bound
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (111)
+## Untested (110)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8647,19 +8647,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Availability buffer fixed; local standard time; disagreements counted as losses; prints only.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-937 · asx-gold-session-miners-night-residual
-
-**Claim.** Conditional on miners-night-gold-silver-attribution-oos-beta finding a positive miners residual (outcome b), from 2018-01 to 2026-12 the open-to-close return of an equal-weight NST.AX+EVN.AX basket on the Sydney session inside each US night explains at least half of the mean GDX+GDXJ overnight residual.
-
-- kind: flow · origin: web sweep 2026-12-21 (goldsession): The ASX gold session inside the miners' night, https://www.marketindex.com.au/asx/xgd, https://ideas.repec.org/a/eee/jbfina/v37y2013i5p1412-1421.html
-- statistic: Regress e_t (the GDX+GDXJ residual after same-night GLD, SLV and SPY with frozen betas) on r_ASX,t = ln(close/open) of the ASX basket on the Sydney date equal to the US open date t. Share = b x mean(r_ASX) / mean(e). NW t on b; bootstrap CI on the share.
-- null: b <= 0, or share < 0.5.
-- procedure: Map Sydney date d to the US night ending at the US open on date d. Check the mapping on the US and Sydney DST switch weeks. Use constituent opens, never ^AXGD's open (stale) or a Sydney close-to-close return (it includes the prior US session). Report GDXJ alone, and SIL as a near-placebo. If the attribution row does not record outcome (b), record this test as moot.
-- data: Yahoo daily NST.AX, EVN.AX (keyless); Mandel bundles for GDX, GDXJ, SIL, GLD, SLV, SPY. · min n: 1800
-- pass: Gate (outcome b) met; b > 0 with NW t >= 2.0 and the share's 90% lower bound >= 0.5.
-- controls: Open-to-close only; DST-week mapping check; SIL near-placebo; Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
-- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-938 · lbma-am-auction-hour-dip-dst-shift
 
 **Claim.** On Yahoo 60m GC=F from 2024-07 and forward, the hourly bar containing the 10:30 London auction (the 05:00 ET bar, or the 06:00 ET bar in US-UK DST mismatch weeks) has a negative mean open-to-next-open log return, below the mean of the two neighbouring bars.
@@ -9063,7 +9050,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: registered 2026-12-22 after one probe call that returned only nicknames, ranks and values, and before any account history was read; a top-50 list is a survivor sample, so every descriptive table is reported beside the profit concentration of the same accounts and nothing descriptive is called an edge; an account whose three best trades carry over half its profit is labelled draw-like; counting an unseen account as not positive biases against the claim; if the endpoint serves no per-account history the descriptive part is reported as not possible rather than inferred
 - note: pre-registered 2026-12-22: the user asked on 2026-12-22 to study Kalshi's 30-day leaderboards for crypto, commodities, finance and sports, to learn how winning accounts trade and build the desk's own strategies from it, not to copy them
 
-## Blocked (301)
+## Blocked (300)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -11902,20 +11889,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: The December 2026 preliminary list (2026-11-13) and forward daily prices through about 2027-01-15.
 - note: pre-registered from the 2026-10-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-742 · cb-decision-bucket-reference-price-forward
-
-**Claim.** From 2026-10-13 onward, a central-bank decision bucket on Polymarket or Kalshi priced >= 0.90 within 7 days of the decision, when the other venue agrees (two_venue fires of the children's recorder: Fed and the G10 banks ECB, BoE, BoJ, BoC, RBA, RBNZ), settles YES often enough that buying at the first price seen nets a positive mean return per $1 after a 1-cent spread: the reference-price class's one member (OIS / fed-funds futures lead the book) holds out of sample.
-
-- kind: market-structure · origin: weighting review 2026-10-29: the reference-price class's only confirmed member had no Mandel theory (the map showed the class as 12 failures and 5 child FAILs); it lived in CLAUDE.md and the children's recorders, docs/EDGE_VERDICT Result 20; arb-scanner fed_watch / cb_watch
-- statistic: mean net return per $1 over settled two_venue fires (entry = first price the recorder saw, exit = settlement, minus 0.01), and the count of losses
-- null: mean net return <= 0, or more than 1 loss in the first 60 settled two_venue fires (a loss costs ~90% of the stake; 2.4% is breakeven)
-- procedure: read the children's recorder files (pointless-repo arb-scanner docs/fed_signals.csv and docs/cb_signals.csv) at the read date; two_venue rows only; single_venue rows reported apart; per-fire net = (1 - entry - 0.01) if YES else (-entry - 0.01); one-sided 95% percentile bootstrap of the mean clustered by meeting; loss count; G10 and non-G10 reported apart but the claim is G10 + Fed
-- data: pointless-repo arb-scanner docs/fed_signals.csv, docs/cb_signals.csv (Shannon's forward record, settled from Kalshi) · min n: 60
-- pass: at >= 60 settled two_venue fires: one-sided 95% bootstrap lower bound of the mean net return > 0 AND at most 1 loss; decided once, at the first read with n >= 60
-- controls: the 2024-2026 retrospective (18 FOMC meetings 0 losses; 87 fires across 15 banks, 3 losses outside the G10; 57 G10 fires 0 losses) is the prior and was seen before this registration; the G10 split was drawn after those losses, so only this forward record can confirm it. Mandel never trades it: recorder only (children's rule).
-- blocked on: the forward record: 2 settled two_venue fires as of 2026-10-29 (ECB Oct 29 hold, RBNZ Oct 27 hike), ~30 a year expected -> read about 2028-H2
-- note: registered so the map's reference-price node carries the member, not only the eight non-members; the read is of the children's record (forward_tests.json S-fed-g10) | 2026-11-02 tally: 4 two_venue fires (Fed Oct hold, ECB Oct 29 hold, BoJ hold, RBNZ Oct 27 hike-25), 0 settled in the recorder files yet | 2026-11-09 tally (children's recorders, two_venue): 6 meetings settled, 12 rows, 10 paid, 2 lost; Fed Oct hold paid (+9.0%/row), ECB and BoJ Oct holds paid, RBA Nov hike-25 paid, BoE Nov hike-25 paid, RBNZ Oct hike-25 LOST at 0.92/0.94 (the bank held); pooled mean -12.5%/row, so the record is net negative: two whole stakes lost against ten wins averaging +5.0%. The first loss came on a move, not a hold. Forward only; the registered read needs ~130 fires | 2026-12-10 tally: settled record unchanged (6 meetings, 12 rows, 10 paid, 2 lost, -12.47% a row). The children's recorder did not run 2026-11-14..12-09 and missed four meetings entirely (RBA 12-08 hold; RBNZ, BoC and the Fed 12-09, all hike 25); a labelled reconstruction from public history says the Kalshi side would probably have fired and paid on all four, which is a backtest and never part of this forward read. BoE and ECB 12-17 and BoJ 12-18 are ahead. A bar registered on Shannon's branch reads at 60 settled meetings or 2027-12-31 | 2026-12-14 tally: settled record unchanged (6 meetings, 12 two_venue rows, 10 paid, 2 lost, -12.5% a row). Open on Shannon's branch only: 5 two_venue rows for 3 December meetings (ECB 12-17 both venues; BoE 12-17 Polymarket only at 0.90; BoJ both venues, first seen a day late on 12-12). Nothing backfilled; the four meetings of 12-08 and 12-09 stay missed. Shannon's registered sample starts 2026-12-10: 0 settled meetings of 60, 3 fired | 2026-12-21 tally: December meetings settled. BoE 12-17 Polymarket row at 0.90 LOST; ECB 12-17 and BoJ 12-18 paid on both venues. Running forward record: 9 meetings, 17 two_venue rows, 14 paid, 3 lost (RBNZ October both venues, BoE December). Shannon's registered sample from 2026-12-10: 3 settled meetings of 60, 1 with a loss. Both losing meetings entered at 0.90-0.94; tracking only, never a verdict
-
 ### T-744 · calendar-sleeve-live-execution-minimum-size
 
 **Claim.** On a live Alpaca account from the day the user arms the switch, the calendar sleeve's rules (overnight QQQM close-to-open every session; SPYM close-to-close after IBS < 0.2 read at 15:40 ET; SPYM over turn-of-month return days -4..+3 with T-345's month-end skip) placed as market-on-close and market-on-open orders for MANDEL_LIVE_SHARES (= 1) whole share per symbol fill at the official auction prints: over the first 60 sessions with a fill, mean |fill - official print| <= 1.5 bp per side with the 95% upper bound <= 2.5 bp, and at least 95% of auction orders fill.
@@ -13260,7 +13233,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: the forward paired record
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Parked (23)
+## Parked (25)
 
 ### T-03 · edge-sign-consistent-across-scales
 
@@ -13599,6 +13572,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - parked (was blocked): Parked 2026-12-15. Frozen at its Cboe capture days through 2026-11-16 (ledger seq 6994): the registered count over the first 20 capture days cannot be completed on that source and is not completed on another. No verdict. A reading on another chain source would be a new registration.
 - note: pre-registered restatement of T-505 without its day-one gate, which let one noisy day decide the claim
 
+### T-742 · cb-decision-bucket-reference-price-forward
+
+**Claim.** From 2026-10-13 onward, a central-bank decision bucket on Polymarket or Kalshi priced >= 0.90 within 7 days of the decision, when the other venue agrees (two_venue fires of the children's recorder: Fed and the G10 banks ECB, BoE, BoJ, BoC, RBA, RBNZ), settles YES often enough that buying at the first price seen nets a positive mean return per $1 after a 1-cent spread: the reference-price class's one member (OIS / fed-funds futures lead the book) holds out of sample.
+
+- kind: market-structure · origin: weighting review 2026-10-29: the reference-price class's only confirmed member had no Mandel theory (the map showed the class as 12 failures and 5 child FAILs); it lived in CLAUDE.md and the children's recorders, docs/EDGE_VERDICT Result 20; arb-scanner fed_watch / cb_watch
+- statistic: mean net return per $1 over settled two_venue fires (entry = first price the recorder saw, exit = settlement, minus 0.01), and the count of losses
+- null: mean net return <= 0, or more than 1 loss in the first 60 settled two_venue fires (a loss costs ~90% of the stake; 2.4% is breakeven)
+- procedure: read the children's recorder files (pointless-repo arb-scanner docs/fed_signals.csv and docs/cb_signals.csv) at the read date; two_venue rows only; single_venue rows reported apart; per-fire net = (1 - entry - 0.01) if YES else (-entry - 0.01); one-sided 95% percentile bootstrap of the mean clustered by meeting; loss count; G10 and non-G10 reported apart but the claim is G10 + Fed
+- data: pointless-repo arb-scanner docs/fed_signals.csv, docs/cb_signals.csv (Shannon's forward record, settled from Kalshi) · min n: 60
+- pass: at >= 60 settled two_venue fires: one-sided 95% bootstrap lower bound of the mean net return > 0 AND at most 1 loss; decided once, at the first read with n >= 60
+- controls: the 2024-2026 retrospective (18 FOMC meetings 0 losses; 87 fires across 15 banks, 3 losses outside the G10; 57 G10 fires 0 losses) is the prior and was seen before this registration; the G10 split was drawn after those losses, so only this forward record can confirm it. Mandel never trades it: recorder only (children's rule).
+- parked (was blocked): 2026-12-22: the registered pass cannot be reached. It allows at most 1 loss at n >= 60 two_venue fires and the forward record already holds 3 losing rows in 17 (2 meetings of 9: RBNZ October on both venues, BoE 2026-12-17). No harness was run, so this is a park with the reason stated, not a verdict row; the recorders keep running and the record continues as description.
+- note: registered so the map's reference-price node carries the member, not only the eight non-members; the read is of the children's record (forward_tests.json S-fed-g10) | 2026-11-02 tally: 4 two_venue fires (Fed Oct hold, ECB Oct 29 hold, BoJ hold, RBNZ Oct 27 hike-25), 0 settled in the recorder files yet | 2026-11-09 tally (children's recorders, two_venue): 6 meetings settled, 12 rows, 10 paid, 2 lost; Fed Oct hold paid (+9.0%/row), ECB and BoJ Oct holds paid, RBA Nov hike-25 paid, BoE Nov hike-25 paid, RBNZ Oct hike-25 LOST at 0.92/0.94 (the bank held); pooled mean -12.5%/row, so the record is net negative: two whole stakes lost against ten wins averaging +5.0%. The first loss came on a move, not a hold. Forward only; the registered read needs ~130 fires | 2026-12-10 tally: settled record unchanged (6 meetings, 12 rows, 10 paid, 2 lost, -12.47% a row). The children's recorder did not run 2026-11-14..12-09 and missed four meetings entirely (RBA 12-08 hold; RBNZ, BoC and the Fed 12-09, all hike 25); a labelled reconstruction from public history says the Kalshi side would probably have fired and paid on all four, which is a backtest and never part of this forward read. BoE and ECB 12-17 and BoJ 12-18 are ahead. A bar registered on Shannon's branch reads at 60 settled meetings or 2027-12-31 | 2026-12-14 tally: settled record unchanged (6 meetings, 12 two_venue rows, 10 paid, 2 lost, -12.5% a row). Open on Shannon's branch only: 5 two_venue rows for 3 December meetings (ECB 12-17 both venues; BoE 12-17 Polymarket only at 0.90; BoJ both venues, first seen a day late on 12-12). Nothing backfilled; the four meetings of 12-08 and 12-09 stay missed. Shannon's registered sample starts 2026-12-10: 0 settled meetings of 60, 3 fired | 2026-12-21 tally: December meetings settled. BoE 12-17 Polymarket row at 0.90 LOST; ECB 12-17 and BoJ 12-18 paid on both venues. Running forward record: 9 meetings, 17 two_venue rows, 14 paid, 3 lost (RBNZ October both venues, BoE December). Shannon's registered sample from 2026-12-10: 3 settled meetings of 60, 1 with a loss. Both losing meetings entered at 0.90-0.94; tracking only, never a verdict | 2026-12-22: not supported, settled early: 3 losing two_venue rows in 17 (2 meetings of 9) and the registered pass allows at most 1 loss at n >= 60; the record continues as description
+
 ### T-921 · letf-open-nav-residual-tqqq-sqqq
 
 **Claim.** On TQQQ and SQQQ from 2010-02 to 2026-12, the pooled mean overnight NAV residual (r_LETF_night - L x r_QQQ_night + expense and financing accrual, L = +3 / -3, simple returns) is positive, so both the bull and the bear fund gain against their exposure from close to open.
@@ -13612,3 +13599,17 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Split and distribution nights removed; accrual formula fixed before running. Overnight family = T-348, T-549, T-761, T-860, T-890..T-895, T-333, T-562, T-563, T-566, T-573, T-660, T-661, T-663, T-664, T-671, T-866 (21) + this lane's 6 kept = 27; BH q 0.10 over 27 for funding, Holm over this lane's 6.
 - parked (was untested): Trial underspecified: the overnight accrual names 'an estimated swap spread over DTB3' but fixes no number, and its |L-1| multiplier gives the bear fund a financing cost where it earns interest. At 2023-2026 rates the accrual is about 3 bp a night, the size of the effect tested, so the verdict would be set by the choice of spread. Re-register with the spread and the sign per fund fixed (e.g. from the sponsor's swap disclosures) before running.
 - note: pre-registered from the 2026-12-20 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-937 · asx-gold-session-miners-night-residual
+
+**Claim.** Conditional on miners-night-gold-silver-attribution-oos-beta finding a positive miners residual (outcome b), from 2018-01 to 2026-12 the open-to-close return of an equal-weight NST.AX+EVN.AX basket on the Sydney session inside each US night explains at least half of the mean GDX+GDXJ overnight residual.
+
+- kind: flow · origin: web sweep 2026-12-21 (goldsession): The ASX gold session inside the miners' night, https://www.marketindex.com.au/asx/xgd, https://ideas.repec.org/a/eee/jbfina/v37y2013i5p1412-1421.html
+- statistic: Regress e_t (the GDX+GDXJ residual after same-night GLD, SLV and SPY with frozen betas) on r_ASX,t = ln(close/open) of the ASX basket on the Sydney date equal to the US open date t. Share = b x mean(r_ASX) / mean(e). NW t on b; bootstrap CI on the share.
+- null: b <= 0, or share < 0.5.
+- procedure: Map Sydney date d to the US night ending at the US open on date d. Check the mapping on the US and Sydney DST switch weeks. Use constituent opens, never ^AXGD's open (stale) or a Sydney close-to-close return (it includes the prior US session). Report GDXJ alone, and SIL as a near-placebo. If the attribution row does not record outcome (b), record this test as moot.
+- data: Yahoo daily NST.AX, EVN.AX (keyless); Mandel bundles for GDX, GDXJ, SIL, GLD, SLV, SPY. · min n: 1800
+- pass: Gate (outcome b) met; b > 0 with NW t >= 2.0 and the share's 90% lower bound >= 0.5.
+- controls: Open-to-close only; DST-week mapping check; SIL near-placebo; Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
+- parked (was untested): 2026-12-22: moot by its own text. It is conditional on T-934 giving outcome (b); T-934 (X-12b41e8f) gave outcome (a). Returns only if a later read of T-934's question comes out (b).
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep. | 2026-12-22: parked as moot, T-934 gave outcome (a)
