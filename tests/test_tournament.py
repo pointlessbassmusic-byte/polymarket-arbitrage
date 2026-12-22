@@ -78,7 +78,7 @@ def test_review_cuts_replaces_and_flags(tmp_path):
 
 
 def test_amendment_rules_and_roster(tmp_path):
-    assert len(T.COINS) == 45 and T.CLASS_OF["WTI"] == "energy" and len(T.XS_GROUP) == 9
+    assert len(T.COINS) == 46 and "XOM" not in T.ORB_COINS and T.CLASS_OF["WTI"] == "energy" and len(T.XS_GROUP) == 9
     v = T.Variant("fund", 24, 72, 0.0003)
     assert v.name == "fund-24h-hold72h-k3bp"
     now = 1_800_000_000
@@ -97,12 +97,12 @@ def test_amendment_rules_and_roster(tmp_path):
     book.add_trade({"variant": T.ACTIVE[0].name, "coin": "AMD", "opened": 1, "net": -0.07, "usd": -7.0})
     book.save_positions({"AMD|x": {"side": 1}})
     r = book.roster()                                                      # a book from before the amendment picks it up once
-    assert len(r["active"]) == 23 and "xsrev-24h-hold24h" in r["active"] and "2026-12-21b" in r["amendments"]
+    assert len(r["active"]) == 24 and "xsrev-24h-hold24h" in r["active"] and "2026-12-21b" in r["amendments"]
     assert r["voided"] == 1 and book.trades() == [] and book.positions() == {} and r["started"] > 1.0   # pre-fix book set aside
     assert (tmp_path / "tournament" / "trades_void_fill1.jsonl").exists() and "set aside" in T.report(tmp_path)
     assert "orb-5m-open" in r["active"] and "pair-72h-hold24h-k2" in r["active"] and "2026-12-22c" in r["amendments"]
     book.save_roster(r)
-    assert len(book.roster()["active"]) == 23
+    assert len(book.roster()["active"]) == 24
 
 
 def test_daily_cross_section_opens_four_legs(tmp_path):
@@ -142,7 +142,9 @@ def test_pair_spread_opens_two_legs_and_closes_on_convergence(tmp_path):
     tour = T.Tournament(tmp_path, bars=feed, coins=("WTI", "BRENT"), clock=lambda: now["t"], funding=none)
     asyncio.run(tour.step())
     pos = tour.book.positions()
-    assert pos["WTI|pair-72h-hold24h-k2"]["side"] == -1 and pos["BRENT|pair-72h-hold24h-k2"]["side"] == 1
+    assert pos["WTI|pair-72h-hold24h-k2|WTI/BRENT"]["side"] == -1 and pos["BRENT|pair-72h-hold24h-k2|WTI/BRENT"]["side"] == 1
+    legacy = {k.rsplit("|", 1)[0]: q for k, q in pos.items()}              # legs booked before amendment (e) had no pair in the key
+    tour.book.save_positions(legacy)
     ts = a[-1][0] + 3600                                                   # next hour the ratio is back under its mean
     a.append([ts, b[-1][1] * 0.998, b[-1][2] * 0.998]); b.append([ts, b[-1][1], b[-1][2]])
     now["t"] = ts + 60
@@ -220,3 +222,27 @@ def test_wide_quotes_lead_and_sessions(tmp_path):
     asyncio.run(tour.step())
     p = tour.book.positions()["BTC|sess-btc-16to10et"]
     assert p["side"] == 1 and p["due"] == T.session_due(sb, fri) and "US500|sess-us500-16to09et" not in tour.book.positions()
+
+
+def test_index_leads_stocks_and_pair_only_market(tmp_path):
+    t0 = 1_800_000_000
+    idx, stock, xom = _bars(300, seed=7, tail=(0.02,), t0=t0), _bars(300, seed=8, t0=t0), _bars(300, seed=9, tail=(0.05,), t0=t0)
+    feeds = {"USTECH100": idx, "NVDA": stock, "XOM": xom, "VZ": _bars(300, seed=10, t0=t0)}
+
+    async def feed(coin):
+        return feeds[coin]
+
+    async def none(coin):
+        return []
+    tour = T.Tournament(tmp_path, bars=feed, coins=tuple(feeds), clock=lambda: idx[-1][0] + 60, funding=none)
+    asyncio.run(tour.step())
+    pos = tour.book.positions()
+    assert pos["NVDA|ndxlead-1h-hold4h-k2"]["side"] == 1                   # the index jumped, the stock had not
+    assert "VZ|ndxlead-1h-hold4h-k2" not in pos                            # not a follower
+    assert not [k for k in pos if k.startswith("XOM|")]                    # 5% jump, but XOM is for pairs only
+    gap = [r for r in stock if r[0] != stock[-2][0]]                       # the stock's previous hour is missing
+    feeds["NVDA"] = gap
+    tour2 = T.Tournament(tmp_path / "b", bars=feed, coins=tuple(feeds), clock=lambda: idx[-1][0] + 60, funding=none)
+    asyncio.run(tour2.step())
+    assert "NVDA|ndxlead-1h-hold4h-k2" not in tour2.book.positions()
+    assert ("XOM", "WTI") in T.PAIRS and len(T.PAIRS) == 10

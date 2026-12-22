@@ -56,6 +56,17 @@ AMENDMENT 2026-12-22 (d), a correction and three variants:
             next weekday; long US500 from the 16:00 bar to the 09:00 bar
             of the next weekday; no stop
 
+AMENDMENT 2026-12-22 (e), written before any trade under it:
+  pairs     four more pairs for the two pair variants: gold/platinum,
+            Micron/SanDisk, EUR-USD/AUD-USD and Exxon/WTI. Exxon (XOM)
+            joins as a market the pair rules alone trade. A market can
+            now sit in more than one pair.
+  ndxlead   the BTC-lead rule with the US Tech 100 perp as leader and 15
+            US technology stock perps as followers: a 2 sigma hour in
+            the index the stock has not followed, traded for 4 hours.
+            Both lead rules now need the leader's and the follower's
+            last two bars to be consecutive hours.
+
 Every Monday (or after 7 days) the written review runs:
     CUT        30+ closed trades with a day-clustered t of -2.0 or less,
                or 100+ trades with a mean at or below zero
@@ -100,13 +111,17 @@ ADDED = {  # amendment 2026-12-21 (b)
     "stocks": {t: f"KX{t}PERP" for t in ("INTC AVGO MU NVDA META ANT SPCX AMD TSLA SNDK TSM PLTR ORCL BKNG AMZN SKHY NFLX "
                                           "GOOGL MSFT VZ").split()},
 }
-COINS = {**CORE, **{k: v for g in ADDED.values() for k, v in g.items()}}
+PAIR_ONLY = {"XOM": "KXXOMPERP"}                       # amendment (e): traded by the pair rules only
+COINS = {**CORE, **{k: v for g in ADDED.values() for k, v in g.items()}, **PAIR_ONLY}
 CLASS_OF = {**{c: "crypto" for c in ("BTC", "ETH", "SOL", "XRP", "DOGE", "kSHIB")}, "GOLD": "metals", "US500": "index",
-            **{k: g for g, d in ADDED.items() for k in d}}
+            **{k: g for g, d in ADDED.items() for k in d}, "XOM": "stocks"}
 XS_GROUP = tuple(c for c, g in CLASS_OF.items() if g == "crypto")
 XS_LEGS = 2
-PAIRS = (("WTI", "BRENT"), ("GOLD", "SILVER"), ("PLATINUM", "PALLADIUM"), ("NVDA", "AMD"), ("US500", "USTECH100"), ("BTC", "ETH"))
-ORB_COINS = tuple(c for c, g in CLASS_OF.items() if g in ("stocks", "index"))
+PAIRS = (("WTI", "BRENT"), ("GOLD", "SILVER"), ("PLATINUM", "PALLADIUM"), ("NVDA", "AMD"), ("US500", "USTECH100"), ("BTC", "ETH"),
+         ("GOLD", "PLATINUM"), ("MU", "SNDK"), ("EURUSD", "AUDUSD"), ("XOM", "WTI"))      # the last four: amendment (e)
+ORB_COINS = tuple(c for c, g in CLASS_OF.items() if g in ("stocks", "index") and c not in PAIR_ONLY)
+LEADERS = {"btclead": ("BTC", tuple(c for c in XS_GROUP if c != "BTC")),
+           "ndxlead": ("USTECH100", tuple("INTC AVGO MU NVDA META AMD TSLA SNDK TSM PLTR ORCL AMZN NFLX GOOGL MSFT".split()))}
 ORB_STOP_ATR, ORB_TARGET_R, ORB_ATR_DAYS = 0.1, 10.0, 14
 NYSE_CLOSED = {"2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05",
                "2027-09-06", "2027-11-25", "2027-12-24"}
@@ -128,7 +143,7 @@ SESSION_COIN = {"sessbtc": "BTC", "sessus500": "US500"}
 
 @dataclass(frozen=True)
 class Variant:
-    kind: str          # brk | brkdn | fade | mom | xsmom | xsrev | fund | pair | orb | btclead | sessbtc | sessus500
+    kind: str          # brk | brkdn | fade | mom | xsmom | xsrev | fund | pair | orb | btclead | ndxlead | sessbtc | sessus500
     n: int             # lookback, bars
     hold: int          # hours
     k: float = 0.0
@@ -152,8 +167,9 @@ RESERVE = (Variant("brk", 168, 24), Variant("brkdn", 168, 24), Variant("fade", 1
 AMENDED = {"2026-12-21b": (Variant("xsmom", 24, 24), Variant("xsrev", 24, 24), Variant("xsmom", 168, 24),
                            Variant("fund", 24, 72, 0.0003), Variant("fund", 72, 72, 0.0006)),
            "2026-12-22c": (Variant("pair", 72, 24, 2.0), Variant("pair", 240, 72, 2.0), Variant("orb", 5, 6)),
-           "2026-12-22d": (Variant("btclead", 1, 4, 2.0), Variant("sessbtc", 16, 10), Variant("sessus500", 16, 9))}
-SPECIAL = ("xsmom", "xsrev", "pair", "orb", "btclead", "sessbtc", "sessus500")   # kinds with their own entry code
+           "2026-12-22d": (Variant("btclead", 1, 4, 2.0), Variant("sessbtc", 16, 10), Variant("sessus500", 16, 9)),
+           "2026-12-22e": (Variant("ndxlead", 1, 4, 2.0),)}
+SPECIAL = ("xsmom", "xsrev", "pair", "orb", "btclead", "ndxlead", "sessbtc", "sessus500")   # kinds with their own entry code
 BY_NAME = {v.name: v for v in ACTIVE + RESERVE + tuple(x for vs in AMENDED.values() for x in vs)}
 
 
@@ -521,6 +537,8 @@ class Tournament:
                 why = self._exit(p, ts, mids[-1])
                 if why:
                     closed[coin].add(p["variant"])
+                    if p.get("pair"):
+                        closed[coin].add((p["variant"], p["pair"]))
                     notes.append(await self._close(positions, key, coin, ts, bid if p["side"] > 0 else ask, why, now))
             for v in active:                                # sessions and the BTC lead: their own entry tests
                 key = f"{coin}|{v.name}"
@@ -530,12 +548,15 @@ class Tournament:
                 if SESSION_COIN.get(v.kind) == coin:
                     due = session_due(v, ts)
                     side = 1 if due else 0
-                elif v.kind == "btclead" and s is not None and coin != "BTC" and coin in XS_GROUP and ts_by.get("BTC") == ts:
-                    side, due, stop = lead_signal(v, mids_by["BTC"], mids), ts + v.hold * 3600, STOP_SIGMA * s * math.sqrt(v.hold)
+                elif v.kind in LEADERS and s is not None and coin in LEADERS[v.kind][1]:
+                    lead = LEADERS[v.kind][0]
+                    step_ok = lambda c: len(bars_by[c]) > v.n and bars_by[c][-v.n - 1][0] == ts - 3600 * v.n     # noqa: E731
+                    if ts_by.get(lead) == ts and step_ok(lead) and step_ok(coin):
+                        side, due, stop = lead_signal(v, mids_by[lead], mids), ts + v.hold * 3600, STOP_SIGMA * s * math.sqrt(v.hold)
                 if side:
                     positions[key] = {"variant": v.name, "side": side, "entry": ask if side > 0 else bid, "mid": mids[-1],
                                       "opened": ts, "due": due, "stop": stop}
-            if s is not None:
+            if s is not None and coin not in PAIR_ONLY:
                 for v in active:
                     key = f"{coin}|{v.name}"
                     if key in positions or v.name in closed[coin] or v.kind in SPECIAL:
@@ -568,23 +589,22 @@ class Tournament:
                 z = pair_z(v, bars_by[a], bars_by[b], ts)
                 if z is None:
                     continue
-                ka, kb = f"{a}|{v.name}", f"{b}|{v.name}"
-                if ka in positions or kb in positions:
-                    held = positions.get(ka) or positions.get(kb)
-                    if held["z_side"] * z <= 0:             # the ratio is back at its mean: both legs out
-                        for coin, key in ((a, ka), (b, kb)):
-                            if key in positions:
-                                side = positions[key]["side"]
-                                closed[coin].add(v.name)
-                                notes.append(await self._close(positions, key, coin, ts, fresh[coin][1] if side > 0 else fresh[coin][2], "converged", now))
+                pid = f"{a}/{b}"
+                legs = {k: q for k, q in positions.items() if q["variant"] == v.name and q.get("pair") == pid}
+                if legs:
+                    if next(iter(legs.values()))["z_side"] * z <= 0:      # the ratio is back at its mean: both legs out
+                        for key, q in legs.items():
+                            coin = key.split("|")[0]
+                            closed[coin].add((v.name, pid))
+                            notes.append(await self._close(positions, key, coin, ts, fresh[coin][1] if q["side"] > 0 else fresh[coin][2], "converged", now))
                     continue
-                if abs(z) < v.k or v.name in closed[a] or v.name in closed[b]:
+                if abs(z) < v.k or (v.name, pid) in closed[a] or (v.name, pid) in closed[b]:
                     continue
                 z_side = 1 if z > 0 else -1                 # +1: A is rich against B
                 for coin, side in ((a, -z_side), (b, z_side)):
                     _, bid, ask, mids = fresh[coin]
-                    positions[f"{coin}|{v.name}"] = {"variant": v.name, "side": side, "entry": ask if side > 0 else bid, "mid": mids[-1],
-                                                     "opened": ts, "due": ts + v.hold * 3600, "stop": 9.0, "z_side": z_side, "pair": f"{a}/{b}"}
+                    positions[f"{coin}|{v.name}|{pid}"] = {"variant": v.name, "side": side, "entry": ask if side > 0 else bid, "mid": mids[-1],
+                                                           "opened": ts, "due": ts + v.hold * 3600, "stop": 9.0, "z_side": z_side, "pair": pid}
         if any(v.kind == "orb" for v in active) or any(p.get("orb") for p in positions.values()):
             notes += await self._orb(positions, now, any(v.kind == "orb" for v in active))
         self.book.save_positions(positions)
