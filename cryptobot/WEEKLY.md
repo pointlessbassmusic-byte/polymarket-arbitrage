@@ -32,6 +32,7 @@ Forward reads due: none (next: btc-leads-us500-intraday about 2026-11-05).
 - Tournament amendment (c), 2026-12-22, before any trade under it: pair spreads on six fixed pairs (two variants) and the QQQ opening-range rule on the 23 stock and index perps (one variant; prior is a loss at Kalshi's cost). 20 active variants, 28 tries.
 - Tournament amendment (d), 2026-12-22: the first 31 paper trades (-185 bp a trade) were made on untradable quotes (bars with spreads of 1% to 100% on stock, energy and currency perps). Bars over 20 bp are now dropped; those trades and positions are set aside and scoring restarted. Added: btclead, sess-btc, sess-us500. 23 active variants, 31 tries.
 - Tournament amendment (e), 2026-12-22, before any trade under it: four more pairs (gold/platinum, MU/SNDK, EURUSD/AUDUSD, XOM/WTI; XOM is pair-only) and ndxlead (US Tech 100 leads 15 tech stocks). 24 active variants, 32 tries.
+- Operator approved a fill test (2026-12-22): cryptobot.fill_test, `./desk.sh filltest`: one real round trip of about $15 on five perps (BTC, SOL, NVDA, WTI, EURUSD), bought at the ask and sold straight back, to hold the tournament's paper fills (ask/bid and 4 bp a side) against real ones. A measurement, not a strategy; expected cost under ten cents. The desk's order path has only ever run against a fake exchange, so this is also its first real order.
 
 ## 2026-12-14 (scheduled Monday check)
 

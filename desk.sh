@@ -40,6 +40,7 @@
 #   ./desk.sh hourlyfav start|status|read|maker   the hourly BTC favourite test (kalshi-btc-hourly-favourite-oos): start the
 #                         background pull (7 to 10 hours, survives closing the terminal), check it, read the verdict; maker = the resting-order variant
 #   ./desk.sh tournament  the paper tournament's scoreboard: every rule variant's trades, profit after costs, cuts and flags
+#   ./desk.sh filltest    REAL: five ~$15 round trips on Kalshi perps to check the paper fills (shows the plan, then asks)
 #   ./desk.sh lateday     the late-day momentum backtest on SPY and QQQ (late-day-momentum-etf): pulls six years of bars, about 10 minutes
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
@@ -357,6 +358,17 @@ cmd_hourlyfav() {
   esac
 }
 
+cmd_filltest() {
+  local ans
+  dc run --rm desk python -m cryptobot.fill_test --state /data || exit 1
+  echo
+  echo "This sends REAL orders: each market above is bought and sold straight back (about \$15 a side)."
+  printf "Type REAL to continue: "
+  read -r ans
+  [ "$ans" = REAL ] || { echo "nothing sent"; exit 1; }
+  dc run --rm desk python -m cryptobot.fill_test --state /data --confirm REAL
+}
+
 cmd_strategy() {
   local name="$1" stage="$2" ans
   case "$stage" in off|paper|micro|real) ;; *) echo "usage: ./desk.sh strategy NAME off|paper|micro|real   (./desk.sh strategies lists them)"; exit 1;; esac
@@ -465,6 +477,7 @@ case "${1:-}" in
   stocks) dc run --rm desk python -m cryptobot.daytrade_stocks_study --cache /data/stocks --fetch ;;
   hourlyfav) cmd_hourlyfav "${2:-status}" ;;
   tournament) dc run --rm desk python -m cryptobot.tournament --state /data --report ;;
+  filltest) cmd_filltest ;;
   lateday) dc run --rm desk python -m cryptobot.late_day_study --cache /data/late_day --fetch ;;
   strategies) dc run --rm desk python -m cryptobot.strategy_runner --state /data --report ;;
   strategy) cmd_strategy "${2:-}" "${3:-}" ;;
@@ -487,5 +500,5 @@ case "${1:-}" in
   polyus) cmd_polyus ;;
   polyhistory) dc run --rm desk python -m cryptobot.polymarket_us_history --out /data/polymarket_us_record.json ;;
   digest) dc run --rm desk python -m cryptobot.desk --digest --state-dir /data ;;
-  *) sed -n '2,43p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,44p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

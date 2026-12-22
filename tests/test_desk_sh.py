@@ -128,3 +128,9 @@ def test_hourlyfav_usage_and_help(repo):
     r = run(repo, "hourlyfav", "bogus")
     assert r.returncode == 1 and "start|status|read|maker" in r.stdout
     assert "hourlyfav start|status|read|maker" in run(repo, "help").stdout
+
+
+def test_filltest_is_listed_and_sends_nothing_without_docker(repo):
+    assert "filltest" in run(repo, "help").stdout
+    r = run(repo, "filltest", stdin="REAL\n")
+    assert r.returncode != 0 and "REAL orders" not in r.stdout       # the plan step failed, so the prompt was never reached
