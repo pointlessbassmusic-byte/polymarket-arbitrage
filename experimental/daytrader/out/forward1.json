@@ -1,0 +1,16 @@
+{
+ "id": "FWD-1",
+ "start": 20261222,
+ "built_utc": "2026-12-22T04:21Z",
+ "summary": {
+  "net_bp_primary": {
+   "n": 0
+  },
+  "net_bp_secondary": {
+   "n": 0
+  }
+ },
+ "closed": 0,
+ "open": 0,
+ "trades": []
+}

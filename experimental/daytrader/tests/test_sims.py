@@ -129,3 +129,14 @@ def test_program14_trade():
     assert trade({"close": 10, "entry": None, "exit": None}) == "no_entry_quote"
     assert trade({"close": 10, "entry": {"bp": 9.0, "ap": 10.0}, "exit": None}) == "spread_over_3pct"
     assert trade({"close": 10, "entry": {"bp": 10.0, "ap": 10.1}, "exit": None}) == "no_exit_quote"
+
+
+def test_forward1_ledger_entry_exit_and_open():
+    from experimental.daytrader.forward1 import ledger
+    # (day, pos1530, px1530, close, ibs)
+    S = [(1, 0.9, 100, 100, 0.9), (2, 0.1, 100, 99, 0.1), (3, 0.5, 100, 100, 0.4), (4, 0.6, 101, 102, 0.8), (5, 0.2, 101, 100, 0.2)]
+    rows = ledger(S, 2)
+    assert rows[0]["entry_day"] == 2 and rows[0]["exit_day"] == 4 and rows[0]["sessions"] == 2
+    assert abs(rows[0]["net_bp_primary"] - (1e4 * __import__("math").log(102 / 100) - 2)) < 0.06
+    assert rows[1] == {"entry_day": 5, "pos_1530": 0.2, "status": "open"}
+    assert ledger(S, 6) == []
