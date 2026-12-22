@@ -112,3 +112,6 @@ What this says:
 
 Consequence: treat 6.1 as a marginal pass, not a firm one. The forward record PUTSPREAD_W is unchanged: its bar (104 settled entries, clustered t of 2 or more) does not depend on this prior.
 The options-desk also found no usable volatility-state filter (Welch t 0.2).
+
+Follow-up, same day: the options-desk reconciled the gap (its commit 0336aba). Under my rules it reproduces 6.1 exactly (401 entries, +3.74%, t 2.66 on expiry-month means).
+Its lower t came from choosing strikes before dropping invalid quotes and from keying on the snapshot date. Across reasonable rule sets the full-sample t runs from about 1.9 to 2.7. "Marginal pass" stands.
