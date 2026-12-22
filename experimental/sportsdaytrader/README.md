@@ -32,6 +32,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-021 | table-tennis contrarian: follow in-play price jumps that defy the score (user's strategy) | 0.04 | recording | `harness/tt_contrarian.py`; first look 76 matches: 1 signal; plain inverse of SDT-018 -20.4c a share (n 43), -14.4c 30 s later |
 | SDT-022 | tennis exit rules: six variants on one set of entries (user request) | 0.04 | recording | `harness/exit_rules.py`; first look: no stop helps, `reports/SDT-022_first_look.md` |
 | SDT-023 | tennis exit structures on identical single entries: out for good, switch sides, trailing, bank half (user request) | 0.04 | recording | `harness/exit_structures.py`; first look: half stop and out cuts the worst loss 31%, break-even at best; switching sides loses |
+| SDT-024 | tennis entry gap 3c, 6c, 10c, and 3c re-checked at the fill | 0.05 | recording | `harness/entry_gap.py`; first look: bigger gaps move against us (-8c at 5 min, n 7); re-checked 3c is break-even |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | recording | `harness/live_paper.py`; needs a hosted process to reach its n |
 
 ## Layout
