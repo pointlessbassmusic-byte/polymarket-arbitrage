@@ -198,6 +198,10 @@ THEORY_NEEDS: dict[str, dict] = {
     "T-467": {"hourly": CANADA + [TSX[s] for s in CANADA] + ["CAD=X"]},
     "T-474": {"daily": ["SHY", "IEI", "TLH"], "fred": ["DGS5"]},
     "T-378": {"daily": ["BOXX"]},
+    # Gold and silver futures, 60-minute bars: T-892, T-893 and T-938 read the overnight windows from them. Yahoo keeps
+    # about 730 days and the window rolls a day a day: the trials start in late July 2024 and on 2026-12-22 the feed
+    # already began at 2024-08-01, so every week without a merge loses nights that cannot be fetched again.
+    "T-893": {"hourly": ["GC=F", "SI=F"]},
 }
 
 
@@ -236,6 +240,10 @@ HOURLY_VERIFIED: dict[str, tuple[str, str, str]] = {
         ("ENB", "Enbridge Inc."), ("CNQ", "Canadian Natural Resources Limited"), ("SU", "Suncor Energy Inc."),
         ("CP", "Canadian Pacific Kansas City Limited"), ("CNI", "Canadian National Railway Company"), ("SHOP", "Shopify Inc."))},
     "CAD=X": ("USD/CAD", "CCY", "CAD"),
+    # Front-month futures, as resolved on 2026-12-22. The long name is the front CONTRACT ("Gold Feb 27") and changes at
+    # every roll, so `check` will list these two as unverified after a roll: that is the roll, not another instrument.
+    # The bars are spliced at each roll (a jump of the calendar spread): a harness reads returns inside a night only.
+    "GC=F": ("Gold Feb 27", "CMX", "USD"), "SI=F": ("Silver Mar 27", "CMX", "USD"),
 }
 HOURLY_VERIFIED.update({TSX[us]: (HOURLY_VERIFIED[us][0], "TOR", "CAD") for us in CANADA})
 
