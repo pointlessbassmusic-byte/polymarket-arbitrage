@@ -41,6 +41,21 @@ AMENDMENT 2026-12-22 (c), written before any trade under it:
             the 14-day average range away, target 10 times the stop, flat
             at 15:55; read from Kalshi's one-minute candles
 
+AMENDMENT 2026-12-22 (d), a correction and three variants:
+  quotes    a bar whose quoted spread is over 20 bp is not a price anyone
+            could trade (the stock, energy and currency perps print such
+            bars around their closes: spreads of 1% to 100% in the first
+            day's data). Such bars are dropped before signals, sigma and
+            fills. The 31 trades and the positions booked before this
+            fix are set aside in trades_void_*.jsonl and scoring starts
+            again from the fix.
+  btclead   when BTC's last hour is a 2 sigma move and another crypto
+            perp has moved less than 1 of its own sigma the same way,
+            trade that perp in BTC's direction for 4 hours
+  sess      long BTC from the 16:00 New York bar to the 10:00 bar of the
+            next weekday; long US500 from the 16:00 bar to the 09:00 bar
+            of the next weekday; no stop
+
 Every Monday (or after 7 days) the written review runs:
     CUT        30+ closed trades with a day-clustered t of -2.0 or less,
                or 100+ trades with a mean at or below zero
@@ -100,15 +115,20 @@ USD = 100.0
 SIGMA_BARS = 168
 STOP_SIGMA = 2.0
 HISTORY_DAYS = 45
+MAX_QUOTE_SPREAD = 0.0020           # amendment (d): a wider quote is not a tradable price
+FILL_MODEL = 2                      # 2 = wide-quote bars dropped (amendment d)
 MAX_BAR_AGE_S = 2 * 3600            # act only on a bar that closed within the last two hours
 CUT_N, CUT_T, CUT_N_FLAT = 30, -2.0, 100
 FLAG_N, FLAG_T = 100, 3.0
 REVIEW_EVERY_S = 7 * 86400
 
 
+SESSION_COIN = {"sessbtc": "BTC", "sessus500": "US500"}
+
+
 @dataclass(frozen=True)
 class Variant:
-    kind: str          # brk | brkdn | fade | mom | xsmom | xsrev | fund | pair | orb
+    kind: str          # brk | brkdn | fade | mom | xsmom | xsrev | fund | pair | orb | btclead | sessbtc | sessus500
     n: int             # lookback, bars
     hold: int          # hours
     k: float = 0.0
@@ -117,6 +137,8 @@ class Variant:
     def name(self) -> str:
         if self.kind == "orb":
             return "orb-5m-open"
+        if self.kind in SESSION_COIN:
+            return f"sess-{SESSION_COIN[self.kind].lower()}-{self.n}to{self.hold:02d}et"
         k = f"-k{self.k * 1e4:g}bp" if self.kind == "fund" else (f"-k{self.k:g}" if self.k else "")
         return f"{self.kind}-{self.n}h-hold{self.hold}h{k}"
 
@@ -129,8 +151,9 @@ RESERVE = (Variant("brk", 168, 24), Variant("brkdn", 168, 24), Variant("fade", 1
            Variant("fade", 72, 72, 2.0), Variant("mom", 1, 4, 2.0), Variant("mom", 24, 72, 2.0), Variant("brk", 48, 12))
 AMENDED = {"2026-12-21b": (Variant("xsmom", 24, 24), Variant("xsrev", 24, 24), Variant("xsmom", 168, 24),
                            Variant("fund", 24, 72, 0.0003), Variant("fund", 72, 72, 0.0006)),
-           "2026-12-22c": (Variant("pair", 72, 24, 2.0), Variant("pair", 240, 72, 2.0), Variant("orb", 5, 6))}
-SPECIAL = ("xsmom", "xsrev", "pair", "orb")          # kinds the per-coin bar loop does not open
+           "2026-12-22c": (Variant("pair", 72, 24, 2.0), Variant("pair", 240, 72, 2.0), Variant("orb", 5, 6)),
+           "2026-12-22d": (Variant("btclead", 1, 4, 2.0), Variant("sessbtc", 16, 10), Variant("sessus500", 16, 9))}
+SPECIAL = ("xsmom", "xsrev", "pair", "orb", "btclead", "sessbtc", "sessus500")   # kinds with their own entry code
 BY_NAME = {v.name: v for v in ACTIVE + RESERVE + tuple(x for vs in AMENDED.values() for x in vs)}
 
 
@@ -180,6 +203,34 @@ def xs_legs(v: Variant, mids_by_coin: dict[str, list], ts_by_coin: dict[str, int
     weak, strong = ranked[:XS_LEGS], ranked[-XS_LEGS:]
     sign = 1 if v.kind == "xsmom" else -1
     return {**{c: sign for c in strong}, **{c: -sign for c in weak}}
+
+
+def tradable(bid: float, ask: float) -> bool:
+    return 0 < bid <= ask and (ask - bid) / ((ask + bid) / 2) <= MAX_QUOTE_SPREAD
+
+
+def z_last(mids: list[float], n: int = 1) -> Optional[float]:
+    s = sigma(mids)
+    return math.log(mids[-1] / mids[-n - 1]) / (s * math.sqrt(n)) if s and len(mids) > n + 1 else None
+
+
+def lead_signal(v: Variant, btc_mids: list[float], coin_mids: list[float]) -> int:
+    zb, zc = z_last(btc_mids, v.n), z_last(coin_mids, v.n)
+    if zb is None or zc is None or abs(zb) < v.k:
+        return 0
+    side = 1 if zb > 0 else -1
+    return side if side * zc < 1.0 else 0                 # the coin has not followed yet
+
+
+def session_due(v: Variant, ts: int) -> Optional[int]:
+    """If `ts` is the weekday bar that ends at the entry hour in New York, the time of the exit bar; else None."""
+    t = dt.datetime.fromtimestamp(ts, ET)
+    if t.weekday() >= 5 or t.hour != v.n or t.minute:
+        return None
+    d = t.date() + dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    return int(dt.datetime.combine(d, dt.time(v.hold, 0), ET).timestamp())
 
 
 def pair_z(v: Variant, bars_a: list, bars_b: list, ts: int) -> Optional[float]:
@@ -291,7 +342,18 @@ class Book:
 
     def roster(self) -> dict:
         r = self._load("roster.json", {"active": [v.name for v in ACTIVE], "cut": {}, "flagged": {}, "next_reserve": 0,
-                                       "last_review": 0.0, "started": time.time()})
+                                       "last_review": 0.0, "started": time.time(), "fill_model": FILL_MODEL})
+        if r.get("fill_model") != FILL_MODEL:              # amendment (d): books made on untradable quotes are set aside, once
+            tf = self.dir / "trades.jsonl"
+            n = len(self.trades())
+            if tf.exists():
+                tf.rename(self.dir / f"trades_void_fill{r.get('fill_model', 1)}.jsonl")
+            pf = self.dir / "positions.json"
+            if pf.exists():
+                pf.rename(self.dir / f"positions_void_fill{r.get('fill_model', 1)}.json")
+            r.update(fill_model=FILL_MODEL, started=time.time(), last_review=0.0, voided=n)
+            self._save("roster.json", r)
+            self.log({"at": time.time(), "note": f"fill model {FILL_MODEL}: {n} earlier trades and the open positions set aside; scoring restarts"})
         for tag, vs in AMENDED.items():                    # a dated amendment joins once, whenever the book first sees it
             if tag not in r.setdefault("amendments", {}):
                 r["active"] += [v.name for v in vs if v.name not in r["active"] and v.name not in r["cut"]]
@@ -339,7 +401,7 @@ async def kalshi_bars(coin: str, now: Optional[float] = None) -> list[list]:
             ts, bid, ask = int(b["end_period_ts"]), float(b["bid"]["close"]), float(b["ask"]["close"])
         except (KeyError, TypeError, ValueError):
             continue
-        if ts <= now and 0 < bid <= ask:
+        if ts <= now and tradable(bid, ask):
             out.append([ts, bid, ask])
     return sorted(out)
 
@@ -356,7 +418,7 @@ async def kalshi_minutes(coin: str, start: float, end: float) -> list:
             row = [int(b["end_period_ts"])] + [float(b[q][k]) for q in ("bid", "ask") for k in ("open", "high", "low", "close")]
         except (KeyError, TypeError, ValueError):
             continue
-        if 0 < row[4] <= row[8]:
+        if tradable(row[4], row[8]):
             out.append(row)
     return sorted(out)
 
@@ -460,6 +522,19 @@ class Tournament:
                 if why:
                     closed[coin].add(p["variant"])
                     notes.append(await self._close(positions, key, coin, ts, bid if p["side"] > 0 else ask, why, now))
+            for v in active:                                # sessions and the BTC lead: their own entry tests
+                key = f"{coin}|{v.name}"
+                if key in positions or v.name in closed[coin]:
+                    continue
+                side, due, stop = 0, None, 9.0
+                if SESSION_COIN.get(v.kind) == coin:
+                    due = session_due(v, ts)
+                    side = 1 if due else 0
+                elif v.kind == "btclead" and s is not None and coin != "BTC" and coin in XS_GROUP and ts_by.get("BTC") == ts:
+                    side, due, stop = lead_signal(v, mids_by["BTC"], mids), ts + v.hold * 3600, STOP_SIGMA * s * math.sqrt(v.hold)
+                if side:
+                    positions[key] = {"variant": v.name, "side": side, "entry": ask if side > 0 else bid, "mid": mids[-1],
+                                      "opened": ts, "due": due, "stop": stop}
             if s is not None:
                 for v in active:
                     key = f"{coin}|{v.name}"
@@ -647,6 +722,8 @@ def report(state_dir: Path) -> str:
                  + ", ".join(f"{k} {score(v)['mean'] * 1e4:+.1f} bp x{len(v)}" for k, v in sorted(cls.items())))
     for name, c in roster["cut"].items():
         o.append(f"  cut: {name} ({c['n']} trades, {c['mean'] * 1e4:+.1f} bp, t {c['t']:+.1f}) on {dt.datetime.fromtimestamp(c['at'], UTC).date()}")
+    if roster.get("voided"):
+        o.append(f"  {roster['voided']} trades from before the wide-quote fix (2026-12-22) are set aside and not scored")
     nxt = (roster["last_review"] or roster["started"]) + REVIEW_EVERY_S
     o.append(f"  next review {dt.datetime.fromtimestamp(nxt, UTC).date()}: cut at {CUT_N}+ trades with t <= {CUT_T:g} or {CUT_N_FLAT}+ trades at or under zero; "
              f"flag at {FLAG_N}+ trades with t >= {FLAG_T:g}; {len(RESERVE) - roster['next_reserve']} reserve variants left")

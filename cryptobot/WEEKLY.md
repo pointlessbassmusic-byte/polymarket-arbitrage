@@ -30,6 +30,7 @@ Forward reads due: none (next: btc-leads-us500-intraday about 2026-11-05).
 - Operator decision: the bounce-short's real-money start is delayed (goal is frequent trading with live feedback, not a slow bet). perp-rule-tournament-2026-12 registered and built: 12 hourly variants on 8 Kalshi perps, paper only, weekly cut/replace/flag by written rules; first read 2027-02-15.
 - Tournament amendment (b), same day, before any trade under it: 45 perps (one liquidity rule), plus daily crypto cross-section and funding rules (17 active variants, 25 tries), and funding charged on every paper trade.
 - Tournament amendment (c), 2026-12-22, before any trade under it: pair spreads on six fixed pairs (two variants) and the QQQ opening-range rule on the 23 stock and index perps (one variant; prior is a loss at Kalshi's cost). 20 active variants, 28 tries.
+- Tournament amendment (d), 2026-12-22: the first 31 paper trades (-185 bp a trade) were made on untradable quotes (bars with spreads of 1% to 100% on stock, energy and currency perps). Bars over 20 bp are now dropped; those trades and positions are set aside and scoring restarted. Added: btclead, sess-btc, sess-us500. 23 active variants, 31 tries.
 
 ## 2026-12-14 (scheduled Monday check)
 

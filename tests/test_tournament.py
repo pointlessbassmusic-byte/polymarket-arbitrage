@@ -94,11 +94,15 @@ def test_amendment_rules_and_roster(tmp_path):
     assert T.xs_legs(T.Variant("xsmom", 24, 24), {c: mids[c] for c in T.XS_GROUP[:4]}, ts, 86400 * 20000) == {}
     book = T.Book(tmp_path)
     book.save_roster({"active": [v.name for v in T.ACTIVE], "cut": {}, "flagged": {}, "next_reserve": 0, "last_review": 5.0, "started": 1.0})
+    book.add_trade({"variant": T.ACTIVE[0].name, "coin": "AMD", "opened": 1, "net": -0.07, "usd": -7.0})
+    book.save_positions({"AMD|x": {"side": 1}})
     r = book.roster()                                                      # a book from before the amendment picks it up once
-    assert len(r["active"]) == 20 and "xsrev-24h-hold24h" in r["active"] and "2026-12-21b" in r["amendments"]
+    assert len(r["active"]) == 23 and "xsrev-24h-hold24h" in r["active"] and "2026-12-21b" in r["amendments"]
+    assert r["voided"] == 1 and book.trades() == [] and book.positions() == {} and r["started"] > 1.0   # pre-fix book set aside
+    assert (tmp_path / "tournament" / "trades_void_fill1.jsonl").exists() and "set aside" in T.report(tmp_path)
     assert "orb-5m-open" in r["active"] and "pair-72h-hold24h-k2" in r["active"] and "2026-12-22c" in r["amendments"]
     book.save_roster(r)
-    assert len(book.roster()["active"]) == 20
+    assert len(book.roster()["active"]) == 23
 
 
 def test_daily_cross_section_opens_four_legs(tmp_path):
@@ -189,3 +193,30 @@ def test_opening_range_rule(tmp_path):
     assert len(tr) == 1 and tr[0]["why"] == "stop" and tr[0]["net"] < 0 and tour.book.positions() == {}
     asyncio.run(tour.step())                                               # one entry a day
     assert tour.book.positions() == {}
+
+
+def test_wide_quotes_lead_and_sessions(tmp_path):
+    import datetime as dt
+    assert T.tradable(100.0, 100.1) and not T.tradable(100.0, 100.5) and not T.tradable(0.0, 1.0)
+    calm, jump = _mids(_bars(300, seed=2)), _mids(_bars(300, seed=3, tail=(0.02,)))
+    v = T.Variant("btclead", 1, 4, 2.0)
+    assert v.name == "btclead-1h-hold4h-k2" and T.lead_signal(v, jump, calm) == 1       # BTC jumped, the coin has not
+    assert T.lead_signal(v, jump, jump) == 0 and T.lead_signal(v, calm, jump) == 0
+    sb, su = T.Variant("sessbtc", 16, 10), T.Variant("sessus500", 16, 9)
+    assert (sb.name, su.name) == ("sess-btc-16to10et", "sess-us500-16to09et")
+    fri = int(dt.datetime(2026, 12, 18, 21, 0, tzinfo=T.UTC).timestamp())               # Friday 16:00 New York
+    assert T.session_due(sb, fri) == int(dt.datetime(2026, 12, 21, 15, 0, tzinfo=T.UTC).timestamp())   # Monday 10:00
+    assert T.session_due(su, fri) == int(dt.datetime(2026, 12, 21, 14, 0, tzinfo=T.UTC).timestamp())
+    assert T.session_due(sb, fri + 3600) is None and T.session_due(sb, fri + 86400) is None             # wrong hour; Saturday
+    t0 = fri - 3600 * 299
+    bars = _bars(300, t0=t0)
+
+    async def feed(coin):
+        return bars
+
+    async def none(coin):
+        return []
+    tour = T.Tournament(tmp_path, bars=feed, coins=("BTC",), clock=lambda: fri + 60, funding=none)
+    asyncio.run(tour.step())
+    p = tour.book.positions()["BTC|sess-btc-16to10et"]
+    assert p["side"] == 1 and p["due"] == T.session_due(sb, fri) and "US500|sess-us500-16to09et" not in tour.book.positions()

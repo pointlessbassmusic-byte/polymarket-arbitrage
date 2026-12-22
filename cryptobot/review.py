@@ -49,7 +49,7 @@ FORWARD = (
     ("meme-judge-forward", "memecoin launch judge (paper, new solana/base pools)", None, "200 BUYs with a 4h outcome and 45 recorded days (about 2027-01-13 at the earliest)"),
     ("macro pilot (2s10s -> XLF)", "macro paper pilot", None, "20 closed trades"),
     ("late-day-momentum-etf", "late-day momentum on SPY and QQQ", None, "READ 2026-12-21: killed (-3 to -4 bp a trade on both, every year negative)"),
-    ("perp-rule-tournament-2026-12", "paper tournament: 20 rule variants on 45 perps", dt.date(2027, 2, 15), "8 weeks of paper trades (./desk.sh tournament)"),
+    ("perp-rule-tournament-2026-12", "paper tournament: 23 rule variants on 45 perps", dt.date(2027, 2, 15), "8 weeks of paper trades (./desk.sh tournament)"),
     ("kalshi-btc-hourly-favourite-oos", "hourly BTC favourite, out of sample", None, "READ 2026-12-21: inconclusive (+0.12% per $ at t 0.25; the fee takes the one-point edge)"),
 )
 

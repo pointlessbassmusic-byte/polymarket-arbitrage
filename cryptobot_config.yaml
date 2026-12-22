@@ -263,7 +263,7 @@ strategies:
       real_max_loss_usd: 250
 
 # Paper tournament (cryptobot.tournament; registry perp-rule-tournament-2026-12):
-# 20 rule variants on 45 Kalshi perps, scored on live quotes with funding, cut and
+# 23 rule variants on 45 Kalshi perps, scored on live quotes with funding, cut and
 # replaced weekly by written rules. No order path: paper only.
 tournament:
   enabled: true
