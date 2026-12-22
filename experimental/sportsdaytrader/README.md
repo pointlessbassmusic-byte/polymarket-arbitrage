@@ -26,6 +26,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-015 | pre-game drift, a day out into the start | 0.05 | FAIL | no predictability (slope 0.011, t 0.2); momentum -1.60c, fade -1.17c net of fee |
 | SDT-016 | head-to-head underdog, NBA and NHL (user's line, via Mandel) | 0.03 | INCONCLUSIVE | n 95 of 100; H underdogs win 22.1% at 25.4%, same shortfall as controls; all underdogs -3.51c (t -2.2) |
 | SDT-017 | tennis micro-stake paper book ($10, $0.50 a bet) with state tags: underdog, set margin, phase, momentum | 0.05 | recording | `harness/micro_paper.py`; reads the SDT-007 tick file, forward only |
+| SDT-018 | table-tennis underdog swing: $10 paper book, 8-minute holds, head-to-head and in-match tags, integrity screen (brief rule 9: any edge suspect) | 0.04 | recording | `harness/tt_paper.py`; session recorder |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | recording | `harness/live_paper.py`; needs a hosted process to reach its n |
 
 ## Layout
@@ -52,6 +53,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     python3 pregame_drift.py fetch && python3 pregame_drift.py     # SDT-015
     python3 h2h.py prep && python3 h2h.py                          # SDT-016
     python3 micro_paper.py run            # SDT-017 book (needs live_paper.py run alongside)
+    python3 tt_paper.py history 30 && python3 tt_paper.py run     # SDT-018 results history, then recorder
     python3 break_drift.py                # SDT-013
     SPORTS_REPO=<path to pointless-repo> python3 live_paper.py run   # SDT-007 recorder + paper book
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.
