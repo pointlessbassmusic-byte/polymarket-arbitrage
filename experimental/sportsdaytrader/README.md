@@ -72,4 +72,6 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     python3 break_drift.py                # SDT-013
     SPORTS_REPO=<path to pointless-repo> python3 live_paper.py run   # SDT-007 recorder + paper book
     SPORTS_REPO=<path to pointless-repo> python3 rt_paper.py run     # SDT-026, needs live_paper.py and tt_paper.py running
+    python3 rt_tags.py                                             # tags for each SDT-026 signal, record only
+    python3 hist_clock.py                                          # which moment a minute-history row describes
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.
