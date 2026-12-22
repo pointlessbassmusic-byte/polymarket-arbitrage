@@ -149,7 +149,7 @@
    "family": "cross-venue (2 directions x 5 coins, pooled)",
    "registered_at": "2026-12-21",
    "prior": 0.07,
-   "status": "registered",
+   "status": "not_supported",
    "claim": "The 15-minute crypto Up/Down windows on Kalshi and on Polymarket US are the same contract, and their books stay within fees of each other: a fee-clearing locked gap of at least 1c (YES on one venue plus NO on the other costing less than 1 after both taker fees) appears in fewer than 1% of window-minutes. The usable-edge claim under test is the opposite: such gaps appear in >= 1% of window-minutes, last >= 2 consecutive minute-end snapshots and have >= 100 contracts at the Polymarket US quote.",
    "trial": {
     "precondition": "Same-contract check, scored first and reported whatever it shows: for every recorded window, Polymarket US priceToBeat against Kalshi floor_strike, Polymarket US settlementPrice against Kalshi expiration_value, and the two outcomes. The gap statistic is computed only on windows where the strikes agree to 0.01 (2 decimals of the coin's quote); if strikes agree in fewer than 99% of windows or any outcome differs with equal strikes, the verdict is 'different contracts' and no gap is reported as an edge.",
@@ -161,7 +161,14 @@
     "pass": "precondition holds AND g >= 1c in >= 1% of window-minutes AND median run length >= 2 minute ends AND median Polymarket US size at the quote >= 100 contracts, in both halves of the recording by time. Kalshi size is not in the candles, so a pass is an upper bound and only unlocks a two-sided size recorder; it goes to Mandel as a candidate for that, not for an arm.",
     "controls": "a gap is a suspect match first (Mandel): the precondition is scored before any gap. Books only; no last-trade prints. A one-snapshot gap is treated as asynchrony between a candle close and a poll up to 3 s later (hence the run-length bar). The first minute and the final minute of each window are excluded (opening strike not yet published; the averaging window). 28 close times is a few hours of one day: a pass or a fail here is a first read, stated as such.",
     "data": "gateway.polymarket.us (keyless) events and books; Kalshi public /markets and /markets/candlesticks (keyless)"
-   }
+   },
+   "results": [
+    {
+     "at": "2026-12-22",
+     "verdict": "NOT SUPPORTED (usable-edge claim rejected; the gap share is a timing artefact)",
+     "summary": "Scored once on 2,547 window-minutes over 46 close times (2026-12-21/22, five coins). Precondition holds exactly: 235 of 235 matched windows have equal strikes, equal settlement values and equal outcomes (5 unmatched), so the two venues list the same contract. Registered pass conditions: gap >= 1c after both taker fees (fee 0.11) in 37.9% of window-minutes (bar 1%: met), but median run length 1 minute end (bar 2: failed) and median Polymarket US size at the quote 42 contracts (bar 100: failed; BTC alone 444); same in both halves. So the claim fails on the two conditions that were set to catch asynchrony. The 38% share and the 58c maximum are not real: mid difference has mean +0.05c but sd 8.6c with spreads of 0.8c and 1.8c. A diagnostic run after the verdict (ps006_diag.py) shifts the Kalshi candle by -120/-60/0/+60/+120 s: sd 15.3/9.3/8.7/15.7/19.8c. Variance grows about 2.4 c^2 a second on both sides and the two lines meet near -33 s with sd about 4.6c, i.e. the one-minute candle's bid/ask 'close' behaves like a quote taken roughly half a minute before the stated minute end, and even at the best alignment the residual is several cents. With books moving about 1.5c per root-second, a candle cannot be matched to a poll well enough to see a real cross-venue gap of a few cents. What the read does establish: same contract, same strike, same settlement, and no average level difference between the venues (+0.05c). Whether short-lived real gaps exist needs simultaneous polls of both books, which the keyless Kalshi budget (about one call a minute, shared) does not allow for five coins; a single-coin simultaneous recorder or an authenticated read key would. Consequence for other tests: Kalshi minute candles carry about +-30 s of timing uncertainty; PS-004/005 conclusions (calibration within the fee at 3 and 5 minutes) do not depend on that. Output: reports/PS-006_output.txt."
+    }
+   ]
   },
   {
    "id": "PS-007",
