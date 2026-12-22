@@ -1,0 +1,28 @@
+{
+ "id": "FWD-2",
+ "start": 20261222,
+ "built_utc": "2026-12-22T06:59Z",
+ "capital": 10000.0,
+ "books": {
+  "A_1x": {
+   "equity": 10000.0,
+   "return_pct": 0.0,
+   "max_drawdown_pct": 0.0,
+   "closed_trades": 0,
+   "open_positions": 0,
+   "avg_invested": 0.0,
+   "sessions": 0,
+   "curve": []
+  },
+  "B_2x": {
+   "equity": 10000.0,
+   "return_pct": 0.0,
+   "max_drawdown_pct": 0.0,
+   "closed_trades": 0,
+   "open_positions": 0,
+   "avg_invested": 0.0,
+   "sessions": 0,
+   "curve": []
+  }
+ }
+}

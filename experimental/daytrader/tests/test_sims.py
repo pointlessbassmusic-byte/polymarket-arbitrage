@@ -140,3 +140,17 @@ def test_forward1_ledger_entry_exit_and_open():
     assert abs(rows[0]["net_bp_primary"] - (1e4 * __import__("math").log(102 / 100) - 2)) < 0.06
     assert rows[1] == {"entry_day": 5, "pos_1530": 0.2, "status": "open"}
     assert ledger(S, 6) == []
+
+
+def test_forward2_simulate_cash_accounting():
+    from experimental.daytrader.forward2 import simulate
+    days = [1, 2, 3]
+    signal = {1: [True, False, False], 2: [False, False, False], 3: [False, False, False]}
+    ibs = {1: [0.1, 0.9, 0.9], 2: [0.4, 0.9, 0.9], 3: [0.8, 0.9, 0.9]}
+    close = {1: [100.0, 50, 50], 2: [101.0, 50, 50], 3: [103.0, 50, 50]}
+    r = simulate(days, signal, ibs, close, 0.0, 9000.0)
+    assert r["closed_trades"] == 1 and r["open_positions"] == 0
+    assert abs(r["equity"] - (9000 + 3000 * 0.03)) < 0.01
+    r2 = simulate(days, signal, ibs, close, 1e-4, 9000.0)
+    assert r2["equity"] < r["equity"]
+    assert simulate([], {}, {}, {}, 0.0)["equity"] == 10000.0
