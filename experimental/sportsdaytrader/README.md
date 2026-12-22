@@ -76,5 +76,6 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     python3 rt_tags.py                                             # tags for each SDT-026 signal, record only
     python3 fee_rescore.py                                         # every book at 0.11 and 0.0695
     python3 serve_state.py fetch && python3 serve_state.py fit     # SDT-027 development; then: score 2026-12-22T22:59:06Z
+    MANDEL_REC_STATE=<dir> python3 -m experimental.sportsdaytrader.rec_serve   # from the repo root: tour serve statistics (Kalshi) beside the Polymarket US book; data only
     python3 hist_clock.py                                          # which moment a minute-history row describes
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.
