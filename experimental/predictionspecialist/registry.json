@@ -558,7 +558,7 @@
    "family": "cross-venue gap (one primary cell; fee variants descriptive)",
    "registered_at": "2026-12-22",
    "prior": 0.05,
-   "status": "registered",
+   "status": "incomplete (stopped by a 429; not scored)",
    "claim": "Usable-edge claim: on the BTC 15-minute Up/Down window, which PS-006 showed is the same contract with the same strike and settlement on Kalshi and Polymarket US, the two books read at the same second show a locked gap (YES on one venue plus NO on the other costing less than 1 after both taker fees) of at least 1c with at least 10 contracts at both quotes in >= 1% of polls. Prior 0.05: PS-006's gaps were a candle-timing artefact and the mean level difference was +0.05c.",
    "trial": {
     "statistic": "per poll: g = 1 - [ask(YES, venue A) + ask(NO, venue B) + fee_A + fee_B], best of the two directions. Kalshi quotes from the public order book (YES ask = 1 - best NO bid, NO ask = 1 - best YES bid), fee ceil(7 x 100 x p x (1-p))/100 cents a contract (100-lot); Polymarket US quotes from the top of the public book, fee 0.11 p(1-p) (primary; 0.0695 and 0.0695 with the 70% rebate reported beside it). Size = the smaller of the two quote sizes in the chosen direction. Reported: share of polls with g > 0 and g >= 1c, the same with size >= 10 and >= 100, the distribution of g and of size among gap polls, run length in consecutive polls, number of distinct windows with a gap, mid difference mean and sd, each venue's spread, and the gap share by the time separation of the two reads.",
@@ -571,6 +571,13 @@
    },
    "amendments": [
     "2026-12-22: Two measurement faults in Polymarket US keyless data, reported by Mandel and reproduced here on 2026-12-22: (1) the one-second index candle is already the trailing 60 s settlement average, not spot: the candle stamped T-1 equalled the venue's settlement value in 185 of 185 PS-007 windows and the candle stamped open-1 equalled the strike in 185 of 185, while the mean of 60 candles matched 7; (2) the keyless book is a copy refreshed every 30 s: in the PS-016 one-second ticks every interval between book changes was exactly 30 s (54 of 54), and 25 live one-second reads returned two transactTime values with the age climbing from 1 s to 31 s. Before any row was scored (the parser has not been run): the recorder now reads the Polymarket US book once a second after each grid time, with no Kalshi call, until its transactTime changes, then makes the paired read at once; the Kalshi cadence stays one call per 120 s and the 24 hours still run from the first poll. A poll is valid only if the Polymarket US transactTime is within 2.0 s of the Kalshi send time, in addition to the registered conditions. The rows recorded before this amendment (about 30) have no transactTime and are not counted. Grid polls later than 800 s into a window are not made, so the wait cannot run into the final minute."
+   ],
+   "results": [
+    {
+     "at": "2026-12-22",
+     "verdict": "INCOMPLETE (not scored)",
+     "summary": "The recorder drew a Kalshi 429 at 05:10:30Z, about 2 h 14 min after its first poll, and stopped for good as registered (no retry; the supervisor's later restarts exit at the STOP file without a call). 57 polls were written, of which 28 over 5 windows carry a dated Polymarket US copy and a Kalshi book (the first ~30 predate the dating amendment). The minimum was 400 valid polls over 60 windows, so by the registration nothing is scored and the parser has not been run on these rows. One keyless call every 120 s did not hold for a day from this address even with the desk's other readers parked. The question (same-second cross-venue gap with size) is still open; the route is now the box's signed read-only reader, which would need a job that also reads the Polymarket US book from the box. That needs its own registration and Mandel's review."
+    }
    ]
   },
   {
