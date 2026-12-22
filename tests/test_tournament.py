@@ -55,7 +55,7 @@ def test_paper_round_trip_at_the_quotes_with_fees(tmp_path):
     tr = {t["variant"]: t for t in tour.book.trades()}
     long = tr["brk-24h-hold4h"]
     assert long["why"] == "time" and abs(long["funding"] - 0.0005) < 1e-12
-    assert abs(long["net"] - (bars[-1][1] / p["entry"] - 1 - 2 * T.FEE_SIDE - 0.0005)) < 1e-12
+    assert abs(long["net"] - (bars[-1][1] / p["entry"] - 1 - 2 * T.fee_side("BTC") - 0.0005)) < 1e-12
     assert abs(tr["fade-1h-hold4h-k2"]["funding"] + 0.0005) < 1e-12        # the short is paid it
     assert long["net"] < 0 and "BTC|brk-24h-hold4h" not in tour.book.positions()
 
@@ -105,7 +105,7 @@ def test_amendment_rules_and_roster(tmp_path):
     assert r["voided"] == 2 and book.trades() == [] and book.positions() == {} and r["started"] > 1.0   # pre-fix book set aside
     rep = T.report(tmp_path)
     assert (tmp_path / "tournament" / "trades_void_fill1.jsonl").exists() and "set aside" in rep
-    assert "1 were crypto trades on clean quotes at -100.0 bp; including them, all variants: 1 trades" in rep
+    assert "1 were crypto trades on clean quotes at -112.0 bp; including them, all variants: 1 trades" in rep   # shown at the measured fee
     assert "orb-5m-open" in r["active"] and "pair-72h-hold24h-k2" in r["active"] and "2026-12-22c" in r["amendments"]
     book.save_roster(r)
     assert len(book.roster()["active"]) == 24
@@ -252,3 +252,21 @@ def test_index_leads_stocks_and_pair_only_market(tmp_path):
     asyncio.run(tour2.step())
     assert "NVDA|ndxlead-1h-hold4h-k2" not in tour2.book.positions()
     assert ("XOM", "WTI") in T.PAIRS and len(T.PAIRS) == 10
+
+
+def test_measured_fees_by_class_and_the_one_time_re_mark(tmp_path):
+    assert T.fee_side("BTC") == 0.0010 and T.fee_side("WTI") == T.fee_side("EURUSD") == T.fee_side("GOLD") == T.fee_side("US500") == 0.00015
+    assert T.fee_side("NVDA") == T.FEE_SIDE == 0.0004                      # stocks: not measured, the registered figure stays
+    book = T.Book(tmp_path)
+    r = book.roster()
+    r["fill_model"] = 2
+    book._save("roster.json", r)
+    book.add_trade({"variant": T.ACTIVE[0].name, "coin": "BTC", "class": "crypto", "opened": 1, "net": 0.0020, "usd": 0.20})
+    book.add_trade({"variant": T.ACTIVE[0].name, "coin": "WTI", "class": "energy", "opened": 1, "net": 0.0020, "usd": 0.20})
+    book.add_trade({"variant": T.ACTIVE[0].name, "coin": "NVDA", "class": "stocks", "opened": 1, "net": 0.0020, "usd": 0.20})
+    r = book.roster()
+    nets = [round(t["net"], 6) for t in book.trades()]
+    assert r["fill_model"] == 3 and r["remarked"] == 3 and nets == [0.0008, 0.0025, 0.0020]      # -12 bp, +5 bp, unchanged
+    assert not r.get("voided") and not (tmp_path / "tournament" / "trades_void_fill2.jsonl").exists()
+    book.roster()
+    assert [round(t["net"], 6) for t in book.trades()] == nets and "3 earlier trades re-marked" in T.report(tmp_path)   # once only

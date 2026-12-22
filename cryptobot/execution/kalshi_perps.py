@@ -40,8 +40,8 @@ logger = logging.getLogger(__name__)
 
 BASE = "https://external-api.kalshi.com/trade-api/v2"
 DEMO_BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
-TAKER_FEE = 0.0004
-MAKER_FEE = 0.0002
+TAKER_FEE = 0.0010      # crypto perps, as charged on real fills 2026-12-22 (cryptobot.fill_test); the 4 bp used before came from an older schedule
+MAKER_FEE = 0.0002      # not measured: the desk does not rest orders
 
 
 @dataclass(frozen=True)
@@ -302,7 +302,8 @@ async def check(env: Optional[dict] = None, base_url: Optional[str] = None) -> l
         return out + ["no key in the environment: ./desk.sh kalshi ID FILE"]
     ex = KalshiPerpsExecutor(KalshiExecConfig(base_url=base_url or BASE), key_id=key_id, key_pem=pem)
     try:
-        for path in ("/margin/enabled", "/margin/balance", "/margin/positions", "/portfolio/balance", "/margin/subaccounts"):
+        for path in ("/margin/enabled", "/margin/balance", "/margin/positions", "/portfolio/balance", "/margin/subaccounts",
+                     "/margin/fee_tier_rates"):
             try:
                 d = await ex._request("GET", path)
                 out.append(f"GET {path} -> {str(d)[:3000]}")

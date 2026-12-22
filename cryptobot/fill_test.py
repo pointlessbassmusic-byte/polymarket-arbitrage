@@ -11,7 +11,7 @@ expected to lose the spread and the fees (a few cents).
 
 Limits, all in code:
   - nothing is sent without --confirm REAL and an armed desk
-  - one round trip per market, five markets, at most $20 a side
+  - one round trip per market, six markets, at most $20 a side
   - a market that is shut, quoted wider than 20 bp, or dearer than $20 a
     contract is skipped
   - every buy is followed at once by a reduce-only sell of what filled;
@@ -33,10 +33,11 @@ import uuid
 from pathlib import Path
 from typing import Optional
 
-MARKETS = ("KXBTCPERP", "KXSOLPERP", "KXNVDAPERP", "KXWTIFUTURE", "KXEURUSDPERP")   # crypto x2, stock, energy, currency
+MARKETS = ("KXBTCPERP", "KXSOLPERP", "KXGOLDPERP", "KXUS500PERP", "KXWTIFUTURE", "KXEURUSDPERP")   # crypto x2, metal, index, energy, currency
+# (no stock: the first run, 2026-12-22, was refused on NVDA with stock_perps_application_required)
 USD, MAX_USD = 15.0, 20.0
 MAX_SPREAD = 0.0020
-MODEL_FEE_SIDE = 0.0004
+MODEL_FEE_SIDE = 0.0004                    # what the tournament assumed before this test first ran (its amendment f changed it)
 BUY_THROUGH = 0.0010                       # the IOC buy may pay up to 10 bp over the quoted ask
 SELL_THROUGH = (0.0010, 0.0030, 0.0100)    # the sell back: three tries, each wider
 MIN_BALANCE = 10.0
@@ -83,6 +84,13 @@ def sell_limit(bid: float, tick: float, through: float) -> float:
     return math.floor(bid * (1 - through) / tick + 1e-9) * tick
 
 
+def model_fee(ticker: str) -> float:
+    """The fee a side the tournament books on this market today."""
+    from . import tournament as T
+    coin = next((c for c, t in T.COINS.items() if t == ticker), "")
+    return T.fee_side(coin) if coin else MODEL_FEE_SIDE
+
+
 def measure(row: dict) -> dict:
     """Quoted against filled for one finished round trip. Positive slip = worse than the paper model."""
     mid = (row["bid"] + row["ask"]) / 2
@@ -90,7 +98,7 @@ def measure(row: dict) -> dict:
     out = {"buy_slip_bp": (row["buy_px"] / row["ask"] - 1) * 1e4,
            "sell_slip_bp": (row["bid2"] / row["sell_px"] - 1) * 1e4,
            "fee_bp_side": (row["fees"] / 2) / notional * 1e4 if notional else 0.0,
-           "model_cost_bp": ((row["ask"] - row["bid"]) / mid + 2 * MODEL_FEE_SIDE) * 1e4,
+           "model_cost_bp": ((row["ask"] - row["bid"]) / mid + 2 * model_fee(row["ticker"])) * 1e4,
            "real_cost_bp": ((row["buy_px"] - row["sell_px"]) / mid + row["fees"] / (row["filled"] * mid)) * 1e4,
            "usd_lost": row["filled"] * (row["buy_px"] - row["sell_px"]) + row["fees"]}
     out["gap_bp"] = out["real_cost_bp"] - out["model_cost_bp"]
@@ -202,10 +210,10 @@ def render_plan(rows: list[dict]) -> str:
             o.append(f"  {r['ticker']:14s} skipped: {r['skip']}")
         else:
             o.append(f"  {r['ticker']:14s} buy {r['count']} at about {r['ask']:.4f} (${r['usd']:.2f}), quoted {r['spread_bp']:.1f} bp wide; "
-                     f"expected cost about ${r['usd'] * (r['spread_bp'] / 1e4 + 2 * MODEL_FEE_SIDE):.3f}")
+                     f"expected cost about ${r['usd'] * (r['spread_bp'] / 1e4 + 2 * model_fee(r['ticker'])):.3f}")
     live = [r for r in rows if not r["skip"]]
     o.append(f"  {len(live)} market(s) would trade; expected total cost about "
-             f"${sum(r['usd'] * (r['spread_bp'] / 1e4 + 2 * MODEL_FEE_SIDE) for r in live):.2f}")
+             f"${sum(r['usd'] * (r['spread_bp'] / 1e4 + 2 * model_fee(r['ticker'])) for r in live):.2f}")
     return "\n".join(o)
 
 
@@ -215,7 +223,7 @@ def render(results: list[dict], stop: Optional[str]) -> str:
     for r in results:
         if "real_cost_bp" in r:
             o.append(f"  {r['ticker']:14s} {r['filled']:g} contracts: buy {r['buy_px']:.4f} vs ask {r['ask']:.4f} ({r['buy_slip_bp']:+.1f} bp), "
-                     f"sell {r['sell_px']:.4f} vs bid {r['bid2']:.4f} ({r['sell_slip_bp']:+.1f} bp), fee {r['fee_bp_side']:.1f} bp a side (model 4.0); "
+                     f"sell {r['sell_px']:.4f} vs bid {r['bid2']:.4f} ({r['sell_slip_bp']:+.1f} bp), fee {r['fee_bp_side']:.1f} bp a side (model {model_fee(r['ticker']) * 1e4:.1f}); "
                      f"round trip {r['real_cost_bp']:.1f} bp vs model {r['model_cost_bp']:.1f} ({r['gap_bp']:+.1f}); ${r['usd_lost']:.3f}")
         else:
             o.append(f"  {r['ticker']:14s} no result: {r['skip']}")

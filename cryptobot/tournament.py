@@ -13,7 +13,8 @@ Each closed hourly bar, per coin and variant (one position at a time):
   held H hours, or stopped at the first close 2 sigma x sqrt(H) against
   it. Sigma is the standard deviation of the last 168 hourly returns.
 Paper fills are the bar's own closing quotes: buy at the ask, sell at
-the bid, 4 bp fee a side, $100 a position.
+the bid, the fee a side the exchange charged in the fill test (10 bp on crypto, 1.5 bp on energy, currency,
+metals and index; 4 bp assumed on stocks), $100 a position.
 
 AMENDMENT 2026-12-21 (b), written before any trade under it:
   markets   37 more perps, picked by one rule from Kalshi's list at 20:45
@@ -125,13 +126,25 @@ LEADERS = {"btclead": ("BTC", tuple(c for c in XS_GROUP if c != "BTC")),
 ORB_STOP_ATR, ORB_TARGET_R, ORB_ATR_DAYS = 0.1, 10.0, 14
 NYSE_CLOSED = {"2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05",
                "2027-09-06", "2027-11-25", "2027-12-24"}
-FEE_SIDE = 0.0004
+FEE_SIDE = 0.0004                   # the registered guess; superseded per class by amendment (f), kept for the unmeasured class
+# Amendment 2026-12-22 (f): fees as the exchange charged them in the fill test (cryptobot.fill_test, real orders):
+# 10.0 bp a side on crypto (two fills), about 1 bp on energy and currency (two fills, rounded up here). Metals and
+# index sit on the same low schedule in Kalshi's filings. Stocks could not be measured (the account has no stocks
+# approval) and keep the registered 4 bp.
+FEE_BY_CLASS = {"crypto": 0.0010, "energy": 0.00015, "fx": 0.00015, "metals": 0.00015, "index": 0.00015, "stocks": FEE_SIDE}
+
+
+def fee_side(coin: str, cls=None) -> float:
+    """Taker fee a side for a market, by its class (amendment f)."""
+    return FEE_BY_CLASS.get(cls if cls in FEE_BY_CLASS else CLASS_OF.get(coin, ""), FEE_SIDE)
+
+
 USD = 100.0
 SIGMA_BARS = 168
 STOP_SIGMA = 2.0
 HISTORY_DAYS = 45
 MAX_QUOTE_SPREAD = 0.0020           # amendment (d): a wider quote is not a tradable price
-FILL_MODEL = 2                      # 2 = wide-quote bars dropped (amendment d)
+FILL_MODEL = 3                      # 2 = wide-quote bars dropped (amendment d); 3 = measured fees by class (amendment f)
 MAX_BAR_AGE_S = 2 * 3600            # act only on a bar that closed within the last two hours
 AUDIT_MEAN = 0.0150                 # a variant averaging beyond +/-150 bp a trade gets its quotes checked before it is read
 CUT_N, CUT_T, CUT_N_FLAT = 30, -2.0, 100
@@ -360,6 +373,16 @@ class Book:
     def roster(self) -> dict:
         r = self._load("roster.json", {"active": [v.name for v in ACTIVE], "cut": {}, "flagged": {}, "next_reserve": 0,
                                        "last_review": 0.0, "started": time.time(), "fill_model": FILL_MODEL})
+        if r.get("fill_model") == 2:                       # amendment (f): trades booked at the guessed fee are re-marked, once
+            rows = self.trades()
+            for t in rows:
+                d = 2 * (FEE_SIDE - fee_side(t["coin"], t.get("class")))
+                t.update(net=t["net"] + d, usd=t["usd"] + d * USD, fee_model=3)
+            if rows:
+                (self.dir / "trades.jsonl").write_text("".join(json.dumps(t) + "\n" for t in rows))
+            r.update(fill_model=3, remarked=len(rows))
+            self._save("roster.json", r)
+            self.log({"at": time.time(), "note": f"fill model 3: {len(rows)} trades re-marked to the measured fees"})
         if r.get("fill_model") != FILL_MODEL:              # amendment (d): books made on untradable quotes are set aside, once
             tf = self.dir / "trades.jsonl"
             n = len(self.trades())
@@ -616,10 +639,10 @@ class Tournament:
     async def _close(self, positions: dict, key: str, coin: str, ts: float, px: float, why: str, now: float) -> str:
         p = positions.pop(key)
         fund = funding_cost(p["side"], await self._prints(coin, now), p["opened"], ts)
-        net = p["side"] * (px / p["entry"] - 1) - 2 * FEE_SIDE - fund
+        net = p["side"] * (px / p["entry"] - 1) - 2 * fee_side(coin) - fund
         self.book.add_trade({"variant": p["variant"], "coin": coin, "class": CLASS_OF.get(coin, "?"), "side": p["side"],
                              "opened": p["opened"], "closed": ts, "entry": p["entry"], "exit": px, "why": why,
-                             "funding": fund, "net": net, "usd": net * USD})
+                             "funding": fund, "net": net, "usd": net * USD, "fee_model": FILL_MODEL})
         return f"tournament {p['variant']} {coin}: closed {'long' if p['side'] > 0 else 'short'} ({why}) {net * 1e4:+.0f} bp"
 
     async def _orb(self, positions: dict, now: float, entries: bool) -> list[str]:
@@ -728,6 +751,9 @@ def report(state_dir: Path) -> str:
     al = score(trades)
     o = [f"paper tournament (perp-rule-tournament-2026-12): {len(roster['active'])} variants on {len(COINS)} Kalshi perps, "
          f"day {days:.0f}; ${USD:.0f} a paper position; no real orders",
+         "  fees as charged in the real fill test (2026-12-22): 10 bp a side on crypto, 1.5 bp on energy, currency, metals and index; "
+         "4 bp assumed on stocks (not measured: real stock orders need Kalshi's stocks approval)"
+         + (f"; {roster['remarked']} earlier trades re-marked" if roster.get("remarked") else ""),
          f"  all variants: {al['n']} closed trades, {al['mean'] * 1e4:+.1f} bp a trade after costs and funding, ${al['usd']:+.2f}; {len(positions)} open"]
     rows = sorted(roster["active"], key=lambda n: -score(by[n])["usd"])
     for name in rows:
@@ -748,7 +774,9 @@ def report(state_dir: Path) -> str:
     if roster.get("voided"):
         vf = book.dir / "trades_void_fill1.jsonl"
         void = [json.loads(x) for x in vf.read_text().splitlines() if x.strip()] if vf.exists() else []
-        clean = [t for t in void if (t.get("class") or CLASS_OF.get(t["coin"])) == "crypto"]     # crypto quotes were never wide
+        d = 2 * (FEE_SIDE - FEE_BY_CLASS["crypto"])                                               # shown at the measured fee too
+        clean = [{**t, "net": t["net"] + d, "usd": t["usd"] + d * USD} for t in void
+                 if (t.get("class") or CLASS_OF.get(t["coin"])) == "crypto"]                      # crypto quotes were never wide
         o.append(f"  {roster['voided']} trades from before the wide-quote fix (2026-12-22) are set aside and not scored"
                  + (f": {score(void)['mean'] * 1e4:+.1f} bp a trade" if void else ""))
         if clean:

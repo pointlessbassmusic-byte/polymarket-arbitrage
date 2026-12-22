@@ -197,7 +197,7 @@ def test_build_kalshi_venue(tmp_path, monkeypatch):
     bot = PB.build({"perp": {"venue": "kalshi"}, "allocation": {"carry": 0.0, "bounce_short": 1.0}}, tmp_path)
     assert tuple(bot.cfg.coins) == US_COINS
     assert isinstance(bot.executor, KalshiPerpsExecutor) and isinstance(bot.client, KalshiMarketData)
-    assert bot.cfg.taker_fee == 0.0004 and bot.cfg.min_fee_per_lot == 0.0
+    assert bot.cfg.taker_fee == 0.0010 and bot.cfg.min_fee_per_lot == 0.0
     assert bot.cfg.contract_units == {"DOGE": 100.0, "kSHIB": 1000.0}
 
 

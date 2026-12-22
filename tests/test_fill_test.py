@@ -22,11 +22,11 @@ class Exchange:
         q = self.quotes[json["ticker"]]["market"]
         if json["side"] == "bid":
             assert json["reduce_only"] is False and float(json["price"]) >= float(q["ask"])
-            return {"fill_count": json["count"], "average_fill_price": q["ask"], "average_fee_paid": str(float(q["ask"]) * 0.0004)}
+            return {"fill_count": json["count"], "average_fill_price": q["ask"], "average_fee_paid": str(float(q["ask"]) * 0.0010)}
         assert json["reduce_only"] is True and float(json["price"]) <= float(q["bid"])
         if not self.fill_sell:
             return {"fill_count": "0"}
-        return {"fill_count": json["count"], "average_fill_price": q["bid"], "average_fee_paid": str(float(q["bid"]) * 0.0004)}
+        return {"fill_count": json["count"], "average_fill_price": q["bid"], "average_fee_paid": str(float(q["bid"]) * 0.0010)}
 
 
 async def _nosleep(_):
@@ -47,7 +47,7 @@ def test_round_trip_matches_the_model_when_filled_at_the_quotes(tmp_path):
     results, stop = asyncio.run(ft.run())
     assert stop is None and len(ex.orders) == 2 and [o["side"] for o in ex.orders] == ["bid", "ask"]
     r = results[0]
-    assert r["filled"] == 3 and abs(r["gap_bp"]) < 0.01 and abs(r["fee_bp_side"] - 4.0) < 0.01 and r["usd_lost"] < 0.02
+    assert r["filled"] == 3 and abs(r["gap_bp"]) < 0.01 and abs(r["fee_bp_side"] - 10.0) < 0.01 and r["usd_lost"] < 0.04
     assert results[1]["skip"] and "no result" in F.render(results, stop) and (tmp_path / "fill_test" / "results.jsonl").exists()
 
 
@@ -64,3 +64,4 @@ def test_nothing_is_sent_unarmed_or_unfunded_and_a_stuck_sell_stops_the_test(tmp
     assert "STOPPED: 3 contract(s) of KXBTCPERP" in stop and len(stuck.orders) == 4       # one buy, three sell tries, then no SOL order
     assert all(o["ticker"] == "KXBTCPERP" for o in stuck.orders)
     assert "DOGE" not in "".join(F.MARKETS) and "SHIB" not in "".join(F.MARKETS)
+    assert F.model_fee("KXBTCPERP") == 0.0010 and F.model_fee("KXWTIFUTURE") == 0.00015 and F.model_fee("KXNOSUCH") == 0.0004

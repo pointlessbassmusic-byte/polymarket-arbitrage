@@ -40,7 +40,7 @@
 #   ./desk.sh hourlyfav start|status|read|maker   the hourly BTC favourite test (kalshi-btc-hourly-favourite-oos): start the
 #                         background pull (7 to 10 hours, survives closing the terminal), check it, read the verdict; maker = the resting-order variant
 #   ./desk.sh tournament  the paper tournament's scoreboard: every rule variant's trades, profit after costs, cuts and flags
-#   ./desk.sh filltest    REAL: five ~$15 round trips on Kalshi perps to check the paper fills (shows the plan, then asks)
+#   ./desk.sh filltest    REAL: six ~$15 round trips on Kalshi perps to check the paper fills (shows the plan, then asks)
 #   ./desk.sh lateday     the late-day momentum backtest on SPY and QQQ (late-day-momentum-etf): pulls six years of bars, about 10 minutes
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when

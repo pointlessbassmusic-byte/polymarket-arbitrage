@@ -79,7 +79,7 @@ def test_paper_round_trip_and_idempotence(tmp_path):
     assert any("paper long $250" in n for n in notes)
     assert asyncio.run(r.step("majors-breakout")) == []                      # same close: nothing new
     pos = r.ledgers["majors-breakout"].positions()["BTC"]
-    assert pos["stage"] == "paper" and abs(pos["entry"] / rows[-1][1] - 1.0005) < 1e-9
+    assert pos["stage"] == "paper" and abs(pos["entry"] / rows[-1][1] - 1 - R.PAPER_COST_SIDE) < 1e-9 and R.PAPER_COST_SIDE == 0.0012
     # next day a big drop: stop
     nxt = rows + [(rows[-1][0] + dt.timedelta(days=1), rows[-1][1] * 0.80, 1000.0)]
     data["BTC"] = nxt
@@ -87,7 +87,7 @@ def test_paper_round_trip_and_idempotence(tmp_path):
     notes = asyncio.run(r.step("majors-breakout"))
     assert any("closed paper (stop)" in n for n in notes)
     t = r.ledgers["majors-breakout"].trades()[0]
-    assert t["why"] == "stop" and -0.202 < t["net_pct"] < -0.199
+    assert t["why"] == "stop" and -0.2035 < t["net_pct"] < -0.199
     assert r.ledgers["majors-breakout"].positions() == {}
     assert "paper   1 closed" in R.report(tmp_path, r.specs)
 

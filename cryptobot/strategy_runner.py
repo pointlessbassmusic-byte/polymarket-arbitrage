@@ -50,7 +50,8 @@ UTC = dt.timezone.utc
 STAGES = ("off", "paper", "micro", "real")
 REAL_STAGES = ("micro", "real")
 GATE_TRADES = 20
-PAPER_COST_SIDE = 0.0005      # 5 bp a side: the study's 10 bp round trip on crypto majors
+PAPER_COST_SIDE = 0.0012      # 12 bp a side: the 10 bp fee Kalshi charged on real crypto fills (2026-12-22) plus about 2 bp of
+                              # spread and slip; the study assumed 5 bp a side
 
 
 @dataclass
@@ -68,7 +69,7 @@ class StrategySpec:
     real_usd: float = 250.0
     micro_max_loss_usd: float = 60.0
     real_max_loss_usd: float = 250.0
-    backtest_mean: float = 0.0068      # net per trade out of sample, for the review line
+    backtest_mean: float = 0.0054      # net per trade out of sample at the measured cost (+0.68% at the study's 10 bp round trip, less 14 bp)
     default_stage: str = "paper"
 
     def position_usd(self, stage: str) -> float:
