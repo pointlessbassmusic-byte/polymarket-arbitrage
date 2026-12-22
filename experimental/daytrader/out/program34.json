@@ -1,0 +1,33 @@
+{
+ "2016-2020": {
+  "n_high": 163,
+  "mean_high_bp": 23.4,
+  "n_rest": 501,
+  "mean_rest_bp": 26.3,
+  "diff_bp": -2.9,
+  "welch_t": -0.15,
+  "slope_bp_per_unit_relvol": -7.0,
+  "corr": -0.019
+ },
+ "2021-2026": {
+  "n_high": 211,
+  "mean_high_bp": 16.3,
+  "n_rest": 638,
+  "mean_rest_bp": 13.9,
+  "diff_bp": 2.4,
+  "welch_t": 0.14,
+  "slope_bp_per_unit_relvol": 33.6,
+  "corr": 0.065
+ },
+ "all": {
+  "n_high": 374,
+  "mean_high_bp": 19.4,
+  "n_rest": 1139,
+  "mean_rest_bp": 19.4,
+  "diff_bp": 0.0,
+  "welch_t": 0.0,
+  "slope_bp_per_unit_relvol": 10.7,
+  "corr": 0.025
+ },
+ "verdict": "not supported"
+}

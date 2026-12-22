@@ -754,5 +754,17 @@
   "cost": "2 bp round trip",
   "survivorship": "funds that exist today",
   "family": "1 trial; cumulative daytrader N=1,214"
+ },
+ {
+  "id": "DT-35",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-34.md",
+  "status": "not_supported",
+  "claim": "SPY/QQQ/IWM weak-close trades entered on days with volume at least 1.25 times the 20-day mean earn more per trade than the rest.",
+  "statistic": "Welch t on the difference in mean net trade return, 2016-2026",
+  "pass_bar": "diff>0, t>=2, same sign in 2016-2020 and 2021-2026",
+  "cost": "2 bp round trip",
+  "survivorship": "funds that exist today",
+  "family": "1 trial; cumulative daytrader N=1,215"
  }
 ]
