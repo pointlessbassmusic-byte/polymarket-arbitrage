@@ -5,7 +5,8 @@ Paper runner for the forward tests T-559 (calendar sleeve) and T-560 (XSP put sp
     python -m mandel.live.runner close    [--dry-run]   # closing orders for tonight's holdings
     python -m mandel.live.runner open     [--dry-run]   # opening-auction sale of the overnight QQQM
     python -m mandel.live.runner options  [--dry-run]   # open or manage the XSP put spread (paper only)
-    python -m mandel.live.runner reconcile              # after 16:15 ET: fills, and the official prints they are scored on
+    python -m mandel.live.runner reconcile              # after 16:15 ET: fills, and the official prints they are scored on;
+                                                        # exit 4 when the XSP closing order ended unfilled a day or less from expiry
     python -m mandel.live.runner status
     python -m mandel.live.runner verify                 # read-only: does the account hold what the journal and state say? exit 3 if not
 
@@ -49,7 +50,16 @@ Live arm (T-744, the minimum-size execution test of the calendar sleeve), ``--li
 
 Every decision, order and fill is appended to <state>/journal.jsonl (and, off the box, summarised in the ledger as
 'paper.decision'), so the forward tests are scored from records written before outcomes. An error that escapes an order
-phase journals one 'phase.failed' row and the process exits non-zero.
+phase journals one 'phase.failed' row and the process exits non-zero. Every row carries 'commit', the commit of the
+checkout the process runs from (sleeves.checkout_commit), so a row can be read against the code that wrote it.
+
+The XSP closing order (paper only) is priced by sleeves.closing_columns from the two legs' quotes: the mid more than 10
+days from expiry, halfway to the quoted cost at 6 to 10, the quoted cost at 5 or fewer, never above the width. The step
+toward the quoted cost is taken only while the two legs are quoted at most a quarter of the width wide together;
+otherwise the limit stays at the mid. No order goes out when a leg fails the quote test, and none when the limit is
+within 0.05 of the width: XSP is cash settled, so letting it settle can never cost more than the width. The reconcile
+writes one 'spread.close_missed' row per closing order that ended unfilled while the spread is still held; that row is
+not a decision.
 """
 
 from __future__ import annotations
@@ -86,6 +96,8 @@ SLEEVE_CAPITAL = float(os.environ.get("MANDEL_PAPER_CAPITAL") or 5000)
 LIVE_SHARES = max(1, int(os.environ.get("MANDEL_LIVE_SHARES") or 1))           # per symbol whose rule fires
 LIVE_MAX_LOSS_USD = float(os.environ.get("MANDEL_LIVE_MAX_LOSS_USD") or 40)    # realised, cumulative; then HALT
 HALT = STATE / "HALT"
+CLOSE_MISSED_EXIT = S.CLOSE_MISSED_EXIT                                        # 'reconcile' exit status: a closing order ended unfilled, a day or less to expiry
+COMMIT = S.checkout_commit()                                                   # read once, when the process starts: the code that writes this run's rows
 
 
 def configure(live: bool) -> None:
@@ -110,7 +122,7 @@ _DRY_ROWS: list = []                           # what this dry run has printed i
 
 
 def _journal(kind: str, payload: dict, dry: bool) -> None:
-    rec = {"ts": utcnow_iso(), "kind": kind, "dry_run": dry, **payload}
+    rec = {"ts": utcnow_iso(), "kind": kind, "dry_run": dry, "commit": COMMIT, **payload}
     if dry:
         _DRY_ROWS.append(json.loads(json.dumps({**rec, "dry_run": False}, default=str)))      # in the form the journal would hold
         print(json.dumps(rec, default=str, indent=1))
@@ -804,26 +816,27 @@ def phase_options(api, dry: bool) -> None:
             mid = None
         why = S.spread_exit(today, exp, st["credit"], mid)
         row = {"day": today, "state": st, "buyback_mid": mid, "exit": why}
-        if why and mid is None:
-            # No order is priced without a quote. Until 2026-12-15 the limit fell back to the spread's full width (the
-            # most it can ever cost, offered as a debit) the first time the 21-day rule fired on a leg with no quote.
-            row["no_order"] = "a leg has no quote: no closing order is sent without a price; checked again next session"
-        if why and mid is not None:
-            # closer to expiry the limit moves from the mid toward the quoted cost (sleeves.closing_limit)
-            try:
-                ask_side = round(float(qs["ap"]) - float(ql["bp"]), 2) if float(qs["ap"]) > 0 and float(ql["ap"]) > 0 else None
-            except (KeyError, TypeError, ValueError):
-                ask_side = None
-            limit, how = S.closing_limit(today, exp, mid, ask_side, abs(S.occ_strike(st["short"]) - S.occ_strike(st["long"])))
-            row.update({"buyback_ask_side": ask_side, "closing_limit": limit, "closing_price_rule": how})
+        short_q, long_q = S.leg_quote(snaps, st["short"]), S.leg_quote(snaps, st["long"])
+        limit = None
+        if why:
+            # The exit rule fired: price the closing order from the two legs' quotes, or send none and say why
+            # (sleeves.closing_columns, the wide sleeve's rule and quote test). Until 2026-12-15 a leg with no quote
+            # sent the spread's full width; until 2026-12-22 this caller stepped toward the quoted cost on any two
+            # positive asks (0.05 for a spread quoted worthless, 3.00 off a one-sided stub) and offered the full width
+            # days before a cash settlement that cannot cost more. 'buyback_mid' above stays the raw figure the exit
+            # rule read. The check is made again next session.
+            row.update(S.closing_columns(today, exp, short_q, long_q, abs(S.occ_strike(st["short"]) - S.occ_strike(st["long"])),
+                                         cash_settled=True))
+            limit = row["closing_limit"]
+        row.update(S.quoted_sides(short_q, long_q, opening=False))     # the legs as quoted, on every check (the wide row's columns)
         _journal("spread.check", row, dry)
-        if why and mid is not None:
+        if limit is not None:
             cid = f"m-xsp-close-{today}"
             # never a debit when the two mids say the book would pay to close (a negative mid went out as its absolute value)
             _send(api, spread_order(st["short"], st["long"], 1, limit, False, cid), dry)
             if not dry:
-                # The state stays, with the closing order's id, until the account shows the spread gone. A day limit at
-                # the mid can expire unfilled (both closing orders in the widened record did); renamed 'closed' at the
+                # The state stays, with the closing order's id, until the account shows the spread gone. A day limit
+                # order can end unfilled (both closing orders in the widened record did); renamed 'closed' at the
                 # send, the spread stayed in the account with no state naming it, a second one was planned beside it,
                 # and its expiry would have been recorded nowhere. While the short leg is held the next session's run
                 # checks it again and, if the exit still holds, sends a new closing order (the id carries the day).
@@ -957,11 +970,16 @@ def journal_official_prints(fills: list[dict], prefix: str, fetch=None, now: Opt
     return n
 
 
-def phase_reconcile(api) -> None:
+def phase_reconcile(api) -> int:
     """Journal every sleeve order the broker has closed in the last RECONCILE_DAYS that the journal does not hold yet,
     then the official prints those fills are scored against. 14 days, not 3: with a 3-day reach one failed reconcile
     on a Friday, or any longer outage, dropped fills from the registered record for good. The dedupe by
-    (client_order_id, status) is what makes the long reach safe to run daily."""
+    (client_order_id, status) is what makes the long reach safe to run daily.
+
+    Last, on the paper arm and from the journal and spread.json alone (no further request): one 'spread.close_missed' row
+    per XSP closing order that ended unfilled while the spread is still held (sleeves.missed_closes). Returns the exit
+    status: 0, or CLOSE_MISSED_EXIT when that spread has a day or less to its expiry, so the unit shows failed on the
+    evening it matters. Everything above is done by then. The live arm trades shares only and is never scanned."""
     since = (_now() - timedelta(days=reconcile_days(_rows(), _now()))).isoformat()
     fills = [o for o in api.orders("closed", after=since) if o.get("client_order_id", "").startswith("m-")]
     seen = _journaled("order.fill", ("client_order_id", "status"))
@@ -976,6 +994,13 @@ def phase_reconcile(api) -> None:
         n_prints = 0
         _journal("print.official.error", {"error": str(e)[:300]}, False)
     print(f"{len(fills)} Mandel orders reconciled ({len(new)} new), {n_prints} official prints journaled")
+    if getattr(api, "live", False):
+        return 0
+    try:
+        st = (json.loads(SPREAD_STATE.read_text()) if SPREAD_STATE.exists() else None) or None
+    except Exception as e:                     # noqa: BLE001 - reported below as "the check could not be made", exit 1
+        st = e
+    return S.report_missed_closes({"XSP": st}, _rows(), _now(), lambda kind, payload: _journal(kind, payload, False))
 
 
 VERIFY_MISMATCH = 3                                                            # 'verify' exit status: the account is not the one this state describes

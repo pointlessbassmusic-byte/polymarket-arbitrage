@@ -4,7 +4,8 @@ Widened asset sleeves (forward tests T-567 and T-568): more assets, holds up to 
 
     python -m mandel.live.wide close    [--dry-run]   # runs at 12:46 and 15:46 ET; acts only 4-16 min before that day's close
     python -m mandel.live.wide options  [--dry-run]   # runs at 12:27 and 15:27 ET; acts only 15-45 min before that day's close
-    python -m mandel.live.wide reconcile                # fills of the last 14 days the journal does not hold yet
+    python -m mandel.live.wide reconcile                # fills of the last 14 days the journal does not hold yet; exit 4 when a
+                                                        # closing order ended unfilled with a day or less to the spread's expiry
     python -m mandel.live.wide status
     python -m mandel.live.wide verify                   # read-only: is the account short the spreads the state files name? exit 3 if not
 
@@ -31,10 +32,21 @@ broker, typically while the box was down. That row carries the broker's activity
 assigned ETF put leaves shares in the account that no sleeve here manages. When the broker cannot be asked, or its
 answer contradicts the journal, the row is 'spread.unknown': the state file stays and nothing is planned for that
 underlying that day (alpaca.spread_opening has the rules). A state file is kept, with the closing order's id, after a
-closing order is SENT: the order is a day limit at the mid and both closing orders of the first eight weeks expired.
+closing order is SENT: a day limit order can end unfilled, and both closing orders of the first eight weeks did.
+
+The closing order's price (sleeves.closing_columns, since 2026-12-22): the mid more than 10 days from expiry, halfway to
+the quoted cost at 6 to 10 days, the quoted cost (short leg's ask minus long leg's bid) at 5 or fewer, never above the
+spread's width. It is priced from the same leg quotes the 'spread.check' row records, so those columns are no longer
+record-only: a leg that fails the quote test (sleeves.leg_quotes) means NO closing order that day, and legs quoted wider
+together than a quarter of the spread's width keep the limit at the mid. The row says which ('no_order',
+'step_skipped', 'cap_binds') and 'closing_price_rule' names the price used. Opening orders still go at the mid credit.
 
 The options phase acts once per underlying and session, inside its window: a 'spread.plan' or 'spread.check' row for
-(underlying, today) in the journal stops a second run, as the paper runner's does.
+(underlying, today) in the journal stops a second run, as the paper runner's does. The reconcile writes one
+'spread.close_missed' row per closing order that ended unfilled while its spread is still held; that row is not a
+decision and stops nothing.
+
+Every journal row carries 'commit', the commit of the checkout the process runs from (sleeves.checkout_commit).
 """
 
 from __future__ import annotations
@@ -69,6 +81,8 @@ DECIDED_KINDS = ("spread.plan", "spread.check", "spread.orphan")
 VERIFY_MISMATCH = 3                                 # 'verify' exit status: the account is not the one this state describes
 RECONCILE_DAYS = 14                                 # broker fills read this far back (deduped by the journal); with 3, one
                                                     # failed reconcile on a Friday or any longer outage dropped fills for good
+CLOSE_MISSED_EXIT = S.CLOSE_MISSED_EXIT             # 'reconcile' exit status: a closing order ended unfilled, a day or less to expiry
+COMMIT = S.checkout_commit()                        # read once, when the process starts: the code that writes this run's rows
 
 
 # ------------------------------------------------------------------------------------------------ calendar --
@@ -159,24 +173,21 @@ def plan_spread(underlying: str, today: date, spot: float, book: dict, budget: f
 
 
 def quoted_sides(short_q, long_q, opening: bool) -> dict:
-    """Record-only columns for T-568's read (decision 2026-12-21): the two legs' bid and ask as seen at the decision and
-    the spread priced on the side a taker would get. Opening: credit at the short leg's bid minus the long leg's ask.
-    Closing: debit at the short leg's ask minus the long leg's bid. The order itself still goes at the mid; these columns
-    change no order. The feed is Alpaca's indicative option feed. A missing or one-sided leg gives None, never a guess."""
-    try:
-        (sb, sa), (lb, la) = (float(short_q[0]), float(short_q[1])), (float(long_q[0]), float(long_q[1]))
-    except (TypeError, ValueError, IndexError):
-        return {"quotes": None, "quoted_width": None, ("credit_bid_side" if opening else "buyback_ask_side"): None}
-    if min(sb, sa, la) <= 0 or lb < 0 or sa < sb or la < lb:
-        return {"quotes": None, "quoted_width": None, ("credit_bid_side" if opening else "buyback_ask_side"): None}
-    out = {"quotes": {"short": [sb, sa], "long": [lb, la], "feed": "indicative"}, "quoted_width": round((sa - sb) + (la - lb), 2)}
-    out["credit_bid_side" if opening else "buyback_ask_side"] = round(sb - la, 2) if opening else round(sa - lb, 2)
-    return out
+    """The quote columns of a 'spread.plan' or 'spread.check' row (sleeves.quoted_sides): the two legs' bid and ask as
+    seen at the decision, their summed width, and the spread priced on the side a taker would get. Opening: the credit
+    at the short leg's bid minus the long leg's ask. Closing: the debit at the short leg's ask minus the long leg's bid.
+    The feed is Alpaca's indicative option feed. A missing, one-sided or crossed leg gives None, never a guess.
+
+    On an OPENING row these are record columns for T-568's read (decision 2026-12-21): the opening order goes at the mid
+    credit whatever they say. On a CLOSING row they are not record-only any more. Since 2026-12-22 the closing order is
+    priced from the same legs through the same test (sleeves.leg_quotes): 'buyback_ask_side' is the quoted cost the
+    limit steps toward, and legs that give None here get no closing order at all. So a change to that test changes
+    orders, and loosening it is the owner's decision."""
+    return S.quoted_sides(short_q, long_q, opening)
 
 
 def _leg_quote(snapshots: dict, sym: str):
-    q = ((snapshots or {}).get(sym) or {}).get("latestQuote") or {}
-    return (q.get("bp"), q.get("ap")) if q else None
+    return S.leg_quote(snapshots, sym)
 
 
 # -------------------------------------------------------------------------------------------------- runner --
@@ -185,7 +196,7 @@ _DRY_ROWS: list = []                           # what this dry run has printed i
 
 
 def _journal(kind: str, payload: dict, dry: bool) -> None:
-    rec = {"ts": datetime.now(ET).isoformat(timespec="seconds"), "kind": kind, "dry_run": dry, **payload}
+    rec = {"ts": datetime.now(ET).isoformat(timespec="seconds"), "kind": kind, "dry_run": dry, "commit": COMMIT, **payload}
     if dry:
         _DRY_ROWS.append(json.loads(json.dumps({**rec, "dry_run": False}, default=str)))      # in the form the journal would hold
         print(json.dumps(rec, default=str, indent=1)); return
@@ -541,24 +552,25 @@ def phase_options(api, dry: bool, now: Optional[datetime] = None) -> None:
                 mid = None
             why = S.spread_exit(today, exp, st["credit"], mid)
             row = {"underlying": u, "day": today, "state": st, "buyback_mid": mid, "exit": why}
-            row.update(quoted_sides(_leg_quote(sn, st["short"]), _leg_quote(sn, st["long"]), opening=False))
-            if why and mid is None:
-                # No order is priced without a quote. Until 2026-12-15 the limit fell back to the spread's full width
-                # (5.00 on GLD: the most the spread can ever cost, offered as a debit) the first time the 21-day rule
-                # fired on a leg with no quote. The check is made again next session.
-                row["no_order"] = "a leg has no quote: no closing order is sent without a price; checked again next session"
-            if why and mid is not None:
-                # closer to expiry the limit moves from the mid toward the quoted cost (sleeves.closing_limit)
-                limit, how = S.closing_limit(today, exp, mid, row.get("buyback_ask_side"), abs(S.occ_strike(st["short"]) - S.occ_strike(st["long"])))
-                row.update({"closing_limit": limit, "closing_price_rule": how})
+            short_q, long_q = _leg_quote(sn, st["short"]), _leg_quote(sn, st["long"])
+            limit = None
+            if why:
+                # The exit rule fired: price the closing order from the two legs' quotes, or send none and say why
+                # (sleeves.closing_columns). No order goes out unless BOTH legs pass the one quote test. Until
+                # 2026-12-15 a leg with no quote sent the spread's full width (5.00 on GLD); until 2026-12-22 legs the
+                # test rejected were still priced at their own mid (short 0.00 x 12.00: 5.00 again). 'buyback_mid' above
+                # stays the raw figure the exit rule read. The check is made again next session.
+                row.update(S.closing_columns(today, exp, short_q, long_q, abs(S.occ_strike(st["short"]) - S.occ_strike(st["long"]))))
+                limit = row["closing_limit"]
+            row.update(quoted_sides(short_q, long_q, opening=False))
             _journal("spread.check", row, dry)
-            if why and mid is not None:
+            if limit is not None:
                 cid = f"w-{u}-close-{today}"
                 # never a debit when the two mids say the book would pay to close (a negative mid went out as its absolute value)
                 _send(api, spread_order(st["short"], st["long"], 1, limit, False, cid), dry)
                 if not dry:
                     # The state stays, with the closing order's id, until the account shows the spread gone: a day limit
-                    # at the mid can expire (USO 2026-10-30 and GLD 2026-11-05 both did, and each spread then sat in the
+                    # can end unfilled (USO 2026-10-30 and GLD 2026-11-05 both did, and each spread then sat in the
                     # account with no state file naming it). While the short leg is held, the next session checks again
                     # and sends a new closing order if the exit still holds (the id carries the day).
                     _write_state(path, {**st, "closing": [*(st.get("closing") or []), cid]})
@@ -579,7 +591,24 @@ def phase_options(api, dry: bool, now: Optional[datetime] = None) -> None:
                                             "credit": plan.credit_mid, "opened": today.isoformat()}))
 
 
-def phase_reconcile(api, now: Optional[datetime] = None) -> None:
+def _named_spreads() -> dict:
+    """{underlying: the live state file's content, None when there is none, or the exception raised reading it}."""
+    out: dict = {}
+    for u in SPREADS:
+        path = STATE / f"spread-{u}.json"
+        try:
+            out[u] = (json.loads(path.read_text()) if path.exists() else None) or None
+        except Exception as e:                 # noqa: BLE001 - reported by the caller for this underlying; the others are still read
+            out[u] = e
+    return out
+
+
+def phase_reconcile(api, now: Optional[datetime] = None) -> int:
+    """Journal the fills of the last RECONCILE_DAYS that the journal does not hold yet. Then, from the journal and the
+    state files alone (no further request), one 'spread.close_missed' row per closing order that ended unfilled while
+    its spread is still held (sleeves.missed_closes). Returns the exit status: 0, or CLOSE_MISSED_EXIT when such a
+    spread has a day or less to its expiry, so that the unit shows failed on the evening it matters. On 2026-12-15..18
+    the GLD closing orders expired four evenings running and nothing but an 'order.fill ... expired' row said so."""
     from mandel.live.runner import reconcile_days          # after an outage the reach stretches to the journal's last order row
     now = now or datetime.now(ET)
     since = (now - timedelta(days=max(RECONCILE_DAYS, reconcile_days(_rows(), now)))).isoformat()
@@ -592,6 +621,7 @@ def phase_reconcile(api, now: Optional[datetime] = None) -> None:
                                                       "filled_avg_price", "time_in_force", "status", "filled_at",
                                                       "order_class")}, False)
     print(f"{len(fills)} widened-sleeve orders reconciled ({len(new)} new)")
+    return S.report_missed_closes(_named_spreads(), _rows(), now.astimezone(ET), lambda kind, payload: _journal(kind, payload, False))
 
 
 def phase_status(api) -> None:

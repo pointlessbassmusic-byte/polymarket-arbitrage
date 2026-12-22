@@ -13,6 +13,13 @@ from its own env file and keeps its own state and journal.
 Order of sends on an entry: the SHORT leg first. If the broker rejects it (no borrow), the long leg is not sent and
 the pair sits out that meeting, journalled. An exit closes only what the state file names, never more than the
 account holds, and never flips a position.
+
+Every run of 'close' or 'reconcile' ends with one 'pairs.heartbeat' row (the phase, the day and what the run did),
+whatever it did: before 2026-12-22 a weekend, a holiday, a run outside the window, a second run, a KILL file and a
+reconcile with nothing new all wrote nothing, so in the pushed journal a box that had stopped looked like a quiet week.
+A run that fails, is stopped by the KILL file or cannot open the broker client writes the row too, and exits as it did
+before. A weekday with no heartbeat is now a day on which no run reached its end: the box was off, the timer did not
+fire, or the process was killed. Every row carries 'commit', the commit of the checkout the process runs from.
 """
 from __future__ import annotations
 
@@ -26,11 +33,14 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from mandel.live.sleeves import checkout_commit
+
 ET = ZoneInfo("America/New_York")
 STATE = Path(os.environ.get("MANDEL_PAIRS_STATE") or (Path.home() / "mandel-pairs-state"))
 JOURNAL = STATE / "journal.jsonl"
 KILL = STATE / "KILL"
 HELD = STATE / "pairs.json"
+COMMIT = checkout_commit()     # read once, when the process starts: the code that writes this run's rows
 LEG_USD = float(os.environ.get("MANDEL_PAIRS_LEG_USD") or 300)
 PAIRS = (("EFA", "SPY"), ("SLV", "GLD"), ("SPHB", "SPLV"), ("XLK", "XLU"), ("XLY", "XLP"))     # (long, short); the last is a separate column
 BASKET = PAIRS[:4]
@@ -85,7 +95,7 @@ def _order(sym: str, qty: int, side: str, day: date) -> dict:
 
 
 def _journal(kind: str, payload: dict, dry: bool) -> None:
-    rec = {"ts": datetime.now(ET).isoformat(timespec="seconds"), "kind": kind, "dry_run": dry, **payload}
+    rec = {"ts": datetime.now(ET).isoformat(timespec="seconds"), "kind": kind, "dry_run": dry, "commit": COMMIT, **payload}
     if dry:
         print(json.dumps(rec, default=str, indent=1)); return
     STATE.mkdir(parents=True, exist_ok=True)
@@ -137,7 +147,8 @@ def _write_held(st: dict) -> None:
     os.replace(tmp, HELD)
 
 
-def phase_close(api, dry: bool, now: datetime | None = None) -> None:
+def phase_close(api, dry: bool, now: datetime | None = None) -> str:
+    """Decide and send today's closing orders. Returns one short line saying what the run did, for the heartbeat row."""
     from mandel.live.alpaca import sessions_around
     from mandel.live.wide import in_close_window
     if getattr(api, "live", False):
@@ -148,11 +159,11 @@ def phase_close(api, dry: bool, now: datetime | None = None) -> None:
     today = now.date()
     cal = sessions_around(api.calendar((today - timedelta(days=10)).isoformat(), (today + timedelta(days=40)).isoformat()), today)
     if today not in cal:
-        print("not a session"); return
+        print("not a session"); return "not a session: nothing to do"
     if not dry and not in_close_window(now, cal[today]):
-        print("outside the close window: nothing sent"); return
+        print("outside the close window: nothing sent"); return "outside the close window: nothing sent"
     if not dry and any(r.get("kind") == "pairs.decision" and str(r.get("day")) == str(today) for r in _rows()):
-        print("already decided today"); return
+        print("already decided today"); return "already decided today: nothing more sent"
     st = _held()
     act = action(today, list(cal), bool(st))
     positions = {p["symbol"]: int(float(p["qty"])) for p in api.positions()}
@@ -165,7 +176,7 @@ def phase_close(api, dry: bool, now: datetime | None = None) -> None:
             _send(api, o, dry)
         if not dry:
             HELD.unlink(missing_ok=True)
-        return
+        return f"decided {act}: {len(orders)} closing order(s)"
     if act == "enter":
         syms = sorted({s for pr in PAIRS for s in pr})
         snap = api.stock_snapshots(syms)
@@ -186,8 +197,9 @@ def phase_close(api, dry: bool, now: datetime | None = None) -> None:
                 _journal("pairs.void", {"day": today, "pair": f"{lo}-{sh}", "reason": "the long leg was rejected; the short leg is closed at the exit"}, False)
         if legs and not dry:
             _write_held({"entry_day": str(today), "legs": legs})
-        return
+        return f"decided enter: {len(plan)} pair(s) planned, {len(legs)} leg(s) accepted"
     _journal("pairs.decision", {"day": today, "action": act, "legs": st.get("legs")}, dry)
+    return f"decided {act}: no order"
 
 
 MARK_HHMM = (14, 0)        # the scheduled statement time; a record-only column (decision recorded 2026-12-21)
@@ -220,7 +232,9 @@ def phase_mark(api, now: datetime) -> None:
         _journal("mark.failed", {"day": today, "error": f"{type(e).__name__}: {e}"[:300]}, False)
 
 
-def phase_reconcile(api, now: datetime | None = None) -> None:
+def phase_reconcile(api, now: datetime | None = None) -> str:
+    """Journal the 14:00 marks (decision days) and the fills not yet journaled. Returns the line it prints, for the
+    heartbeat row."""
     now = now or datetime.now(ET)
     phase_mark(api, now)
     fills = [o for o in api.orders("closed", after=(now - timedelta(days=14)).isoformat())
@@ -230,7 +244,20 @@ def phase_reconcile(api, now: datetime | None = None) -> None:
     for o in new:
         _journal("order.fill", {k: o.get(k) for k in ("client_order_id", "symbol", "side", "qty", "filled_qty",
                                                       "filled_avg_price", "status", "filled_at")}, False)
-    print(f"{len(fills)} pairs orders reconciled ({len(new)} new)")
+    done = f"{len(fills)} pairs orders reconciled ({len(new)} new)"
+    print(done)
+    return done
+
+
+def _heartbeat(phase: str, outcome: str, dry: bool) -> None:
+    """One 'pairs.heartbeat' row for this run: the phase, the day and what the run did. It sends nothing and decides
+    nothing. A dry run prints it like every other row. If the journal itself cannot be written the traceback is shown
+    and the run's own exit status stands."""
+    try:
+        text = " ".join(str(outcome).replace(str(STATE), "<state>").split())[:200]      # the journal is pushed: no local path in it
+        _journal("pairs.heartbeat", {"phase": phase, "day": datetime.now(ET).date(), "outcome": text}, dry)
+    except Exception:  # noqa: BLE001 - the heartbeat must never change what the run did or how it exits
+        traceback.print_exc()
 
 
 def main(argv=None) -> int:
@@ -239,22 +266,39 @@ def main(argv=None) -> int:
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args(argv)
     from mandel.live.alpaca import Alpaca
-    api = Alpaca(live=False)
     if a.phase == "status":
+        Alpaca(live=False)                     # as before: status needs the keys set, asks the broker nothing and writes no row
         print(json.dumps({"paper": True, "held": _held(), "kill": KILL.exists(), "state": str(STATE),
                           "next_decision_day": min((str(d) for d in DECISION_DAYS if d >= datetime.now(ET).date()), default=None)}, indent=1))
         return 0
-    if a.phase == "reconcile":
-        phase_reconcile(api); return 0
+    outcome = "the run did not finish"
     try:
-        phase_close(api, a.dry_run); return 0
-    except Exception as e:  # noqa: BLE001 - one row, the traceback, a non-zero exit
-        traceback.print_exc()
+        # The client is opened inside the run: a box whose keys are gone exits exactly as it did (the error, non-zero),
+        # and the heartbeat below says that it ran and why it stopped.
+        api = Alpaca(live=False)
+        if a.phase == "reconcile":
+            outcome = phase_reconcile(api)
+            return 0
         try:
-            _journal("phase.failed", {"phase": "close", "day": datetime.now(ET).date(), "error": f"{type(e).__name__}: {e}"[:300]}, a.dry_run)
-        except Exception:  # noqa: BLE001
+            outcome = phase_close(api, a.dry_run)
+            return 0
+        except Exception as e:  # noqa: BLE001 - one row, the traceback, a non-zero exit
             traceback.print_exc()
-        return 1
+            outcome = f"failed: {type(e).__name__}: {e}"
+            try:
+                _journal("phase.failed", {"phase": "close", "day": datetime.now(ET).date(), "error": f"{type(e).__name__}: {e}"[:300]}, a.dry_run)
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
+            return 1
+    except SystemExit:
+        # the user's stop, not a failure: the exit goes on as before, and the row says the box ran and was stopped
+        outcome = "KILL file present: no orders" if KILL.exists() else "stopped before any order"
+        raise
+    except Exception as e:  # noqa: BLE001 - the reconcile fails as it did before (traceback, non-zero exit); the row says so
+        outcome = f"failed: {type(e).__name__}: {e}"
+        raise
+    finally:
+        _heartbeat(a.phase, outcome, a.dry_run)
 
 
 if __name__ == "__main__":

@@ -14,6 +14,10 @@ Writes ``strategies.json`` (one row per test, the dashboard's table) and appends
     archived option-chain capture days for T-541 / T-542, event days since registration for T-543;
   * the children's tests from ``state/children/forward_tests.json`` (their own figures, unverified).
 
+The two option-spread tests (T-560, T-568) count every spread that has ended, however it ended, with the broker's own
+figures (``ended_spreads``, ledger seq 7839). ``account_check.json`` lists, by symbol and side only, each holding of the
+paper account that no journal row explains.
+
 The journal defaults to MANDEL_PAPER_STATE/journal.jsonl; point --journal at a copy of the Linode's journal.
 """
 
@@ -23,6 +27,7 @@ import argparse
 import gzip
 import json
 import os
+import re
 from collections.abc import Mapping
 from datetime import date, timedelta
 from pathlib import Path
@@ -86,6 +91,7 @@ IBS2_SHADOW_FROM = "2026-12-22"   # T-959: forward only, the session after its r
 IBS2_COST_BP = 2.0
 QE_SHADOW_FROM = "2026-12-30"     # the session before the first forward quarter end (2026-12-31)
 LIVE_JOURNAL = MANDEL_ROOT / "state" / "linode" / "live_journal" / "journal.jsonl"      # branch live/journal (import_linode)
+PAIRS_JOURNAL = MANDEL_ROOT / "state" / "linode" / "pairs_journal" / "journal.jsonl"    # branch pairs/journal, once it is pushed
 
 
 def _registry() -> dict:
@@ -469,6 +475,423 @@ def spread_closes(journal: list[dict], marker: str) -> tuple:
     return normal, outage
 
 
+# --------------------------------------------------------------------------- ended spreads (ledger seq 7839) --
+#
+# Ledger seq 7839 (forward.amendment for T-560 and T-568, 2026-12-22), registered before the first closing order priced
+# off the mid: "a spread counts in the read once it has ended, however it ended: our own closing fill, assignment or
+# exercise, expiry, or a close-out by the broker. Its P&L is taken from the broker's records of what happened to each
+# leg. Where the broker's records cannot price an end, it is booked at the spread's maximum loss." The leg "no loss
+# beyond the declared maximum" is judged on every ended spread, and each read is reported pooled and split by the rule
+# that priced the close. Until then a cycle counted only when one of our own closing orders filled: a spread that was
+# assigned, expired or was closed out by the broker was "gone, no P&L booked", and those are the worst trips.
+SPREAD_RULE_GROUPS = ("mid", "halfway", "quoted cost", "none")       # what a closing_price_rule label starts with
+END_ACTIVITIES = ("OPEXP", "OPASN", "OPEXC", "OPXRC")               # the broker's end-of-contract rows (alpaca.OPTION_END_ACTIVITIES)
+BY_OUR_ORDER, BY_ASSIGNMENT, BY_EXPIRY = "closed by our order", "assigned or exercised", "expired"
+BY_CLOSE_OUT, NO_RECORD = "closed out by fills that were not ours", "gone with no record of how"
+_OCC = re.compile(r"^([A-Z]{1,6})(\d{2})(\d{2})(\d{2})([CP])(\d{8})$")
+
+
+def _num(x) -> Optional[float]:
+    """A finite number, or None. Journal values arrive as strings, numbers or null."""
+    if isinstance(x, bool):
+        return None
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if v == v and abs(v) != float("inf") else None
+
+
+def _iso_day(x) -> Optional[str]:
+    try:
+        return date.fromisoformat(str(x)[:10]).isoformat()
+    except ValueError:
+        return None
+
+
+def _occ(sym) -> Optional[dict]:
+    """Root, expiry and strike of an OCC option symbol (GLD261218P00340000), or None when the text is not one."""
+    m = _OCC.match(str(sym or ""))
+    if not m:
+        return None
+    try:
+        expiry = date(2000 + int(m.group(2)), int(m.group(3)), int(m.group(4))).isoformat()
+    except ValueError:
+        return None
+    return {"root": m.group(1), "expiry": expiry, "strike": int(m.group(6)) / 1000.0}
+
+
+def _spread_label(short, long_) -> str:
+    """'GLD 340/335' for a spread's two legs; '?' stands for a leg the row does not name."""
+    so, lo = _occ(short), _occ(long_)
+    return (f"{so['root']} {so['strike']:g}/" + (f"{lo['strike']:g}" if lo else "?")) if so else "?"
+
+
+def _order_legs(order) -> dict:
+    """{'buy': symbol, 'sell': symbol} of a two-leg order as sent. A side the order does not carry is None."""
+    out = {"buy": None, "sell": None}
+    legs = order.get("legs") if isinstance(order, dict) else None
+    for leg in legs if isinstance(legs, list) else []:
+        if isinstance(leg, dict) and leg.get("side") in out and out[leg["side"]] is None:
+            out[leg["side"]] = leg.get("symbol")
+    return out
+
+
+def closing_rule_group(label) -> str:
+    """The group a closing rule label reports under: what it starts with ('mid', 'halfway', 'quoted cost'), else 'none'.
+    'none' holds every end that no closing rule priced, which is every spread no order of ours closed."""
+    s = str(label or "").strip().lower()
+    return next((g for g in SPREAD_RULE_GROUPS[:3] if s.startswith(g)), "none")
+
+
+def _is_outage(opened: Optional[str], ended: Optional[str]) -> bool:
+    return bool(opened and ended and opened <= OUTAGE_OPENED_BY and ended >= OUTAGE_CLOSED_FROM)
+
+
+def _act_day(a: dict) -> Optional[str]:
+    when = str(a.get("date") or "")
+    return nyse.ny_date(when) or _iso_day(when)
+
+
+def _leg_end(acts: list, sym, short_leg: bool) -> dict:
+    """How one contract of a spread left the account, from the broker's rows on that contract: {'kind', ...}. kind is
+    'fill' (the short leg bought back, or the long leg sold; with 'price'), 'expired', 'assigned' or 'exercised' (with
+    'net', the cash on the row), 'unclear' (rows that are not one contract leaving once) or None (no end on the
+    record). The fill that opened the leg is not an end."""
+    mine = [a for a in acts if isinstance(a, dict) and a.get("symbol") == sym]
+    ends = [a for a in mine if str(a.get("type") or "") in END_ACTIVITIES]
+    side = "buy" if short_leg else "sell"
+    closes = [a for a in mine if str(a.get("type") or "") not in END_ACTIVITIES and str(a.get("side") or "").lower().startswith(side)]
+    rows = closes or ends
+    if not rows:
+        return {"kind": None}
+    if (closes and ends) or len(rows) != 1 or abs(_num(rows[0].get("qty")) or 0.0) != 1:
+        return {"kind": "unclear"}
+    a, day = rows[0], _act_day(rows[0])
+    if closes:
+        price = _num(a.get("price"))
+        return {"kind": "fill", "price": price, "day": day} if price is not None else {"kind": "unclear"}
+    typ = str(a.get("type"))
+    if typ == "OPEXP":
+        return {"kind": "expired", "day": day}
+    if typ == "OPASN" and short_leg:
+        return {"kind": "assigned", "net": _num(a.get("net_amount")), "day": day}
+    if typ in ("OPEXC", "OPXRC") and not short_leg:
+        return {"kind": "exercised", "net": _num(a.get("net_amount")), "day": day}
+    return {"kind": "unclear"}
+
+
+def _gone_end(row: dict, short, long_, width: Optional[float]) -> dict:
+    """How a spread that left the account ended and what the end cost, from the broker's activities on its
+    'spread.gone' row: {'how', 'text', 'debit', 'why', 'day'}. ``debit`` is the cost of ending one spread, per share.
+    It is None when the records do not price the end, and ``why`` then says what is missing: the caller books the
+    maximum loss. Both legs need an end on the record. Priced ends:
+
+      short bought back, long sold        the buy-back price minus the sale price (fills that no order of ours made)
+      short bought back, long expired     the buy-back price
+      short expired, long sold            minus the sale price
+      both expired                        nothing
+      short assigned, long exercised      the width: shares in at the short strike and out at the long strike. When the
+                                          two rows carry cash (a cash-settled index option) the cash is used, if it is
+                                          between nothing and the width
+      short assigned for cash, long       the cash on the assignment row, if it is at most the width
+      expired
+
+    An assignment with the long leg still there, or with no cash on the row, leaves shares nothing here can price."""
+    acts = row.get("activities")
+    if not isinstance(acts, list):
+        return {"how": NO_RECORD, "text": "the broker's activities could not be read when the row was written", "debit": None,
+                "why": "the broker's activities could not be read", "day": None}
+    s = _leg_end(acts, short, True) if short else {"kind": None}
+    l = _leg_end(acts, long_, False) if long_ else {"kind": None}
+    ks, kl = s["kind"], l["kind"]
+    out = {"how": {"fill": BY_CLOSE_OUT, "expired": BY_EXPIRY, "assigned": BY_ASSIGNMENT}.get(ks, NO_RECORD), "debit": None, "why": None,
+           "day": max((d for d in (s.get("day"), l.get("day")) if d), default=None)}
+    if ks == "fill" and kl == "fill":
+        out.update(debit=s["price"] - l["price"], text=f"the short leg was bought back at {s['price']:.2f} and the long leg sold at "
+                                                       f"{l['price']:.2f} by fills that no order of ours made")
+    elif ks == "fill" and kl == "expired":
+        out.update(debit=s["price"], text=f"the short leg was bought back at {s['price']:.2f} by a fill that no order of ours made; "
+                                          "the long leg expired")
+    elif ks == "expired" and kl == "fill":
+        out.update(how=BY_CLOSE_OUT, debit=-l["price"], text=f"the short leg expired; the long leg was sold at {l['price']:.2f} by a fill "
+                                                              "that no order of ours made")
+    elif ks == "expired" and kl == "expired":
+        out.update(debit=0.0, text="both legs expired")
+    elif ks == "assigned" and kl == "exercised":
+        cash = (s.get("net"), l.get("net"))
+        out["text"] = "the short leg was assigned and the long leg exercised"
+        if width is None:
+            out["why"] = "the row does not name both legs"
+        elif not any(cash):
+            out["debit"] = width
+            out["text"] += ": the shares went in at the short strike and out at the long strike"
+        elif None not in cash and -1e-9 <= -(cash[0] + cash[1]) / 100.0 <= width + 1e-9:
+            out["debit"] = max(-(cash[0] + cash[1]) / 100.0, 0.0)
+            out["text"] += " for cash"
+        else:
+            out["why"] = "the assignment and exercise rows carry cash that is not one spread's"
+    elif ks == "assigned" and kl == "expired" and s.get("net") and width is not None and 0 < -s["net"] / 100.0 <= width + 1e-9:
+        out.update(debit=-s["net"] / 100.0, text="the short leg was assigned for cash and the long leg expired")
+    elif ks == "assigned":
+        out.update(text="the short leg was assigned", why="the short leg was assigned and no row prices what became of the shares or of the long leg")
+    elif ks is None and kl is None:
+        out.update(text="the broker's activities hold no end for either leg", why="the broker's activities hold no end for either leg")
+    else:
+        leg = "short" if ks in (None, "unclear") else "long"
+        out.update(text=f"the broker's activities do not show one end for the {leg} leg",
+                   why=f"the broker's activities do not show one end for the {leg} leg")
+    return out
+
+
+def ended_spreads(journal: list[dict], open_marker: str, close_marker: str) -> list[dict]:
+    """One row per spread of a sleeve that has ended, however it ended (ledger seq 7839), oldest end first.
+
+    ``open_marker`` and ``close_marker`` pick the sleeve's orders by client id ('m-xsp-open' and 'm-xsp-close-' in the
+    paper journal, '-open-' and '-close-' in the widened one). A spread has ended when the journal holds a
+    'spread.closed' row for it, a 'spread.gone' row, or a filled closing order of ours whose 'spread.closed' row the
+    next run has yet to write. Dry-run rows are not read, and a spread is one row whatever the journal repeats.
+
+    Each row says how the spread ended (``how``, ``how_text``) and carries what the broker's records give:
+
+      credit      what the opening order filled at (its 'order.fill' row, else the broker's two opening leg fills in
+                  the activities). The state's own credit is the limit we sent: it sizes the maximum loss when no fill
+                  is on record (``credit_from`` 'state') and never prices a P&L;
+      debit       what ending one spread cost, per share: our closing order's fill price, or what ``_gone_end`` reads
+                  from the broker's rows on the two legs;
+      pnl_usd     (credit - debit) x 100 when both are the broker's (``priced``). Otherwise the end is booked at the
+                  maximum loss, (width - credit) x 100 (``at_max_loss``, with ``why_unpriced``), and the beyond-maximum
+                  leg is not judged on it (``beyond_max`` None). A row that does not name both legs has no figure;
+      beyond_max  the P&L is a loss larger than the declared maximum;
+      rule        the group of the closing rule that priced the end (closing_rule_group of the label on that day's
+                  'spread.check' row); 'none' when no order of ours ended the spread;
+      outage      opened on or before OUTAGE_OPENED_BY and ended on or after OUTAGE_CLOSED_FROM (ledger seq 6985):
+                  reported apart and not a cycle. The beyond-maximum leg is judged on it all the same."""
+    rows = [r for r in journal if isinstance(r, dict) and not r.get("dry_run")]
+    sent, fills = {}, {}
+    for r in rows:
+        o = r.get("order")
+        if r.get("kind") == "order.sent" and isinstance(o, dict) and o.get("client_order_id"):
+            sent[str(o["client_order_id"])] = o
+        elif r.get("kind") == "order.fill" and r.get("status") == "filled" and r.get("client_order_id"):
+            cid = str(r["client_order_id"])
+            if cid not in fills or _num(r.get("filled_avg_price")) is not None:      # journaled twice: keep a row with a price
+                fills[cid] = r
+    opening = {cid: _order_legs(o) for cid, o in sent.items() if open_marker in cid}
+    closing = {cid: _order_legs(o) for cid, o in sent.items() if close_marker in cid}
+    outage_ids = set(spread_closes(rows, close_marker)[1])
+
+    def state_for(cid: str) -> dict:
+        """The state of the spread a closing order bought back: the newest row naming that short leg up to its day."""
+        leg, st = (closing.get(cid) or {}).get("buy"), {}
+        for r in rows:
+            s = r.get("state")
+            if (isinstance(s, dict) and leg and s.get("short") == leg and str(r.get("day")) <= cid[-10:]
+                    and r.get("kind") in ("spread.check", "spread.restored", "spread.closed")):
+                st = s
+        return st
+
+    def entry(st: dict, short, long_, underlying) -> dict:
+        so, lo = _occ(short), _occ(long_)
+        return {"label": _spread_label(short, long_) if so else str(short or "?"), "underlying": underlying or (so or {}).get("root"),
+                "short": short, "long": long_, "expiry": _iso_day(st.get("expiry")) or (so or {}).get("expiry"),
+                "opened": _iso_day(st.get("opened")), "width": round(abs(so["strike"] - lo["strike"]), 4) if so and lo else None}
+
+    def credit_of(e: dict, st: dict, named, acts) -> tuple:
+        """(credit, where it comes from): the opening order's fill, else the broker's two opening leg fills, else the
+        state's own figure, else nothing."""
+        same = sorted(cid for cid, legs in opening.items() if cid in fills and legs == {"sell": e["short"], "buy": e["long"]})
+        pick = str(named) if named and str(named) in fills else None
+        if pick is None:
+            dated = [c for c in same if e["opened"] and c[-10:] == e["opened"]]
+            pick = dated[0] if len(dated) == 1 else same[0] if len(same) == 1 else None
+        if pick is not None:
+            p = _num(fills[pick].get("filled_avg_price"))
+            if p is not None and _num(fills[pick].get("filled_qty")) == 1:
+                return round(-p, 4) + 0.0, "opening fill"                           # a credit is a negative price on the fill row
+        if isinstance(acts, list) and e["long"]:
+            so = [a for a in acts if isinstance(a, dict) and a.get("symbol") == e["short"] and str(a.get("side") or "").lower().startswith("sell")]
+            lo = [a for a in acts if isinstance(a, dict) and a.get("symbol") == e["long"] and str(a.get("side") or "").lower().startswith("buy")]
+            if len(so) == 1 == len(lo) and all(abs(_num(a.get("qty")) or 0.0) == 1 and _num(a.get("price")) is not None for a in so + lo):
+                return round(_num(so[0]["price"]) - _num(lo[0]["price"]), 4), "broker activities"
+        own = _num(st.get("credit"))
+        return (own, "state") if own is not None else (None, None)
+
+    def finish(e: dict, st: dict, debit, why, named, acts) -> dict:
+        credit, source = credit_of(e, st, named, acts)
+        broker = source in ("opening fill", "broker activities")
+        if debit is not None and not broker:
+            why = "the opening fill is in neither the journal nor the broker's activities: the state's credit is our own limit, not a fill"
+        priced = debit is not None and broker
+        max_loss = None if e["width"] is None else round((e["width"] - (credit or 0.0)) * 100, 2)
+        pnl = round((credit - debit) * 100, 2) if priced else (0.0 - max_loss if max_loss is not None else None)
+        e.update(credit=credit, credit_from=source, max_loss_usd=max_loss, debit=round(debit, 4) + 0.0 if debit is not None else None,
+                 pnl_usd=pnl, priced=priced, at_max_loss=(not priced) and max_loss is not None,
+                 why_unpriced=None if priced else (why or "the row does not name both legs"),
+                 beyond_max=(pnl < -max_loss - 0.005) if priced and max_loss is not None else None)
+        return e
+
+    def sent_for(short) -> int:
+        return sum(1 for legs in closing.values() if short and legs["buy"] == short)
+
+    def rule_of(cid: str, short) -> tuple:
+        check = None
+        for r in rows:
+            s = r.get("state")
+            if r.get("kind") == "spread.check" and isinstance(s, dict) and s.get("short") == short and str(r.get("day")) == cid[-10:]:
+                check = r
+        label = (check or {}).get("closing_price_rule")
+        if label:
+            return closing_rule_group(label), str(label)
+        # A row written before the label existed (commit 8438a9a, 2026-12-22). The rule registered until then was a
+        # day limit at the mid (ledger seq 7093), so the order is the mid rule's when its limit is that day's mid.
+        limit, mid = _num((sent.get(cid) or {}).get("limit_price")), _num((check or {}).get("buyback_mid"))
+        if limit is not None and mid is not None and abs(limit - round(max(mid, 0.0), 2)) < 0.005:
+            return "mid", "mid (no label on the row: the limit sent is that day's mid, the rule registered before 2026-12-22)"
+        return "none", "no rule label on the row, and the limit sent cannot be shown to be that day's mid"
+
+    def by_our_order(st: dict, cid: str, kind: str, underlying, named, row_day) -> dict:
+        legs = closing.get(cid) or {"buy": None, "sell": None}
+        e = entry(st, st.get("short") or legs["buy"], st.get("long") or legs["sell"], underlying)
+        fill = fills.get(cid)
+        price, why = _num((fill or {}).get("filled_avg_price")), None
+        if price is None:
+            why = "our closing order filled and the journal does not hold its price yet"
+        elif _num(fill.get("filled_qty")) != 1:
+            price, why = None, "the closing fill is not for exactly one spread"
+        e.update(how=BY_OUR_ORDER, how_text=f"our closing order {cid or '(not named on the row)'} filled" + (f" at {price:.2f}" if price is not None else ""),
+                 row=kind, closing_order=cid or None, closing_sent=sent_for(e["short"]),
+                 ended=_iso_day(cid[-10:]) or nyse.ny_date((fill or {}).get("filled_at")) or _iso_day(row_day))
+        e["rule"], e["rule_label"] = rule_of(cid, e["short"])
+        e["outage"] = (cid in outage_ids) if fill is not None else _is_outage(e["opened"], e["ended"])
+        return finish(e, st, price, why, named, None)
+
+    def gone(r: dict) -> dict:
+        st = r.get("state") if isinstance(r.get("state"), dict) else {}
+        e = entry(st, st.get("short"), st.get("long"), r.get("underlying"))
+        end = _gone_end(r, e["short"], e["long"], e["width"])
+        expiry, day = e["expiry"], _iso_day(r.get("day"))
+        passed = bool(expiry and (r.get("past_expiry") or (day and expiry <= day)))
+        e.update(how=end["how"], how_text=end["text"], row="spread.gone", closing_order=None, closing_sent=sent_for(e["short"]),
+                 ended=end["day"] or (expiry if passed else day), rule="none", rule_label="none: no closing order of ours ended it")
+        e["outage"] = _is_outage(e["opened"], e["ended"])
+        return finish(e, st, end["debit"], end["why"], r.get("opening_order"), r.get("activities"))
+
+    out: dict = {}
+
+    def keep(e: dict) -> None:
+        key = (e["short"], e["opened"]) if e["short"] else ("?", len(out))
+        old = out.get(key)
+        # one spread, one row: the first row stands unless a later one is the first the records can price. A spread our
+        # own order closed is never re-read as gone.
+        if old is None or (e["priced"] and not old["priced"] and (old["how"] != BY_OUR_ORDER or e["how"] == BY_OUR_ORDER)):
+            out[key] = e
+
+    named = set()
+    for r in rows:
+        if r.get("kind") == "spread.closed":
+            cid = str(r.get("closing_order") or "")
+            named.add(cid)
+            st = {**state_for(cid), **(r.get("state") if isinstance(r.get("state"), dict) else {})}
+            keep(by_our_order(st, cid, "spread.closed", r.get("underlying"), r.get("opening_order"), r.get("day")))
+    for cid in sorted(c for c in fills if close_marker in c and c not in named):
+        keep(by_our_order(state_for(cid), cid, "order.fill", None, None, None))
+    for r in rows:
+        if r.get("kind") == "spread.gone":
+            keep(gone(r))
+    return sorted(out.values(), key=lambda e: (e["ended"] or "9999", e["opened"] or "", str(e["short"])))
+
+
+def ended_read(ended: list[dict]) -> dict:
+    """The read over a sleeve's ended spreads (``ended_spreads``), pooled and split by the closing rule that priced each
+    end. ``counted`` leaves out the outage trips (ledger seq 6985), which ``outage`` reports apart; ``all`` is every
+    ended spread. ``beyond_max`` names every ended spread that lost more than its declared maximum, outage trip or not,
+    and ``not_judged`` the ones that leg cannot be judged on (booked at the maximum loss, or with no figure)."""
+    def part(rows: list) -> dict:
+        booked = [e["pnl_usd"] for e in rows if e["pnl_usd"] is not None]
+        return {"n": len(rows), "pnl_usd": round(sum(booked), 2) if booked else None,
+                "mean_usd": round(sum(booked) / len(booked), 2) if booked else None,
+                "at_max_loss": sum(1 for e in rows if e["at_max_loss"]), "no_figure": sum(1 for e in rows if e["pnl_usd"] is None),
+                "beyond_max": sum(1 for e in rows if e["beyond_max"])}
+    counted = [e for e in ended if not e["outage"]]
+    by_how: dict = {}
+    for e in ended:
+        by_how[e["how"]] = by_how.get(e["how"], 0) + 1
+    return {"counted": part(counted), "by_rule": {g: part([e for e in counted if e["rule"] == g]) for g in SPREAD_RULE_GROUPS},
+            "outage": part([e for e in ended if e["outage"]]), "all": part(ended),
+            "all_by_rule": {g: part([e for e in ended if e["rule"] == g]) for g in SPREAD_RULE_GROUPS}, "by_how": by_how,
+            "beyond_max": [f"{e['label']}: {e['pnl_usd']:+.2f} USD against {e['max_loss_usd']:.2f}" for e in ended if e["beyond_max"]],
+            "not_judged": [e["label"] for e in ended if e["beyond_max"] is None]}
+
+
+def ended_words(read: dict) -> str:
+    """The ended spreads as the tail of a status line (``read`` from ``ended_read``); empty when none has ended."""
+    a, c, o = read["all"], read["counted"], read["outage"]
+    if not a["n"]:
+        return ""
+    out = (f"; {a['n']} spread(s) ended ({', '.join(f'{n} {how}' for how, n in read['by_how'].items())}): {c['n']} counted"
+           + (f" at {c['pnl_usd']:+.2f} USD" if c["pnl_usd"] is not None else ""))
+    if o["n"]:
+        out += f", {o['n']} outage trip(s) reported apart" + (f" at {o['pnl_usd']:+.2f} USD" if o["pnl_usd"] is not None else "")
+    if a["at_max_loss"]:
+        out += (f"; {a['at_max_loss']} booked at the maximum loss because the broker's records do not price the end "
+                "(the beyond-maximum leg is not judged on them)")
+    if a["no_figure"]:
+        out += f"; {a['no_figure']} with no figure (the journal does not name both legs)"
+    if read["beyond_max"]:
+        out += f"; {len(read['beyond_max'])} lost more than the declared maximum loss ({'; '.join(read['beyond_max'][:3])})"
+    return out
+
+
+def close_missed(journal: list[dict], ended: list[dict]) -> dict:
+    """The 'spread.close_missed' rows of a journal: a closing order that was due and ended unfilled while its spread was
+    still held (the reconcile writes one row per closing id). ``rows`` is one entry per closing id, oldest first.
+    ``open`` is the newest entry of each spread that no later row records as ended: an exit that was due is still
+    open, and that is the warning. A field a row does not carry is None; the row is listed all the same."""
+    seen, rows = set(), []
+    for r in journal:
+        if not isinstance(r, dict) or r.get("kind") != "spread.close_missed" or r.get("dry_run"):
+            continue
+        cid = str(r.get("closing_id") or "")
+        if cid and cid in seen:
+            continue
+        seen.add(cid)
+        rows.append({"day": _iso_day(r.get("day")) or _iso_day(cid[-10:]), "label": _spread_label(r.get("short"), r.get("long")),
+                     "underlying": r.get("underlying") or (_occ(r.get("short")) or {}).get("root"), "short": r.get("short"),
+                     "long": r.get("long"), "expiry": r.get("expiry"), "days_to_expiry": r.get("days_to_expiry"),
+                     "closing_id": cid or None, "last_limit": r.get("last_limit"), "reason": r.get("reason"),
+                     # the rule that priced the order that missed, as the row labels it (None on a row without the label)
+                     "rule": closing_rule_group(r.get("closing_price_rule")) if r.get("closing_price_rule") else None,
+                     "rule_label": r.get("closing_price_rule")})
+    newest, over = {}, {}
+    for x in rows:
+        newest[x["short"] or x["closing_id"] or len(newest)] = x
+    for e in ended:
+        if e["short"]:
+            over[e["short"]] = max(over.get(e["short"], ""), e["ended"] or "9999")
+    still = [x for x in newest.values() if not (x["short"] in over and (x["day"] or "") <= over[x["short"]])]
+    return {"n": len(rows), "rows": rows, "open": still}
+
+
+def missed_words(m: dict) -> str:
+    """Missed closes as the tail of a status line (``m`` from ``close_missed``): a warning while a due close is open."""
+    if not m["n"]:
+        return ""
+
+    def one(x: dict) -> str:
+        # The days left are the row's, counted on the day it was written: the line names that day and the expiry, so
+        # it reads true whenever it is read.
+        limit = _num(x["last_limit"])
+        left = (f"{x['days_to_expiry']} day(s) left on {x['day'] or 'the day of the row'}" if x["days_to_expiry"] is not None
+                else "days left not on the row")
+        return (f"{x['label']} expiring {_iso_day(x['expiry']) or '?'}: {left}, last limit "
+                + (f"{limit:.2f}" if limit is not None else "not on the row"))
+    if m["open"]:
+        return (f"; WARNING: {len(m['open'])} spread(s) with a due close still open ({'; '.join(one(x) for x in m['open'][:3])}); "
+                f"{m['n']} closing order(s) missed in all (spread.close_missed rows)")
+    return f"; {m['n']} closing order(s) that were due went unfilled (spread.close_missed rows); each such spread has since ended"
+
+
 def spread_progress(journal: list[dict]) -> dict:
     opened = [r for r in journal if r.get("kind") == "order.sent" and str((r.get("order") or {}).get("client_order_id", "")).startswith("m-xsp-open")]
     closed = [r for r in journal if r.get("kind") == "order.sent" and str((r.get("order") or {}).get("client_order_id", "")).startswith("m-xsp-close")]
@@ -479,17 +902,21 @@ def spread_progress(journal: list[dict]) -> dict:
                    and str(r.get("client_order_id", "")).startswith("m-xsp-open") and r.get("status") == "expired"})
     filled = len({str(r.get("client_order_id")) for r in journal if r.get("kind") == "order.fill"
                   and str(r.get("client_order_id", "")).startswith("m-xsp-open") and r.get("status") == "filled"})
-    # A cycle counts when one of our closing orders FILLED, by order id. Until 2026-12-10 it counted closing orders
-    # SENT; a closing order is now sent again on each session while the spread is still held (a day limit at the mid can
-    # expire), so the sends would count one spread several times. No closing order had been sent when this changed.
-    normal, outage = spread_closes(journal, "m-xsp-close-")
-    return {"n_now": len(normal), "opened": len(opened), "filled": filled, "expired": expired, "last_plan": last,
+    # A cycle is a spread that has ENDED, however it ended (ledger seq 7839), outage trips apart. Until 2026-12-22 it
+    # was a closing order of ours that FILLED, so a spread that expired or was assigned was no cycle and had no P&L;
+    # until 2026-12-10 it was a closing order SENT, which counted one spread once per session it stayed held.
+    _, outage = spread_closes(journal, "m-xsp-close-")
+    ended = ended_spreads(journal, "m-xsp-open", "m-xsp-close-")
+    read = ended_read(ended)
+    return {"n_now": read["counted"]["n"], "opened": len(opened), "filled": filled, "expired": expired, "last_plan": last,
             "closing_sent": len(closed),
-            "outage_closed": outage,                         # closed late after the outage: reported apart, not a cycle (seq 6985)
+            "outage_closed": outage,                         # our closing orders that filled late after the outage (seq 6985)
+            "ended": ended, "read": read,                    # every ended spread with how it ended, and the read over them
+            "close_missed": close_missed(journal, ended),    # closing orders that were due and ended unfilled
             # a run that found option positions on XSP with no state naming them and planned nothing (a person settles it)
             "orphan": sum(1 for r in journal if r.get("kind") == "spread.orphan"),
-            # a spread that was held and is no longer in the account with no closing order of ours (expired, assigned or
-            # closed by the broker during an outage): the row carries the broker's activities, no P&L is computed here
+            # 'spread.gone' rows: a spread that left the account with no closing order of ours (expired, assigned or
+            # closed by the broker). Each is in ``ended`` with the figures its row's activities give
             "gone": sum(1 for r in journal if r.get("kind") == "spread.gone"),
             "phase_missed": sum(1 for r in journal if r.get("kind") == "phase.missed" and r.get("phase") == "options"),
             "phase_failed": sum(1 for r in journal if r.get("kind") == "phase.failed" and r.get("phase") == "options")}
@@ -550,7 +977,14 @@ IBS3_ENTRY, IBS3_EXIT, IBS3_MAX = 0.30, 0.5, 5        # T-963: the child's confi
 def ibs_conditional_exit_shadow(journal: list[dict], sym: str = "SPYM") -> dict:
     """T-963, record only. Entry: a close decision on or after IBS2_SHADOW_FROM whose 15:45 snapshot IBS is below
     IBS3_ENTRY, while no shadow hold is open. Exit: the first later session whose snapshot IBS is above IBS3_EXIT, or the
-    IBS3_MAX-th session. Prices are the journal's official closes; sessions are the days carrying one."""
+    IBS3_MAX-th session. Prices are the journal's official closes; sessions are the days carrying one.
+
+    The down-day column (T-984, allowed beside the shadow by ledger seq 7763): each scored entry carries ``down_day``,
+    whether its entry day's official close is below the previous NYSE session's official close, and ``down_day`` in
+    the result gives the mean of the down-day entries beside the others. It filters nothing: the shadow's own count,
+    mean and t are over every entry, as registered. T-984 split on the dividend-adjusted return; the journal holds raw
+    closes, so on an ex-dividend day the sign can differ. An entry whose previous session has no print in the journal
+    is in neither group and is counted (``no_previous_close``)."""
     from mandel.live.sleeves import ibs as _ibs
     closes, snap = {}, {}
     for r in journal:
@@ -562,6 +996,16 @@ def ibs_conditional_exit_shadow(journal: list[dict], sym: str = "SPYM") -> dict:
             b = r.get("snapshot_splg") or {}
             snap[str(r.get("day"))] = _ibs(b.get("high"), b.get("low"), b.get("last"))
     days = sorted(closes)
+
+    def down(d: str) -> Optional[bool]:
+        try:
+            prev = date.fromisoformat(d) - timedelta(days=1)
+            while not nyse.is_session(prev):
+                prev -= timedelta(days=1)
+        except (ValueError, LookupError):
+            return None
+        before = closes.get(prev.isoformat())
+        return None if before is None else closes[d] < before
     rows, pending, no_print, i = [], 0, 0, 0
     entries = sorted(d for d, x in snap.items() if d >= IBS2_SHADOW_FROM and x is not None and x < IBS3_ENTRY)
     busy_until = ""
@@ -590,10 +1034,20 @@ def ibs_conditional_exit_shadow(journal: list[dict], sym: str = "SPYM") -> dict:
         busy_until = days[exit_i]
         rows.append({"day": d, "exit": days[exit_i], "sessions": exit_i - i,
                      "bp": round((closes[days[exit_i]] / closes[d] - 1) * 1e4 - IBS2_COST_BP, 2),
-                     "one_bp": round((closes[days[i + 1]] / closes[d] - 1) * 1e4 - IBS2_COST_BP, 2)})
+                     "one_bp": round((closes[days[i + 1]] / closes[d] - 1) * 1e4 - IBS2_COST_BP, 2), "down_day": down(d)})
     n = len(rows)
+
+    def side(flag: bool) -> dict:
+        x = [r for r in rows if r["down_day"] is flag]
+        return {"n": len(x), "mean_bp": round(sum(r["bp"] for r in x) / len(x), 2) if x else None,
+                "mean_one_bp": round(sum(r["one_bp"] for r in x) / len(x), 2) if x else None}
+    dn, up = side(True), side(False)
     out = {"from": IBS2_SHADOW_FROM, "entries": len(entries), "n_now": n, "pending": pending, "no_print": no_print, "rows": rows,
-           "mean_bp": None, "mean_one_bp": None, "mean_diff_bp": None, "mean_sessions": None, "t": None}
+           "mean_bp": None, "mean_one_bp": None, "mean_diff_bp": None, "mean_sessions": None, "t": None,
+           # T-984's split beside the unfiltered shadow: record only, and never part of T-963's read
+           "down_day": {"rule": "the entry day's official close is below the previous session's official close (raw closes)",
+                        "down": dn, "non_down": up, "no_previous_close": sum(1 for r in rows if r["down_day"] is None),
+                        "diff_bp": round(dn["mean_bp"] - up["mean_bp"], 2) if dn["n"] and up["n"] else None}}
     if n:
         x = [r["bp"] for r in rows]
         out["mean_bp"] = round(sum(x) / n, 2); out["mean_one_bp"] = round(sum(r["one_bp"] for r in rows) / n, 2)
@@ -624,12 +1078,19 @@ def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
     out["T-576"]["shadow_signal_days"] = len(qe)
     out["T-576"]["shadow_kept_ex_quarter_end"] = sum(1 for d in qe if int(d[5:7]) not in (3, 6, 9, 12))
     fills = [r for r in wide if r.get("kind") == "order.fill" and "-open-" in str(r.get("client_order_id", ""))]
-    normal, outage = spread_closes(wide, "-close-")
+    _, outage = spread_closes(wide, "-close-")
+    # A closed spread is one that has ENDED, however it ended (ledger seq 7839), outage trips apart: until 2026-12-22
+    # only the spreads one of our own closing orders closed were counted, and none of the three that had ended was one.
+    ended = ended_spreads(wide, "-open-", "-close-")
+    read = ended_read(ended)
     # Distinct order ids: the early reconcile journaled some fills up to three times (5 filled and 18 expired rows for
     # 3 and 14 orders on 2026-11-16).
     out["T-568"] = {"filled": len({str(r.get("client_order_id")) for r in fills if r.get("status") == "filled"}),
                     "expired": len({str(r.get("client_order_id")) for r in fills if r.get("status") == "expired"}),
+                    # 'spread.gone' rows; each is in ``ended`` with the figures its row's activities give
                     "gone": sum(1 for r in wide if r.get("kind") == "spread.gone"),
+                    "ended": ended, "read": read,            # every ended spread with how it ended, and the read over them
+                    "close_missed": close_missed(wide, ended),   # closing orders that were due and ended unfilled
                     # Bid-side columns (wide.quoted_sides, from the pin that carries them): opening plans priced at the
                     # short bid minus the long ask, and how much of the mid credit the quoted width takes. Record only.
                     **_bid_side(wide),
@@ -645,7 +1106,7 @@ def linode_progress(base: Path = LINODE_CAPTURE) -> dict:
                     "phase_failed": sum(1 for r in wide if r.get("kind") == "phase.failed"),
                     # exits that were due and sent no order: a leg had no quote, or the legs were listed past expiry
                     "no_order": sum(1 for r in wide if r.get("kind") == "spread.check" and r.get("no_order")),
-                    "n_now": len(normal)}
+                    "n_now": read["counted"]["n"]}
     try:
         fam = json.loads((base / "status.json").read_text()).get("families", {})
     except (OSError, ValueError):
@@ -659,6 +1120,106 @@ def _jsonl(p: Path) -> list[dict]:
         return [json.loads(line) for line in p.read_text().splitlines() if line.strip()]
     except OSError:
         return []
+
+
+def account_check(paper: list[dict], wide: list[dict]) -> dict:
+    """Holdings of the paper account that no journal row explains, by symbol and side only.
+
+    The paper runner journals what the whole account holds before each morning's orders ('open.decision', ``held``).
+    The paper runner and the widened sleeve both trade that one account, so the two journals together are Mandel's
+    record of it. For each snapshot, the fills the journals hold up to that moment are netted per symbol (a two-leg
+    option order through the legs of its 'order.sent' row) and a holding is listed when
+      * no journal fill stands behind it, or the fills net to nothing;
+      * the journals' fills are on the other side;
+      * it is larger than the journals' fills explain.
+    Fewer than the journals say is not a holding: that is a lot that left the account, which ``_fifo`` retires. A fill
+    within RETIRE_MARGIN_S of the snapshot counts either way, so a fill the positions answer may or may not have held
+    yet is never a finding.
+
+    Why this exists: on 2026-12-21 the account showed a short position in a symbol no Mandel program trades (another
+    program shares the account), and the paper bar's account check for that session did not mention it.
+
+    Returns ``rows`` (one per session and holding: {day, symbol, side, why}), ``latest`` (the rows of the newest
+    session read) and ``holdings`` (one line per holding with the first and last session it was seen on). No quantity
+    and no account value is returned; the journal rows hold those."""
+    rows = [r for r in list(paper) + list(wide) if isinstance(r, dict) and not r.get("dry_run")]
+    legs, fills = {}, {}
+    for r in rows:
+        o = r.get("order")
+        if r.get("kind") == "order.sent" and isinstance(o, dict) and isinstance(o.get("legs"), list):
+            legs[str(o.get("client_order_id"))] = o["legs"]
+        elif r.get("kind") == "order.fill" and r.get("client_order_id") and (_num(r.get("filled_qty")) or 0.0) > 0:
+            fills[str(r["client_order_id"])] = r                                # one fill per order, however often journaled
+    moves = []                                                                   # (when, symbol, signed quantity)
+    for cid, f in fills.items():
+        at, qty = nyse.instant(f.get("filled_at")) or nyse.instant(f.get("ts")), _num(f.get("filled_qty"))
+        if f.get("symbol"):
+            sign = {"buy": 1, "sell": -1, "sell_short": -1}.get(str(f.get("side") or "").lower())
+            if sign:
+                moves.append((at, str(f["symbol"]), sign * qty))
+            continue
+        for leg in legs.get(cid, []):
+            if isinstance(leg, dict) and leg.get("symbol") and leg.get("side") in ("buy", "sell"):
+                moves.append((at, str(leg["symbol"]), (1 if leg["side"] == "buy" else -1) * qty * (_num(leg.get("ratio_qty")) or 1.0)))
+    snaps, unread = [], 0
+    for r in paper:
+        if not isinstance(r, dict) or r.get("kind") != "open.decision" or r.get("dry_run") or r.get("live"):
+            continue                       # a close decision lists the sleeve's own symbols only, and a live row another account
+        t = nyse.instant(r.get("ts"))
+        if t is None or not isinstance(r.get("held"), dict):
+            unread += 1
+            continue
+        snaps.append((t, str(r.get("day") or t.date().isoformat()), r["held"]))
+    snaps.sort(key=lambda s: s[0])
+    margin, out, seen = timedelta(seconds=RETIRE_MARGIN_S), [], set()
+    for t, day, held in snaps:
+        before, around, traded = {}, {}, set()
+        for at, sym, q in moves:
+            if at is None or at <= t + margin:
+                around[sym] = around.get(sym, 0.0) + q
+            if at is None or at <= t - margin:
+                before[sym] = before.get(sym, 0.0) + q
+                traded.add(sym)
+        for sym in sorted(held, key=str):
+            h, net = _num(held[sym]), before.get(sym, 0.0)
+            if h is None:
+                side, why = "?", "the snapshot's quantity cannot be read"
+            elif abs(h) < 1e-9 or abs(h - net) < 1e-9 or abs(h - around.get(sym, 0.0)) < 1e-9:
+                continue
+            elif abs(net) < 1e-9:
+                side, why = ("long" if h > 0 else "short"), ("the journals' fills for this symbol net to nothing" if sym in traded
+                                                           else "no journal fill for this symbol")
+            elif (net > 0) != (h > 0):
+                side, why = ("long" if h > 0 else "short"), "the journals' fills are on the other side"
+            elif abs(h) > abs(net):
+                side, why = ("long" if h > 0 else "short"), "more than the journals' fills explain"
+            else:
+                continue                   # fewer than the journals say: a lot that left the account, not a holding
+            if (day, sym, side) not in seen:
+                seen.add((day, sym, side))
+                out.append({"day": day, "symbol": str(sym), "side": side, "why": why})
+    days = sorted({day for _, day, _ in snaps})
+    holdings: dict = {}
+    for x in out:
+        h = holdings.setdefault((x["symbol"], x["side"]), {"symbol": x["symbol"], "side": x["side"], "first_seen": x["day"], "sessions": 0})
+        h.update(why=x["why"], last_seen=x["day"], sessions=h["sessions"] + 1)
+    return {"sessions_checked": len(days), "first": days[0] if days else None, "last": days[-1] if days else None,
+            "snapshots_unread": unread, "journals": {"paper": len(paper), "wide": len(wide)},
+            "rows": out, "latest": [x for x in out if days and x["day"] == days[-1]], "holdings": list(holdings.values())}
+
+
+def account_words(check: dict) -> str:
+    """The account check as one line for the terminal: symbols and sides, never a quantity or an account value."""
+    if not check["sessions_checked"]:
+        return "account check: no snapshot of the paper account in the journal"
+    now = {(x["symbol"], x["side"]) for x in check["latest"]}
+    line = f"account check: {check['sessions_checked']} session(s) read, the newest {check['last']}; "
+    line += (f"{len(now)} holding(s) there that no journal row explains: " + ", ".join(f"{x['symbol']} {x['side']}" for x in check["latest"])
+             if now else "no holding there without a journal row behind it")
+    past = [h for h in check["holdings"] if (h["symbol"], h["side"]) not in now]
+    if past:
+        line += "; earlier: " + ", ".join(f"{h['symbol']} {h['side']} ({h['first_seen']} to {h['last_seen']})" for h in past)
+    return line
 
 
 def archive_progress(bundles: dict, today: date) -> dict:
@@ -769,16 +1330,37 @@ def live_progress(journal: list[dict], today: Optional[date] = None) -> dict:
     return cal
 
 
+def _spread_fields(p: dict) -> dict:
+    """What a spread test's row carries from its progress (``spread_progress``, or the T-568 part of
+    ``linode_progress``): every ended spread with how it ended, the read over them, the outage trips apart, and the two
+    things a reader must not miss, a loss beyond the declared maximum and a due close that went unfilled. The row's P&L
+    is the counted spreads'. ``read_verdict`` is set, to 'fail', only when an ended spread lost more than its declared
+    maximum: ledger seq 7839 judges that leg on every ended spread, and after one such loss the pass as registered
+    cannot be reached. The registry's own status is not this file's to change."""
+    read, missed = p["read"], p["close_missed"]
+    out = {"pnl_usd": read["counted"]["pnl_usd"], "ended_spreads": p["ended"], "spread_read": read,
+           "outage_trips": read["outage"]["n"], "outage_pnl_usd": read["outage"]["pnl_usd"],
+           "beyond_max": len(read["beyond_max"]),
+           # closing orders that were due and ended unfilled: how many in all, the rows, and how many spreads still
+           # stand open after one (the warning in the status line)
+           "close_missed": missed["n"], "close_missed_open": len(missed["open"]), "close_missed_rows": missed["rows"]}
+    if read["beyond_max"]:
+        out["read_verdict"] = "fail"
+    return out
+
+
 def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: Path = LIVE_JOURNAL) -> list[dict]:
     reg = _registry()
-    journal, gld_journal = split_syms(_journal(journal_path), GLD_NIGHT_SYMS)
+    paper = _journal(journal_path)
+    journal, gld_journal = split_syms(paper, GLD_NIGHT_SYMS)
     gld = calendar_progress(gld_journal, today)
     live_base, live_wide = split_wide(_journal(live_journal_path))
     live, wide = live_progress(live_base, today), live_progress(live_wide, today)
     bundles = _bundles()
     arch = archive_progress(bundles, today)
     cal, spr = calendar_progress(journal, today), spread_progress(journal)
-    box = linode_progress()
+    box = linode_progress(LINODE_CAPTURE)                  # read at call time, so a test can point it at its own records
+    acct = account_check(paper, _jsonl(LINODE_CAPTURE / "wide-journal.jsonl"))
     rows = []
     for tid, m in MANDEL_TESTS.items():
         t = reg.get(tid, {})
@@ -791,6 +1373,9 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
             row.update(n_now=cal["n_now"] if cal["fills"] else 0, fills=cal["fills"], pnl_usd=cal["pnl_usd"], capital_usd=None,
                        outage_trips=cal["outage_trips"], outage_pnl_usd=cal["outage_pnl_usd"], sessions_undecided=cal["sessions_undecided"],
                        lots_retired=cal["lots_retired"],
+                       # holdings in the newest snapshot of the paper account that no journal row explains (account_check;
+                       # the list is in account_check.json). None when the journal holds no snapshot to read.
+                       account_unexplained=len(acct["latest"]) if acct["sessions_checked"] else None,
                        phase_missed=cal["phase_missed"], phase_failed=cal["phase_failed"], fills_without_print=cal["fills_without_print"],
                        status=(f"waiting: {cal['n_now']} session(s) decided, {cal['rejected']} order(s) rejected and {cal['expired']} "
                                "expired, 0 filled (SPLG renamed SPYM; paper runs no auction)" if blocked else
@@ -802,9 +1387,17 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                        started=None if not cal["n_now"] else REGISTERED[tid], source="paper journal")
         elif tid == "T-963":
             sh = ibs_conditional_exit_shadow(journal)
+            dd = sh["down_day"]
+
+            def _side(p: dict) -> str:
+                return f"{p['n']}" + (f" at {p['mean_bp']:+.1f} bp" if p["n"] else "")
             row.update(n_now=sh["n_now"], shadow=sh,
                        status=(f"recording: {sh['n_now']} entr{'y' if sh['n_now'] == 1 else 'ies'} scored, {sh['pending']} pending"
-                               + (f"; {sh['mean_bp']:+.1f} bp a trade over {sh['mean_sessions']} sessions vs one-session {sh['mean_one_bp']:+.1f} bp" if sh["n_now"] else "")),
+                               + (f"; {sh['mean_bp']:+.1f} bp a trade over {sh['mean_sessions']} sessions vs one-session {sh['mean_one_bp']:+.1f} bp" if sh["n_now"] else "")
+                               # T-984's split, beside the unfiltered figure and never in its place (ledger seq 7763)
+                               + (f"; down-day entries {_side(dd['down'])}, other entries {_side(dd['non_down'])}"
+                                  + (f", {dd['no_previous_close']} with no previous close" if dd["no_previous_close"] else "")
+                                  + " (T-984 column, record only)" if sh["n_now"] else "")),
                        next_step="none: scored from the paper journal on each refresh; formal read at 60 entries",
                        started=REGISTERED[tid], source="paper journal")
         elif tid == "T-959":
@@ -816,13 +1409,17 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                        next_step="none: scored from the paper journal on each refresh; formal read at 60 signals",
                        started=REGISTERED[tid], source="paper journal")
         elif tid == "T-958":
-            pj = _jsonl(MANDEL_ROOT / "state" / "linode" / "pairs_journal" / "journal.jsonl")
+            pj = _jsonl(PAIRS_JOURNAL)
             done = {str(r.get("day")) for r in pj if r.get("kind") == "pairs.decision" and r.get("action") == "exit" and not r.get("dry_run")}
             marked = {str(r.get("day")) for r in pj if r.get("kind") == "pairs.mark1400"}
+            # With no journal here the line used to say the arm waits on its own paper account and an installer. The
+            # user reported both in place on 2026-12-22 (ledger seq 7784). Nothing the box has pushed confirms that
+            # yet, and the line says so: the first orders are due at the close before the 2027-01-27 decision.
             row.update(n_now=len(done), marks_1400=len(marked), marks_failed=sum(1 for r in pj if r.get("kind") == "mark.failed"),
                        status=f"running: {len(done)} decision day(s) closed, {len(marked)} with a 14:00 ET mark (record only)" if pj else
-                       "registered: order logic built and tested; waits on its own paper account and an installer (first meeting 2027-01-27)",
-                       next_step="none: runs on its timers" if pj else "Mandel: installer and journal import; user: a second Alpaca paper account for it",
+                       "set up by the user's report (ledger seq 7784): no pairs journal has been pushed yet, so nothing here confirms it; "
+                       "first orders at the close before the 2027-01-27 decision",
+                       next_step="none: runs on its timers" if pj else "look for a push of branch pairs/journal before 2027-01-27",
                        started=REGISTERED[tid] if pj else None, source="pairs journal")
         elif tid == "T-957":
             on = bool(gld["fills"])
@@ -837,13 +1434,11 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
             row.update(n_now=spr["n_now"], status=(f"running: {spr['opened']} opening order(s), {spr['filled']} filled, "
                                                    f"{spr['expired']} expired at the mid" if spr["opened"] else
                                                    ("installed: waiting for a qualifying spread" if journal else "waiting on the Linode install"))
-                       + (f"; {spr['gone']} spread(s) gone from the account unwatched (spread.gone rows: expired or assigned, no P&L booked)"
-                          if spr["gone"] else "")
-                       + (f"; {len(spr['outage_closed'])} spread(s) closed late after the outage, not counted as cycles" if spr["outage_closed"] else "")
+                       + ended_words(spr["read"]) + missed_words(spr["close_missed"])
                        + (f"; {spr['orphan']} run(s) found XSP option positions no state names and planned nothing (spread.orphan)"
                           if spr["orphan"] else "") + trouble(spr),
                        next_step=spr["last_plan"] or "first plan at 15:20 ET once installed",
-                       started=None if not spr["opened"] else REGISTERED[tid], source="paper journal")
+                       started=None if not spr["opened"] else REGISTERED[tid], source="paper journal", **_spread_fields(spr))
         elif tid in ("T-541", "T-542"):
             sym = "SPX" if tid == "T-542" else "VIX"
             boxed = box["chains"].get(sym) or {}
@@ -884,11 +1479,9 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
             row.update(n_now=p["n_now"], fills=p["filled"], status=(f"running: {p['filled']} opening order(s) filled, {p['expired']} "
                                                                     "expired at the mid" if (p["filled"] or p["expired"])
                                                                     else "installed: first record after tonight's run")
-                       + (f"; {p['gone']} spread(s) gone from the account unwatched (spread.gone rows: expired or assigned, no P&L booked)"
-                          if p["gone"] else "")
+                       + ended_words(p["read"]) + missed_words(p["close_missed"])
                        + (f"; {p['unknown']} run(s) could not tell whether a spread in state is held (spread.unknown rows: the state "
                           "file stays, nothing is planned beside it)" if p["unknown"] else "")
-                       + (f"; {len(p['outage_closed'])} spread(s) closed late after the outage, not counted as cycles" if p["outage_closed"] else "")
                        + (f"; {p['restored']} spread(s) restored from the journal" if p["restored"] else "")
                        + (f"; {p['orphan_days']} underlying-day(s) with option positions no state names, nothing planned (spread.orphan)"
                           if p["orphan_days"] else "")
@@ -896,7 +1489,7 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                           if p.get("no_order") else "")
                        + (f"; {p['phase_failed']} order run(s) failed (phase.failed rows)" if p.get("phase_failed") else ""),
                        next_step="none: runs on its timers", started=REGISTERED.get(tid) if p["filled"] else None,
-                       source="capture box wide-journal.jsonl")
+                       source="capture box wide-journal.jsonl", **_spread_fields(p))
         elif tid == "T-744":
             gap = live["fill_gap_bp_mean"]
             row.update(n_now=live["fill_days"], fills=live["fills"], pnl_usd=live["pnl_usd"], capital_usd=400,
@@ -979,7 +1572,15 @@ def main(argv=None) -> int:
              "pnl_usd": r["pnl_usd"]} for r in rows]
     hist.write_text("".join(json.dumps(h) + "\n" for h in old))
     (a.out / "history.json").write_text(json.dumps(old, indent=1))       # the same rows as one JSON array, for upload
+    # The paper account against the two journals that trade it. Its own file, not a row among the tests: it is a
+    # finding about the account, and the rows of strategies.json are graded as tests.
+    check = account_check(_journal(a.journal), _jsonl(LINODE_CAPTURE / "wide-journal.jsonl"))
+    (a.out / "account_check.json").write_text(json.dumps(
+        {"as_of": a.today.isoformat(), "account": "the first paper account, which the paper runner and the widened sleeve both trade",
+         "reads": "each open.decision snapshot of the paper journal against the fills of both journals; symbols and sides only", **check},
+        indent=1))
     print(f"{len(rows)} tests -> {a.out}")
+    print(account_words(check))
     return 0
 
 

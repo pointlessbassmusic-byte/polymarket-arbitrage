@@ -16,7 +16,7 @@ machine holds anything the others cannot get with `git pull`.
 
 | Machine | Role | Why |
 |---|---|---|
-| Linode (Ubuntu) | Mandel's home: scheduled cycles, the live signal map, child sessions via Claude Code CLI | always on, stable IP, can serve the map over HTTPS |
+| Linode (Ubuntu) | Mandel's home: the scheduled jobs (paper runner, capture box, recorders; the daily cycle timer is not in use), the live signal map, child sessions via Claude Code CLI | always on, stable IP, can serve the map over HTTPS |
 | Claude Code cloud sessions (like this one) | heavy research and multi-agent workflows | parallel agents, fresh containers, nothing to clean up |
 | PC (PowerShell) | reviewing, approving, editing the knowledge files, running tests | a real screen for reading the map and the ledger |
 | iPhone | watching the map, nudging a session, approving a proposal | Claude app follows the cloud session; a terminal app (Termius, Blink) reaches the Linode |
@@ -58,42 +58,29 @@ server {
 Put it behind HTTPS with `certbot --nginx` and, because the map reveals
 what Mandel knows, behind basic auth (`htpasswd`) or Tailscale.
 
-### Schedule a daily cycle
+### The daily cycle timer: not in use
 
-A systemd timer (cron works too) that pulls, rebuilds the map, re-verifies
-the ledger, and pushes any state changes:
+An earlier version of this section gave a systemd unit, `mandel-cycle.timer`, that was to pull the repository on the
+Linode every morning, run the maintenance commands and push the result. It is not in use: no commit with its message
+exists on any branch (checked 2026-12-22). Do not install it. It would commit to a working branch from the box while
+cloud sessions commit to the same branch, and two writers on one branch push over each other.
 
-```ini
-# /etc/systemd/system/mandel-cycle.service
-[Unit]
-Description=Mandel daily maintenance cycle
-[Service]
-Type=oneshot
-User=USER
-WorkingDirectory=/home/USER/mandel
-ExecStart=/bin/bash -lc 'git pull --ff-only && . .venv/bin/activate && python -m mandel verify && python -m mandel social-fetch && python -m mandel options-fetch && python -m mandel options-fetch --smile && python -m mandel book-snapshot && python -m mandel experiment-run all && python -m mandel theories --render && python -m mandel ingest && python -m mandel graph && git add mandel/state mandel/viz mandel/archive mandel/theories && git -c user.name=Mandel -c user.email=mandel@localhost commit -qm "Mandel daily cycle" || true; git push'
-```
-```ini
-# /etc/systemd/system/mandel-cycle.timer
-[Unit]
-Description=Run the Mandel cycle every morning
-[Timer]
-OnCalendar=*-*-* 06:40:00
-Persistent=true
-[Install]
-WantedBy=timers.target
-```
-`sudo systemctl enable --now mandel-cycle.timer`.
+What does that work instead:
 
-Weekly (Sunday), refresh the slower-moving histories the daily job does not touch: `python -m mandel unlock-fetch all` (Yahoo OHLC histories, Ken French and AQR factors, FOMC calendar, Deribit funding/settlement/futures, CBOE VIX futures) followed by `python -m mandel experiment-run all`. A second timer (`OnCalendar=Sun *-*-* 07:30:00`) running the same service with these two commands is enough. The daily cycle is
-maintenance only: it never changes trading parameters. Anything that
-changes behaviour goes through a proposal and the gate, run by a Claude
-Code session (on the Linode or in the cloud) that can read the evidence.
+- The capture box's timers fetch the daily and weekly data on the Linode (see "Linode capture box" below). Each job
+  on the box pushes a small branch of its own and never writes to a working branch.
+- Claude Code sessions run the import, the tracker, the evidence graph and the grades, and commit the result (see
+  "Importing the Linode's results" and "Control center, grades and the feedback loop").
+- The weekly refresh this section also described (`python -m mandel unlock-fetch all`, then
+  `python -m mandel experiment-run all`, on a Sunday timer) is not installed either. The capture box's weekly job
+  fetches the slower histories on the box; run the two commands from a session when a read needs them here.
 
-The equivalent inside Claude Code: a scheduled Routine that opens a fresh
-session on the repo with the prompt "Run Mandel's maintenance cycle per
-mandel/MANDEL.md section 3; do not change trading parameters; report what
-changed". Mandel can create that Routine when the user asks for it.
+Maintenance never changes trading parameters. Anything that changes behaviour goes through a proposal and the gate,
+run by a Claude Code session (on the Linode or in the cloud) that can read the evidence.
+
+If the maintenance is to run on a schedule, the place for it is a Claude Code Routine: a fresh session on the repo
+with the prompt "Run Mandel's maintenance cycle per mandel/MANDEL.md section 3; do not change trading parameters;
+report what changed". Mandel can create that Routine when the user asks for it.
 
 ## PC (PowerShell)
 
@@ -130,7 +117,8 @@ lists them. The commands that matter day to day:
   and any proposal whose file status disagrees with the ledger. It cannot
   detect a full rewrite of both files; git history is the anchor for that,
   so keep `mandel/state` committed and compare heads across commits when
-  in doubt (`verify --anchor <hash>`). Run it in the daily cycle.
+  in doubt (`verify --anchor <hash>`). Run it in the session that commits the state: no daily cycle runs on the
+  box (see "The daily cycle timer: not in use").
 
 ## Suggested next steps for the setup
 
@@ -140,7 +128,8 @@ lists them. The commands that matter day to day:
    the PC and once from the iPhone to confirm both paths work.
 3. Decide where the signal map is served (Linode behind auth, or the
    claude.ai artifact link, or both).
-4. Ask Mandel to create the daily Routine, or install the systemd timer.
+4. Ask Mandel to create the daily Routine if the maintenance should run on a schedule. The systemd cycle timer is
+   not in use (see "The daily cycle timer: not in use").
 
 ## Paper sleeves (T-559, T-560), added 2026-10-20
 
@@ -204,17 +193,17 @@ file and plan nothing on that underlying. What ends that depends on what the jou
 
   If the unanswered order was the opening order, the next run plans. If the opening order's fill is journaled, the
   wait of the first case applies: planning starts again after the expiry. When the unanswered order is a closing
-  order, no end row is written for that spread (each run prints that the sweep failed and goes on). There is no
-  command yet that records a reset by hand and frees planning at once; it is on the list of open items in the
-  2026-12-15 `forward.amendment` row.
+  order, no end row is written for that spread (each run prints that the sweep failed and goes on). No command
+  records a reset by hand and frees planning at once. One was listed as deferred in the 2026-12-15
+  `forward.amendment` row; it was never built and was dropped on 2026-12-22. The two `mv` lines above and the wait
+  for the expiry day are the whole procedure.
 
 Rules the options runs follow since 2026-12-15 (ledger: the `forward.amendment` row of that day):
 
 - A spread is journaled `spread.gone` only when an end was seen: an expiration, assignment, exercise or buy-back in the
   broker's activities, or the expiry day has passed. One positions answer without the leg is `spread.unknown`: the
   state file stays and nothing is planned on that underlying that day.
-- No closing order is sent without a quote on both legs (`spread.check` then carries `no_order`), and never as a debit
-  when the two mids say the book would pay.
+- No closing order is sent unless both legs pass one quote test (`sleeves.leg_quotes`): a bid and an ask that are numbers, an ask above zero, a bid not above the ask, a short-leg bid above zero and a long-leg bid not below zero. The `spread.check` row then carries `no_order` and `quote_fault`, its `closing_price_rule` starts with `none`, and the check is made again next session. A closing order is never a debit when the two mids say the book would pay. The paper XSP sleeve also sends no closing order priced within 0.05 of the spread's width, because a cash settlement cannot cost more than the width.
 - A held spread whose closing order filled is `spread.closed` even while the account still lists its legs; what stays
   listed is `spread.orphan` and nothing is planned beside it.
 - Both sleeves record, once, the end of a spread their journal shows opened and no row shows ended, after its expiry
@@ -311,23 +300,69 @@ systemd's `$` and `%` expansion); re-running deploy/paper/install.sh installs it
 
 ### Importing the Linode's results
 
-`python -m mandel.live.import_linode` fetches branches `paper/journal` and `capture/status` (pushed nightly by the
-Linode with the deploy key `~/.ssh/mandel_journal`), copies them to `state/linode/`, and rebuilds the tracker and the
-evidence graph from them. Then re-upload `state/tracker/*.json` to the dashboard.
+`python -m mandel.live.import_linode` asks origin once which of the box's branches exist and fetches those in one
+request. It copies the journals and summaries to `state/linode/`, writes `state/tracker/box_pushes.json` (when each
+branch was last pushed, as read at that moment) and rebuilds the tracker and the evidence graph. Then re-upload
+`state/tracker/*.json` to the dashboard. The box pushes with the deploy key `~/.ssh/mandel_journal`.
+
+A push commits only when a file changed, so a branch's last push is the last time its job had something new. The
+evidence graph reads each branch by its own clock (`evidence_graph.BOX_CADENCE`; a test pins it to the installers'
+timers). New York time is UTC minus 5 hours in winter and minus 4 in summer.
+
+| Branch | Unit on the box | When it pushes | The monitor's rule |
+|---|---|---|---|
+| `paper/journal` | `mandel-paper-journal` | weekdays 17:00 New York (22:00 UTC in winter, 21:00 in summer) | late after two ended weekday sessions with no push |
+| `live/journal` | `mandel-live-journal` | weekdays 17:00 New York | the same; critical once the live arm is past waiting |
+| `pairs/journal` | `mandel-pairs-journal` | weekdays 17:10 New York (22:10 UTC in winter, 21:10 in summer) | late after two ended full sessions with no push; a 13:00 close owes none |
+| `capture/status` | `mandel-capture-push` | weekdays 19:30 New York (00:30 UTC in winter, 23:30 in summer) | late after two ended weekday sessions with no push |
+| `kalshi/status` | `mandel-kalshi-nightly`, `mandel-kalshi-push` | every night: the jobs start at 00:20 UTC and push when they end; a second push at 19:40 New York carries what changed since | late when 06:20 UTC passes with no push since 00:20 UTC (a run still going after six hours reads late too) |
+| `rec/pmus-pools` | `mandel-rec-pmus-pools-push` | every night at 03:43 UTC | late when 04:43 UTC passes with no push since 03:43 UTC |
+| `control/desk` | read by `mandel-control.timer` every two minutes | written from a session, when the user asks for a halt or clears one | none: its age is reported and it is never an alert |
+| `capture/quotes` | none (the one-off quote check, see below) | not on origin on 2026-12-22 | not watched |
+
+How to read what the monitor says:
+
+- **`not yet seen`.** Origin does not hold the branch: it has never been pushed. Such a branch is never late. That
+  is `live/journal` before the live install and a recorder's branch before its first nightly push. Nothing turns
+  `not yet seen` into an alert later, because no record says when a first push was due: after an install, look for
+  the branch on the report line once its first push time has passed.
+- **Late, and another branch has pushed since.** The box was up after the missing push was owed. A journal reads
+  `push path broken, box alive`. A nightly branch reads `nothing new pushed, box alive`, because from here a night
+  that changed no file looks the same as a push that failed: `kalshi/status` moves only when a file in the reader's
+  `summary/` directory changed. The nightly runner writes its own record, `summary/nightly_run.json`, on every run,
+  so a checkout pinned at a version that writes it pushes every night. One pinned earlier pushes only when a job
+  rewrote a summary, and with an empty `~/mandel-kalshi-jobs/nightly.txt` it reads late every night.
+- **Late, and nothing has pushed since.** `no push when one was due`: a nightly push missed on a weekend, with the
+  journals last pushed on Friday evening. Nothing shows whether the box is up.
+- **Every journal two sessions behind.** One critical line, exactly as before the nightly branches were watched. It
+  says the box is up when a nightly branch or the sports telemetry still arrives.
+- **The report line.** Every run adds one information line, `box branches as read ...`, with each branch's last push
+  and the age of `control/desk`. That branch is written from here, so its age says when the switch was last used and
+  nothing about the box; it can never stand as the branch that shows the box alive.
+
+The import mirrors the state files the box's push scripts mirror: `spread*.json` on `paper/journal`,
+`wide-spread*.json` on `capture/status`, `HALT` on `live/journal` and `pairs.json` on `pairs/journal`. When the box
+drops one (a spread ended and its file was renamed) the import deletes the local copy and prints its name under
+`removed`. Journals and the other `.jsonl` records are never deleted. Nothing is copied or removed for a branch the
+import could not read.
+
+A recorder that is retired on purpose leaves `evidence_graph.BOX_CADENCE` and `import_linode.TIME_ONLY` in the same
+change, or its branch reads late every night from then on.
 
 
 ## When the box goes silent, and rebuilding it
 
 Added 2026-12-10. The Linode was deleted for non-payment after its last pushes on 2026-11-16 and nothing said so for
 24 days. `import_linode` now records when each branch was last pushed and the evidence graph raises an alert when one
-stops moving. This is what to do when it does.
+stops moving (the branches, their push times and the rule for each are in the table under "Importing the Linode's
+results"). This is what to do when it does.
 
 ### 1. Look
 
 One line, from the PC or the phone (put the box's user and address in):
 
 ```bash
-ssh USER@HOST 'uptime; date -u; df -h /; last -x reboot shutdown | head -5; systemctl --failed --no-pager; systemctl list-timers --all --no-pager | grep -E "mandel|sportsbot"; journalctl -u mandel-paper-journal -u mandel-capture-push -u mandel-live-journal -n 15 --no-pager; ssh -i ~/.ssh/mandel_journal -o IdentitiesOnly=yes -o BatchMode=yes -T git@github.com'
+ssh USER@HOST 'uptime; date -u; df -h /; du -sh ~/mandel-capture-data ~/mandel-kalshi-data 2>/dev/null; last -x reboot shutdown | head -5; systemctl --failed --no-pager; systemctl list-timers --all --no-pager | grep -E "mandel|sportsbot"; journalctl -u mandel-paper-journal -u mandel-capture-push -u mandel-live-journal -u mandel-pairs-journal -u mandel-kalshi-nightly -u mandel-kalshi-push -u mandel-rec-pmus-pools-push -n 40 --no-pager; ssh -i ~/.ssh/mandel_journal -o IdentitiesOnly=yes -o BatchMode=yes -T git@github.com'
 ```
 
 | What comes back | What it means |
@@ -335,7 +370,7 @@ ssh USER@HOST 'uptime; date -u; df -h /; last -x reboot shutdown | head -5; syst
 | The ssh times out, or "No route to host" | The box is off or gone, not a key problem. Open the Linode Cloud Manager: either it is listed and powered off (boot it, then run the line again), or it is not listed (deleted: go to 2). |
 | `Permission denied` for the first ssh | The box is up; your own login key is the problem. Use the Cloud Manager's Lish console. |
 | It answers, `date -u` is wrong | The clock drifted: `sudo timedatectl set-ntp true`. A live order phase places nothing while it is more than 30 seconds off. |
-| `df` shows 100% | The disk is full (raw chains grow daily): nothing can append to a journal. Free space, then start the failed units. |
+| `df` shows 100% | The disk is full: nothing can append to a journal. The `du` line names the two directories that grow, the capture box's raw chains (`~/mandel-capture-data`, daily) and the Kalshi reader's raw responses (`~/mandel-kalshi-data`). Free space, then start the failed units. |
 | A push unit failed with exit status 2 | The push refused because the box's record is shorter than the branch's, or differs from it. Go to 4. |
 | `Permission denied (publickey)` from the last command | The deploy key is no longer on the repository: every push fails while everything else runs. Add `~/.ssh/mandel_journal.pub` again at github.com/pointlessbassmusic-byte/polymarket-arbitrage/settings/keys, with write access. |
 | "Hi pointlessbassmusic-byte/polymarket-arbitrage! You've successfully authenticated" | The good answer. GitHub gives no shell, so exit status 1 there is normal. |
@@ -457,7 +492,8 @@ Remote stop: `python3 -m mandel.live.control halt paper|live --reason "..."` wri
 `control/desk`; `deploy/control/poll.sh` on the box (installed once by the user) reads it every two minutes and can only
 create KILL files. Mandel uses it when the user says so in chat, or when the watchdog finds the account does not match
 the records. Clearing the flag resumes nothing: the user removes the KILL file on the box. Going live, sizes and loss
-halts are never set from here.
+halts are never set from here. The evidence graph reports how old `control/desk` is and never alerts on it: the branch
+is written from here, so a fresh one is no sign that the box is up.
 
 ### GLD overnight paper arm (T-957)
 
@@ -473,11 +509,23 @@ open only while the line is present, so remove it after an open, or sell the sha
 
 `mandel/live/pairs.py`, installed by `deploy/pairs/install.sh` with a PIN. It runs on its OWN Alpaca paper account
 (`/etc/mandel-pairs.env`; the installer refuses the first paper account's key), keeps its state in
-`~/mandel-pairs-state` (KILL file stops orders) and pushes its journal to branch `pairs/journal`, which
-`import_linode` copies when it exists. It acts on two sessions per scheduled FOMC decision: the close before (enter,
-short leg first) and the decision day's close (exit). `DECISION_DAYS` in the module is pinned to the stored calendar
-by a test: add the next year's days when the Fed publishes them. Once the arm has run, move `pairs/journal` into
-`import_linode.BRANCHES` and `evidence_graph.BOX_PATHS` so a silent box is alerted on it too.
+`~/mandel-pairs-state` (KILL file stops orders) and pushes to branch `pairs/journal` on weekdays at 17:10 New York
+(timers: close 15:44, reconcile 16:20). It trades on two sessions per scheduled FOMC decision: the close before
+(enter, short leg first) and the decision day's close (exit). `DECISION_DAYS` in the module is pinned to the stored
+calendar by a test: add the next year's days when the Fed publishes them.
+
+Since 2026-12-22 `pairs/journal` is in `import_linode.BRANCHES` and `evidence_graph.BOX_PATHS`: the import mirrors
+it and the box-silence monitor reads it. The 15:44 run journals one `pairs.decision` row on every full session
+(`action: none` when there is nothing to trade); on a 13:00 close that run is outside the close window and decides
+nothing. So the journal grows on every full session at least, not only around FOMC meetings, and the monitor reads
+the branch late after two full sessions with no push. It never counts a 13:00 close, whatever else a later pin
+writes on such a day. A pin whose arm also ends every run with a `pairs.heartbeat` row (added 2026-12-22) grows the
+journal on every weekday the timers fire. The monitor keeps the weaker rule, so it reads either pin correctly.
+
+On 2026-12-22 the branch had not been pushed yet. `deploy/pairs/push_journal.sh` as it stood that day (last changed
+in commit d6214c6) copies `pairs.json` to the branch and not `journal.jsonl`, so with that script the branch appears
+only while a pair is held and the journal stays on the box. Until the box runs a pin whose script copies the
+journal, `not yet seen` on this branch says nothing about the arm, neither that it is idle nor that it runs.
 
 ### Hosted recorders for children
 
@@ -485,6 +533,40 @@ by a test: add the next year's days when the Fed publishes them. Once the arm ha
 (`DynamicUser`, no env file, read-only file system, 300 MB, half a core), pinned to a commit Mandel has reviewed.
 Only `summary.json` leaves the box, on branch `rec/<name>`. The contract and the review steps are in
 `deploy/recorder/README.md`. Mandel never gives the user an install line for a module it has not read at that commit.
+
+The push timer fires every night at 03:MM UTC, where MM is the POSIX `cksum` of the recorder's name modulo 60, so
+that recorders do not all push in one minute: 03:43 UTC for `pmus-pools`. A recorder installed after that minute
+first pushes the next night. The box-silence monitor derives the same minute from the name
+(`evidence_graph.recorder_push_minute`) and reads the branch late one hour after it. A new recorder is watched
+once its branch is added to `evidence_graph.BOX_PATHS`, `BOX_PUSH_UNITS` and `BOX_CADENCE` and to
+`import_linode.TIME_ONLY`.
+
+### One-off quote check (T-920, T-932, T-955)
+
+`deploy/quotes/run.sh` is a one-off job, not a schedule. It starts a transient unit (`mandel-quotes`) with no timer,
+which reads Alpaca's quote history with the paper keys for about an hour, keeps basis-point rows and no prices, and
+stops. Nothing of it stays scheduled: do not describe it as running, and expect no timer for it on the box. The check
+is done. Its rows are the bundle `alpaca-quote-rows` (31,556 rows, stored 2026-12-21), which the three tests were
+read on. The job pushes its rows to branch `capture/quotes`; on 2026-12-22 origin held no such branch, and the bundle
+is not in git, so the file in the archive of the session that stored it is the only copy known (see "Local-only
+bundles do not survive a container" below). Running the job again is a new fetch with the box's keys and is the
+user's decision.
+
+## Local-only bundles do not survive a container
+
+A bundle whose entry in `mandel/archive/INDEX.json` has `in_git` false is a file on the machine that fetched it and
+nowhere else. A cloud session's container is replaced without notice and its files go with it. The index is in git,
+so the entry stays and goes on naming a bundle that is gone. On 2026-12-22 the index listed about 3,700 bundles,
+about 3,500 of them not in git, and about 3,400 of those were not on the disk of the session that counted.
+
+So every registration that rests on a bundle says, in its data line, which of these holds:
+
+- the bundle is in git, or on a branch the box pushes;
+- it can be fetched again and gives the same rows (a history the source keeps): name the command;
+- it cannot be fetched again (a snapshot of that day's quotes or books, a rolling window that has moved on): say
+  where the one copy is, and that the theory can be read only while that file exists.
+
+"Archived" in a trial text does not mean present. Check that the file is there before planning a read on it.
 
 ## Two record-only columns added 2026-12-21
 
@@ -499,7 +581,7 @@ Only `summary.json` leaves the box, on branch `rec/<name>`. The contract and the
 
 From the pin that carries `wide.quoted_sides`, each `spread.plan` row with a plan also stores the two legs' bid and
 ask, `quoted_width` and `credit_bid_side` (short bid minus long ask), and each `spread.check` row stores
-`buyback_ask_side` (short ask minus long bid). The order still goes at the mid; nothing about an order changes. The
+`buyback_ask_side` (short ask minus long bid). An opening order still goes at the mid credit whatever these columns say. On a closing row they are no longer record-only: since 2026-12-22 the closing order is priced from the same two legs through the same quote test (`sleeves.leg_quotes`), `buyback_ask_side` is the quoted cost the limit steps toward, and legs that give no columns get no closing order. A change to that test is a change to orders. The
 tracker's T-568 row reports how many plans carry quotes and the bid-side credit as a share of the mid credit. T-568's
 read uses the bid-side column, never the mid alone: on DIA, XBI and KRE a put spread that paid at mids lost at quotes.
 
@@ -510,7 +592,7 @@ order as a day limit at the mid. A mid order can sit unfilled for weeks: GLD 340
 2026-11-05 and on each of 2026-12-15..18, none filled, and on its expiry day the broker closed both legs itself for
 5.22 on a 5.00-wide spread.
 
-`sleeves.closing_limit` now prices the closing order by days to expiry:
+`sleeves.closing_columns` prices the closing order from the two legs' quotes, by days to expiry:
 
 | Days to expiry | Limit |
 |---|---|
@@ -518,10 +600,9 @@ order as a day limit at the mid. A mid order can sit unfilled for weeks: GLD 340
 | 6 to 10 | halfway between the mid and the quoted cost |
 | 5 or fewer | the quoted cost: the short leg's ask minus the long leg's bid |
 
-Never above the spread's width, never below zero; with no two-sided quote on both legs the mid is used and the row says
-so. Each `spread.check` row that sends an order carries `closing_limit` and `closing_price_rule`. Nothing else in the
-exit rule changed: the 21-day and 50%-of-credit triggers are as they were. The change reaches a box only when the
-user re-pins it.
+Never above the spread's width, never below zero. A review on the same day added four guards, and none of them can raise a limit. With no two-sided quote on both legs no closing order is sent at all (`no_order`, `quote_fault`). The step toward the quoted cost is taken only while the two legs' bid-ask widths together are at most a quarter of the spread's width; wider than that the limit stays at the mid and the row carries `step_skipped` with the widths. The XSP sleeve sends no order priced within 0.05 of the width (`withheld_limit` keeps the price that was not sent). When the width cap lowers the price the row carries `cap_binds: true` and `uncapped_price`; such an order is not expected to fill, and on an assignable spread's expiry day the broker then closes the spread itself. Every `spread.check` row whose exit rule fired carries `closing_limit` (null when no order is sent), `closing_price_rule`, `cap_binds`, `uncapped_price` and `quoted_cost`. `closing_price_rule` names the price that was used and starts with exactly one of `mid`, `halfway`, `quoted cost` or `none`. Nothing else in the exit rule changed: the 21-day and 50%-of-credit triggers are as they were. The change reaches a box only when the user re-pins it.
+
+Each evening's reconcile (wide and paper) writes one `spread.close_missed` row per closing order that ended unfilled while its spread is still held (`underlying`, `expiry`, `short`, `long`, `days_to_expiry`, `closing_id`, `last_limit`, `reason`), once per closing id. The row is not a decision. When such a spread has one day or less to its expiry the reconcile exits with status 4 after its other work, so the wide or paper reconcile unit shows failed that evening and again on the expiry day; status 1 still means the reconcile could not run. Every journal row of the paper, wide and pairs runners carries `commit`, the commit of the checkout that wrote it. The pairs runner ends every close and reconcile run with one `pairs.heartbeat` row (`phase`, `day`, `outcome`), so a weekday with no heartbeat is a day on which no run reached its end.
 
 ## The read-only Kalshi reader (2026-12-22)
 

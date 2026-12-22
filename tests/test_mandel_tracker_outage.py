@@ -221,9 +221,12 @@ def test_status_lines_say_what_went_wrong_and_stay_as_they_were_when_nothing_did
     assert t744["state"] == "running" and (t744["unfilled"], t744["expired"], t744["rejected_auction"]) == (2, 1, 1)
     assert (t744["phase_missed"], t744["phase_failed"], t744["skipped"]) == (2, 1, 2)
     assert t744["auction_fill_share"] == round(1 / 3, 4)
-    assert bad["T-560"]["status"] == ("installed: waiting for a qualifying spread; 1 spread(s) gone from the account unwatched "
-                                      "(spread.gone rows: expired or assigned, no P&L booked); 1 phase(s) missed, 1 run(s) failed")
-    assert good["T-560"]["status"] == "installed: waiting for a qualifying spread"
+    # Ledger seq 7839: a spread that left the account counts as ended, however it ended. This row names one leg and no
+    # activity, so it has no figure, and the line says so (it read "gone ... no P&L booked" and counted nothing).
+    assert bad["T-560"]["status"] == ("installed: waiting for a qualifying spread; 1 spread(s) ended (1 gone with no record of how): "
+                                      "1 counted; 1 with no figure (the journal does not name both legs); 1 phase(s) missed, 1 run(s) failed")
+    assert (bad["T-560"]["n_now"], bad["T-560"]["pnl_usd"], bad["T-560"]["beyond_max"]) == (1, None, 0)
+    assert good["T-560"]["status"] == "installed: waiting for a qualifying spread" and good["T-560"]["n_now"] == 0
 
     # armed, and every order refused: 'no fill yet' alone would hide the reason
     none = rows([], [armed, _rejected("m-cls-QQQM-2026-12-14-aaaaaa"), ROWS_OF_A_BAD_WEEK[3]])

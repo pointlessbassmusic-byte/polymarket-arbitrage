@@ -242,6 +242,7 @@ def test_tracker_dedupes_rejournaled_fills_and_marks_round_trips_at_official_pri
 def test_runner_reconcile_skips_journaled_fills_and_journals_official_prints(monkeypatch, tmp_path):
     from mandel.live import runner as R
     monkeypatch.setattr(R, "STATE", tmp_path); monkeypatch.setattr(R, "JOURNAL", tmp_path / "j.jsonl")
+    monkeypatch.setattr(R, "SPREAD_STATE", tmp_path / "spread.json")      # the reconcile reads it since 2026-12-22 (missed closes)
     monkeypatch.setattr(R, "USE_LEDGER", False)
     closed = [{"client_order_id": "m-cls-SPYM-2026-10-22-0bac70", "symbol": "SPYM", "side": "buy", "qty": "10", "filled_qty": "10",
                "filled_avg_price": "89.68", "time_in_force": "day", "status": "filled", "filled_at": "2026-10-22T19:44:02Z", "order_class": ""},
@@ -263,10 +264,11 @@ def test_runner_reconcile_skips_journaled_fills_and_journals_official_prints(mon
     assert [r["kind"] for r in rows] == ["order.fill", "order.fill", "print.official", "print.official"]
     assert fetched == [["SPYM"]]                                   # mleg legs carry no symbol; the w- order is not Mandel's
     assert {(r["symbol"], r["day"]) for r in rows if r["kind"] == "print.official"} == {("SPYM", "2026-10-21"), ("SPYM", "2026-10-22")}
-    # second reconcile over the same window: nothing new
-    R.phase_reconcile(Api(date(2026, 10, 22)))
+    # second reconcile over the same window: nothing new, and exit status 0 (no closing order of a held spread was missed)
+    assert R.phase_reconcile(Api(date(2026, 10, 22))) == 0
     rows2 = [json.loads(l) for l in (tmp_path / "j.jsonl").read_text().splitlines()]
     assert len(rows2) == len(rows)
+    assert all(r["commit"] == R.COMMIT for r in rows2) and all(list(r)[:4] == ["ts", "kind", "dry_run", "commit"] for r in rows2)
 
 
 def test_official_prints_parse_yahoo_chart_by_exchange_date():

@@ -74684,6 +74684,64 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {symbol (contract), t (bar time, unix), open, high, low, close, volume, adjclose (equal to close)}"
+  },
+  "pmus-index-boundary-seconds-btc-2026-12-22": {
+   "name": "pmus-index-boundary-seconds-btc-2026-12-22",
+   "kind": "data",
+   "path": "mandel/archive/data/pmus-index-boundary-seconds-btc-2026-12-22.jsonl.gz",
+   "created_at": "2026-12-22T09:03:50.875087+00:00",
+   "rows": 10833,
+   "bytes": 342359,
+   "sha256": "07654a3537f02334d59fe1e2f4ff6438d223f89d3c1046cdc3613eb97a8fdcf1",
+   "tags": [
+    "T-983",
+    "boundary",
+    "btc",
+    "index",
+    "pmus",
+    "span:2026-09-01..2026-12-21"
+   ],
+   "recipe": "GET https://gateway.polymarket.us/v1/asset-prices/history?assets=crypto:btc&from=<HH:00:00 minus 2 s>&to=<HH:45:00>&bucket=ASSET_PRICE_BUCKET_1S, one call an hour from 2026-09-01T00Z to 2026-12-22T00Z at one request a second, keeping for each quarter-hour boundary T the candles stamped T-2, T-1 and T (the BTC series starts 2026-09-01T04:00:00Z); plus GET /v1/events/slug/btc-updown-15m-<YYYY-MM-DD-HHMM>z for 80 window starts drawn with random.Random(983).sample over the same span (strike and settlement as stamped; no market before 2026-09-22). Keyless. Pulled 2026-12-22 for T-983. Raw venue rows: local disk only (in_git=False); rebuild from this recipe.",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind candle: {asset, boundary (quarter-hour T, unix s), stamp (T-1), open, high, low, close (strings as published; the one-second candle is the mean of the 60 ticks up to and including its stamp), tick_count, prev_close and prev_tick_count (candle stamped T-2), next_close and next_tick_count (candle stamped T)}; null where the venue served no candle. kind event: {window_start, slug, found, strike (priceToBeat), settle (settlementPrice), decimals, outcome_prices}"
+  },
+  "pmus-stamp-check-2026-12-22": {
+   "name": "pmus-stamp-check-2026-12-22",
+   "kind": "data",
+   "path": "mandel/archive/data/pmus-stamp-check-2026-12-22.jsonl.gz",
+   "created_at": "2026-12-22T09:14:42.531105+00:00",
+   "rows": 1255,
+   "bytes": 13777,
+   "sha256": "03991a72af168d0fb6fae0a45286d8b864fbc756395e44fee964ba4788daa66e",
+   "tags": [
+    "T-975",
+    "pmus",
+    "stamps",
+    "timing"
+   ],
+   "recipe": "Two live sessions of 20 minutes on 2026-12-22 (08:23Z to 08:43Z and 08:44Z to 09:04Z) against gateway.polymarket.us, keyless, at most one request a second, 2,242 requests: /v1/price-history (custom range up to now, fidelity 1) for the open gold and WTI daily up/down windows, /v1/market/slug/<slug> (uncached quote), /v1/markets/<slug>/book and /bbo (cached copies that carry their own snapshot time) and /v1/asset-prices/history (1-second, commodity:gold and commodity:wti, to=0); the stored history and the reference were fetched again right after each session and 7 to 21 minutes later. Reduced to stamps and local send and receive times for T-975's registered stamp check. A live record: it cannot be rebuilt, only repeated.",
+   "parked_reason": "",
+   "in_git": true,
+   "schema": "kind session: {session, start (first minute boundary, epoch s), minutes, plan, requests, first_sent, last_recv (local clock, epoch s), clock_lo, clock_hi (bounds on the server's Date minus the local clock, s), other_status, skipped}; kind ref_poll: one live read of the 1-second reference per asset {session, asset, sent, recv, first (stamp of the first candle), n (candles, consecutive seconds), unticked (stamps with tickCount 0 in that read), final_unticked (stamps still without a tick in the fetch made after the session), close_diff (stamps whose close differs in that later fetch)}; kind ph_point: one stored minute point {session, market, stamp, first_seen (recv of the first read that held it), not_yet (sent time of the last read that did not hold it yet), last_nonfinal_sent (sent time of the last read in which its value was not the final one), first_final_recv, reads, reads_after_end, nonfinal_after_end, last_nonfinal_after_end_sent, fetch_agrees (the last live read equals the fetch made 7 to 21 minutes later)}; kind ph_end: {session, market, stamp, src (ph = the store's own readings, mkt = the uncached market quote), lo (a time at which an older value than the point's final one was still shown), hi (a time by which a newer value was shown that the point does not hold), case}; kind anchor: one cached book or bbo copy {session, market, source, t (the copy's own snapshot time), case (how it compares with the uncached quote read before and after it), bound (s), copy_display_differs (display quote against the book inside the same copy)}. Every time is epoch seconds; no price is kept."
+  },
+  "pmus-15m-settlement-candles-2026-12-22": {
+   "name": "pmus-15m-settlement-candles-2026-12-22",
+   "kind": "data",
+   "path": "mandel/archive/data/pmus-15m-settlement-candles-2026-12-22.jsonl.gz",
+   "created_at": "2026-12-22T09:22:52.664614+00:00",
+   "rows": 2009,
+   "bytes": 1120465,
+   "sha256": "f93e2ef698e62f4dbc5bbd226e9d5df2ee0212a64c56de7407beb3b4c1354077",
+   "tags": [
+    "T-979",
+    "pmus",
+    "settlement"
+   ],
+   "recipe": "Per coin (btc, eth, sol, xrp) walk mandel.experiments.batch20_pmus_settle.draw_order(coin), seed 97920261222, until 500 settled windows: GET https://gateway.polymarket.us/v1/market/slug/{slug} (assetPriceTerms.settlementPrice, priceToBeat, priceDecimals, windowEnd), then GET /v1/asset-prices/history?assets=crypto:{coin}&from={end-65}&to={end+5}&bucket=ASSET_PRICE_BUCKET_1S. Keyless, one request every 1.05 s, pulled 2026-12-22 by the pmus_settle lane. A drawn window with HTTP 404 or no settlement value is kept with status no_market or no_settlement and no candles.",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "one row a drawn window: asset, slug, rank (draw order), start, drawn_end, end (the market's windowEnd, unix s), status (settled | no_market | no_settlement), market_http, market (id, status, dates, outcomePrices, feeCoefficient), terms (assetPriceTerms without the chart block), settlement, price_to_beat, decimals, history_http, series_from, series_to, candles [[stamp, open, high, low, close, tickCount], ...] for end-65..end+5 with prices as published strings, fetched_at"
   }
  }
 }

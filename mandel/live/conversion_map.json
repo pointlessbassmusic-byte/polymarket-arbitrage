@@ -1,5 +1,5 @@
 {
- "note": "Hand classification of supported results, 2026-12-21. It changes no verdict and no registry row: it only says which supported results an existing arm already tests (same premium, same instrument family) and which are findings rather than trades. Add entries; never remove one without a ledger note.",
+ "note": "Hand classification of supported results, 2026-12-21. It changes no verdict and no registry row: it only says which supported results an existing arm already tests (same premium, same instrument family) and which are findings rather than trades. Add entries; never remove one without a ledger note. Added 2026-12-22: research_only, for a supported result with no venue path. Such a result is about an underlying and no registered test prices it on a venue; it leaves the backlog and is counted with the findings until a registered test gives it a path.",
  "same_edge_as_arm": {
   "T-568": {
    "theories": [
@@ -25,6 +25,12 @@
     "T-907"
    ],
    "why": "TIP's month-end session is the Treasury month-end premium the IEF arm already holds; 7 of its 10 bp is the nominal leg. The +3 bp residual over IEF (p 0.022) is a candidate for a TIP shadow column on the same signal days, not a separate arm"
+  },
+  "T-963": {
+   "theories": [
+    "T-984"
+   ],
+   "why": "T-963 records every weak-close entry of this rule, unfiltered. T-984 says the rebound sits on down days (+29.0 bp over matched drift against +3.6 bp on the other days, gap t 2.46). Its stage is a forward shadow column: the tracker reports the down-day entries beside the others on T-963's row, record only. It is not a filter and not an arm of its own"
   }
  },
  "not_a_trade": {
@@ -59,6 +65,15 @@
    "arm": "H-bounce-short",
    "owner": "Hurst",
    "why": "the memecoin bounce short is Hurst's armed rule; this result is its Coinbase cross-check"
+  },
+  "T-965": {
+   "arm": "T-967",
+   "owner": "Kelly",
+   "why": "its streak fade (54.7% on the unread sample, a result about the coins on Coinbase candles) is the rule Kelly's 15-minute streak sleeve is built to place at minimum size. Only the user switches that sleeve on (ledger seq 7799), and no fill of it is on record here. T-967 is an execution test with one read at 150 fills, not a confirmed edge: the first read on the venue's own quotes (PS-023) was negative"
   }
+ },
+ "research_only": {
+  "T-966": "a direction result on Coinbase candles (logistic 53.2%, most confident fifth of the trees 53.1%, on the unread sample). No venue quote, spread or fee is in it, and no registered arm trades the overlay: T-967 places only the streak rule of T-965",
+  "T-969": "comebacks measured against a fair chance, with no spread and no fee (streak cell +6.5 points by the registered statistic, +2.7 by the plain mean; a blind flip loses 2.5c a contract at fair prices, ledger seq 7708). No theory descends from it and no venue path is registered"
  }
 }

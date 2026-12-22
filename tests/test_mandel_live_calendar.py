@@ -1265,6 +1265,114 @@ def test_runner_sends_no_closing_order_without_a_quote_and_none_against_a_spread
     assert bad == [] and len(notes) == 1 and "expires today" in notes[0]
 
 
+# --------------------------------------------------------- the XSP closing price after the review of 2026-12-22 --
+
+def _xsp_run(monkeypatch, tmp_path, day, short_q, long_q, name="x"):
+    """One options run of the paper sleeve holding XSP 716/713 with these leg quotes: (broker, the check row, state dir)."""
+    d = tmp_path / name
+    d.mkdir()
+    j = _state(monkeypatch, d)
+    (d / "spread.json").write_text(json.dumps(XSP))
+    j.write_text(json.dumps(OPEN_FILL) + "\n")
+
+    class Quoted(Spread):
+        def option_snapshots(self, syms):
+            return {XSP["short"]: {"latestQuote": {"bp": short_q[0], "ap": short_q[1]}},
+                    XSP["long"]: {"latestQuote": {"bp": long_q[0], "ap": long_q[1]}}}
+    api = Quoted()
+    _at(monkeypatch, day, "15:25")
+    R.phase_options(api, dry=False)
+    return api, _rows(j)[1], d
+
+
+def test_runner_prices_the_xsp_closing_order_by_the_same_quote_test_as_the_wide_sleeve(monkeypatch, tmp_path):
+    """Until 2026-12-22 the XSP caller stepped toward the quoted cost on any two positive asks, and when the legs failed
+    even that it sent a mid computed from them: 0.05 for a spread quoted worthless, 3.00 (the full width) off a stub."""
+    api, row, d = _xsp_run(monkeypatch, tmp_path, "2026-12-14", (0.10, 0.14), (0.04, 0.06))         # four days out
+    assert [o["limit_price"] for o in api.sent] == ["0.10"]
+    assert row["closing_limit"] == 0.10 and row["closing_price_rule"].startswith("quoted cost") and row["cap_binds"] is False
+    assert row["quoted_cost"] == row["buyback_ask_side"] == row["uncapped_price"] == 0.10
+    assert row["quotes"] == {"short": [0.10, 0.14], "long": [0.04, 0.06], "feed": "indicative"} and row["quoted_width"] == 0.06
+    assert row["commit"] == R.COMMIT
+    for n, (short_q, long_q, head) in enumerate((((0.0, 0.05), (0.0, 0.02), "0.05"), ((0.0, 4.80), (0.0, 0.05), "3.00"),
+                                                  ((0.50, 0.30), (0.04, 0.06), "0.35"), ((1.00, 1.20), (0.0, 0.0), "1.10"))):
+        api, row, d = _xsp_run(monkeypatch, tmp_path, "2026-12-14", short_q, long_q, f"bad{n}")
+        assert api.sent == [], f"until this change a closing order went out at {head}"
+        assert row["closing_limit"] is None and row["closing_price_rule"].startswith("none") and "no closing order is sent" in row["no_order"]
+        assert row["quote_fault"] in row["no_order"] and row["quotes"] is None and row["buyback_ask_side"] is None
+        assert json.loads((d / "spread.json").read_text()) == XSP                                  # no closing id for an order never sent
+        assert _kinds(d / "j.jsonl")[1:] == ["spread.check"]                                       # still the day's decision
+
+
+def test_runner_sends_no_xsp_closing_order_within_five_cents_of_the_width(monkeypatch, tmp_path):
+    """XSP is cash settled and European: letting it settle can never cost more than the width, and nothing is delivered.
+    On 2026-12-15 (716/713, three days out, both legs deep in the money) the rule of 2026-12-22 offered the full 3.00."""
+    api, row, d = _xsp_run(monkeypatch, tmp_path, "2026-12-15", (25.60, 25.90), (22.85, 23.15))
+    assert api.sent == [], "until this change the full width 3.00 was offered"
+    assert "width 3" in row["no_order"] and "cash settlement" in row["no_order"] and row["closing_price_rule"].startswith("none")
+    assert row["closing_limit"] is None and row["withheld_limit"] == 3.0 and row["cap_binds"] is True and row["uncapped_price"] == 3.05
+    assert json.loads((d / "spread.json").read_text()) == XSP and _kinds(d / "j.jsonl")[1:] == ["spread.check"]
+    # the legs as wide as they were quoted that day (3.5 and 3.6): no step, and the mid 2.75 goes out as it did before
+    api, row, d = _xsp_run(monkeypatch, tmp_path, "2026-12-15", (24.0, 27.5), (21.2, 24.8), "wide")
+    assert [o["limit_price"] for o in api.sent] == ["2.75"] and row["closing_price_rule"].startswith("mid")
+    assert row["step_skipped"]["together"] == 7.1 and row["step_skipped"]["at_most"] == 0.75 and row["cap_binds"] is False
+    assert json.loads((d / "spread.json").read_text())["closing"] == ["m-xsp-close-2026-12-15"]
+
+
+def test_the_paper_reconcile_writes_a_missed_close_and_fails_the_unit_a_day_from_expiry(monkeypatch, tmp_path, capsys):
+    """The closing orders of 2026-12-15 and 12-16 expired and the only trace was 'order.fill ... expired'. One row now
+    says a spread due to be closed is still open, and with a day or less left the reconcile exits non-zero, after it has
+    journaled the fills and the official prints."""
+    j = _state(monkeypatch, tmp_path)
+    cid = "m-xsp-close-2026-12-17"
+    (tmp_path / "spread.json").write_text(json.dumps({**XSP, "closing": [cid]}))
+    sent = {"ts": "2026-12-17T20:25:04+00:00", "kind": "order.sent", "dry_run": False,
+            "order": {"client_order_id": cid, "limit_price": "2.75", "order_class": "mleg"}}
+    j.write_text(json.dumps(OPEN_FILL) + "\n" + json.dumps(sent) + "\n")
+    seen_at = []
+    monkeypatch.setattr(R, "journal_official_prints", lambda fills, prefix: seen_at.append(_kinds(j)[2:]) or 0)
+
+    class Evening(Spread):
+        def orders(self, status="all", after=None, limit=500):
+            return [{"client_order_id": cid, "symbol": "", "status": "expired", "filled_qty": "0", "order_class": "mleg"}] if status == "closed" else []
+    api = Evening()
+    _at(monkeypatch, "2026-12-17", "16:20")
+    assert R.phase_reconcile(api) == R.CLOSE_MISSED_EXIT != 0
+    rows = _rows(j)
+    assert [r["kind"] for r in rows[2:]] == ["order.fill", "spread.close_missed"] and seen_at == [["order.fill"]]   # the prints came first
+    missed = rows[-1]
+    assert {k: missed[k] for k in ("underlying", "expiry", "short", "long", "days_to_expiry", "closing_id", "last_limit")} == {
+        "underlying": "XSP", "expiry": "2026-12-18", "short": XSP["short"], "long": XSP["long"], "days_to_expiry": 1,
+        "closing_id": cid, "last_limit": 2.75}
+    assert "expired" in missed["reason"] and missed["commit"] == R.COMMIT and "still open" in capsys.readouterr().out
+    assert R.phase_reconcile(api) == R.CLOSE_MISSED_EXIT and _kinds(j).count("spread.close_missed") == 1      # once per closing id
+    monkeypatch.setattr(A, "Alpaca", lambda **kw: api)
+    monkeypatch.setattr(R, "configure", lambda live: None)
+    assert R.main(["reconcile"]) == R.CLOSE_MISSED_EXIT            # systemd marks the unit failed
+    assert "spread.close_missed" not in R.DECISION_KINDS["options"]
+    _at(monkeypatch, "2026-12-18", "10:00")                        # a reconcile on the expiry morning writes a row dated today
+    assert R.phase_reconcile(api) == R.CLOSE_MISSED_EXIT and _kinds(j).count("spread.close_missed") == 1
+    _at(monkeypatch, "2026-12-18", "15:25")                        # not a decision: the afternoon's options run still acts
+    R.phase_options(api, dry=False)
+    assert [o["client_order_id"] for o in api.sent] == ["m-xsp-close-2026-12-18"]
+
+    # three days out the row is written and the unit stays green; the live arm (shares only) is never scanned
+    (tmp_path / "far").mkdir()
+    j2 = _state(monkeypatch, tmp_path / "far")
+    (tmp_path / "far" / "spread.json").write_text(json.dumps({**XSP, "closing": ["m-xsp-close-2026-12-15"]}))
+    j2.write_text(json.dumps(OPEN_FILL) + "\n" + json.dumps({**sent, "ts": "2026-12-15T20:25:04+00:00",
+                                                             "order": {"client_order_id": "m-xsp-close-2026-12-15", "limit_price": "2.75"}}) + "\n")
+
+    class Earlier(Spread):
+        def orders(self, status="all", after=None, limit=500):
+            return [{"client_order_id": "m-xsp-close-2026-12-15", "symbol": "", "status": "expired", "filled_qty": "0", "order_class": "mleg"}] if status == "closed" else []
+    _at(monkeypatch, "2026-12-15", "16:20")
+    assert R.phase_reconcile(Earlier()) == 0 and _rows(j2)[-1]["kind"] == "spread.close_missed" and _rows(j2)[-1]["days_to_expiry"] == 3
+    live = type("LiveBook", (Earlier,), {"live": True})()
+    _at(monkeypatch, "2026-12-17", "16:20")
+    assert R.phase_reconcile(live) == 0
+
+
 def test_runner_fails_the_options_phase_when_the_broker_cannot_be_asked_about_the_opening_order(monkeypatch, tmp_path):
     """A state file from the box's last afternoon: no fill row, no check row, so the broker's order record is the only
     evidence. A 503 on that lookup used to read as 'no such order': spread.unfilled, state renamed, a second spread

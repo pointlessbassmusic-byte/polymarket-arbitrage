@@ -23,9 +23,14 @@ def _lineage_ids(t: dict) -> set:
 
 
 def conversions(theories: list, arms: dict, cmap: dict | None = None) -> dict:
-    """``cmap`` (conversion_map.json) adds two hand judgements the lineage cannot see: supported results an arm already
-    tests under another id (``same_edge_as_arm``), and supported results that are findings, not trades
-    (``not_a_trade``: nulls, descriptions, rankings). Findings leave the backlog; they are listed apart."""
+    """``cmap`` (conversion_map.json) adds the hand judgements the lineage cannot see: supported results an arm already
+    tests under another id (``same_edge_as_arm``), supported results a child's arm holds (``held_by_child``), supported
+    results that are findings, not trades (``not_a_trade``: nulls, descriptions, rankings), and supported results with
+    no venue path (``research_only``: the result is about an underlying, and no registered test prices it on a venue).
+
+    Findings and research-only results leave the backlog. Both are listed in ``findings``, each with its ``stage``
+    ('finding' or 'research only'), so converted + backlog + findings is still every supported result; the
+    research-only ones are also listed alone. An arm wins over either note, and 'finding' wins over 'research only'."""
     cmap = cmap or {}
     by = {t["id"]: t for t in theories}
     reached: dict[str, set] = {}
@@ -51,11 +56,15 @@ def conversions(theories: list, arms: dict, cmap: dict | None = None) -> dict:
     conv += [{"id": t["id"], "slug": t["slug"], "arms": [child[t["id"]]["arm"]], "modes": ["child"]} for t in sup
              if t["id"] not in reached and t["id"] in child]
     reached = {**reached, **{k: {v["arm"]} for k, v in child.items() if k not in reached}}
+    research = cmap.get("research_only") or {}
     back = [{"id": t["id"], "slug": t["slug"], "kind": t.get("kind", "")} for t in sup
-            if t["id"] not in reached and t["id"] not in nat]
-    findings = [{"id": t["id"], "slug": t["slug"], "why": nat[t["id"]]} for t in sup if t["id"] not in reached and t["id"] in nat]
+            if t["id"] not in reached and t["id"] not in nat and t["id"] not in research]
+    findings = [{"id": t["id"], "slug": t["slug"], "why": nat[t["id"]] if t["id"] in nat else research[t["id"]],
+                 "stage": "finding" if t["id"] in nat else "research only"}
+                for t in sup if t["id"] not in reached and (t["id"] in nat or t["id"] in research)]
     return {"supported": len(sup), "converted": len(conv), "live": sum(1 for c in conv if "live" in c["modes"]),
             "arms": len(arms), "converted_rows": conv, "backlog": back, "findings": findings,
+            "research_only": [f for f in findings if f["stage"] == "research only"],
             "tradeable": len(sup) - len(findings)}
 
 
@@ -66,8 +75,10 @@ def load() -> dict:
 
 
 def render(c: dict) -> str:
+    research = c.get("research_only", [])
     head = (f"supported {c['supported']}  converted {c['converted']} (reaching a live arm: {c['live']})  "
-            f"forward arms {c['arms']}  backlog {len(c['backlog'])}  findings that are not trades {len(c.get('findings', []))}")
+            f"forward arms {c['arms']}  backlog {len(c['backlog'])}  "
+            f"findings that are not trades {len(c.get('findings', [])) - len(research)}  research only {len(research)}")
     lines = [head, "", "converted:"]
     lines += [f"  {r['id']:6} {r['slug'][:52]:52} -> {', '.join(r['arms'])} [{'/'.join(r['modes'])}]" for r in c["converted_rows"]]
     lines += ["", "backlog (supported, no forward arm), by kind:"]
@@ -76,4 +87,7 @@ def render(c: dict) -> str:
         kinds.setdefault(r["kind"] or "?", []).append(r)
     for k in sorted(kinds, key=lambda k: -len(kinds[k])):
         lines.append(f"  {k} ({len(kinds[k])}): " + ", ".join(r["id"] for r in kinds[k]))
+    if research:
+        lines += ["", "research only (supported, no venue path):"]
+        lines += [f"  {r['id']:6} {r['slug'][:52]:52} {r['why']}" for r in research]
     return "\n".join(lines)

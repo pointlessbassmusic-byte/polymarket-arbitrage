@@ -80,6 +80,44 @@ def test_wide_close_buys_iwm_before_a_pre_holiday_and_never_borrows(monkeypatch,
     assert '"qty": "2"' in capsys.readouterr().out                        # capped by cash: 450 / 200 = 2
 
 
+def test_wide_closing_order_needs_a_two_sided_quote_on_both_legs(monkeypatch, tmp_path):
+    """Runs on the capture box at install, so the box proves the closing rule it is about to run. TLT 77/75 on
+    2026-12-15..18 had a short leg nobody bid for and four closing orders at 0.00 that could not fill. The full set of
+    cases is in tests/test_mandel_closing_rule.py."""
+    st = {"expiry": "2026-12-18", "short": "TLT261218P00077000", "long": "TLT261218P00075000", "credit": 0.07, "opened": "2026-11-04"}
+
+    class Held(FakeApi):
+        quotes: dict = {}
+
+        def positions(self):
+            return [{"symbol": st["short"], "qty": "-1"}, {"symbol": st["long"], "qty": "1"}]
+
+        def option_contracts(self, *a):
+            return []
+
+        def option_snapshots(self, syms):
+            return {s: {"latestQuote": {"bp": self.quotes[s][0], "ap": self.quotes[s][1]}} for s in syms if s in self.quotes}
+
+        def activities(self, after, until=None):
+            return []
+    sent = {}
+    for name, quotes in (("nobid", {st["short"]: (0.0, 0.02), st["long"]: (0.0, 0.05)}), ("quoted", {st["short"]: (0.05, 0.07), st["long"]: (0.0, 0.02)})):
+        d = tmp_path / name
+        d.mkdir()
+        monkeypatch.setattr(W, "STATE", d); monkeypatch.setattr(W, "KILL", d / "KILL"); monkeypatch.setattr(W, "JOURNAL", d / "j.jsonl")
+        (d / "spread-TLT.json").write_text(json.dumps(st))
+        api = Held()
+        api.quotes = quotes
+        W.phase_options(api, dry=False, now=datetime(2026, 12, 15, 15, 27, tzinfo=W.ET))        # three days to expiry
+        rows = [json.loads(x) for x in (d / "j.jsonl").read_text().splitlines()]
+        sent[name] = ([o["limit_price"] for o in api.sent], next(r for r in rows if r["kind"] == "spread.check"))
+        assert all(r["commit"] == W.COMMIT for r in rows)
+    orders, check = sent["nobid"]
+    assert orders == [] and "no bid" in check["no_order"] and check["closing_price_rule"].startswith("none") and check["closing_limit"] is None
+    orders, check = sent["quoted"]                                 # a real two-sided quote: the quoted cost, short ask minus long bid
+    assert orders == ["0.07"] and check["closing_price_rule"].startswith("quoted cost") and check["cap_binds"] is False
+
+
 def test_monthend_target_holds_ief_over_the_last_session():
     s = _sess(date(2026, 9, 20), date(2026, 10, 10), closed=())
     assert W.monthend_target(date(2026, 9, 29), s) is True        # next session Sep 30 is the month's last

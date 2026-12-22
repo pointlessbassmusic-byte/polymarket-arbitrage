@@ -11,6 +11,7 @@ J=${MANDEL_PUSH_CLONE:-$HOME/mandel-pairs-journal}
 mj_remote "$REPO" "$SSH_REPO"
 mj_sync "$J" "$MJ_REMOTE" "$BRANCH"
 mj_guard_append_only "$STATE/journal.jsonl" "$J/journal.jsonl" journal.jsonl
+cp "$STATE"/journal.jsonl "$J"/journal.jsonl
 rm -f "$J"/pairs.json
 cp "$STATE"/pairs.json "$J"/ 2>/dev/null || true
 mj_commit_push "$J" "$BRANCH" MandelPairs "pairs journal $(date -u +%FT%TZ)"

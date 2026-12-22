@@ -41668,7 +41668,8 @@
    "status": "inconclusive",
    "blocked_on": "",
    "results": [
-    "X-9bfeef7c"
+    "X-9bfeef7c",
+    "X-4b59aa74"
    ],
    "parent": "",
    "web_sweep": {
@@ -41857,11 +41858,15 @@
     "pass": "At least 300 event minutes over at least 40 windows, completion >= 90% with lower 95% window-clustered bound above 80%, and the taker's t below 1.65. A taker t of 2.0 or more is a separate finding that needs a leak audit and a forward record",
     "controls": "Endpoint stamps verified on 20 live minutes first; tickCount 0 bars dropped; events under 10 minutes apart merged; mids outside 0.05-0.95 and spreads over 5c excluded; full fee, no promotional rebate"
    },
-   "experiments": [],
+   "experiments": [
+    "b20_pmus_quote_lag"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-6a48f595"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "pmuspools",
@@ -42238,11 +42243,15 @@
     "pass": "difference <= -0.2 points with the upper 95% bound below 0 on >= 20,000 streak window times, and the same sign in at least four of five coins",
     "controls": "arithmetic benchmark stated first: overlap alone gives neighbour correlation +0.011 and +0.36 points of continuation on a random walk; the T-965 sample is a declared re-read; no venue price used; minimum detectable difference printed before the result"
    },
-   "experiments": [],
+   "experiments": [
+    "b20_updown15_streak_reversal_average"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-35f09cfb"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "samepayoff",
@@ -42540,6 +42549,31 @@
    "blocked_on": "",
    "results": [],
    "notes": "pre-registered 2026-12-22: the user asked on 2026-12-22 to study Kalshi's 30-day leaderboards for crypto, commodities, finance and sports, to learn how winning accounts trade and build the desk's own strategies from it, not to copy them"
+  },
+  {
+   "id": "T-990",
+   "slug": "kalshi15-streak-reversal-exit-or-flip",
+   "kind": "microstructure",
+   "claim": "On Kalshi 15-minute crypto windows, for the position T-967 holds (the reversal side after a run of three or more), some stop, timed exit, profit take or switch to the other side fixed in advance earns more than holding to settlement, after the taker fee on every traded leg.",
+   "origin": [
+    "user instruction 2026-12-22: create an exit rule for the 15-minute markets that limits losses and moves money to the opposite side if the loss can be recouped"
+   ],
+   "trial": {
+    "statistic": "cents gained per position against holding to settlement, clustered by close time",
+    "null": "gain <= 0 for every rule",
+    "procedure": "The 30 rules written in mandel/live/kalshi_jobs/t990_exit_flip.py (sha256 3f23dd15fbf2b9567b72448ffbe2dfae38d5c030a704a045626e1e23d537542c). Seen on one minute's close, traded at the next minute's close. Fit on closes before 2026-11-24T12:00Z; the best three that qualify are read once on the rest.",
+    "data": "PS-023 and PS-024's stored Kalshi one-minute quotes on the box, 2026-10-28 to 2026-12-21; no new request",
+    "min_n": "1000 positions in the fit half",
+    "pass": "fit gain > 0 with t >= 2 on filled and on all positions, then second-half gain > 0 with t >= 2.4 on filled positions and > 0 on all",
+    "controls": "known before registration: on Polymarket US the same position lost 2.05c by stopping at 0.35 and 4.09c by switching (PS-018); T-969 found a trailing reversal side wins more often than its fair price; PS-023 read holding returns on both halves, no exit rule. The size of a switch is one contract for one contract, never more"
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "one run of the job on the box",
+   "results": [],
+   "parent": "T-967",
+   "notes": "A pass is a candidate for a registered amendment and the user's own switch, not a live change by itself. Switching never raises the stake: loss response may only hold or reduce risk."
   }
  ]
 }

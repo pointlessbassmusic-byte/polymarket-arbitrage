@@ -1,7 +1,12 @@
-"""Live evidence graph: wiring, stream health propagation, shared exposure, readiness and checkpoint sizing."""
+"""Live evidence graph: wiring, stream health propagation, shared exposure, readiness and checkpoint sizing, and the
+cadence each box branch is held to."""
 
 import json
-from datetime import date
+import re
+import shutil
+import subprocess
+from datetime import date, datetime, time, timedelta, timezone
+from pathlib import Path
 
 import pytest
 
@@ -252,3 +257,197 @@ def test_families_of_a_closed_source_are_a_recorded_end_not_a_capture_outage():
     # five families that are NOT closed and stopped on one day are still one outage
     live_fams = [G._alert("warning", "stream", f"stream:deribit-book-{i}", "x", [], "restart the capture") | {"latest": "2026-12-11"} for i in range(5)]
     assert [a["kind"] for a in G.collapse_outage(G.mark_closed_sources(live_fams))].count("outage") == 1
+
+
+# ------------------------------------------------------------------------------- the cadence of each box branch --
+
+DEPLOY = Path(__file__).resolve().parents[1] / "deploy"
+
+
+def _utc(s):
+    return datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
+
+
+def test_nights_missed_counts_overdue_nightly_pushes_weekends_and_holidays_included():
+    """A nightly branch is due every night. A night is missed when its job time is after the last push and the slack
+    after it has run out; until then the push is still on its way."""
+    at, slack = time(0, 20), timedelta(hours=6)
+    since = _utc("2026-12-22T00:41:00")
+    assert G.nights_missed(since, _utc("2026-12-23T01:10:00"), at, slack) == []                    # tonight's run is 50 minutes old
+    assert G.nights_missed(since, _utc("2026-12-23T06:19:59"), at, slack) == []
+    assert G.nights_missed(since, _utc("2026-12-23T06:20:00"), at, slack) == [date(2026, 12, 23)]
+    assert G.nights_missed(since, _utc("2026-12-24T01:10:00"), at, slack) == [date(2026, 12, 23)]
+    assert G.nights_missed(since, _utc("2026-12-24T06:20:00"), at, slack) == [date(2026, 12, 23), date(2026, 12, 24)]
+    # Friday's push, read on Monday morning: Saturday, Sunday and Monday nights, and Christmas Day is a night like any other
+    assert G.nights_missed(_utc("2026-12-18T00:30:00"), _utc("2026-12-21T07:00:00"), at, slack) == [date(2026, 12, 19), date(2026, 12, 20), date(2026, 12, 21)]
+    assert G.nights_missed(_utc("2026-12-24T00:30:00"), _utc("2026-12-25T07:00:00"), at, slack) == [date(2026, 12, 25)]
+    # a push at the job time itself, or any time after it, covers that night; a read before the push is nothing missed
+    assert G.nights_missed(_utc("2026-12-23T00:20:00"), _utc("2026-12-23T12:00:00"), at, slack) == []
+    assert G.nights_missed(_utc("2026-12-23T00:19:59"), _utc("2026-12-23T12:00:00"), at, slack) == [date(2026, 12, 23)]
+    assert G.nights_missed(_utc("2026-12-23T12:00:00"), since, at, slack) == []
+    # the recorder: 03:43 UTC with an hour of slack, in whatever zone the stamps arrive
+    rec = G.BOX_CADENCE["rec/pmus-pools"]
+    assert (rec["at"], rec["slack"]) == (time(3, 43), timedelta(hours=1))
+    pushed = datetime.fromisoformat("2026-12-21T22:43:07-05:00")                                 # 03:43:07 UTC on the 22nd
+    assert G.nights_missed(pushed, _utc("2026-12-23T04:42:59"), rec["at"], rec["slack"]) == []
+    assert G.nights_missed(pushed, _utc("2026-12-23T04:43:00"), rec["at"], rec["slack"]) == [date(2026, 12, 23)]
+
+
+def test_sessions_missed_can_leave_out_early_closes():
+    push = datetime.fromisoformat("2026-12-23T17:10:00").replace(tzinfo=G.ET)
+    monday = datetime.fromisoformat("2026-12-28T16:30:00").replace(tzinfo=G.ET)
+    assert G.sessions_missed(push, monday) == [date(2026, 12, 24), date(2026, 12, 28)]            # an early close is a session
+    assert G.sessions_missed(push, monday, full_only=True) == [date(2026, 12, 28)]
+    # the table: five 13:00 closes in 2026-2028, every one a weekday session and none a full-day holiday
+    assert sorted(G.NYSE_EARLY_CLOSES) == [date(2026, 11, 27), date(2026, 12, 24), date(2027, 11, 26), date(2028, 7, 3), date(2028, 11, 24)]
+    assert all(d.weekday() < 5 and d not in G.NYSE_HOLIDAYS for d in G.NYSE_EARLY_CLOSES)
+    from mandel.live import nyse
+    assert all(nyse.is_session(d) for d in G.NYSE_EARLY_CLOSES)
+    assert all(d.isoformat() in (nyse.__doc__ or "") for d in G.NYSE_EARLY_CLOSES)                # the same dates the tracker's table names
+
+
+def test_push_lateness_reads_each_branch_by_its_own_cadence():
+    now = _utc("2026-12-24T01:10:00")
+    paper = G.push_lateness("paper/journal", _utc("2026-12-21T22:00:10"), now)                    # Monday's push: Tuesday and Wednesday ended
+    assert (paper["kind"], paper["late"], paper["missed"], paper["unit"]) == ("session", True, [date(2026, 12, 22), date(2026, 12, 23)], "weekday sessions")
+    assert paper["due"] == datetime(2026, 12, 22, 16, 0, tzinfo=G.ET)
+    one = G.push_lateness("paper/journal", _utc("2026-12-22T22:00:10"), now)
+    assert (one["late"], one["missed"]) == (False, [date(2026, 12, 23)])                          # one ended session is the normal gap
+    kalshi = G.push_lateness("kalshi/status", _utc("2026-12-22T00:41:00"), now)
+    assert (kalshi["kind"], kalshi["late"], kalshi["missed"], kalshi["unit"]) == ("nightly", True, [date(2026, 12, 23)], "nightly push")
+    assert kalshi["due"] == _utc("2026-12-23T00:20:00")
+    assert G.push_lateness("kalshi/status", _utc("2026-12-21T00:41:00"), now)["unit"] == "nightly pushes"
+    assert G.push_lateness("pairs/journal", _utc("2026-12-21T22:10:10"), now)["unit"] == "full weekday sessions"
+    # a branch with no cadence of its own (the sports telemetry) is read by the session rule, as before
+    assert G.push_lateness("sports/telemetry", _utc("2026-12-21T22:00:10"), now)["late"] is True
+    assert G.push_lateness("paper/journal", now, now) == {"kind": "session", "missed": [], "late": False, "due": None, "unit": "weekday sessions"}
+
+
+def _posix_cksum(data: bytes) -> int:
+    """POSIX cksum, written out a second time so the test does not check the function against itself."""
+    n, tail = len(data), b""
+    while n:
+        tail += bytes([n & 0xFF])
+        n >>= 8
+    crc = 0
+    for byte in data + tail:
+        crc ^= byte << 24
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x04C11DB7) & 0xFFFFFFFF if crc & 0x80000000 else (crc << 1) & 0xFFFFFFFF
+    return crc ^ 0xFFFFFFFF
+
+
+def test_the_recorders_push_minute_is_the_installers_cksum_of_its_name():
+    """deploy/recorder/install.sh sets a recorder's nightly push at 03:MM UTC with MM = cksum(name) % 60. The monitor
+    derives the same minute from the name, so a second recorder needs one table entry and no arithmetic by hand."""
+    assert _posix_cksum(b"pmus-pools") == 4126108063 and G.recorder_push_minute("pmus-pools") == 43      # 4126108063: `printf pmus-pools | cksum`
+    for name in ("pmus-pools", "a", "ttpre", "hello-world"):
+        assert G.recorder_push_minute(name) == _posix_cksum(name.encode()) % 60
+        if shutil.which("cksum"):
+            ref = int(subprocess.run(["cksum"], input=name.encode(), capture_output=True, check=True).stdout.split()[0])
+            assert _posix_cksum(name.encode()) == ref
+    text = (DEPLOY / "recorder" / "install.sh").read_text()
+    assert "OnCalendar=*-*-* 03:%02d:00 UTC" in text and "cksum | cut -d' ' -f1) % 60" in text
+
+
+def test_each_watched_branch_has_a_cadence_and_the_cadences_are_the_installers_timers():
+    """The monitor's clocks are the box's timers. If an installer moves a push, this fails until BOX_CADENCE and the table
+    in mandel/OPERATIONS.md move with it."""
+    assert set(G.BOX_CADENCE) == set(G.BOX_PATHS) == set(G.BOX_PUSH_UNITS)
+    assert G.WRITTEN_HERE == ("control/desk",) and not set(G.WRITTEN_HERE) & set(G.BOX_PATHS)
+    assert {p: c["kind"] for p, c in G.BOX_CADENCE.items()} == {
+        "paper/journal": "session", "capture/status": "session", "live/journal": "session", "pairs/journal": "session",
+        "kalshi/status": "nightly", "rec/pmus-pools": "nightly"}
+    assert set(G.BOX_FEEDS) <= set(G.BOX_PATHS) and G.BOX_FEEDS["rec/pmus-pools"] == ("T-973",)
+
+    def timer(script, name, when):
+        return re.search(rf'timer {name}\s[^\n]*"{re.escape(when)}"', (DEPLOY / script / "install.sh").read_text())
+    assert timer("paper", "mandel-paper-journal", "Mon..Fri 17:00:00") and timer("live", "mandel-live-journal", "Mon..Fri 17:00:00")
+    assert timer("pairs", "mandel-pairs-journal", "Mon..Fri 17:10:00") and timer("capture", "mandel-capture-push", "Mon..Fri 19:30:00")
+    kalshi = (DEPLOY / "kalshi" / "install.sh").read_text()
+    assert "OnCalendar=*-*-* 00:20 UTC" in kalshi and "OnCalendar=*-*-* 19:40 America/New_York" in kalshi
+    assert G.BOX_CADENCE["kalshi/status"]["at"] == time(0, 20) and G.BOX_CADENCE["kalshi/status"]["slack"] == timedelta(hours=6)
+    # every unit an alert tells the operator to read is one an installer writes
+    units = {u for v in G.BOX_PUSH_UNITS.values() for u in v.split() if u != "-u"}
+    assert units == {"mandel-paper-journal", "mandel-capture-push", "mandel-live-journal", "mandel-pairs-journal", "mandel-kalshi-nightly",
+                     "mandel-kalshi-push", "mandel-rec-pmus-pools", "mandel-rec-pmus-pools-push"}
+    assert "mandel-kalshi-nightly.service" in kalshi and "mandel-kalshi-push.service" in kalshi
+    assert "UNIT=mandel-rec-$NAME" in (DEPLOY / "recorder" / "install.sh").read_text()
+
+
+# ------------------------------------------------------------------ a box on schedule, and a box that has died --
+
+def _box_schedule(first: date, last: date) -> dict:
+    """Every push of a box that runs on schedule between two days, per branch: the journals after each session (17:00,
+    17:10 and 19:30 New York; the pairs journal on full sessions only), the Kalshi jobs' push at 00:50 UTC and the pool
+    recorder's at 03:43 UTC every night."""
+    out = {p: [] for p in G.BOX_PATHS if p != "live/journal"}
+    d = first
+    while d <= last:
+        if d.weekday() < 5 and d not in G.NYSE_HOLIDAYS:
+            out["paper/journal"].append(datetime.combine(d, time(17, 0, 8), tzinfo=G.ET))
+            out["capture/status"].append(datetime.combine(d, time(19, 30, 5), tzinfo=G.ET))
+            if d not in G.NYSE_EARLY_CLOSES:
+                out["pairs/journal"].append(datetime.combine(d, time(17, 10, 6), tzinfo=G.ET))
+        out["kalshi/status"].append(datetime.combine(d, time(0, 50), tzinfo=timezone.utc))
+        out["rec/pmus-pools"].append(datetime.combine(d, time(3, 43, 7), tzinfo=timezone.utc))
+        d += timedelta(days=1)
+    return out
+
+
+def _record(schedule: dict, now: datetime, died: datetime = None, only=None) -> dict:
+    """box_pushes.json as an import at `now` would write it: each branch's newest push before `now` (and before the box
+    died), and live/journal never pushed."""
+    stop = min(now, died) if died else now
+    paths = {"live/journal": None}
+    for branch, times in schedule.items():
+        if only is None or branch in only:
+            paths[branch] = max((t for t in times if t <= stop), default=None)
+            paths[branch] = paths[branch].astimezone(timezone.utc).isoformat() if paths[branch] else None
+    return {"checked_at": now.isoformat(), "paths": paths}
+
+
+BOX_ROWS = [{"id": "T-559", "owner": "Mandel", "mode": "paper", "state": "running", "source": "paper journal"},
+            {"id": "T-542", "owner": "Mandel", "mode": "forward", "state": "running", "source": "capture box + archive captures"},
+            {"id": "T-958", "owner": "Mandel", "mode": "paper", "state": "running", "source": "pairs journal"}]
+
+
+def test_a_box_that_pushes_on_schedule_never_raises_an_alert_at_any_hour():
+    """Ten weeks read every hour, across Thanksgiving, both 13:00 closes, Christmas, New Year and the March clock change
+    of the next block: weekends, holidays, the hours between a close and its evening push, and the hours before a
+    nightly push are all inside each branch's own allowance."""
+    for first, last in ((date(2026, 11, 16), date(2027, 1, 22)), (date(2027, 3, 1), date(2027, 3, 26))):
+        sched = _box_schedule(first - timedelta(days=5), last)
+        now = datetime.combine(first, time(0, 30), tzinfo=timezone.utc)
+        while now.date() <= last:
+            alerts = G.box_alerts(_record(sched, now), BOX_ROWS)
+            assert alerts == [], (now.isoformat(), [a["message"] for a in alerts])
+            assert "late" not in G.box_report(_record(sched, now))["message"]
+            now += timedelta(hours=1)
+
+
+def test_a_box_that_dies_is_never_called_silent_later_than_before_and_is_noticed_within_thirty_hours():
+    """The box stops at a hundred moments spread over two weeks that hold a holiday and a 13:00 close (a step of three
+    hours and seven minutes, so every hour of the day comes up). Read every hour for six days after:
+      * whenever the two journals alone (all that was watched before 2026-12-22) earn the critical line, the full record
+        earns it at that same read: watching more branches never delays it;
+      * thirty hours after the box stopped some alert is always up, weekends included. With the journals alone a box
+        that died on a Friday evening raised nothing until Tuesday's close."""
+    sched = _box_schedule(date(2026, 12, 10), date(2027, 1, 8))
+    journals = ("paper/journal", "capture/status")
+    died = datetime(2026, 12, 18, 0, 30, tzinfo=timezone.utc)
+    quiet_before = 0
+    while died < datetime(2027, 1, 1, tzinfo=timezone.utc):
+        for hours in range(1, 145):
+            now = died + timedelta(hours=hours)
+            old = G.box_alerts(_record(sched, now, died, only=journals), BOX_ROWS)
+            new = G.box_alerts(_record(sched, now, died), BOX_ROWS)
+            was_critical = any(a["node"] == G.BOX_NODE for a in old)
+            is_critical = any(a["node"] == G.BOX_NODE and a["severity"] == "critical" for a in new)
+            assert is_critical or not was_critical, (died.isoformat(), now.isoformat(), [a["message"] for a in new])
+            if hours >= 30:
+                assert new, (died.isoformat(), now.isoformat())
+                quiet_before += not old
+        died += timedelta(hours=3, minutes=7)
+    assert quiet_before > 3000        # reads, thirty hours and more after the stop, at which the journals alone still said nothing
+

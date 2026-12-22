@@ -108,6 +108,7 @@ def box(tmp_path):
 
 # script, branch, the append-only file's name on the branch, its path under the local root, another file the push carries
 PUSH = {
+    "pairs": ("pairs/push_journal.sh", "pairs/journal", "journal.jsonl", "journal.jsonl"),
     "paper": ("paper/push_journal.sh", "paper/journal", "journal.jsonl", "journal.jsonl"),
     "live": ("live/push_journal.sh", "live/journal", "journal.jsonl", "journal.jsonl"),
     "capture-shadow": ("capture/push_status.sh", "capture/status", "shadow.jsonl", "capture/shadow.jsonl"),

@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `934b823d53fc6997`). 923 theories. supported 72, not_supported 358, inconclusive 63, untested 104, blocked 301, parked 25.
+Rendered from `registry.json` (hash `dc0f38f294c82f02`). 924 theories. supported 72, not_supported 358, inconclusive 65, untested 102, blocked 302, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -6715,7 +6715,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-db1b5767: not_supported — 2016 on, 1083 weak-close dates: night +9.6 bp and next day +8.5 bp after a weak close, against +3.5 and -1.7 after other closes; night minus day differs by -1.0 bp (t -0.20); 2016-2020 -6.2, 2021-2026 +3.2. The rebound is not concentrated in the night
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (63)
+## Inconclusive (65)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -7691,9 +7691,40 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Bootstrap by session date, since the four assets share dates; minutes with spread over 10c or a gap over 2 minutes dropped; stamps checked against live books first; the result is an estimate, not a bound, and is stated that way
 - harness: b19_pmus_pickoff_replay
 - result X-9bfeef7c: inconclusive — 92 settled windows, fills capped at 10% of each window's volume, marked six minutes on: gold needs 4.8% of its pool (95% 1.9 to 6.4), 2863 contracts filled a window, loss 1.69c a filled contract; silver needs 2.1% of its pool (95% 1.2 to 2.9), 1492 contracts filled a window, loss 1.34c a filled contract; wti needs 3.4% of its pool (95% 0.6 to 4.7), 956 contracts filled a window, loss 1.48c a filled contract; natgas needs 0.8% of its pool (95% 0.4 to 1.4), 365 contracts filled a window, loss 0.88c a filled contract. Neither bar is met. An estimate from minute points, not a bound
+- result X-4b59aa74: inconclusive — 92 settled windows, fills capped at 10% of each window's volume, marked six minutes on. The cap binds in 92 of 92 windows, and there a share is the assumed cap times a loss per contract, not a measured break-even. Median window share of the pool needed at the 10% cap, with the registered 100% cap median beside it: gold 4.8% (95% 1.9 to 6.4) and 23.8% at the 100% cap; silver 2.1% (95% 1.2 to 2.9) and 20.9% at the 100% cap; wti 3.4% (95% 0.6 to 4.7) and 17.3% at the 100% cap; natgas 0.8% (95% 0.4 to 1.4) and 5.7% at the 100% cap. Pooled over windows at the 10% cap: gold 2863 contracts filled a window times 1.693c lost a contract is $48.46 a window, 5.11% of its $947.92 window pool; silver 1492 contracts filled a window times 1.336c lost a contract is $19.93 a window, 2.80% of its $710.94 window pool; wti 956 contracts filled a window times 1.480c lost a contract is $14.15 a window, 2.99% of its $473.96 window pool; natgas 365 contracts filled a window times 0.877c lost a contract is $3.20 a window, 1.35% of its $236.98 window pool. Neither bar is met: at the 10% cap 0 of 4 assets meet the support test and 1 of 4 the refute test, and each needs 3. The verdict reads the 10% cap alone and its direction depends on the assumed cap: the same rule on the registered 100% cap figures would read supported, which is not a verdict. Registered stamp check not done: a stored stamp is a minute label of unknown offset. Post-hoc figures in the statistic under post_hoc are not the registered procedure and are never used for the verdict. They hold the one-tick-back ratio with no cap, because at the 10% cap the back quote fills as many contracts as the touch quote in 86 of 92 windows, and the capped fills' dollars at risk beside the venue's, because the cap counts contracts. An estimate from minute points, not a bound
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (104)
+### T-975 · pmus-daily-quote-lag-to-reference
+
+**Claim.** On Polymarket US daily gold and WTI windows, after a reference minute larger than 2 trailing standard deviations, the market mid has completed at least 90% of its eventual 5-minute move by the first stored point after that minute ends, and a taker toward digital fair value does not earn a positive return after the 0.0695 fee.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-22 (pmuspools): How fast the pooled book follows its settlement reference, https://docs.polymarket.us/faqs/metals-faqs.md, https://docs.polymarket.us/faqs/oil-gas-faqs.md, https://docs.polymarket.us/api-reference/asset-prices/overview.md, https://docs.polymarket.us/api-reference/price-history/get-price-history.md
+- statistic: Sum of signed mid changes from before the reference minute to the first point after it, divided by the sum to 5 minutes after; and the taker's mean return per $1 with a window-clustered interval
+- null: Completion < 90%
+- procedure: Build the reference from 1-second bars. Event minute = move from T-60 to T over 2 standard deviations of the prior 5 windows at the same clock hour. Book points: last at or before T-60, first at or after T, and first at or after T+300. Sign by the reference move. Taker: fair = normal digital on log(reference/open) with volatility from the prior 20 windows' reference; buy at the first ask stored after T+60 if fair - ask - 0.0695 p(1-p) >= 0.02; hold to settlement.
+- data: Keyless /v1/asset-prices/history (1-second), /v1/price-history (one-minute), settlement endpoint · min n: 300
+- pass: At least 300 event minutes over at least 40 windows, completion >= 90% with lower 95% window-clustered bound above 80%, and the taker's t below 1.65. A taker t of 2.0 or more is a separate finding that needs a leak audit and a forward record
+- controls: Endpoint stamps verified on 20 live minutes first; tickCount 0 bars dropped; events under 10 minutes apart merged; mids outside 0.05-0.95 and spreads over 5c excluded; full fee, no promotional rebate
+- harness: b20_pmus_quote_lag
+- result X-6a48f595: inconclusive — The stamp check read 2 live sessions (40 minutes, 2242 requests) on the open gold and WTI daily windows. Reference gold: a 1-second candle is stamped with the start of its second (0 labels in the future in 341 polls); 0 of 4049 candles lacked their tick 5 s after their stamp and 0 closes changed afterwards (longest seen missing 2.9 s). Reference wti: a 1-second candle is stamped with the start of its second (0 labels in the future in 341 polls); 0 of 4049 candles lacked their tick 5 s after their stamp and 0 closes changed afterwards (longest seen missing 2.3 s). Quote history: 84 minute points read live, first served 0.1 to 2.0 s after their stamp; 27 of them changed again inside their minute and 0 changed 5 s or more after it ended, so a stored point is the last quote of the minute it is stamped with, the quote at stamp + 60 s. Pooled over the markets, the store's own readings bracket the last change of a point between -1.06 s and +4.53 s of its minute's end (4 and 1 quote changes within 5 s of an end); the pooled bracket is reported and pins nothing, each market needs its own. The uncached market quote read alongside puts the same instant between -2.85 s and +4.11 s; it is reported and does not decide the pin, because a quote that flickers between two ticks can match by accident. 303 of 319 cached book copies, which carry their own snapshot time, agree with the quote read just before and just after them, and the display quote differs from the book inside 0 of the 158 copies that carry both. Own bracket of gold: -1.91 s to +5.22 s, 7.13 s wide (1 and 0 quote changes within 5 s of an end); not both bounds are inside 5 s of the minute's end. Own bracket of wti: -1.06 s to +4.53 s, 5.58 s wide (3 and 1 quote changes within 5 s of an end); both bounds are inside 5 s of the minute's end. The looser reading of the 5 seconds (each bound inside 5 s of the end, any width) is reported and was not the rule; it fails for gold. Not pinned to within 5 seconds: quote stamp: gold: the freeze is bracketed only to between -1.91 s and +5.22 s of the minute's end, 7.13 s wide; wti: the freeze is bracketed only to between -1.06 s and +4.53 s of the minute's end, 5.58 s wide; the rule needs, for each market, a bracket at most 5 s wide that stays inside 5 s either side of the minute's end. Nothing further was read; the reference was not downloaded and no completion ratio or taker return was computed: the registered control stops the run when a stamp is not pinned to within 5 seconds, and no offset was guessed. The delay between the book and the stored point was not bounded by itself.
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-983 · updown15-streak-reversal-on-settlement-average
+
+**Claim.** For the same 15-minute windows, the reversal rate after three or more same-direction windows is at least 0.2 points lower when windows are scored on a 60-second average than on Coinbase minute closes.
+
+- kind: market-structure · origin: web sweep 2026-12-22 (samepayoff): Streak reversal re-measured on settlement averages, https://gateway.polymarket.us/v1/asset-prices/history, https://docs.polymarket.us/faqs/crypto-faqs.md, https://docs.polymarket.us/api-reference/asset-prices/overview.md
+- statistic: paired difference in reversal rate (average-scored minus close-scored), averaged over coins within a window time, block bootstrap by day
+- null: difference >= 0
+- procedure: Coinbase one-minute candles for BTC, ETH, SOL, XRP and DOGE, 2023-01 to 2026-12. Close scoring: close of the minute ending at the boundary. Average scoring: (open+high+low+close)/4 of that same minute as a stand-in for its 60-second mean. Streaks of three or more defined inside each scoring; the difference is taken over all window times, each rate on its own streak windows. First validate the stand-in on 2026-09-01..2026-12-21 against the published index candle at T-1: window directions must agree in at least 98% of BTC windows, or the test stops. Also report the settled-value rate alone.
+- data: Coinbase Exchange public one-minute candles (keyless); Polymarket US index history (keyless) · min n: 20000
+- pass: difference <= -0.2 points with the upper 95% bound below 0 on >= 20,000 streak window times, and the same sign in at least four of five coins
+- controls: arithmetic benchmark stated first: overlap alone gives neighbour correlation +0.011 and +0.36 points of continuation on a random walk; the T-965 sample is a declared re-read; no venue price used; minimum detectable difference printed before the result
+- harness: b20_updown15_streak_reversal_average
+- result X-35f09cfb: inconclusive — Arithmetic benchmark, stated first: on a random walk the shared boundary minute alone gives a neighbour correlation of +0.0114 and +0.36 points of continuation for a true 60-second mean; for the stand-in itself the same arithmetic gives +0.0162 and +0.52 points, 1.43 times as much. Stop rule: the Coinbase stand-in, (open + high + low + close) / 4 of the minute ending at the boundary, gives the same window direction as the Polymarket US index candle stamped T-1 (public history, one-second bucket) in 10420 of 10735 BTC windows from 2026-09-01 to 2026-12-21 (97.07%; bar 98%). 9 windows the stand-in could not score count as disagreements; 17 of 10752 windows have no index candle at one of their boundaries and are not counted. The stamp was checked on settled events drawn at random: the venue's strike for the window that starts at T equals the candle stamped T-1 in 58 of 61, and its settlement equals the candle stamped one second before the window's end in 57 of 61. The strike equals the candle stamped T in 6 of the same events and the candle stamped T-2 in 0; the candle stamped T-1 is used over the whole span, as registered. For scale, on a made-up one-second random walk the same stand-in agrees with the true mean of the SAME prices in 97.90% of 400000 windows. The stand-in is below the bar, so the test stops as registered: the difference between the two scorings was not computed, and n is the number of BTC windows checked. Settled-value rate alone (BTC index candle stamped T-1, the venue's tie rule): 52.08% reversals on 2552 streak windows (standard error 0.99 points). The 2026 Coinbase months are a declared re-read of the sample that T-964, T-965 and T-966 read on closes.
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (102)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8904,19 +8935,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: min_n counts session dates; tick size read per market; the 2026-12-22 sample excluded; December 24 to January 1 reported apart as holiday books; shares by hour shown so an evening edge cannot pass as a daily one
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep. | recorder installed on the box 2026-12-22T05:17Z at commit cbee8c0 and writing; first summary push due 2026-12-23T03:43Z on branch rec/pmus-pools; 15 session dates into mid-January
 
-### T-975 · pmus-daily-quote-lag-to-reference
-
-**Claim.** On Polymarket US daily gold and WTI windows, after a reference minute larger than 2 trailing standard deviations, the market mid has completed at least 90% of its eventual 5-minute move by the first stored point after that minute ends, and a taker toward digital fair value does not earn a positive return after the 0.0695 fee.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-22 (pmuspools): How fast the pooled book follows its settlement reference, https://docs.polymarket.us/faqs/metals-faqs.md, https://docs.polymarket.us/faqs/oil-gas-faqs.md, https://docs.polymarket.us/api-reference/asset-prices/overview.md, https://docs.polymarket.us/api-reference/price-history/get-price-history.md
-- statistic: Sum of signed mid changes from before the reference minute to the first point after it, divided by the sum to 5 minutes after; and the taker's mean return per $1 with a window-clustered interval
-- null: Completion < 90%
-- procedure: Build the reference from 1-second bars. Event minute = move from T-60 to T over 2 standard deviations of the prior 5 windows at the same clock hour. Book points: last at or before T-60, first at or after T, and first at or after T+300. Sign by the reference move. Taker: fair = normal digital on log(reference/open) with volatility from the prior 20 windows' reference; buy at the first ask stored after T+60 if fair - ask - 0.0695 p(1-p) >= 0.02; hold to settlement.
-- data: Keyless /v1/asset-prices/history (1-second), /v1/price-history (one-minute), settlement endpoint · min n: 300
-- pass: At least 300 event minutes over at least 40 windows, completion >= 90% with lower 95% window-clustered bound above 80%, and the taker's t below 1.65. A taker t of 2.0 or more is a separate finding that needs a leak audit and a forward record
-- controls: Endpoint stamps verified on 20 live minutes first; tickCount 0 bars dropped; events under 10 minutes apart merged; mids outside 0.05-0.95 and spreads over 5c excluded; full fee, no promotional rebate
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-976 · kxbtc15m-final-minute-print-vs-average-value
 
 **Claim.** On Kalshi KXBTC15M and KXETH15M, when the partial-average fair value of a side exceeds the last print's price for that side by at least 3c after the taker fee with 50 to 5 seconds left, buying that side at the next print at least 2 s later (plus one tick if that print hit the bid for that side) earns a positive mean net return per contract to settlement.
@@ -8995,19 +9013,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: 0, 2 and 5 s information-lag rows; prior streak length as a covariate, to see whether the opening lean of PS-014 follows the strike gap; price-on-fair slope reported with a reverse regression since noise in the fair value biases it below 1
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-983 · updown15-streak-reversal-on-settlement-average
-
-**Claim.** For the same 15-minute windows, the reversal rate after three or more same-direction windows is at least 0.2 points lower when windows are scored on a 60-second average than on Coinbase minute closes.
-
-- kind: market-structure · origin: web sweep 2026-12-22 (samepayoff): Streak reversal re-measured on settlement averages, https://gateway.polymarket.us/v1/asset-prices/history, https://docs.polymarket.us/faqs/crypto-faqs.md, https://docs.polymarket.us/api-reference/asset-prices/overview.md
-- statistic: paired difference in reversal rate (average-scored minus close-scored), averaged over coins within a window time, block bootstrap by day
-- null: difference >= 0
-- procedure: Coinbase one-minute candles for BTC, ETH, SOL, XRP and DOGE, 2023-01 to 2026-12. Close scoring: close of the minute ending at the boundary. Average scoring: (open+high+low+close)/4 of that same minute as a stand-in for its 60-second mean. Streaks of three or more defined inside each scoring; the difference is taken over all window times, each rate on its own streak windows. First validate the stand-in on 2026-09-01..2026-12-21 against the published index candle at T-1: window directions must agree in at least 98% of BTC windows, or the test stops. Also report the settled-value rate alone.
-- data: Coinbase Exchange public one-minute candles (keyless); Polymarket US index history (keyless) · min n: 20000
-- pass: difference <= -0.2 points with the upper 95% bound below 0 on >= 20,000 streak window times, and the same sign in at least four of five coins
-- controls: arithmetic benchmark stated first: overlap alone gives neighbour correlation +0.011 and +0.36 points of continuation on a random walk; the T-965 sample is a declared re-read; no venue price used; minimum detectable difference printed before the result
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-986 · weak-close-last-hour-signed-volume-vix
 
 **Claim.** On SPY, QQQ and IWM weak-close days from 2016-01 to 2026-12, the 15:50-to-next-open return is higher when SPY's 14:50-15:50 signed volume share is in its lowest trailing tercile than otherwise, after controlling for the return over the same hour.
@@ -9047,7 +9052,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: registered 2026-12-22 after one probe call that returned only nicknames, ranks and values, and before any account history was read; a top-50 list is a survivor sample, so every descriptive table is reported beside the profit concentration of the same accounts and nothing descriptive is called an edge; an account whose three best trades carry over half its profit is labelled draw-like; counting an unseen account as not positive biases against the claim; if the endpoint serves no per-account history the descriptive part is reported as not possible rather than inferred
 - note: pre-registered 2026-12-22: the user asked on 2026-12-22 to study Kalshi's 30-day leaderboards for crypto, commodities, finance and sports, to learn how winning accounts trade and build the desk's own strategies from it, not to copy them
 
-## Blocked (301)
+## Blocked (302)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -13243,6 +13248,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: valid-pair rule fixed; invalid pairs counted and never scored; the same share with the Kalshi book shifted one trigger, as the size a stale clock would fake; alts reported apart
 - blocked on: the forward paired record
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-990 · kalshi15-streak-reversal-exit-or-flip
+
+**Claim.** On Kalshi 15-minute crypto windows, for the position T-967 holds (the reversal side after a run of three or more), some stop, timed exit, profit take or switch to the other side fixed in advance earns more than holding to settlement, after the taker fee on every traded leg.
+
+- kind: microstructure · origin: user instruction 2026-12-22: create an exit rule for the 15-minute markets that limits losses and moves money to the opposite side if the loss can be recouped
+- statistic: cents gained per position against holding to settlement, clustered by close time
+- null: gain <= 0 for every rule
+- procedure: The 30 rules written in mandel/live/kalshi_jobs/t990_exit_flip.py (sha256 3f23dd15fbf2b9567b72448ffbe2dfae38d5c030a704a045626e1e23d537542c). Seen on one minute's close, traded at the next minute's close. Fit on closes before 2026-11-24T12:00Z; the best three that qualify are read once on the rest.
+- data: PS-023 and PS-024's stored Kalshi one-minute quotes on the box, 2026-10-28 to 2026-12-21; no new request · min n: 1000 positions in the fit half
+- pass: fit gain > 0 with t >= 2 on filled and on all positions, then second-half gain > 0 with t >= 2.4 on filled positions and > 0 on all
+- controls: known before registration: on Polymarket US the same position lost 2.05c by stopping at 0.35 and 4.09c by switching (PS-018); T-969 found a trailing reversal side wins more often than its fair price; PS-023 read holding returns on both halves, no exit rule. The size of a switch is one contract for one contract, never more
+- blocked on: one run of the job on the box
+- note: A pass is a candidate for a registered amendment and the user's own switch, not a live change by itself. Switching never raises the stake: loss response may only hold or reduce risk.
 
 ## Parked (25)
 

@@ -494,7 +494,8 @@ def test_spreads_closed_late_after_the_outage_are_reported_apart_and_are_not_cyc
     assert outage == ["w-GLD-close-2026-12-14", "w-TLT-close-2026-12-14"] and normal == ["w-USO-close-2026-12-28"]
     (tmp_path / "wide-journal.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     p = T.linode_progress(tmp_path)["T-568"]
-    assert p["n_now"] == 1 and p["outage_closed"] == outage and p["restored"] == 1 and p["orphan_days"] == 0
+    # Ledger seq 7839: every ended spread counts, so USO 152/150 (gone at its 2026-11-20 expiry) is a cycle too.
+    assert p["n_now"] == 2 and p["outage_closed"] == outage and p["restored"] == 1 and p["orphan_days"] == 0
     assert (p["filled"], p["expired"]) == (3, 14)                  # distinct orders in the real journal, not 5 and 18 rows
 
 

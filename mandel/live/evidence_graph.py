@@ -27,9 +27,11 @@ Monitors, all read-only (they recommend; nothing here places, sizes or cancels a
   4. checkpoint  a test at its pre-registered decision point gets the sizing rule's output (and only then)
   5. next tests  blocked / inconclusive / untested theories ranked by how ready their data is and what deciding
                  them would be worth (value of information), including theories the archive has since unblocked
-  6. box silence the Linode's last push per path (state/tracker/box_pushes.json, written by import_linode): two or more
-                 weekday sessions with no push on every path is one critical alert, and the capture outage it causes is
-                 demoted under it; one stale path beside a fresh one is a broken push, not a dead box
+  6. box silence the Linode's last push per branch (state/tracker/box_pushes.json, written by import_linode), each branch
+                 read by its own cadence (BOX_CADENCE): two or more weekday sessions with no push on every journal is one
+                 critical alert, and the capture outage it causes is demoted under it; one late branch beside one that
+                 has pushed since is a broken push, not a dead box; a branch that does not exist yet is "not yet seen",
+                 never silent; the remote stop's file, written from here, has its age reported and is never an alert
 
 Rule (MANDEL.md): a live parameter changes only through a ledgered, pre-registered run. These monitors may justify
 pausing (the runner's KILL file, which the user or the operator touches); adding risk waits for a checkpoint.
@@ -147,11 +149,33 @@ CHILD_STALE_DAYS = 10        # a child's figures older than this are stale (week
 STATUS_WEIGHT = {"inconclusive": 1.0, "untested": 0.8, "blocked": 0.5}
 
 # ------------------------------------------------------------------------------------------------ box silence --
-# The Linode pushes one branch per job (deploy/*/push_*.sh; weekdays 17:00 New York time for the two journals, 19:30 for
-# the capture status). Each maps to the phrase a tracker row's `source` uses for the tests that job feeds, which is how
-# the monitor knows what a silent path takes with it.
-BOX_PATHS = {"paper/journal": "paper journal", "capture/status": "capture box", "live/journal": "live journal"}
-BOX_PUSH_UNITS = {"paper/journal": "mandel-paper-journal", "capture/status": "mandel-capture-push", "live/journal": "mandel-live-journal"}
+# The Linode pushes one branch per job (deploy/*/push_*.sh), and a push commits only when a file changed, so a branch head
+# is the last time that job had something new to say. Each branch maps to the phrase a tracker row's `source` uses for
+# the tests that job feeds, which is how the monitor knows what a silent path takes with it. When each push is due is in
+# BOX_CADENCE below and, with the rule for each branch, in mandel/OPERATIONS.md ("Importing the Linode's results").
+BOX_PATHS = {"paper/journal": "paper journal", "capture/status": "capture box", "live/journal": "live journal",
+             "pairs/journal": "pairs journal", "kalshi/status": "kalshi status", "rec/pmus-pools": "pool recorder"}
+# What to read on the box, as `journalctl -u <this>`: the job's unit before its push unit where there are two.
+BOX_PUSH_UNITS = {"paper/journal": "mandel-paper-journal", "capture/status": "mandel-capture-push", "live/journal": "mandel-live-journal",
+                  "pairs/journal": "mandel-pairs-journal", "kalshi/status": "mandel-kalshi-nightly -u mandel-kalshi-push",
+                  "rec/pmus-pools": "mandel-rec-pmus-pools -u mandel-rec-pmus-pools-push"}
+# Tests a branch feeds that have no tracker row whose `source` could name the branch (T-973 reads the pool recorder).
+BOX_FEEDS = {"rec/pmus-pools": ("T-973",)}
+# Why a branch can be late with the box up. A push commits only when a file changed, so a job that wrote nothing new
+# reads the same from here as a push that failed.
+BOX_LATE_DEFAULT = "a rejected push, the deploy key, or a stopped timer"
+BOX_LATE_HINT = {
+    "pairs/journal": "a rejected push, the deploy key, a stopped timer, a KILL file in the arm's state directory (it stops the daily "
+                     "decision row, the only daily row of a pin that writes no heartbeat row), or a push script that does not copy "
+                     "journal.jsonl to the branch",
+    "kalshi/status": "a run that is still going, a rejected push, the deploy key, a stopped timer, or a night that changed no file in "
+                     "the summary directory: a push commits only when one changed, and the runner's own record "
+                     "(summary/nightly_run.json) changes on every run only where the checkout is pinned at a version that writes it",
+    "rec/pmus-pools": "a rejected push, the deploy key, a stopped timer, or a recorder that stopped writing its summary: "
+                      "systemctl status mandel-rec-pmus-pools"}
+# Written from a cloud session (mandel.live.control) and only read by the box. Its age is reported (box_report); it is
+# never an alert, and never evidence that the box is up: a halt asked for during an outage makes it the newest branch.
+WRITTEN_HERE = ("control/desk",)
 SPORTS_PATH = "sports/telemetry"     # the sports repo's telemetry branch, pushed by the same box; import_linode reads it unfetched
 BOX_NODE = "box:linode"
 BOX_SILENT_SESSIONS = 2              # one ended session with no push is the normal gap between the close and the evening push
@@ -165,6 +189,48 @@ NYSE_HOLIDAYS = frozenset(date.fromisoformat(d) for d in (
     "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
     "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
     "2028-01-17", "2028-02-21", "2028-04-14", "2028-05-29", "2028-06-19", "2028-07-04", "2028-09-04", "2028-11-23", "2028-12-25"))
+# The 13:00 closes of the same three years, the five days mandel/live/nyse.py names. They are sessions for every journal.
+# Only a job that writes nothing on such a day leaves them out (the pairs arm, below); a year missing here makes that
+# branch read one session late after an early close, never quiet.
+NYSE_EARLY_CLOSES = frozenset(date.fromisoformat(d) for d in ("2026-11-27", "2026-12-24", "2027-11-26", "2028-07-03", "2028-11-24"))
+
+
+def recorder_push_minute(name: str) -> int:
+    """The minute past 03:00 UTC of a hosted recorder's nightly push. deploy/recorder/install.sh sets the timer to
+    `cksum(name) % 60` so that recorders do not all push in the same minute; this is the same POSIX cksum (CRC-32 with
+    polynomial 0x04C11DB7 over the bytes and then the length, low byte first, complemented), so the monitor's clock
+    follows the name and nobody copies a minute by hand."""
+    data = name.encode()
+    n, tail = len(data), bytearray()
+    while n:
+        tail.append(n & 0xFF)
+        n >>= 8
+    crc = 0
+    for byte in data + bytes(tail):
+        crc ^= byte << 24
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x04C11DB7) & 0xFFFFFFFF if crc & 0x80000000 else (crc << 1) & 0xFFFFFFFF
+    return (crc ^ 0xFFFFFFFF) % 60
+
+
+# When each branch's push is due, from the box's timers (a test pins these to the installers' OnCalendar lines).
+#   session  a push every weekday evening in New York after the session: 17:00 for the paper and live journals, 17:10 for
+#            the pairs journal, 19:30 for the capture status. Late at BOX_SILENT_SESSIONS ended sessions with no push.
+#            full_only leaves out the 13:00 closes: the pairs arm has one decision slot, 15:44, which a 13:00 close puts
+#            outside the close window, so on those days it decides nothing and no push is counted as owed. On every
+#            other session it journals one decision row (action none on a day with no trade), which is why its branch
+#            is due daily and not only around FOMC meetings. A test runs the arm for both kinds of day.
+#   nightly  a push every night, weekends and holidays included, once the job that starts at `at` (UTC) has finished.
+#            Late when `slack` has passed after `at` with no push since `at`. The Kalshi jobs start at 00:20 UTC and push
+#            when they end (a second timer pushes at 19:40 New York, and commits only what changed in between), so they
+#            get six hours. The pool recorder runs all day and its push timer fires at 03:MM UTC; it gets one hour.
+# A recorder that is retired on purpose must leave this table, or its branch reads late every night from then on.
+BOX_CADENCE = {
+    "paper/journal": {"kind": "session"}, "capture/status": {"kind": "session"}, "live/journal": {"kind": "session"},
+    "pairs/journal": {"kind": "session", "full_only": True},
+    "kalshi/status": {"kind": "nightly", "at": time(0, 20), "slack": timedelta(hours=6)},
+    "rec/pmus-pools": {"kind": "nightly", "at": time(3, recorder_push_minute("pmus-pools")), "slack": timedelta(hours=1)},
+}
 
 
 # ----------------------------------------------------------------------------------------------- data access --
@@ -661,51 +727,75 @@ def annotate_outage(alert: dict, diag: dict) -> dict:
     return alert
 
 
-def sessions_missed(since: datetime, now: datetime) -> list[date]:
+def sessions_missed(since: datetime, now: datetime, full_only: bool = False) -> list[date]:
     """The weekday NYSE sessions whose 16:00 New York close falls after `since` and at or before `now`: the sessions that
     have ended with no push when `since` is a path's last push and `now` the time it was read. Weekends and the full-day
     holidays in NYSE_HOLIDAYS are not sessions, so a push on Wednesday evening before Thanksgiving read on the Monday
-    morning after has missed one session (the Friday), not three days."""
+    morning after has missed one session (the Friday), not three days. `full_only` also leaves out the 13:00 closes in
+    NYSE_EARLY_CLOSES, for a job that writes nothing on those days."""
     out: list[date] = []
     if now <= since:
         return out
     d, last = since.astimezone(ET).date(), now.astimezone(ET).date()
     while d <= last:
-        if d.weekday() < 5 and d not in NYSE_HOLIDAYS and since < datetime.combine(d, SESSION_END, tzinfo=ET) <= now:
+        if (d.weekday() < 5 and d not in NYSE_HOLIDAYS and not (full_only and d in NYSE_EARLY_CLOSES)
+                and since < datetime.combine(d, SESSION_END, tzinfo=ET) <= now):
             out.append(d)
         d += timedelta(days=1)
     return out
 
 
+def nights_missed(since: datetime, now: datetime, at: time, slack: timedelta) -> list[date]:
+    """The UTC days whose nightly job time `at` falls after `since` and whose push is overdue at `now` (`at` plus `slack`
+    has passed). Every night counts: a nightly job runs on weekends and holidays too. A push at or after the job time
+    covers that night, and a night whose slack is still running is not missed yet."""
+    out: list[date] = []
+    if now <= since:
+        return out
+    d, last = since.astimezone(timezone.utc).date(), now.astimezone(timezone.utc).date()
+    while d <= last:
+        due = datetime.combine(d, at, tzinfo=timezone.utc)
+        if since < due and due + slack <= now:
+            out.append(d)
+        d += timedelta(days=1)
+    return out
+
+
+def push_lateness(path: str, since: datetime, now: datetime) -> dict:
+    """How late a branch is by its own cadence (BOX_CADENCE; a path with none is read by the plain session rule):
+    {"kind", "missed": [days], "late": bool, "due": the first moment a push was owed and did not come, "unit": the words
+    for the count}. A session branch is late at BOX_SILENT_SESSIONS ended sessions; a nightly branch at one overdue night."""
+    c = BOX_CADENCE.get(path) or {"kind": "session"}
+    if c["kind"] == "nightly":
+        missed = nights_missed(since, now, c["at"], c["slack"])
+        return {"kind": "nightly", "missed": missed, "late": bool(missed), "unit": "nightly push" if len(missed) == 1 else "nightly pushes",
+                "due": datetime.combine(missed[0], c["at"], tzinfo=timezone.utc) if missed else None}
+    missed = sessions_missed(since, now, bool(c.get("full_only")))
+    return {"kind": "session", "missed": missed, "late": len(missed) >= BOX_SILENT_SESSIONS,
+            "unit": "full weekday sessions" if c.get("full_only") else "weekday sessions",
+            "due": datetime.combine(missed[0], SESSION_END, tzinfo=ET) if missed else None}
+
+
 def box_tests(rows: list[dict], paths=None) -> list[str]:
-    """The tracked tests that run on the box: Mandel's rows whose `source` names the paper journal, the capture box or
-    the live journal (or only the given push paths)."""
+    """The tracked tests that run on the box: Mandel's rows whose `source` names one of the box's branches by its phrase
+    in BOX_PATHS (or only the given push paths)."""
     phrases = [BOX_PATHS[p] for p in (paths if paths is not None else BOX_PATHS) if p in BOX_PATHS]
     return sorted(r["id"] for r in rows if r.get("owner") == "Mandel" and any(ph in str(r.get("source") or "").lower() for ph in phrases))
 
 
-def box_alerts(pushes: dict, rows: list[dict], today: Optional[date] = None) -> list[dict]:
-    """The box-silence monitor, from import_linode's record {"checked_at": iso, "paths": {branch: iso or null},
-    "unreachable": [branch, ...]} (null: the branch does not exist yet, as live/journal before the live install).
+def _box_fed(rows: list[dict], paths) -> list[str]:
+    """box_tests for these paths, with the tests BOX_FEEDS names for them (tests that have no tracker row)."""
+    return sorted({*box_tests(rows, list(paths)), *(t for p in paths for t in BOX_FEEDS.get(p, ()))})
 
-    From 2026-11-16 the Linode pushed nothing on any path for 24 days (it had been deleted) and the only alert was a
-    capture 'outage' that read as a code problem. The rules, on sessions_missed between a path's last push and the read:
-      * every existing Mandel path has missed BOX_SILENT_SESSIONS or more: ONE critical alert at BOX_NODE naming the
-        newest push, the sessions missed and the last push per path; affected = box_tests. The sports repo's telemetry
-        branch is listed with it; when that one is still fresh the box is up and only Mandel's jobs are dark, which is
-        just as blind for Mandel, so the alert stays critical and says so instead of claiming the Linode is silent;
-      * some Mandel path stale beside a fresh one: a warning per stale path ('push path broken, box alive'), critical
-        when the path is the journal of a live arm past 'waiting' (real orders nobody can see), the rule every stale
-        feed of a live strategy already follows in monitors();
-      * all fresh: nothing.
-    A path the import could not fetch has no known push time: it is never read as silent, and a warning says the monitor
-    is blind on it; so does a record older than two sessions (nothing has looked since). Times are compared at the read
-    (`checked_at`), not at `today`: sessions that ended after the last read are unknown, not missed."""
+
+def _box_read(pushes) -> Optional[tuple]:
+    """import_linode's record, parsed once for the monitor and the report line: (read time, {path: recorded value},
+    {path: push time}, [paths with no known push time]), or None when the record holds no readable check time or paths.
+    A path the import could not fetch and a time that does not parse are both unknown, never 'not yet seen'."""
     pushes = pushes if isinstance(pushes, dict) else {}
     now, paths = _aware(_ts(pushes.get("checked_at"))), pushes.get("paths")
     if now is None or not isinstance(paths, dict):
-        return [_alert("warning", "box", "box:fetch", "box_pushes.json holds no readable check time or paths: the box-silence "
-                       "monitor is blind", box_tests(rows), "re-run python -m mandel.live.import_linode")]
+        return None
     unknown = sorted({str(p) for p in pushes.get("unreachable") or []})
     last: dict[str, datetime] = {}
     for p, t in paths.items():
@@ -713,51 +803,109 @@ def box_alerts(pushes: dict, rows: list[dict], today: Optional[date] = None) -> 
         if ts is not None:
             last[p] = ts
         elif t and p not in unknown:
-            unknown.append(p)                                   # a time that does not parse is unknown, not 'never pushed'
-    missed = {p: sessions_missed(t, now) for p, t in last.items()}
+            unknown.append(p)                                   # a time that does not parse is unknown, not 'not yet seen'
+    return now, paths, last, unknown
+
+
+def box_alerts(pushes: dict, rows: list[dict], today: Optional[date] = None) -> list[dict]:
+    """The box-silence monitor, from import_linode's record {"checked_at": iso, "paths": {branch: iso or null},
+    "unreachable": [branch, ...]} (null: the branch does not exist yet, as live/journal before the live install; such a
+    branch is 'not yet seen' and is never late).
+
+    From 2026-11-16 the Linode pushed nothing on any path for 24 days (it had been deleted) and the only alert was a
+    capture 'outage' that read as a code problem. The rules, at the read:
+      * every journal that exists (the session branches of BOX_CADENCE) has missed BOX_SILENT_SESSIONS or more weekday
+        sessions: ONE critical alert at BOX_NODE naming the newest journal push, the sessions missed and the last push
+        per path; affected = box_tests, with the tests of any nightly branch that is late as well. Another branch that
+        still arrives (a nightly branch on time, or the sports repo's telemetry) means the box is up and only the
+        journals are dark, which is just as blind for Mandel: the alert stays critical and says so instead of claiming
+        the Linode is silent. Watching more branches never makes this line later or milder than it was with three;
+      * otherwise a warning per branch that is late by its own cadence (push_lateness), critical when the branch is the
+        journal of a live arm past 'waiting' (real orders nobody can see), the rule every stale feed of a live strategy
+        already follows in monitors(). When a branch that is on time has pushed since the late one's push was due, the
+        box was up after that moment and the line says so ('push path broken, box alive' for a journal, 'nothing new
+        pushed, box alive' for a nightly branch). When none has (a nightly branch missed on a weekend, with the journals
+        last pushed on Friday) the line says only that the push did not come;
+      * all on time: nothing.
+    The remote stop's branch (WRITTEN_HERE) is written from a cloud session: it is left out of every rule above and can
+    never stand as the branch that shows the box alive. A path the import could not fetch has no known push time: it is
+    never read as silent, and a warning says the monitor is blind on it; so does a record older than two sessions
+    (nothing has looked since). Times are compared at the read (`checked_at`), not at `today`: sessions that ended after
+    the last read are unknown, not missed."""
+    read = _box_read(pushes)
+    if read is None:
+        return [_alert("warning", "box", "box:fetch", "box_pushes.json holds no readable check time or paths: the box-silence "
+                       "monitor is blind", box_tests(rows), "re-run python -m mandel.live.import_linode")]
+    now, paths, last, unknown = read
+    paths = {p: t for p, t in paths.items() if p not in WRITTEN_HERE}
+    last = {p: t for p, t in last.items() if p not in WRITTEN_HERE}
+    unknown = [p for p in unknown if p not in WRITTEN_HERE]
+    plain = {p: sessions_missed(t, now) for p, t in last.items()}                    # ended weekday sessions since each push
+    state = {p: push_lateness(p, t, now) for p, t in last.items() if p in BOX_PATHS}   # each watched branch by its own cadence
 
     def shown(p: str) -> str:
         if p in last:
             return f"{p} {_utc_min(last[p])}" + (" (as of the sibling checkout's last fetch)" if p == SPORTS_PATH else "")
-        return f"{p} unknown (fetch failed)" if p in unknown else f"{p} never pushed"
+        return f"{p} unknown (fetch failed)" if p in unknown else f"{p} not yet seen"
 
     listed = [p for p in BOX_PATHS if p in paths or p in unknown] + sorted(p for p in {*paths, *unknown} if p not in BOX_PATHS)
     listing = ", ".join(shown(p) for p in listed)
     out: list[dict] = []
-    mandel = [p for p in BOX_PATHS if p in last]
-    stale = [p for p in mandel if len(missed[p]) >= BOX_SILENT_SESSIONS]
-    if mandel and len(stale) == len(mandel):
-        newest, n = max(last[p] for p in mandel), min(len(missed[p]) for p in mandel)
-        alive = [p for p in last if p not in BOX_PATHS and len(missed[p]) < BOX_SILENT_SESSIONS]
+    seen = [p for p in BOX_PATHS if p in last]
+    journals = [p for p in seen if BOX_CADENCE[p]["kind"] == "session"]
+    others = [p for p in last if p not in BOX_PATHS and len(plain[p]) < BOX_SILENT_SESSIONS]     # the sports telemetry, while fresh
+    if journals and all(len(plain[p]) >= BOX_SILENT_SESSIONS for p in journals):
+        # The weekday count for every journal here, the pairs journal included: its lenient own count (no push owed for a
+        # 13:00 close) must not hold this line back when nothing at all has arrived for two sessions.
+        newest, n = max(last[p] for p in journals), min(len(plain[p]) for p in journals)
+        nightly = [p for p in seen if p not in journals]
+        alive = [p for p in nightly if not state[p]["late"]] + others
+        later = any(last[p] > newest for p in nightly)          # a nightly branch pushed after the journals stopped
+        hit = sorted({*box_tests(rows), *_box_fed(rows, [p for p in nightly if state[p]["late"]])})
         if alive:
-            a = _alert("critical", "box", BOX_NODE, f"Mandel's jobs on the Linode have pushed nothing since {_utc_min(newest)} "
-                       f"({n} weekday sessions missed) while {alive[0]} still arrives, so the box is up; last push per path: {listing}",
-                       box_tests(rows), "the box is up: ssh in and check the mandel-* timers (systemctl list-timers 'mandel-*') and "
+            a = _alert("critical", "box", BOX_NODE, f"Mandel's {'journals' if later else 'jobs'} on the Linode have pushed nothing since "
+                       f"{_utc_min(newest)} ({n} weekday sessions missed) while {alive[0]} still arrives, so the box is up; last push per "
+                       f"path: {listing}", hit, "the box is up: ssh in and check the mandel-* timers (systemctl list-timers 'mandel-*') and "
                        f"the deploy key ~/.ssh/mandel_journal; {BOX_DOC}")
         else:
-            a = _alert("critical", "box", BOX_NODE, f"the Linode has pushed nothing since {_utc_min(newest)} ({n} weekday sessions "
-                       f"missed); last push per path: {listing}", box_tests(rows),
+            said = (f"the Linode's journals have pushed nothing since {_utc_min(newest)} ({n} weekday sessions missed) and no other branch "
+                    "is on time" if later else f"the Linode has pushed nothing since {_utc_min(newest)} ({n} weekday sessions missed)")
+            a = _alert("critical", "box", BOX_NODE, f"{said}; last push per path: {listing}", hit,
                        f"check the Linode is running in the Cloud Manager; {BOX_DOC}")
         a.update(since=newest.isoformat(), sessions_missed=n, checked_at=now.isoformat(),
                  last_push={p: (last[p].isoformat() if p in last else None) for p in listed},
                  status_day=last["capture/status"].astimezone(ET).date().isoformat() if "capture/status" in last else None)
         out.append(a)
     else:
-        fresh = [p for p in mandel if p not in stale] + [p for p in last if p not in BOX_PATHS and len(missed[p]) < BOX_SILENT_SESSIONS]
-        for p in stale:                                         # never empty-handed: a Mandel path that is not stale is fresh
-            hit = box_tests(rows, [p])
+        on_time = [p for p in seen if not state[p]["late"]] + others
+        for p in seen:
+            s = state[p]
+            if not s["late"]:
+                continue
+            hit = _box_fed(rows, [p])
             live = [r["id"] for r in rows if r["id"] in hit and r.get("mode") == "live" and r.get("state") not in ("waiting", "proposed")]
-            a = _alert("critical" if live else "warning", "box", f"box:{p}",
-                       f"push path broken, box alive: {p} last pushed {_utc_min(last[p])} ({len(missed[p])} weekday sessions missed) "
-                       f"while {fresh[0]} pushed {_utc_min(last[fresh[0]])}" + ("; a live arm's journal is not arriving" if live else ""),
-                       hit, f"on the Linode: journalctl -u {BOX_PUSH_UNITS[p]} -n 30 (a rejected push, the deploy key, or a stopped "
-                            f"timer); {BOX_DOC}")
-            a.update(since=last[p].isoformat(), sessions_missed=len(missed[p]), checked_at=now.isoformat())
+            count = f"{len(s['missed'])} {s['unit']} missed"
+            look = f"on the Linode: journalctl -u {BOX_PUSH_UNITS[p]} -n 30 ({BOX_LATE_HINT.get(p, BOX_LATE_DEFAULT)}); {BOX_DOC}"
+            witness = next((q for q in on_time if last[q] > s["due"]), None)       # on time now, and pushed after this push was owed
+            if witness:
+                # A nightly branch that did not move is as often a job with nothing new as a push that failed, so it is
+                # not called a broken push; the journals keep the words they have had since 2026-12-10.
+                lead = "nothing new pushed, box alive" if s["kind"] == "nightly" else "push path broken, box alive"
+                said = f"{lead}: {p} last pushed {_utc_min(last[p])} ({count}) while {witness} pushed {_utc_min(last[witness])}"
+            else:
+                said = (f"no push when one was due: {p} last pushed {_utc_min(last[p])} ({count}); no branch that is on time now has "
+                        f"pushed since {_utc_min(s['due'])}, so this does not show whether the box is up")
+                look = "check the Linode is running in the Cloud Manager; if it is, " + look
+            a = _alert("critical" if live else "warning", "box", f"box:{p}", said + ("; a live arm's journal is not arriving" if live else ""),
+                       hit, look)
+            a.update(since=last[p].isoformat(), checked_at=now.isoformat(), cadence=s["kind"], missed=len(s["missed"]))
+            if s["kind"] == "session":
+                a["sessions_missed"] = len(s["missed"])
             out.append(a)
     if unknown:
         out.append(_alert("warning", "box", "box:fetch", f"the last push of {', '.join(unknown)} could not be read at {_utc_min(now)} "
                           "(the fetch failed, or the time does not parse): the box-silence monitor is blind on "
-                          f"{'it' if len(unknown) == 1 else 'them'}", box_tests(rows, [p for p in unknown if p in BOX_PATHS]),
+                          f"{'it' if len(unknown) == 1 else 'them'}", _box_fed(rows, [p for p in unknown if p in BOX_PATHS]),
                           "re-run python -m mandel.live.import_linode; if the fetch fails again, check the remote and the network"))
     if today is not None:
         unread = sessions_missed(now, datetime.combine(today, time(0, 0), tzinfo=ET))
@@ -766,6 +914,55 @@ def box_alerts(pushes: dict, rows: list[dict], today: Optional[date] = None) -> 
                               "weekday sessions have ended since and nothing has looked", box_tests(rows),
                               "run python -m mandel.live.import_linode (it fetches the branches and rebuilds this graph)"))
     return out
+
+
+def _age_words(seconds: float) -> str:
+    """An age for a person to read: 'under an hour', whole hours up to two days, then days to one decimal."""
+    if seconds < 3600:
+        return "under an hour"
+    if seconds < 48 * 3600:
+        hours = round(seconds / 3600)
+        return f"{hours} hour{'' if hours == 1 else 's'}"
+    return f"{seconds / 86400:.1f} days"
+
+
+def box_report(pushes) -> Optional[dict]:
+    """One information line with every branch as it was read: its last push, 'not yet seen' for a branch that does not
+    exist yet, 'unknown' for one that could not be read, and a late mark by the branch's own cadence. The remote stop's
+    file comes last with its age and nothing else: it is written from here, so how old it is says when a person last
+    used it and nothing about the box. This line is never an alert (severity info, no test affected); the alerts are
+    box_alerts' business. None when the record cannot be read, which box_alerts already says."""
+    read = _box_read(pushes)
+    if read is None:
+        return None
+    now, paths, last, unknown = read
+    unreachable = {str(p) for p in (pushes.get("unreachable") or [])}
+    named = {*paths, *unknown}
+    order = ([p for p in BOX_PATHS if p in named] + sorted(p for p in named if p not in BOX_PATHS and p not in WRITTEN_HERE)
+             + [p for p in WRITTEN_HERE if p in named])
+    bits, detail = [], {}
+    for p in order:
+        t = last.get(p)
+        if p in unknown:
+            state, text = "unknown", f"{p} unknown ({'the fetch failed' if p in unreachable else 'the time does not parse'})"
+        elif t is None:
+            state, text = "not yet seen", f"{p} not yet seen"
+        elif p in WRITTEN_HERE:
+            state = "written from here"
+            text = (f"{p} last written {_utc_min(t)}, {_age_words((now - t).total_seconds())} before this read (written from here and only "
+                    "read by the box: its age is reported and it is never an alert)")
+        elif p in BOX_PATHS:
+            s = push_lateness(p, t, now)
+            state = "late" if s["late"] else "on time"
+            text = f"{p} {_utc_min(t)}" + (f" (late: {len(s['missed'])} {s['unit']} missed)" if s["late"] else "")
+        else:
+            state, text = "not watched", f"{p} {_utc_min(t)}" + (" (as of the sibling checkout's last fetch)" if p == SPORTS_PATH else "")
+        bits.append(text)
+        detail[p] = {"last_push": t.isoformat() if t else None, "state": state}
+    a = _alert("info", "box-report", "box:paths", f"box branches as read {_utc_min(now)}: " + "; ".join(bits), [],
+               "none: this line reports and the box alerts above it, when there are any, say what to do")
+    a.update(checked_at=now.isoformat(), paths=detail)
+    return a
 
 
 def demote_box_consequences(alerts: list[dict], box: dict) -> list[dict]:
@@ -817,11 +1014,15 @@ def run(today: date, out: Path = TRACKER) -> dict:
         if a["kind"] == "outage":
             annotate_outage(a, outage_diagnosis(a["node"].split(":", 1)[1], DAILY_LOG, LEDGER_PATH))
     if (out / "box_pushes.json").exists():                      # written by import_linode; no record, no box alert
-        box = box_alerts(_load(out / "box_pushes.json", None), rows, today)
+        pushes = _load(out / "box_pushes.json", None)
+        box = box_alerts(pushes, rows, today)
         for b in box:
             if b["node"] == BOX_NODE:                           # the box is silent: its downstream alerts are that one event
                 demote_box_consequences(alerts, b)
         alerts.extend(box)
+        report = box_report(pushes)                             # every branch as read, the remote stop's age with them
+        if report:
+            alerts.append(report)
     for a in alerts:                                            # a stale stream also holds back the theories it feeds
         if a["kind"] in ("stream", "closed"):
             fam = a["node"].split(":", 1)[1]
