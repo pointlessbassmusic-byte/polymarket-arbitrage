@@ -606,11 +606,82 @@ Each evening's reconcile (wide and paper) writes one `spread.close_missed` row p
 
 ## The read-only Kalshi reader (2026-12-22)
 
-`mandel/live/kalshi_read.py`, installed by `deploy/kalshi/install.sh` (PIN required). Kalshi signs each request with a
-private key, so the key lives on the box: `/etc/mandel-kalshi.env` and `/etc/mandel-kalshi.pem`, mode 600, asked for
-once on the box's own terminal. The module sends GET and nothing else (a test pins that), every command first reads the
-key's scopes from `GET /api_keys`, and a key with any write scope is refused; the installer then removes it from the
-box. Two calls a second at most; a 401, 403 or 429 stops the run with no retry. Raw responses stay in
-`~/mandel-kalshi-data/raw`; only `summary/` is pushed nightly to branch `kalshi/status`. Kalshi's public API has no
-leaderboard endpoint (docs index read 2026-12-22), so the key does not serve the leaderboard itself: it serves trades,
-books, combos and history at a usable rate.
+`mandel/live/kalshi_read.py`, installed by `deploy/kalshi/install.sh`. Kalshi signs each request with a private key,
+so the key lives on the server: `/etc/mandel-kalshi.env` and `/etc/mandel-kalshi.pem`, mode 600, asked for once on the
+server's own terminal. Kalshi's public API has no leaderboard endpoint (docs index read 2026-12-22), so the key does
+not serve the leaderboard itself: it serves trades, books, combos and history at a usable rate.
+
+What the reader holds itself to (each line has a test in `tests/test_mandel_kalshi_read.py`):
+
+- It sends GET and nothing else, and it signs only the public market-data routes in `ROUTES`. An account route, a
+  route that is not listed, and a path with `..`, `//`, `%`, `?`, `#`, a backslash or a blank are refused before
+  anything is signed. A new route is one reviewed line in `ROUTES`.
+- Every command that uses the key first reads the key's scopes from `GET /api_keys`. The key is used only when every
+  scope is `read` or starts with `read::`. Anything else ends the command with exit 3.
+- Two signed calls a second and one public call a second at most, for all reader processes on the server together.
+- A 401, 403 or 429 ends the run. Nothing more goes to that host from that process, the nightly run starts no further
+  module, and `refused.<host>.stamp` in the data directory keeps work for that host from starting again until the next
+  UTC day. Deleting that file starts it sooner.
+- Nothing is sent twice. A timeout, a 5xx, a 404 or an answer that is not JSON ends a job that does not handle it,
+  with one line and exit 5.
+- One process sends at most 10,100 signed and 25,100 public requests and runs for at most 21 hours
+  (`MANDEL_KALSHI_MAX_SIGNED`, `MANDEL_KALSHI_MAX_PUBLIC`, `MANDEL_KALSHI_MAX_HOURS`). The nightly unit is stopped
+  after 22 hours whatever happens.
+- No job starts with less than 2 GB free under the data directory (exit 8).
+
+Exit codes: 0 done. 1 an error in a job or in the reader, one line. 2 usage. 3 the key is not read-only. 4 refused by
+a venue. 5 an HTTP or network error, not sent again. 6 a ceiling. 7 the jobs directory does not match the approved
+list. 8 not enough free disk.
+
+**Jobs.** A job is one reviewed file in `~/mandel-kalshi-jobs` with a `job(reader, out_dir)` function. The files that
+may run are listed with their sha256 in `deploy/kalshi/approved_jobs.sha256`. Nothing in the directory runs while any
+file in it, in any subdirectory, is missing from that list or differs from it: the reader prints the file's name with
+both hashes and ends with exit 7. `nightly.txt` is the one file there that is not listed. A new or changed job
+therefore needs three things, in this order: the ledger row that records the review, its line in the list in the same
+commit, and a new pin of the installer, because the list the server uses is the one in its checkout. Then the file is
+fetched into the jobs directory. `check-jobs` compares the directory with the list; it needs no key and sends nothing.
+A job is handed an object with `get`, `public_get`, `calls`, `public_calls` and `write_atomic`, and the `KALSHI_*`
+variables are gone from its environment. That is a tripwire against a careless job and not a sandbox: a job runs as
+the user that owns the key, and the review of the file is what the list stands for.
+
+A job run by hand, as the user that installed the reader:
+
+```
+cd ~/mandel-kalshi && .venv/bin/python -B -m mandel.live.kalshi_read job ps023_job
+```
+
+The reader reads the env file itself, as text, so nothing is sourced first. A run with the jobs directory on
+`PYTHONPATH` is refused, and so is a dotted module name. A run by another user leaves stamp files in the data
+directory that the nightly user cannot open.
+
+**Nightly.** `mandel-kalshi-nightly` (00:20 UTC) runs the module names in `~/mandel-kalshi-jobs/nightly.txt`, one on
+a line, and then pushes. It writes `summary/nightly_run.json` on every run: the UTC time, each module with its exit
+code, and a note when no module was started. The unit ends failed when a module did not end with 0, when a line of
+`nightly.txt` is not a module name, when no module ran at all, or when the push failed. A module that ends with 3 or 4
+ends the night for the modules after it.
+
+**What leaves the server.** Raw answers stay in `~/mandel-kalshi-data/raw`. Only `summary/` is pushed to branch
+`kalshi/status`, by the nightly run and again at 19:40 New York. A file is pushed only when it is a regular file named
+like `x.json` or `x.jsonl`, at most 512 kB (5 MB for one push), with no key material, account word or server path in
+it. A file that fails is skipped and named in the journal, the rest is pushed, and the unit ends failed. A summary may
+be rewritten from one night to the next: the append-only rule of the journal branches is not applied to this branch.
+
+**Disk.** Nothing prunes `raw/`. A test's directory there can be deleted once the test has its verdict, with two
+exceptions: `raw/ps023` while `ps024_job`, `ps024_nightly` or `ps025_job` still run, because they read it, and
+`raw/ps022` while PS-022 is under way, because its state file and its polls are its record. CS-012 keeps its files
+directly under `raw/`. Before a job starts, the reader sets aside a cache file that an interrupted write cut short,
+so that the job fetches it again, and moves a cut-short last line of a `.jsonl` file into a `.torn` file beside it.
+It does that only when no other job is running on the same data directory.
+
+**Installer.** `PIN` is the full 40-character commit id. The commit is tested in a second checkout beside the running
+one, and the running checkout moves only when the reader's tests pass there. A key pasted in a run is stored only
+after the scope check passed; if the check fails for any reason nothing of it stays. Key files that were already there
+are checked too, and left in place if they fail, with no unit changed. A second run must be by the same user with the
+same data directory. The two units wait for the network and the clock, end after a set time, and see the file system
+read-only except for the data directory, the push clone and `~/.ssh/known_hosts`. If the push clone
+(`~/mandel-kalshi-push`) or the data directory is ever deleted, run the installer again: it creates the directories
+the units may write to. Removal is in the installer's header: it stops a run that is under way and removes the units
+and both key files. Deleting the key at kalshi.com is what ends its access.
+
+A hand run does not set PYTHONPATH: the reader adds the jobs directory itself and refuses the run otherwise. An empty
+or absent `nightly.txt` makes the nightly unit fail every night.

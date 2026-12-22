@@ -97,3 +97,19 @@ mj_commit_push() {  # <clone dir> <branch> <author name> <message>
   fi
   git -C "$dir" push -q origin "HEAD:refs/heads/$branch"
 }
+
+# The same commit and push for a caller that names the files it copied in this run: only those are staged, so anything
+# else lying in the clone (a file left there by hand, or by an older version of a script) is never committed.
+mj_commit_push_names() {  # <clone dir> <branch> <author name> <message> <file name>...
+  local dir=$1 branch=$2 author=$3 message=$4
+  shift 4
+  if [ "$#" -gt 0 ]; then git -C "$dir" add -- "$@"; fi
+  if ! git -C "$dir" diff --cached --quiet; then
+    git -C "$dir" -c user.name="$author" -c user.email=mandel@localhost commit -qm "$message"
+  fi
+  git -C "$dir" rev-parse -q --verify HEAD >/dev/null || return 0          # nothing was ever committed: nothing to push
+  if [ "${MJ_ON_ORIGIN:-0}" = 1 ] && [ "$(git -C "$dir" rev-parse HEAD)" = "$(git -C "$dir" rev-parse "refs/remotes/origin/$branch")" ]; then
+    return 0
+  fi
+  git -C "$dir" push -q origin "HEAD:refs/heads/$branch"
+}

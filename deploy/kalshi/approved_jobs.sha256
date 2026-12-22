@@ -1,0 +1,40 @@
+# The job files the read-only Kalshi reader may run (mandel/live/kalshi_read.py).
+#
+# One line for each file: its sha256, two spaces, and its name as it is saved in the jobs directory on the server
+# (~/mandel-kalshi-jobs). That is the format sha256sum writes. The check that decides is the reader's own,
+# 'python -m mandel.live.kalshi_read check-jobs': a name may stand here with two hashes or without its file being on
+# the server, and 'sha256sum -c' reports both of those as failures although neither is one.
+# The reader and the nightly runner start nothing while any file in that directory is missing from this list or
+# differs from it, and they print the file's name with both hashes. A hash enters this list with the ledger row that
+# records the review, in the same commit. nightly.txt, the list of module names the nightly runs, is the one file in
+# that directory that is not listed here.
+#
+# CS-012 combo prints. Ledger row 7785, commit ac25823. The file is kalshi_job_cs012.py in the repository; the second
+# name is for a copy saved under the short name.
+805f1ce7594ede73f3f41773b81713b2be5c87b0226f0f06e8b5307c9b5ecbf4  kalshi_job_cs012.py
+805f1ce7594ede73f3f41773b81713b2be5c87b0226f0f06e8b5307c9b5ecbf4  cs012.py
+# PS-001 maker markout and its frozen draw. Ledger row 7786, commit c5cc034.
+7fd907229cfa8ff30d2037798d175157cfa2d0a887cd7dcf710dc29e746ef49c  ps001_job.py
+07eed856a31b753340790abac8962ea3410768bfdb96ef96e68691b7a3cebff1  draws/ps001_hourly_events.json
+# PS-004b, corrected to 40 tickers a call. Ledger row 7854, commit 5d80f4e.
+0b9cb4eb6cd0852ed2dd118acce1e1e43e4102b1f726823d663fecae663525ff  ps004b_job.py
+# PS-004b as first approved. Ledger row 7796, commit a24a9cf. Superseded: its long ticker list drew HTTP 414 and the
+# run failed. It stays listed so that a copy still on the server does not stop every other module. Replace it with
+# the corrected file above.
+56454332b515c383b95f622cf156801c0c4e3bcd9d1d98a9b76dde51b97cf5a2  ps004b_job.py
+# PS-022 same-second books, second version. Ledger row 7803, commit 033902f. The first version (row 7789) is not
+# listed: it ended on the first HTTP error.
+70b7f519e3c46f0bf995786150cee200d548346393a7aa9c791ce765128092f0  ps022_job.py
+# PS-023 streak reversal. Ledger row 7790, commit f813c02. PS-024, PS-025 and PS-027 import it.
+bb2660dea1adf384e70f63f40fac65abbd00f9222d2f5c1ff041d26b6b387367  ps023_job.py
+# PS-024 search and its nightly re-score. Ledger row 7801, commit ec1a9a8.
+d353355b8d6006103936df1d65259f03f82bf21907227c6bf2744323c6bcfa52  ps024_job.py
+804c6ec8127ed34d8bbfa05fee617e084f8d145f0c93ea58d54ad7a85cf7244a  ps024_nightly.py
+# PS-025 cross-coin lead and lag. Ledger row 7804, commit 7fb63ef.
+d1233beb2a5ae04a0ce0dfcb1bb0004c13f512e61600dcfddd1f77f32f8f0b46  ps025_job.py
+# PS-027 gold, EUR/USD, GBP/USD and NEAR 15-minute series. Ledger row 7854, commit 5d80f4e.
+e8fcbfefa356bc38da45fad39a8415818ec8a47c7b0810251ebffbfca71b9bfd  ps027_job.py
+# T-981 candle clock. Ledger row 7869, commit 2d66fa5.
+35a733b8e63eb31d8fd533f3d2b2041fcea7884b91b77f0d17336ccdf07dd148  t981_candle_clock.py
+# T-990 exit or switch. Ledger row 7893, commit 2e45fc2. It sends no request and imports ps023_job and ps024_job.
+3f23dd15fbf2b9567b72448ffbe2dfae38d5c030a704a045626e1e23d537542c  t990_exit_flip.py
