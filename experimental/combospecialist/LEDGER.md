@@ -304,6 +304,9 @@ Trial counter after this row: 37 registered, 30 judged, 7 not run.
 | 2026-12-22 | CS-009 | NOT SUPPORTED | Double streak-fade signals in the quote sample: fit dates 373 pair observations, both called sides won 50.9% against a rule price of 42.2%, +8.8 points (day-clustered t 2.2), which clears the fit bar; hold-out 217 observations, 34.1% against 40.4%, -6.3 points (t -1.2), which fails. The single-coin fade in the same sample: 57.2% on the fit dates (458 signals, mean opening ask 0.527), 43.1% on the hold-out (269 signals, ask 0.503). Bought at the rule's price the combo returned +9% to +16% per dollar on the fit dates and -24% to -28% on the hold-out, whatever the fee. The sign flipped; a combo multiplies whatever the signal does, in both directions. This sample is one window in eight, so it says little about the signal itself, which predictionspecialist measures on every window. | (this commit) |
 
 Trial counter after this row: 38 registered, 31 judged, 7 not run.
+| 2026-12-22 | CS-011 | NOT SUPPORTED | Fit dates: 3,996 observations where one coin's mid was 15 cents or more from another's at minute 5 or 10; following the leading coin on the lagging one returned -1.8 cents against the lagging coin's own mid (day-clustered t -1.7), against a bar of +4. Hold-out figure in reports/CS-011.txt (read once, for the record). No threshold, minute or leader gives a positive number on the fit dates. A coin that sits apart from the others inside the window is apart for its own reasons; if anything it does not catch up. No lag to trade at minute resolution. | (this commit) |
+
+Trial counter after this row: 44 registered, 32 judged, 12 not run (CS-001 blocked; CS-007 and CS-010 waiting on the pull).
 
 ## Amendments (append only)
 
