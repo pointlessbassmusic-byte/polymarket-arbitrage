@@ -17,3 +17,24 @@ Rule, fixed now:
   calendar month of the expiration. Reported weekly meanwhile as a record, not a verdict.
 - Known risk, stated now: a fall of more than 10% inside a month loses every open spread in full at the same time.
 Append-only: experimental/forward/PUTSPREAD_W.jsonl (kinds: entry, skip, settle).
+
+## Amendment A1, 2026-12-22 (before any entry; the record file is still empty)
+
+Made after a peer replication of test 6.1 and a brief from Mandel. Nothing above is deleted; where the two differ, this section rules.
+
+1. One rule. The entry now drops invalid quotes first (bid <= 0 or ask <= bid) and then picks the strikes nearest 0.95 S and 0.90 S among what is left.
+   That is exactly what test 6.1 did (`ideas5/batch06.py`, `run()`), so the forward read tests the rule the backtest measured. No re-score of 6.1 is needed.
+   Before this amendment the script picked strikes first and skipped the week on a bad quote. That ordering is one of the two choices that moved the backtest t between about 1.9 and 2.7.
+2. Power, stated now. 104 weekly entries cover about 25 expiry months, against 93 in the backtest.
+   If the backtest effect held in full, the expected t at the read is about 1.3 to 1.4 and the chance of t >= 2 is about one in four. If the true effect is half that, the chance is under one in ten.
+   So the read has three outcomes, fixed now:
+   - PASS: mean > 0 and clustered t >= 2.
+   - COUNTS AGAINST THE RULE: clustered t <= -1 (a mean below zero by more than one standard error).
+   - NOT CONFIRMED: anything else. This is the most likely outcome even if the rule is real. It is not a refutation and it does not fund anything.
+3. One bet. This record and PUTSPREAD.md are the same exposure, and Mandel's T-560 and T-568 paper arms hold related premium.
+   A fall of more than 10% inside a month loses about four open spreads together. `read` reports the two records as one book with one drawdown figure.
+   The combined-book Sharpe of 1.40 from `ideas5/combined_book.json` is an upper bound, selected in sample, and is never quoted without those words.
+4. Prices are paper marks, not achievable fills. They are Alpaca's indicative quotes read before the open. Every row carries that label.
+   Each entry records bid and ask of both legs, the bid/ask credit and the mid credit; each settlement records the return both ways. The verdict uses bid/ask.
+5. Gaps. A scheduled task in one chat session writes the rows, and its container has restarted before. Rows are committed as written.
+   A week with no run is a gap in the record. It is never backfilled.
