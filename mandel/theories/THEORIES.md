@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `0565db560a76fb12`). 927 theories. supported 73, not_supported 359, inconclusive 65, untested 103, blocked 302, parked 25.
+Rendered from `registry.json` (hash `fa966ad5c959b183`). 929 theories. supported 73, not_supported 359, inconclusive 65, untested 104, blocked 303, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7754,7 +7754,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-35f09cfb: inconclusive — Arithmetic benchmark, stated first: on a random walk the shared boundary minute alone gives a neighbour correlation of +0.0114 and +0.36 points of continuation for a true 60-second mean; for the stand-in itself the same arithmetic gives +0.0162 and +0.52 points, 1.43 times as much. Stop rule: the Coinbase stand-in, (open + high + low + close) / 4 of the minute ending at the boundary, gives the same window direction as the Polymarket US index candle stamped T-1 (public history, one-second bucket) in 10420 of 10735 BTC windows from 2026-09-01 to 2026-12-21 (97.07%; bar 98%). 9 windows the stand-in could not score count as disagreements; 17 of 10752 windows have no index candle at one of their boundaries and are not counted. The stamp was checked on settled events drawn at random: the venue's strike for the window that starts at T equals the candle stamped T-1 in 58 of 61, and its settlement equals the candle stamped one second before the window's end in 57 of 61. The strike equals the candle stamped T in 6 of the same events and the candle stamped T-2 in 0; the candle stamped T-1 is used over the whole span, as registered. For scale, on a made-up one-second random walk the same stand-in agrees with the true mean of the SAME prices in 97.90% of 400000 windows. The stand-in is below the bar, so the test stops as registered: the difference between the two scorings was not computed, and n is the number of BTC windows checked. Settled-value rate alone (BTC index candle stamped T-1, the venue's tie rule): 52.08% reversals on 2552 streak windows (standard error 0.99 points). The 2026 Coinbase months are a declared re-read of the sample that T-964, T-965 and T-966 read on closes.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (103)
+## Untested (104)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9095,7 +9095,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: One model, one threshold, one reading. Ranking is reported in a second fit that does not count, because the venue may show today's ranking and not the ranking on the day. No serve statistics and no score inside the match: this history does not hold them, the sports desk's recorder does. Earlier tennis models carried nothing the price lacked (EDGE_VERDICT Results 8 and 9): prior 0.05
 - note: Registered 2026-12-22 before any settlement was joined to a price or a trait.
 
-## Blocked (302)
+### T-994 · tennis-dual-model-serve-profile-price-path-entry-and-exit
+
+**Claim.** A tennis model that joins what is not in the price path (serve strength, return strength, second serves, aces net of double faults, comebacks, tight sets, form, head to head, shared opponents) with the price path itself finds in-play entries on Polymarket US that, with one exit rule chosen in advance, earn more than zero per share at obtainable prices after fees.
+
+- kind: microstructure · origin: user instruction 2026-12-22: get serve detail, join the non-price part with the price model, find the most profitable entry and exit on all recorded matches, Kalshi's public live_data endpoint serves aces, double faults, first and second serves, break points for ATP, WTA and Challenger matches; the block is empty for ITF
+- statistic: mean net result per share, one entry a match; larger of the hour and day clustered errors
+- null: mean <= 0
+- procedure: T-993's nine features and four serve features, long minus short side: share of own service points won (shrunk by 100 points to 0.60), share of return points won (100 points, 0.40), share of second-serve points won (40 points, 0.50), aces minus double faults per service point (100 points, 0). Serve features come from final statistics of matches that began at least 24 hours before the priced match and are zero unless both players have at least 60 service points on record. Players are matched to the venue by the surname pair and a start within 36 hours. Same decision minutes, filters, offset, ridge and split as T-993. First period: predictions out of fold, ten folds by match. Entry edges 3c and 6c. Exits, each sold at one minus the other side's ask one minute after its trigger, second fee paid: hold; +15c; half the price paid; both of these; price 0.90 or more; 30 minutes. The one of twelve with the highest t among those with mean > 0 and at least 100 entries is read once on the second period with the model fitted on the whole first period.
+- data: the T-992 and T-993 bundles; api.elections.kalshi.com milestones and live_data/batch, keyless, one request every three seconds · min n: 100
+- pass: second period: at least 100 entries, mean > 0 with t >= 2, and log-loss below the price with refitted slope
+- controls: The second period is the one T-993 reads, so this is a second look at it and a pass is reported at Holm two. Statistics inside the match being priced are final values and are never used: they know the result. In-match serve counts exist only from a live recorder. First reading only: no exit or edge is added later
+- note: Registered 2026-12-22 before any settlement was joined to a price or a statistic.
+
+## Blocked (303)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -13305,6 +13318,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: known before registration: on Polymarket US the same position lost 2.05c by stopping at 0.35 and 4.09c by switching (PS-018); T-969 found a trailing reversal side wins more often than its fair price; PS-023 read holding returns on both halves, no exit rule. The size of a switch is one contract for one contract, never more
 - blocked on: one run of the job on the box
 - note: A pass is a candidate for a registered amendment and the user's own switch, not a live change by itself. Switching never raises the stake: loss response may only hold or reduce risk.
+
+### T-995 · sports-dual-venue-best-price-and-locked-pairs
+
+**Claim.** On sports match-winner markets listed on both Kalshi and Polymarket US, (a) taking each entry on the cheaper venue after fees saves at least 0.3c a share against always using Polymarket US, and (b) buying opposite sides on the two venues costs less than one dollar after both taker fees often enough to matter: at least one episode a day with ten shares on both sides that lasts two snapshots.
+
+- kind: cross-venue · origin: user instruction 2026-12-22: consider all sports dual venue in case pricing gaps appear, earlier work compared Kalshi with the international Polymarket book (EDGE_VERDICT Result 10, venue lead-lag study): gaps near 0.5c, not a trade; Polymarket US against Kalshi has only been counted on 16 NHL games (Result 15 addendum 3)
+- statistic: (a) mean over match-minutes, then over matches, of the Polymarket US ask plus fee less the lower of the two venues' ask plus fee, both sides; (b) count, size, duration and net cents of episodes with ask A on one venue plus ask B on the other plus both fees < 1
+- null: (a) saving below 0.3c; (b) fewer than one episode a day
+- procedure: The prematch recorder's stored top of book. Pair by both competitors' names and starts within the recorder's match rule; a pair whose mids differ by 10c or more is a suspect match and set aside, counted. Both quotes read within 60 seconds of each other. Fees: Kalshi 0.07 x p x (1-p) and Polymarket US 0.0695 x p x (1-p), no rebate. By sport, and by time to start. An episode needs the gap in two consecutive snapshots; one-snapshot gaps are counted apart as probable stale quotes.
+- data: data/prematch.sqlite on the box, read only · min n: 200
+- pass: (a) mean saving >= 0.3c with a 95% interval (by match) above 0.15c on at least 200 matches; (b) the count above on at least 14 days. Read apart
+- controls: Polymarket US public quotes can be a cached copy up to 30 s old: a gap that opens when only one venue moved is flagged. Settlement rules differ (walkovers, retirements, postponements), so a locked pair is not riskless: T-831 counts how often the two venues settle one match differently, and no pair trade goes live before it is read. Two-leg fill risk is not measured here. Pre-match only; in play needs its own recorder
+- blocked on: a read-only report over data/prematch.sqlite on the box (asked of Brier, 2026-12-22)
+- note: Registered 2026-12-22 before any paired quote was read.
 
 ## Parked (25)
 

@@ -42684,6 +42684,32 @@
    "results": [],
    "parent": "T-993",
    "notes": "Registered 2026-12-22 before any settlement was joined to a price or a statistic."
+  },
+  {
+   "id": "T-995",
+   "slug": "sports-dual-venue-best-price-and-locked-pairs",
+   "kind": "cross-venue",
+   "claim": "On sports match-winner markets listed on both Kalshi and Polymarket US, (a) taking each entry on the cheaper venue after fees saves at least 0.3c a share against always using Polymarket US, and (b) buying opposite sides on the two venues costs less than one dollar after both taker fees often enough to matter: at least one episode a day with ten shares on both sides that lasts two snapshots.",
+   "origin": [
+    "user instruction 2026-12-22: consider all sports dual venue in case pricing gaps appear",
+    "earlier work compared Kalshi with the international Polymarket book (EDGE_VERDICT Result 10, venue lead-lag study): gaps near 0.5c, not a trade; Polymarket US against Kalshi has only been counted on 16 NHL games (Result 15 addendum 3)"
+   ],
+   "trial": {
+    "statistic": "(a) mean over match-minutes, then over matches, of the Polymarket US ask plus fee less the lower of the two venues' ask plus fee, both sides; (b) count, size, duration and net cents of episodes with ask A on one venue plus ask B on the other plus both fees < 1",
+    "null": "(a) saving below 0.3c; (b) fewer than one episode a day",
+    "procedure": "The prematch recorder's stored top of book. Pair by both competitors' names and starts within the recorder's match rule; a pair whose mids differ by 10c or more is a suspect match and set aside, counted. Both quotes read within 60 seconds of each other. Fees: Kalshi 0.07 x p x (1-p) and Polymarket US 0.0695 x p x (1-p), no rebate. By sport, and by time to start. An episode needs the gap in two consecutive snapshots; one-snapshot gaps are counted apart as probable stale quotes.",
+    "data": "data/prematch.sqlite on the box, read only",
+    "min_n": 200,
+    "pass": "(a) mean saving >= 0.3c with a 95% interval (by match) above 0.15c on at least 200 matches; (b) the count above on at least 14 days. Read apart",
+    "controls": "Polymarket US public quotes can be a cached copy up to 30 s old: a gap that opens when only one venue moved is flagged. Settlement rules differ (walkovers, retirements, postponements), so a locked pair is not riskless: T-831 counts how often the two venues settle one match differently, and no pair trade goes live before it is read. Two-leg fill risk is not measured here. Pre-match only; in play needs its own recorder"
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "a read-only report over data/prematch.sqlite on the box (asked of Brier, 2026-12-22)",
+   "results": [],
+   "parent": "",
+   "notes": "Registered 2026-12-22 before any paired quote was read."
   }
  ]
 }
