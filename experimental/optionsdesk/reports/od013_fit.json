@@ -1,0 +1,65 @@
+{
+ "fit 2020-2023": {
+  "cost": {
+   "a half-spread share of mid": 0.038,
+   "b share of mid credit lost": 0.122,
+   "entries a": 1386,
+   "entries b": 1355
+  },
+  "a": {
+   "raw": {
+    "n": 48,
+    "mean": 0.0031,
+    "sd": 0.0373,
+    "t": 0.57
+   },
+   "excess over delta-matched shares": {
+    "n": 48,
+    "mean": -0.0012,
+    "sd": 0.0259,
+    "t": -0.32
+   },
+   "benchmark": {
+    "n": 48,
+    "mean": 0.0043,
+    "sd": 0.0209,
+    "t": 1.41
+   },
+   "mid": 0.0038,
+   "worst_month_raw": -0.211,
+   "worst_month_excess": -0.149,
+   "months_positive_raw": 0.792
+  },
+  "b": {
+   "raw": {
+    "n": 48,
+    "mean": 0.0079,
+    "sd": 0.1922,
+    "t": 0.28
+   },
+   "excess over delta-matched shares": {
+    "n": 48,
+    "mean": -0.0172,
+    "sd": 0.0893,
+    "t": -1.33
+   },
+   "benchmark": {
+    "n": 48,
+    "mean": 0.025,
+    "sd": 0.1691,
+    "t": 1.03
+   },
+   "mid": 0.0273,
+   "worst_month_raw": -0.87,
+   "worst_month_excess": -0.23,
+   "months_positive_raw": 0.729
+  },
+  "skipped": {
+   "no chain": 46,
+   "spread: no long strike": 19,
+   "spread: no positive credit": 12,
+   "split": 6,
+   "put: no strike or bid": 2
+  }
+ }
+}
