@@ -42658,6 +42658,32 @@
    "results": [],
    "parent": "T-992",
    "notes": "Registered 2026-12-22 before any settlement was joined to a price or a trait."
+  },
+  {
+   "id": "T-994",
+   "slug": "tennis-dual-model-serve-profile-price-path-entry-and-exit",
+   "kind": "microstructure",
+   "claim": "A tennis model that joins what is not in the price path (serve strength, return strength, second serves, aces net of double faults, comebacks, tight sets, form, head to head, shared opponents) with the price path itself finds in-play entries on Polymarket US that, with one exit rule chosen in advance, earn more than zero per share at obtainable prices after fees.",
+   "origin": [
+    "user instruction 2026-12-22: get serve detail, join the non-price part with the price model, find the most profitable entry and exit on all recorded matches",
+    "Kalshi's public live_data endpoint serves aces, double faults, first and second serves, break points for ATP, WTA and Challenger matches; the block is empty for ITF"
+   ],
+   "trial": {
+    "statistic": "mean net result per share, one entry a match; larger of the hour and day clustered errors",
+    "null": "mean <= 0",
+    "procedure": "T-993's nine features and four serve features, long minus short side: share of own service points won (shrunk by 100 points to 0.60), share of return points won (100 points, 0.40), share of second-serve points won (40 points, 0.50), aces minus double faults per service point (100 points, 0). Serve features come from final statistics of matches that began at least 24 hours before the priced match and are zero unless both players have at least 60 service points on record. Players are matched to the venue by the surname pair and a start within 36 hours. Same decision minutes, filters, offset, ridge and split as T-993. First period: predictions out of fold, ten folds by match. Entry edges 3c and 6c. Exits, each sold at one minus the other side's ask one minute after its trigger, second fee paid: hold; +15c; half the price paid; both of these; price 0.90 or more; 30 minutes. The one of twelve with the highest t among those with mean > 0 and at least 100 entries is read once on the second period with the model fitted on the whole first period.",
+    "data": "the T-992 and T-993 bundles; api.elections.kalshi.com milestones and live_data/batch, keyless, one request every three seconds",
+    "min_n": 100,
+    "pass": "second period: at least 100 entries, mean > 0 with t >= 2, and log-loss below the price with refitted slope",
+    "controls": "The second period is the one T-993 reads, so this is a second look at it and a pass is reported at Holm two. Statistics inside the match being priced are final values and are never used: they know the result. In-match serve counts exist only from a live recorder. First reading only: no exit or edge is added later"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-993",
+   "notes": "Registered 2026-12-22 before any settlement was joined to a price or a statistic."
   }
  ]
 }
