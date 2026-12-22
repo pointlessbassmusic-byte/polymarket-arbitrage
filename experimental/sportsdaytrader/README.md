@@ -35,6 +35,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-024 | tennis entry gap 3c, 6c, 10c, and 3c re-checked at the fill | 0.05 | recording | `harness/entry_gap.py`; first look: bigger gaps move against us (-8c at 5 min, n 7); re-checked 3c is break-even |
 | SDT-025 | tennis salvage roll: move money recovered at a stop into a strong trade (user's idea) | 0.04 | recording | `harness/salvage_roll.py`; first look: 2 moves, +$0.07; adding to winners in general -0.20 per $ (n 6) |
 | SDT-026 | real-time books: SDT-007 and SDT-018 rules on a current order book paired with the current score | 0.05 | recording | `harness/rt_paper.py`; `harness/gap_split.py` splits the old gap |
+| SDT-027 | tennis: serve points, break points, price drift and next server on top of the price, held to the end (user's direction, split with T-993) | 0.04 | recording | `harness/serve_state.py`; read at 150 bets |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | recording | `harness/live_paper.py`; needs a hosted process to reach its n |
 
 ## Layout
@@ -74,5 +75,6 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     SPORTS_REPO=<path to pointless-repo> python3 rt_paper.py run     # SDT-026, needs live_paper.py and tt_paper.py running
     python3 rt_tags.py                                             # tags for each SDT-026 signal, record only
     python3 fee_rescore.py                                         # every book at 0.11 and 0.0695
+    python3 serve_state.py fetch && python3 serve_state.py fit     # SDT-027 development; then: score <time of the frozen model's push>
     python3 hist_clock.py                                          # which moment a minute-history row describes
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.
