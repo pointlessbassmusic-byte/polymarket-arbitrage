@@ -406,3 +406,8 @@ says the simple hope (makers price crypto combos near the leg product) is wrong 
   (7:00 PM ET), not 22:00Z as written there. Nothing else in the row depends on it.
 - 2026-12-22, 04:43Z: reads of gateway.polymarket.us resumed with one worker at one call a second, per Mandel's
   limits. CS-007's remaining games and CS-010 are pulled in one pass per game (`harness/cs010_pull.py`).
+- 2026-12-22, correction to the observed-quote row for "Wizards +1.5 first-half spread + Wizards -1.5 full-game
+  spread": the model values were mistyped. Computed: 0.408 at the asks shown and 0.400 at mids for a latent
+  correlation of 0.71; 0.38 to 0.43 for correlations from 0.6 to 0.8. So the maker's price net of fee (0.389) is
+  about 1 cent under the model, and the buyer's all-in cost (0.418) is about 2 cents over it, 4% of the stake.
+  The reading is unchanged: on fair value within the error, no trade.
