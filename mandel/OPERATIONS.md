@@ -522,3 +522,14 @@ Never above the spread's width, never below zero; with no two-sided quote on bot
 so. Each `spread.check` row that sends an order carries `closing_limit` and `closing_price_rule`. Nothing else in the
 exit rule changed: the 21-day and 50%-of-credit triggers are as they were. The change reaches a box only when the
 user re-pins it.
+
+## The read-only Kalshi reader (2026-12-22)
+
+`mandel/live/kalshi_read.py`, installed by `deploy/kalshi/install.sh` (PIN required). Kalshi signs each request with a
+private key, so the key lives on the box: `/etc/mandel-kalshi.env` and `/etc/mandel-kalshi.pem`, mode 600, asked for
+once on the box's own terminal. The module sends GET and nothing else (a test pins that), every command first reads the
+key's scopes from `GET /api_keys`, and a key with any write scope is refused; the installer then removes it from the
+box. Two calls a second at most; a 401, 403 or 429 stops the run with no retry. Raw responses stay in
+`~/mandel-kalshi-data/raw`; only `summary/` is pushed nightly to branch `kalshi/status`. Kalshi's public API has no
+leaderboard endpoint (docs index read 2026-12-22), so the key does not serve the leaderboard itself: it serves trades,
+books, combos and history at a usable rate.
