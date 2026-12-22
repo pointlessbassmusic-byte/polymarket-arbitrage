@@ -1,5 +1,5 @@
 """PS-028 fetch: Polymarket US hourly Up/Down markets, 2026-10-16..2026-12-20, eight assets. Per window the stored
-one-minute prices; per asset the index at 5 s buckets (the bucket stamped T-5 closes on the T-1 value, which is the
+one-minute prices; per asset the index at 1 min buckets (the bucket stamped T-60 closes on the T-1 value, which is the
 settlement value of the window ending at T); 160 seeded events as a check of that. Keyless, read-only, resume-safe,
 at most 5 calls a second in all. Output $PS_DATA_DIR/ps028 (not in git)."""
 import json
@@ -61,9 +61,9 @@ def window(k):
 
 def index(k):
     a, w = k
-    j = get(f"/v1/asset-prices/history?assets={A[a][1]}&from={w}&to={w + 17995}&bucket=ASSET_PRICE_BUCKET_5S") or {}
+    j = get(f"/v1/asset-prices/history?assets={A[a][1]}&from={w}&to={w + 215940}&bucket=ASSET_PRICE_BUCKET_1M") or {}
     d = {int(x["timestamp"]): x["close"] for s in j.get("series", []) for x in s.get("candles", [])}
-    return dict(a=a, w=w, failed=j.get("failed", False), v={w + 3600 * i: d.get(w + 3600 * i - 5) for i in range(1, 6)})
+    return dict(a=a, w=w, failed=j.get("failed", False), v={w + 3600 * i: d.get(w + 3600 * i - 60) for i in range(1, 61)})
 
 
 def event(k):
@@ -89,7 +89,7 @@ def run(fname, keys, fn):
 
 if __name__ == "__main__":
     allw = [(a, w) for w in range(T0, T1, 3600) for a in A]
-    run("index.jsonl", [(a, w) for a in A for w in range(T0 - 18000, T1, 18000)], index)
+    run("index.jsonl", [(a, w) for a in A for w in range(T0 - 216000, T1, 216000)], index)
     run("windows.jsonl", allw, window)
     run("events.jsonl", random.Random(20261222).sample(allw, 160), event)
     print("finished", stats, flush=True)

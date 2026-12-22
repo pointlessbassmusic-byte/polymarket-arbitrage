@@ -119,14 +119,15 @@ def check():
 
 
 def selftest():
-    for edge in (0.0, 0.08):
+    for edge in (0.0, 0.08):                              # planted on both sides of the 0.65-0.80 band
         rg, W = random.Random(5), {}
         for i in range(1500):
             w = SPLIT - 1000 * 3600 + 3600 * i
             for a in GROUP:
                 p = rg.uniform(0.1, 0.9)
-                W[(a, w)] = dict(up=rg.random() < p + (edge if 0.65 <= p + 0.005 < 0.80 else 0), ph={m: (p + 0.005, 1 - p + 0.005) for m in range(61)})
-        print("planted edge", edge, "->", score(W)[:3])
+                e = edge if 0.65 <= p + 0.005 < 0.80 else -edge if 0.65 <= 1 - p + 0.005 < 0.80 else 0
+                W[(a, w)] = dict(up=rg.random() < p + e, ph={m: (p + 0.005, 1 - p + 0.005) for m in range(61)})
+        print("planted edge", edge, "->", score(W))
 
 
 if __name__ == "__main__":
