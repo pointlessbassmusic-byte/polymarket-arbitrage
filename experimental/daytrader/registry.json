@@ -646,5 +646,17 @@
   "cost": "n/a (diagnostic)",
   "survivorship": "funds that exist today",
   "family": "1 trial; cumulative daytrader N=1,180"
+ },
+ {
+  "id": "DT-26",
+  "registered": "2026-12-22",
+  "program": "PROGRAM-24.md",
+  "status": "not_supported",
+  "claim": "TSLA/NVDA/MSTR/COIN/PLTR: trading in the direction of a 3% or 5% move (previous close to 15:30) at 15:30 and exiting at the close has a positive mean net return.",
+  "statistic": "in-sample gate NW t>=2, then OOS (2025 on) per-day mean net of 5 bp",
+  "pass_bar": "OOS net>0, t>=2, 3 of 5 stocks, >0 at 10 bp, second set >0",
+  "cost": "5 bp round trip",
+  "survivorship": "stocks chosen today for their leveraged funds",
+  "family": "4 candidates; cumulative daytrader N=1,184"
  }
 ]

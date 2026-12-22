@@ -1,0 +1,58 @@
+{
+ "in_sample": {
+  "|move|>=3%, both directions": {
+   "n": 429,
+   "mean_bp": 10.4,
+   "t": 2.99,
+   "hit": 0.538
+  },
+  "|move|>=3%, long only": {
+   "n": 277,
+   "mean_bp": 4.58,
+   "t": 0.94,
+   "hit": 0.523
+  },
+  "|move|>=5%, both directions": {
+   "n": 280,
+   "mean_bp": 9.68,
+   "t": 1.37,
+   "hit": 0.518
+  },
+  "|move|>=5%, long only": {
+   "n": 174,
+   "mean_bp": 3.71,
+   "t": 0.43,
+   "hit": 0.511
+  }
+ },
+ "scored": {
+  "picked": "|move|>=3%, both directions",
+  "oos": {
+   "n": 388,
+   "mean_bp": -4.96,
+   "t": -1.26,
+   "hit": 0.49
+  },
+  "oos_10bp": {
+   "n": 388,
+   "mean_bp": -9.96,
+   "t": -2.53,
+   "hit": 0.459
+  },
+  "per_stock_net_bp": {
+   "TSLA": -15.21,
+   "NVDA": -9.02,
+   "MSTR": -2.41,
+   "COIN": -15.92,
+   "PLTR": -9.72
+  },
+  "second_set": {
+   "n": 350,
+   "mean_bp": 0.77,
+   "t": 0.16,
+   "hit": 0.489
+  },
+  "dsr_n1184": 0.0,
+  "confirmed": false
+ }
+}
