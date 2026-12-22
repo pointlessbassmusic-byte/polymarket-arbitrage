@@ -1,6 +1,6 @@
 """OD-015 pull: for the first chain date of each month, every stock's volatility_history row and its puts with delta between
 -0.26 and -0.14. Symbol ranges are split when the 1000-row cap or the server deadline is hit."""
-import json, os, sys
+import http.client, json, os, sys
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetch
@@ -33,6 +33,13 @@ def mid(lo, hi):
     return None
 
 
+def save(p, st_):
+    """Write beside and rename, so an interrupted run never leaves a half-written month."""
+    with open(p + ".tmp", "w") as f:
+        json.dump(st_, f)
+    os.replace(p + ".tmp", p)
+
+
 def one(d):
     p = os.path.join(OUT, d + ".json")
     st_ = json.load(open(p)) if os.path.exists(p) else {"vol": {}, "puts": {}, "done": [], "failed": []}
@@ -49,7 +56,11 @@ def one(d):
             else:
                 sql = (f"SELECT act_symbol, expiration, strike, bid, ask, delta FROM option_chain WHERE date = '{d}' AND act_symbol >= '{lo}' "
                        f"AND act_symbol < '{hi}' AND call_put = 'Put' AND delta BETWEEN -0.26 AND -0.14")
-            s, rows = fetch.dolt("options", sql)
+            try:
+                s, rows = fetch.dolt("options", sql)
+            except (OSError, http.client.HTTPException, ValueError) as e:   # dropped connection, timeout, 5xx, cut-off answer:
+                st_["failed"].append([kind, lo, hi, type(e).__name__])      # left for the next pass (403/429 exit in fetch)
+                continue
             if s != "Success":
                 m = mid(lo, hi)
                 if m:
@@ -64,14 +75,20 @@ def one(d):
                 else:
                     st_["puts"].setdefault(r["act_symbol"], []).append([r["expiration"][:10], float(r["strike"]), float(r["bid"]), float(r["ask"]), float(r["delta"])])
             st_["done"].append([kind, lo, hi])
-            json.dump(st_, open(p, "w"))
-    json.dump(st_, open(p, "w"))
+            save(p, st_)
+    save(p, st_)
     return d, len(st_["vol"]), len(st_["puts"]), len(st_["failed"])
 
 
 if __name__ == "__main__":
     ds = dates()
-    with ThreadPoolExecutor(16) as ex:
-        for i, r in enumerate(ex.map(one, ds)):
-            print(i, r, fetch.CALLS, flush=True)
+    for n in range(6):                                          # passes; finished ranges are never asked for again
+        with ThreadPoolExecutor(12) as ex:
+            left = 0
+            for i, r in enumerate(ex.map(one, ds)):
+                left += r[3]
+                print(n, i, r, fetch.CALLS, flush=True)
+        print("pass", n, "ranges left", left, flush=True)
+        if not left:
+            break
     print("done", fetch.CALLS)

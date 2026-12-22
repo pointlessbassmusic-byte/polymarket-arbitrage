@@ -15,7 +15,7 @@ FUNDS = set("SPY DIA MDY KRE XBI XHB XOP XRT XHE XPH XME XSD XES XAR XTN XSW XNT
 
 
 def load():
-    return {f[:10]: json.load(open(os.path.join(D, f))) for f in sorted(os.listdir(D))}
+    return {f[:10]: json.load(open(os.path.join(D, f))) for f in sorted(os.listdir(D)) if f.endswith(".json")}
 
 
 def eligible(j, d):

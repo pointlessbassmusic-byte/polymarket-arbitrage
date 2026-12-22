@@ -1,0 +1,83 @@
+{
+ "months": 48,
+ "eligible stocks per month (mean, min, max)": [
+  374,
+  89,
+  568
+ ],
+ "half-spread share of mid (printed before payoffs)": 0.058,
+ "skipped": {
+  "no closing price (delisted or not traded)": 40,
+  "split": 25
+ },
+ "cheap": {
+  "raw r": {
+   "n": 48,
+   "mean": 0.0008,
+   "sd": 0.048,
+   "t": 0.12
+  },
+  "at mids": 0.0022,
+  "benchmark": 0.0027,
+  "stock return": 0.0096,
+  "mean ratio": 0.86,
+  "worst month": -0.29,
+  "excess over delta-matched shares": {
+   "n": 48,
+   "mean": -0.0019,
+   "sd": 0.033,
+   "t": -0.4
+  }
+ },
+ "middle": {
+  "raw r": {
+   "n": 48,
+   "mean": 0.0001,
+   "sd": 0.0482,
+   "t": 0.01
+  },
+  "at mids": 0.0015,
+  "benchmark": 0.0037,
+  "stock return": 0.0142,
+  "mean ratio": 1.08,
+  "worst month": -0.282,
+  "excess over delta-matched shares": {
+   "n": 48,
+   "mean": -0.0036,
+   "sd": 0.0322,
+   "t": -0.78
+  }
+ },
+ "rich": {
+  "raw r": {
+   "n": 48,
+   "mean": -0.0001,
+   "sd": 0.0512,
+   "t": -0.02
+  },
+  "at mids": 0.0014,
+  "benchmark": 0.0033,
+  "stock return": 0.0119,
+  "mean ratio": 1.39,
+  "worst month": -0.283,
+  "excess over delta-matched shares": {
+   "n": 48,
+   "mean": -0.0034,
+   "sd": 0.0335,
+   "t": -0.71
+  }
+ },
+ "(a) rich: r minus benchmark": {
+  "n": 48,
+  "mean": -0.0034,
+  "sd": 0.0335,
+  "t": -0.71
+ },
+ "(b) rich minus cheap, raw r": {
+  "n": 48,
+  "mean": -0.0009,
+  "sd": 0.0152,
+  "t": -0.43
+ },
+ "(b) at mids": -0.0008
+}
