@@ -42608,6 +42608,31 @@
    ],
    "parent": "T-861",
    "notes": "Registered 2026-12-22 before any of the six missing hourly series was fetched."
+  },
+  {
+   "id": "T-992",
+   "slug": "racket-inplay-underdog-and-favourite-dip",
+   "kind": "microstructure",
+   "claim": "In play on Polymarket US tennis and table tennis moneylines, at least one entry rule fixed in advance (buying the underdog, buying the favourite after a dip instead of at a local high, or buying a pre-match favourite that has fallen behind) earns more than zero per share at the ask one minute after its trigger, after the fee, held to settlement.",
+   "origin": [
+    "user instruction 2026-12-22: shift entries to lower odds, buy favourites on a slight dip and not at a local high, use markers in the prices, judge at real prices"
+   ],
+   "trial": {
+    "statistic": "mean of (settlement minus ask minus 0.0695 x p x (1-p)) per share, one entry a match and cell, clustered by start hour; the 0.11 fee reported beside it",
+    "null": "mean <= 0 in every cell",
+    "procedure": "Minute quotes from the venue's own price history: ask of each side; a stored point is the last quote of its labelled minute (T-975). A trigger is read on minute k and bought at the ask stored for minute k+1, from the scheduled start plus 20 minutes in tennis and 5 in table tennis, spread at k+1 at most 3c. Look-back L is 10 minutes in tennis, 5 in table tennis. First trigger of a match only. Cells: U1 ask 0.10-0.25; U2 0.25-0.40; F1 0.60-0.75; F2 0.75-0.90; D3 favourite at 0.60-0.88 whose mid is 3 to under 6c below its L-minute high; D6 the same, 6 to 15c below; H favourite at 0.60-0.88 within 1c of its L-minute high and at least 5c above its L-minute low; UL underdog at 0.12-0.40 within 1c of its L-minute low and at least 5c below its high; UB underdog at 0.12-0.40 at least 3c above its L-minute low and at least 5c under its high; PF a side at 0.25-0.45 whose last mid before the start was 0.65 or more; PD a side at 0.55-0.75 whose last mid before the start was 0.35 or less.",
+    "data": "gateway.polymarket.us events and price-history, keyless, one request a second; 44 days drawn by a frozen seed, half from 2026-09-15 to 2026-11-10, half from 2026-11-11 to 2026-12-21; at most 100 matches a sport and day, drawn by seed; settled at exactly 0 or 1",
+    "min_n": 300,
+    "pass": "first period: mean > 0 with t >= 2 on at least 300 entries; those cells only (at most four, by t) are read once on the second period and pass with mean > 0 and Holm p < 0.05",
+    "controls": "22 cells in all; F1, F2 and H are the reference for the dip and underdog cells; differences D3 minus H, D6 minus H and U2 minus F1 are reported; settlement at 0.50 excluded and counted; matches with no quote before the start leave PF and PD only. Table tennis carries match-fixing risk: a pass there is reported as suspect. A price-only rule starts from a negative base rate (EDGE_VERDICT): prior 0.05"
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "notes": "Registered 2026-12-22 after reading the shape of two price-history answers and before any match outcome was joined to a price."
   }
  ]
 }
