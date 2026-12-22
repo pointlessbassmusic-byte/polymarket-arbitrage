@@ -34,6 +34,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-023 | tennis exit structures on identical single entries: out for good, switch sides, trailing, bank half (user request) | 0.04 | recording | `harness/exit_structures.py`; first look: half stop and out cuts the worst loss 31%, break-even at best; switching sides loses |
 | SDT-024 | tennis entry gap 3c, 6c, 10c, and 3c re-checked at the fill | 0.05 | recording | `harness/entry_gap.py`; first look: bigger gaps move against us (-8c at 5 min, n 7); re-checked 3c is break-even |
 | SDT-025 | tennis salvage roll: move money recovered at a stop into a strong trade (user's idea) | 0.04 | recording | `harness/salvage_roll.py`; first look: 2 moves, +$0.07; adding to winners in general -0.20 per $ (n 6) |
+| SDT-026 | real-time books: SDT-007 and SDT-018 rules on a current order book paired with the current score | 0.05 | recording | `harness/rt_paper.py`; `harness/gap_split.py` splits the old gap |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | recording | `harness/live_paper.py`; needs a hosted process to reach its n |
 
 ## Layout
@@ -70,4 +71,5 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     MANDEL_REC_STATE=/some/dir python3 -m experimental.sportsdaytrader.rec_ttpre   # SDT-020 hosted recorder (from the repo root)
     python3 break_drift.py                # SDT-013
     SPORTS_REPO=<path to pointless-repo> python3 live_paper.py run   # SDT-007 recorder + paper book
+    SPORTS_REPO=<path to pointless-repo> python3 rt_paper.py run     # SDT-026, needs live_paper.py and tt_paper.py running
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.
