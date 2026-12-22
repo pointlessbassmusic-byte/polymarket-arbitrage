@@ -40,7 +40,7 @@ Take two matches or games that have not started, each a two-way market (A or B, 
 after another, as quickly as possible: A+C, A+D, B+C, B+D. Exactly one of the four must win, so buying all four
 with stakes in proportion to 1 / payout returns $1 for certain. Add up 1 / payout over the four:
 
-- above 1.00 (expected: about 1.06 to 1.10): that excess is the whole cost of combos on that pair, fee and margin
+- above 1.00 (expected: about 1.10 to 1.15, since the app fee alone is 10% to 15% of a combo price): that excess is the whole cost of combos on that pair, fee and margin
   together, with no estimate from this desk in it;
 - below 1.00: a locked-in profit before any model. That would be a leak to find first (a stale leg, a rounding
   artefact, a quote that would not fill), and only then a trade.
