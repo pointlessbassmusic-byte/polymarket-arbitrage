@@ -34,6 +34,20 @@ For legs away from 50%, `python3 harness/check_quote.py` gives the same judgemen
 Probes 6 and 7 matter most for the selling ideas: they measure the maker's margin directly, which is the most a
 resting sell order inside the maker's price could earn.
 
+## Probe 9: the four-corner check (needs no model at all)
+
+Take two matches or games that have not started, each a two-way market (A or B, C or D). Build the four combos one
+after another, as quickly as possible: A+C, A+D, B+C, B+D. Exactly one of the four must win, so buying all four
+with stakes in proportion to 1 / payout returns $1 for certain. Add up 1 / payout over the four:
+
+- above 1.00 (expected: about 1.06 to 1.10): that excess is the whole cost of combos on that pair, fee and margin
+  together, with no estimate from this desk in it;
+- below 1.00: a locked-in profit before any model. That would be a leak to find first (a stale leg, a rounding
+  artefact, a quote that would not fill), and only then a trade.
+
+Added after a slip on a 9% longshot came out about 5% under the product of the displayed leg mids. Whole-cent leg
+displays cannot tell 8% from 9%, so that reading could not be trusted; this check does not depend on the legs.
+
 ## What a slip does not tell us
 
 - It is the price to buy. The app shows no price to sell a combo you do not hold.
