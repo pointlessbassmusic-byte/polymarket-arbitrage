@@ -237,3 +237,13 @@ paused, see the amendment of 2026-12-22).
   read at about 03:31Z, while four CS-007 pull workers and a live-quote script were running together. All reads of
   that host were stopped at once and none was retried. CS-007 has 36 of 262 fit games pulled and nothing scored; it
   resumes no sooner than an hour later, with one worker. `reports/LIVE_SHEET.md` from that run holds no prices.
+
+## Observed quotes (not registered tests; a person read them off the app, nothing was bought)
+
+| date | combo | legs shown | payout shown | all-in cost per $1 of payout | fair value by the CS-005 rule | reading |
+|---|---|---|---|---|---|---|
+| 2026-12-22 | Polymarket US app, BTC Up + ETH Up, same 15-minute window, in progress | BTC Up 39%, ETH Up 42% | 2.83x ($10 pays $28.30) | 0.353. The docs say a cash request includes the combo taker fee; at the app's first tier that is a quote of about 0.325 plus 0.028 of fee | 0.329 if the shown prices are mids, 0.319 if they are asks one cent above mid. Legs multiplied: 0.164. Smaller leg: 0.39 | The quote sits on fair value, twice the leg product. The maker prices the correlation. The buyer pays fair value plus the fee: about 2.5 to 3.5 cents per $1 of payout, 7% to 10% of the stake. No trade. |
+| 2026-12-22 | same app, a two-pick combo, legs not visible on the screen | not shown | 3.15x ($5 pays $15.75) | 0.317 | cannot be scored without the legs; it is what the rule gives for two legs near 0.37 to 0.39 plus the fee | not scored |
+
+One quote is one quote. It is the first evidence on the question this desk could not answer from public data, and it
+says the simple hope (makers price crypto combos near the leg product) is wrong on this venue.
