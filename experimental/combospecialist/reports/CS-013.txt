@@ -1,0 +1,26 @@
+## fit: 3913 windows with all four coins resolved
+BTC+ETH+SOL+XRP: all the same way 0.6453, predicted from fit-date pairs 0.6476, excess -0.0023 (day-clustered t -0.3); all Up 0.3059 against 0.3063; all Down 0.3394 against 0.3413
+   buyer of all Up at the pairwise price 0.306, app fee: return per dollar -8.4%
+   buyer of all Up at the pairwise price 0.306, API fee: return per dollar -6.0%
+   buyer of all Up at the pairwise price 0.306, API fee with rebate: return per dollar -2.0%
+   buyer of all Down at the pairwise price 0.341, app fee: return per dollar -8.2%
+   buyer of all Down at the pairwise price 0.341, API fee: return per dollar -5.9%
+   buyer of all Down at the pairwise price 0.341, API fee with rebate: return per dollar -2.2%
+BTC+ETH+SOL: all the same way 0.7386, predicted from fit-date pairs 0.7388, excess -0.0002 (day-clustered t -0.0); all Up 0.3532 against 0.3504; all Down 0.3854 against 0.3883
+BTC+ETH+XRP: all the same way 0.7023, predicted from fit-date pairs 0.7024, excess -0.0002 (day-clustered t -0.0); all Up 0.3338 against 0.3331; all Down 0.3685 against 0.3693
+BTC+SOL+XRP: all the same way 0.6913, predicted from fit-date pairs 0.6915, excess -0.0002 (day-clustered t -0.0); all Up 0.3258 against 0.3267; all Down 0.3654 against 0.3649
+ETH+SOL+XRP: all the same way 0.7038, predicted from fit-date pairs 0.7041, excess -0.0003 (day-clustered t -0.0); all Up 0.3353 against 0.3366; all Down 0.3685 against 0.3675
+
+## holdout: 2384 windows with all four coins resolved
+BTC+ETH+SOL+XRP: all the same way 0.6284, predicted from fit-date pairs 0.6476, excess -0.0192 (day-clustered t -1.4); all Up 0.3037 against 0.3063; all Down 0.3247 against 0.3413; predicted from hold-out pairs 0.6264
+   buyer of all Up at the pairwise price 0.306, app fee: return per dollar -9.1%
+   buyer of all Up at the pairwise price 0.306, API fee: return per dollar -6.7%
+   buyer of all Up at the pairwise price 0.306, API fee with rebate: return per dollar -2.7%
+   buyer of all Down at the pairwise price 0.341, app fee: return per dollar -12.2%
+   buyer of all Down at the pairwise price 0.341, API fee: return per dollar -10.0%
+   buyer of all Down at the pairwise price 0.341, API fee with rebate: return per dollar -6.5%
+BTC+ETH+SOL: all the same way 0.7127, predicted from fit-date pairs 0.7388, excess -0.0261 (day-clustered t -2.0); all Up 0.3473 against 0.3504; all Down 0.3654 against 0.3883; predicted from hold-out pairs 0.7127
+BTC+ETH+XRP: all the same way 0.6980, predicted from fit-date pairs 0.7024, excess -0.0044 (day-clustered t -0.3); all Up 0.3377 against 0.3331; all Down 0.3603 against 0.3693; predicted from hold-out pairs 0.6979
+BTC+SOL+XRP: all the same way 0.6711, predicted from fit-date pairs 0.6915, excess -0.0204 (day-clustered t -1.6); all Up 0.3255 against 0.3267; all Down 0.3456 against 0.3649; predicted from hold-out pairs 0.6712
+ETH+SOL+XRP: all the same way 0.6825, predicted from fit-date pairs 0.7041, excess -0.0216 (day-clustered t -1.8); all Up 0.3314 against 0.3366; all Down 0.3511 against 0.3675; predicted from hold-out pairs 0.6825
+
