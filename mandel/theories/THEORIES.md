@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `527dab0748c51846`). 953 theories. supported 73, not_supported 366, inconclusive 67, untested 110, blocked 312, parked 25.
+Rendered from `registry.json` (hash `bd1955ebc68b0382`). 953 theories. supported 73, not_supported 369, inconclusive 67, untested 107, blocked 312, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1161,7 +1161,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2159b783: supported — close-read rule 2006-07 on: non-down entries 340 on 263 dates earn +3.6 bp over matched drift (t 0.39, halves +2.6/+4.6); down entries 2486 earn +29.0 bp (t 6.09); down minus non-down +25.4 bp (t 2.46), per unit of volatility t 2.37. Verdict B: down days earn more. Earns a forward shadow at most; every period has been read by the family
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (366)
+## Not Supported (369)
 
 ### T-02 · longshot-bias
 
@@ -6455,6 +6455,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-40fb245e: not_supported — EFA-SPY +12.7 bp (p 0.009); currency leg +7.5 bp (p 0.101), equity leg +5.2 bp (p 0.200); currency share 0.59 [-0.19, 1.61]; carrier: neither
 - note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-865 · french-hitec-utils-fomc-pre1994
+
+**Claim.** Over 1980-01..1993-12, the Ken French 12-industry BusEq-minus-Utils daily return on the last day of each scheduled FOMC meeting exceeds its mean on other days.
+
+- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): Hi-tech minus utilities on FOMC meeting days before 1994 (Ken French industries), https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf, https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf, https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+- statistic: Event-minus-other mean of BusEq minus Utils (bp), Welch t and a block bootstrap (block 10). Secondary: HiTec minus Utils in the 10-industry file. The SPX-matching market excess from FF3 daily is reported for scale.
+- null: Event minus other <= 0.
+- procedure: Scheduled meeting dates (last day) frozen from the Fed's historical materials before any return is read. French value-weighted daily returns. No costs.
+- data: Ken French 12 and 10 Industry Portfolios daily; FOMC historical meeting dates 1980-1993. · min n: 100
+- pass: Event minus other > 0 with one-sided p < 0.05 over 1980-1993, positive in both 1980-1986 and 1987-1993, and robust to dropping October 1987.
+- controls: Conference calls and unscheduled meetings excluded. A fail is labelled 'uninformative for the statement era', not a refutation of T-858. Reported as one trial in the FOMC family.
+- harness: b27_tech_utilities_fomc_1980
+- result X-bdd05b64: not_supported — 115 scheduled meetings 1980-1993: technology less utilities +4.6 bp on the last day against -1.8 on other days, gap +6.4 bp (t 0.69, one-sided p 0.244, block bootstrap 0.230); 1980-1986 +5.0, 1987-1993 +7.9, without October 1987 +5.8 (p 0.264); ten-industry file +6.1. No statement was published on the day in these years, so a fail is uninformative for the statement era and does not refute T-858
+- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-866 · nfp-overnight-premium-post-2018
 
 **Claim.** Over 2018-06..2026-11, SPY's close(t-1)-to-open(t) log return on Employment Situation release days exceeds its mean close-to-open return on other sessions.
@@ -6729,6 +6744,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-f43c008e: not_supported — Close-read base rule as the desk ran it, entries 2006-07-05 to 2026-12-10: 2844 entries on 1517 dates, 2503 on a down day and 2482 with a dose above zero, mean net +24.6 bp at 2 bp and +22.6 bp at 4 bp. Slope of net return on the standardised dose -2.65 bp per standard deviation (date-clustered standard error 6.26, t -0.42, one-sided p 0.6640; -0.55 bp per 1% of 20-day dollar volume), variance inflation 3.36. By period: 2006-2015 +7.93 on 1314 entries, 2016-2026 -33.51 on 1530; without QQQ -10.51 on 1903. Placebo with K read 250 sessions earlier +1.09 against -2.65 on the same 2844 entries; 250 sessions later +1.32 against -3.13 on 2717. The slope is the same at 4 bp because the cost is one constant. DSR of the dose tilt at N = 1,196: 0.000 (reported, not a bar). Desk check on bars to 2026-12-14: 1270 trades and 684 entry days from 2018-01-02 here against the desk's 1270 and 684; 1670 entry days before it against 1670. Not supported: no slope above zero with one-sided p below 0.01; no positive slope in 2016-2026; no positive slope without QQQ; no fall in the slope under the placebo, both ways. Not done: the 15:30 read from 2016 (its 30-minute bars are not in this archive). K holds ProShares funds only, so the dose is a lower bound
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-986 · weak-close-last-hour-signed-volume-vix
+
+**Claim.** On SPY, QQQ and IWM weak-close days from 2016-01 to 2026-12, the 15:50-to-next-open return is higher when SPY's 14:50-15:50 signed volume share is in its lowest trailing tercile than otherwise, after controlling for the return over the same hour.
+
+- kind: flow · origin: web sweep 2026-12-22 (weakcloseflow): Last-hour signed volume and VIX as the inventory proxy, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf, https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/, https://www.nber.org/papers/w17653, file:mandel/state/children/daytrader/reports.jsonl
+- statistic: Date-level mean 15:50-to-next-open net return, lowest signed-volume tercile minus the rest, within weak-close days; and the slope on signed volume with the 14:50-15:50 return, day return and IBS as controls
+- null: Difference <= 0
+- procedure: Signal: IBS read at 15:50 < 0.30 on SPY, QQQ or IWM. Sign each SPY one-minute bar: volume x (2 x normal cdf(minute return / trailing 20-session minute sd) - 1). Sum bars opening 14:50 to 15:49 and divide by their volume. Tercile cut from the trailing 252 sessions. Buy at the 15:50 ask, sell at the next official open; 2 bp round trip, 4 bp sensitivity. VIX above its trailing median: secondary, reported only.
+- data: Alpaca SIP one-minute SPY bars (desk access exists); daily-history files; cboe-VIX-history. ES tick data would match the paper but is paid · min n: 600
+- pass: Difference >= 10 bp with t >= 2.0 on 2016-2026, positive on 2021-2026 alone, and the controlled slope keeps its sign with t <= -1.65 (more selling, higher return)
+- controls: Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Power: 1,083 signal dates since 2016 and an overnight sd of about 86 bp give a standard error near 5.6 bp on a one-third split. Placebo: signed volume for 13:15-14:15, which the paper finds insignificant.
+- harness: b27_weak_close_signed_volume
+- result X-0b59fd85: not_supported — 1954 weak-close entries at 15:50 on 948 dates. After heavy last-hour selling the night nets +3.5 bp against +4.4 otherwise, a gap of -0.9 bp (t -0.15); 2021-2026 -0.2 bp (t -0.03). Slope on signed volume with controls t 1.23 (needs -1.65). Placebo hour 13:15: -1.2 bp (t -0.19). The entry is the open of the 15:50 bar, not the ask; the first year only sets the tercile. VIX split not run
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-987 · weak-close-rebound-window-clock
 
 **Claim.** After weak closes in SPY, QQQ and IWM from 2016-01 to 2026-12, the close-to-next-open return exceeds the following open-to-close return by more than it does after other closes.
@@ -6742,6 +6772,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Diagnostic: one trial, licenses no trade. Power: 1,083 signal dates, night-minus-day sd 141 bp, standard error about 4.3 bp before the comparison group. Overlaps DT-4a/4c dates, so it is a re-read, not a replication.
 - harness: b18_weak_close_clock
 - result X-db1b5767: not_supported — 2016 on, 1083 weak-close dates: night +9.6 bp and next day +8.5 bp after a weak close, against +3.5 and -1.7 after other closes; night minus day differs by -1.0 bp (t -0.20); 2016-2020 -6.2, 2021-2026 +3.2. The rebound is not concentrated in the night
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-988 · weak-close-high-volume-by-1530
+
+**Claim.** From 2016-01 to 2026-12, base-rule entries on SPY, QQQ and IWM whose volume through 15:30 exceeds 1.2 times the prior 20 sessions' mean to the same time earn more than other entries, beyond what the day's absolute return and trailing volatility explain.
+
+- kind: flow · origin: web sweep 2026-12-22 (weakcloseflow): High-volume weak closes only, https://jonathankinlay.com/?p=2199, https://arxiv.org/html/2306.12434v1, https://aeaweb.org/conference/2021/preliminary/paper/H9T4hef7, file:mandel/state/children/daytrader/reports.jsonl
+- statistic: Date-clustered coefficient on the high-volume dummy in the trade's net return, with |day return|, 20-day volatility and fund effects; the raw difference is reported
+- null: Coefficient <= 0
+- procedure: Base rule, frozen (daytrader P15/DT-20a): SPY, QQQ, IWM; signal when (price - low)/(high - low) < 0.30; exit at the first later close with IBS > 0.5, at most five sessions; one open trade per fund; 2 bp round trip, 4 bp sensitivity. Read and enter at 15:30. Volume = 30-minute SIP bars opening 09:30 to 15:00, over the mean of the prior 20 full sessions. Threshold 1.2 fixed. 2013-06 to 2015-12 is not used: intraday volume is not on file.
+- data: Alpaca SIP 30-minute bars 2016 on (used by daytrader); daily-history-SPY/QQQ/IWM · min n: 600
+- pass: Coefficient > 0 with t >= 2.0, positive in 2016-2020 and 2021-2026, and the high-volume group's net mean > 0 with t >= 2.0 at 4 bp
+- controls: Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Exclude early closes, third Fridays and index-rebalance days, where volume jumps for known reasons. State the detectable gap (about 24 bp) with the result; a null does not refute the claim at 10 bp.
+- harness: b27_weak_close_volume
+- result X-9f66fe62: not_supported — 1412 entries at 15:30 on 766 dates since 2016, 394 with volume above 1.2 times normal. High volume adds +12.2 bp a trade with the controls (t 0.66; 2016-2020 -3.8, 2021-2026 +22.1). At 4 bp, high volume nets +23.5 bp a date (t 2.10), the rest +18.1. Smallest detectable gap about 46 bp, so a miss does not rule out 10 bp. DSR of the high group 0.12. Early closes, third Fridays and Russell days left out
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-990 · kalshi15-streak-reversal-exit-or-flip
@@ -7886,7 +7931,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-35f09cfb: inconclusive — Arithmetic benchmark, stated first: on a random walk the shared boundary minute alone gives a neighbour correlation of +0.0114 and +0.36 points of continuation for a true 60-second mean; for the stand-in itself the same arithmetic gives +0.0162 and +0.52 points, 1.43 times as much. Stop rule: the Coinbase stand-in, (open + high + low + close) / 4 of the minute ending at the boundary, gives the same window direction as the Polymarket US index candle stamped T-1 (public history, one-second bucket) in 10420 of 10735 BTC windows from 2026-09-01 to 2026-12-21 (97.07%; bar 98%). 9 windows the stand-in could not score count as disagreements; 17 of 10752 windows have no index candle at one of their boundaries and are not counted. The stamp was checked on settled events drawn at random: the venue's strike for the window that starts at T equals the candle stamped T-1 in 58 of 61, and its settlement equals the candle stamped one second before the window's end in 57 of 61. The strike equals the candle stamped T in 6 of the same events and the candle stamped T-2 in 0; the candle stamped T-1 is used over the whole span, as registered. For scale, on a made-up one-second random walk the same stand-in agrees with the true mean of the SAME prices in 97.90% of 400000 windows. The stand-in is below the bar, so the test stops as registered: the difference between the two scorings was not computed, and n is the number of BTC windows checked. Settled-value rate alone (BTC index candle stamped T-1, the venue's tie rule): 52.08% reversals on 2552 streak windows (standard error 0.99 points). The 2026 Coinbase months are a declared re-read of the sample that T-964, T-965 and T-966 read on closes.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (110)
+## Untested (107)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8485,19 +8530,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Slope 95% CI lower bound > 1.0 on >= 40 settled events, AND maker-leg mean net return > DTB3 with t >= 1.65 clustered by event.
 - controls: Series list frozen before reading prices; outcomes clustered by event; report 30-90 and > 90 day buckets; compare with Le's 2025 slope as the pre-period.
 - note: pre-registered from the 2026-12-16 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-865 · french-hitec-utils-fomc-pre1994
-
-**Claim.** Over 1980-01..1993-12, the Ken French 12-industry BusEq-minus-Utils daily return on the last day of each scheduled FOMC meeting exceeds its mean on other days.
-
-- kind: flow · origin: web sweep 2026-12-17 (fomcpremium): Hi-tech minus utilities on FOMC meeting days before 1994 (Ken French industries), https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf, https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf, https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
-- statistic: Event-minus-other mean of BusEq minus Utils (bp), Welch t and a block bootstrap (block 10). Secondary: HiTec minus Utils in the 10-industry file. The SPX-matching market excess from FF3 daily is reported for scale.
-- null: Event minus other <= 0.
-- procedure: Scheduled meeting dates (last day) frozen from the Fed's historical materials before any return is read. French value-weighted daily returns. No costs.
-- data: Ken French 12 and 10 Industry Portfolios daily; FOMC historical meeting dates 1980-1993. · min n: 100
-- pass: Event minus other > 0 with one-sided p < 0.05 over 1980-1993, positive in both 1980-1986 and 1987-1993, and robust to dropping October 1987.
-- controls: Conference calls and unscheduled meetings excluded. A fail is labelled 'uninformative for the statement era', not a refutation of T-858. Reported as one trial in the FOMC family.
-- note: pre-registered from the 2026-12-17 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-869 · zhvi-smoothed-momentum-vs-kalshi-metro-ladder
 
@@ -9134,32 +9166,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi trades T0..T0+100 s (keyless); Polymarket US 1S index history and Coinbase trades (keyless) · min n: 500
 - pass: mean net markout > 0 with clustered t >= 2.5 on >= 500 entries, both coins and both date halves positive
 - controls: 0, 2 and 5 s information-lag rows; prior streak length as a covariate, to see whether the opening lean of PS-014 follows the strike gap; price-on-fair slope reported with a reverse regression since noise in the fair value biases it below 1
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-986 · weak-close-last-hour-signed-volume-vix
-
-**Claim.** On SPY, QQQ and IWM weak-close days from 2016-01 to 2026-12, the 15:50-to-next-open return is higher when SPY's 14:50-15:50 signed volume share is in its lowest trailing tercile than otherwise, after controlling for the return over the same hour.
-
-- kind: flow · origin: web sweep 2026-12-22 (weakcloseflow): Last-hour signed volume and VIX as the inventory proxy, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf, https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/, https://www.nber.org/papers/w17653, file:mandel/state/children/daytrader/reports.jsonl
-- statistic: Date-level mean 15:50-to-next-open net return, lowest signed-volume tercile minus the rest, within weak-close days; and the slope on signed volume with the 14:50-15:50 return, day return and IBS as controls
-- null: Difference <= 0
-- procedure: Signal: IBS read at 15:50 < 0.30 on SPY, QQQ or IWM. Sign each SPY one-minute bar: volume x (2 x normal cdf(minute return / trailing 20-session minute sd) - 1). Sum bars opening 14:50 to 15:49 and divide by their volume. Tercile cut from the trailing 252 sessions. Buy at the 15:50 ask, sell at the next official open; 2 bp round trip, 4 bp sensitivity. VIX above its trailing median: secondary, reported only.
-- data: Alpaca SIP one-minute SPY bars (desk access exists); daily-history files; cboe-VIX-history. ES tick data would match the paper but is paid · min n: 600
-- pass: Difference >= 10 bp with t >= 2.0 on 2016-2026, positive on 2021-2026 alone, and the controlled slope keeps its sign with t <= -1.65 (more selling, higher return)
-- controls: Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Power: 1,083 signal dates since 2016 and an overnight sd of about 86 bp give a standard error near 5.6 bp on a one-third split. Placebo: signed volume for 13:15-14:15, which the paper finds insignificant.
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-988 · weak-close-high-volume-by-1530
-
-**Claim.** From 2016-01 to 2026-12, base-rule entries on SPY, QQQ and IWM whose volume through 15:30 exceeds 1.2 times the prior 20 sessions' mean to the same time earn more than other entries, beyond what the day's absolute return and trailing volatility explain.
-
-- kind: flow · origin: web sweep 2026-12-22 (weakcloseflow): High-volume weak closes only, https://jonathankinlay.com/?p=2199, https://arxiv.org/html/2306.12434v1, https://aeaweb.org/conference/2021/preliminary/paper/H9T4hef7, file:mandel/state/children/daytrader/reports.jsonl
-- statistic: Date-clustered coefficient on the high-volume dummy in the trade's net return, with |day return|, 20-day volatility and fund effects; the raw difference is reported
-- null: Coefficient <= 0
-- procedure: Base rule, frozen (daytrader P15/DT-20a): SPY, QQQ, IWM; signal when (price - low)/(high - low) < 0.30; exit at the first later close with IBS > 0.5, at most five sessions; one open trade per fund; 2 bp round trip, 4 bp sensitivity. Read and enter at 15:30. Volume = 30-minute SIP bars opening 09:30 to 15:00, over the mean of the prior 20 full sessions. Threshold 1.2 fixed. 2013-06 to 2015-12 is not used: intraday volume is not on file.
-- data: Alpaca SIP 30-minute bars 2016 on (used by daytrader); daily-history-SPY/QQQ/IWM · min n: 600
-- pass: Coefficient > 0 with t >= 2.0, positive in 2016-2020 and 2021-2026, and the high-volume group's net mean > 0 with t >= 2.0 at 4 bp
-- controls: Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Exclude early closes, third Fridays and index-rebalance days, where volume jumps for known reasons. State the detectable gap (about 24 bp) with the result; a null does not refute the claim at 10 bp.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-989 · kalshi-leaderboard-top50-persistence-and-style

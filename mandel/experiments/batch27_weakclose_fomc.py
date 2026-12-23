@@ -27,6 +27,7 @@ TEN, ONE = "alpaca-10m-sessions-spy-qqq-iwm-2026-12-22", "alpaca-1m-sessions-spy
 FRENCH, FED = "french-tech-utilities-daily-1979-1994", "fomc-scheduled-meetings-1980-1993"
 DAILY = [f"daily-history-{s}" for s in FUNDS]
 FAMILY = 1211                       # daytrader's weak-close trial count at its program 31
+AS_OF = "2026-12-21T15:00:00+00:00"   # the daily files were stored that morning: their 2026-12-21 bar is a partial session and is dropped
 CDF = NormalDist().cdf
 
 
@@ -109,7 +110,7 @@ def b27_weak_close_volume(archive):
     miss = _need(archive, [TEN, *DAILY])
     if miss:
         return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
-    daily = {s: load_18(archive, s) for s in FUNDS}
+    daily = {s: load_18(archive, s, AS_OF) for s in FUNDS}
     bars = intraday(archive.load(TEN), daily)
     f = volume_family([t for s in FUNDS for t in trades_1530(daily[s], bars[s], s)])
     a, h = f["slope"], f["high_net_4bp"]
@@ -176,7 +177,7 @@ def b27_weak_close_signed_volume(archive):
     miss = _need(archive, [TEN, ONE, *DAILY])
     if miss:
         return _out({"missing": miss}, 0, "inconclusive", f"not archived: {', '.join(miss)} (rule 9)")
-    daily = {s: load_18(archive, s) for s in FUNDS}
+    daily = {s: load_18(archive, s, AS_OF) for s in FUNDS}
     bars = intraday(archive.load(TEN), daily)
     nights = [r for s in FUNDS for r in night_rows(daily[s], bars[s], s)]
     spy = [r for r in archive.load(ONE)]

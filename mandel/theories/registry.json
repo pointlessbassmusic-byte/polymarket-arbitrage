@@ -36895,11 +36895,15 @@
     "pass": "Event minus other > 0 with one-sided p < 0.05 over 1980-1993, positive in both 1980-1986 and 1987-1993, and robust to dropping October 1987.",
     "controls": "Conference calls and unscheduled meetings excluded. A fail is labelled 'uninformative for the statement era', not a refutation of T-858. Reported as one trial in the FOMC family."
    },
-   "experiments": [],
-   "testable_now": true,
-   "status": "untested",
+   "experiments": [
+    "b27_tech_utilities_fomc_1980"
+   ],
+   "testable_now": false,
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-bdd05b64"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fomcpremium",
@@ -42411,11 +42415,15 @@
     "pass": "Difference >= 10 bp with t >= 2.0 on 2016-2026, positive on 2021-2026 alone, and the controlled slope keeps its sign with t <= -1.65 (more selling, higher return)",
     "controls": "Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Power: 1,083 signal dates since 2016 and an overnight sd of about 86 bp give a standard error near 5.6 bp on a one-third split. Placebo: signed volume for 13:15-14:15, which the paper finds insignificant."
    },
-   "experiments": [],
-   "testable_now": true,
-   "status": "untested",
+   "experiments": [
+    "b27_weak_close_signed_volume"
+   ],
+   "testable_now": false,
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-0b59fd85"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "weakcloseflow",
@@ -42511,11 +42519,15 @@
     "pass": "Coefficient > 0 with t >= 2.0, positive in 2016-2020 and 2021-2026, and the high-volume group's net mean > 0 with t >= 2.0 at 4 bp",
     "controls": "Cluster by entry date (three funds, one market). 2001-2017 is the window on which the base rule was picked from 60 variants and 2018 on has been read by DT-4/17/20, so no period is unread: a pass only earns a forward shadow. DSR at the cumulative family count (N = 1,179 plus every arm run from this lane). Drop the last archive bar if its available_at is in the future (the 2026-12-21 bar is a partial session). Exclude early closes, third Fridays and index-rebalance days, where volume jumps for known reasons. State the detectable gap (about 24 bp) with the result; a null does not refute the claim at 10 bp."
    },
-   "experiments": [],
-   "testable_now": true,
-   "status": "untested",
+   "experiments": [
+    "b27_weak_close_volume"
+   ],
+   "testable_now": false,
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-9f66fe62"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "weakcloseflow",
@@ -43609,7 +43621,7 @@
    "status": "blocked",
    "blocked_on": "Forward orders. The user's decision on where a second paper key may live. Registration before 2027-01-05.",
    "results": [],
-   "parent": "",
+   "parent": "T-568",
    "web_sweep": {
     "cluster": "spreadexpiry",
     "evidence_quality": "mixed",
