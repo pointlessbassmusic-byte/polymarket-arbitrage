@@ -98,11 +98,15 @@ def test_the_kalshi_scripts_and_the_shared_library_parse():
 # -------------------------------------------------------------------------------------- the approved list --
 
 APPROVED = {
-    "ps001_job.py": {"7fd907229cfa8ff30d2037798d175157cfa2d0a887cd7dcf710dc29e746ef49c"},
+    "ps001_job.py": {"7fd907229cfa8ff30d2037798d175157cfa2d0a887cd7dcf710dc29e746ef49c",
+                     "1ef15233ee644be1dd1e70e011538fd97998ea97a6743489df80f09919b8b4e3"},
     "draws/ps001_hourly_events.json": {"07eed856a31b753340790abac8962ea3410768bfdb96ef96e68691b7a3cebff1"},
     "ps004b_job.py": {"0b9cb4eb6cd0852ed2dd118acce1e1e43e4102b1f726823d663fecae663525ff",
                       "56454332b515c383b95f622cf156801c0c4e3bcd9d1d98a9b76dde51b97cf5a2"},
-    "ps022_job.py": {"70b7f519e3c46f0bf995786150cee200d548346393a7aa9c791ce765128092f0"},
+    "ps022_job.py": {"70b7f519e3c46f0bf995786150cee200d548346393a7aa9c791ce765128092f0",
+                     "15aabb03b0f8bf037348b9f55317b99a1982e7f0e0adf8ba13a4d43023ab38fa"},
+    "ps031_job.py": {"e70fd331104c974de173415bcc682991e012813a6d545f222b27f71ed4ae4bde"},
+    "ps001_nonblock.py": {"d381c79fb2b016d0ae2a522ab25536b8183e027d92bc636199d421389e64966f"},
     "ps023_job.py": {"bb2660dea1adf384e70f63f40fac65abbd00f9222d2f5c1ff041d26b6b387367"},
     "ps024_job.py": {"d353355b8d6006103936df1d65259f03f82bf21907227c6bf2744323c6bcfa52"},
     "ps024_nightly.py": {"804c6ec8127ed34d8bbfa05fee617e084f8d145f0c93ea58d54ad7a85cf7244a"},
