@@ -921,7 +921,9 @@
     "controls": "The race must have paid the coin with the top Up/Down return in at least 97% of windows, else VOID. Brier score of the model beside the race's own mid, by half and minute. Candles carry no size: thin depth is the main known limit, and traded volume is reported beside the result.",
     "data": "Kalshi /markets and /markets/candlesticks through the signed read-only reader, about 1,310 calls, at most 1,700. No Coin Race price or result had been read by us before this row; two third-party pages were read for the rules, one of which shows a tally of wins by coin over 96 windows, not used."
    },
-   "amendments": [],
+   "amendments": [
+    "2026-12-23, before the job was run or any race price was read, on Mandel's two conditions: (1) the job reads the series record and prints its fee type and multiplier; a pass is stated as conditional unless they are quadratic and 1. (2) The hold-out is also scored on orders whose race quote had a candle in that very minute, with the share carried from an earlier minute reported; a pass now also needs a positive mean on the orders that were not carried."
+   ],
    "results": []
   }
  ]

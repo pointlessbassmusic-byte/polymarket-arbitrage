@@ -3,6 +3,7 @@ import json
 import math
 import random
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 
 import ps032_job as J
@@ -33,6 +34,8 @@ class Fake:
 
     def get(self, path, p):
         self.calls += 1
+        if path.startswith("/series/"):
+            return dict(series=dict(fee_type="quadratic", fee_multiplier=1))
         if path == "/markets":
             s, k = p["series_ticker"], int(p.get("cursor") or 0)
             ms = []
@@ -58,6 +61,8 @@ class Fake:
                 else:
                     c = a[0][2:-3]
                     x = J.ND.cdf(cum[c][m] / (VOL[c] * rem))
+                if a[0] == J.RACE and self.race == "flat" and m != 1 and cl % 1800 == 0:
+                    continue                      # no candle: the job must carry the quote and say so
                 x = min(.98, max(.02, x))
                 rows.append(dict(end_period_ts=cl - 900 + 60 * m, yes_bid=dict(close_dollars=str(x - .01)), yes_ask=dict(close_dollars=str(x + .01))))
             out.append(dict(market_ticker=t, candlesticks=rows))
@@ -98,10 +103,16 @@ def run(race):
 
 
 def test_mispriced_race_is_found_and_a_fair_one_is_not():
-    r = run("flat")["rows"]
+    with ProcessPoolExecutor(2) as ex:
+        flat, fair = ex.map(run, ("flat", "fair"))
+    r = flat["rows"]
     assert r["result_check"]["race_paid_the_top_return"] == 1.0
     assert r["VERDICT"].startswith("MEETS THE BAR but above 10c"), r["VERDICT"]
-    r = run("fair")["rows"]
+    assert r["selected"]["minute"] == 1 or .4 < r["share_carried"] < .6, r["share_carried"]
+    assert r["hold-out, race candle in that minute"]["n"] + r["hold-out, race quote carried"]["n"] == r["HOLD-OUT"]["n"]
+    assert r["fee_on_the_series_record"] == dict(fee_type="quadratic", fee_multiplier=1)
+    print("  minute", r["selected"]["minute"], "share carried", r["share_carried"])
+    r = fair["rows"]
     assert r["VERDICT"].startswith("NOT SUPPORTED"), (r["VERDICT"], r.get("HOLD-OUT"))
 
 

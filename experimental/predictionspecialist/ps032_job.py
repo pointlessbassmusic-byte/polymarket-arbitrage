@@ -1,6 +1,6 @@
 """PS-032 job for the box's signed read-only Kalshi reader (contract: mandel/live/kalshi_read.py).
 
-    job(reader, out_dir)      calls only reader.get(path, params) on /markets and /markets/candlesticks; stops on Refused.
+    job(reader, out_dir)      calls only reader.get(path, params) on /series/{race}, /markets and /markets/candlesticks; stops on Refused.
 
 What it does: prices Kalshi's Coin Race (KXCRYPTOLEAD15M: which of BTC, ETH, SOL, XRP, HYPE has the highest return over
 the 15 minutes) from Kalshi's own five Up/Down markets, and tests whether the race's quotes are far enough from that
@@ -87,6 +87,8 @@ def fetch(c):
     """-> windows {close: dict(ret={coin: window return}, race={coin: ticker}, win={coin: bool}, q={ticker: {minute: (bid, ask)}})}, info"""
     W = defaultdict(lambda: dict(ret={}, race={}, win={}, upd={}, q=defaultdict(dict)))
     info = dict(unnamed_race_contracts=0, race_contracts=0, volume=defaultdict(list), rules=None)
+    s = c.get("series_race", f"/series/{RACE}", {}).get("series") or {}
+    info["fee"] = {k: s.get(k) for k in ("fee_type", "fee_multiplier")}
     for coin in COINS:
         for m in listing(c, f"KX{coin}15M"):
             cl = ts(m["close_time"])
@@ -211,7 +213,7 @@ def score(W, info):
     drop = defaultdict(int)
     full = {x: w for x, w in W.items() if len(w["race"]) == len(COINS)}
     out = dict(race_windows=sum(bool(w["race"]) for w in W.values()), five_coin_windows=len(full),
-               race_contracts=info["race_contracts"], unnamed_race_contracts=info["unnamed_race_contracts"], rules=info["rules"],
+               race_contracts=info["race_contracts"], unnamed_race_contracts=info["unnamed_race_contracts"], rules=info["rules"], fee_on_the_series_record=info["fee"],
                median_contracts_traded={c: sorted(v)[len(v) // 2] for c, v in info["volume"].items() if v},
                winners_per_window=dict(sorted(_count(sum(w["win"].values()) for w in full.values() if len(w["win"]) == 5).items())),
                wins_by_coin={c: sum(w["win"].get(c, False) for w in full.values()) for c in COINS})
@@ -260,7 +262,7 @@ def score(W, info):
                 nxt = quote(w["q"].get(w["race"][c], {}), m + 1)
                 for side, ask, val, pay, later in (("yes", q[1], fair[i], y, nxt and nxt[1]), ("no", 1 - q[0], 1 - fair[i], 1 - y, nxt and 1 - nxt[0])):
                     if 0.03 <= ask <= 0.97:
-                        rows.append(dict(cl=cl, half=half, m=m, coin=c, side=side, edge=val - ask - kfee(ask), ret=pay - ask - kfee(ask),
+                        rows.append(dict(cl=cl, half=half, m=m, coin=c, side=side, fresh=m in w["q"][w["race"][c]], edge=val - ask - kfee(ask), ret=pay - ask - kfee(ask),
                                          late=(pay - later - kfee(later)) if later and 0 < later < 1 else None))
     out["dropped"] = dict(drop)
     out["brier"] = {f"{h} minute {m}": dict(n=n, model=round(a / n, 4), market_mid=round(b / n, 4)) for (h, m), (n, a, b) in sorted(brier.items())}
@@ -291,10 +293,16 @@ def score(W, info):
     out["hold-out, price one minute later"] = late
     for lab, f in [(f"hold-out {c}", lambda r, c=c: r["coin"] == c) for c in COINS] + [(f"hold-out buy {x}", lambda r, x=x: r["side"] == x) for x in ("yes", "no")]:
         out[lab] = stat([(r["ret"], r["cl"]) for r in H if f(r)])
+    # A quote carried from an earlier minute may not have been there to hit: say how many there were, and score without them.
+    new = stat([(r["ret"], r["cl"]) for r in H if r["fresh"]])
+    out["hold-out, race candle in that minute"] = new
+    out["hold-out, race quote carried"] = stat([(r["ret"], r["cl"]) for r in H if not r["fresh"]])
+    out["share_carried"] = round(sum(not r["fresh"] for r in H) / len(H), 4) if H else None
+    fee_ok = info["fee"].get("fee_type") == "quadratic" and num(info["fee"].get("fee_multiplier")) == 1
     if p["n"] < MIN_HOLD_N or p.get("close_times", 0) < MIN_HOLD_W:
         out["VERDICT"] = "TOO FEW hold-out orders to judge"
-    elif p["mean_c"] > 0 and (p["t"] or 0) >= 2.5 and late.get("mean_c", -1) > 0:
-        out["VERDICT"] = "MEETS THE BAR" + (" but above 10c an order: treat as a leak until the leak is ruled out" if p["mean_c"] > 10 else "")
+    elif p["mean_c"] > 0 and (p["t"] or 0) >= 2.5 and late.get("mean_c", -1) > 0 and new.get("mean_c", -1) > 0:
+        out["VERDICT"] = "MEETS THE BAR" + ("" if fee_ok else " only if the fee is 0.07 x p x (1-p): the series record does not say so") + (" but above 10c an order: treat as a leak until the leak is ruled out" if p["mean_c"] > 10 else "")
     else:
         out["VERDICT"] = "NOT SUPPORTED on the hold-out"
     return out
