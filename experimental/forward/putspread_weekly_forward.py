@@ -30,7 +30,7 @@ def run():
             ST = closes[r["expiry"]]; pnl = r["credit"] - max(r["k_short"] - ST, 0) + max(r["k_long"] - ST, 0)
             w = r["k_short"] - r["k_long"]; cm = r.get("credit_mid", r["credit"]); pm = cm - max(r["k_short"] - ST, 0) + max(r["k_long"] - ST, 0)
             write({"kind": "settle", "entry_id": r["entry_id"], "expiry": r["expiry"], "spy_close": ST, "pnl": pnl, "ret_on_max_loss": pnl / (w - r["credit"]),
-                   "ret_on_max_loss_mid": pm / (w - cm), "label": LABEL})
+                   "ret_on_max_loss_mid": pm / (w - cm), "settle_basis": "model price: intrinsic value at the SPY close on expiry; no assignment or broker closeout", "label": LABEL})
     iso = today.isocalendar(); wk = (iso[0], iso[1]); wid = f"{wk[0]}-W{wk[1]:02d}"
     if wk < FIRST_WEEK or any(r["kind"] in ("entry", "skip") and r["week"] == wid for r in R):
         return

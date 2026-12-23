@@ -42,3 +42,14 @@ Made after a peer replication of test 6.1 and a brief from Mandel. Nothing above
 Correction to A1 point 1, same day: the options-desk switched one rule at a time (its commit 2a7697b). The quote-filter ordering changes nothing in the backtest (t stays 1.89).
 The gap came from how entries are dated (quote date against snapshot date) and whether a stale flag drops a row or a whole date.
 The rule in point 1 stands, because it is what 6.1 did. Only the stated reason was wrong. Neither dating choice arises in this forward record: each entry uses the live chain at the run.
+
+## Amendment A2, 2026-12-23 (before any entry; the record file is still empty)
+
+Record only. No order is ever placed, and settlement at SPY's close on the expiry date is a model price, not a fill. Each settlement
+row says so (`settle_basis`). The rule, the bar and the counts are unchanged.
+What a real SPY spread adds that this record cannot see: SPY options are American and settle in shares, so the short put can be
+assigned early or on expiry day, and a broker can close the position itself that day at a poor price. On Mandel's paper account a
+GLD spread lost 437 dollars against a declared maximum of 415 this way (T-568). Losses beyond the "maximum" are possible.
+So a pass here does not clear this trade for orders. Before any order, paper or live, one of these has to be registered first:
+a rule for closing before expiry with its cost, plus early assignment; or the same rule on XSP, which is cash settled and
+European, at XSP's own quotes. Either is a different rule and needs its own record.

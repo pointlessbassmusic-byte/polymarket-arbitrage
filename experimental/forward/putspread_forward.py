@@ -42,7 +42,7 @@ def run():
     for r in R:
         if r["kind"] == "entry" and r["entry_id"] not in settled and r["expiry"] in closes:
             ST = closes[r["expiry"]]; pnl = r["credit"] - max(r["k_short"] - ST, 0) + max(r["k_long"] - ST, 0)
-            write({"kind": "settle", "entry_id": r["entry_id"], "spy_close": ST, "pnl": pnl, "ret_on_max_loss": pnl / (r["k_short"] - r["k_long"] - r["credit"])})
+            write({"kind": "settle", "entry_id": r["entry_id"], "spy_close": ST, "pnl": pnl, "settle_basis": "model price: intrinsic value at the SPY close on expiry; no assignment or broker closeout", "ret_on_max_loss": pnl / (r["k_short"] - r["k_long"] - r["credit"])})
     month = (today.year, today.month)
     if month < FIRST_MONTH or any(r["kind"] in ("entry", "skip") and r["month"] == f"{month[0]}-{month[1]:02d}" for r in R):
         return

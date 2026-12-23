@@ -16,3 +16,6 @@ Rule, fixed now:
 - Read at 24 settled months: pass if mean return on maximum loss > 0 with t >= 2. Reported every month meanwhile as a
   record, not a verdict.
 Append-only: experimental/forward/PUTSPREAD.jsonl (kinds: entry, skip, settle).
+
+Note, 2026-12-23 (before any entry): amendment A2 of PUTSPREAD_W.md applies here too. This is a record only, settlement at expiry is a
+model price, and a real SPY spread can lose more than its stated maximum through assignment or a broker closeout.
