@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `a8f98c4aeac83eb3`). 930 theories. supported 73, not_supported 363, inconclusive 67, untested 100, blocked 302, parked 25.
+Rendered from `registry.json` (hash `ab9e626863b44036`). 930 theories. supported 73, not_supported 364, inconclusive 67, untested 100, blocked 301, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1161,7 +1161,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2159b783: supported — close-read rule 2006-07 on: non-down entries 340 on 263 dates earn +3.6 bp over matched drift (t 0.39, halves +2.6/+4.6); down entries 2486 earn +29.0 bp (t 6.09); down minus non-down +25.4 bp (t 2.46), per unit of volatility t 2.37. Verdict B: down days earn more. Earns a forward shadow at most; every period has been read by the family
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (363)
+## Not Supported (364)
 
 ### T-02 · longshot-bias
 
@@ -5134,6 +5134,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b8_markov_bounce_short_exit
 - result X-c6da9486: not_supported — T-556's 109 DOGE/SHIB trades (same entries, costs, funding): mean net fixed exit +2.55% vs with the Markov exit +0.87%; paired difference -1.68% (month-clustered 95% CI -3.72% to +0.47%, 51 months); DOGE-USD 55 trades, difference -1.95%; SHIB-USD 54 trades, difference -1.40%; Markov-rule exits {'markov': 101, 'target': 3, 'stop': 5}; mean hold 1.5 vs 9.0 days; chain usable on 107 trades — failed: month-clustered 95% CI of the mean paired difference -1.68% excludes 0 on the positive side (lower -3.72%); DOGE-USD mean difference -1.95% > 0 (55 trades); SHIB-USD mean difference -1.40% > 0 (54 trades)
 - note: pre-registered Markov-model test (parent T-556) on 2026-10-20: the user asked whether hold / exit timing rather than the signal is what limits a rule; a Markov state model predicts the next day's drift from the current state without a parameter search.
+
+### T-568 · multi-asset-put-spreads-paper
+
+**Claim.** On Alpaca paper, one defined-risk put credit spread per underlying on GLD (5-point), TLT (2-point) and USO (2-point), short strike the highest at or below 95% of spot on the 30-45 DTE standard monthly expiry, closed at 50% of the credit or at 21 DTE, earns a positive mean P&L per spread after fills, with no spread losing more than its declared max loss.
+
+- kind: options-strategy · origin: T-560, forward tests 2026-10-20 (shadow HMMs, widened asset sleeves)
+- statistic: mean P&L per spread (dollars, after fills and fees); fill vs quoted mid at entry and exit
+- null: mean P&L per spread <= 0
+- procedure: mandel.live.wide (pinned commit); every plan, order, rejection and fill journalled before outcomes; bootstrap over spreads clustered by expiry month
+- data: the widened-sleeve journal and spread-*.json (Linode) · min n: 36
+- pass: after 36 closed spreads: mean P&L > 0 with the expiry-clustered 95% lower bound > 0 and no spread beyond its max loss; execution: mean fill within the quoted half-spread
+- controls: basis: each asset's implied variance exceeds realised (T-50/T-244/T-271, T-64, T-63/T-512); the spread form is not backtested; ETF options are American (exit at 21 DTE limits assignment); no trend filter (T-551 inconclusive); the HMM shadow (T-565) is reported beside it
+- result forward read 2026-12-23, tracker spread_read
+- note: pre-registered forward test (parent T-560) on 2026-10-20: the variance premium is supported on gold, Treasuries and crude; defined-risk spreads put it within a small account's reach and hold 9-24 days. Forward read 2026-12-23: the leg "no loss beyond the declared maximum" failed. GLD 340/335 lost 437 dollars against a declared 415 when the broker closed it on expiry day after the box had been off (ledger seq 7839 counts every ended spread for this leg). Mean over the 2 counted spreads is -60 dollars, over all 4 -137. The leg cannot be met again, so the test is read before 36. A continued version with the earlier closing rule needs its own registration before 2027-01-05, the first day a new spread can open.
 
 ### T-571 · calendar-sleeve-half-kelly-weights
 
@@ -9145,7 +9159,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b24_tennis_dual_model
 - note: Registered 2026-12-22 before any settlement was joined to a price or a statistic.
 
-## Blocked (302)
+## Blocked (301)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -10835,20 +10849,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: T-349 passed at p 0.048 with a 95% CI including 0 and a weak first half (+2.6 bps); the forward record is the replication; early-close pre-holiday sessions are traded at their own close
 - blocked on: 27 pre-holiday events traded on paper
 - note: pre-registered forward test (parent T-349) on 2026-10-20: the one supported calendar rule Alpaca can trade that the calendar sleeve does not already hold; a one-day hold.
-
-### T-568 · multi-asset-put-spreads-paper
-
-**Claim.** On Alpaca paper, one defined-risk put credit spread per underlying on GLD (5-point), TLT (2-point) and USO (2-point), short strike the highest at or below 95% of spot on the 30-45 DTE standard monthly expiry, closed at 50% of the credit or at 21 DTE, earns a positive mean P&L per spread after fills, with no spread losing more than its declared max loss.
-
-- kind: options-strategy · origin: T-560, forward tests 2026-10-20 (shadow HMMs, widened asset sleeves)
-- statistic: mean P&L per spread (dollars, after fills and fees); fill vs quoted mid at entry and exit
-- null: mean P&L per spread <= 0
-- procedure: mandel.live.wide (pinned commit); every plan, order, rejection and fill journalled before outcomes; bootstrap over spreads clustered by expiry month
-- data: the widened-sleeve journal and spread-*.json (Linode) · min n: 36
-- pass: after 36 closed spreads: mean P&L > 0 with the expiry-clustered 95% lower bound > 0 and no spread beyond its max loss; execution: mean fill within the quoted half-spread
-- controls: basis: each asset's implied variance exceeds realised (T-50/T-244/T-271, T-64, T-63/T-512); the spread form is not backtested; ETF options are American (exit at 21 DTE limits assignment); no trend filter (T-551 inconclusive); the HMM shadow (T-565) is reported beside it
-- blocked on: 36 closed spreads on paper
-- note: pre-registered forward test (parent T-560) on 2026-10-20: the variance premium is supported on gold, Treasuries and crude; defined-risk spreads put it within a small account's reach and hold 9-24 days.
 
 ### T-573 · qqqm-overnight-ewma-scaling-forward-shadow
 

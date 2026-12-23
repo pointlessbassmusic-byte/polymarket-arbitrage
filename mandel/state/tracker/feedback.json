@@ -1,15 +1,15 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "grades": {
-  "F": 1,
-  "D": 4,
-  "C": 18,
-  "B": 8,
+  "F": 2,
+  "D": 3,
+  "C": 17,
+  "B": 9,
   "A": 6,
   "-": 7
  },
- "supported": 70,
- "converted": 26,
+ "supported": 73,
+ "converted": 28,
  "reaching_live": 6,
  "lineage": [
   {
@@ -24,12 +24,12 @@
     },
     {
      "id": "T-568",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "F",
+     "progress": 0.0556,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "F"
   },
   {
    "theory": "T-50",
@@ -37,12 +37,12 @@
    "arms": [
     {
      "id": "T-568",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "F",
+     "progress": 0.0556,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "F"
   },
   {
    "theory": "T-59",
@@ -51,7 +51,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4167,
+     "progress": 0.4333,
      "mode": "paper"
     },
     {
@@ -93,12 +93,12 @@
    "arms": [
     {
      "id": "T-568",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "F",
+     "progress": 0.0556,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "F"
   },
   {
    "theory": "T-64",
@@ -106,12 +106,12 @@
    "arms": [
     {
      "id": "T-568",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "F",
+     "progress": 0.0556,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "F"
   },
   {
    "theory": "T-131",
@@ -145,12 +145,12 @@
    "arms": [
     {
      "id": "T-568",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "F",
+     "progress": 0.0556,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "F"
   },
   {
    "theory": "T-271",
@@ -158,12 +158,12 @@
    "arms": [
     {
      "id": "T-568",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "F",
+     "progress": 0.0556,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "F"
   },
   {
    "theory": "T-279",
@@ -171,12 +171,12 @@
    "arms": [
     {
      "id": "T-568",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "F",
+     "progress": 0.0556,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "F"
   },
   {
    "theory": "T-332",
@@ -185,7 +185,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4167,
+     "progress": 0.4333,
      "mode": "paper"
     },
     {
@@ -222,7 +222,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4167,
+     "progress": 0.4333,
      "mode": "paper"
     },
     {
@@ -277,12 +277,12 @@
    "arms": [
     {
      "id": "T-568",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "F",
+     "progress": 0.0556,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "F"
   },
   {
    "theory": "T-540",
@@ -296,12 +296,12 @@
     },
     {
      "id": "T-568",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "F",
+     "progress": 0.0556,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "F"
   },
   {
    "theory": "T-549",
@@ -310,19 +310,19 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4167,
+     "progress": 0.4333,
      "mode": "paper"
     },
     {
      "id": "T-566",
      "grade": "A",
-     "progress": 0.14,
+     "progress": 0.145,
      "mode": "forward"
     },
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.14,
+     "progress": 0.145,
      "mode": "forward"
     },
     {
@@ -359,7 +359,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.14,
+     "progress": 0.145,
      "mode": "forward"
     }
    ],
@@ -372,7 +372,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.14,
+     "progress": 0.145,
      "mode": "forward"
     }
    ],
@@ -403,12 +403,12 @@
    "arms": [
     {
      "id": "T-957",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "B",
+     "progress": 0.0167,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "B"
   },
   {
    "theory": "T-907",
@@ -429,12 +429,12 @@
    "arms": [
     {
      "id": "T-957",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "B",
+     "progress": 0.0167,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "B"
   },
   {
    "theory": "T-920",
@@ -442,12 +442,12 @@
    "arms": [
     {
      "id": "T-957",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "B",
+     "progress": 0.0167,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "B"
   },
   {
    "theory": "T-934",
@@ -455,12 +455,12 @@
    "arms": [
     {
      "id": "T-957",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "B",
+     "progress": 0.0167,
      "mode": "paper"
     }
    ],
-   "weakest": "C"
+   "weakest": "B"
   },
   {
    "theory": "T-955",
@@ -468,6 +468,19 @@
    "arms": [
     {
      "id": "T-957",
+     "grade": "B",
+     "progress": 0.0167,
+     "mode": "paper"
+    }
+   ],
+   "weakest": "B"
+  },
+  {
+   "theory": "T-984",
+   "slug": "weak-close-nondown-day-letf-sign-flip",
+   "arms": [
+    {
+     "id": "T-963",
      "grade": "C",
      "progress": 0.0,
      "mode": "paper"
@@ -487,12 +500,24 @@
     }
    ],
    "weakest": "C"
+  },
+  {
+   "theory": "T-965",
+   "slug": "updown15-ten-window-patterns",
+   "arms": [],
+   "weakest": null
   }
  ],
  "attention": [
   {
    "id": "H-btc-us500-lead",
    "owner": "Hurst",
+   "grade": "F",
+   "why": "failed its registered read or is halted"
+  },
+  {
+   "id": "T-568",
+   "owner": "Mandel",
    "grade": "F",
    "why": "failed its registered read or is halted"
   },
@@ -513,21 +538,12 @@
    "owner": "Mandel",
    "grade": "D",
    "why": "waits on a person before it can count"
-  },
-  {
-   "id": "T-958",
-   "owner": "Mandel",
-   "grade": "D",
-   "why": "waits on a person before it can count"
   }
  ],
  "backlog_underlying": [
-  "T-552",
-  "T-965",
-  "T-966",
-  "T-969"
+  "T-552"
  ],
- "backlog_options": 15,
- "findings": 25,
- "tradeable": 45
+ "backlog_options": 17,
+ "findings": 27,
+ "tradeable": 46
 }

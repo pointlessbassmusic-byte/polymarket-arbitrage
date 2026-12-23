@@ -14791,10 +14791,12 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "36 closed spreads on paper",
-   "results": [],
-   "notes": "pre-registered forward test (parent T-560) on 2026-10-20: the variance premium is supported on gold, Treasuries and crude; defined-risk spreads put it within a small account's reach and hold 9-24 days."
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "forward read 2026-12-23, tracker spread_read"
+   ],
+   "notes": "pre-registered forward test (parent T-560) on 2026-10-20: the variance premium is supported on gold, Treasuries and crude; defined-risk spreads put it within a small account's reach and hold 9-24 days. Forward read 2026-12-23: the leg \"no loss beyond the declared maximum\" failed. GLD 340/335 lost 437 dollars against a declared 415 when the broker closed it on expiry day after the box had been off (ledger seq 7839 counts every ended spread for this leg). Mean over the 2 counted spreads is -60 dollars, over all 4 -137. The leg cannot be met again, so the test is read before 36. A continued version with the earlier closing rule needs its own registration before 2027-01-05, the first day a new spread can open."
   },
   {
    "id": "T-569",
