@@ -42107,11 +42107,15 @@
     "pass": "median age > 10 s over >= 2,000 polls on >= 20 windows, and at least one headline moves by >= 1c. If only the first half holds, record it as supported for the cache and not supported for the effect.",
     "controls": "Age header used beside transactTime, because transactTime is the last book change and a quiet book can be old while the copy is new; local clock checked against Date"
    },
-   "experiments": [],
+   "experiments": [
+    "b20_pmus_book_cache_age"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-76827bc6"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "samepayoff",

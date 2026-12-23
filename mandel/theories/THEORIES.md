@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `8d95baf8cbcd0f90`). 930 theories. supported 73, not_supported 363, inconclusive 66, untested 101, blocked 302, parked 25.
+Rendered from `registry.json` (hash `a8f98c4aeac83eb3`). 930 theories. supported 73, not_supported 363, inconclusive 67, untested 100, blocked 302, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -6804,7 +6804,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-07b79b0d: not_supported — 8755 matches; bid at the best bid, no fee, filled only when the ask came down to it within 10 minutes, held to the end; cents a share. First period: tennis F1 -2.4c (t -1.2, 649 filled of 926; +1.6c if all had filled); tennis F2 -0.6c (t -0.4, 756 filled of 1223; +2.1c if all had filled); tennis D3 -2.3c (t -1.3, 692 filled of 988; +0.8c if all had filled); tennis D6 -1.2c (t -0.8, 718 filled of 977; +1.6c if all had filled); table-tennis F1 -6.9c (t -3.9, 791 filled of 1090; +2.5c if all had filled); table-tennis F2 -5.2c (t -3.9, 926 filled of 1383; +1.7c if all had filled); table-tennis D3 -6.0c (t -2.5, 352 filled of 509; +2.3c if all had filled); table-tennis D6 -5.1c (t -2.9, 661 filled of 913; +1.8c if all had filled). No cell cleared the first period, so the second was not opened. Passed: none. Not done: queue position, displayed size, moves inside a minute
 - note: Registered 2026-12-23 after T-992's first period was read and before any resting-bid figure was computed.
 
-## Inconclusive (66)
+## Inconclusive (67)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -7812,6 +7812,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-6a48f595: inconclusive — The stamp check read 2 live sessions (40 minutes, 2242 requests) on the open gold and WTI daily windows. Reference gold: a 1-second candle is stamped with the start of its second (0 labels in the future in 341 polls); 0 of 4049 candles lacked their tick 5 s after their stamp and 0 closes changed afterwards (longest seen missing 2.9 s). Reference wti: a 1-second candle is stamped with the start of its second (0 labels in the future in 341 polls); 0 of 4049 candles lacked their tick 5 s after their stamp and 0 closes changed afterwards (longest seen missing 2.3 s). Quote history: 84 minute points read live, first served 0.1 to 2.0 s after their stamp; 27 of them changed again inside their minute and 0 changed 5 s or more after it ended, so a stored point is the last quote of the minute it is stamped with, the quote at stamp + 60 s. Pooled over the markets, the store's own readings bracket the last change of a point between -1.06 s and +4.53 s of its minute's end (4 and 1 quote changes within 5 s of an end); the pooled bracket is reported and pins nothing, each market needs its own. The uncached market quote read alongside puts the same instant between -2.85 s and +4.11 s; it is reported and does not decide the pin, because a quote that flickers between two ticks can match by accident. 303 of 319 cached book copies, which carry their own snapshot time, agree with the quote read just before and just after them, and the display quote differs from the book inside 0 of the 158 copies that carry both. Own bracket of gold: -1.91 s to +5.22 s, 7.13 s wide (1 and 0 quote changes within 5 s of an end); not both bounds are inside 5 s of the minute's end. Own bracket of wti: -1.06 s to +4.53 s, 5.58 s wide (3 and 1 quote changes within 5 s of an end); both bounds are inside 5 s of the minute's end. The looser reading of the 5 seconds (each bound inside 5 s of the end, any width) is reported and was not the rule; it fails for gold. Not pinned to within 5 seconds: quote stamp: gold: the freeze is bracketed only to between -1.91 s and +5.22 s of the minute's end, 7.13 s wide; wti: the freeze is bracketed only to between -1.06 s and +4.53 s of the minute's end, 5.58 s wide; the rule needs, for each market, a bracket at most 5 s wide that stays inside 5 s either side of the minute's end. Nothing further was read; the reference was not downloaded and no completion ratio or taker return was computed: the registered control stops the run when a stamp is not pinned to within 5 seconds, and no offset was guessed. The delay between the book and the stored point was not bounded by itself.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-980 · pmus-keyless-book-cache-staleness
+
+**Claim.** Polled at least once every two seconds without a key, the Polymarket US 15-minute crypto book is a cached copy with a median age above 10 seconds, and dating the children's recorder rows by quote time instead of receive time moves at least one headline number by at least 1c per contract.
+
+- kind: market-structure · origin: web sweep 2026-12-22 (samepayoff): The keyless Polymarket US book is an edge-cached copy, https://gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-22-0330z/book, https://docs.polymarket.us/api-reference/rate-limits.md, https://docs.polymarket.us/api-reference/websocket/markets.md
+- statistic: median and 90th percentile of the Age header and of receive time minus transactTime; change in each recorder's headline after re-dating
+- null: median age <= 10 s, or no headline moves by 1c
+- procedure: Poll 20 windows (BTC, ETH, SOL, XRP; five times of day) every 2 s, storing Age, Date, cf-cache-status and transactTime. Separately open the logs of PS-006, PS-007, PS-008, PS-010, PS-016 and PS-017: if transactTime or Age was stored, re-date rows, collapse repeated snapshots and recompute the headline; if neither was, mark seconds-level results void and restart. No cache-busting parameters or altered headers.
+- data: Polymarket US book responses with headers (keyless); the children's recorder logs · min n: 2000
+- pass: median age > 10 s over >= 2,000 polls on >= 20 windows, and at least one headline moves by >= 1c. If only the first half holds, record it as supported for the cache and not supported for the effect.
+- controls: Age header used beside transactTime, because transactTime is the last book change and a quiet book can be old while the copy is new; local clock checked against Date
+- harness: b20_pmus_book_cache_age
+- result X-76827bc6: inconclusive — Cache half supported: over 8571 polls on 20 windows (BTC, ETH, SOL, XRP, 5 times of day each) the Age header has median 14.0 s and 90th percentile 26.0 s, and receive time minus transactTime has median 15.5 s and 90th percentile 27.6 s; the bar is a median above 10 s. By coin the median Age and median receive minus transactTime are BTC 14.0 and 15.2 s, ETH 14.0 and 15.3 s, SOL 14.0 and 15.8 s, XRP 15.0 and 15.9 s. Clock check: the local receive time is 0.56 s after the response Date at the median (Date is a whole second), and Date minus transactTime has median 15.2 s. 576 distinct books were served, 14.9 polls a book; 100% of answers were cache hits; edge ORD. 429 of 9000 stored polls were excluded (not_200 429); 429 of the not_200 polls, in 13 windows, were 404 answers up to 258 s after the open (429 of them cache hits with an Age header up to 299 s). Effect half not done: the second half of the registration (re-dating the desks' recorder rows). The recorder logs of PS-006, PS-007, PS-008, PS-010, PS-016 and PS-017 are kept by the prediction desk outside git and are not in this repository, so no row was re-dated by transactTime, no repeated snapshot was collapsed and no headline was recomputed. The registered pass needs both halves, so the theory stays inconclusive until the logs are re-dated
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-983 · updown15-streak-reversal-on-settlement-average
 
 **Claim.** For the same 15-minute windows, the reversal rate after three or more same-direction windows is at least 0.2 points lower when windows are scored on a 60-second average than on Coinbase minute closes.
@@ -7827,7 +7842,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-35f09cfb: inconclusive — Arithmetic benchmark, stated first: on a random walk the shared boundary minute alone gives a neighbour correlation of +0.0114 and +0.36 points of continuation for a true 60-second mean; for the stand-in itself the same arithmetic gives +0.0162 and +0.52 points, 1.43 times as much. Stop rule: the Coinbase stand-in, (open + high + low + close) / 4 of the minute ending at the boundary, gives the same window direction as the Polymarket US index candle stamped T-1 (public history, one-second bucket) in 10420 of 10735 BTC windows from 2026-09-01 to 2026-12-21 (97.07%; bar 98%). 9 windows the stand-in could not score count as disagreements; 17 of 10752 windows have no index candle at one of their boundaries and are not counted. The stamp was checked on settled events drawn at random: the venue's strike for the window that starts at T equals the candle stamped T-1 in 58 of 61, and its settlement equals the candle stamped one second before the window's end in 57 of 61. The strike equals the candle stamped T in 6 of the same events and the candle stamped T-2 in 0; the candle stamped T-1 is used over the whole span, as registered. For scale, on a made-up one-second random walk the same stand-in agrees with the true mean of the SAME prices in 97.90% of 400000 windows. The stand-in is below the bar, so the test stops as registered: the difference between the two scorings was not computed, and n is the number of BTC windows checked. Settled-value rate alone (BTC index candle stamped T-1, the venue's tie rule): 52.08% reversals on 2552 streak windows (standard error 0.99 points). The 2026 Coinbase months are a declared re-read of the sample that T-964, T-965 and T-966 read on closes.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (101)
+## Untested (100)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9049,19 +9064,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Coinbase Exchange trades (keyless), Polymarket US 1S index history (keyless), Kalshi trades for jump windows only (keyless) · min n: 250
 - pass: slope > 1 with lower 95% clustered bound > 1 on >= 250 jumps, and the same sign of (slope - 1) in both coins. The trade row must also be > 0 before any trade rule is registered.
 - controls: threshold fixed in local sd; equal-size jumps 5 to 10 minutes before the close as placebo, scored against the ordinary digital value; slope through the reverse regression reported because noise in the fair value pulls the slope below 1
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-980 · pmus-keyless-book-cache-staleness
-
-**Claim.** Polled at least once every two seconds without a key, the Polymarket US 15-minute crypto book is a cached copy with a median age above 10 seconds, and dating the children's recorder rows by quote time instead of receive time moves at least one headline number by at least 1c per contract.
-
-- kind: market-structure · origin: web sweep 2026-12-22 (samepayoff): The keyless Polymarket US book is an edge-cached copy, https://gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-22-0330z/book, https://docs.polymarket.us/api-reference/rate-limits.md, https://docs.polymarket.us/api-reference/websocket/markets.md
-- statistic: median and 90th percentile of the Age header and of receive time minus transactTime; change in each recorder's headline after re-dating
-- null: median age <= 10 s, or no headline moves by 1c
-- procedure: Poll 20 windows (BTC, ETH, SOL, XRP; five times of day) every 2 s, storing Age, Date, cf-cache-status and transactTime. Separately open the logs of PS-006, PS-007, PS-008, PS-010, PS-016 and PS-017: if transactTime or Age was stored, re-date rows, collapse repeated snapshots and recompute the headline; if neither was, mark seconds-level results void and restart. No cache-busting parameters or altered headers.
-- data: Polymarket US book responses with headers (keyless); the children's recorder logs · min n: 2000
-- pass: median age > 10 s over >= 2,000 polls on >= 20 windows, and at least one headline moves by >= 1c. If only the first half holds, record it as supported for the cache and not supported for the effect.
-- controls: Age header used beside transactTime, because transactTime is the last book change and a quiet book can be old while the copy is new; local clock checked against Date
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-981 · kalshi-1m-candle-quote-clock-check
