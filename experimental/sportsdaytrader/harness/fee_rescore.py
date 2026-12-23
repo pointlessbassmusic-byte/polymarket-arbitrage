@@ -42,14 +42,16 @@ def show(label, R):
 
 def main():
     F = {(r["book"], r["slug"], r["t"]): r for r in rows(DATA / "fresh" / "fills.jsonl") if r.get("bid") is not None or r.get("ask") is not None}
-    for book in ("paper", "micro", "tt", "rt"):
-        op, T = {}, []
+    for name_ in ("paper", "micro", "tt", "rt tennis", "rt tt"):
+        op, T, (book, _, sport) = {}, [], name_.partition(" ")
         for r in rows(DATA / book / "ledger.jsonl"):
+            if sport and r["sport"] != sport:
+                continue
             if r["event"] == "enter":
                 op[r["slug"]] = r
             elif r["event"].startswith(("exit", "settle")) and r["slug"] in op:
                 T.append((op[r["slug"]], r))
-        print(book)
+        print(name_)
         for coef in (A, B):
             for name in ("own prices",) + (() if book == "rt" else ("first fresh book",)):
                 out = []
