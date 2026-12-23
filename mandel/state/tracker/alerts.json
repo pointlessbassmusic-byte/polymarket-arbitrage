@@ -24,7 +24,7 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:finra-short-interest",
-  "message": "finra-short-interest: no data since 2026-09-30 (83 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
+  "message": "finra-short-interest: no data since 2026-09-30 (84 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -46,7 +46,7 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:coinbase-products",
-  "message": "coinbase-products: no data since 2026-10-16 (67 days); it also holds back 1 blocked theory (T-609)",
+  "message": "coinbase-products: no data since 2026-10-16 (68 days); it also holds back 1 blocked theory (T-609)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -143,6 +143,19 @@
   "action": "within the cap; they move together"
  },
  {
+  "id": "closed:stream:options-chain-TLT",
+  "severity": "info",
+  "kind": "closed",
+  "node": "stream:options-chain-TLT",
+  "message": "options-chain-TLT: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 1 blocked theory (T-836)",
+  "affected": "",
+  "n_affected": 0,
+  "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
+  "latest": "2026-11-16",
+  "source_closed": "cboe-delayed-chains",
+  "theories_held": 1
+ },
+ {
   "id": "closed:stream:options-chain-VIX",
   "severity": "info",
   "kind": "closed",
@@ -153,5 +166,50 @@
   "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
   "latest": "2026-11-16",
   "source_closed": "cboe-delayed-chains"
+ },
+ {
+  "id": "box-report:box:paths",
+  "severity": "info",
+  "kind": "box-report",
+  "node": "box:paths",
+  "message": "box branches as read 2026-12-23T01:12Z: paper/journal 2026-12-22T22:00Z; capture/status 2026-12-23T00:30Z; live/journal not yet seen; pairs/journal not yet seen; kalshi/status 2026-12-23T00:20Z; rec/pmus-pools not yet seen; sports/telemetry 2026-12-22T23:45Z (as of the sibling checkout's last fetch); control/desk last written 2026-12-22T07:47Z, 17 hours before this read (written from here and only read by the box: its age is reported and it is never an alert)",
+  "affected": "",
+  "n_affected": 0,
+  "action": "none: this line reports and the box alerts above it, when there are any, say what to do",
+  "checked_at": "2026-12-23T01:12:11+00:00",
+  "paths": {
+   "paper/journal": {
+    "last_push": "2026-12-22T22:00:01+00:00",
+    "state": "on time"
+   },
+   "capture/status": {
+    "last_push": "2026-12-23T00:30:09+00:00",
+    "state": "on time"
+   },
+   "live/journal": {
+    "last_push": null,
+    "state": "not yet seen"
+   },
+   "pairs/journal": {
+    "last_push": null,
+    "state": "not yet seen"
+   },
+   "kalshi/status": {
+    "last_push": "2026-12-23T00:20:27+00:00",
+    "state": "on time"
+   },
+   "rec/pmus-pools": {
+    "last_push": null,
+    "state": "not yet seen"
+   },
+   "sports/telemetry": {
+    "last_push": "2026-12-22T23:45:56+00:00",
+    "state": "not watched"
+   },
+   "control/desk": {
+    "last_push": "2026-12-22T07:47:10+00:00",
+    "state": "written from here"
+   }
+  }
  }
 ]

@@ -192,6 +192,18 @@
   "note": ""
  },
  {
+  "id": "T-836",
+  "status": "blocked",
+  "claim": "Over 2004-2026, a model-priced 1-month TLT bear call credit spread (short strike at spot x (1 + 0.75 x sigma x sqrt(21/252)), long strike 5% of spot higher, both legs priced Black-",
+  "data_ready": 1.0,
+  "new_data": null,
+  "missing": "",
+  "min_n": 240,
+  "score": 0.627,
+  "unblocked": true,
+  "note": "data present: check its coverage before running"
+ },
+ {
   "id": "T-551",
   "status": "inconclusive",
   "claim": "Over the Cboe PUT index history to 2026-09, holding PUT only in months after SPY (^GSPC before 1993) closed above its 10-month simple moving average at the prior month-end, and T-b",
@@ -224,18 +236,6 @@
   "missing": "",
   "min_n": 500,
   "score": 0.597,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-367",
-  "status": "inconclusive",
-  "claim": "From February 2023 to September 2026, the TVL-weighted mean spread of the 7-day base APY of US-accessible Ethereum USDC lending pools (Aave v3, Spark, Maple) over DTB3 is below the",
-  "data_ready": 1.0,
-  "new_data": true,
-  "missing": "",
-  "min_n": 900,
-  "score": 0.575,
   "unblocked": false,
   "note": ""
  }

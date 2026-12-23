@@ -11,16 +11,17 @@
   "decision": "fill gap <= 1.5 bp/side at 60 sessions; return at 250",
   "started": "2026-10-20",
   "read_date": null,
-  "pnl_usd": 7.07,
-  "fills": 57,
+  "pnl_usd": -5.65,
+  "fills": 59,
   "verified": "Mandel records",
   "source": "paper journal",
-  "n_now": 25,
+  "n_now": 26,
   "capital_usd": null,
   "outage_trips": 1,
   "outage_pnl_usd": -46.89,
   "sessions_undecided": 19,
   "lots_retired": 1,
+  "account_unexplained": 1,
   "phase_missed": 0,
   "phase_failed": 0,
   "fills_without_print": 0,
@@ -28,9 +29,9 @@
   "next_step": "reconcile fills daily",
   "state": "running",
   "group": "Paper",
-  "progress": 0.4167,
+  "progress": 0.4333,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-560",
@@ -49,13 +50,147 @@
   "verified": "Mandel records",
   "source": "paper journal",
   "n_now": 0,
-  "status": "running: 2 opening order(s), 1 filled, 1 expired at the mid; 1 spread(s) closed late after the outage, not counted as cycles",
+  "status": "running: 2 opening order(s), 1 filled, 1 expired at the mid; 1 spread(s) ended (1 closed by our order): 0 counted, 1 outage trip(s) reported apart at -40.00 USD",
   "next_step": "no monthly expiry 30-45 days out",
+  "ended_spreads": [
+   {
+    "label": "XSP 716/713",
+    "underlying": "XSP",
+    "short": "XSP261218P00716000",
+    "long": "XSP261218P00713000",
+    "expiry": "2026-12-18",
+    "opened": "2026-11-03",
+    "width": 3.0,
+    "how": "closed by our order",
+    "how_text": "our closing order m-xsp-close-2026-12-17 filled at 0.73",
+    "row": "spread.closed",
+    "closing_order": "m-xsp-close-2026-12-17",
+    "closing_sent": 3,
+    "ended": "2026-12-17",
+    "rule": "mid",
+    "rule_label": "mid (no label on the row: the limit sent is that day's mid, the rule registered before 2026-12-22)",
+    "outage": true,
+    "credit": 0.33,
+    "credit_from": "opening fill",
+    "max_loss_usd": 267.0,
+    "debit": 0.73,
+    "pnl_usd": -40.0,
+    "priced": true,
+    "at_max_loss": false,
+    "why_unpriced": null,
+    "beyond_max": false
+   }
+  ],
+  "spread_read": {
+   "counted": {
+    "n": 0,
+    "pnl_usd": null,
+    "mean_usd": null,
+    "at_max_loss": 0,
+    "no_figure": 0,
+    "beyond_max": 0
+   },
+   "by_rule": {
+    "mid": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "halfway": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "quoted cost": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "none": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    }
+   },
+   "outage": {
+    "n": 1,
+    "pnl_usd": -40.0,
+    "mean_usd": -40.0,
+    "at_max_loss": 0,
+    "no_figure": 0,
+    "beyond_max": 0
+   },
+   "all": {
+    "n": 1,
+    "pnl_usd": -40.0,
+    "mean_usd": -40.0,
+    "at_max_loss": 0,
+    "no_figure": 0,
+    "beyond_max": 0
+   },
+   "all_by_rule": {
+    "mid": {
+     "n": 1,
+     "pnl_usd": -40.0,
+     "mean_usd": -40.0,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "halfway": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "quoted cost": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "none": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    }
+   },
+   "by_how": {
+    "closed by our order": 1
+   },
+   "beyond_max": [],
+   "not_judged": []
+  },
+  "outage_trips": 1,
+  "outage_pnl_usd": -40.0,
+  "beyond_max": 0,
+  "close_missed": 0,
+  "close_missed_open": 0,
+  "close_missed_rows": [],
   "state": "running",
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-542",
@@ -80,7 +215,7 @@
   "group": "Forward record",
   "progress": 0.1,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-541",
@@ -105,7 +240,7 @@
   "group": "Forward record",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-543",
@@ -130,7 +265,7 @@
   "group": "Forward record",
   "progress": 0.1333,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-565",
@@ -148,14 +283,14 @@
   "fills": null,
   "verified": "Mandel records",
   "source": "capture box shadow.jsonl",
-  "n_now": 28,
-  "status": "recording: 28 shadow day(s), first 2026-10-20",
+  "n_now": 29,
+  "status": "recording: 29 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.7778,
+  "progress": 0.8056,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-566",
@@ -173,14 +308,14 @@
   "fills": null,
   "verified": "Mandel records",
   "source": "capture box shadow.jsonl",
-  "n_now": 28,
-  "status": "recording: 28 shadow day(s), first 2026-10-20",
+  "n_now": 29,
+  "status": "recording: 29 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.14,
+  "progress": 0.145,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-573",
@@ -198,14 +333,14 @@
   "fills": null,
   "verified": "Mandel records",
   "source": "capture box shadow.jsonl",
-  "n_now": 28,
-  "status": "recording: 28 shadow day(s), first 2026-10-20",
+  "n_now": 29,
+  "status": "recording: 29 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.14,
+  "progress": 0.145,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-576",
@@ -224,13 +359,13 @@
   "verified": "Mandel records",
   "source": "capture box wide-journal.jsonl",
   "n_now": 1,
-  "status": "running: 25 session(s) decided, 1 signal day(s) so far",
+  "status": "running: 26 session(s) decided, 1 signal day(s) so far",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Paper",
   "progress": 0.0417,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-567",
@@ -249,13 +384,13 @@
   "verified": "Mandel records",
   "source": "capture box wide-journal.jsonl",
   "n_now": 0,
-  "status": "running: 25 session(s) decided, 0 signal day(s) so far",
+  "status": "running: 26 session(s) decided, 0 signal day(s) so far",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-568",
@@ -269,18 +404,239 @@
   "decision": "mean P&L per spread > 0, no loss beyond max",
   "started": "2026-10-20",
   "read_date": null,
-  "pnl_usd": null,
+  "pnl_usd": -120.0,
   "fills": 4,
   "verified": "Mandel records",
   "source": "capture box wide-journal.jsonl",
-  "n_now": 0,
-  "status": "running: 4 opening order(s) filled, 15 expired at the mid; 3 spread(s) gone from the account unwatched (spread.gone rows: expired or assigned, no P&L booked); 1 spread(s) restored from the journal",
+  "n_now": 2,
+  "status": "running: 4 opening order(s) filled, 15 expired at the mid; 4 spread(s) ended (1 assigned or exercised, 1 closed out by fills that were not ours, 1 expired, 1 closed by our order): 2 counted at -120.00 USD, 2 outage trip(s) reported apart at -427.00 USD; 1 lost more than the declared maximum loss (GLD 340/335: -437.00 USD against 415.00); 1 spread(s) restored from the journal",
   "next_step": "none: runs on its timers",
+  "ended_spreads": [
+   {
+    "label": "USO 152/150",
+    "underlying": "USO",
+    "short": "USO261120P00152000",
+    "long": "USO261120P00150000",
+    "expiry": "2026-11-20",
+    "opened": "2026-10-20",
+    "width": 2.0,
+    "how": "assigned or exercised",
+    "how_text": "the short leg was assigned and the long leg exercised: the shares went in at the short strike and out at the long strike",
+    "row": "spread.gone",
+    "closing_order": null,
+    "closing_sent": 1,
+    "ended": "2026-11-20",
+    "rule": "none",
+    "rule_label": "none: no closing order of ours ended it",
+    "outage": false,
+    "credit": 0.55,
+    "credit_from": "opening fill",
+    "max_loss_usd": 145.0,
+    "debit": 2.0,
+    "pnl_usd": -145.0,
+    "priced": true,
+    "at_max_loss": false,
+    "why_unpriced": null,
+    "beyond_max": false
+   },
+   {
+    "label": "GLD 340/335",
+    "underlying": "GLD",
+    "short": "GLD261218P00340000",
+    "long": "GLD261218P00335000",
+    "expiry": "2026-12-18",
+    "opened": "2026-11-03",
+    "width": 5.0,
+    "how": "closed out by fills that were not ours",
+    "how_text": "the short leg was bought back at 5.70 and the long leg sold at 0.48 by fills that no order of ours made",
+    "row": "spread.gone",
+    "closing_order": null,
+    "closing_sent": 5,
+    "ended": "2026-12-18",
+    "rule": "none",
+    "rule_label": "none: no closing order of ours ended it",
+    "outage": true,
+    "credit": 0.85,
+    "credit_from": "opening fill",
+    "max_loss_usd": 415.0,
+    "debit": 5.22,
+    "pnl_usd": -437.0,
+    "priced": true,
+    "at_max_loss": false,
+    "why_unpriced": null,
+    "beyond_max": true
+   },
+   {
+    "label": "TLT 77/75",
+    "underlying": "TLT",
+    "short": "TLT261218P00077000",
+    "long": "TLT261218P00075000",
+    "expiry": "2026-12-18",
+    "opened": "2026-11-04",
+    "width": 2.0,
+    "how": "expired",
+    "how_text": "both legs expired",
+    "row": "spread.gone",
+    "closing_order": null,
+    "closing_sent": 4,
+    "ended": "2026-12-18",
+    "rule": "none",
+    "rule_label": "none: no closing order of ours ended it",
+    "outage": true,
+    "credit": 0.1,
+    "credit_from": "opening fill",
+    "max_loss_usd": 190.0,
+    "debit": 0.0,
+    "pnl_usd": 10.0,
+    "priced": true,
+    "at_max_loss": false,
+    "why_unpriced": null,
+    "beyond_max": false
+   },
+   {
+    "label": "USO 125/123",
+    "underlying": "USO",
+    "short": "USO270115P00125000",
+    "long": "USO270115P00123000",
+    "expiry": "2027-01-15",
+    "opened": "2026-12-16",
+    "width": 2.0,
+    "how": "closed by our order",
+    "how_text": "our closing order w-USO-close-2026-12-22 filled at 0.15",
+    "row": "order.fill",
+    "closing_order": "w-USO-close-2026-12-22",
+    "closing_sent": 2,
+    "ended": "2026-12-22",
+    "rule": "mid",
+    "rule_label": "mid",
+    "outage": false,
+    "credit": 0.4,
+    "credit_from": "opening fill",
+    "max_loss_usd": 160.0,
+    "debit": 0.15,
+    "pnl_usd": 25.0,
+    "priced": true,
+    "at_max_loss": false,
+    "why_unpriced": null,
+    "beyond_max": false
+   }
+  ],
+  "spread_read": {
+   "counted": {
+    "n": 2,
+    "pnl_usd": -120.0,
+    "mean_usd": -60.0,
+    "at_max_loss": 0,
+    "no_figure": 0,
+    "beyond_max": 0
+   },
+   "by_rule": {
+    "mid": {
+     "n": 1,
+     "pnl_usd": 25.0,
+     "mean_usd": 25.0,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "halfway": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "quoted cost": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "none": {
+     "n": 1,
+     "pnl_usd": -145.0,
+     "mean_usd": -145.0,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    }
+   },
+   "outage": {
+    "n": 2,
+    "pnl_usd": -427.0,
+    "mean_usd": -213.5,
+    "at_max_loss": 0,
+    "no_figure": 0,
+    "beyond_max": 1
+   },
+   "all": {
+    "n": 4,
+    "pnl_usd": -547.0,
+    "mean_usd": -136.75,
+    "at_max_loss": 0,
+    "no_figure": 0,
+    "beyond_max": 1
+   },
+   "all_by_rule": {
+    "mid": {
+     "n": 1,
+     "pnl_usd": 25.0,
+     "mean_usd": 25.0,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "halfway": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "quoted cost": {
+     "n": 0,
+     "pnl_usd": null,
+     "mean_usd": null,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 0
+    },
+    "none": {
+     "n": 3,
+     "pnl_usd": -572.0,
+     "mean_usd": -190.67,
+     "at_max_loss": 0,
+     "no_figure": 0,
+     "beyond_max": 1
+    }
+   },
+   "by_how": {
+    "assigned or exercised": 1,
+    "closed out by fills that were not ours": 1,
+    "expired": 1,
+    "closed by our order": 1
+   },
+   "beyond_max": [
+    "GLD 340/335: -437.00 USD against 415.00"
+   ],
+   "not_judged": []
+  },
+  "outage_trips": 2,
+  "outage_pnl_usd": -427.0,
+  "beyond_max": 1,
+  "close_missed": 0,
+  "close_missed_open": 0,
+  "close_missed_rows": [],
+  "read_verdict": "fail",
   "state": "running",
   "group": "Paper",
-  "progress": 0.0,
+  "progress": 0.0556,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-957",
@@ -288,26 +644,26 @@
   "strategy": "GLD overnight: 1 share, every close to the next open",
   "venue": "Alpaca paper",
   "mode": "paper",
-  "registry_status": "blocked",
+  "registry_status": "untested",
   "unit": "nights with a fill",
   "n_target": 60,
   "decision": "fill gap <= 1.5 bp/side at 60 nights; mean night > 0 and above GLD's day at 500",
   "started": "2026-12-21",
   "read_date": null,
   "pnl_usd": 0.0,
-  "fills": 1,
+  "fills": 3,
   "verified": "Mandel records",
   "source": "paper journal",
-  "n_now": 0,
-  "fill_gap_bp_mean": 0.6,
-  "fill_gap_bp_upper95": null,
-  "status": "running; 19 session(s) without a close decision",
+  "n_now": 1,
+  "fill_gap_bp_mean": 2.73,
+  "fill_gap_bp_upper95": 5.74,
+  "status": "running; 19 session(s) without a close decision, 1 outage trip(s) booked apart (-2.03 USD, not in the P&L)",
   "next_step": "reconcile fills daily",
   "state": "running",
   "group": "Paper",
-  "progress": 0.0,
+  "progress": 0.0167,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-959",
@@ -344,7 +700,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-963",
@@ -374,7 +730,22 @@
    "mean_one_bp": null,
    "mean_diff_bp": null,
    "mean_sessions": null,
-   "t": null
+   "t": null,
+   "down_day": {
+    "rule": "the entry day's official close is below the previous session's official close (raw closes)",
+    "down": {
+     "n": 0,
+     "mean_bp": null,
+     "mean_one_bp": null
+    },
+    "non_down": {
+     "n": 0,
+     "mean_bp": null,
+     "mean_one_bp": null
+    },
+    "no_previous_close": 0,
+    "diff_bp": null
+   }
   },
   "status": "recording: 0 entries scored, 0 pending",
   "next_step": "none: scored from the paper journal on each refresh; formal read at 60 entries",
@@ -382,7 +753,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-958",
@@ -390,7 +761,7 @@
   "strategy": "FOMC pairs: 5 long-short ETF pairs, close before to close of each decision day",
   "venue": "Alpaca paper (own account)",
   "mode": "paper",
-  "registry_status": "blocked",
+  "registry_status": "untested",
   "unit": "decision days",
   "n_target": 24,
   "decision": "fills <= 1.5 bp at 8 meetings; basket mean > 0 with t >= 2 at 24; XLY-XLP at 16",
@@ -403,13 +774,13 @@
   "n_now": 0,
   "marks_1400": 0,
   "marks_failed": 0,
-  "status": "registered: order logic built and tested; waits on its own paper account and an installer (first meeting 2027-01-27)",
-  "next_step": "Mandel: installer and journal import; user: a second Alpaca paper account for it",
+  "status": "set up by the user's report (ledger seq 7784): no pairs journal has been pushed yet, so nothing here confirms it; first orders at the close before the 2027-01-27 decision",
+  "next_step": "look for a push of branch pairs/journal before 2027-01-27",
   "state": "running",
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-744",
@@ -452,7 +823,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-931",
@@ -484,7 +855,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-bounce-short",
@@ -510,7 +881,7 @@
   "group": "Live money",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-orb-qqq",
@@ -536,7 +907,7 @@
   "group": "Paper",
   "progress": 0.0833,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-2s10s-xlf",
@@ -562,7 +933,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-btc-us500-lead",
@@ -587,8 +958,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 1.0,
-  "days_to_read": -47,
-  "as_of": "2026-12-22"
+  "days_to_read": -48,
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-book-imbalance",
@@ -613,8 +984,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": -40,
-  "as_of": "2026-12-22"
+  "days_to_read": -41,
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-btc-favourite",
@@ -639,8 +1010,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.8833,
-  "days_to_read": 51,
-  "as_of": "2026-12-22"
+  "days_to_read": 50,
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-hype-fade",
@@ -665,8 +1036,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": 21,
-  "as_of": "2026-12-22"
+  "days_to_read": 20,
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-ibit-carry",
@@ -691,8 +1062,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.4667,
-  "days_to_read": 52,
-  "as_of": "2026-12-22"
+  "days_to_read": 51,
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-ibit-ladder",
@@ -717,8 +1088,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": 283,
-  "as_of": "2026-12-22"
+  "days_to_read": 282,
+  "as_of": "2026-12-23"
  },
  {
   "id": "K-maker-kalshi",
@@ -744,7 +1115,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "K-tennis-longshot-no",
@@ -770,7 +1141,7 @@
   "group": "Forward record",
   "progress": 0.7267,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "B-maker-pmus",
@@ -796,7 +1167,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "B-paper-book",
@@ -822,7 +1193,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "S-fed-g10",
@@ -848,7 +1219,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-btc-tom",
@@ -874,7 +1245,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-us500-overnight",
@@ -900,7 +1271,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-gold-perp-carry",
@@ -926,7 +1297,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "B-longshot-calibration",
@@ -952,7 +1323,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "K-thin-queue-maker",
@@ -978,7 +1349,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "S-kalshi-crypto-short",
@@ -1004,7 +1375,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "S-macro-buckets",
@@ -1030,7 +1401,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "K-queue-markov-fill",
@@ -1056,7 +1427,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "H-meme-judge",
@@ -1082,7 +1453,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "B-book-lines",
@@ -1108,7 +1479,7 @@
   "group": "Forward record",
   "progress": 0.18,
   "days_to_read": null,
-  "as_of": "2026-12-22"
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-858",
@@ -1133,8 +1504,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1105,
-  "as_of": "2026-12-22"
+  "days_to_read": 1104,
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-859",
@@ -1159,8 +1530,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1105,
-  "as_of": "2026-12-22"
+  "days_to_read": 1104,
+  "as_of": "2026-12-23"
  },
  {
   "id": "T-860",
@@ -1185,7 +1556,7 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1105,
-  "as_of": "2026-12-22"
+  "days_to_read": 1104,
+  "as_of": "2026-12-23"
  }
 ]

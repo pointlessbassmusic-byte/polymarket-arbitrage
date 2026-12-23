@@ -1,0 +1,103 @@
+{
+ "as_of": "2026-12-23",
+ "account": "the first paper account, which the paper runner and the widened sleeve both trade",
+ "reads": "each open.decision snapshot of the paper journal against the fills of both journals; symbols and sides only",
+ "sessions_checked": 27,
+ "first": "2026-10-20",
+ "last": "2026-12-22",
+ "snapshots_unread": 0,
+ "journals": {
+  "paper": 307,
+  "wide": 200
+ },
+ "rows": [
+  {
+   "day": "2026-10-20",
+   "symbol": "QQQ",
+   "side": "long",
+   "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-10-20",
+   "symbol": "XLF",
+   "side": "long",
+   "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-10-21",
+   "symbol": "XLF",
+   "side": "long",
+   "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-10-22",
+   "symbol": "XLF",
+   "side": "long",
+   "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-10-23",
+   "symbol": "XLF",
+   "side": "long",
+   "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-10-26",
+   "symbol": "XLF",
+   "side": "long",
+   "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-10-27",
+   "symbol": "XLF",
+   "side": "long",
+   "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-12-21",
+   "symbol": "XLF",
+   "side": "short",
+   "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-12-22",
+   "symbol": "XLF",
+   "side": "short",
+   "why": "no journal fill for this symbol"
+  }
+ ],
+ "latest": [
+  {
+   "day": "2026-12-22",
+   "symbol": "XLF",
+   "side": "short",
+   "why": "no journal fill for this symbol"
+  }
+ ],
+ "holdings": [
+  {
+   "symbol": "QQQ",
+   "side": "long",
+   "first_seen": "2026-10-20",
+   "sessions": 1,
+   "why": "no journal fill for this symbol",
+   "last_seen": "2026-10-20"
+  },
+  {
+   "symbol": "XLF",
+   "side": "long",
+   "first_seen": "2026-10-20",
+   "sessions": 6,
+   "why": "no journal fill for this symbol",
+   "last_seen": "2026-10-27"
+  },
+  {
+   "symbol": "XLF",
+   "side": "short",
+   "first_seen": "2026-12-21",
+   "sessions": 2,
+   "why": "no journal fill for this symbol",
+   "last_seen": "2026-12-22"
+  }
+ ]
+}
