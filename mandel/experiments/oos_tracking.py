@@ -1070,9 +1070,31 @@ def _alternatives(t: Tracker, built: dict) -> dict:
     return out
 
 
+# What kind of number a row's value is. Rows of different classes are never averaged together, and a "descriptive" row
+# (an index change, a ratio of variances) is not a tradeable effect. Guide's web pooled them once and got the sign wrong.
+UNIT_CLASS = {
+    **dict.fromkeys(("T-549/QQQ", "T-549/IWM", "T-332", "T-59", "T-345/entry-close", "T-345/prev-close", "T-349",
+                     "T-574/FRED", "T-574/IEF", "T-574/TLT", "T-436", "T-320"), "return"),
+    **dict.fromkeys(("T-48", "T-50", "T-63", "T-64", "T-49", "T-246", "T-540", "T-175", "T-244", "T-271", "T-512"),
+                    "variance_pnl"),
+    **dict.fromkeys(("T-534", "T-535"), "futures_pnl"),
+    **dict.fromkeys(("T-53", "T-515"), "descriptive"),
+}
+
+
+def pool_check(keys: Sequence[str], allow: Sequence[str] = ("return",)) -> None:
+    """Raise unless every row has a unit class in ``allow``. Call it before averaging or summing across rows."""
+    if "descriptive" in allow:
+        raise ValueError("descriptive rows are never pooled")
+    bad = {k: UNIT_CLASS.get(k, "untyped") for k in keys if UNIT_CLASS.get(k) not in allow}
+    if bad:
+        raise ValueError("refusing to pool: " + ", ".join(f"{k} is {v}" for k, v in sorted(bad.items())))
+
+
 def run_tracker(t: Tracker, view) -> dict:
     row = {"key": t.key, "theory_id": t.theory_id, "family": t.family, "rule": t.rule, "registered_statistic": t.registered,
-           "window_end": t.window_end, "window_basis": t.window_basis, "unit": t.unit, "cost": t.cost, "expect": t.expect,
+           "window_end": t.window_end, "window_basis": t.window_basis, "unit": t.unit,
+           "unit_class": UNIT_CLASS.get(t.key, "untyped"), "cost": t.cost, "expect": t.expect,
            "stat": t.stat, "caveat": t.caveat, "same_series_as": t.same_as}
     missing = []
     for b in t.bundles:

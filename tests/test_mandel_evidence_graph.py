@@ -63,11 +63,30 @@ def test_inconclusive_without_new_data_is_discounted_and_forward_tests_are_not_r
 
 
 def test_checkpoint_size_is_fractional_kelly_shrunk_by_dsr():
-    assert G.checkpoint_size(0.001, 0.0001, dsr=0.4, cap_usd=5000) == 0                 # DSR below 0.5: nothing
-    assert G.checkpoint_size(-0.001, 0.0001, dsr=0.99, cap_usd=5000) == 0
-    assert G.checkpoint_size(0.0001, 0.0001, dsr=1.0, cap_usd=5000) == pytest.approx(1250)   # 0.25 x 1 x 5000
-    assert G.checkpoint_size(0.0001, 0.0001, dsr=0.75, cap_usd=5000) == pytest.approx(625)
-    assert G.checkpoint_size(0.01, 0.0001, dsr=1.0, cap_usd=5000) == 5000               # capped
+    fw = {"in_sample": False}
+    assert G.checkpoint_size(0.001, 0.0001, dsr=0.4, cap_usd=5000, **fw) == 0           # DSR below 0.5: nothing
+    assert G.checkpoint_size(-0.001, 0.0001, dsr=0.99, cap_usd=5000, **fw) == 0
+    assert G.checkpoint_size(0.0001, 0.0001, dsr=1.0, cap_usd=5000, **fw) == pytest.approx(1250)   # 0.25 x 1 x 5000
+    assert G.checkpoint_size(0.0001, 0.0001, dsr=0.75, cap_usd=5000, **fw) == pytest.approx(625)
+    assert G.checkpoint_size(0.01, 0.0001, dsr=1.0, cap_usd=5000, **fw) == 5000         # capped
+
+
+def test_checkpoint_size_discounts_in_sample_evidence_by_default():
+    assert G.checkpoint_size(0.0001, 0.0001, dsr=1.0, cap_usd=5000) == pytest.approx(550)    # 0.44 x 1250
+
+
+def test_posterior_edge_moves_from_the_discounted_prior_to_the_forward_mean():
+    assert G.posterior_edge(0.1) == pytest.approx(0.044)                                # no forward data: k d_is
+    n0 = 1 / (0.0558 * 0.1) ** 2
+    assert G.posterior_edge(0.1, round(n0), -0.044) == pytest.approx(0.0, abs=1e-5)     # equal weight at n0
+    assert G.posterior_edge(2.0, 30, 0.0) == pytest.approx(0.44 * 2.0 * n_floor(2.0) / (n_floor(2.0) + 30))
+    assert G.posterior_edge(0.0, 50, 0.3) == 0.0
+    with pytest.raises(ValueError):
+        G.posterior_edge(0.1, -1)
+
+
+def n_floor(d):
+    return max(30.0, 1 / (0.0558 * d) ** 2)
 
 
 def test_capture_status_freshens_streams():

@@ -1063,3 +1063,12 @@ def test_report_shows_every_reading_and_no_sum_for_overlapping_rows(tmp_path):
     assert "IBS decision_time" in out and "IBS entry_close" in out and "never summed" in out
     for line in out.splitlines():
         assert not any(w in line.lower().split() for w in ("pass", "fail", "passes", "fails"))
+
+
+def test_every_default_tracker_has_a_unit_class_and_pooling_refuses_to_mix():
+    from mandel.experiments import oos_tracking as O
+    assert {t.key for t in O.default_trackers()} == set(O.UNIT_CLASS)
+    O.pool_check(["T-549/QQQ", "T-349"])
+    for keys, allow in ((["T-549/QQQ", "T-48"], ("return",)), (["T-new"], ("return",)), (["T-53"], ("descriptive",))):
+        with pytest.raises(ValueError):
+            O.pool_check(keys, allow)

@@ -328,10 +328,29 @@ def downstream(graph: dict, stream_id: str) -> list[str]:
 
 # ---------------------------------------------------------------------------------------------------- sizing --
 
-def checkpoint_size(mean: float, var: float, dsr: float, cap_usd: float, kelly_fraction: float = 0.25) -> float:
+IN_SAMPLE_K = 0.44     # share of an in-sample standardised edge that survives out of sample (Guide P3 T1 and P4, 39 rules)
+
+
+def posterior_edge(d_is: float, n_fw: int = 0, d_fw: float = 0.0, k: float = IN_SAMPLE_K) -> float:
+    """Standardised edge (mean / sd per observation) from in-sample and forward evidence together (Guide P3 T2):
+    (n0 k d_is + n_fw d_fw) / (n0 + n_fw), n0 = max(30, 1 / (0.0558 |d_is|)^2). With no forward data it is k d_is.
+    The same formula as the link weights that grades.import_guide_weights copies, without their replication factor."""
+    if n_fw < 0:
+        raise ValueError("n_fw must be >= 0")
+    if d_is == 0:
+        return 0.0                                                      # n0 is infinite: the prior is zero edge
+    n0 = max(30.0, 1.0 / (0.0558 * abs(d_is)) ** 2)
+    return (n0 * k * d_is + n_fw * d_fw) / (n0 + n_fw)
+
+
+def checkpoint_size(mean: float, var: float, dsr: float, cap_usd: float, kelly_fraction: float = 0.25, *,
+                    in_sample: bool = True) -> float:
     """Capital for a strategy at a decision checkpoint: fractional Kelly (mean / variance of the per-period return)
     shrunk linearly by the deflated Sharpe ratio above 0.5 (0 at DSR <= 0.5, full fraction at DSR = 1), capped.
-    Returns dollars; 0 when the edge is not positive."""
+    ``mean`` is multiplied by IN_SAMPLE_K unless the caller says it comes from forward records only
+    (``in_sample=False``) or already passed through ``posterior_edge``. Returns dollars; 0 when the edge is not positive."""
+    if in_sample:
+        mean *= IN_SAMPLE_K
     if mean <= 0 or var <= 0:
         return 0.0
     shrink = max(0.0, min(1.0, (dsr - 0.5) / 0.5))
