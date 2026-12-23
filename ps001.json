@@ -1,0 +1,286 @@
+{
+ "test": "PS-001",
+ "status": "complete",
+ "calls_this_run": 8410,
+ "kept_prints": 427754,
+ "close_hours": 337,
+ "drops": {
+  "price outside 0.10-0.90": 197050,
+  "+5 min: no candle": 38461,
+  "+5 min: one-sided": 24957,
+  "sample with no print in 600 s": 300
+ },
+ "rows": {
+  "btc": {
+   "+1min": {
+    "n": 279616,
+    "clusters": 326,
+    "mean_c": 0.473,
+    "se_c": 0.305,
+    "t": 1.55
+   },
+   "+2min": {
+    "n": 274894,
+    "clusters": 326,
+    "mean_c": 1.256,
+    "se_c": 0.434,
+    "t": 2.89
+   },
+   "+5min": {
+    "n": 246756,
+    "clusters": 312,
+    "mean_c": 2.141,
+    "se_c": 0.69,
+    "t": 3.1
+   },
+   "+15min": {
+    "n": 126637,
+    "clusters": 96,
+    "mean_c": -1.795,
+    "se_c": 0.742,
+    "t": -2.42
+   },
+   "to_settlement": {
+    "n": 282752,
+    "clusters": 326,
+    "mean_c": 2.591,
+    "se_c": 0.958,
+    "t": 2.71
+   },
+   "+5min_plain_count_weight": {
+    "n": 246756,
+    "clusters": 312,
+    "mean_c": 0.832,
+    "se_c": 0.311,
+    "t": 2.68
+   },
+   "+5min_with_maker_fee_0.0175": {
+    "n": 246756,
+    "clusters": 312,
+    "mean_c": 1.786,
+    "se_c": 0.69,
+    "t": 2.59
+   },
+   "+5min_equal_weight_per_market": {
+    "n": 866,
+    "clusters": 312,
+    "mean_c": 0.991,
+    "se_c": 0.241,
+    "t": 4.11
+   },
+   "+5min_first_half": {
+    "n": 122963,
+    "clusters": 173,
+    "mean_c": 2.439,
+    "se_c": 0.904,
+    "t": 2.7
+   },
+   "+5min_second_half": {
+    "n": 123793,
+    "clusters": 139,
+    "mean_c": 1.865,
+    "se_c": 1.038,
+    "t": 1.8
+   },
+   "+5min_15m": {
+    "n": 94207,
+    "clusters": 238,
+    "mean_c": 2.207,
+    "se_c": 0.711,
+    "t": 3.11
+   },
+   "+5min_1h": {
+    "n": 152549,
+    "clusters": 96,
+    "mean_c": -0.032,
+    "se_c": 0.436,
+    "t": -0.07
+   },
+   "+1min_left_>30min": {
+    "n": 95722,
+    "clusters": 95,
+    "mean_c": 0.093,
+    "se_c": 0.142,
+    "t": 0.66
+   },
+   "+1min_left_15-30min": {
+    "n": 42130,
+    "clusters": 93,
+    "mean_c": -0.24,
+    "se_c": 0.256,
+    "t": -0.94
+   },
+   "+1min_left_5-15min": {
+    "n": 122901,
+    "clusters": 303,
+    "mean_c": 0.873,
+    "se_c": 0.301,
+    "t": 2.9
+   },
+   "+1min_left_1-5min": {
+    "n": 18863,
+    "clusters": 89,
+    "mean_c": -1.355,
+    "se_c": 1.083,
+    "t": -1.25
+   },
+   "+5min_price_0.10-0.30": {
+    "n": 59817,
+    "clusters": 159,
+    "mean_c": 0.634,
+    "se_c": 1.457,
+    "t": 0.44
+   },
+   "+5min_price_0.30-0.70": {
+    "n": 119943,
+    "clusters": 253,
+    "mean_c": 3.077,
+    "se_c": 0.936,
+    "t": 3.29
+   },
+   "+5min_price_0.70-0.90": {
+    "n": 66996,
+    "clusters": 168,
+    "mean_c": 0.917,
+    "se_c": 1.277,
+    "t": 0.72
+   }
+  },
+  "eth": {
+   "+1min": {
+    "n": 143229,
+    "clusters": 324,
+    "mean_c": -0.178,
+    "se_c": 0.411,
+    "t": -0.43
+   },
+   "+2min": {
+    "n": 138815,
+    "clusters": 323,
+    "mean_c": 0.442,
+    "se_c": 0.505,
+    "t": 0.88
+   },
+   "+5min": {
+    "n": 117580,
+    "clusters": 317,
+    "mean_c": 1.017,
+    "se_c": 0.667,
+    "t": 1.53
+   },
+   "+15min": {
+    "n": 16737,
+    "clusters": 95,
+    "mean_c": -0.449,
+    "se_c": 0.621,
+    "t": -0.72
+   },
+   "to_settlement": {
+    "n": 145002,
+    "clusters": 324,
+    "mean_c": 1.398,
+    "se_c": 0.827,
+    "t": 1.69
+   },
+   "+5min_plain_count_weight": {
+    "n": 117580,
+    "clusters": 317,
+    "mean_c": 0.517,
+    "se_c": 0.434,
+    "t": 1.19
+   },
+   "+5min_with_maker_fee_0.0175": {
+    "n": 117580,
+    "clusters": 317,
+    "mean_c": 0.655,
+    "se_c": 0.666,
+    "t": 0.98
+   },
+   "+5min_equal_weight_per_market": {
+    "n": 742,
+    "clusters": 317,
+    "mean_c": 0.639,
+    "se_c": 0.272,
+    "t": 2.35
+   },
+   "+5min_first_half": {
+    "n": 58613,
+    "clusters": 162,
+    "mean_c": 1.449,
+    "se_c": 0.786,
+    "t": 1.84
+   },
+   "+5min_second_half": {
+    "n": 58967,
+    "clusters": 155,
+    "mean_c": 0.675,
+    "se_c": 1.017,
+    "t": 0.66
+   },
+   "+5min_15m": {
+    "n": 94852,
+    "clusters": 245,
+    "mean_c": 1.034,
+    "se_c": 0.676,
+    "t": 1.53
+   },
+   "+5min_1h": {
+    "n": 22728,
+    "clusters": 95,
+    "mean_c": -0.246,
+    "se_c": 0.501,
+    "t": -0.49
+   },
+   "+1min_left_>30min": {
+    "n": 11372,
+    "clusters": 95,
+    "mean_c": -0.276,
+    "se_c": 0.272,
+    "t": -1.02
+   },
+   "+1min_left_15-30min": {
+    "n": 7885,
+    "clusters": 88,
+    "mean_c": 0.787,
+    "se_c": 0.697,
+    "t": 1.13
+   },
+   "+1min_left_5-15min": {
+    "n": 109250,
+    "clusters": 297,
+    "mean_c": 0.105,
+    "se_c": 0.402,
+    "t": 0.26
+   },
+   "+1min_left_1-5min": {
+    "n": 14722,
+    "clusters": 94,
+    "mean_c": -1.03,
+    "se_c": 1.14,
+    "t": -0.9
+   },
+   "+5min_price_0.10-0.30": {
+    "n": 21739,
+    "clusters": 170,
+    "mean_c": 2.435,
+    "se_c": 0.908,
+    "t": 2.68
+   },
+   "+5min_price_0.30-0.70": {
+    "n": 68275,
+    "clusters": 271,
+    "mean_c": 0.574,
+    "se_c": 0.897,
+    "t": 0.64
+   },
+   "+5min_price_0.70-0.90": {
+    "n": 27566,
+    "clusters": 188,
+    "mean_c": 1.168,
+    "se_c": 2.071,
+    "t": 0.56
+   }
+  }
+ },
+ "note": "markouts in cents per contract, maker side; weight = contracts / sample span; clusters = UTC close hours"
+}

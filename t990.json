@@ -1,0 +1,622 @@
+{
+ "test": "T-990",
+ "status": "complete",
+ "calls_this_run": 0,
+ "rows": {
+  "windows": 26080,
+  "rules": 30,
+  "positions": {
+   "fit": 2968,
+   "fit_filled": 1663,
+   "rest": 3150,
+   "rest_filled": 1723
+  },
+  "fit": {
+   "stop 0.4 exit any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -2.833,
+     "se_c": 1.407,
+     "t": -2.01,
+     "traded": 1357,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -2.554,
+     "se_c": 0.937,
+     "t": -2.73,
+     "traded": 1908,
+     "no_quote": 0
+    }
+   },
+   "stop 0.4 exit broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -2.621,
+     "se_c": 1.371,
+     "t": -1.91,
+     "traded": 1283,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -2.369,
+     "se_c": 0.905,
+     "t": -2.62,
+     "traded": 1758,
+     "no_quote": 0
+    }
+   },
+   "stop 0.4 flip any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -5.666,
+     "se_c": 2.815,
+     "t": -2.01,
+     "traded": 1357,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -5.109,
+     "se_c": 1.874,
+     "t": -2.73,
+     "traded": 1908,
+     "no_quote": 0
+    }
+   },
+   "stop 0.4 flip broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -5.243,
+     "se_c": 2.743,
+     "t": -1.91,
+     "traded": 1283,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -4.738,
+     "se_c": 1.81,
+     "t": -2.62,
+     "traded": 1758,
+     "no_quote": 0
+    }
+   },
+   "stop 0.35 exit any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -2.615,
+     "se_c": 1.289,
+     "t": -2.03,
+     "traded": 1263,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -2.411,
+     "se_c": 0.847,
+     "t": -2.85,
+     "traded": 1752,
+     "no_quote": 0
+    }
+   },
+   "stop 0.35 exit broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -2.413,
+     "se_c": 1.265,
+     "t": -1.91,
+     "traded": 1212,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -2.222,
+     "se_c": 0.825,
+     "t": -2.69,
+     "traded": 1642,
+     "no_quote": 0
+    }
+   },
+   "stop 0.35 flip any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -5.231,
+     "se_c": 2.578,
+     "t": -2.03,
+     "traded": 1263,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -4.821,
+     "se_c": 1.694,
+     "t": -2.85,
+     "traded": 1752,
+     "no_quote": 0
+    }
+   },
+   "stop 0.35 flip broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -4.826,
+     "se_c": 2.53,
+     "t": -1.91,
+     "traded": 1212,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -4.445,
+     "se_c": 1.65,
+     "t": -2.69,
+     "traded": 1642,
+     "no_quote": 0
+    }
+   },
+   "stop 0.25 exit any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -2.116,
+     "se_c": 1.089,
+     "t": -1.94,
+     "traded": 1098,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -1.735,
+     "se_c": 0.706,
+     "t": -2.46,
+     "traded": 1480,
+     "no_quote": 0
+    }
+   },
+   "stop 0.25 exit broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -1.761,
+     "se_c": 1.067,
+     "t": -1.65,
+     "traded": 1053,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -1.515,
+     "se_c": 0.69,
+     "t": -2.2,
+     "traded": 1395,
+     "no_quote": 0
+    }
+   },
+   "stop 0.25 flip any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -4.232,
+     "se_c": 2.177,
+     "t": -1.94,
+     "traded": 1098,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -3.469,
+     "se_c": 1.412,
+     "t": -2.46,
+     "traded": 1480,
+     "no_quote": 0
+    }
+   },
+   "stop 0.25 flip broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -3.523,
+     "se_c": 2.134,
+     "t": -1.65,
+     "traded": 1053,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -3.031,
+     "se_c": 1.379,
+     "t": -2.2,
+     "traded": 1395,
+     "no_quote": 0
+    }
+   },
+   "stop 0.15 exit any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -0.876,
+     "se_c": 0.721,
+     "t": -1.22,
+     "traded": 867,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -0.776,
+     "se_c": 0.461,
+     "t": -1.68,
+     "traded": 1125,
+     "no_quote": 0
+    }
+   },
+   "stop 0.15 exit broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -0.897,
+     "se_c": 0.715,
+     "t": -1.25,
+     "traded": 837,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -0.806,
+     "se_c": 0.457,
+     "t": -1.77,
+     "traded": 1069,
+     "no_quote": 0
+    }
+   },
+   "stop 0.15 flip any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -1.752,
+     "se_c": 1.441,
+     "t": -1.22,
+     "traded": 867,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -1.551,
+     "se_c": 0.922,
+     "t": -1.68,
+     "traded": 1125,
+     "no_quote": 0
+    }
+   },
+   "stop 0.15 flip broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -1.794,
+     "se_c": 1.431,
+     "t": -1.25,
+     "traded": 837,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -1.612,
+     "se_c": 0.913,
+     "t": -1.77,
+     "traded": 1069,
+     "no_quote": 0
+    }
+   },
+   "time 5 exit any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -2.418,
+     "se_c": 1.132,
+     "t": -2.14,
+     "traded": 1087,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -2.394,
+     "se_c": 0.744,
+     "t": -3.22,
+     "traded": 1405,
+     "no_quote": 0
+    }
+   },
+   "time 5 exit broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -2.039,
+     "se_c": 1.041,
+     "t": -1.96,
+     "traded": 918,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -1.741,
+     "se_c": 0.683,
+     "t": -2.55,
+     "traded": 1154,
+     "no_quote": 0
+    }
+   },
+   "time 5 flip any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -4.837,
+     "se_c": 2.263,
+     "t": -2.14,
+     "traded": 1087,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -4.788,
+     "se_c": 1.488,
+     "t": -3.22,
+     "traded": 1405,
+     "no_quote": 0
+    }
+   },
+   "time 5 flip broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -4.079,
+     "se_c": 2.083,
+     "t": -1.96,
+     "traded": 918,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -3.481,
+     "se_c": 1.366,
+     "t": -2.55,
+     "traded": 1154,
+     "no_quote": 0
+    }
+   },
+   "time 8 exit any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -2.055,
+     "se_c": 0.96,
+     "t": -2.14,
+     "traded": 1029,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -2.329,
+     "se_c": 0.667,
+     "t": -3.49,
+     "traded": 1403,
+     "no_quote": 0
+    }
+   },
+   "time 8 exit broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -1.88,
+     "se_c": 0.898,
+     "t": -2.09,
+     "traded": 877,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -2.169,
+     "se_c": 0.613,
+     "t": -3.54,
+     "traded": 1143,
+     "no_quote": 0
+    }
+   },
+   "time 8 flip any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -4.109,
+     "se_c": 1.921,
+     "t": -2.14,
+     "traded": 1029,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -4.659,
+     "se_c": 1.334,
+     "t": -3.49,
+     "traded": 1403,
+     "no_quote": 0
+    }
+   },
+   "time 8 flip broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -3.759,
+     "se_c": 1.797,
+     "t": -2.09,
+     "traded": 877,
+     "no_quote": 0
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -4.338,
+     "se_c": 1.226,
+     "t": -3.54,
+     "traded": 1143,
+     "no_quote": 0
+    }
+   },
+   "time 11 exit any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -0.715,
+     "se_c": 0.657,
+     "t": -1.09,
+     "traded": 996,
+     "no_quote": 5
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -0.63,
+     "se_c": 0.461,
+     "t": -1.37,
+     "traded": 1380,
+     "no_quote": 6
+    }
+   },
+   "time 11 exit broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -0.728,
+     "se_c": 0.573,
+     "t": -1.27,
+     "traded": 827,
+     "no_quote": 5
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -0.713,
+     "se_c": 0.404,
+     "t": -1.77,
+     "traded": 1090,
+     "no_quote": 6
+    }
+   },
+   "time 11 flip any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -1.43,
+     "se_c": 1.314,
+     "t": -1.09,
+     "traded": 996,
+     "no_quote": 5
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -1.26,
+     "se_c": 0.921,
+     "t": -1.37,
+     "traded": 1380,
+     "no_quote": 6
+    }
+   },
+   "time 11 flip broad": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -1.456,
+     "se_c": 1.147,
+     "t": -1.27,
+     "traded": 827,
+     "no_quote": 5
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -1.427,
+     "se_c": 0.807,
+     "t": -1.77,
+     "traded": 1090,
+     "no_quote": 6
+    }
+   },
+   "profit 0.8 exit any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -0.707,
+     "se_c": 0.568,
+     "t": -1.24,
+     "traded": 601,
+     "no_quote": 1
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -1.479,
+     "se_c": 0.55,
+     "t": -2.69,
+     "traded": 1515,
+     "no_quote": 1
+    }
+   },
+   "profit 0.9 exit any": {
+    "filled": {
+     "n": 1663,
+     "close_times": 804,
+     "mean_c": -0.78,
+     "se_c": 0.215,
+     "t": -3.62,
+     "traded": 423,
+     "no_quote": 1
+    },
+    "all": {
+     "n": 2968,
+     "close_times": 1269,
+     "mean_c": -0.993,
+     "se_c": 0.27,
+     "t": -3.68,
+     "traded": 1154,
+     "no_quote": 1
+    }
+   }
+  },
+  "selected": [],
+  "holdout": {},
+  "passed": [],
+  "verdict": "not supported: no rule beat holding on the fit half; the other half was not read"
+ },
+ "note": "cents gained per position against holding to settlement, taker fee on every traded leg; clusters = close times"
+}
