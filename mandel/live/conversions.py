@@ -28,6 +28,9 @@ def conversions(theories: list, arms: dict, cmap: dict | None = None) -> dict:
     results that are findings, not trades (``not_a_trade``: nulls, descriptions, rankings), and supported results with
     no venue path (``research_only``: the result is about an underlying, and no registered test prices it on a venue).
 
+    ``not_same_edge`` takes an arm off a result it only descends from: its lineage names the result, but it trades
+    another market, so its record, good or bad, is no evidence on it.
+
     Findings and research-only results leave the backlog. Both are listed in ``findings``, each with its ``stage``
     ('finding' or 'research only'), so converted + backlog + findings is still every supported result; the
     research-only ones are also listed alone. An arm wins over either note, and 'finding' wins over 'research only'."""
@@ -48,6 +51,10 @@ def conversions(theories: list, arms: dict, cmap: dict | None = None) -> dict:
             todo.extend(_lineage_ids(by[x]))
         for x in seen:
             reached.setdefault(x, set()).add(arm)
+    for arm, e in (cmap.get("not_same_edge") or {}).items():       # ancestry only: the arm trades another market
+        for tid in e.get("theories", []):
+            reached.get(tid, set()).discard(arm)
+    reached = {k: v for k, v in reached.items() if v}
     sup = [t for t in theories if t.get("status") == "supported"]
     conv = [{"id": t["id"], "slug": t["slug"], "arms": sorted(reached[t["id"]]),
              "modes": sorted({arms[a]["mode"] for a in reached[t["id"]]})} for t in sup if t["id"] in reached]

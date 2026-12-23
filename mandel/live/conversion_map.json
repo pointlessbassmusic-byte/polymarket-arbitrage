@@ -75,5 +75,14 @@
  "research_only": {
   "T-966": "a direction result on Coinbase candles (logistic 53.2%, most confident fifth of the trees 53.1%, on the unread sample). No venue quote, spread or fee is in it, and no registered arm trades the overlay: T-967 places only the streak rule of T-965",
   "T-969": "comebacks measured against a fair chance, with no spread and no fee (streak cell +6.5 points by the registered statistic, +2.7 by the plain mean; a blind flip loses 2.5c a contract at fair prices, ledger seq 7708). No theory descends from it and no venue path is registered"
+ },
+ "not_same_edge": {
+  "T-568": {
+   "theories": [
+    "T-48",
+    "T-540"
+   ],
+   "why": "T-568 trades GLD, TLT and USO and never the S&P 500. It reaches these two S&P 500 variance results only through its parent T-560, which stays mapped to them. Added 2026-12-23, after T-568 had failed, on what it trades and not on its result; a success would not have counted for them either"
+  }
  }
 }
