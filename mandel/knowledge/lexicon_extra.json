@@ -2061,5 +2061,140 @@
   ],
   "added": "2026-12-22",
   "from": "web_sweep_2026-12-22:weakcloseflow"
+ },
+ "quote_staleness": {
+  "label": "Quote age / freshness",
+  "group": "sweep",
+  "patterns": [
+   "\\bquote age\\b",
+   "\\bfreshness of quotes?\\b",
+   "\\bfreshness check\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:freshquotes"
+ },
+ "asynchronous_sampling": {
+  "label": "Asynchronous sampling",
+  "group": "sweep",
+  "patterns": [
+   "\\basynchronous\\b",
+   "\\bnon-?synchronous\\b",
+   "\\bhayashi[- ]yoshida\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:freshquotes"
+ },
+ "order_delay": {
+  "label": "Order delays and speed bumps",
+  "group": "sweep",
+  "patterns": [
+   "\\border delays?\\b",
+   "\\bstopgap\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:freshquotes"
+ },
+ "expiry_week_exit": {
+  "label": "Exit by days to expiry",
+  "group": "sweep",
+  "patterns": [
+   "\\b\\d+ dte\\b",
+   "\\bdays to expiry\\b",
+   "\\bexpiry week\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:spreadexpiry"
+ },
+ "broker_closeout": {
+  "label": "Broker closeout on expiry day",
+  "group": "sweep",
+  "patterns": [
+   "\\bauto-liquidat\\w*",
+   "\\bbroker(age)?('s)? closeouts?\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:spreadexpiry"
+ },
+ "declared_maximum": {
+  "label": "Declared maximum with closing cost",
+  "group": "sweep",
+  "patterns": [
+   "\\bdeclared maximum\\b",
+   "\\bclosing allowance\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:spreadexpiry"
+ },
+ "assignment_settlement": {
+  "label": "Early assignment and exercise",
+  "group": "sweep",
+  "patterns": [
+   "\\bearly assignment\\b",
+   "\\bassignment risk\\b",
+   "\\bexercise by exception\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:spreadexpiry"
+ },
+ "outage_fallback": {
+  "label": "Outage fallback host",
+  "group": "sweep",
+  "patterns": [
+   "\\bsecond host\\b",
+   "\\bheartbeats?\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:spreadexpiry"
+ },
+ "credit_floor": {
+  "label": "Credit floor for one lot",
+  "group": "sweep",
+  "patterns": [
+   "\\bcredit floor\\b",
+   "\\bone-way quoted cost\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:spreadexpiry"
+ },
+ "void_settlement": {
+  "label": "Void and fair-price settlement",
+  "group": "sweep",
+  "patterns": [
+   "\\bfair[- ]price settlements?\\b",
+   "\\blast fair price\\b",
+   "\\bvoid share\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:esports"
+ },
+ "best_of_n_translation": {
+  "label": "Best-of-N translation",
+  "group": "sweep",
+  "patterns": [
+   "\\bbest[- ]of[- ](three|five|n)s?\\b",
+   "\\bmap spreads?\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:esports"
+ },
+ "match_fixing_risk": {
+  "label": "Match-fixing risk",
+  "group": "sweep",
+  "patterns": [
+   "\\bmatch[- ]fixing\\b",
+   "\\bsuspicious betting alerts?\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:esports"
+ },
+ "official_data_feed": {
+  "label": "Official data feed",
+  "group": "sweep",
+  "patterns": [
+   "\\bofficial data feeds?\\b",
+   "\\bstream delays?\\b"
+  ],
+  "added": "2026-12-23",
+  "from": "web_sweep_2026-12-23:esports"
  }
 }

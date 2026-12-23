@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `b6b69d6682c967bb`). 932 theories. supported 73, not_supported 366, inconclusive 67, untested 100, blocked 301, parked 25.
+Rendered from `registry.json` (hash `527dab0748c51846`). 953 theories. supported 73, not_supported 366, inconclusive 67, untested 110, blocked 312, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7886,7 +7886,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-35f09cfb: inconclusive — Arithmetic benchmark, stated first: on a random walk the shared boundary minute alone gives a neighbour correlation of +0.0114 and +0.36 points of continuation for a true 60-second mean; for the stand-in itself the same arithmetic gives +0.0162 and +0.52 points, 1.43 times as much. Stop rule: the Coinbase stand-in, (open + high + low + close) / 4 of the minute ending at the boundary, gives the same window direction as the Polymarket US index candle stamped T-1 (public history, one-second bucket) in 10420 of 10735 BTC windows from 2026-09-01 to 2026-12-21 (97.07%; bar 98%). 9 windows the stand-in could not score count as disagreements; 17 of 10752 windows have no index candle at one of their boundaries and are not counted. The stamp was checked on settled events drawn at random: the venue's strike for the window that starts at T equals the candle stamped T-1 in 58 of 61, and its settlement equals the candle stamped one second before the window's end in 57 of 61. The strike equals the candle stamped T in 6 of the same events and the candle stamped T-2 in 0; the candle stamped T-1 is used over the whole span, as registered. For scale, on a made-up one-second random walk the same stand-in agrees with the true mean of the SAME prices in 97.90% of 400000 windows. The stand-in is below the bar, so the test stops as registered: the difference between the two scorings was not computed, and n is the number of BTC windows checked. Settled-value rate alone (BTC index candle stamped T-1, the venue's tie rule): 52.08% reversals on 2552 streak windows (standard error 0.99 points). The 2026 Coinbase months are a declared re-read of the sample that T-964, T-965 and T-966 read on closes.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (100)
+## Untested (110)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9189,7 +9189,137 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b24_tennis_dual_model
 - note: Registered 2026-12-22 before any settlement was joined to a price or a statistic.
 
-## Blocked (301)
+### T-1001 · esports-unplayed-match-fair-price-pull
+
+**Claim.** On Kalshi esports match markets that settle at a fair price, when the last trade is 5c or more away from the two-sided mid at T-5 minutes before the original start, the value paid is closer to the T-5 mid than to the last trade in at least 65% of matches.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (esports): Fair-price settlement returns to the pre-start price, https://gateway.polymarket.us/v1/events?seriesId=32&closed=true, https://assets.kalshi.com/contract_terms/ESPORTSWIN.pdf
+- statistic: Share of matches with |paid - mid(T-5)| < |paid - last trade|, one side per match, exact binomial interval. Also the regression weight of (paid - last trade) on (mid(T-5) - last trade).
+- null: Share at or below 0.5.
+- procedure: Phase 1, history: take settled KXCS2GAME, KXDOTA2GAME, KXVALORANTGAME and KXLOLGAME markets with result 'scalar'. Read the original start from rules_primary. Mid is the last candle ended by T-5 with a two-sided book no wider than 10c. Keep matches whose last trade came after T-5. Repeat with the mid at T-60 and at the last quote before the close. Phase 2 is only recorded, not traded: from Polymarket US status, score, bid and ask at T+10, T+20 and T+30 on every match, played or not. A trade may be registered later on matches after phase 1.
+- data: Kalshi settled markets, candlesticks and trades, live and /historical; Polymarket US gateway events and /bbo for phase 2. All keyless. · min n: 60
+- pass: Share >= 0.65 with the 95% lower bound above 0.50, on at least 60 matches, and the same sign in CS2 and Dota 2.
+- controls: The 49 scalar matches settled by 2026-12-22 were viewed for paid value and last price only; report with and without them. Drop payments of exactly 0.50 in a second table, since a tie pays the same. Report the time between the last trade and the close.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1002 · esports-calibration-by-scheduled-start
+
+**Claim.** Kalshi esports match mids at T-60 minutes before the original scheduled start are calibrated: the logistic recalibration slope lies in [0.85, 1.15], pooled over CS2, Dota 2, LoL and Valorant.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-23 (esports): Esports calibration by scheduled start, https://wp.hse.ru/data/2019/06/26/1490722922/216EC2019.pdf, https://content.iospress.com/articles/journal-of-intelligent-and-fuzzy-systems/ifs232932, https://arxiv.org/abs/2602.19520, https://arxiv.org/abs/2612.08019
+- statistic: Slope and intercept of outcome on logit(mid) at T-60, with 90% intervals clustered by tournament-day. Also T-5, each title, and reliability by 10-point bin.
+- null: Equivalence test: the slope is at or below 0.85, or at or above 1.15.
+- procedure: One randomly chosen side per match with a stored seed. Mid from the last candle ended by the horizon, two-sided, spread 10c or less. Original start parsed from rules_primary. Binary settlements in the main table; fair-price settlements in a second table at the value paid. No trade rule is fitted.
+- data: Kalshi settled markets and candlesticks, live and /historical, keyless, read slowly. Polymarket US settlements as a cross-check of results. · min n: 2500
+- pass: The 90% interval of the T-60 slope lies inside [0.85, 1.15]. An interval wholly outside 1 is reported as a bias finding, not a trade.
+- controls: Drop quotes older than 60 minutes and report how many matches that removes, by volume, since thin matches drop out first. Any favourite or underdog rule needs later dates, the ask and the fee.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1003 · esports-void-share-forward
+
+**Claim.** For matches first listed after 2026-12-23, at least 3% of CS2 and Dota 2 match markets on Kalshi settle at a value strictly between 0 and 1, and this share is at least twice the pooled LoL and Valorant share.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (esports): Void share by title and tier, https://gateway.polymarket.us/v1/events?seriesId=32&closed=true, https://ibia.bet/media/documents/IBIA_Q2_Report_2026_236x420mm_v4_2.pdf, https://win.gg/esic-suspends-nomercy-after-suspected-match-fixing/
+- statistic: Share of 'scalar' results by title with an interval clustered by tournament; ratio of the two groups. The same table for Polymarket US with ties of exactly 0.50 shown apart.
+- null: CS2 plus Dota 2 share below 3%, or ratio below 2.
+- procedure: Page newly settled events weekly on both venues. One row per match. Record the settlement value, the expiration text and the rules text. Report the share by pre-start volume tercile as a description only.
+- data: Kalshi settled markets and trades; Polymarket US gateway events. Keyless. · min n: 1500
+- pass: Both inequalities hold with 90% bounds on at least 1,500 CS2 plus Dota 2 matches and 300 LoL plus Valorant matches.
+- controls: Backward counts are the hypothesis. Volume is measured before the original start only. Count matches, not markets.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1004 · esports-fair-price-payout-gap
+
+**Claim.** Among esports matches settled on both Kalshi and Polymarket US where at least one venue pays a fair price, the mean absolute payout gap is 4c or more, and for listings from 2026-12-16 (two-week text) at least 10% of these cases pay a result on one venue and a fair price on the other.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (esports): Postponement rules break the cross-venue pair, https://assets.kalshi.com/contract_terms/ESPORTSWIN.pdf, https://gateway.polymarket.us/v1/events?seriesId=32&closed=true, https://www.cftc.gov/filings/orgrules/rules08142617265.pdf
+- statistic: Mean absolute payout gap with a match bootstrap; share of split cases by settlement-text regime; expected cost per locked pair over all joined matches.
+- null: Mean gap below 4c and split share below 10%.
+- procedure: Join by title, teams and original start. One row per match. Tag the Polymarket US text regime: none, two weeks, two days, 48 hours, two weeks again. Compare the value paid for the same team. No trade.
+- data: Kalshi settled markets (settlement_value_dollars, rules_primary) and Polymarket US gateway events. Keyless. · min n: 60
+- pass: Mean gap >= 4c with the 90% lower bound above 2.5c on at least 60 cases; the split share is judged on at least 40 cases under the current text.
+- controls: Exclude the 24 cases already read. Check unmatched names by hand so void matches are not lost from the join. Binary disagreements are listed apart as join errors until checked.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1006 · esports-price-run-maker-toxicity
+
+**Claim.** On Kalshi CS2 and Dota 2 match markets, strict maker fills in the last 60 minutes before the original start that trade against an 8c or larger run since the market's first two-sided mid have a settlement-marked return at least 4c per contract lower than other fills in the same price band and title.
+
+- kind: flow · origin: web sweep 2026-12-23 (esports): Late lower-tier moves are toxic for makers, https://ibia.bet/media/documents/IBIA_Q2_Report_2026_236x420mm_v4_2.pdf, https://win.gg/esic-suspends-nomercy-after-suspected-match-fixing/, https://assets.kalshi.com/contract_terms/ESPORTSWIN.pdf
+- statistic: Difference in mean settlement-marked return per contract, one average per match and side, clustered by match. Closing value is reported beside it.
+- null: Difference at or above 0.
+- procedure: Replay public trades. A one-contract quote rests at each touch and fills only on a print strictly through it. Run = mid of the last candle ended before the fill minus the first two-sided mid at least 2 h before the start. Against the run means buying after a fall or selling after a rise. No maker fee.
+- data: Kalshi trades, candlesticks and settlements, live and /historical. · min n: 3000
+- pass: Difference <= -4c with t <= -2 on at least 3,000 matches with at least 700 in the run group, same sign in both titles. Use: a pull rule only.
+- controls: min_n counts matches. Threshold fixed at 8c. Fair-price settlements kept at the value paid. Placebo: the same split at 3 to 8c. Never used to follow suspected fixing.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1009 · pmus-uncached-slug-quote-is-current
+
+**Claim.** On refreshes of the cached Polymarket US /book copy, the best bid and ask from the uncached /v1/market/slug/{slug} route equal the refreshed touch on at least one of two bracketing reads in at least 95% of cases, so a keyless reader can hold quotes about 2 seconds old.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (freshquotes): A keyless near-live quote on Polymarket US, https://gateway.polymarket.us/v1/market/slug/cpc-btc-updown-15m-2026-12-23-0315z, https://gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-23-0315z/book, https://docs.polymarket.us/api-reference/markets/get-market-book.md, https://docs.polymarket.us/api-reference/rate-limits.md
+- statistic: Share of refreshes (transactTime changes and Age is 1 s or less) where the slug quote read within 1 s before or within 1 s after equals the refreshed best bid and best ask. Beside it, the share where the slug quote still equals the OLD copy's touch although the touch moved (direct evidence of lag).
+- null: Agreement below 95%, or the old touch still shown on more than 5% of refreshes where the touch moved.
+- procedure: 1. Read /v1/market/slug every second and /book every 2 s. 2. On each refresh take the last slug read before and the first after the /book receipt. 3. Compare both sides in ticks, after converting to the same YES terms. 4. Report apart the refreshes where the touch moved since the previous copy. 5. Report the slug route's own one-second change rate. Ten crypto windows of each of BTC and ETH, 10 live tennis and 10 live table tennis matches, 10 pre-game NBA or NHL.
+- data: Polymarket US gateway, keyless, below 3 requests a second. · min n: 400
+- pass: At least 95% agreement on at least 400 refreshes, and on at least 100 refreshes where the touch moved the old touch shown on at most 5%, in crypto and in sports separately.
+- controls: No cache-busting parameter and no altered header. transactTime more than 2 s older than receipt minus Age is a quiet book, kept and flagged. The route has no size and no quote time, so it is a price witness and not a depth source.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1010 · quote-age-from-next-print-estimator
+
+**Claim.** On Kalshi BTC perp data, choosing the shift that minimises the distance between a recorded quote and separate prints that hit or lifted it recovers an injected age of 5, 15 or 30 seconds, and the mean of a 0 to 30 second sawtooth, to within 3 seconds on the full tape and within 6 seconds on a tape thinned to 120 prints an hour.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (freshquotes): A general quote-age test for any recorder, https://docs.kalshi.com/margin-rest/market/get-trades.md, https://external-api.kalshi.com/trade-api/v2/margin/trades?ticker=KXUS500PERP&limit=1000, https://docs.kalshi.com/margin-rest/market/get-market-candlesticks.md, https://arxiv.org/pdf/1303.4871
+- statistic: Absolute error between injected and estimated age, by injected level and by tape density.
+- null: Median absolute error above 3 s (full) or 6 s (thinned) at any level.
+- procedure: 1. Take 200 seeded hours of KXBTCPERP non-block, non-auction prints. 2. Collapse prints with the same millisecond into one event; split events at random into a quote set and a test set. 3. Build a pseudo-quote each second from the last buy-taker and last sell-taker event of the quote set. 4. Shift by 0, 5, 15 and 30 s and by a 30 s sawtooth. 5. Fit the shift on a 1 s grid from -60 to +60 s using only test events in the following 5 s, in minutes where the mid moved at least 3 spreads. 6. For a sawtooth fit age by refresh phase. 7. Repeat with the test set thinned to 120 events an hour. 8. Freeze the code, then run it on stored recorders.
+- data: KXBTCPERP public trades (/margin/trades, keyless) for calibration. For recorders without a tape: the one-second Polymarket US index history for crypto windows, or the score feed for matches. · min n: 200
+- pass: On 200 hours: median absolute error of 3 s or less at every level on the full tape, 6 s or less on the thinned one, and a zero-shift estimate within 2 s on the full tape. If only the full tape passes, the tool may be used only on recorders with at least that print rate.
+- controls: Quote and test prints never overlap. The error at zero shift is the tool's own bias and is reported, not subtracted. Quiet periods are refused. Injected values are fixed first.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1012 · kalshi-btc-perp-lag-coinbase-hy-tape
+
+**Claim.** Kalshi's BTC perp prints lag Coinbase BTC-USD prints by between 0.2 and 10 seconds at the peak of the shifted Hayashi-Yoshida contrast, stable across halves.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (freshquotes): Kalshi BTC perp lag to Coinbase, from two tapes, https://external-api.kalshi.com/trade-api/v2/margin/trades?ticker=KXUS500PERP&limit=1000, https://api.exchange.coinbase.com/products/BTC-USD/trades?limit=2, https://arxiv.org/pdf/1303.4871, https://arxiv.org/pdf/1111.7103
+- statistic: Peak lag in seconds and lead-lag ratio, with a block bootstrap (block = the 20-minute draw).
+- null: Interval for the lag includes 0 or lies above 10 s.
+- procedure: 1. Draw 150 seeded 20-minute blocks from 2026-10-28 on, balanced over hour of day and halves. 2. Pull both tapes; drop Kalshi block and auction prints; collapse prints with equal stamps. 3. Shifted Hayashi-Yoshida contrast, 0.1 s grid from -5 to +5 s, 1 s out to 60 s. 4. Known-answer checks: Coinbase against itself shifted by 3 s, and two independent simulated series with the same trade rates. 5. Report by hour of day and by BTC volatility. No trade, so no cost.
+- data: Kalshi /margin/trades and Coinbase Exchange public trades, both keyless with microsecond stamps. · min n: 150
+- pass: Known-answer checks return 3 s and no significant lead; then the 95% lag interval lies inside 0.2 to 10 s and the lead-lag ratio is above 1 in both halves, on 150 blocks.
+- controls: Reported as a lag of prints. It does not decide T-875, which requires books. Previous-tick correlation is shown beside it as the biased version. Clock offset below 0.2 s cannot be separated.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1016 · cboe-short-vol-premium-by-days-to-roll
+
+**Claim.** From 2015-09 to 2026-12 the beta-adjusted daily return of Cboe's PUT index is higher in the last 10 trading days before each monthly roll than on the earlier days of the cycle, with the same sign in at least two of PUTY, CNDR and BFLY.
+
+- kind: volatility · origin: web sweep 2026-12-23 (spreadexpiry): How much of the condor and put-write premium is earned in the last ten trading days, https://optionmetrics.com/?p=460, https://www.cxoadvisory.com/short-selling/when-to-sell-equity-index-put-options/, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2909163, https://www.kellogg.northwestern.edu/faculty/todorov/htm/papers/wo.pdf
+- statistic: Mean daily residual of PUT in trading days 1-10 before the roll minus the mean over the other days; each bucket has its own intercept and beta to the S&P 500
+- null: Difference <= 0
+- procedure: Daily index levels, excess over DTB3 by calendar days. Roll day = third Friday or the session before if closed. Primary: the roll day's return is left out, since it mixes the opening settlement with the new position. Regress on the ^GSPC excess return and its square within each bucket, keep the difference of mean returns after removing the beta term only, and report the squared-term version beside it. Bootstrap whole cycles in blocks of 6. Also report 2007-2015 and the period without 2020.
+- data: cboe-PUT and CNDR histories (archived), BFLY and PUTY (keyless Cboe files, local only), daily-history--GSPC, fred-DTB3 · min n: 130
+- pass: PUT difference > 0 with one-sided p < 0.05 with the roll day left out, still > 0 with the roll day added to the late bucket, and the same sign in at least two of PUTY, CNDR and BFLY
+- controls: One primary trial. The unconditional residual mean and spread were seen before registration: the smallest detectable difference is about 2.2 bp a day at the 5% level, so a null is weak evidence. PUTY before 2019-02-15 is Cboe's back-test and only confirms. Marks are midpoints: this measures premium, not profit. Ten trading days are about 14 calendar days, so the result speaks to a two-week exit and only loosely to a 21-day one.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1017 · spy-put-spread-exit-14dte-convexity-bounds
+
+**Claim.** On archived SPY chains 2019-2026, closing the 5%/10% put spread at 12 to 17 days to expiry at the quoted cost gives a lower mean return on maximum loss than holding to expiry, and cuts the mean loss of the worst 5% of trades by at least 30%.
+
+- kind: options-strategy · origin: web sweep 2026-12-23 (spreadexpiry): Close at two weeks or hold: the weekly SPY 5%/10% spread with price bounds, https://optionmetrics.com/?p=460, https://optionalpha.com/blog/spy-put-credit-spread-backtest, https://www.tastylive.com/news-insights/Options-Trading-How-to-Cut-Your-Losses-in-Half, https://www.tastylive.com/news-insights/backtesting-duration-in-credit-spreads
+- statistic: Paired difference in return on maximum loss (close minus hold); ratio of the means of the worst 5% of outcomes of each rule
+- null: Mean difference >= 0, or tail reduction < 30%
+- procedure: Step 1, no P&L: fix the entry list as the Guide's 6.1 list (401 weekly entries) and publish the count of entries with both strikes bracketed on the first quote day at 12-17 days, and the median gap between the worst-case and best-case close as a share of maximum loss. Stop as inconclusive if that median gap exceeds 3% of maximum loss. Step 2: on that day buy the short leg at its ask and sell the long leg at its bid. For an unlisted strike the straight line between the neighbouring asks is the upper limit for the short leg, and the higher of the two extended neighbouring segments of the bids is the lower limit for the long leg; the reverse limits give the best case. Holding settles at intrinsic on SPY's raw close. Unbracketed entries are held to expiry under both rules.
+- data: dolt-chain-SPY, daily-history-SPY, fred-DTB3 (archived) · min n: 300
+- pass: At both the worst-case and the best-case close: mean difference < 0 with the expiry-month-clustered 95% interval below 0, and tail reduction >= 30%. If the two cases disagree the verdict is inconclusive.
+- controls: One window, no grid. Quote days that break convexity by more than one tick are counted and also run without. The hold leg is already seen; the exit leg is not. Reported, not gated: the result split by whether SPY was below the short strike on the exit day, and the share of short puts whose mid time value was below K(1-exp(-rT)) that day. This window cannot speak for a 21-day exit.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (312)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -13385,6 +13515,160 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Polymarket US public quotes can be a cached copy up to 30 s old: a gap that opens when only one venue moved is flagged. Settlement rules differ (walkovers, retirements, postponements), so a locked pair is not riskless: T-831 counts how often the two venues settle one match differently, and no pair trade goes live before it is read. Two-leg fill risk is not measured here. Pre-match only; in play needs its own recorder
 - blocked on: a read-only report over data/prematch.sqlite on the box (asked of Brier, 2026-12-22)
 - note: Registered 2026-12-22 before any paired quote was read.
+
+### T-999 · esports-thin-book-vs-deep-book
+
+**Claim.** On CS2, LoL, Dota 2 and Valorant matches listed on Kalshi and the international Polymarket book, where one venue has at least 5 times the other's traded volume up to T-60 minutes, the thin venue's two-sided mid closes at least 30% of the T-65 gap between T-60 and T-5, and the deep venue's mid closes less than 10%.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (esports): Thin US esports book follows the deeper international book, https://api.elections.kalshi.com/trade-api/v2/series?category=Sports, https://gateway.polymarket.us/v1/events?seriesId=32&closed=true, https://esportsinsider.com/2026/07/kalshi-esports-prediction-markets-june-2026, https://arxiv.org/pdf/2609.08060
+- statistic: Slope of the thin mid's change (T-60 to T-5) on the gap at T-65, and the same slope for the deep mid, clustered by match and by tournament-day. Secondary, Kalshi-thin matches only: Kalshi mid at T-5 minus entry ask at T-60 minus the taker fee, when the gap is 3c or more.
+- null: Thin-venue slope at or below 0.10, or not larger than the deep-venue slope.
+- procedure: Record both books every 60 s from T-120 to T-1 minutes. Match by title, both teams and the original start in the listing text. Fix the depth class at T-60 from trades up to T-60 only. One observation per match. Report titles separately without choosing one. The international book is a read-only price reference; any trade is on Kalshi.
+- data: Kalshi public order books and trades; international Polymarket public books and v2 trade tape, read only. · min n: 300
+- pass: Thin slope >= 0.30 with t >= 2.5 and larger than the deep slope with t >= 2, on at least 300 matches and 25 tournament-days. A taker theory may be registered only if the secondary closing value is above 0 with t >= 2 on matches after the first 300.
+- controls: Gap lagged one step so quote noise does not create reversion. Gaps over 15c are suspect matches: listed, not used. Quotes over 5 minutes old dropped. Placebo: the gap of another match at the same clock time.
+- blocked on: A forward record of both books on matched esports matches; the international listing refused this address.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1000 · esports-pinnacle-replay-vs-us-ask-t15
+
+**Claim.** On Kalshi CS2, Dota 2, LoL and Valorant match markets, buying at T-15 minutes the side whose de-vigged Pinnacle price, stamped at or before T-15, exceeds the Kalshi ask by 3c or more earns a positive closing value net of the taker fee.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (esports): Pinnacle close as an esports reference, https://oddspapi.io/blog/esports-results-api/, https://arxiv.org/pdf/2609.08060, https://gateway.polymarket.us/v1/events?seriesId=32&closed=true
+- statistic: Primary: Kalshi two-sided mid at T-1 minus the entry ask minus the fee, per contract. Also: paired Brier of the T-15 Pinnacle price against the T-15 Kalshi mid on all matches. Secondary: net return to settlement.
+- null: Mean net closing value at or below 0.
+- procedure: Join by title, teams and original start. Remove the margin with Shin's method. Take the first ask from a candle that ended at or before T-15. One trade per match. Fee 0.07p(1-p). Polymarket US enters only in a forward arm from recorded books at 0.0695p(1-p).
+- data: OddsPapi historical odds (keyed, terms to be read first); Kalshi candlesticks and settlements, live and historical. · min n: 300
+- pass: Net closing value > 0 with t >= 2.5 on 300 trades clustered by tournament-day, and paired Brier not worse than the mid. A money decision also needs settlement return > 0 with t >= 1.65 on 1,000 trades.
+- controls: Reference stamp must precede the entry candle's end. Fair-price settlements kept at the value paid. Gaps over 15c listed as suspect joins. Report all titles. Placebo: Pinnacle price from another match.
+- blocked on: An OddsPapi key and a check of its terms.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1005 · kalshi-esports-bo3-spread-total-identity
+
+**Claim.** In best-of-three matches on Kalshi, team A -1.5 maps YES, team B -1.5 maps YES and over 2.5 maps YES together pay exactly $1. Buying all three, or their NO sides, locks at least 1c per set after taker fees with 10 contracts at each touch and lasts 60 seconds in at least 2% of matches.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (esports): Best-of-three identity across Kalshi series, https://assets.kalshi.com/contract_terms/ESPORTSPREAD.pdf, https://assets.kalshi.com/contract_terms/ESPORTSMAPS.pdf, https://api.elections.kalshi.com/trade-api/v2/series?category=Sports, https://arxiv.org/pdf/2609.08060
+- statistic: Share of matches with at least one lasting violation; dollars locked per match at displayed size.
+- null: Share below 2% of matches.
+- procedure: Read the three books in one batch every 60 s from T-6 h to T-5 minutes. YES set: sum of asks plus fees below 1. NO set: sum of NO asks plus fees below 2. Fee rounded up per order. Best-of-three confirmed from the listing.
+- data: Kalshi public order books for the SPREAD and TOTALMAPS series of CS2, Dota 2, LoL and Valorant. · min n: 300
+- pass: At least 2% of 300 matches with a violation of 1c or more in two consecutive reads, clustered by tournament.
+- controls: All legs read within 2 s or the read is dropped. Settle every set at the values paid: a forfeit after map 1 or separate fair prices can break the $1. Count a match once.
+- blocked on: Simultaneous order-book snapshots.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1007 · twobook-follow-skip-step-no-frozen-books
+
+**Claim.** In two-book tennis sessions logged from 2026-11-05 on (Kalshi against the international Polymarket book, a price reference only), before the match starts and with observations dropped where either book had not changed in the previous 10 minutes, the 90 second slope of Polymarket toward Kalshi, measured with one 30 second step skipped, is at least 0.05 with t of at least 2.5, and is at least 0.03 above the reverse slope.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (freshquotes): Polymarket's international book following Kalshi, re-read without frozen books, https://clob.polymarket.com/book, https://api.elections.kalshi.com/trade-api/v2/markets/KXBTC15M-26DEC222230-30/orderbook, https://arxiv.org/pdf/1111.7103, https://arxiv.org/pdf/1303.4871
+- statistic: Slope of the follower mid change over (t+30 s, t+120 s] on the gap at t, errors clustered by pair within session, sessions given equal weight; the same slope in reverse. Second row, no exclusion except match start. Third row, lag at the peak of the shifted Hayashi-Yoshida contrast.
+- null: Slope below 0.05, t below 2.5, or an advantage over the reverse slope below 0.03.
+- procedure: 1. Take tennis sessions from 2026-11-05 on. 2. Reproduce session #35 with the committed estimator; stop if it differs by more than 0.01. 3. Join each pair's scheduled and actual start; drop samples from the earlier of the two on. 4. Drop samples where either book had no change in the previous 10 minutes; the first 10 minutes of a session are used only to fill that window. 5. Run the skipped-step slope both ways. 6. Repeat with no stale rule. 7. Repeat with the Kalshi stamp moved by -20, -10, +10 and +20 s. No trade, so no cost.
+- data: data/twobook.sqlite from 2026-11-05 on (Kalshi public orderbook and the international Polymarket CLOB book). The earlier 27 sessions were lost. · min n: 300
+- pass: On at least 300 pair-sessions over at least 15 sessions: slope of at least 0.05, t of at least 2.5, at least 0.03 above the reverse. The no-exclusion row must have the same sign; if only the filtered row passes, the verdict is inconclusive.
+- controls: One primary cell. The stale rule looks back only and never at the window being explained. Dropped samples are counted by reason. No pair fixed effects. Stamp shifts are reported and not selected.
+- blocked on: The post-2026-11-05 twobook database, and match start times for its pairs.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1008 · pmus-follow-slope-cached-vs-live-route
+
+**Claim.** On the same in-play Polymarket US tennis moneylines at the same seconds, the 20 second slope of the quote toward Kalshi's mid is at least 0.15 higher when the Polymarket US quote comes from the cached /bbo than when it comes from the uncached /v1/market/slug route.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (freshquotes): Does Polymarket US follow Kalshi, or does its cached copy?, https://gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-23-0315z/book, https://gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-23-0315z/bbo, https://gateway.polymarket.us/v1/market/slug/cpc-btc-updown-15m-2026-12-23-0315z, https://conference.nber.org/conf_papers/f69665.pdf
+- statistic: Difference between the two 20 s slopes from paired regressions on the same samples, bootstrapped by match. Reported rows: the share of in-play gaps of 2c or more on the cached route that are under 1c on the uncached route at the same read; the same difference before the match at 90 s.
+- null: Difference of 0.05 or less.
+- procedure: 1. Freeze matching by both names and start. 2. Every 4 s per match read, in rotating order and within 1 s, the Kalshi orderbook, /v1/market/slug and /bbo; store send and receive time, Age, Date and cf-cache-status. 3. Regress the forward 20 s change of each route's mid on its own starting gap to Kalshi. 4. Repeat for /bbo after re-dating each row to receive time minus Age and dropping repeats. No trade, so no cost.
+- data: Kalshi public orderbook through the box reader; Polymarket US /bbo and /v1/market/slug, keyless. · min n: 40
+- pass: On at least 40 in-play matches and 8 days: slope difference of at least 0.15 with a match-bootstrap 95% interval above 0.05. Whatever the verdict, T-914 reads the uncached route.
+- controls: First confirm on 50 sports reads that /bbo is cached and the slug route is not; if not, stop. Two-sided quotes no wider than 5c on both routes. The re-dated series should agree with the uncached one. Samples with a Kalshi read more than 1 s from the other two are dropped and counted.
+- blocked on: A forward record of both Polymarket US routes and the Kalshi book for in-play matches.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1011 · live-maker-fills-sit-near-strict-through-bound
+
+**Claim.** For the live one-contract resting orders already placed on Kalshi 15-minute crypto markets, the mean +5 minute markout per filled order is closer to the strict trade-through paper estimate than to the front-of-queue estimate for the same orders.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (freshquotes): Which paper fill rule matches real maker fills, https://arxiv.org/pdf/2407.16527, https://arxiv.org/pdf/2409.12721, https://arxiv.org/pdf/2612.12087, https://www.fca.org.uk/publication/occasional-papers/occasional-paper-50.pdf
+- statistic: Position of the live mean +5 minute markout between the two paper bounds on the same orders: (live - through) / (front - through), with a bootstrap interval by 15-minute window; and the three fill rates.
+- null: Position of 0.5 or more.
+- procedure: 1. Take every live resting order with its placement, price, cancel time and fills. 2. On the public tape compute both paper fills for the same order while it rested: front (first print at or through the price) and through (first print beyond it). 3. Mark filled orders at +5 minutes from the tape (last buy-taker and last sell-taker print) and at settlement. 4. Compare fill rates and mean markouts. Real fees are used.
+- data: The account's own order record (private, needs the read key) and Kalshi public trades. · min n: 100
+- pass: At least 100 live fills over at least 60 windows, a front minus through difference of at least 2c with a 95% interval above zero, position below 0.5 and its upper 95% bound below 0.8. If the difference condition fails, inconclusive.
+- controls: Filled and unfilled orders both kept. Orders rejected or cancelled for cash are listed apart. The account's own prints are removed from the tape before the paper fills are computed. No strategy verdict is drawn from this test.
+- blocked on: Private fills through the user's read key, and more of them (40 of 150 at the last ledger note).
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1013 · kxbtc-maker-markout-tape-mark-shift
+
+**Claim.** Re-marking T-947's prints with a tape-built mid at exactly +5 minutes, instead of the first candle close at or after it, changes the mean maker markout by less than 0.5c per contract, so T-947's sign does not rest on the candle clock.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (freshquotes): Is the T-947 maker gain sensitive to the candle clock, https://docs.kalshi.com/api-reference/market/get-market-candlesticks.md, https://docs.kalshi.com/api-reference/market/get-trades.md, https://api.elections.kalshi.com/trade-api/v2/markets/KXBTC15M-26DEC222230-30/orderbook, https://arxiv.org/pdf/2407.16527
+- statistic: Paired difference in count-weighted mean +5 minute maker markout between the two marks, bootstrapped by close hour; rows at +1 minute, and with the candle mark shifted by -30 and +30 s.
+- null: Absolute difference of 0.5c or more.
+- procedure: 1. Use PS-001's stored prints, with block prints removed and the T-933 overlap dropped (both were registered controls that were skipped). 2. Mid at t+5 minutes = mean of the last buy-taker and last sell-taker print, each within 10 s before t+5; drop and count the rest. 3. Compare with the candle mark on the same prints. 4. Shift the candle marks by -30 and +30 s, interpolating between closes. 5. Report the mean of the prints that lost their tape mark, by candle mark, to show whether the drop is selective.
+- data: PS-001 raw files on the box; Kalshi public trades. · min n: 300
+- pass: The 95% interval of the difference lies inside -0.5c to +0.5c on at least 300 close hours, and at least 80% of prints keep a tape mark.
+- controls: Same prints for every mark. A pass says the clock is not the problem. It does not lift the queue caveat, so T-947 stays an upper bound.
+- blocked on: PS-001's stored prints and candles from the prediction desk (or a fresh pull of the frozen draw before the look-back closes).
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1014 · inplay-edge-survives-order-delay-stack
+
+**Claim.** In play on Polymarket US tennis and table tennis, for the entry rules fixed in T-992, the ask paid 7 seconds after the trigger is on average at least 0.5c higher than the ask shown at the trigger, so a zero-delay paper entry overstates the rule by at least that much.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (freshquotes): How long an in-play signal must survive to be real, https://docs.polymarket.us/api-reference/rate-limits.md, https://gateway.polymarket.us/v1/market/slug/cpc-btc-updown-15m-2026-12-23-0315z, https://docs.polymarket.com/concepts/order-lifecycle, https://gamma-api.polymarket.com/markets?closed=false&limit=100&order=volume24hr&ascending=false&tag_id=1
+- statistic: Mean paired difference in cents (ask plus fee at +7 s minus ask plus fee at +0 s), clustered by match, pooled over T-992's cells; the same at +2 and +15 s, by sport and cell; share of entries where the ask is gone or one-sided at +7 s.
+- null: Mean difference below 0.5c.
+- procedure: 1. Take T-992's cells and look-backs as fixed, first trigger per match and cell. 2. Read the uncached quote of each live match every 2 s in rotation. 3. Trigger on a read; record the ask at that read and at the first read at or after +2, +7 and +15 s. 4. Fee 0.0695 p(1-p). 5. No settlement is needed for the verdict; net result to settlement is reported once, beside it.
+- data: Polymarket US /v1/market/slug and the events score feed, keyless; venue settlement. · min n: 300
+- pass: On at least 300 entries over at least 150 matches: pooled mean of at least 0.5c with a match-clustered 95% lower bound above zero, in both sports.
+- controls: Starts only after the uncached-route check passes. A 5 second venue stopgap applies only in periods of raised latency, so 7 s is a cautious case and 2 s the ordinary one. Entries whose ask disappears are counted, not dropped silently. A result where waiting improves the price is reported as such.
+- blocked on: A forward record of the uncached quote in play, after pmus-uncached-slug-quote-is-current passes.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1015 · put-spread-exit-control-weekly-forward
+
+**Claim.** On Alpaca paper, one-lot put credit spreads opened weekly on GLD, USO and XSP and closed by a same-day price ladder at 21 calendar days to expiry are closed by the end of the next session in at least 95% of cases, and none loses more than a declared maximum that includes a closing allowance.
+
+- kind: options-strategy · origin: web sweep 2026-12-23 (spreadexpiry): Successor to T-568: weekly put spreads with a crossed exit at 21 DTE and an honest maximum, https://docs.alpaca.markets/us/docs/options-expiration-0-dte-faq-1, https://docs.alpaca.markets/us/docs/index-options, https://docs.alpaca.markets/us/docs/paper-trading, https://docs.alpaca.markets/us/docs/options-level-3-trading
+- statistic: (a) Share of ended spreads fully closed by the session after the first exit-due session; (b) count of ended spreads with a loss above the declared maximum; (c) mean paid over mid at close as a share of width; (d) reported only: mean P&L per spread with expiry-week clusters.
+- null: On-time closing share at or below 85%
+- procedure: ACCOUNT: a paper account that holds no other option sleeve. ENTRY: first session of each week, listed Friday expiry nearest 35 days inside 30-45, one spread per underlying and expiry. Short strike the highest at or below 95% of spot; width GLD 5, USO 2, XSP 5. Skip if a leg collides with a held leg, a quote is one-sided, one-way quoted cost is above 10% of the mid credit, or the bid-side credit is below 10% of width. Day limit at the mid 45 minutes before the close, halfway at 35, the quoted credit at 25, cancelled at 15 if unfilled. DECLARED MAXIMUM, written at entry from the fill: 100 x (width - credit + 10% of width) + fees; it must fit the sleeve's budget per spread. EXIT DUE: the first session with 21 or fewer calendar days left, or when the quoted cost (short ask minus long bid) is at or below 50% of the credit. On that day: 11:00 ET limit halfway from mid to quoted cost; 14:00 at the quoted cost; 15:30 at the quoted cost plus 0.05, capped at 110% of width and never below 0.01. If still open, repeat the 14:00 and 15:30 steps every session until the broker shows no legs; the state file may be dropped only on that evidence. Confirm that each order has ended before the next is sent. All closing legs carry a close-only position intent. FALLBACK: a second host with a close-only job reads the account at 12:30 and 15:00 ET; if a spread is due, no order is working and the main box shows no heartbeat that day, it sends the 15:30 order. If both are silent, an alert goes to the user with the exact order. DRILLS: on three exit days named at registration the main box is switched off; on one more, the first order is set to miss on purpose, to prove the retry.
+- data: Alpaca paper orders, fills, activities and snapshots; no purchase · min n: 60
+- pass: At 60 ended spreads over at least 15 expiry weeks: at least 95% closed by the session after the due session, none held inside 14 days to expiry, zero losses above the declared maximum, zero assignments, all four drills closed as designed, mean paid over mid at most 5% of width. At least 8 of the 60 must have closed at a loss, else the maximum-loss leg is inconclusive. A single breach fails the test at once. P&L is a separate registered leg, read at 156 ended spreads: mean > 0 with the expiry-week-clustered 95% lower bound > 0.
+- controls: Every ended spread counts, from the broker's own record. Spreads of one week share one box and one shock, so 60 spreads are fewer than 60 independent trials: report the breach bound by expiry week as well. The P&L leg is weakly powered: the held-to-expiry SPY version needed 401 weekly entries for t 1.9 to 2.4, so 156 will most likely be inconclusive, and that is said in advance. XSP is reported apart since it cannot be assigned. TLT is left out on its recorded credits (0.07 to 0.21 on a 2-point width). Opening at the quoted credit pays the spread, which removes the mid-fill bias; journal the step that filled.
+- blocked on: Forward orders. The user's decision on where a second paper key may live. Registration before 2027-01-05.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1018 · gld-tlt-uso-put-spread-exit-bars-2024
+
+**Claim.** Over monthly expiries from March 2024 to December 2026, the T-568 spread on GLD and USO, priced from same-hour option bars less a quoted-cost haircut and closed at 21 days to expiry, earns a positive mean P&L per unit of maximum loss.
+
+- kind: options-strategy · origin: web sweep 2026-12-23 (spreadexpiry): GLD, TLT and USO put spreads: exit days on Alpaca option bars since February 2024, https://docs.alpaca.markets/us/docs/historical-option-data, https://www.tastylive.com/news-insights/Options-Trading-How-to-Cut-Your-Losses-in-Half, https://optionalpha.com/blog/spy-put-credit-spread-backtest
+- statistic: Mean P&L per unit of maximum loss at the 21-day exit, expiry month as the unit; reported: worst 5% at 21 days, 7 days and expiry
+- null: Mean <= 0
+- procedure: Step 1, no P&L: fetch bars for one expired month, confirm they exist, then count months in which both legs have a completed hourly bar at entry. Continue only if at least 25 of the 33 months are priced on each fund. Step 2: entry on the first session with a standard monthly expiry 30-45 days out, both legs from the last hourly bar completed by 15:30 ET. Exit on the first session with 21 or fewer days left. If a leg has no bar that session, use the next session with both; if none before 14 days, book the worse of the spread's intrinsic value plus 10% of width and the last value seen. No trade is dropped after entry. Haircut each side by the median half-spread in the T-568 journal for that fund.
+- data: Alpaca historical option bars (existing key, from February 2024), daily-history-GLD, USO (TLT reported only) · min n: 50
+- pass: Mean > 0 with the expiry-month-clustered 95% lower bound > 0, and the mean without the best month still > 0
+- controls: About 33 months: an inconclusive verdict is likely and is said now. Months in which one leg did not trade at entry are listed with that month's underlying move, to show any selection. The haircut is fixed before prices are read and comes from 2026 rows. A pass supports the successor's P&L leg and does not replace its forward record.
+- blocked on: One-time read-only fetch of option bars and a coverage count.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1019 · xsp-vs-spy-spread-close-above-width
+
+**Claim.** In the last 5 sessions before a Friday expiry, a 5-point put spread with its short strike 1% to 4% in the money shows a smaller quoted closing cost over settlement value (short ask minus long bid, less the mid, over width) on XSP than on SPY.
+
+- kind: market-structure · origin: web sweep 2026-12-23 (spreadexpiry): Cash-settled XSP against SPY in expiry week, https://docs.alpaca.markets/us/docs/index-options, https://cboe.com/tradable-products/sp-500/xsp-options/specifications, https://www.optionseducation.org/strategies/all-strategies/bull-put-spread-credit-put-spread, https://blogs.owen.vanderbilt.edu/vanderbiltbusiness/wp-json/wp/v2/posts/3611
+- statistic: Paired mean difference (XSP minus SPY) of the one-way quoted closing cost as a share of width; reported: share of snapshots with quoted cost above width, and the same for GLD
+- null: Difference >= 0
+- procedure: Two snapshots a session at 11:00 and 15:00 ET, plus 15:30 ET on the expiry day for spreads whose underlying is between the strikes or within 0.5% of the short strike. Same expiry, strikes matched by moneyness. Average within an expiry, then compare expiries. Store both legs' bid, ask and time.
+- data: Forward capture of Alpaca option snapshots · min n: 26
+- pass: Difference < 0 with the 95% interval across expiries below 0, over at least 26 Friday expiries
+- controls: The expiry is the unit, not the snapshot. Drop pairs with a leg quote older than 5 minutes and count them. Skip SPY pairs that span an ex-dividend date. Record columns only, no orders. If XSP fails, cash settlement on XSP is still the way to end a spread at its true maximum.
+- blocked on: Forward option snapshots in expiry week for XSP, SPY and GLD.
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (25)
 
