@@ -900,6 +900,29 @@
    "amendments": [
     "2026-12-23, before any order book was read, after Mandel's review: (1) a run opens no new window after 19 hours and settles the open one before it ends, because the box reader stops a process at 21 hours; the job is resumed nightly, about 75 windows a day, so 500 windows take about seven days. (2) Block prints are left out of the fill rule and counted: Kalshi's trade record carries is_block_trade (docs.kalshi.com, get-trades); the summary also counts how many prints carried the flag. (3) The taker's side is read from taker_outcome_side, falling back to the deprecated taker_side. Statistic, queue rule, minimum n and pass bar unchanged."
    ]
+  },
+  {
+   "id": "PS-032",
+   "slug": "kalshi-15m-coin-race-relative-value",
+   "brief_item": "OVERLOOKED 8; the user's ask of 2026-12-22 for relationships between coins",
+   "parent": null,
+   "family": "Coin Race: 15 cells (5 minutes x 3 edge levels) chosen on the fit half, one hold-out score; the buy-all/sell-all count, coin and side rows are descriptive",
+   "registered_at": "2026-12-23",
+   "status": "registered (job ps032_job.py awaiting review and a run on the box reader)",
+   "prior": 0.12,
+   "claim": "Usable-edge claim: Kalshi's Coin Race (KXCRYPTOLEAD15M, which of BTC, ETH, SOL, XRP and HYPE has the highest 15-minute return) is quoted by fewer makers than the five Up/Down markets, so when its ask is further than a fixed edge from the chance those five markets imply, buying it and holding to settlement pays after the fee.",
+   "trial": {
+    "statistic": "Settled return per contract bought at the ask, in cents, net of the Kalshi 100-lot taker fee, both sides (YES at the ask, NO at 1 - bid), standard error clustered by close time.",
+    "null": "mean <= 0 or t < 2.5 on the hold-out",
+    "fair_price": "As in ps032_job.py: Up/Down mids at the same minute, window-return deviations over the previous 96 settled windows, one common factor over the previous 672 (at least 300), all from Kalshi's own floor_strike and expiration_value. No parameter is tuned.",
+    "procedure": "Windows closing 2026-11-01 to 2026-12-23. Minutes 1, 3, 5, 8, 11; edge after the fee at least 2, 5 or 10 cents; asks 0.03 to 0.97. First half of the days = fit. The cell with the highest fit t is taken among those with n >= 100, mean > 0 and t >= 1.5; if none, the hold-out is not read. The hold-out is scored once.",
+    "min_n": "150 hold-out orders over 100 windows, else too few",
+    "pass": "hold-out mean > 0 with t >= 2.5 AND mean > 0 at the ask one minute later. A pass is a candidate for a forward record with order-book sizes, not for money. Above 10 cents an order it is treated as a leak until the leak is ruled out.",
+    "controls": "The race must have paid the coin with the top Up/Down return in at least 97% of windows, else VOID. Brier score of the model beside the race's own mid, by half and minute. Candles carry no size: thin depth is the main known limit, and traded volume is reported beside the result.",
+    "data": "Kalshi /markets and /markets/candlesticks through the signed read-only reader, about 1,310 calls, at most 1,700. No Coin Race price or result had been read by us before this row; two third-party pages were read for the rules, one of which shows a tally of wins by coin over 96 windows, not used."
+   },
+   "amendments": [],
+   "results": []
   }
  ]
 }
