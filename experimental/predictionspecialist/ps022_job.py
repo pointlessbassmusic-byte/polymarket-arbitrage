@@ -163,10 +163,10 @@ def job(reader, out_dir):
             except Exception as e:
                 if type(e).__name__ == "Refused":
                     raise
-                # any other HTTP or network error (a passing 404, a 5xx, a timeout): try again, give up after five in a row
+                # any other HTTP or network error (a 5xx, a timeout, or the 404 of a book listed up to 4 minutes late): try again, give up after 20 in a row, about 5 minutes
                 st["failed"], row_err, last_tt = st.get("failed", 0) + 1, row_err + 1, None
                 st["last_error"] = (type(e).__name__ + ": " + str(e))[:160] + f" | window {tick} / {slug}"
-                if row_err < 5:
+                if row_err < 20:
                     nap(15)
                     continue
                 st["skipped"] = st.get("skipped", 0) + 1

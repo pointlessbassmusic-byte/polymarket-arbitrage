@@ -11,7 +11,7 @@
    "family": "maker (with T-933, PS-002)",
    "registered_at": "2026-12-21",
    "prior": 0.15,
-   "status": "inconclusive pending the registered non-block filter (meets the bar without it; upper bound only, not a usable edge); unlocks PS-031",
+   "status": "passed as an upper bound only, block filter applied (it removed nothing); not a usable edge; PS-031 decides",
    "claim": "T-947 verbatim: on a seeded random draw of settled KXBTC15M markets and KXBTCD hourly events closing 2026-10-28..2026-12-15, the resting side of public non-block prints priced 0.10-0.90 and more than 60 s before close earns a positive count-weighted mean +5 minute markout per contract.",
    "trial": {
     "statistic": "count-weighted mean maker markout at +5 min, cents per contract: s_maker x (two-sided mid at t+5 - print yes price), maker side opposite the taker side; SE clustered by UTC close hour pooled across both series. Reported rows: +1, +2, +15 min, to settlement, equal weight per market, the 0.0175 p(1-p) maker-fee sensitivity, by minutes to close (the brief's 'where is quoting safe' question: >30, 15-30, 5-15, 1-5 min) and by price band (0.10-0.30, 0.30-0.70, 0.70-0.90).",
@@ -37,6 +37,11 @@
      "at": "2026-12-23",
      "verdict": "NOTE: read as INCONCLUSIVE until the registered filter is applied",
      "summary": "Mandel entered T-947 as inconclusive, and this desk agrees: the claim says non-block prints, and block prints were not removed; T-947 also names taker_outcome_side, while the job read the older taker_side field; the overlap with T-933's private tickers is uncounted. My line above that the job 'had no flag' for block prints is right about the job, but Kalshi's record does carry one (is_block_trade). ps001_job.nonblock repeats the same draw and score from the box's cached responses with both corrected, at no reader call. It is a correction of the run to its registration, not a new test: the bar is unchanged, it is read once, and whichever way it falls it replaces the figures above. To be read beside the headline: BTC at +15 minutes, hourly markets only, is -1.80c (t -2.4)."
+    },
+    {
+     "at": "2026-12-23",
+     "verdict": "PASS on the registered bar, which is an upper bound (the inconclusive note is closed)",
+     "summary": "The registered filter was applied to the same cached draw, with no reader call (reports/PS-001_nonblock_summary.json, read once). It removed nothing: no kept print carried the block flag, none lacked it, and taker_side never differed from taker_outcome_side, so the kept prints (427,754 over 337 close hours) are the same as before. BTC +5 minutes +2.14c a contract (se 0.69, t 3.10, 312 close hours); halves +2.44c (t 2.7) and +1.87c (t 1.8); equal weight per market +0.99c (t 4.1); ETH twin +1.02c (t 1.5), halves +1.45c and +0.68c. The bar is met. What this does and does not say is unchanged: every print is credited to the maker as if at the front of the queue, so it bounds the return of a resting order from above and is not a usable edge. The BTC hourly rows show nothing (+5 minutes -0.03c) and +15 minutes is -1.80c (t -2.4). The overlap with T-933's private tickers is still uncounted. PS-031 (back of the queue) is the test that decides."
     }
    ]
   },
@@ -119,7 +124,8 @@
     "2026-12-21, before any candle was fetched: the batch candle endpoint caps tickers x minutes at 10,000, so the final 12 minutes are pulled in groups of 11 close times across the five series. Group B (hourly ladders of ETH, SOL, XRP, DOGE) is deferred: at this read budget it is about a day of calls. The primary cell is group A and is unaffected.",
     "2026-12-21, still before any candle was fetched: measured budget is about one Kalshi call a minute, so the full set (423 blocks) is 7+ hours. The 423 blocks of 11 consecutive close times are shuffled with seed 20261221 and pulled in that order. The verdict is scored ONCE, on the first 190 blocks (about 2,090 close times, 10,000 markets), a size fixed now; no earlier look at returns. If the pull continues past 190 blocks, the all-data row is reported as a replication row and does not replace the verdict. 'No sampling for group A' in the trial is superseded by this.",
     "2026-12-22, before any group B candle is read: group B (hourly ladders KXETHD, KXSOLD, KXXRPD, KXDOGED, every strike, the same rule and cells) can now run as a bounded job on the box's signed read-only reader, ps004b_job.py, at most 2,500 calls, on every close hour of the registered window (no draw needed). These cells belong to the family already judged: the primary cell (group A, m=3) is NOT SUPPORTED and that verdict does not change. Group B is reported as the remaining registered cells against the same deflated bar (t >= 3.0); a cell above it would be a candidate for one held-out read on later dates, as PS-005 was for group A, not a result. On a ladder most strikes far from the money sit above 0.99 and are not entered; strikes of one hour share one move, which the close-time clustering covers.",
-    "2026-12-22: the first run of ps004b_job.py on the box failed with HTTP 414 (too many tickers in one request) before any candle was returned. Code change only: 40 tickers a call; the call bound becomes 6,000 (about 4,000 expected). Nothing was read."
+    "2026-12-22: the first run of ps004b_job.py on the box failed with HTTP 414 (too many tickers in one request) before any candle was returned. Code change only: 40 tickers a call; the call bound becomes 6,000 (about 4,000 expected). Nothing was read.",
+    "2026-12-23: the second box run of ps004b_job.py stopped at its bound of 6,000 calls with no row written; nothing was read. My estimate of 4,000 calls was too low (more strikes an hour than assumed). The answers are cached, so the same approved file, unchanged, resumes where it stopped; it needs one more run, perhaps two."
    ],
    "results": [
     {
@@ -648,7 +654,7 @@
    "family": "cross-venue gap (one primary cell; fee variants descriptive)",
    "registered_at": "2026-12-22",
    "prior": 0.05,
-   "status": "registered (job ps022_job.py awaiting a run on the box reader)",
+   "status": "incomplete, 34 of 65 windows, not scored (job fixed 2026-12-23, awaiting re-approval and a resume)",
    "claim": "Usable-edge claim, as PS-020: on the BTC 15-minute Up/Down window (the same contract on both venues, PS-006), the Kalshi and Polymarket US books read in the same second show a locked gap of at least 1c after both taker fees, with at least 10 contracts at both quotes, in >= 1% of polls.",
    "trial": {
     "statistic": "per poll: g = 1 - [ask(YES, venue A) + ask(NO, venue B) + fee_A + fee_B], best of the two directions; Kalshi fee ceil(7 x 100 x p x (1-p))/100 cents a contract, Polymarket US fee 0.11 p(1-p) (primary; 0.0695 and 0.0695 with the 70% rebate beside it); size = the smaller of the two quote sizes in the chosen direction. Reported: share of polls with g > 0, g >= 1c, g >= 1c with size >= 10 and >= 100, windows with a gap, the largest gaps, run lengths in consecutive 30 s polls, mid-difference mean and sd, both spreads, the copy's median age, and the primary share in each half.",
@@ -662,7 +668,8 @@
    "amendments": [
     "2026-12-22: the first run on the box stopped after one window with an HTTP error (26 polls). Mandel relayed the interim summary and I also saw it while reading the status branch: 25 valid polls, mid difference mean -0.48c, sd 2.44c, spreads 1.0c and 1.08c, one poll with a gap. That is one window and is not a reading of the result; it is disclosed because the statistic was seen before the minimum n. Code change only: a window in which either read fails with an error other than the reader's Refused is skipped and counted (windows_skipped_on_error, last_error in the summary), and six failed windows in a row stop the run. The statistic, validity rule, bounds and pass bar are unchanged; the rows already recorded are kept.",
     "2026-12-23, before any poll of the new run: the second box run stopped at 17:15Z on 2026-12-22 with 554 valid polls over 23 windows (minimum 1,000 over 60), so it is incomplete and not scored. Cause: the gateway answers 404 now and then for a window that IS listed (this desk's own recorder read the 17:15Z window 12 times out of 15), and the job dropped a whole window at the first such answer; 20 windows went that way and six in a row stopped it. Disclosure: while reading the status branch I saw the interim statistic (gap of 1c or more with size 10 at the 0.11 fee in 1.26% of polls, 7 windows, second half 0.68%). Because it was seen, those 554 polls are NOT used: the new run starts an empty record (raw/ps022_v3) with fresh call bounds. Code: a failed read is tried again after 15 s, a window is given up after five failures in a row, six such windows still stop the run; the run ends itself at 65 windows instead of 80 so that it fits inside one 20-hour run (about 24 polls a window). Statistic, validity rule, minimum n (1,000 polls over 60 windows) and pass bar unchanged.",
-    "2026-12-23, before any poll of the new run, after Mandel's review: the summary now carries counts only until the record is complete (65 windows and at least 1,000 valid polls); the statistic is computed and written once, then."
+    "2026-12-23, before any poll of the new run, after Mandel's review: the summary now carries counts only until the record is complete (65 windows and at least 1,000 valid polls); the statistic is computed and written once, then.",
+    "2026-12-23, statistic not seen (the summary carries counts only): the v3 run stopped at 15:17Z with 34 of 65 windows after six windows in a row failed. Cause, measured on this desk's own recorder: the gateway lists a new window's book late in busy hours, up to 4 minutes into the window (13:00Z to 15:15Z: every window was missing for its first 1 to 4 minutes, then answered every read), while the job gave a window up after about 75 seconds. Code: a window is given up after 20 failures in a row (about 5 minutes) instead of 5. The 34 windows are kept and the run resumes from them. Those late-listed windows lose their first minutes, and windows skipped so far were skipped for being listed late, not for their prices. Statistic, validity rule, minimum n and pass bar unchanged."
    ]
   },
   {
@@ -734,7 +741,7 @@
    "family": "180 taker cells, fit/hold-out",
    "registered_at": "2026-12-22",
    "prior": 0.04,
-   "status": "registered (job ps025_job.py awaiting a run on the box reader)",
+   "status": "not_supported",
    "claim": "Usable-edge claim: on Kalshi's 15-minute crypto windows, when a leader (BTC, or the average of the other four coins) leans hard one way at minute m and a coin's own book leans less, buying that coin in the leader's direction (follow) or against it (fade) at the NEXT minute's ask earns a positive settled return after the taker fee. Prior 0.04: the five books are quoted by the same market makers off the same feeds, each coin has its own strike, and a taker pays about 1.5c.",
    "trial": {
     "statistic": "per coin-window and cell: leader lean L = BTC's YES mid at minute m (BTC itself excluded), or the mean YES mid of the other four coins; condition |L - 0.5| >= lean - 0.5 and (|L - 0.5| minus the coin's own lean in the leader's direction) >= gap; side = leader's direction (follow) or the opposite (fade); bought at the ask of the candle one minute later, 0.05 to 0.95, held to settlement, net of ceil(7 x 100 x p x (1-p))/100 cents. Mean, standard error clustered by close time.",
@@ -745,7 +752,14 @@
     "pass": "a selected cell with hold-out n >= 300, mean > 0 and clustered t >= 2.5. A pass is a candidate: it needs size at the quote and a forward read before it goes further, and it goes to Mandel. If nothing is selected or nothing clears, that is the verdict.",
     "controls": "the price traded is one minute after the price that sets the condition; both books come from the same candle stamps, so the roughly 30 s stamp uncertainty is common to leader and follower; fit/hold-out split by date fixed before the fit; the family is finite and in the code.",
     "data": "the box cache of PS-023 (no new calls)"
-   }
+   },
+   "results": [
+    {
+     "at": "2026-12-23",
+     "verdict": "NOT SUPPORTED",
+     "summary": "Read once, status complete (reports/PS-025_summary.json). 180 cells on 13,040 fit coin-windows: 132 had 500 entries, 59 were positive, none reached t 2.5, so nothing was selected and the hold-out half was not read. Best cell: BTC at 0.70 or more at minute 8, coin 10c behind, FADE the leader: +2.69c, t 2.02, n 1,961; the best of 180 cells is expected to reach about that by chance. Following BTC into a lagging coin loses clearly: -5.4 to -6.1c a contract, t about -5.3, n 2,591 to 3,349 (fit half only, descriptive). The lagging coin is not late; its own strike already explains the gap. The mirror image does not pay after two spreads and the fee."
+    }
+   ]
   },
   {
    "id": "PS-026",
@@ -782,7 +796,7 @@
    "family": "two judged cells (streak taker; favourite with 3 minutes left) on four series; liveness is descriptive",
    "registered_at": "2026-12-22",
    "prior": 0.06,
-   "status": "registered (job ps027_job.py awaiting a run on the box reader)",
+   "status": "not_supported",
    "claim": "Usable-edge claims on KXGOLD15M, KXEURUSD15M, KXGBPUSD15M and KXNEAR15M, 2026-10-28 to 2026-12-21: (b) after a streak of 3 or more, buying the reversal side at the minute-1 ask earns a positive return after the taker fee; (c) buying the favourite at an ask of 0.95-0.99 with 3 minutes left earns a positive return after the fee. Prior 0.06 each: both failed on the five large coins, but these books are thinner and three of them settle on a Pyth price at the exact close with no 60-second average, so the last minutes carry more risk and possibly a different price for it. The pointer (seven visible leaderboard accounts trading these series) is self-selected and is not evidence.",
    "trial": {
     "statistic": "(a) per series: windows listed, windows a day, contracts traded, share of windows with a two-sided quote and the spread at minutes 1, 5, 10, 14. (b) exactly ps023_job.score: streaks from Kalshi results over consecutive listed windows, reversal side at the minute-1 candle ask (0.05-0.95), taker net of ceil(7 x 100 x p x (1-p))/100 cents, clustered by close time, halves, by streak length, by series, control, and the maker bound rows. (c) favourite side with an ask of 0.95-0.99 at the candle ending 5, 3, 2, 1 minutes before the close, held to settlement, same fee, clustered by close time; halves and by series for the 3-minute cell.",
@@ -792,7 +806,14 @@
     "pass": "(b) as PS-023: mean > 0, t >= 3.0, both halves, at least 3 of the 4 series positive. (c) mean > 0, t >= 3.0, both halves. A pass is a candidate for one held-out read on later dates plus a size check at the quote; it goes to Mandel. The other favourite lead times and the maker rows gate nothing.",
     "controls": "statistics and code reused unchanged from tests already scored on other series, so there is no tuning here; one read; windows that are not listed (overnight or weekend gaps on FX and gold) break a streak instead of bridging it; minute-candle stamps may be about 30 s off.",
     "data": "Kalshi /series, /markets and /markets/candlesticks through the box's signed read-only reader"
-   }
+   },
+   "results": [
+    {
+     "at": "2026-12-23",
+     "verdict": "NOT SUPPORTED (both judged cells)",
+     "summary": "Read once, status complete, 801 calls (reports/PS-027_summary.json). Fee quadratic x1 on all four series. (b) Reversal after 3 or more: -0.84c a contract, t -0.98, n 3,626 over 2,517 close times; halves -2.04c and +0.36c; 1 of 4 series positive (gold +1.21c, t 0.7). (c) Favourite at 0.95-0.99 with 3 minutes left: -0.12c, t -0.50, n 4,167 over 2,869 close times; halves +0.13c and -0.38c. With 1 minute left it is -0.91c (t -2.8). Liveness: all four trade in every listed window; median contracts a window 503,138 gold, 44,401 NEAR, 9,078 EURUSD, 6,364 GBPUSD; spread 1c on gold and NEAR, 2c on the two currencies. Maker rows (bounds): a bid filled only when the price trades through loses 8.0c (t -6.9), while the orders never touched would have made 15.6c: the fills are the losers."
+    }
+   ]
   },
   {
    "id": "PS-028",
@@ -833,7 +854,7 @@
    "family": "two judged cells (streak taker; favourite with 3 minutes left) on eight series; third use of these two cells after PS-023/PS-005 and PS-027; liveness is descriptive",
    "registered_at": "2026-12-22",
    "prior": 0.05,
-   "status": "registered (job ps029_job.py awaiting review and a run on the box reader)",
+   "status": "not_supported",
    "claim": "The two usable-edge claims of PS-027 on KXSILVER15M, KXWTI15M, KXBRENT15M, KXNATGAS15M, KXHYPE15M, KXBNB15M, KXZEC15M and KXADA15M, 2026-10-28 to 2026-12-21: (b) after a streak of 3 or more, buying the reversal side at the minute-1 ask earns a positive return after the taker fee; (c) buying the favourite at an ask of 0.95-0.99 with 3 minutes left earns a positive return after the fee. Prior 0.05: both failed on the five large coins. Registered before any price or outcome on these series was read and before any PS-027 result. Leaderboard money seen in silver (Mandel, T-989) is self-selected and is not evidence.",
    "trial": {
     "statistic": "(a) per series: windows listed, windows a day, contracts traded, share of windows with a two-sided quote and the spread at minutes 1, 5, 10, 14. (b) exactly ps023_job.score: streaks from Kalshi results over consecutive listed windows, reversal side at the minute-1 candle ask (0.05-0.95), taker net of ceil(7 x 100 x p x (1-p))/100 cents, clustered by close time, halves, by streak length, by series, control, and the maker bound rows. (c) favourite side with an ask of 0.95-0.99 at the candle ending 5, 3, 2, 1 minutes before the close, held to settlement, same fee, clustered by close time; halves and by series for the 3-minute cell.",
@@ -843,7 +864,14 @@
     "pass": "(b) mean > 0, t >= 3.2 (raised from 3.0 because the same cell is judged a third time), both halves, at least 6 of the 8 series positive. (c) mean > 0, t >= 3.2, both halves. A pass is a candidate for one held-out read on later dates plus a size check at the quote; it goes to Mandel. Single-series rows, the other lead times and the maker rows gate nothing.",
     "controls": "statistics and code reused unchanged from tests already scored on other series, so there is no tuning here; one read; windows that are not listed (overnight or weekend gaps on the commodities) break a streak instead of bridging it; minute-candle stamps may be about 30 s off.",
     "data": "Kalshi /series, /markets and /markets/candlesticks through the box's signed read-only reader"
-   }
+   },
+   "results": [
+    {
+     "at": "2026-12-23",
+     "verdict": "NOT SUPPORTED (both judged cells)",
+     "summary": "Read once, status complete, 874 calls (reports/PS-029_summary.json). KXADA15M had no window in the period, so seven series were read; fee quadratic x1. (b) Reversal after 3 or more: -0.63c a contract, t -0.96, n 7,295 over 3,622 close times; both halves negative (-1.13c, -0.13c); 2 of 7 series positive (silver +0.99c, WTI +0.69c, both t below 0.6). (c) Favourite at 0.95-0.99 with 3 minutes left: -0.07c, t -0.35, n 7,633 over 3,915 close times; halves -0.20c and +0.07c. Maker rows: through-fills lose 7.3c (t -8.4). With PS-004, PS-005, PS-023 and PS-027 the two cells have now failed on 16 series."
+    }
+   ]
   },
   {
    "id": "PS-030",

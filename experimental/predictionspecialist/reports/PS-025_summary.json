@@ -1,0 +1,154 @@
+{
+ "test": "PS-025",
+ "status": "complete",
+ "split": "2026-11-24T12:00Z",
+ "rows": {
+  "cells": 180,
+  "fit_windows": 13040,
+  "holdout_windows": 13040,
+  "fit_positive": 59,
+  "fit_with_500": 132,
+  "fit_top10": [
+   {
+    "cell": "leader=btc min=8 lean>=0.70 gap>=0.10 fade",
+    "n": 1961,
+    "close_times": 940,
+    "mean_c": 2.686,
+    "se_c": 1.329,
+    "t": 2.02,
+    "mean_ask": 0.438
+   },
+   {
+    "cell": "leader=btc min=6 lean>=0.60 gap>=0.20 fade",
+    "n": 1106,
+    "close_times": 668,
+    "mean_c": 3.072,
+    "se_c": 1.655,
+    "t": 1.86,
+    "mean_ask": 0.5768
+   },
+   {
+    "cell": "leader=btc min=6 lean>=0.60 gap>=0.10 fade",
+    "n": 2270,
+    "close_times": 1116,
+    "mean_c": 2.38,
+    "se_c": 1.288,
+    "t": 1.85,
+    "mean_ask": 0.4783
+   },
+   {
+    "cell": "leader=others min=2 lean>=0.80 gap>=0.20 follow",
+    "n": 6,
+    "close_times": 6,
+    "mean_c": 22.973,
+    "se_c": 12.954,
+    "t": 1.77,
+    "mean_ask": 0.5883
+   },
+   {
+    "cell": "leader=btc min=8 lean>=0.60 gap>=0.10 fade",
+    "n": 2591,
+    "close_times": 1235,
+    "mean_c": 2.02,
+    "se_c": 1.149,
+    "t": 1.76,
+    "mean_ask": 0.4885
+   },
+   {
+    "cell": "leader=btc min=6 lean>=0.60 gap>=0.05 fade",
+    "n": 3180,
+    "close_times": 1390,
+    "mean_c": 1.96,
+    "se_c": 1.123,
+    "t": 1.74,
+    "mean_ask": 0.4245
+   },
+   {
+    "cell": "leader=btc min=8 lean>=0.80 gap>=0.10 fade",
+    "n": 1304,
+    "close_times": 642,
+    "mean_c": 2.682,
+    "se_c": 1.643,
+    "t": 1.63,
+    "mean_ask": 0.381
+   },
+   {
+    "cell": "leader=btc min=8 lean>=0.70 gap>=0.05 fade",
+    "n": 2598,
+    "close_times": 1138,
+    "mean_c": 1.793,
+    "se_c": 1.169,
+    "t": 1.53,
+    "mean_ask": 0.3823
+   },
+   {
+    "cell": "leader=btc min=8 lean>=0.60 gap>=0.05 fade",
+    "n": 3352,
+    "close_times": 1468,
+    "mean_c": 1.491,
+    "se_c": 1.029,
+    "t": 1.45,
+    "mean_ask": 0.4345
+   },
+   {
+    "cell": "leader=others min=10 lean>=0.80 gap>=0.10 fade",
+    "n": 992,
+    "close_times": 864,
+    "mean_c": 1.975,
+    "se_c": 1.488,
+    "t": 1.33,
+    "mean_ask": 0.3797
+   }
+  ],
+  "fit_bottom5": [
+   {
+    "cell": "leader=btc min=8 lean>=0.60 gap>=0.05 follow",
+    "n": 3349,
+    "close_times": 1466,
+    "mean_c": -5.359,
+    "se_c": 1.03,
+    "t": -5.2,
+    "mean_ask": 0.5775
+   },
+   {
+    "cell": "leader=btc min=8 lean>=0.60 gap>=0.10 follow",
+    "n": 2591,
+    "close_times": 1235,
+    "mean_c": -6.019,
+    "se_c": 1.149,
+    "t": -5.24,
+    "mean_ask": 0.5241
+   },
+   {
+    "cell": "leader=btc min=6 lean>=0.60 gap>=0.05 follow",
+    "n": 3178,
+    "close_times": 1388,
+    "mean_c": -6.051,
+    "se_c": 1.126,
+    "t": -5.38,
+    "mean_ask": 0.5875
+   },
+   {
+    "cell": "leader=btc min=4 lean>=0.60 gap>=0.20 fade",
+    "n": 685,
+    "close_times": 439,
+    "mean_c": 0.005,
+    "se_c": 2.226,
+    "t": 0.0,
+    "mean_ask": 0.5701
+   },
+   {
+    "cell": "leader=btc min=4 lean>=0.70 gap>=0.10 fade",
+    "n": 1025,
+    "close_times": 534,
+    "mean_c": -0.008,
+    "se_c": 1.981,
+    "t": -0.0,
+    "mean_ask": 0.4181
+   }
+  ],
+  "selected": [],
+  "verdict": "nothing selected on the fit half; the hold-out half was not read"
+ },
+ "note": "cents per contract, bought at the next minute's ask, held to settlement, net of the Kalshi 100-lot taker fee; clusters = close times"
+}
