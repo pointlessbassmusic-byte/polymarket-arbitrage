@@ -68,7 +68,8 @@ def entries(row: dict, tag: str) -> dict:
             lo0, hi0 = min(lo0, m0), max(hi0, m0)
         if t < t0 + 60 * cfg["wait"]:
             continue
-        n = q.get(t + 60)
+        n_t = t + 60
+        n = q.get(n_t)
         m0 = (q[t][0] + 1 - q[t][1]) / 2
         lo0, hi0 = min(lo0, m0), max(hi0, m0)
         back = [q[u] for u in range(t - 60 * cfg["back"], t + 1, 60) if u in q and q[u][0] + q[u][1] - 1 <= MAX_SPREAD + EPS]
@@ -81,7 +82,7 @@ def entries(row: dict, tag: str) -> dict:
                 p = n[s]
                 if c not in out and 0.05 <= p <= 0.95:
                     w = won if s == 0 else 1 - won
-                    out[c] = dict(p=p, win=w, hour=t0 // 3600, day=t0 // 86400, r=w - p - FEE * p * (1 - p), r_app=w - p - FEE_APP * p * (1 - p))
+                    out[c] = dict(p=p, win=w, t=n_t, side=s, hour=t0 // 3600, day=t0 // 86400, r=w - p - FEE * p * (1 - p), r_app=w - p - FEE_APP * p * (1 - p))
     return out
 
 

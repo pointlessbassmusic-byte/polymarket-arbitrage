@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `ab9e626863b44036`). 930 theories. supported 73, not_supported 364, inconclusive 67, untested 100, blocked 301, parked 25.
+Rendered from `registry.json` (hash `b6b69d6682c967bb`). 932 theories. supported 73, not_supported 366, inconclusive 67, untested 100, blocked 301, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1161,7 +1161,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2159b783: supported — close-read rule 2006-07 on: non-down entries 340 on 263 dates earn +3.6 bp over matched drift (t 0.39, halves +2.6/+4.6); down entries 2486 earn +29.0 bp (t 6.09); down minus non-down +25.4 bp (t 2.46), per unit of volatility t 2.37. Verdict B: down days earn more. Earns a forward shadow at most; every period has been read by the family
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (364)
+## Not Supported (366)
 
 ### T-02 · longshot-bias
 
@@ -6817,6 +6817,36 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b25_racket_resting_bids
 - result X-07b79b0d: not_supported — 8755 matches; bid at the best bid, no fee, filled only when the ask came down to it within 10 minutes, held to the end; cents a share. First period: tennis F1 -2.4c (t -1.2, 649 filled of 926; +1.6c if all had filled); tennis F2 -0.6c (t -0.4, 756 filled of 1223; +2.1c if all had filled); tennis D3 -2.3c (t -1.3, 692 filled of 988; +0.8c if all had filled); tennis D6 -1.2c (t -0.8, 718 filled of 977; +1.6c if all had filled); table-tennis F1 -6.9c (t -3.9, 791 filled of 1090; +2.5c if all had filled); table-tennis F2 -5.2c (t -3.9, 926 filled of 1383; +1.7c if all had filled); table-tennis D3 -6.0c (t -2.5, 352 filled of 509; +2.3c if all had filled); table-tennis D6 -5.1c (t -2.9, 661 filled of 913; +1.8c if all had filled). No cell cleared the first period, so the second was not opened. Passed: none. Not done: queue position, displayed size, moves inside a minute
 - note: Registered 2026-12-23 after T-992's first period was read and before any resting-bid figure was computed.
+
+### T-997 · racket-inplay-exit-rules
+
+**Claim.** In play in tennis or table tennis on Polymarket US, some simple exit (a profit target, a stop, both, a trailing stop, a time limit or selling near certainty) (a) turns an entry of T-992 profitable after both fees, or (b) at least beats holding the same position to the end.
+
+- kind: microstructure · origin: user instruction 2026-12-22: focus on the most profitable entry and exit for all recorded matches, T-992 held every position to the end; T-994 tests exits only with serve data
+- statistic: cents a share, paired by position: (a) net result with the exit; (b) net result with the exit less net result held. Larger of the hour and day errors
+- null: (a) mean <= 0; (b) mean difference <= 0
+- procedure: T-992's bundle and entries for U1, U2, UL, F1, F2, D3 in both sports (first trigger a match and cell, bought at the next minute's ask). From the minute after the purchase, each stored minute is checked against the best bid (one minus the other side's ask): up10 (bid at least 10c above the price paid), up20, down10 (at least 10c below), up10_down10, up20_down10, trail10 (10c under the highest bid since the purchase, once that is above the price paid), min15 (15 minutes), at95 (bid 0.95 or more). The sale is made at the bid of the next stored minute, at most five minutes later, fee 0.0695 x p x (1-p); without one the position is held. 96 pairs of entry and exit
+- data: pmus-rackets-minute-2026-12-22 · min n: 300
+- pass: selection on the first period (before 2026-11-11): (a) mean > 0 with t >= 2; (b) mean difference > 0 with t >= 2.5; at most four pairs each, by t, on at least 300 positions. Each read once on the second period: mean > 0 and Holm p < 0.05 within (a) and within (b)
+- controls: The first period was used for T-992's entries held to the end, so it only selects. The second period has not been opened. (b) alone is not a trade: a smaller loss is still a loss, and its use is to choose how a live test ends its positions. Displayed size at the bid is not known. A table tennis pass is suspect
+- harness: b26_racket_exits
+- result X-a148d36d: not_supported — 8755 matches, 96 pairs of entry and exit, both fees 0.0695. First period, mean gain of each exit over holding across the six entries: tennis up10 -1.2c, tennis up20 -0.5c, tennis down10 -1.8c, tennis up10_down10 -2.1c, tennis up20_down10 -2.2c, tennis trail10 -2.0c, tennis min15 -1.9c, tennis at95 -0.5c, table-tennis up10 -1.2c, table-tennis up20 -1.0c, table-tennis down10 -1.4c, table-tennis up10_down10 -1.9c, table-tennis up20_down10 -1.7c, table-tennis trail10 -1.1c, table-tennis min15 -0.8c, table-tennis at95 -0.2c. Best net: tennis F2 up20 -0.2c (t -0.2); table-tennis F2 up20 -0.3c (t -0.4); table-tennis D3 at95 -0.4c (t -0.2); table-tennis F1 at95 -0.5c (t -0.4). Second period: nothing selected, not opened. Passed (a) profitable: none; (b) better than holding: none. Not done: displayed size at the bid, moves inside a minute
+- note: Registered 2026-12-23 before any exit was computed on this bundle.
+
+### T-998 · tennis-half-price-stop-against-holding
+
+**Claim.** In play in tennis on Polymarket US, selling a position once it is worth half of what was paid (the live sleeve's half_stop) leaves less money than holding the same position to the end.
+
+- kind: microstructure · origin: the live tennis sleeve: 36 of 66 closed bets ended by half_stop for -14.02 dollars at 2026-12-23T00:37Z, T-997 did not contain this rule; none of its eight exits beat holding
+- statistic: cents a share, net result with the stop less net result held, over every position (a position never stopped counts 0); larger of the hour, day and match errors
+- null: mean difference >= 0
+- procedure: T-997's code, bundle and tennis entries (U1, U2, UL, F1, F2, D3), pooled. Seen on one stored minute (bid at or below half the price paid), sold at the next stored minute's bid within five minutes, fee 0.0695 x p x (1-p). Read once on the second period (from 2026-11-11), which has not been opened. The first period, table tennis and each cell are printed beside it, not judged
+- data: pmus-rackets-minute-2026-12-22 · min n: 1000
+- pass: mean difference < 0 with t <= -2 on the second period
+- controls: A match can hold several positions through its cells, so the match is a cluster. The live rule samples every 15 seconds, not every minute, so it sells nearer the trigger. The live entries are a model's, not these. Holding risks the rest of the stake, never more than the stake
+- harness: b26_tennis_half_stop
+- result X-f5c5c5f0: not_supported — The half-price stop less holding, tennis, from 2026-11-11: -0.81c a share (t -1.9, n 6838, 4033 sold at 17c on average, 18% of those won). By cell: U1 -0.9c (t -1.3); U2 -2.1c (t -2.2); UL -1.8c (t -2.0); F1 +0.1c (t 0.1); F2 -0.2c (t -0.3); D3 +0.1c (t 0.1). Not judged: before that day -1.37c a share (t -2.5, n 6359, 3786 sold at 18c on average, 19% of those won); table tennis -0.52c a share (t -1.4, n 6492, 3540 sold at 15c on average, 15% of those won). Not done: the live entries themselves, sales inside a minute
+- note: Registered 2026-12-23 after T-997's first period was read and before this rule was computed on any period.
 
 ## Inconclusive (67)
 

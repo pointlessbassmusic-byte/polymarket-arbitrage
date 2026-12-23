@@ -42760,6 +42760,66 @@
    ],
    "parent": "T-992",
    "notes": "Registered 2026-12-23 after T-992's first period was read and before any resting-bid figure was computed."
+  },
+  {
+   "id": "T-997",
+   "slug": "racket-inplay-exit-rules",
+   "kind": "microstructure",
+   "claim": "In play in tennis or table tennis on Polymarket US, some simple exit (a profit target, a stop, both, a trailing stop, a time limit or selling near certainty) (a) turns an entry of T-992 profitable after both fees, or (b) at least beats holding the same position to the end.",
+   "origin": [
+    "user instruction 2026-12-22: focus on the most profitable entry and exit for all recorded matches",
+    "T-992 held every position to the end; T-994 tests exits only with serve data"
+   ],
+   "trial": {
+    "statistic": "cents a share, paired by position: (a) net result with the exit; (b) net result with the exit less net result held. Larger of the hour and day errors",
+    "null": "(a) mean <= 0; (b) mean difference <= 0",
+    "procedure": "T-992's bundle and entries for U1, U2, UL, F1, F2, D3 in both sports (first trigger a match and cell, bought at the next minute's ask). From the minute after the purchase, each stored minute is checked against the best bid (one minus the other side's ask): up10 (bid at least 10c above the price paid), up20, down10 (at least 10c below), up10_down10, up20_down10, trail10 (10c under the highest bid since the purchase, once that is above the price paid), min15 (15 minutes), at95 (bid 0.95 or more). The sale is made at the bid of the next stored minute, at most five minutes later, fee 0.0695 x p x (1-p); without one the position is held. 96 pairs of entry and exit",
+    "data": "pmus-rackets-minute-2026-12-22",
+    "min_n": 300,
+    "pass": "selection on the first period (before 2026-11-11): (a) mean > 0 with t >= 2; (b) mean difference > 0 with t >= 2.5; at most four pairs each, by t, on at least 300 positions. Each read once on the second period: mean > 0 and Holm p < 0.05 within (a) and within (b)",
+    "controls": "The first period was used for T-992's entries held to the end, so it only selects. The second period has not been opened. (b) alone is not a trade: a smaller loss is still a loss, and its use is to choose how a live test ends its positions. Displayed size at the bid is not known. A table tennis pass is suspect"
+   },
+   "experiments": [
+    "b26_racket_exits"
+   ],
+   "testable_now": false,
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "X-a148d36d"
+   ],
+   "parent": "T-992",
+   "notes": "Registered 2026-12-23 before any exit was computed on this bundle."
+  },
+  {
+   "id": "T-998",
+   "slug": "tennis-half-price-stop-against-holding",
+   "kind": "microstructure",
+   "claim": "In play in tennis on Polymarket US, selling a position once it is worth half of what was paid (the live sleeve's half_stop) leaves less money than holding the same position to the end.",
+   "origin": [
+    "the live tennis sleeve: 36 of 66 closed bets ended by half_stop for -14.02 dollars at 2026-12-23T00:37Z",
+    "T-997 did not contain this rule; none of its eight exits beat holding"
+   ],
+   "trial": {
+    "statistic": "cents a share, net result with the stop less net result held, over every position (a position never stopped counts 0); larger of the hour, day and match errors",
+    "null": "mean difference >= 0",
+    "procedure": "T-997's code, bundle and tennis entries (U1, U2, UL, F1, F2, D3), pooled. Seen on one stored minute (bid at or below half the price paid), sold at the next stored minute's bid within five minutes, fee 0.0695 x p x (1-p). Read once on the second period (from 2026-11-11), which has not been opened. The first period, table tennis and each cell are printed beside it, not judged",
+    "data": "pmus-rackets-minute-2026-12-22",
+    "min_n": 1000,
+    "pass": "mean difference < 0 with t <= -2 on the second period",
+    "controls": "A match can hold several positions through its cells, so the match is a cluster. The live rule samples every 15 seconds, not every minute, so it sells nearer the trigger. The live entries are a model's, not these. Holding risks the rest of the stake, never more than the stake"
+   },
+   "experiments": [
+    "b26_tennis_half_stop"
+   ],
+   "testable_now": false,
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "X-f5c5c5f0"
+   ],
+   "parent": "T-997",
+   "notes": "Registered 2026-12-23 after T-997's first period was read and before this rule was computed on any period."
   }
  ]
 }
