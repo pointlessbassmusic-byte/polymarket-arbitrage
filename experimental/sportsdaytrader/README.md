@@ -36,7 +36,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-025 | tennis salvage roll: move money recovered at a stop into a strong trade (user's idea) | 0.04 | recording | `harness/salvage_roll.py`; first look: 2 moves, +$0.07; adding to winners in general -0.20 per $ (n 6) |
 | SDT-026 | real-time books: SDT-007 and SDT-018 rules on a current order book paired with the current score | 0.05 | table tennis **FAIL**, tennis recording | table tennis -7.2% a dollar, t -0.69 (n 100), `reports/SDT-026_table_tennis.md`; `harness/rt_paper.py`; `harness/gap_split.py` splits the old gap |
 | SDT-027 | tennis: serve points, break points, price drift and next server on top of the price, held to the end (user's direction, split with T-993) | 0.04 | recording | `harness/serve_state.py`; read at 150 bets |
-| SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | recording | `harness/live_paper.py`; needs a hosted process to reach its n |
+| SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | **FAIL** | five-minute CLV -1.32c, t -1.12 (n 98 of 100, re-priced, fee 0.11); -0.55c at 0.0695; `reports/SDT-007_tennis_fade.md` |
 
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
