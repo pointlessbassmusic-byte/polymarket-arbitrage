@@ -42626,11 +42626,15 @@
     "pass": "first period: mean > 0 with t >= 2 on at least 300 entries; those cells only (at most four, by t) are read once on the second period and pass with mean > 0 and Holm p < 0.05",
     "controls": "22 cells in all; F1, F2 and H are the reference for the dip and underdog cells; differences D3 minus H, D6 minus H and U2 minus F1 are reported; settlement at 0.50 excluded and counted; matches with no quote before the start leave PF and PD only. Table tennis carries match-fixing risk: a pass there is reported as suspect. A price-only rule starts from a negative base rate (EDGE_VERDICT): prior 0.05"
    },
-   "experiments": [],
+   "experiments": [
+    "b22_rackets_inplay_entries"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-6611c1be"
+   ],
    "parent": "",
    "notes": "Registered 2026-12-22 after reading the shape of two price-history answers and before any match outcome was joined to a price."
   },
@@ -42651,11 +42655,15 @@
     "pass": "second period: at least 200 entries, mean > 0 with t >= 2 (the larger of the hour and day errors), and the model's log-loss below the price's",
     "controls": "One model, one threshold, one reading. Ranking is reported in a second fit that does not count, because the venue may show today's ranking and not the ranking on the day. No serve statistics and no score inside the match: this history does not hold them, the sports desk's recorder does. Earlier tennis models carried nothing the price lacked (EDGE_VERDICT Results 8 and 9): prior 0.05"
    },
-   "experiments": [],
+   "experiments": [
+    "b23_tennis_traits_inplay"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-148cd137"
+   ],
    "parent": "T-992",
    "notes": "Registered 2026-12-22 before any settlement was joined to a price or a trait."
   },
@@ -42677,7 +42685,9 @@
     "pass": "second period: at least 100 entries, mean > 0 with t >= 2, and log-loss below the price with refitted slope",
     "controls": "The second period is the one T-993 reads, so this is a second look at it and a pass is reported at Holm two. Statistics inside the match being priced are final values and are never used: they know the result. In-match serve counts exist only from a live recorder. First reading only: no exit or edge is added later"
    },
-   "experiments": [],
+   "experiments": [
+    "b24_tennis_dual_model"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -42710,6 +42720,36 @@
    "results": [],
    "parent": "",
    "notes": "Registered 2026-12-22 before any paired quote was read."
+  },
+  {
+   "id": "T-996",
+   "slug": "racket-inplay-favourite-resting-bid",
+   "kind": "microstructure",
+   "claim": "In play on Polymarket US, a resting bid on the favourite at the best bid, which pays no fee, earns more than zero per share in tennis or table tennis even when it is counted as filled only after the market has come down through it.",
+   "origin": [
+    "T-992 first period (X-6611c1be): favourites bought at the ask lose 0.2c to 1.1c a share net, less than the fee and half the spread they pay, so the mid may sit slightly low for favourites",
+    "sports desk SDT-027 development: price slope 1.288"
+   ],
+   "trial": {
+    "statistic": "mean of settlement minus bid price per share, no fee, one filled order a match and cell; larger of the hour and day errors",
+    "null": "mean <= 0 in every cell",
+    "procedure": "T-992's bundle, waits, under-way rule, look-backs and first-trigger rule. Cells: F1, F2, D3, D6 by sport (eight). At the minute after the trigger, a bid is placed at the side's best bid (one minus the other side's ask) if the spread is at most 3c. Filled only if, in the next 10 stored minutes, the side's ask is at or below the bid price (the market traded down to or through it); otherwise cancelled. Touch fills are not counted. Held to settlement. Sensitivity, not judged: every order counted as filled at once",
+    "data": "pmus-rackets-minute-2026-12-22",
+    "min_n": 200,
+    "pass": "first period: mean > 0 with t >= 1.65 on at least 200 fills; at most three cells, by t; each read once on the second period, pass at mean > 0 and Holm p < 0.05",
+    "controls": "The first period was used to form the idea, for the taker version of the same cells, so it only selects. The second period has not been opened for any of these cells. The fill rule is the pessimistic one: real orders at the front of the queue would also fill when price touches and bounces, so the truth lies between it and the sensitivity. A table tennis pass is suspect"
+   },
+   "experiments": [
+    "b25_racket_resting_bids"
+   ],
+   "testable_now": true,
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "X-07b79b0d"
+   ],
+   "parent": "T-992",
+   "notes": "Registered 2026-12-23 after T-992's first period was read and before any resting-bid figure was computed."
   }
  ]
 }

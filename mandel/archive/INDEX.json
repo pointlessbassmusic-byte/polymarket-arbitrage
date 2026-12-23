@@ -74827,6 +74827,46 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {symbol, t (bar start, unix), open, high, low, close, volume}"
+  },
+  "pmus-rackets-minute-2026-12-22": {
+   "name": "pmus-rackets-minute-2026-12-22",
+   "kind": "data",
+   "path": "mandel/archive/data/pmus-rackets-minute-2026-12-22.jsonl.gz",
+   "created_at": "2026-12-23T00:32:11.893594+00:00",
+   "rows": 8800,
+   "bytes": 7262423,
+   "sha256": "5921e72f906d5ac0b516005f9088984e2bcf78227e869b4d22c8e2fbc6cc74dc",
+   "tags": [
+    "T-992",
+    "T-993",
+    "T-994",
+    "polymarket-us",
+    "table-tennis",
+    "tennis"
+   ],
+   "recipe": "RACKETS_DIR=<dir> python -I mandel/data/pmus_rackets_pull.py tennis; same with table-tennis (keyless, one request a second)",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value: slug, t0, px (long side settlement), league, listed, day, tag, q=[minute stamp, long ask, short ask]"
+  },
+  "pmus-tennis-results-2026-12-22": {
+   "name": "pmus-tennis-results-2026-12-22",
+   "kind": "data",
+   "path": "mandel/archive/data/pmus-tennis-results-2026-12-22.jsonl.gz",
+   "created_at": "2026-12-23T00:36:06.823867+00:00",
+   "rows": 61314,
+   "bytes": 3864971,
+   "sha256": "5feca856e5ca7d280d14cdff00021f8f8d89d9336c9f91980389d4dd5977766e",
+   "tags": [
+    "T-993",
+    "T-994",
+    "polymarket-us",
+    "tennis"
+   ],
+   "recipe": "RACKETS_DIR=<dir> python -I mandel/data/pmus_tennis_results_pull.py (keyless, one request a second)",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value: slug, start, score (long side first), period, long, short {id,name,ranking}, px. available_at is the scheduled start: the result is known only after the match"
   }
  }
 }
