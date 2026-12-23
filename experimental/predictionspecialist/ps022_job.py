@@ -8,13 +8,14 @@ about twice a minute, and scores the fee-clearing locked gap as registered in PS
 a copy refreshed every 30 s, so the job watches it once a second, and the moment its transactTime changes it reads the
 Kalshi order book. Research only: public market data in, files out. No order, no account endpoint, no key handling.
 
-Bounds (totals across reruns, kept in out_dir/raw/ps022/state.json):
+Bounds (totals across reruns, kept in out_dir/raw/ps022_v3/state.json):
   Kalshi   at most 3,000 reader.get calls        (about 110 an hour)
   public   at most 25,000 reader.public_get calls (about 900 an hour, never faster than one a second)
-  time     one run ends after 20 hours, or sooner once 80 windows hold a valid poll
-A window in which either read fails with an HTTP or network error other than the reader's Refused is skipped and
-counted (windows_skipped_on_error, last_error in the summary); six failed windows in a row stop the run.
-It is resumable: rows append to out_dir/raw/ps022/polls.jsonl (stays on the box). The summary
+  time     one run ends after 20 hours, or sooner once 65 windows hold a valid poll
+A read that fails with an HTTP or network error other than the reader's Refused is counted (failed_reads, last_error in
+the summary) and tried again 15 s later: the gateway answers 404 now and then for a window that is listed. A window is
+given up after five failures in a row (windows_skipped_on_error); six such windows in a row stop the run.
+It is resumable: rows append to out_dir/raw/ps022_v3/polls.jsonl (stays on the box). The summary
 out_dir/summary/ps022.json holds the registered statistic only (a few kB, no account data), and is rewritten every
 ten windows so a stopped run still leaves one.
 """
@@ -28,7 +29,7 @@ from zoneinfo import ZoneInfo
 
 G = "https://gateway.polymarket.us"
 ET = ZoneInfo("America/New_York")
-MAX_K, MAX_P, MAX_H, WINDOWS = 3000, 25000, 20, 80
+MAX_K, MAX_P, MAX_H, WINDOWS = 3000, 25000, 20, 65
 now, nap = time.time, time.sleep      # replaced in the self-test
 
 
@@ -105,18 +106,18 @@ def score(rows):
 
 def job(reader, out_dir):
     out_dir = Path(out_dir)
-    raw = out_dir / "raw" / "ps022"
+    raw = out_dir / "raw" / "ps022_v3"
     raw.mkdir(parents=True, exist_ok=True)
     (out_dir / "summary").mkdir(parents=True, exist_ok=True)
     sf, pf = raw / "state.json", raw / "polls.jsonl"
     st = json.loads(sf.read_text()) if sf.exists() else dict(k=0, p=0)
     rows = [json.loads(l) for l in pf.read_text().splitlines()] if pf.exists() else []
     status, start, last_tt, last_w, done_w = "running", now(), None, None, -1
-    bad_w, fails = None, 0
+    bad_w, fails, row_err = None, 0, 0
 
     def summary(status):
         s = dict(test="PS-022", status=status, kalshi_calls_total=st["k"], public_calls_total=st["p"], polls=len(rows),
-                 windows_skipped_on_error=st.get("skipped", 0), last_error=st.get("last_error"), **score(rows))
+                 windows_skipped_on_error=st.get("skipped", 0), failed_reads=st.get("failed", 0), last_error=st.get("last_error"), **score(rows))
         (out_dir / "summary" / "ps022.json").write_text(json.dumps(s, indent=1))
         sf.write_text(json.dumps(st))
         return s
@@ -136,7 +137,7 @@ def job(reader, out_dir):
                 nap(5)
                 continue
             if w != last_w:
-                last_w, last_tt = w, None
+                last_w, last_tt, row_err = w, None, 0
                 if nw // 10 > done_w:
                     done_w = nw // 10
                     summary("running")
@@ -159,15 +160,19 @@ def job(reader, out_dir):
             except Exception as e:
                 if type(e).__name__ == "Refused":
                     raise
-                # any other HTTP or network error (a 404 for a window not listed, a 5xx, a timeout): skip this window
-                st["skipped"] = st.get("skipped", 0) + 1
+                # any other HTTP or network error (a passing 404, a 5xx, a timeout): try again, give up after five in a row
+                st["failed"], row_err, last_tt = st.get("failed", 0) + 1, row_err + 1, None
                 st["last_error"] = (type(e).__name__ + ": " + str(e))[:160] + f" | window {tick} / {slug}"
+                if row_err < 5:
+                    nap(15)
+                    continue
+                st["skipped"] = st.get("skipped", 0) + 1
                 bad_w, fails = w, fails + 1
                 if fails >= 6:
                     status = "stopped: six windows in a row failed (" + st["last_error"] + ")"
                     break
                 continue
-            fails = 0
+            fails = row_err = 0
             b, o = md.get("bids") or [], md.get("offers") or []
             row = dict(w=w, tt=tts(tt), seen=round(k_sent, 3), k_got=round(k_got, 3), kyes=kbest(ob, "yes"), kno=kbest(ob, "no"),
                        pb=[float(b[0]["px"]["value"]), float(b[0]["qty"])] if b else None,
@@ -193,6 +198,8 @@ class _Fake:
     def public_get(self, url, params=None):
         self.public_calls += 1
         self.clk[0] += 1.0
+        if self.public_calls % 97 == 0:
+            raise RuntimeError("simulated passing 404")
         c = int(self.clk[0] // 30) * 30 + 0.3
         p = 0.30 + 0.4 * ((c // 30) % 7) / 7
         return dict(marketData=dict(transactTime=datetime.fromtimestamp(c, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f") + "000Z",

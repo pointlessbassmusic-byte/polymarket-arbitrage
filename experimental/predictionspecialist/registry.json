@@ -11,7 +11,7 @@
    "family": "maker (with T-933, PS-002)",
    "registered_at": "2026-12-21",
    "prior": 0.15,
-   "status": "registered (job ps001_job.py awaiting a run on the box reader)",
+   "status": "passed as an UPPER BOUND only (front of the queue assumed); not a usable edge; unlocks PS-031",
    "claim": "T-947 verbatim: on a seeded random draw of settled KXBTC15M markets and KXBTCD hourly events closing 2026-10-28..2026-12-15, the resting side of public non-block prints priced 0.10-0.90 and more than 60 s before close earns a positive count-weighted mean +5 minute markout per contract.",
    "trial": {
     "statistic": "count-weighted mean maker markout at +5 min, cents per contract: s_maker x (two-sided mid at t+5 - print yes price), maker side opposite the taker side; SE clustered by UTC close hour pooled across both series. Reported rows: +1, +2, +15 min, to settlement, equal weight per market, the 0.0175 p(1-p) maker-fee sensitivity, by minutes to close (the brief's 'where is quoting safe' question: >30, 15-30, 5-15, 1-5 min) and by price band (0.10-0.30, 0.30-0.70, 0.70-0.90).",
@@ -26,6 +26,13 @@
    "amendments": [
     "2026-12-21, before any print of the drawn markets was fetched: measured on one market outside the window (KXBTC15M closing 2026-12-21 07:00Z), 1,000 prints cover the last 6 to 30 seconds, and this box gets about 4 Kalshi calls a minute. The full pull is tens of thousands of calls and cannot be made from this session. Status set to blocked on read budget; the hourly-event draw is frozen in draws/ps001_hourly_events.json. If run later: request prints with max_ts = close - 60 s (the final 60 s are excluded by rule; their separate report is dropped and that is stated).",
     "2026-12-22, before any print of the drawn markets was fetched: the box now has a signed read-only Kalshi reader (Mandel, kalshi_read.py), so the test can run as a bounded job, ps001_job.py, at most 10,000 calls. Because a 15-minute market has tens of thousands of prints, prints are TIME-SAMPLED, not pulled in full: for each drawn 15-minute market (300 per coin, sample(sorted tickers, 300) with seed 20261221 from the listing of the window) three sample times uniform in [open + 60 s, close - 60 s] from random.Random('20261221:' + ticker); for each drawn hourly event the 8 strikes with the highest volume (ties by ticker), two sample times each, uniform in the final hour [close - 3600 s, close - 60 s]. At each sample time the newest 200 prints at or before it are read and those within the preceding 600 s are kept. To keep the registered count weighting, each print is weighted by contracts divided by its sample's span in seconds (the span is the time back to the oldest print when 200 came back inside 600 s, else 600 s), so a busy minute counts in proportion to its volume; the plain count-weighted row is reported beside it. The hourly draw is therefore the final hour of the 8 most traded strikes, not every strike of the event; that restriction is stated with the result. Everything else is as registered: price 0.10 to 0.90, more than 60 s before the close, mid from the first one-minute candle ending in [t+h, t+h+180 s], two-sided only, primary +5 minutes, clusters = UTC close hours, pass bar unchanged (t >= 2.0, both halves, equal-weight row, ETH twin). Known limit carried from PS-006: the one-minute candle's quote may be up to about 30 s off its stamp; at +5 minutes that blurs but does not sign the markout. The offline self-test (synthetic data, no network) used 9,002 calls."
+   ],
+   "results": [
+    {
+     "at": "2026-12-23",
+     "verdict": "PASS on the registered bar, which is an upper bound",
+     "summary": "Run on the box's read-only reader (8,410 calls), summary read once (reports/PS-001_summary.json). 427,754 kept prints over 337 close hours. BTC maker markout at +5 minutes +2.14c a contract (se 0.69, t 3.10, 312 close hours); halves +2.44c (t 2.7) and +1.87c (t 1.8); equal weight per market +0.99c (t 4.1); ETH twin +1.02c (t 1.5), equal weight +0.64c (t 2.35). All of it is in the 15-minute markets (BTC +2.21c, t 3.1; ETH +1.03c, t 1.5); the hourly ladders give nothing (-0.03c, t -0.1; ETH -0.25c, t -0.5) and are -1.80c at +15 minutes (t -2.4). To settlement BTC +2.59c (t 2.7), ETH +1.40c (t 1.7). In the last 1 to 5 minutes the +1 minute row is negative on both coins (-1.36c and -1.03c, t about -1). WHY THIS IS NOT YET AN EDGE: (1) every print is credited to the maker, so it is the return of an order at the front of the queue, including orders resting deep in the book that a sweep reached; a new order joins the back. (2) The two weightings disagree by a factor of two (plain count +0.83c), so a few very busy minutes carry the headline. (3) The parent T-933, on tickers chosen by a private trader's activity, had -0.24c on KXBTC15M (t -1.0) for the same statistic after a 0.0175 fee. (4) Real resting orders do not show it: the live crypto15 sleeve's 723 fills on 2026-12-22 mark out -0.69c each after 60 s (t -1.2) and -1.88c contract-weighted (t -1.8), against +0.47c (BTC) and -0.18c (ETH) at +1 minute here; those fills follow a streak rule in the first minute on 23 series, so the comparison is indicative only. Leak check: the +5 minute row drops windows whose book had gone one-sided (24,957 prints), which could remove runaway losses, but the settlement row drops nothing and is just as positive, so that filter is not the source. Not excluded: block prints were not filtered (the job had no flag for them; T-947 says non-block) and the overlap with T-933's private tickers is unknown. Consequence, as registered: the maker idea moves to a queue-counted record (PS-031), not to money."
+    }
    ]
   },
   {
@@ -648,7 +655,8 @@
     "data": "Kalshi /markets/{ticker}/orderbook through the box's signed read-only reader; gateway.polymarket.us public book through reader.public_get (keyless)"
    },
    "amendments": [
-    "2026-12-22: the first run on the box stopped after one window with an HTTP error (26 polls). Mandel relayed the interim summary and I also saw it while reading the status branch: 25 valid polls, mid difference mean -0.48c, sd 2.44c, spreads 1.0c and 1.08c, one poll with a gap. That is one window and is not a reading of the result; it is disclosed because the statistic was seen before the minimum n. Code change only: a window in which either read fails with an error other than the reader's Refused is skipped and counted (windows_skipped_on_error, last_error in the summary), and six failed windows in a row stop the run. The statistic, validity rule, bounds and pass bar are unchanged; the rows already recorded are kept."
+    "2026-12-22: the first run on the box stopped after one window with an HTTP error (26 polls). Mandel relayed the interim summary and I also saw it while reading the status branch: 25 valid polls, mid difference mean -0.48c, sd 2.44c, spreads 1.0c and 1.08c, one poll with a gap. That is one window and is not a reading of the result; it is disclosed because the statistic was seen before the minimum n. Code change only: a window in which either read fails with an error other than the reader's Refused is skipped and counted (windows_skipped_on_error, last_error in the summary), and six failed windows in a row stop the run. The statistic, validity rule, bounds and pass bar are unchanged; the rows already recorded are kept.",
+    "2026-12-23, before any poll of the new run: the second box run stopped at 17:15Z on 2026-12-22 with 554 valid polls over 23 windows (minimum 1,000 over 60), so it is incomplete and not scored. Cause: the gateway answers 404 now and then for a window that IS listed (this desk's own recorder read the 17:15Z window 12 times out of 15), and the job dropped a whole window at the first such answer; 20 windows went that way and six in a row stopped it. Disclosure: while reading the status branch I saw the interim statistic (gap of 1c or more with size 10 at the 0.11 fee in 1.26% of polls, 7 windows, second half 0.68%). Because it was seen, those 554 polls are NOT used: the new run starts an empty record (raw/ps022_v3) with fresh call bounds. Code: a failed read is tried again after 15 s, a window is given up after five failures in a row, six such windows still stop the run; the run ends itself at 65 windows instead of 80 so that it fits inside one 20-hour run (about 24 polls a window). Statistic, validity rule, minimum n (1,000 polls over 60 windows) and pass bar unchanged."
    ]
   },
   {
@@ -704,6 +712,11 @@
      "at": "2026-12-22",
      "verdict": "NOT SUPPORTED (nothing selected; hold-out unread)",
      "summary": "Run on the box from PS-023's cache (reports/PS-024_summary.json). 480 cells on 13,040 fit windows (closes before 2026-11-24T12:00Z); the cached candles carry intra-minute lows, so the through rule used them. 111 cells had a positive mean per order, 49 were eligible (500 orders, 150 fills, mean > 0), none reached fit t 2.0, so nothing was selected and the hold-out half was not read for any variant. Best fit cells: reversal side, entry at minute 5, at the best bid, cancel after 2 minutes, streak of 5 or more: +3.05c per order (t 1.31; 512 of 606 filled); the same one or two cents back +2.90c and +2.65c; minute 8 +2.61c (t 1.17). Worst: resting on the continuation side at minute 1: -4.4c to -4.8c per order (t about -4), so the mirror is clearly worse, which agrees with the streak lean. Neither cross-coin filter produced an eligible cell above t 1.2. The base rule (reversal side, minute 1, best bid, 2 minutes, streak 3+) on the fit half with lows: 2,480 of 2,968 orders filled (84%), -0.27c per order (t -0.22), -0.32c per fill; every bid filled +2.74c (t 2.0). This corrects the reading of PS-023: with closes only, 55% of bids looked filled at -7c each; with lows, 84% fill and the selection is mild, so the resting order's expectation is about zero per order, between -0.3c and +2.7c, not -7c per fill. Nothing in this family is a candidate amendment to the live sleeve. Longer streaks entered a few minutes into the window are the only consistent positive direction (t about 1.3) and are left for the nightly forward record to confirm or kill; no parameter changes."
+    },
+    {
+     "at": "2026-12-23",
+     "verdict": "Forward monitor, first night (not a test)",
+     "summary": "reports/PS-024_nightly_2026-12-23.json: 490 forward windows from 2026-12-22, 151 orders of the base rule over 55 close times: -9.0c an order under the through rule (se 5.6, t -1.6), 126 filled; every bid filled -5.8c (t -0.9); taker -8.4c (t -1.3). BTC +2.4c, ETH -2.0c, SOL -9.8c, XRP -12.7c, DOGE -20.0c (t -3.0, one of five coins, one day). One day, close times shared across coins: no conclusion, and no parameter changes."
     }
    ]
   },
@@ -857,6 +870,27 @@
      "summary": "The share of BTC windows missing from the fit span is 36%, not 40%; ETH's share missing from the hold-out is 61%."
     }
    ]
+  },
+  {
+   "id": "PS-031",
+   "slug": "kalshi-15m-queue-counted-two-sided-maker",
+   "brief_item": "1 (maker), follow-up",
+   "parent": "PS-001 (passed as an upper bound), Mandel T-947/T-933",
+   "family": "maker (with T-933, PS-001, PS-024): one judged cell; coin, entry minute, spread and half rows are conditions or descriptive",
+   "registered_at": "2026-12-23",
+   "status": "registered (job ps031_job.py awaiting review and a run on the box reader)",
+   "prior": 0.1,
+   "claim": "Usable-edge claim: on Kalshi 15-minute BTC and ETH markets, a one-contract bid that joins the BACK of the best level on each side at 1, 4 and 7 minutes into the window and rests 120 s earns a positive markout per order placed, five minutes after its fill, with the queue ahead of it counted in full.",
+   "trial": {
+    "statistic": "Per order placed: 0 if not filled, else the +5 minute markout in cents (mid of the first 1-minute candle ending in [fill+5 min, +8 min] and not after the close, minus the price paid, on the order's side; an empty bid counts 0, an empty ask 1). Mean with SE clustered by window (both coins, all entries and both sides of one window are one cluster). Maker fee 0 on these series. Beside it: settled return per order and per fill, markout per fill, fill share, median queue, by coin, entry minute, spread, and half.",
+    "null": "mean per order <= 0 or t < 2.5",
+    "fill_rule": "Order book read at t0; queue ahead = the full size shown at our level. Public prints from t0+1 s to t0+120 s by takers of the other side: filled when contracts printed at our price reach the queue plus one, or at the first print beyond our price. No credit for orders ahead that cancel. A real order could be filled a little sooner; those extra fills are not counted and could be better or worse.",
+    "procedure": "ps031_job.py as committed (offline tests in test_ps031_job.py), run on the box through Mandel's reader. Orders priced 0.10 to 0.90. Bounds: 20,000 reader calls in total, 150 hours a run, about 16 to 30 calls a window. Interim summaries carry counts only; the score is written once, when the minimum is reached.",
+    "min_n": "500 windows holding an order AND 4,000 orders (about five to six days)",
+    "pass": "mean per order > 0 with t >= 2.5; positive in both halves, on BTC and on ETH; and the settled mean per order > 0. t 2.5 rather than 2.0 because this is the third maker test on these series. A pass goes to Mandel as a candidate for a minimum-size arm under the pre-live-gate checklist. A fail closes two-sided quoting from the back of the queue on these markets.",
+    "controls": "Nothing is chosen from the data: PS-001's better rows (price 0.30-0.70, BTC) are not used to narrow the orders. Lost reads and dropped orders are counted by reason; filled orders with no later candle are dropped and counted. An order whose prints exceed 8,000 in 120 s is dropped with its partner: this removes the busiest minutes, so if such drops exceed 5% of orders the verdict is marked as not covering them.",
+    "data": "Kalshi /markets, /markets/{ticker}/orderbook, /markets/trades, /markets/candlesticks through the signed read-only reader"
+   }
   }
  ]
 }

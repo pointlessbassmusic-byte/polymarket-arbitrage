@@ -1,0 +1,78 @@
+"""Offline tests of ps031_job.py: python3 test_ps031_job.py (synthetic reader, simulated clock, no network)."""
+import tempfile
+from datetime import datetime, timezone
+
+import ps031_job as J
+
+
+def iso(t):
+    return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+
+
+def test_fill():
+    t0 = 1000.0
+    P = lambda *a: [(t0 + d, y, n, s) for d, y, n, s in a]     # noqa: E731
+    assert J.fill("yes", .50, 10, t0, P((5, .50, 10, "no"))) is None           # only the queue ahead was served
+    assert J.fill("yes", .50, 10, t0, P((5, .50, 10, "no"), (9, .50, 1, "no"))) == t0 + 9
+    assert J.fill("yes", .50, 10, t0, P((5, .50, 99, "yes"))) is None          # a buyer of YES does not hit a YES bid
+    assert J.fill("yes", .50, 999, t0, P((5, .49, 1, "no"))) == t0 + 5         # through
+    assert J.fill("no", .48, 5, t0, P((5, .52, 6, "yes"))) == t0 + 5           # NO bid .48 = YES ask .52
+    assert J.fill("no", .48, 999, t0, P((5, .53, 1, "yes"))) == t0 + 5
+    assert J.fill("no", .48, 5, t0, P((5, .51, 99, "yes"))) is None            # better NO price than ours traded
+    assert J.fill("yes", .50, 0, t0, P((.5, .50, 9, "no"), (121, .50, 9, "no"))) is None   # outside the bid's life
+
+
+def test_mid():
+    assert J.mid_at([(60, .4, .5), (120, 0, .02)], 100, 900) == .01
+    assert J.mid_at([(60, .4, .5)], 100, 900) is None
+    assert J.mid_at([(960, .4, .5)], 890, 900) is None
+
+
+class Fake:
+    """Book .49/.51 with 5 queued; sellers of YES print through at .48 for ETH, 6 contracts at .49 for BTC; the mid then
+    sits at .52, so every YES bid is filled and earns +3c, and no NO bid is ever hit."""
+    def __init__(self, clk, bad=()):
+        self.clk, self.n, self.bad = clk, 0, bad
+
+    def get(self, path, params=None):
+        self.n += 1
+        self.clk[0] += .5
+        if self.n in self.bad:
+            raise RuntimeError("503")
+        if path.endswith("/orderbook"):
+            return dict(orderbook_fp=dict(yes_dollars=[["0.4900", "5"]], no_dollars=[["0.4900", "5"]]))
+        if path == "/markets/trades":
+            y = "0.4900" if "BTC" in params["ticker"] else "0.4800"
+            return dict(trades=[dict(created_time=iso(params["min_ts"] + 30), yes_price_dollars=y, count_fp="6", taker_side="no")])
+        if path == "/markets/candlesticks":
+            return dict(markets=[dict(candlesticks=[dict(end_period_ts=e, yes_bid=dict(close_dollars=".51"), yes_ask=dict(close_dollars=".53"))
+                                                    for e in range(params["start_ts"] + 60, params["end_ts"] + 1, 60)])])
+        return dict(market=dict(result="yes"))
+
+
+def run(bad=(), windows=6, orders=60):
+    clk = [1798000000.0]
+    J.now, J.nap = (lambda: clk[0]), (lambda s: clk.__setitem__(0, clk[0] + s))
+    J.MIN_WINDOWS, J.MIN_ORDERS = windows, orders
+    with tempfile.TemporaryDirectory() as d:
+        return J.job(Fake(clk, bad), d)
+
+
+def test_job():
+    s = run()
+    assert s["status"] == "complete" and s["drops"] == {} and s["orders"] % 12 == 0, s
+    q = s["score"]
+    assert q["per_fill_5min"]["mean_c"] == 3.0 and q["primary_per_order_5min"]["mean_c"] == 1.5 and q["fill_share"] == .5, q
+    assert q["per_fill_settled"]["mean_c"] == 51.0
+    s = run(bad=(3, 40))
+    assert s["failed_reads"] == {"RuntimeError": 2} and s["status"] == "complete"
+    s = run(windows=10 ** 6)
+    assert "score" not in s and s["status"].startswith("stopped at a bound")
+    print("calls per window", round(s["calls_total"] / s["windows"], 1))
+
+
+if __name__ == "__main__":
+    for n, f in list(globals().items()):
+        if n.startswith("test_"):
+            f()
+            print("ok", n)
