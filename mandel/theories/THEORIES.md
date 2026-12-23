@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `2441f70a1a9321b7`). 930 theories. supported 73, not_supported 362, inconclusive 65, untested 102, blocked 303, parked 25.
+Rendered from `registry.json` (hash `8d95baf8cbcd0f90`). 930 theories. supported 73, not_supported 363, inconclusive 66, untested 101, blocked 302, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1161,7 +1161,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2159b783: supported — close-read rule 2006-07 on: non-down entries 340 on 263 dates earn +3.6 bp over matched drift (t 0.39, halves +2.6/+4.6); down entries 2486 earn +29.0 bp (t 6.09); down minus non-down +25.4 bp (t 2.46), per unit of volatility t 2.37. Verdict B: down days earn more. Earns a forward shadow at most; every period has been read by the family
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (362)
+## Not Supported (363)
 
 ### T-02 · longshot-bias
 
@@ -6730,6 +6730,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-db1b5767: not_supported — 2016 on, 1083 weak-close dates: night +9.6 bp and next day +8.5 bp after a weak close, against +3.5 and -1.7 after other closes; night minus day differs by -1.0 bp (t -0.20); 2016-2020 -6.2, 2021-2026 +3.2. The rebound is not concentrated in the night
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-990 · kalshi15-streak-reversal-exit-or-flip
+
+**Claim.** On Kalshi 15-minute crypto windows, for the position T-967 holds (the reversal side after a run of three or more), some stop, timed exit, profit take or switch to the other side fixed in advance earns more than holding to settlement, after the taker fee on every traded leg.
+
+- kind: microstructure · origin: user instruction 2026-12-22: create an exit rule for the 15-minute markets that limits losses and moves money to the opposite side if the loss can be recouped
+- statistic: cents gained per position against holding to settlement, clustered by close time
+- null: gain <= 0 for every rule
+- procedure: The 30 rules written in mandel/live/kalshi_jobs/t990_exit_flip.py (sha256 3f23dd15fbf2b9567b72448ffbe2dfae38d5c030a704a045626e1e23d537542c). Seen on one minute's close, traded at the next minute's close. Fit on closes before 2026-11-24T12:00Z; the best three that qualify are read once on the rest.
+- data: PS-023 and PS-024's stored Kalshi one-minute quotes on the box, 2026-10-28 to 2026-12-21; no new request · min n: 1000 positions in the fit half
+- pass: fit gain > 0 with t >= 2 on filled and on all positions, then second-half gain > 0 with t >= 2.4 on filled positions and > 0 on all
+- controls: known before registration: on Polymarket US the same position lost 2.05c by stopping at 0.35 and 4.09c by switching (PS-018); T-969 found a trailing reversal side wins more often than its fair price; PS-023 read holding returns on both halves, no exit rule. The size of a switch is one contract for one contract, never more
+- result kalshi/status t990.json 2026-12-23T00:20Z
+- note: A pass is a candidate for a registered amendment and the user's own switch, not a live change by itself. Switching never raises the stake: loss response may only hold or reduce risk. Read 2026-12-23 from the box file: 26,080 windows, 30 rules, no rule qualified on the fit half; stopping loses about 2c and switching about 4c to 6c a position against holding.
+
 ### T-991 · fomc-pairs-pre-statement-split-hourly
 
 **Claim.** On scheduled FOMC decision days in the last two to three years, the equal-weight basket EFA-SPY, SLV-GLD, SPHB-SPLV, XLK-XLU earns its excess over other days between the prior close and 13:30 New York time, before the 14:00 statement, and not from 13:30 to the close.
@@ -6790,7 +6804,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-07b79b0d: not_supported — 8755 matches; bid at the best bid, no fee, filled only when the ask came down to it within 10 minutes, held to the end; cents a share. First period: tennis F1 -2.4c (t -1.2, 649 filled of 926; +1.6c if all had filled); tennis F2 -0.6c (t -0.4, 756 filled of 1223; +2.1c if all had filled); tennis D3 -2.3c (t -1.3, 692 filled of 988; +0.8c if all had filled); tennis D6 -1.2c (t -0.8, 718 filled of 977; +1.6c if all had filled); table-tennis F1 -6.9c (t -3.9, 791 filled of 1090; +2.5c if all had filled); table-tennis F2 -5.2c (t -3.9, 926 filled of 1383; +1.7c if all had filled); table-tennis D3 -6.0c (t -2.5, 352 filled of 509; +2.3c if all had filled); table-tennis D6 -5.1c (t -2.9, 661 filled of 913; +1.8c if all had filled). No cell cleared the first period, so the second was not opened. Passed: none. Not done: queue position, displayed size, moves inside a minute
 - note: Registered 2026-12-23 after T-992's first period was read and before any resting-bid figure was computed.
 
-## Inconclusive (65)
+## Inconclusive (66)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -7753,6 +7767,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-71c71903: inconclusive — 331 clean sessions < min_n 550. The stored bars start 2024-08-01, not July 2024. Yahoo's hourly GC=F is not one contract around a roll (24 bars open 40 bp or more from the bar before inside the roll zones, 0 outside), so sessions on a trade date from three business days before a first notice day to the old contract's last trading day are dropped. Sessions dropped: 260 in a roll zone, 27 CME holiday or early close, 2 no bar at a stamp, 3 UK bank holiday (kept as the placebo). On 331 sessions (2024-08-29 to 2026-11-23) the auction bar returned -0.71 bp (NW t -0.76, one-sided p 0.225); minus its neighbours -0.24 bp (NW t -0.17); the bar before -0.74 bp, the bar after -0.20 bp; halves +1.24 / -2.65 bp (minus neighbours +0.36 / -0.83). Reported, not judged: the 06:00 bar minus the 05:00 bar is -6.33 bp in 40 mismatch-week sessions and -0.16 bp in 291 others; on 3 UK bank holidays with no auction the same bar returned +33.14 bp. The family corrections are not applied.
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-947 · kxbtc-maker-markout-random-ticker-replication
+
+**Claim.** On a seeded random draw of settled Kalshi KXBTC15M markets and KXBTCD hourly events closing 2026-10-28..2026-12-15, the resting side of public non-block prints priced 0.10-0.90 and more than 60 s before close earns a positive count-weighted mean +5 minute markout per contract (maker fee 0 under fee_type quadratic), clustered by close hour.
+
+- kind: market-structure · origin: web sweep 2026-12-21 (restingside): Random-ticker replication of T-933, https://api.elections.kalshi.com/trade-api/v2/series/KXBTC15M, https://api.elections.kalshi.com/trade-api/v2/series/KXBTCD, https://docs.kalshi.com/api-reference/market/get-series, https://api.elections.kalshi.com/trade-api/v2/series/fee_changes?show_historical=true
+- statistic: count-weighted mean maker markout at +5 min, cents per contract: s_maker x (two-sided mid at t+5 - print price), maker side opposite taker_outcome_side; SE clustered by UTC close hour pooled across both series; rows at +1, +2, +15 min, settlement, equal-weight-per-market, and the 0.0175 p(1-p) fee sensitivity
+- null: mean <= 0 or clustered t < 2.0
+- procedure: Freeze seed 20261221 and the draw (300 KXBTC15M markets, 100 KXBTCD events) before any trade fetch; list the excluded T-933 tickers. Pull all non-block prints. Keep prints with yes price in [0.10, 0.90] and time to close_time > 60 s. Mid at t+h = (yes_bid close + yes_ask close)/2 of the first 1-minute candle with end_period_ts in [t+h, t+h+180 s], two-sided only; else drop and count drops by reason (no candle, one-sided, past close). Fee from /series/fee_changes by print date (0 for quadratic). Repeat on KXETH15M/KXETHD with the same seed.
+- data: Kalshi public /markets, /markets/trades, /markets/candlesticks, /series, /series/fee_changes (keyless, live endpoints only for this window) · min n: 5000
+- pass: +5 min mean > 0 with close-hour-clustered t >= 2.0 on >= 5,000 prints over >= 300 close hours, same sign in both date halves, in the equal-weight row and in the ETH twin. A pass is an at-or-through UPPER BOUND and only unlocks the queue-counted recorder; a fail parks the maker idea on these series.
+- controls: draw frozen before fetch; one primary horizon; final-60 s and rail prints excluded by rule, reported separately; drop counts reported; no BTC model in the statistic; DSR family with T-933
+- result PS-001 (b9ed2f8, PS-001_summary.json)
+- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep. Read 2026-12-23 by the prediction desk: the figures meet the bar (BTC +2.14c, t 3.10, 246,756 prints, 312 close hours; both halves and equal weight positive; ETH +1.02c), but block prints were not filtered and the overlap with T-933 was not counted, both registered controls. An upper bound at best; BTC at +15 minutes is -1.80c (t -2.4). It unlocks the queue-counted follow-up PS-031 and nothing else.
+
 ### T-971 · pmus-daily-stale-touch-pickoff-replay
 
 **Claim.** On settled Polymarket US daily gold, silver, WTI and natural gas up/down windows, a 100-contract two-sided touch quote refreshed once a minute needs a median pool share of at least 5% to pay for its estimated fill losses, on at least three of the four assets.
@@ -7799,7 +7827,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-35f09cfb: inconclusive — Arithmetic benchmark, stated first: on a random walk the shared boundary minute alone gives a neighbour correlation of +0.0114 and +0.36 points of continuation for a true 60-second mean; for the stand-in itself the same arithmetic gives +0.0162 and +0.52 points, 1.43 times as much. Stop rule: the Coinbase stand-in, (open + high + low + close) / 4 of the minute ending at the boundary, gives the same window direction as the Polymarket US index candle stamped T-1 (public history, one-second bucket) in 10420 of 10735 BTC windows from 2026-09-01 to 2026-12-21 (97.07%; bar 98%). 9 windows the stand-in could not score count as disagreements; 17 of 10752 windows have no index candle at one of their boundaries and are not counted. The stamp was checked on settled events drawn at random: the venue's strike for the window that starts at T equals the candle stamped T-1 in 58 of 61, and its settlement equals the candle stamped one second before the window's end in 57 of 61. The strike equals the candle stamped T in 6 of the same events and the candle stamped T-2 in 0; the candle stamped T-1 is used over the whole span, as registered. For scale, on a made-up one-second random walk the same stand-in agrees with the true mean of the SAME prices in 97.90% of 400000 windows. The stand-in is below the bar, so the test stops as registered: the difference between the two scorings was not computed, and n is the number of BTC windows checked. Settled-value rate alone (BTC index candle stamped T-1, the venue's tie rule): 52.08% reversals on 2552 streak windows (standard error 0.99 points). The 2026 Coinbase months are a declared re-read of the sample that T-964, T-965 and T-966 read on closes.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (102)
+## Untested (101)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -8828,19 +8856,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: 1MISS/2MISS tabulated apart; no outcome-based selection.
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-947 · kxbtc-maker-markout-random-ticker-replication
-
-**Claim.** On a seeded random draw of settled Kalshi KXBTC15M markets and KXBTCD hourly events closing 2026-10-28..2026-12-15, the resting side of public non-block prints priced 0.10-0.90 and more than 60 s before close earns a positive count-weighted mean +5 minute markout per contract (maker fee 0 under fee_type quadratic), clustered by close hour.
-
-- kind: market-structure · origin: web sweep 2026-12-21 (restingside): Random-ticker replication of T-933, https://api.elections.kalshi.com/trade-api/v2/series/KXBTC15M, https://api.elections.kalshi.com/trade-api/v2/series/KXBTCD, https://docs.kalshi.com/api-reference/market/get-series, https://api.elections.kalshi.com/trade-api/v2/series/fee_changes?show_historical=true
-- statistic: count-weighted mean maker markout at +5 min, cents per contract: s_maker x (two-sided mid at t+5 - print price), maker side opposite taker_outcome_side; SE clustered by UTC close hour pooled across both series; rows at +1, +2, +15 min, settlement, equal-weight-per-market, and the 0.0175 p(1-p) fee sensitivity
-- null: mean <= 0 or clustered t < 2.0
-- procedure: Freeze seed 20261221 and the draw (300 KXBTC15M markets, 100 KXBTCD events) before any trade fetch; list the excluded T-933 tickers. Pull all non-block prints. Keep prints with yes price in [0.10, 0.90] and time to close_time > 60 s. Mid at t+h = (yes_bid close + yes_ask close)/2 of the first 1-minute candle with end_period_ts in [t+h, t+h+180 s], two-sided only; else drop and count drops by reason (no candle, one-sided, past close). Fee from /series/fee_changes by print date (0 for quadratic). Repeat on KXETH15M/KXETHD with the same seed.
-- data: Kalshi public /markets, /markets/trades, /markets/candlesticks, /series, /series/fee_changes (keyless, live endpoints only for this window) · min n: 5000
-- pass: +5 min mean > 0 with close-hour-clustered t >= 2.0 on >= 5,000 prints over >= 300 close hours, same sign in both date halves, in the equal-weight row and in the ETH twin. A pass is an at-or-through UPPER BOUND and only unlocks the queue-counted recorder; a fail parks the maker idea on these series.
-- controls: draw frozen before fetch; one primary horizon; final-60 s and rail prints excluded by rule, reported separately; drop counts reported; no BTC model in the statistic; DSR family with T-933
-- note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-949 · kxbtc15m-maker-price-signature-to-settlement
 
 **Claim.** On settled KXBTC15M markets the mean maker-signed markout keeps falling after +5 minutes: on the same prints, the settlement-marked maker return per contract is at least 0.5c below the +5 minute markout.
@@ -9128,7 +9143,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b24_tennis_dual_model
 - note: Registered 2026-12-22 before any settlement was joined to a price or a statistic.
 
-## Blocked (303)
+## Blocked (302)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -13324,20 +13339,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: valid-pair rule fixed; invalid pairs counted and never scored; the same share with the Kalshi book shifted one trigger, as the size a stale clock would fake; alts reported apart
 - blocked on: the forward paired record
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-990 · kalshi15-streak-reversal-exit-or-flip
-
-**Claim.** On Kalshi 15-minute crypto windows, for the position T-967 holds (the reversal side after a run of three or more), some stop, timed exit, profit take or switch to the other side fixed in advance earns more than holding to settlement, after the taker fee on every traded leg.
-
-- kind: microstructure · origin: user instruction 2026-12-22: create an exit rule for the 15-minute markets that limits losses and moves money to the opposite side if the loss can be recouped
-- statistic: cents gained per position against holding to settlement, clustered by close time
-- null: gain <= 0 for every rule
-- procedure: The 30 rules written in mandel/live/kalshi_jobs/t990_exit_flip.py (sha256 3f23dd15fbf2b9567b72448ffbe2dfae38d5c030a704a045626e1e23d537542c). Seen on one minute's close, traded at the next minute's close. Fit on closes before 2026-11-24T12:00Z; the best three that qualify are read once on the rest.
-- data: PS-023 and PS-024's stored Kalshi one-minute quotes on the box, 2026-10-28 to 2026-12-21; no new request · min n: 1000 positions in the fit half
-- pass: fit gain > 0 with t >= 2 on filled and on all positions, then second-half gain > 0 with t >= 2.4 on filled positions and > 0 on all
-- controls: known before registration: on Polymarket US the same position lost 2.05c by stopping at 0.35 and 4.09c by switching (PS-018); T-969 found a trailing reversal side wins more often than its fair price; PS-023 read holding returns on both halves, no exit rule. The size of a switch is one contract for one contract, never more
-- blocked on: one run of the job on the box
-- note: A pass is a candidate for a registered amendment and the user's own switch, not a live change by itself. Switching never raises the stake: loss response may only hold or reduce risk.
 
 ### T-995 · sports-dual-venue-best-price-and-locked-pairs
 

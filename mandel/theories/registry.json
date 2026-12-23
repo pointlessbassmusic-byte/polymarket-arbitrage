@@ -40820,9 +40820,11 @@
    },
    "experiments": [],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "PS-001 (b9ed2f8, PS-001_summary.json)"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "restingside",
@@ -40843,7 +40845,7 @@
      "reason": "The test T-933's own controls already require (register it as T-933's child, not a new theory). Facts checked: KXBTC15M and KXBTCD are fee_type quadratic, multiplier 1 (live /series reads), and get-series docs say only the *_maker_fees types carry maker fees; the fee_changes list (125 rows, 2025-10-04..2026-12-14) has no KXBTC15M/KXBTCD row. Fixes: (1) the 0.10-0.90 filter 'at first trade' is empty for KXBTC15M (every market opens near 0.50), and a live read showed the last 1,000 prints of one market (40 s before close) were ~940k contracts at 0.001-0.002, so a count-weighted mean would be dominated by rail prints in the averaging window; filter by print price 0.10-0.90 and drop prints in the final 60 s; (2) KXBTC15M and KXBTCD closing on the same hour share one BTC path, so cluster by close hour across both series, not by event; (3) prints whose t+5 min passes close are dropped and counted; (4) run on the window after the historical cutoff (2026-10-28..2026-12-15) so only live endpoints are needed (my one /historical read returned 429 and was left alone); (5) an equal-weight-per-market row guards against a few block-size prints. Prior lowered: CRYPTO15 S3 touch fills on a random 600-market tape already lost to settlement."
     }
    },
-   "notes": "pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+   "notes": "pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep. Read 2026-12-23 by the prediction desk: the figures meet the bar (BTC +2.14c, t 3.10, 246,756 prints, 312 close hours; both halves and equal weight positive; ETH +1.02c), but block prints were not filtered and the overlap with T-933 was not counted, both registered controls. An upper bound at best; BTC at +15 minutes is -1.80c (t -2.4). It unlocks the queue-counted follow-up PS-031 and nothing else."
   },
   {
    "id": "T-948",
@@ -42573,11 +42575,13 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "one run of the job on the box",
-   "results": [],
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "kalshi/status t990.json 2026-12-23T00:20Z"
+   ],
    "parent": "T-967",
-   "notes": "A pass is a candidate for a registered amendment and the user's own switch, not a live change by itself. Switching never raises the stake: loss response may only hold or reduce risk."
+   "notes": "A pass is a candidate for a registered amendment and the user's own switch, not a live change by itself. Switching never raises the stake: loss response may only hold or reduce risk. Read 2026-12-23 from the box file: 26,080 windows, 30 rules, no rule qualified on the fit half; stopping loses about 2c and switching about 4c to 6c a position against holding."
   },
   {
    "id": "T-991",
