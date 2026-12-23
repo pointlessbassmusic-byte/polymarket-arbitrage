@@ -25,3 +25,7 @@ T3 (reported, a sanity check with a known answer). For d_is = 0.1 and forward me
   crosses zero.
 If T1 is not ADOPT, Mandel's own rule stands (the smaller of posterior_edge and the forward mean from 30 observations). It stands
 as a ceiling on size in either case.
+
+## Amendment A1 (2026-12-23, before scoring; only series lengths were looked at)
+The variance-premium series in this rule set are already one entry per holding period (406 for SPY, 69 for BTC). The counts are
+therefore distinct holds as they stand, and nothing is divided by 21 or 30.
