@@ -1,0 +1,130 @@
+diff --git a/mandel/experiments/oos_tracking.py b/mandel/experiments/oos_tracking.py
+index e1f9b91..ed69089 100644
+--- a/mandel/experiments/oos_tracking.py
++++ b/mandel/experiments/oos_tracking.py
+@@ -1070,9 +1070,31 @@ def _alternatives(t: Tracker, built: dict) -> dict:
+     return out
+ 
+ 
++# What kind of number a row's value is. Rows of different classes are never averaged together, and a "descriptive" row
++# (an index change, a ratio of variances) is not a tradeable effect. Guide's web pooled them once and got the sign wrong.
++UNIT_CLASS = {
++    **dict.fromkeys(("T-549/QQQ", "T-549/IWM", "T-332", "T-59", "T-345/entry-close", "T-345/prev-close", "T-349",
++                     "T-574/FRED", "T-574/IEF", "T-574/TLT", "T-436", "T-320"), "return"),
++    **dict.fromkeys(("T-48", "T-50", "T-63", "T-64", "T-49", "T-246", "T-540", "T-175", "T-244", "T-271", "T-512"),
++                    "variance_pnl"),
++    **dict.fromkeys(("T-534", "T-535"), "futures_pnl"),
++    **dict.fromkeys(("T-53", "T-515"), "descriptive"),
++}
++
++
++def pool_check(keys: Sequence[str], allow: Sequence[str] = ("return",)) -> None:
++    """Raise unless every row has a unit class in ``allow``. Call it before averaging or summing across rows."""
++    if "descriptive" in allow:
++        raise ValueError("descriptive rows are never pooled")
++    bad = {k: UNIT_CLASS.get(k, "untyped") for k in keys if UNIT_CLASS.get(k) not in allow}
++    if bad:
++        raise ValueError("refusing to pool: " + ", ".join(f"{k} is {v}" for k, v in sorted(bad.items())))
++
++
+ def run_tracker(t: Tracker, view) -> dict:
+     row = {"key": t.key, "theory_id": t.theory_id, "family": t.family, "rule": t.rule, "registered_statistic": t.registered,
+-           "window_end": t.window_end, "window_basis": t.window_basis, "unit": t.unit, "cost": t.cost, "expect": t.expect,
++           "window_end": t.window_end, "window_basis": t.window_basis, "unit": t.unit,
++           "unit_class": UNIT_CLASS.get(t.key, "untyped"), "cost": t.cost, "expect": t.expect,
+            "stat": t.stat, "caveat": t.caveat, "same_series_as": t.same_as}
+     missing = []
+     for b in t.bundles:
+diff --git a/mandel/live/evidence_graph.py b/mandel/live/evidence_graph.py
+index 18f64a5..991ab75 100644
+--- a/mandel/live/evidence_graph.py
++++ b/mandel/live/evidence_graph.py
+@@ -328,10 +328,29 @@ def downstream(graph: dict, stream_id: str) -> list[str]:
+ 
+ # ---------------------------------------------------------------------------------------------------- sizing --
+ 
+-def checkpoint_size(mean: float, var: float, dsr: float, cap_usd: float, kelly_fraction: float = 0.25) -> float:
++IN_SAMPLE_K = 0.44     # share of an in-sample standardised edge that survives out of sample (Guide P3 T1 and P4, 39 rules)
++
++
++def posterior_edge(d_is: float, n_fw: int = 0, d_fw: float = 0.0, k: float = IN_SAMPLE_K) -> float:
++    """Standardised edge (mean / sd per observation) from in-sample and forward evidence together (Guide P3 T2):
++    (n0 k d_is + n_fw d_fw) / (n0 + n_fw), n0 = max(30, 1 / (0.0558 |d_is|)^2). With no forward data it is k d_is.
++    The same formula as the link weights that grades.import_guide_weights copies, without their replication factor."""
++    if n_fw < 0:
++        raise ValueError("n_fw must be >= 0")
++    if d_is == 0:
++        return 0.0                                                      # n0 is infinite: the prior is zero edge
++    n0 = max(30.0, 1.0 / (0.0558 * abs(d_is)) ** 2)
++    return (n0 * k * d_is + n_fw * d_fw) / (n0 + n_fw)
++
++
++def checkpoint_size(mean: float, var: float, dsr: float, cap_usd: float, kelly_fraction: float = 0.25, *,
++                    in_sample: bool = True) -> float:
+     """Capital for a strategy at a decision checkpoint: fractional Kelly (mean / variance of the per-period return)
+     shrunk linearly by the deflated Sharpe ratio above 0.5 (0 at DSR <= 0.5, full fraction at DSR = 1), capped.
+-    Returns dollars; 0 when the edge is not positive."""
++    ``mean`` is multiplied by IN_SAMPLE_K unless the caller says it comes from forward records only
++    (``in_sample=False``) or already passed through ``posterior_edge``. Returns dollars; 0 when the edge is not positive."""
++    if in_sample:
++        mean *= IN_SAMPLE_K
+     if mean <= 0 or var <= 0:
+         return 0.0
+     shrink = max(0.0, min(1.0, (dsr - 0.5) / 0.5))
+diff --git a/tests/test_mandel_evidence_graph.py b/tests/test_mandel_evidence_graph.py
+index 97e75dd..86c6fda 100644
+--- a/tests/test_mandel_evidence_graph.py
++++ b/tests/test_mandel_evidence_graph.py
+@@ -63,11 +63,30 @@ def test_inconclusive_without_new_data_is_discounted_and_forward_tests_are_not_r
+ 
+ 
+ def test_checkpoint_size_is_fractional_kelly_shrunk_by_dsr():
+-    assert G.checkpoint_size(0.001, 0.0001, dsr=0.4, cap_usd=5000) == 0                 # DSR below 0.5: nothing
+-    assert G.checkpoint_size(-0.001, 0.0001, dsr=0.99, cap_usd=5000) == 0
+-    assert G.checkpoint_size(0.0001, 0.0001, dsr=1.0, cap_usd=5000) == pytest.approx(1250)   # 0.25 x 1 x 5000
+-    assert G.checkpoint_size(0.0001, 0.0001, dsr=0.75, cap_usd=5000) == pytest.approx(625)
+-    assert G.checkpoint_size(0.01, 0.0001, dsr=1.0, cap_usd=5000) == 5000               # capped
++    fw = {"in_sample": False}
++    assert G.checkpoint_size(0.001, 0.0001, dsr=0.4, cap_usd=5000, **fw) == 0           # DSR below 0.5: nothing
++    assert G.checkpoint_size(-0.001, 0.0001, dsr=0.99, cap_usd=5000, **fw) == 0
++    assert G.checkpoint_size(0.0001, 0.0001, dsr=1.0, cap_usd=5000, **fw) == pytest.approx(1250)   # 0.25 x 1 x 5000
++    assert G.checkpoint_size(0.0001, 0.0001, dsr=0.75, cap_usd=5000, **fw) == pytest.approx(625)
++    assert G.checkpoint_size(0.01, 0.0001, dsr=1.0, cap_usd=5000, **fw) == 5000         # capped
++
++
++def test_checkpoint_size_discounts_in_sample_evidence_by_default():
++    assert G.checkpoint_size(0.0001, 0.0001, dsr=1.0, cap_usd=5000) == pytest.approx(550)    # 0.44 x 1250
++
++
++def test_posterior_edge_moves_from_the_discounted_prior_to_the_forward_mean():
++    assert G.posterior_edge(0.1) == pytest.approx(0.044)                                # no forward data: k d_is
++    n0 = 1 / (0.0558 * 0.1) ** 2
++    assert G.posterior_edge(0.1, round(n0), -0.044) == pytest.approx(0.0, abs=1e-5)     # equal weight at n0
++    assert G.posterior_edge(2.0, 30, 0.0) == pytest.approx(0.44 * 2.0 * n_floor(2.0) / (n_floor(2.0) + 30))
++    assert G.posterior_edge(0.0, 50, 0.3) == 0.0
++    with pytest.raises(ValueError):
++        G.posterior_edge(0.1, -1)
++
++
++def n_floor(d):
++    return max(30.0, 1 / (0.0558 * d) ** 2)
+ 
+ 
+ def test_capture_status_freshens_streams():
+diff --git a/tests/test_mandel_oos_tracking.py b/tests/test_mandel_oos_tracking.py
+index c4786f0..fdc12ed 100644
+--- a/tests/test_mandel_oos_tracking.py
++++ b/tests/test_mandel_oos_tracking.py
+@@ -1063,3 +1063,12 @@ def test_report_shows_every_reading_and_no_sum_for_overlapping_rows(tmp_path):
+     assert "IBS decision_time" in out and "IBS entry_close" in out and "never summed" in out
+     for line in out.splitlines():
+         assert not any(w in line.lower().split() for w in ("pass", "fail", "passes", "fails"))
++
++
++def test_every_default_tracker_has_a_unit_class_and_pooling_refuses_to_mix():
++    from mandel.experiments import oos_tracking as O
++    assert {t.key for t in O.default_trackers()} == set(O.UNIT_CLASS)
++    O.pool_check(["T-549/QQQ", "T-349"])
++    for keys, allow in ((["T-549/QQQ", "T-48"], ("return",)), (["T-new"], ("return",)), (["T-53"], ("descriptive",))):
++        with pytest.raises(ValueError):
++            O.pool_check(keys, allow)
