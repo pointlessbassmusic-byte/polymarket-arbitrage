@@ -1,103 +1,11 @@
 {
  "test": "PS-022",
- "status": "stopped: six windows in a row failed (HTTPStatusError: Client error '404 Not Found' for url 'https://gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-22-1715z/book'\nFor more information c | window KXBTC15M-26DEC221230-30 / cpc-btc-updown-15m-2026-12-22-1715z)",
- "kalshi_calls_total": 593,
- "public_calls_total": 3174,
- "polls": 593,
- "windows_skipped_on_error": 20,
- "last_error": "HTTPStatusError: Client error '404 Not Found' for url 'https://gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-22-1715z/book'\nFor more information c | window KXBTC15M-26DEC221230-30 / cpc-btc-updown-15m-2026-12-22-1715z",
- "valid_polls": 554,
- "windows": 23,
- "dropped": {
-  "one-sided": 39
- },
- "mid_diff_mean_c": 0.008,
- "mid_diff_sd_c": 1.459,
- "spread_kalshi_c": 0.84,
- "spread_pm_c": 1.05,
- "copy_age_median_s": 0.8,
- "f11": {
-  "share_gap_pos": 0.0289,
-  "share_gap_1c": 0.0144,
-  "share_gap_1c_size10": 0.0126,
-  "share_gap_1c_size100": 0.009,
-  "windows_with_gap": 7,
-  "max_gap_c": 4.1,
-  "gap_c_sorted_top": [
-   4.1,
-   3.0,
-   2.5,
-   1.9,
-   1.4,
-   1.4,
-   1.1,
-   1.1
-  ],
-  "size_at_gap_median": 238.0,
-  "run_lengths": {
-   "1": 8
-  }
- },
- "f0695": {
-  "share_gap_pos": 0.0379,
-  "share_gap_1c": 0.0253,
-  "share_gap_1c_size10": 0.0235,
-  "share_gap_1c_size100": 0.0162,
-  "windows_with_gap": 9,
-  "max_gap_c": 4.82,
-  "gap_c_sorted_top": [
-   4.8,
-   3.7,
-   3.5,
-   2.3,
-   2.2,
-   2.0,
-   1.8,
-   1.6,
-   1.5,
-   1.5,
-   1.5,
-   1.5,
-   1.4,
-   1.2
-  ],
-  "size_at_gap_median": 152.0,
-  "run_lengths": {
-   "1": 14
-  }
- },
- "f0695r": {
-  "share_gap_pos": 0.0614,
-  "share_gap_1c": 0.0325,
-  "share_gap_1c_size10": 0.0307,
-  "share_gap_1c_size100": 0.0217,
-  "windows_with_gap": 11,
-  "max_gap_c": 5.68,
-  "gap_c_sorted_top": [
-   5.7,
-   4.7,
-   4.6,
-   3.1,
-   2.8,
-   2.8,
-   2.8,
-   2.7,
-   2.6,
-   2.4,
-   2.3,
-   2.2,
-   1.9,
-   1.9,
-   1.8,
-   1.6,
-   1.0,
-   1.0
-  ],
-  "size_at_gap_median": 152.0,
-  "run_lengths": {
-   "1": 18
-  }
- },
- "first_half_share_gap_1c_size10_f11": 0.0191,
- "second_half_share_gap_1c_size10_f11": 0.0068
+ "status": "stopped: six windows in a row failed (HttpError: 404 on public GET gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-23-1515z/book: not retried | window KXBTC15M-26DEC231030-30 / cpc-btc-updown-15m-2026-12-23-1515z)",
+ "kalshi_calls_total": 849,
+ "public_calls_total": 4633,
+ "polls": 849,
+ "windows_skipped_on_error": 16,
+ "failed_reads": 83,
+ "last_error": "HttpError: 404 on public GET gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-23-1515z/book: not retried | window KXBTC15M-26DEC231030-30 / cpc-btc-updown-15m-2026-12-23-1515z",
+ "windows": 34
 }

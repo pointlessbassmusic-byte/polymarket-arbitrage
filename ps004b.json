@@ -1,0 +1,7 @@
+{
+ "test": "PS-004 group B",
+ "status": "stopped at the call bound; rerun to resume from the cache",
+ "calls_this_run": 6000,
+ "rows": {},
+ "note": "cents per contract held to settlement, net of the Kalshi 100-lot taker fee; clusters = close times"
+}
