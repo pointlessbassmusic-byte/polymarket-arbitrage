@@ -295,3 +295,9 @@ it says nothing against T-170.
   still flags it, and it is not recommended.
 - Last test, 8.1: selling earnings straddles on 28 large stocks loses 44 bp of strike at the bid (t -1.82), about zero at mids.
 - Link weights and verdicts on the page are unchanged.
+
+## 2026-12-23: handoff merged; a cap on the prior tested
+- Mandel merged the three missing ADOPT items (its commit ac5958d, full suite passing by its report). Handoff: experimental/handoff/.
+- P7 (a data-estimated cap on the prior's strength, asked for by Mandel): FORWARD, not adopted (ratio 0.953, 95th pct 1.013).
+  Known weakness that remains: posterior_edge reacts very slowly when a rule turns bad. Mandel's ceiling (the smaller of it and the
+  forward mean from 30 observations) covers sizing.

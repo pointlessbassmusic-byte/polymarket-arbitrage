@@ -29,3 +29,16 @@ as a ceiling on size in either case.
 ## Amendment A1 (2026-12-23, before scoring; only series lengths were looked at)
 The variance-premium series in this rule set are already one entry per holding period (406 for SPY, 69 for BTC). The counts are
 therefore distinct holds as they stand, and nothing is divided by 21 or 30.
+
+## After scoring (2026-12-23; results/P7.json)
+Verdict FORWARD: not adopted, today's formula stays.
+- Estimated between-rule spread: tau = 0.0186 (30 rules). It would cap n0 at about 2,900 holds; at d_is = 0.1, n0 falls from
+  32,090 to 2,639.
+- T1: error ratio 0.953, 95th percentile 1.013 by groups (1.0004 by rules). Better on average, short of the bar.
+- T2: ratio 1.061, 95th percentile 1.149: worse when half of the final third is used as forward data. No support there.
+- T3: a rule with d_is = 0.1 that then earns -0.1 crosses zero after about 1,160 observations instead of 14,140.
+- Mandel's rule (the smaller of posterior_edge and the forward mean from 30 observations) predicts worse than either formula
+  (error 27% above today's in T1, 18% in T2). That is the price of a safety ceiling. It should be used as a limit on size, never as an
+  estimate of the edge.
+- Limits: eight groups; the final third was already seen in P3 and P4; no rule in the set collapsed the way T3 imagines, so the
+  data cannot show how much a cap helps when a rule really dies.
