@@ -43,7 +43,8 @@ class Fake:
             return dict(orderbook_fp=dict(yes_dollars=[["0.4900", "5"]], no_dollars=[["0.4900", "5"]]))
         if path == "/markets/trades":
             y = "0.4900" if "BTC" in params["ticker"] else "0.4800"
-            return dict(trades=[dict(created_time=iso(params["min_ts"] + 30), yes_price_dollars=y, count_fp="6", taker_side="no")])
+            return dict(trades=[dict(created_time=iso(params["min_ts"] + 30), yes_price_dollars=y, count_fp="6", taker_side="no", is_block_trade=False),
+                                dict(created_time=iso(params["min_ts"] + 20), yes_price_dollars="0.9000", count_fp="999", taker_side="yes", is_block_trade=True)])
         if path == "/markets/candlesticks":
             return dict(markets=[dict(candlesticks=[dict(end_period_ts=e, yes_bid=dict(close_dollars=".51"), yes_ask=dict(close_dollars=".53"))
                                                     for e in range(params["start_ts"] + 60, params["end_ts"] + 1, 60)])])
@@ -68,6 +69,8 @@ def test_job():
     assert s["failed_reads"] == {"RuntimeError": 2} and s["status"] == "complete"
     s = run(windows=10 ** 6)
     assert "score" not in s and s["status"].startswith("stopped at a bound")
+    assert s["orders"] == 12 * s["windows"] and s["windows"] in (75, 76, 77), s      # 19 h, the last window settled too
+    assert s["prints"]["block_left_out"] == s["prints"]["read"] / 2 and s["prints"]["with_block_flag"] == s["prints"]["read"]
     print("calls per window", round(s["calls_total"] / s["windows"], 1))
 
 

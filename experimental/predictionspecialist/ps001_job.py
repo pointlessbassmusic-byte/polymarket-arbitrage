@@ -137,7 +137,7 @@ def mid_at(cs, t, close):
     return None, "no candle"
 
 
-def collect(c, jobs):
+def collect(c, jobs, no_blocks=False):
     """-> print rows: dict(coin, kind, ticker, hour, day, w, p, s, left, mk={h: markout}, settle)"""
     rows, drops = [], defaultdict(int)
     for coin, kind, m, times in jobs:
@@ -158,6 +158,15 @@ def collect(c, jobs):
             for p in pr:
                 y, n, tp = yes_price(p), num(p, "count_fp", "count"), ts(p["created_time"])
                 side = p.get("taker_side")
+                if no_blocks:
+                    if "is_block_trade" not in p:
+                        drops["no block flag on the print"] += 1
+                    if p.get("is_block_trade"):
+                        drops["block print"] += 1
+                        continue
+                    if p.get("taker_outcome_side") not in (None, side):
+                        drops["taker_side differs from taker_outcome_side (kept, the second is used)"] += 1
+                    side = p.get("taker_outcome_side") or side
                 if y is None or not n or side not in ("yes", "no"):
                     drops["print unreadable"] += 1
                     continue
@@ -230,6 +239,22 @@ def score(rows):
     return out
 
 
+def nonblock(reader, out_dir):
+    """The registered T-947 filter the first run lacked: the same draw and score with block prints left out
+    and the taker's side read from taker_outcome_side, as T-947 says. It reads the first run's cache only and makes NO reader call; a missing file ends it. Writes summary/ps001_nonblock.json."""
+    out_dir = Path(out_dir)
+    c = Cache(None, out_dir / "raw" / "ps001")
+
+    def cached_only(name, path, params):
+        return json.loads((c.raw / (name + ".json")).read_text())
+    c.get = cached_only
+    rows, drops = collect(c, plan(c), no_blocks=True)
+    s = dict(test="PS-001 without block prints", status="complete", calls_this_run=0, kept_prints=len(rows),
+             close_hours=len({r["hour"] for r in rows}), drops=drops, rows=score(rows))
+    (out_dir / "summary" / "ps001_nonblock.json").write_text(json.dumps(s, indent=1))
+    return s
+
+
 def job(reader, out_dir):
     out_dir = Path(out_dir)
     c = Cache(reader, out_dir / "raw" / "ps001")
@@ -269,7 +294,7 @@ class _Fake:
         if path == "/markets/trades":
             rg = random.Random(p["ticker"] + str(p["max_ts"]))
             return dict(trades=[dict(created_time=_iso(p["max_ts"] - rg.uniform(0, 300)), yes_price_dollars=f"{rg.uniform(0.05, 0.95):.4f}",
-                                     count_fp=str(rg.randint(1, 50)), taker_side=rg.choice(["yes", "no"])) for _ in range(rg.choice([200, 40]))])
+                                     count_fp=str(rg.randint(1, 50)), taker_side=rg.choice(["yes", "no"]), is_block_trade=rg.random() < 0.1) for _ in range(rg.choice([200, 40]))])
         if path == "/markets/candlesticks":
             return dict(markets=[dict(market_ticker=p["market_tickers"], candlesticks=[
                 dict(end_period_ts=e, yes_bid=dict(close_dollars="0.4900"), yes_ask=dict(close_dollars="0.5100"))
@@ -293,3 +318,5 @@ if __name__ == "__main__":
             f2 = _Fake()
             job(f2, d)
             print("second run calls (all cached):", f2.calls)
+            n = nonblock(None, d)
+            print("without blocks:", s["kept_prints"], "->", n["kept_prints"], n["drops"])

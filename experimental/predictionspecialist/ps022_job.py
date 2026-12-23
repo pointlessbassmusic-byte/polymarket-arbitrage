@@ -17,7 +17,8 @@ the summary) and tried again 15 s later: the gateway answers 404 now and then fo
 given up after five failures in a row (windows_skipped_on_error); six such windows in a row stop the run.
 It is resumable: rows append to out_dir/raw/ps022_v3/polls.jsonl (stays on the box). The summary
 out_dir/summary/ps022.json holds the registered statistic only (a few kB, no account data), and is rewritten every
-ten windows so a stopped run still leaves one.
+ten windows with COUNTS ONLY; the statistic is computed and written once, when the record is complete (65 windows and
+1,000 valid polls).
 """
 import json
 import math
@@ -117,7 +118,9 @@ def job(reader, out_dir):
 
     def summary(status):
         s = dict(test="PS-022", status=status, kalshi_calls_total=st["k"], public_calls_total=st["p"], polls=len(rows),
-                 windows_skipped_on_error=st.get("skipped", 0), failed_reads=st.get("failed", 0), last_error=st.get("last_error"), **score(rows))
+                 windows_skipped_on_error=st.get("skipped", 0), failed_reads=st.get("failed", 0), last_error=st.get("last_error"), windows=len({r["w"] for r in rows}))
+        if status == "complete":
+            s.update(score(rows))
         (out_dir / "summary" / "ps022.json").write_text(json.dumps(s, indent=1))
         sf.write_text(json.dumps(st))
         return s
@@ -127,7 +130,7 @@ def job(reader, out_dir):
             t = now()
             w = int(t // 900) * 900
             nw = len({r["w"] for r in rows})
-            if nw >= WINDOWS and t - w < 60:
+            if nw >= WINDOWS and t - w < 60 and score(rows)["valid_polls"] >= 1000:
                 status = "complete"
                 break
             if t - start > MAX_H * 3600 or st["k"] >= MAX_K or st["p"] >= MAX_P:

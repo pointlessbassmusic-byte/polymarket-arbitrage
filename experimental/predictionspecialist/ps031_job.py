@@ -7,8 +7,8 @@ it reads the order book once and writes down two SHADOW bids of one contract, on
 the best level. After the window it reads the public prints of the next 120 s and decides which bids would have filled.
 Research only: public market data in, files out. No order is sent, no account endpoint, no key handling.
 
-Bounds: at most MAX_CALLS reader.get calls in total across reruns (state.json), at most MAX_H hours a run, about 30
-calls a window. Resumable: one row per window in out_dir/raw/ps031/windows.jsonl (stays on the box). The summary
+Bounds: at most MAX_CALLS reader.get calls in total across reruns (state.json), no new window after MAX_H hours of
+a run (the open one is still settled, at most half an hour more), about 16 to 30 calls a window. Resumable: one row per window in out_dir/raw/ps031/windows.jsonl (stays on the box). The summary
 out_dir/summary/ps031.json carries counts only until the registered minimum is reached; then it carries the score once.
 """
 import json
@@ -24,7 +24,7 @@ SERIES = {"btc": "KXBTC15M", "eth": "KXETH15M"}
 ENTRY = (60, 240, 420)       # seconds into the window
 LIFE, LAG = 120, 1.0         # a bid rests 120 s; prints in the first second after the book read are not counted
 MAX_PAGES = 8                # 1,000 prints a page; an order whose prints do not fit is dropped and counted
-MAX_CALLS, MAX_H = 20_000, 150
+MAX_CALLS, MAX_H = 20_000, 19
 MIN_WINDOWS, MIN_ORDERS = 500, 4_000
 now, nap = time.time, time.sleep      # replaced in the self-test
 
@@ -98,13 +98,23 @@ class Reads:
 
 
 def prints_of(c, tick, lo, hi):
+    """Public prints of the span, block prints left out and counted; None when they do not fit in MAX_PAGES."""
+    seen = c.st.setdefault("prints", dict(read=0, with_block_flag=0, block_left_out=0))
     out, cur = [], None
     for _ in range(MAX_PAGES):
         j = c.get("/markets/trades", dict(ticker=tick, min_ts=int(lo), max_ts=int(hi) + 1, limit=1000, **({"cursor": cur} if cur else {})))
         for p in j.get("trades") or []:
+            seen["read"] += 1
+            seen["with_block_flag"] += "is_block_trade" in p
+            if p.get("is_block_trade"):
+                seen["block_left_out"] += 1
+                continue
             y, n = dollars(p, "yes_price"), num(p, "count_fp", "count")
-            if y is not None and n and p.get("taker_side") in ("yes", "no"):
-                out.append((ts(p["created_time"]), y, n, p["taker_side"]))
+            side = p.get("taker_outcome_side") or p.get("taker_side")     # the second name is deprecated
+            if y is not None and n and side in ("yes", "no"):
+                out.append((ts(p["created_time"]), y, n, side))
+            else:
+                seen["unreadable"] = seen.get("unreadable", 0) + 1
         cur = j.get("cursor")
         if not cur or not j.get("trades"):
             return out
@@ -206,7 +216,7 @@ def job(reader, out_dir):
         for r in rows:
             drops.update(r["drops"])
         s = dict(test="PS-031", status=status, calls_total=st["k"], windows=sum(bool(r["orders"]) for r in rows),
-                 orders=sum(len(r["orders"]) for r in rows), drops=dict(drops), failed_reads=st["failed"])
+                 orders=sum(len(r["orders"]) for r in rows), drops=dict(drops), failed_reads=st["failed"], prints=st.get("prints"))
         if status == "complete":
             s["score"] = score(rows)
         (out_dir / "summary" / "ps031.json").write_text(json.dumps(s, indent=1))
@@ -231,12 +241,13 @@ def job(reader, out_dir):
             if enough():
                 status = "complete"
                 break
-            if t - start > MAX_H * 3600 or st["k"] >= MAX_CALLS:
+            over = t - start > MAX_H * 3600 or st["k"] >= MAX_CALLS
+            if over and not any(k != "done" for k in pend):       # the window still open is settled first
                 status = "stopped at a bound; rerun to continue"
                 break
             w, did = int(t // 900) * 900, False
             for off in ENTRY:
-                if 0 <= t - (w + off) <= 10 and (w, off) not in pend.setdefault("done", set()):
+                if (not over or w in pend) and 0 <= t - (w + off) <= 10 and (w, off) not in pend.setdefault("done", set()):
                     pend["done"].add((w, off))
                     did = True
                     for coin in SERIES:
