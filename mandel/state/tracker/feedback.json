@@ -1,11 +1,11 @@
 {
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "grades": {
   "F": 2,
   "D": 3,
-  "C": 17,
+  "C": 16,
   "B": 9,
-  "A": 6,
+  "A": 7,
   "-": 7
  },
  "supported": 73,
@@ -21,15 +21,9 @@
      "grade": "C",
      "progress": 0.0,
      "mode": "paper"
-    },
-    {
-     "id": "T-568",
-     "grade": "F",
-     "progress": 0.0556,
-     "mode": "paper"
     }
    ],
-   "weakest": "F"
+   "weakest": "C"
   },
   {
    "theory": "T-50",
@@ -51,7 +45,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4333,
+     "progress": 0.45,
      "mode": "paper"
     },
     {
@@ -185,7 +179,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4333,
+     "progress": 0.45,
      "mode": "paper"
     },
     {
@@ -222,7 +216,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4333,
+     "progress": 0.45,
      "mode": "paper"
     },
     {
@@ -258,8 +252,8 @@
    "arms": [
     {
      "id": "T-567",
-     "grade": "C",
-     "progress": 0.0,
+     "grade": "A",
+     "progress": 0.037,
      "mode": "paper"
     },
     {
@@ -293,15 +287,9 @@
      "grade": "C",
      "progress": 0.0,
      "mode": "paper"
-    },
-    {
-     "id": "T-568",
-     "grade": "F",
-     "progress": 0.0556,
-     "mode": "paper"
     }
    ],
-   "weakest": "F"
+   "weakest": "C"
   },
   {
    "theory": "T-549",
@@ -310,19 +298,19 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4333,
+     "progress": 0.45,
      "mode": "paper"
     },
     {
      "id": "T-566",
      "grade": "A",
-     "progress": 0.145,
+     "progress": 0.15,
      "mode": "forward"
     },
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.145,
+     "progress": 0.15,
      "mode": "forward"
     },
     {
@@ -359,7 +347,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.145,
+     "progress": 0.15,
      "mode": "forward"
     }
    ],
@@ -372,7 +360,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.145,
+     "progress": 0.15,
      "mode": "forward"
     }
    ],
@@ -404,7 +392,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.0167,
+     "progress": 0.0333,
      "mode": "paper"
     }
    ],
@@ -430,7 +418,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.0167,
+     "progress": 0.0333,
      "mode": "paper"
     }
    ],
@@ -443,7 +431,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.0167,
+     "progress": 0.0333,
      "mode": "paper"
     }
    ],
@@ -456,7 +444,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.0167,
+     "progress": 0.0333,
      "mode": "paper"
     }
    ],
@@ -469,7 +457,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.0167,
+     "progress": 0.0333,
      "mode": "paper"
     }
    ],
