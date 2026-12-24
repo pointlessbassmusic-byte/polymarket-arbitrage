@@ -34,3 +34,8 @@ Portfolios: inside each class, sort into fifths, equal weight; average the class
     years, net of the class median spread on each change of position.
 Statistics: t of the period series (non-overlapping). Bar as in PROGRAM.md. Reported: per class, turnover, costs, winners' side.
 If a test passes, the next step is a fresh look at quotes on the exact trade days, not funding.
+
+## Amendment A1 (2026-12-24, before scoring; only dates, gaps and jump counts were looked at)
+- Bars start 2016-01-04, so signals start when enough history exists. ESD has no bars.
+- Two symbols (MHY, PCI) stop for years and come back as other securities. All bars after a gap of more than 15 sessions are dropped.
+- 1.5, part C: each change of position is charged one full class median spread. The cost of hedging with the ETF is left out.
