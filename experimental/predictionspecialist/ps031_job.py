@@ -129,7 +129,8 @@ def settle_window(c, w, books):
         if not mine:
             continue
         tick = ticker(coin, w)
-        res = (c.get("/markets/" + tick).get("market") or {}).get("result")
+        ms = c.get("/markets", dict(series_ticker=SERIES[coin], min_close_ts=close - 60, max_close_ts=close + 60, limit=100)).get("markets") or []
+        res = next((m.get("result") for m in ms if m.get("ticker") == tick), None)
         if res not in ("yes", "no"):
             row["drops"]["no result yet"] += 2 * len(mine)
             continue
@@ -206,7 +207,7 @@ def job(reader, out_dir):
     sf, wf = raw / "state.json", raw / "windows.jsonl"
     st = json.loads(sf.read_text()) if sf.exists() else dict(k=0, failed={})
     rows = [json.loads(x) for x in wf.read_text().splitlines()] if wf.exists() else []
-    c, start, pend, status = Reads(reader, st), now(), {}, "running"
+    c, start, pend, status, lost = Reads(reader, st), now(), {}, "running", 0
 
     def enough():
         return sum(bool(r["orders"]) for r in rows) >= MIN_WINDOWS and sum(len(r["orders"]) for r in rows) >= MIN_ORDERS
@@ -216,7 +217,7 @@ def job(reader, out_dir):
         for r in rows:
             drops.update(r["drops"])
         s = dict(test="PS-031", status=status, calls_total=st["k"], windows=sum(bool(r["orders"]) for r in rows),
-                 orders=sum(len(r["orders"]) for r in rows), drops=dict(drops), failed_reads=st["failed"], prints=st.get("prints"))
+                 orders=sum(len(r["orders"]) for r in rows), drops=dict(drops), failed_reads=st["failed"], last_error=st.get("last_error"), prints=st.get("prints"))
         if status == "complete":
             s["score"] = score(rows)
         (out_dir / "summary" / "ps031.json").write_text(json.dumps(s, indent=1))
@@ -232,6 +233,7 @@ def job(reader, out_dir):
                 raise
             k = type(e).__name__
             st["failed"][k] = st["failed"].get(k, 0) + 1
+            st["last_error"] = (k + ": " + str(e))[:200]
             return None
 
     try:
@@ -258,11 +260,15 @@ def job(reader, out_dir):
             for old in [k for k in pend if k != "done" and k < w and 540 <= t - w <= 840]:
                 did, books = True, pend.pop(old)
                 row = attempt(settle_window, c, old, books)
+                lost = 0 if row else lost + 1
                 if row:
                     rows.append(row)
                     with wf.open("a") as f:
                         f.write(json.dumps(row) + "\n")
                 summary("running")
+            if lost >= 4:                             # one bad read loses one window; four in a row is a fault of this job
+                status = "stopped: four windows in a row could not be settled"
+                break
             if not did:
                 nap(2)
     except Exception as e:

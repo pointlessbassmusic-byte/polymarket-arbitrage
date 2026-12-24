@@ -1,4 +1,5 @@
 """Offline tests of ps031_job.py: python3 test_ps031_job.py (synthetic reader, simulated clock, no network)."""
+import re
 import tempfile
 from datetime import datetime, timezone
 
@@ -28,13 +29,20 @@ def test_mid():
     assert J.mid_at([(960, .4, .5)], 890, 900) is None
 
 
+# the routes the box's reader signs (mandel/live/kalshi_read.py, ROUTES): any other path raises there, so it raises here
+ROUTES = re.compile(r"/exchange/status|/series/[\w.-]+|/events/multivariate|/markets|/markets/trades|/markets/candlesticks|"
+                    r"/markets/[A-Za-z0-9][\w.-]*/orderbook|/milestones|/historical/cutoff")
+
+
 class Fake:
     """Book .49/.51 with 5 queued; sellers of YES print through at .48 for ETH, 6 contracts at .49 for BTC; the mid then
     sits at .52, so every YES bid is filled and earns +3c, and no NO bid is ever hit."""
-    def __init__(self, clk, bad=()):
-        self.clk, self.n, self.bad = clk, 0, bad
+    def __init__(self, clk, bad=(), broken=False):
+        self.clk, self.n, self.bad, self.broken = clk, 0, bad, broken
 
     def get(self, path, params=None):
+        if not ROUTES.fullmatch(path) or self.broken and path == "/markets":
+            raise ValueError("not a route this reader signs: " + path)
         self.n += 1
         self.clk[0] += .5
         if self.n in self.bad:
@@ -48,15 +56,18 @@ class Fake:
         if path == "/markets/candlesticks":
             return dict(markets=[dict(candlesticks=[dict(end_period_ts=e, yes_bid=dict(close_dollars=".51"), yes_ask=dict(close_dollars=".53"))
                                                     for e in range(params["start_ts"] + 60, params["end_ts"] + 1, 60)])])
-        return dict(market=dict(result="yes"))
+        assert path == "/markets" and params["max_close_ts"] < self.clk[0]
+        coin = {v: k for k, v in J.SERIES.items()}[params["series_ticker"]]
+        w = params["min_close_ts"] + 60 - 900
+        return dict(markets=[dict(ticker=J.ticker(coin, w + 900), result="no"), dict(ticker=J.ticker(coin, w), result="yes")])
 
 
-def run(bad=(), windows=6, orders=60):
+def run(bad=(), windows=6, orders=60, broken=False):
     clk = [1798000000.0]
     J.now, J.nap = (lambda: clk[0]), (lambda s: clk.__setitem__(0, clk[0] + s))
     J.MIN_WINDOWS, J.MIN_ORDERS = windows, orders
     with tempfile.TemporaryDirectory() as d:
-        return J.job(Fake(clk, bad), d)
+        return J.job(Fake(clk, bad, broken), d)
 
 
 def test_job():
@@ -72,6 +83,8 @@ def test_job():
     assert s["orders"] == 12 * s["windows"] and s["windows"] in (75, 76, 77), s      # 19 h, the last window settled too
     assert s["prints"]["block_left_out"] == s["prints"]["read"] / 2 and s["prints"]["with_block_flag"] == s["prints"]["read"]
     print("calls per window", round(s["calls_total"] / s["windows"], 1))
+    s = run(broken=True)
+    assert s["status"].startswith("stopped: four windows") and s["windows"] == 0 and "not a route" in s["last_error"], s
 
 
 if __name__ == "__main__":

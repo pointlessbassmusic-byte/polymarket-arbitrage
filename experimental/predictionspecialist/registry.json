@@ -912,7 +912,7 @@
    "parent": "PS-001 (passed as an upper bound), Mandel T-947/T-933",
    "family": "maker (with T-933, PS-001, PS-024): one judged cell; coin, entry minute, spread and half rows are conditions or descriptive",
    "registered_at": "2026-12-23",
-   "status": "registered (job ps031_job.py awaiting review and a run on the box reader)",
+   "status": "registered; first box run settled nothing (wrong route, fixed 2026-12-24), awaiting re-approval",
    "prior": 0.1,
    "claim": "Usable-edge claim: on Kalshi 15-minute BTC and ETH markets, a one-contract bid that joins the BACK of the best level on each side at 1, 4 and 7 minutes into the window and rests 120 s earns a positive markout per order placed, five minutes after its fill, with the queue ahead of it counted in full.",
    "trial": {
@@ -926,7 +926,8 @@
     "data": "Kalshi /markets, /markets/{ticker}/orderbook, /markets/trades, /markets/candlesticks through the signed read-only reader"
    },
    "amendments": [
-    "2026-12-23, before any order book was read, after Mandel's review: (1) a run opens no new window after 19 hours and settles the open one before it ends, because the box reader stops a process at 21 hours; the job is resumed nightly, about 75 windows a day, so 500 windows take about seven days. (2) Block prints are left out of the fill rule and counted: Kalshi's trade record carries is_block_trade (docs.kalshi.com, get-trades); the summary also counts how many prints carried the flag. (3) The taker's side is read from taker_outcome_side, falling back to the deprecated taker_side. Statistic, queue rule, minimum n and pass bar unchanged."
+    "2026-12-23, before any order book was read, after Mandel's review: (1) a run opens no new window after 19 hours and settles the open one before it ends, because the box reader stops a process at 21 hours; the job is resumed nightly, about 75 windows a day, so 500 windows take about seven days. (2) Block prints are left out of the fill rule and counted: Kalshi's trade record carries is_block_trade (docs.kalshi.com, get-trades); the summary also counts how many prints carried the flag. (3) The taker's side is read from taker_outcome_side, falling back to the deprecated taker_side. Statistic, queue rule, minimum n and pass bar unchanged.",
+    "2026-12-24, no order scored and no print read: the first box run (started about 00:20Z) could settle no window. The job asked for a market's result at /markets/{ticker}, a route the box reader does not sign, so every settlement raised ValueError before anything was sent; my offline reader accepted any path and hid it. Code: the result is read from the /markets listing of the series at that close time, matched on the exact ticker, the form other jobs already use on the box. Added: the last error is written in the summary, and the job stops after four windows in a row that cannot be settled. The offline reader now refuses every route the box reader refuses. Windows opened by the first run are lost for the bug, not for their outcome. Statistic, queue rule, minimum n and pass bar unchanged."
    ]
   },
   {
