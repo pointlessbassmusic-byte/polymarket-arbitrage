@@ -19,3 +19,6 @@ each entry and each exit half; all years. t over the weeks held.
 3.5 The same as 3.4 with the daily clock: the ETF's day t, outcome from the open of t+1 to the close of t+1, all sessions. Position only
     when the ETF's move is in the outer fifths of its prior 252 sessions. C: long only on top-fifth days, net of a full spread.
 Reported: each group alone and the plain slope. Bar as in PROGRAM.md.
+
+Note before scoring (2026-12-24): the nearest neighbour is T-601 (SPY leads HYG over 60-minute bars, 2025-26, not_supported). It is a
+different horizon; 3.3's junk group overlaps it in asset. Tests 3.4 and 3.5 need the opens and closes already fetched for batch 1.
