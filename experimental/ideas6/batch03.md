@@ -22,3 +22,11 @@ Reported: each group alone and the plain slope. Bar as in PROGRAM.md.
 
 Note before scoring (2026-12-24): the nearest neighbour is T-601 (SPY leads HYG over 60-minute bars, 2025-26, not_supported). It is a
 different horizon; 3.3's junk group overlaps it in asset. Tests 3.4 and 3.5 need the opens and closes already fetched for batch 1.
+
+## After scoring (2026-12-24)
+None passes. The lag is real but small, and spreads take it.
+- 3.1 Muni funds follow Treasuries: +9.0 bp a week (t 2.87) in 2021-26, same size but noisy before (t 0.94, bar 1.0). Near miss.
+- 3.2 Loan funds follow junk bonds: strong slope over all years (t 7.6), long side net +9.3 bp a week (t 3.49), but the main sample
+  2021-26 is only +2.5 (t 1.12): fading, fails.
+- 3.3 Stocks do not lead junk, preferred, BDC or emerging debt funds. 3.4 and 3.5: closed-end funds lag their ETF a little (t 2.6 and 3.2);
+  the long side loses 5 and 21 bp net.

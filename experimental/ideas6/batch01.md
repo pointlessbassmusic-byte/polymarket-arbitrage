@@ -39,3 +39,15 @@ If a test passes, the next step is a fresh look at quotes on the exact trade day
 - Bars start 2016-01-04, so signals start when enough history exists. ESD has no bars.
 - Two symbols (MHY, PCI) stop for years and come back as other securities. All bars after a gap of more than 15 sessions are dropped.
 - 1.5, part C: each change of position is charged one full class median spread. The cost of hedging with the ETF is left out.
+
+## After scoring (2026-12-24)
+One of five passes the bar.
+- **1.2 Three-month reversal, one-month hold: PASS.** Losers minus winners +95.7 bp a month in 2021-26 (t 4.36), +35.9 in 2016-20 (t 1.46).
+  The long side alone beats its class by +19.6 bp a month after the full quoted spread (t 2.23); +33.6 since 2021. About 2.4% a year.
+- 1.1 One-week reversal: very strong before costs (+33.5 bp a week, t 7.49; both halves) and zero after them (+0.75, t 0.36).
+  It turns over almost completely each week, and the median spread is 16 to 19 bp.
+- 1.3 Twelve months: nothing. 1.4 December tax selling: losers lost to winners by 36 bp on average over ten winters; fails.
+- 1.5 Class-level discounts: 2021-26 t 2.06, nothing before. Fails.
+Doubts to settle before believing 1.2 (a t of 7 to 11 on weekly data is a leak until shown otherwise): (a) closes of thin funds sit on the
+bid when holders are selling, and one skipped day may not remove that; (b) the period average of the class is not a trade one can hedge
+with; (c) the fund list was written from memory. Batch 4 tests (a) and (c).
