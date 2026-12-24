@@ -2,7 +2,7 @@
 # Finish the Kalshi research jobs that stopped part way on 2026-12-23, and run the new one (PS-032).
 #   curl -fsSL https://raw.githubusercontent.com/pointlessbassmusic-byte/polymarket-arbitrage/<commit>/deploy/round_2026_12_23.sh -o ~/round2.sh
 #   PIN=<commit> bash ~/round2.sh
-# It moves the read-only Kalshi reader to PIN (its key stays), puts two approved job files in place, and starts four jobs in the
+# It moves the read-only Kalshi reader to PIN (its key stays), puts three approved job files in place, and starts five jobs in the
 # background. Every job resumes from its own files. It places no order, touches no live test and deletes nothing.
 set -uo pipefail
 PIN=${PIN:?set PIN=<commit>}
@@ -12,18 +12,21 @@ W=$HOME/mandel-round-logs; J=$HOME/mandel-kalshi-jobs; mkdir -p "$W"
 SUDO=$([ "$(id -u)" = 0 ] && echo "" || echo sudo)
 [ -d "$J" ] || { echo "FAILED: $J is not there, so the 2026-12-22 round has to run first. Nothing was changed."; exit 1; }
 if systemctl is-active --quiet mandel-kalshi-backlog; then echo "stopping the earlier background run: every job in it resumes from its own files"; $SUDO systemctl stop mandel-kalshi-backlog; fi
+# Tonight's nightly run holds the first PS-031 file, which cannot score a window. Its timer stays on.
+for u in mandel-kalshi-nightly.service mandel-kalshi-ps031.service; do $SUDO systemctl stop "$u" 2>/dev/null || true; done
 
 echo "1. Kalshi reader (a few minutes)"
 curl -fsSL "$RAW/$PIN/deploy/kalshi/install.sh" -o "$W/kalshi-install.sh" && PIN=$PIN bash "$W/kalshi-install.sh" >"$W/kalshi-reader.log" 2>&1 </dev/null \
   || { tail -15 "$W/kalshi-reader.log" 2>/dev/null; echo "FAILED: the reader step. No job was started."; exit 1; }
 
-echo "2. the two job files"
+echo "2. the three job files"
 A=$HOME/mandel-kalshi/deploy/kalshi/approved_jobs.sha256
 fetch() {  # <commit> <file>: download, then check it against the approved list
   curl -fsSL "$RAW/$1/experimental/predictionspecialist/$2" -o "$W/$2" && grep -qxF "$(sha256sum "$W/$2" | cut -d' ' -f1)  $2" "$A"
 }
 fetch b9c0f6f3064cca76c48d25966726544a07a41926 ps032_job.py && fetch f1a51feabe169242c008656d8f4f38d2218cb975 ps022_job.py \
-  && cp "$W/ps032_job.py" "$W/ps022_job.py" "$J/" \
+  && fetch 0e897ed584fb06621505b59a180f98a7f1cb860f ps031_job.py \
+  && cp "$W/ps032_job.py" "$W/ps022_job.py" "$W/ps031_job.py" "$J/" \
   || { echo "FAILED: a job file is missing or is not the approved one. No job was started."; exit 1; }
 
 echo "3. the jobs, in the background"
@@ -53,5 +56,14 @@ L
 B
 $SUDO systemd-run --collect --unit=mandel-kalshi-backlog --uid="$(id -un)" --setenv=HOME="$HOME" /bin/bash "$HOME/mandel-kalshi-backlog.sh" \
   || { echo "FAILED: the jobs did not start."; exit 1; }
+# PS-031 runs beside them until 00:05 UTC; the nightly run at 00:20 UTC then goes on from its files.
+LEFT=$(( ( $(date -u -d "$(date -u +%F) 00:05 UTC + 1 day" +%s) - $(date +%s) ) / 3600 ))
+[ "$(date -u +%H%M)" -lt 0021 ] && LEFT=0      # the nightly run is about to start it
+if [ "$LEFT" -ge 1 ]; then
+  $SUDO systemd-run --collect --unit=mandel-kalshi-ps031 --uid="$(id -un)" --setenv=HOME="$HOME" --setenv=MANDEL_KALSHI_MAX_HOURS="$LEFT" \
+    --setenv=MANDEL_KALSHI_DATA="$HOME/mandel-kalshi-data" --setenv=MANDEL_KALSHI_JOBS="$HOME/mandel-kalshi-jobs" \
+    --working-directory="$HOME/mandel-kalshi" "$HOME/mandel-kalshi/.venv/bin/python" -m mandel.live.kalshi_read job ps031_job \
+    || { echo "FAILED: PS-031 did not start."; exit 1; }
+fi
 sleep 5
-echo "=== SUMMARY: jobs $(systemctl is-active mandel-kalshi-backlog)"
+echo "=== SUMMARY: jobs $(systemctl is-active mandel-kalshi-backlog), PS-031 $([ "$LEFT" -ge 1 ] && systemctl is-active mandel-kalshi-ps031 || echo "starts at 00:20 UTC")"
