@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `8294c3b5129d3eb2`). 953 theories. supported 74, not_supported 370, inconclusive 67, untested 105, blocked 312, parked 25.
+Rendered from `registry.json` (hash `75624983622a431a`). 975 theories. supported 74, not_supported 370, inconclusive 68, untested 118, blocked 320, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -6924,7 +6924,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-99a4f697: not_supported — PUT, 136 monthly cycles since September 2015: the last ten days before the roll less the earlier days -1.34 bp a day after beta (standard error 1.40, one-sided p 0.850); with the roll day -1.41, with the squared term -0.44, 2007-2015 -2.03, without 2020 -1.11; PUTY -2.22, CNDR -1.20, BFLY -1.79. A gap under about 2.2 bp a day could not be seen here, so a null is weak evidence
 - note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (67)
+## Inconclusive (68)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -7962,7 +7962,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-35f09cfb: inconclusive — Arithmetic benchmark, stated first: on a random walk the shared boundary minute alone gives a neighbour correlation of +0.0114 and +0.36 points of continuation for a true 60-second mean; for the stand-in itself the same arithmetic gives +0.0162 and +0.52 points, 1.43 times as much. Stop rule: the Coinbase stand-in, (open + high + low + close) / 4 of the minute ending at the boundary, gives the same window direction as the Polymarket US index candle stamped T-1 (public history, one-second bucket) in 10420 of 10735 BTC windows from 2026-09-01 to 2026-12-21 (97.07%; bar 98%). 9 windows the stand-in could not score count as disagreements; 17 of 10752 windows have no index candle at one of their boundaries and are not counted. The stamp was checked on settled events drawn at random: the venue's strike for the window that starts at T equals the candle stamped T-1 in 58 of 61, and its settlement equals the candle stamped one second before the window's end in 57 of 61. The strike equals the candle stamped T in 6 of the same events and the candle stamped T-2 in 0; the candle stamped T-1 is used over the whole span, as registered. For scale, on a made-up one-second random walk the same stand-in agrees with the true mean of the SAME prices in 97.90% of 400000 windows. The stand-in is below the bar, so the test stops as registered: the difference between the two scorings was not computed, and n is the number of BTC windows checked. Settled-value rate alone (BTC index candle stamped T-1, the venue's tie rule): 52.08% reversals on 2552 streak windows (standard error 0.99 points). The 2026 Coinbase months are a declared re-read of the sample that T-964, T-965 and T-966 read on closes.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (105)
+### T-1020 · preholiday-iwm-net-of-month-position
+
+**Claim.** Over 2000-05 to 2026-12, IWM's return on the last session before a scheduled NYSE holiday exceeds other sessions by more than 8 bps after controls for T-59's month window (last 4 and first 3 sessions) and the weekday, with both halves positive.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-24 (holidaysessions): Pre-holiday IWM premium after taking out the turn of the month, mandel/state/experiments.jsonl, https://cfr.ivo-welch.org/published/papers/ko2021pre.pdf, https://knowledge.wpcarey.asu.edu/20190311-dont-bet-holiday-effect-boost-market-returns, https://ideas.repec.org/a/taf/apfiec/v15y2005i2p107-119.html
+- statistic: Coefficient (bps) on the pre-holiday flag in one daily regression with the T-59 window flag and weekday dummies, no interaction. Secondaries, reported: the mean excess on events outside the window, and the interaction model.
+- null: Coefficient <= 0, studentized block bootstrap (block 10), T-349's seeds and draws.
+- procedure: Use pre_holiday_sessions from batch6c_cal (rule calendar). Close-to-close total return ending on the pre-holiday close. Halves 2000-2012 and 2013-2026. Report the mean net of 2 bps a round trip, and a pre-New Year flag variant.
+- data: daily-history-IWM (archived), 2000-05-30 to 2026-12. Reported: daily-history--RUT from 1987. · min n: 230
+- pass: Coefficient > 8 bps, one-sided p < 0.05, both halves > 0. If the 95% interval holds both 0 and 8 the verdict is inconclusive, not failed. No outcome changes T-567's registered rule.
+- controls: One primary. Same events as T-349: a pass removes one objection and is not a replication. Power stated first: standard error near 7.7 bps before controls and near 10.5 bps on the 129 non-window events.
+- harness: b29_preholiday_net_of_month
+- result X-a9907e64: inconclusive — 239 pre-holiday sessions, 110 of them inside the turn-of-month window: IWM's pre-holiday coefficient is +12.3 bp (95% -2.8 to +27.7, one-sided p 0.054) with the window and weekday held fixed, against +12.6 without; halves +1.3 and +22.0; +17.4 on events outside the window and +6.3 inside; net of 2 bp +10.3; Russell 2000 from 1987 +16.2 (p 0.002). The events are T-349's own, so this is a decomposition and no new evidence
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (118)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9330,7 +9345,176 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Reported as a lag of prints. It does not decide T-875, which requires books. Previous-tick correlation is shown beside it as the biased version. Clock offset below 0.2 s cannot be separated.
 - note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (312)
+### T-1022 · preholiday-iwm-day-leg-vs-night-leg
+
+**Claim.** On pre-holiday sessions 2000-2026 IWM's open-to-close excess over ordinary sessions is positive and larger than the excess of the night leading into it.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-24 (holidaysessions): Night leg or day leg: where the pre-holiday return sits, mandel/state/experiments.jsonl, https://run.unl.pt/bitstreams/e4f74902-309f-431d-b4f7-17ea2d328e42/download, https://www.ubplj.org/index.php/jpm/article/view/1964
+- statistic: Excess of the open-to-close leg and of the close-to-open leg over their own non-event means, bps, and their difference.
+- null: Day-leg excess <= 0, studentized block bootstrap (block 10).
+- procedure: Split each pre-holiday close-to-close return at the official open, dividends added to the night leg on ex-dates as in T-549. Report the session after the holiday and sessions -3 and -2 as named secondaries (Holm over 4). Charge 2 bps a round trip.
+- data: daily-history-IWM opens and closes. Check: hourly-IWM first bar from 2023-11, alpaca-quote-rows 09:31 midpoint from 2018. · min n: 230
+- pass: Day-leg excess > 0 with p < 0.05, both halves > 0, and day excess minus night excess > 0. Report net of 2 bps.
+- controls: Decomposition on seen events: a pass describes T-349 and does not justify a new arm by itself, since entering at the open forgoes the ordinary night premium. Yahoo opens are checked against the 09:31 midpoint on 2018-2026.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1023 · preholiday-size-gradient-french-1991
+
+**Claim.** Over 1991-2026 the value-weighted smallest 30% of US stocks beat the largest 30% on pre-holiday sessions by at least 5 bps more than on other sessions, both halves positive.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-24 (holidaysessions): Size gradient of the pre-holiday premium since 1990, https://cfr.ivo-welch.org/published/papers/ko2021pre.pdf, https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html, https://knowledge.wpcarey.asu.edu/20190311-dont-bet-holiday-effect-boost-market-returns, mandel/state/experiments.jsonl
+- statistic: Coefficient (bps) on the pre-holiday flag in a daily regression of Lo 30 minus Hi 30 (value-weighted) on that flag, the T-59 window flag, weekday dummies and a pre-New Year flag. Reported: slope across deciles; IWM minus trailing-beta SPY on the same dates.
+- null: Coefficient <= 0, studentized block bootstrap (block 10).
+- procedure: French daily value-weighted size portfolios 1991-01 to the latest file, rule calendar. Halves split at 2008-12-31. No cost is charged because the portfolios are not tradeable.
+- data: Ken French Portfolios Formed on Size [Daily]. · min n: 300
+- pass: Coefficient >= 5 bps, one-sided p < 0.05, both halves > 0.
+- controls: Value weights only. One primary. The pre-New Year flag absorbs one of the eight or more holidays by design; the coefficient without it is reported. A pass says the effect is a small-firm effect; it does not license a microcap fund, which needs its own spread test.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1024 · early-close-iwm-closing-cost
+
+**Claim.** On 13:00 early-close sessions since 2018, IWM's quoted spread in the last seconds is at most twice its median over the ten sessions before and after, and the last midpoint sits within 1.5 bps of the official close at the median.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (holidaysessions): What an early close costs in IWM, https://russellinvestments.com/content/ri/us/en/insights/russell-research/2026/11/holiday-trading-effect.html, https://www.nyse.com/markets/hours-calendars, https://docs.alpaca.markets/us/docs/orders-at-alpaca, mandel/state/experiments.jsonl
+- statistic: Median ratio of close_spread_bp to its neighbours; median |close_mid_bp|.
+- null: Ratio > 2 or median gap > 1.5 bps.
+- procedure: Take IWM rows for the 19 early closes from 2018 to 2026-11-27 and 20 neighbours each. Report the 83 pre-holiday sessions beside them. No trade.
+- data: alpaca-quote-rows (archived, no session missing for IWM 2018-01-02 to 2026-12-18; the builder uses the 13:00 calendar close). · min n: 19
+- pass: Both medians inside the bars.
+- controls: Trap found in this run: alpaca-10m-sessions holds 39 bars on 2026-11-27, so its last bar is after-hours trade, not the 13:00 close. Never use its last bar as the close on an early-close day. Large-size cost is not measured.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1026 · vix-holiday-calendar-clock
+
+**Claim.** From 1990 to 2026 VIX rises more from the pre-holiday close to the next session's close than over ordinary intervals that start on the same weekday, by at least half the rise implied by one missing session in a 30-day window, after the same-interval S&P 500 return.
+
+- kind: volatility · origin: web sweep 2026-12-24 (holidaysessions): VIX moves near holidays are partly the clock, https://cdn.cboe.com/resources/indices/Cboe_Volatility_Index_Mathematics_Methodology.pdf, https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_1-Day_Volatility_Index.pdf, https://www.cxoadvisory.com/volatility-effects/vix-behavior-around-holidays/, https://russellrhoads.substack.com/p/why-the-vix-future-premium-to-spot
+- statistic: D = mean over closures of (log VIX change minus the fitted value from a regression of log VIX change on the S&P 500 return, estimated on ordinary intervals with the same start weekday). Benchmark b = 0.5 x log(21/20), about 2.4%. Report D / b.
+- null: D <= 0, block bootstrap by month.
+- procedure: Rule calendar; pre-holiday close to next session's close. Controls: ordinary intervals with the same start weekday inside 60 sessions of the event, holiday-adjacent ones removed. The weekday effect is thus differenced out. Halves 1990-2008 and 2009-2026. Report the first four-day-weekend sessions separately, and how often VIX/VIX3M gates in existing rules flip on those closes once corrected.
+- data: cboe-VIX-history, daily-history--GSPC (archived); cboe-VIX3M-history for the reported gate count. · min n: 300
+- pass: D >= 0.5 x b (about 1.2%), one-sided p < 0.01, both halves > 0.
+- controls: Scheduled holidays only. A measurement: a pass is a data correction for VIX gates and never a VX trade, since VXX and the futures already allow for it. The benchmark is fixed before the run.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1027 · btc-us-session-variance-on-nyse-holidays
+
+**Claim.** On Coinbase BTC-USD, 2022-2026, realised variance from 09:30 to 16:00 ET on weekday NYSE holidays is below 0.7 times its level on ordinary sessions of the same weekday, compared by medians.
+
+- kind: volatility · origin: web sweep 2026-12-24 (holidaysessions): Bitcoin is quiet when Wall Street is shut on a weekday, mandel/state/experiments.jsonl, https://www.coingecko.com/learn/best-days-to-buy-bitcoin, https://authors.library.caltech.edu/95112
+- statistic: Mean of d = log RV(holiday, 09:30-16:00 ET) minus the average log RV of the four nearest same weekdays; ratio = exp(mean d). Placebo: the same statistic on ordinary sessions.
+- null: Mean d >= 0; one-sided t and sign test against the placebo distribution.
+- procedure: Coinbase one-minute returns in New York time. Two control days each side, none itself holiday-adjacent or an early close. Report by holiday and for the hour after the reopening. No trade.
+- data: coinbase-1m-BTC-USD-2022-01 to 2026-12 (archived). · min n: 45
+- pass: exp(mean d) < 0.7, one-sided p < 0.01, and below the 5th percentile of the placebo means for samples of the same size.
+- controls: Log scale removes the ratio bias. Same weekday and season. Variance only: no direction claim. A pass informs variance inputs for Kalshi bitcoin ladders on holidays and is not a trade.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1028 · mark60-unbiased-for-settlement-streak-bids
+
+**Claim.** On Kalshi 15-minute crypto windows after a run of three or more, for a bid at the first-minute best bid that a later public print touches, settlement minus the mid 60 seconds after the fill averages within 2c of zero.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (livejudge): Is the 60-second mark an unbiased preview of settlement for a streak bid?, https://conference.nber.org/conf_papers/f243677.pdf, https://conference.nber.org/conf_papers/f90128/f90128.pdf, https://www.nber.org/papers/26463, https://skbi.smu.edu.sg/sites/skbi.smu.edu.sg/files/Research/Settlement%20Manipulation%20in%20Prediction%20Markets.pdf
+- statistic: Primary: mean of d = settle - mid60 in cents, side bought, one row per market, clustered by window close time. Secondary, reported: slope of d on mid60 minus fill price; the same mean from +5 minutes.
+- null: |mean d| >= 2c (equivalence null)
+- procedure: 1. Freeze coins, dates and code before any trade fetch. 2. Every run of three or more settled windows with no gap. 3. Bid = best bid of the reversal side at the end of minute 1 (PS-023's entry; the live bot bids seconds after the open, so this is a cousin). 4. Fill = first public taker print at or through the bid in minutes 2 and 3; else no row. 5. mid60 from the tape: mean of the last buy-taker and last sell-taker print at or before fill + 60 s, both after the fill and under 60 s old; else missing and counted. 6. Beside it, the candle mid, only once T-981 has measured the candle clock. 7. Settle from the result field. 8. Report by coin, date half and strict-through fills. Maker fee read from /series/fee_changes for the bet's date.
+- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. · min n: 16000
+- pass: At least 16,000 rows over at least 5,000 close times. Supported if the 90% clustered interval of mean d lies inside (-2c, +2c). Refuted if the 95% interval lies wholly outside that band on one side. Otherwise inconclusive, with the interval printed. No stopping early on a good interval.
+- controls: Missing marks: rerun with the candle mid and report the difference; more than 15% missing makes the read inconclusive. Mids at 0.03 or less or 0.97 or more are kept and flagged. No live T-967 order enters. Power: an error of 0.68c is needed for 80%; print the achieved error. Whatever it finds, T-967 keeps its registered statistic.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1030 · maker-mark-horizon-least-error-at-150-windows
+
+**Claim.** For a streak bid on Kalshi 15-minute crypto windows judged on 150 windows, the root mean square error of the 60-second mark as an estimate of the settlement edge is at most half that of settlement itself.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (livejudge): Which mark judges a 150-fill maker test with the least error?, https://www.nber.org/papers/26463, https://conference.nber.org/conf_papers/f90128/f90128.pdf, https://conference.nber.org/conf_papers/f243677.pdf, repo:pointless-repo/telemetry/2026-12-24/sleeve_crypto15.txt (origin/telemetry)
+- statistic: RMSE(h) = sqrt(max(0, b(h)^2 - se_b(h)^2) + V(h)/150), b(h) = mean of settle - mid(h) on paired rows, V(h) = variance of window means; ratio RMSE(60 s) / RMSE(settlement). Same for 120, 300 and 600 s.
+- null: Ratio >= 0.5
+- procedure: 1. Rows of mark60-unbiased. 2. Compute b and V at each horizon by window. 3. Ratio with a day-block bootstrap of 5,000 draws. 4. Repeat on each date half and print the ratio with b set to each end of its 95% interval. Maker fee read from /series/fee_changes for the bet's date.
+- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. · min n: 9000
+- pass: At least 9,000 rows over 3,000 windows; ratio at most 0.5 with bootstrap upper 95% bound below 0.7, and below 0.7 in both halves. Another horizon is proposed for the NEXT registration only if its RMSE is 20% lower in both halves.
+- controls: Four horizons fixed. T-967 keeps its 60-second statistic whatever this finds.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1031 · t967-sealed-confidence-sequence-twin
+
+**Claim.** Replayed on stored streak-bid windows recentred to a mean of zero, a t of 2.0 checked at 16 evenly spaced looks between 20 and 150 fills shows a false pass at least 8% of the time, while the mixture confidence sequence on window sums does so at most 2.5% of the time.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (livejudge): Sealed anytime-valid twin of the T-967 read, https://arxiv.org/pdf/2103.06476, https://arxiv.org/pdf/1810.08240, https://arxiv.org/pdf/2010.09686, https://arxiv.org/pdf/1512.04922
+- statistic: Share of recentred replays that ever cross upward at the 16 looks; median fills to detection at +2c, +3c and +5c; power at 150 fills beside the one-look test.
+- null: Sequence crosses in more than 2.5% of null replays, or plain t in under 8%
+- procedure: 1. Ordered 60-second markouts by window from mark60-unbiased's rows, BTC, ETH and SOL only. 2. Sum within a window, recentre, day-block bootstrap, 10,000 books of 150 fills. 3. Two-sided 95% boundary of Theorem 2.2 (arXiv 2103.06476), upper side used, rho tuned at the expected window count and fixed first. 4. Compare with t at 2.0 and with a five-look O'Brien-Fleming plan. 5. Live: once a full fill file exists, write the sequence to a sealed file, put its hash on the ledger, open it only beside the 150-fill read.
+- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. · min n: 3000
+- pass: Upper 95% simulation bound of the sequence's false crossings at most 2.5%, and plain t's rate at least 8%. The detection cost is reported, not judged.
+- controls: No crossing counts before 20 windows. It never replaces the registered pass mark (t >= 2.0 at 150 fills and amendment 4) and cannot turn a fail into a pass.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1032 · small-arm-harm-eprocess-before-dollar-stop
+
+**Claim.** For half-dollar streak bids on the six Kalshi 15-minute coins outside BTC, ETH and SOL, a sequential test that mean 60-second markout is not negative flags harm before a 17 dollar loss stop in at least 60% of replays when true markout is -2c, and flags wrongly in at most 2.5% when it is zero.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (livejudge): A running harm flag for the small-bet arms, https://arxiv.org/pdf/2010.09686, https://arxiv.org/pdf/2103.06476, https://arxiv.org/pdf/1810.08240, repo:pointless-repo/telemetry/2026-12-24/sleeve_crypto15.txt (origin/telemetry)
+- statistic: Share of replays where the harm flag comes first; mean fills placed with and without it; false flag share at zero.
+- null: Flag first in less than 60% of replays at -2c
+- procedure: 1. Resample stored windows by day, coins of a window together, markout and settlement paired. 2. Shift the price paid so mean markout is -3c, -2c, -1c and 0. 3. Run the lower boundary of the mixture sequence on window sums beside the 17 dollar stop, 5,000 fills at most, 10,000 books. 4. Report which comes first, fills placed and dollars saved. 5. Live use: a message to the operator, who may stop the arm.
+- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. Bet sizes from config/sleeve_crypto15.yaml. · min n: 3000
+- pass: At -2c the flag comes first in at least 60% of replays, false flags at 0 are at most 2.5%, and mean fills placed fall by at least 30%.
+- controls: One boundary, fixed first; no flag before 20 windows. The replay assumes this arm alone uses the 17 dollars. If mark60-unbiased is refuted the flag is not used live. Never applied to T-967 before its read (amendment 3a). It can only stop.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1033 · ratcheted-floor-vs-fixed-stop-stored-windows
+
+**Claim.** On day-block resampled Kalshi 15-minute streak-bid windows, a floor that rises by half of any new peak cuts the mean loss by at least 15% at a -1c edge, costs at least 10% of the mean gain at +1c, moves the mean by under 1 dollar at zero, and does not lower the chance of ending below the restart point at zero.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (livejudge): A floor that rises with the gain against the fixed stop, https://ideas.repec.org/a/bla/mathfi/v3y1993i3p241-276.html, https://typeset.io/pdf/on-portfolio-optimization-under-drawdown-constraints-36ds75vqlb.pdf, https://arxiv.org/pdf/1311.2550, https://arxiv.org/pdf/1701.03960
+- statistic: Paired difference from the fixed stop in mean final result; 5th percentile; share of books ending below the restart; contracts placed; share stopped; at three edges.
+- null: Any of the four statements fails
+- procedure: 1. Day-block bootstrap of stored windows, coins of a window kept together. 2. Shift price paid to give edges -1c, 0 and +1c. 3. Six contracts a bet, 1,000 bets, starting 47 dollars above the restart. 4. Floors: (a) fixed 50 below the restart; (b) that plus half of the peak gain; (c) 50 below the peak. 5. Common random numbers, 20,000 books. 6. Repeat with the live bet mix. Maker fee read from /series/fee_changes for the bet's date.
+- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. · min n: 2500
+- pass: All four statements hold with paired 95% simulation intervals on the right side of each bound. Any adoption is one way: the operator may raise the floor, never lower it.
+- controls: A design aid; it says nothing about the true edge. The gain so far is not used to choose the edge. T-967's 50 dollar stop is registered: a higher floor on that arm before its read could end the test without a verdict, so that cost must be told to the operator.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1034 · streak-bid-window-results-serial-dependence
+
+**Claim.** On Kalshi 15-minute crypto windows, the mean result of all streak bids in a window has an average autocorrelation over lags 1 to 4 inside plus or minus 0.05.
+
+- kind: flow · origin: web sweep 2026-12-24 (livejudge): Do bad runs carry news? Persistence of window results, https://ideas.repec.org/a/eee/finmar/v18y2014icp234-254.html, repo:pointless-repo/docs/COIN_WIN_RATE_SIZING_2026-12-23.md (origin/main), https://web.stanford.edu/~glynn/papers/1995/GI95a.html
+- statistic: Average over lags 1 to 4 of the autocorrelation of window-mean result (result less price paid), pairs centred on the overall mean, 95% day-block interval. Reported only: lags 5 to 8, and mean result inside and outside a 20 dollar drawdown.
+- null: |average autocorrelation| >= 0.05
+- procedure: 1. Rows of mark60-unbiased, all bids counted, and again filled only. 2. Mean by window time on the 15-minute clock; pairs need bids in both windows; count empty windows. 3. Centre on the overall mean, never the mean of the pairs, because a coin bets twice in a row only after a loss. 4. Repeat leaving out same-coin pairs. 5. Repeat on each half. Maker fee read from /series/fee_changes for the bet's date.
+- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. · min n: 2500
+- pass: At least 2,500 window pairs at lag 1 and the interval inside (-0.05, +0.05). If the average is above +0.05 with t at least 3 in both halves, rerun the floor test with that dependence. Otherwise inconclusive.
+- controls: One primary number. No drawdown contrast decides anything. A failed equivalence is not evidence for a stop.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1035 · win-rate-sized-fills-four-line-score
+
+**Claim.** Applying the live rule (1.25 times over a 54% win rate, 2.5 times at 75%) in time order to stored Kalshi coin bets, the contracts it adds earn at most 4c more per contract than the base contracts.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (livejudge): Scoring rule for bets sized from past wins, repo:pointless-repo/docs/COIN_WIN_RATE_SIZING_2026-12-23.md (origin/main), repo:mandel/state/ledger.jsonl T-967 rows, amendments 1 to 4, https://arxiv.org/pdf/1708.01977, https://arxiv.org/pdf/1905.11397
+- statistic: Four lines, sums over sums: (1) equal weight per bet, (2) base size, (3) actual size, (4) the added part, sum of (multiplier - 1) x base size x result over added contracts. Primary: line 4 minus line 2, clustered by window. Reported: daily SD per dollar staked.
+- null: Line 4 minus line 2 >= +4c
+- procedure: 1. Sort bets by time. 2. Multiplier from that coin's and kind's results settled before the order, whole record, no minimum. 3. Restart the record at 200 random dates; average the statistic; day-block bootstrap for the interval. 4. Compute four lines. 5. Beside any table of coins by win rate, print the 95% band from shuffling results across coins within a window. 6. Live: report the same four lines at each registered read. Maker fee read from /series/fee_changes for the bet's date.
+- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. Live fills from the bot's table when exported. · min n: 5000
+- pass: At least 5,000 priced bets. Supported if the one-sided 95% upper bound of line 4 minus line 2 is below +4c. If line 4 minus line 2 is above zero with t >= 2.0 the rule has support and needs a forward test. Otherwise inconclusive. Live: a pass needs lines 1 and 2 on their own; line 3 alone passes nothing; line 4 can only argue for removing the multiplier.
+- controls: Same-window results are not known to each other. Larger orders queue differently, which the replay cannot see. No line may be used to raise a size.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1036 · same-window-coins-effective-bets
+
+**Claim.** Across the nine live Kalshi 15-minute coins, in windows where at least two coins carry a streak bid on the same side, the average pairwise correlation of settled results is at least 0.35, so nine same-side bets count as at most 2.4 independent ones.
+
+- kind: flow · origin: web sweep 2026-12-24 (livejudge): Nine coins in one window are about two bets, repo:pointless-repo/telemetry/2026-12-24/sleeve_crypto15.txt (origin/telemetry), repo:pointless-repo/docs/COIN_WIN_RATE_SIZING_2026-12-23.md (origin/main), https://ideas.repec.org/a/inm/ordeca/v10y2013i3p189-199.html
+- statistic: Mean pairwise phi of settled results on those windows, day-block interval; effective bets n/(1+(n-1)phi). Reported: phi on all windows, and for BTC, ETH and SOL alone.
+- null: phi <= 0.35
+- procedure: 1. Settled results of nine coins on common closes. 2. Mark windows with a streak bid (run of three or more, no gap) on the same side in two or more coins. 3. For each coin pair, phi of the results on the pair's windows, centred on each coin's overall rate; average weighted by pair count. 4. Repeat on all windows and on each half. 5. Reported only: a replay with a per-window cost cap, per contract placed.
+- data: Kalshi public /markets results, keyless; /historical route before the cutoff. · min n: 1500
+- pass: At least 1,500 windows with two or more same-side bids and the lower 95% bound of phi above 0.35. If the upper bound is below 0.35, refuted. Otherwise inconclusive.
+- controls: One threshold. A cap could only refuse orders and, for T-967, must wait until after the 150-fill read.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (320)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -13680,6 +13864,118 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The expiry is the unit, not the snapshot. Drop pairs with a leg quote older than 5 minutes and count them. Skip SPY pairs that span an ex-dividend date. Record columns only, no orders. If XSP fails, cash settlement on XSP is still the way to end a spread at its true maximum.
 - blocked on: Forward option snapshots in expiry week for XSP, SPY and GLD.
 - note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1021 · iwm-overnight-paper-arm-holiday-nights
+
+**Claim.** Over the 500 sessions from 2026-10-01, IWM's official close-to-next-open return (dividends added) has a positive mean net of 2 bps a night and exceeds its open-to-close return on the same sessions.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-24 (holidaysessions): IWM overnight on Alpaca paper, with holiday nights marked, mandel/state/experiments.jsonl, https://docs.alpaca.markets/us/docs/orders-at-alpaca, https://www.nyse.com/markets/hours-calendars, https://cfr.ivo-welch.org/published/papers/ko2021pre.pdf
+- statistic: Mean net night return and its one-sided p; mean night minus mean day. Reported only: means for nights into a pre-holiday session, nights across a closure and ordinary nights; correlation with the QQQM night; paper fill gap if a paper arm exists.
+- null: Mean net night return <= 0.
+- procedure: Score from daily-history-IWM official prints once, at 500 nights. No orders are needed for the return leg. An optional one-share paper arm in its own account reports the fill gap and never feeds the return statistic.
+- data: daily-history-IWM (keyless), from 2026-10-01 on. Optional paper journal. · min n: 500
+- pass: Mean net night return > 0 with one-sided p < 0.10 (block bootstrap, block 10), and night minus day > 0, at 500 nights.
+- controls: One read. Holiday labels are never a pass leg: about 19 nights of each kind in two years. A pass supports a paper sleeve only, because the exposure is long small caps at night. Nights on T-567 dates are not counted twice in the sleeve's P&L.
+- blocked on: 500 forward nights: about two years from 2026-10-01.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1025 · kalshi-index-perp-while-cme-shut
+
+**Claim.** In the 17:00-18:00 ET CME break the Kalshi US500 perp overshoots: ES's move from its last price before the break to its first price after has a slope below 0.7 on the perp's midpoint move in the break, and that slope is at least 0.2 below the same slope in a placebo hour when ES trades.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (holidaysessions): Kalshi index perp while CME is shut, https://help.kalshi.com/en/articles/19008076, https://www.cftc.gov/filings/ptc/ptc08182617972.pdf, https://external-api.kalshi.com/trade-api/v2/margin/markets, https://fmai.memberclicks.net/assets/docs/Derivatives2025/Terstegge.pdf
+- statistic: OLS slope b_break of the ES log move on the perp log move, and b_placebo for the same calculation over 19:00-20:00 ET on the same evenings; both with week-clustered intervals. Reported: mean spread, and net P&L of a fade at the quotes.
+- null: b_break >= 1, or b_break >= b_placebo.
+- procedure: Perp endpoints: median midpoint of the one-minute candles 16:56-17:00 and 17:55-17:59 ET. ES endpoints: close of the 16:00 hourly bar and open of the 18:00 bar; for the placebo, the 19:00 bar's open and close, with the perp medians taken in the five minutes up to each instant. Monday to Thursday windows only. Holiday halts and the 24 to 27 December closure are listed one by one and never pooled. Reported trade: if the perp moved 10 bps or more by 17:55, take the other side at the 17:59 quote and leave at the 18:05 quote, both taker fees charged.
+- data: Keyless GET /margin/markets/KXUS500PERP/candlesticks (one-minute, bid and ask, from 2026-10-07); ES=F hourly bars (Yahoo, about two years). · min n: 120
+- pass: At 120 windows: b_break < 0.7 with its 95% upper bound < 1.0, and b_placebo minus b_break > 0.2 with a one-sided p < 0.05. The fade is reported, not a pass leg.
+- controls: One read at 120 windows. Drop ES roll nights, zero-volume bars and windows with a perp spread over 10 bps at either end, and count what is dropped. Median endpoints cut midpoint noise; the placebo removes what is left. Descriptive result: any trade needs its own registration with real fees.
+- blocked on: About 75 more Monday-to-Thursday windows, roughly five months.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1029 · live-profit-markout-gap-same-fill-reconciliation
+
+**Claim.** On the live Kalshi 15-minute sleeve, on identical fills with identical weights, settlement minus the 60-second mid is not distinguishable from zero, and at least half of the variance of the sleeve's profit comes from the largest tenth of bets.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (livejudge): Same fills, same weights: does the profit against markout gap survive?, repo:pointless-repo/telemetry/2026-12-24/sleeve_crypto15.txt (origin/telemetry), repo:pointless-repo/docs/FRESH_START_2026-12-23.md (origin/main), repo:mandel/state/ledger.jsonl T-967 rows, amendments 1 to 4, https://conference.nber.org/conf_papers/f243677.pdf
+- statistic: G = mean of (settle - mid60) on identical fills, contract-weighted and equal-weighted, with 95% interval clustered by window; effective bets (sum w)^2 / sum w^2; share of sum w^2 p(1-p) in the top tenth by size.
+- null: 95% interval of G excludes zero in both weightings, or the top tenth holds under half the variance
+- procedure: 1. Stage A now: fills of wide15, explore and breakaway recovered from telemetry history, marked from the public tape; exploratory, no verdict. 2. Stage B: the full export, non-T-967 arms. 3. Stage C: add T-967 only after its 150-fill read is on the ledger; the variance share is judged here. 4. Split by coin against other markets, by stake, and before and after the fresh start.
+- data: The bot's own fill table (private, an extra telemetry file or the user's read key); telemetry branch history for stage A; Kalshi public results as a check. · min n: 600
+- pass: Stage C on at least 600 settled fills and 120 window times. Supported if both intervals of G include zero, both half-widths are at most 4c, and the top tenth holds over half the variance. If a half-width exceeds 4c, inconclusive. If both intervals exclude zero, record that the mark does not stand in for profit.
+- controls: No error or t for T-967 before 150 fills. Missing marks counted by reason and never set to zero silently. Operator hand bets excluded. Descriptive: it cannot pass or fail T-967.
+- blocked on: Full per-fill export (arm, window, size, price, mid60, result). A partial first pass can use telemetry history.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1037 · kalshi-daily-par-yield-vs-zn-1500
+
+**Claim.** On Kalshi's daily 10-year Treasury par-yield ladder, at 15:00 ET a distribution centred on the prior day's par yield plus the futures-implied change has a lower Brier score than the two-sided book mid. Separately, buying the side it favours at the ask nets more than zero.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (treasuryladders): Daily par yield ladder against Treasury futures at 15:15 ET, https://assets.kalshi.com/contract_terms/TNOTE.pdf, https://assets.kalshi.com/contract_terms/USTA.pdf, https://public.com/prediction-markets/10y-us-treasury-yield-on-dec-10-2026-3o59yei, https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology
+- statistic: Primary: per event day, mean over strikes with a two-sided quote of (book-mid Brier minus reference Brier). Secondary, own verdict: net return per $1 on strikes where the reference beats the ask by at least 5 points after fee.
+- null: Primary: mean difference <= 0. Secondary: mean net return <= 0.
+- procedure: Step 0: count settled daily events and the share of strikes with two-sided quotes at 15:00; stop if under 100 event days. Reference: slope and residual sd fitted on the previous 60 day pairs only; the anchor is the mean of ZN at the prior 15:00 and 16:00 ET, the input the ZN hourly bar ended 15:00 ET (primary) and the 5-minute version where bars exist (check). P(par above strike) with rounding to 0.01. Quote: last one-minute candle closed at or before 15:00. Buy at the ask, or NO at one minus the bid, hold to settlement. Kalshi taker fee 0.07 x p x (1-p) per contract, multiplier read per series; Polymarket US at the documented API rate 0.0695 x p x (1-p), with the gateway's feeCoefficient (0.095 on 2026-12-24) reported as the conservative case. Repeat the score only at 10:00, 12:00 and 14:00 ET.
+- data: Kalshi settled daily 10-year events (KXUST10AD if that is the active series, else as step 0 finds) through the signed reader; Treasury par-yield CSV; Yahoo ZN=F hourly bars, 5-minute bars forward. · min n: 100
+- pass: Primary: day-clustered one-sided p < 0.05 and same sign in both halves. A primary pass alone is a forecasting result. The secondary passes only with at least 80 trades on 40 or more days and a day-clustered 95% lower bound above 0.
+- controls: Bars keyed by end time. Shift the ZN series by +-1 bar and report the change; a gain that appears only with a later bar is a leak. Drop futures roll days and bond early closes (the December 31 ladder closes at 14:00 ET). Report strikes dropped for one-sided quotes. Add a no-information baseline: prior par yield with the same sd.
+- blocked on: Settled event count and one-minute candles for the active daily series, through the signed reader. ZN hourly history not opened in this run.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1038 · yield-touch-post-snapshot-window
+
+**Claim.** Between 15:45 ET and the first public posting of that day's Treasury par yield, open US par-yield contracts that count that day's value (Kalshi how-high and how-low; Polymarket US range and daily) still offer the side fixed by the 15:30 futures-implied yield at 0.95 or less, when that yield is at least 3 bp past the strike, and buying it nets more than zero.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (treasuryladders): How-high and how-low yield markets between the 15:30 snapshot and the posting, https://assets.kalshi.com/contract_terms/10YRDIR.pdf, https://public.com/prediction-markets/how-high-will-the-10-year-us-treasury-yield-get-by-dec-31-2026-nbk5855, https://www.polymarketexchange.com/files/product-terms/TENYC.pdf, https://gateway.polymarket.us/v1/search?query=treasury%20yield
+- statistic: Per tenor-day-strike: ask and size on the implied side at 15:45 ET, hit rate, net return per $1 at displayed size. First output: the share of qualifying strikes with any ask at or below 0.95.
+- null: Fewer than 10% of qualifying strikes show such an ask, or mean net return <= 0.
+- procedure: Stage 1, 20 sessions, no trades: poll the Treasury file each minute from 15:30 ET to date the posting, and read each venue's market state and book at 15:31, 15:45 and 16:00. Stop if fewer than 10% of qualifying strikes show an ask at or below 0.95 for at least one contract. Stage 2: reference = prior par yield plus slope x ZN change from 15:30 to 15:30, slope and sd from the previous 60 day pairs. YES when the reference is 3 bp or more past an unhit range or daily strike; NO only on daily strikes. Paper-buy displayed size at 15:45. Kalshi taker fee 0.07 x p x (1-p) per contract, multiplier read per series; Polymarket US at the documented API rate 0.0695 x p x (1-p), with the gateway's feeCoefficient (0.095 on 2026-12-24) reported as the conservative case.
+- data: Forward capture of Polymarket US public books and Kalshi books through the signed reader; Treasury CSV polled; Yahoo ZN, ZT, ZF and ZB bars. · min n: 150
+- pass: Stage 2: at least 150 strikes on 60 or more days, realised loss rate whose one-sided 95% upper bound is below the average break-even loss rate at the prices paid, and mean net return with a day-clustered 95% lower bound above 0.
+- controls: Yahoo runs about 10 minutes late; decisions use only bars visible at the decision time. Trades after the first posting are a separate group. A strike counts once a day across venues. Early closes (14:00 ET) reported apart with the snapshot time unknown. Strikes 0 to 3 bp from the reference are scored and not traded.
+- blocked on: No books archived in the window; posting time never observed directly; whether Polymarket US daily books accept orders after 15:30.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1039 · yield-touch-daily-fix-vs-intraday-high
+
+**Claim.** On Kalshi how-high and how-low 10-year yield markets, on days when futures-implied yield traded at least 1 bp past an unhit strike but the published par yield did not reach it, the YES bid at 18:00 ET exceeds the once-a-day fair value by more than it does on matched days without an intraday crossing.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (treasuryladders): How-high yield markets when the live yield passed the strike but the daily fix did not, https://assets.kalshi.com/contract_terms/10YRDIR.pdf, https://public.com/prediction-markets/how-high-will-the-10-year-us-treasury-yield-get-by-dec-31-2026-nbk5855, https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?interval=1d&range=10y, https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10,DGS2,DGS5,DGS30
+- statistic: Mean of (YES bid minus fair value) on event strikes minus the same on matched strikes. Second, own verdict: net return of buying NO at one minus the YES bid.
+- null: Difference <= 0; mean net return <= 0.
+- procedure: Fair value: resample 60-day blocks of past daily par-yield changes, scaled to the trailing 20-day sd, over the fixes left; count a hit only on daily values. Events from ZN 5-minute bars, 08:00 to 17:00 ET. Match on fixes left, distance within 1 bp and the sign and size (within 2 bp) of the day's par change. Quote at 18:00 ET, after the day's value is posted. Hold NO to settlement. Kalshi taker fee 0.07 x p x (1-p) per contract, multiplier read per series; Polymarket US at the documented API rate 0.0695 x p x (1-p), with the gateway's feeCoefficient (0.095 on 2026-12-24) reported as the conservative case.
+- data: Kalshi one-minute candles and results for KX10YRDIRHM, KX10YRDIRLM, KX10YRDIRHW and KX10YRDIRLW through the signed reader; Treasury CSV; FRED DGS10; Yahoo ZN=F bars (60 days at 5 minutes, archive forward). · min n: 80
+- pass: At least 80 event strikes on 40 or more days, difference of 2 points or more with a day-clustered 95% lower bound above 0. The trade passes only if its own day-clustered lower bound is above 0.
+- controls: Several strikes on one day are one cluster. Strikes already hit are out. Report quoted width; skip books with no YES bid. Placebo: strikes approached to within 1 bp but not crossed.
+- blocked on: Settled event counts and candles through the signed reader.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1040 · kalshi-pmus-identical-par-yield-gap
+
+**Claim.** For par-yield contracts with the same tenor, period and threshold on Kalshi (above X-0.01%) and Polymarket US (X% or higher), YES on one venue plus NO on the other costs under $0.99 after both taker fees, with 20 contracts on each leg, in at least 10 distinct episodes on 10 different days in a quarter.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (treasuryladders): Identical par-yield contracts on Kalshi and Polymarket US, https://www.polymarketexchange.com/files/product-terms/TENYC.pdf, https://gateway.polymarket.us/v1/search?query=treasury%20yield, https://assets.kalshi.com/contract_terms/USTA.pdf, https://public.com/prediction-markets/how-high-will-the-10-year-us-treasury-yield-get-by-dec-31-2026-nbk5855
+- statistic: Distinct episodes (a new one needs 30 minutes without a gap), their length, and dollars available at the displayed size.
+- null: Fewer than 10 episodes in 60 sessions.
+- procedure: Every ten minutes from 08:00 to 15:25 ET, read both order books within two seconds for matched pairs only. Compare rule text strike by strike first. Kalshi taker fee 0.07 x p x (1-p) per contract, multiplier read per series; Polymarket US at the documented API rate 0.0695 x p x (1-p), with the gateway's feeCoefficient (0.095 on 2026-12-24) reported as the conservative case. Follow each episode at one-minute steps until it closes.
+- data: Polymarket US public gateway book route; Kalshi books through the signed reader. · min n: 60
+- pass: Over at least 60 sessions: 10 or more episodes on 10 different days, median life of 60 seconds or more, and no settlement mismatch in at least 100 settled pairs.
+- controls: No-data clauses differ (Polymarket US falls back to the last published value; Kalshi's older TNOTE text resolves to No, newer text may use the most recent rate or a review), so shutdown and no-release days are not identical. Range contracts only if both count the same dates. min_n counts sessions.
+- blocked on: Paired books, forward only.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1041 · kalshi-15m-yield-flat-window-tie
+
+**Claim.** On Kalshi's 15-minute Treasury yield markets, settled values are rounded coarsely enough that at least 5% of windows end exactly at the strike, and the side that wins ties is offered in the first two minutes below its frequency by more than the fee.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (treasuryladders): Flat windows in 15-minute yield markets, https://assets.kalshi.com/contract_terms/10YRYIELDPYTH15M.pdf, https://history.pyth-lazer.dourolabs.app/history/v1/symbols?query=US10Y, https://query1.finance.yahoo.com/v8/finance/chart/ZN=F?interval=5m&range=60d, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KX10YRRATE15M
+- statistic: Stage 1: share of settled windows whose expiration value equals the strike. Stage 2: mean net return per $1 of the tie-winning side at the ask in minutes 1 and 2.
+- null: Tie share < 5%; mean net return <= 0.
+- procedure: Stage 1: read the rules of one settled market per tenor for precision, strike source and comparison word. If values carry three or more decimals, record a FAIL and stop. Otherwise count ties over all settled windows. Stage 2 only on a pass: choose the side from the rule text, not from returns, and score the later half of windows. Kalshi taker fee 0.07 x p x (1-p) per contract, multiplier read per series; Polymarket US at the documented API rate 0.0695 x p x (1-p), with the gateway's feeCoefficient (0.095 on 2026-12-24) reported as the conservative case.
+- data: Kalshi settled markets (strike, expiration value, result) and one-minute candles for the four KX*YRRATE15M series through the signed reader. · min n: 2000
+- pass: Stage 1: tie share at or above 5% with a day-clustered 95% lower bound above 4%. Stage 2: day-clustered 95% lower bound of mean net return above 0 on the later half, after Holm over four tenors.
+- controls: Windows with stale or missing feed values counted apart. Half hours with a scheduled release apart. No streak or late-price variable.
+- blocked on: Rule text and settled values for KX2YRRATE15M, KX5YRRATE15M, KX10YRRATE15M, KX30YRRATE15M.
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (25)
 

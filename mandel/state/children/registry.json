@@ -61,7 +61,7 @@
       "real_fills": 0.0
     },
     "report_count": 7,
-    "guidance_count": 10
+    "guidance_count": 11
   },
   "Brier": {
     "name": "Brier",
@@ -198,7 +198,7 @@
       "kalshi_mlb_fee_multiplier": 1.0
     },
     "report_count": 8,
-    "guidance_count": 10
+    "guidance_count": 11
   },
   "Shannon": {
     "name": "Shannon",
@@ -281,7 +281,7 @@
       "last_recorder_commit": "2026-12-12T12:53:09Z"
     },
     "report_count": 7,
-    "guidance_count": 6
+    "guidance_count": 7
   },
   "Guide": {
     "name": "Guide",
@@ -294,7 +294,7 @@
     "tags": [],
     "metrics": {},
     "report_count": 10,
-    "guidance_count": 8
+    "guidance_count": 9
   },
   "daytrader": {
     "name": "daytrader",

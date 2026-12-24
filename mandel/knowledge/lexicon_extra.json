@@ -384,7 +384,7 @@
   "group": "sweep",
   "patterns": [
    "\\bidentical event\\b",
-   "\\bfr[e\u00e9]chet bounds?\\b",
+   "\\bfr[eé]chet bounds?\\b",
    "\\bbracket violations?\\b"
   ],
   "added": "2026-12-15",
@@ -974,7 +974,7 @@
   "patterns": [
    "\\bfedwatch\\b",
    "\\basx tracker\\b",
-   "\u20acstrwatch\\b"
+   "€strwatch\\b"
   ],
   "added": "2026-12-16",
   "from": "discovery sweep 2026-12-16 (cbregime)"
@@ -1849,7 +1849,7 @@
   "label": "Frechet bounds on joint prices",
   "group": "sweep",
   "patterns": [
-   "\\bfr[e\u00e9]chet\\b"
+   "\\bfr[eé]chet\\b"
   ],
   "added": "2026-12-21",
   "from": "discovery sweep 2026-12-21 (kalshicombos)"
@@ -2196,5 +2196,155 @@
   ],
   "added": "2026-12-23",
   "from": "web_sweep_2026-12-23:esports"
+ },
+ "early_close_session": {
+  "label": "Early-close session",
+  "group": "sweep",
+  "patterns": [
+   "\\bearly[- ]clos(e|es|ing)\\b",
+   "\\bhalf[- ]days?\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (holidaysessions)"
+ },
+ "sleeve_double_count": {
+  "label": "Overlapping calendar windows",
+  "group": "sweep",
+  "patterns": [
+   "\\bdouble[- ]count(ed|ing)?\\b",
+   "\\bcounted twice\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (holidaysessions)"
+ },
+ "absent_reference": {
+  "label": "Trading while the reference is shut",
+  "group": "sweep",
+  "patterns": [
+   "\\breference market (is|reported) (shut|closed)\\b",
+   "\\bwhile cme is (shut|halted)\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (holidaysessions)"
+ },
+ "event_scarcity": {
+  "label": "Too few events to settle",
+  "group": "sweep",
+  "patterns": [
+   "\\bevents? a year\\b",
+   "\\btoo few (events|holidays)\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (holidaysessions)"
+ },
+ "par_yield_curve": {
+  "label": "Treasury par yield curve (CMT)",
+  "group": "sweep",
+  "patterns": [
+   "\\bpar yields?\\b",
+   "\\bconstant[- ]maturity\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (treasuryladders)"
+ },
+ "benchmark_note_switch": {
+  "label": "On-the-run switch",
+  "group": "sweep",
+  "patterns": [
+   "\\bon-the-run\\b",
+   "\\bnewly auctioned note\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (treasuryladders)"
+ },
+ "daily_fix_monitoring": {
+  "label": "Daily fix, not intraday extreme",
+  "group": "sweep",
+  "patterns": [
+   "\\bdaily fix(es)?\\b",
+   "\\bdiscrete(ly)?[- ]monitor(ed|ing)\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (treasuryladders)"
+ },
+ "futures_implied_yield": {
+  "label": "Futures-implied yield",
+  "group": "sweep",
+  "patterns": [
+   "\\bfutures-implied yields?\\b",
+   "\\bzn=f\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (treasuryladders)"
+ },
+ "flat_window_tie": {
+  "label": "Flat window and tie mass",
+  "group": "sweep",
+  "patterns": [
+   "\\btie mass\\b",
+   "\\bflat windows?\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (treasuryladders)"
+ },
+ "anytime_valid": {
+  "label": "Anytime-valid inference",
+  "group": "sweep",
+  "patterns": [
+   "\\bconfidence sequences?\\b",
+   "\\banytime[- ]valid\\b",
+   "\\balways[- ]valid\\b",
+   "\\be-process(es)?\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (livejudge)"
+ },
+ "trailing_stop": {
+  "label": "Trailing stop / rising floor",
+  "group": "sweep",
+  "patterns": [
+   "\\btrailing stops?\\b",
+   "\\brising floor\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (livejudge)"
+ },
+ "streak_selection_bias": {
+  "label": "Streak selection bias",
+  "group": "sweep",
+  "patterns": [
+   "\\bstreak selection bias\\b",
+   "\\bhot[- ]hand\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (livejudge)"
+ },
+ "adaptive_allocation_bias": {
+  "label": "Adaptive allocation bias",
+  "group": "sweep",
+  "patterns": [
+   "\\badaptive allocation\\b",
+   "\\badaptively collected\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (livejudge)"
+ },
+ "surrogate_outcome": {
+  "label": "Short mark as a surrogate outcome",
+  "group": "sweep",
+  "patterns": [
+   "\\bsurrogate (index|outcome)s?\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (livejudge)"
+ },
+ "optional_stopping": {
+  "label": "Optional stopping identity",
+  "group": "sweep",
+  "patterns": [
+   "\\boptional stopping\\b"
+  ],
+  "added": "2026-12-24",
+  "from": "web sweep 2026-12-24 (livejudge)"
  }
 }
