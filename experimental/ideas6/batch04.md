@@ -18,3 +18,12 @@ eligible funds a class (fewer names). The same weeks as before, so this is fresh
 The buffer in 4.3 was chosen after seeing that 1.1 dies on turnover; one setting, no search.
 Decision rule: if 4.1 and 4.2 both pass, the monthly rule gets a frozen forward record. If either fails, 1.2 stays a paper note.
 Reported: per class; the average and median spread; and how the result changes with the share of the spread paid (0, half, full).
+
+## After scoring (2026-12-24)
+The decision rule says no: 4.1 and 4.2 both fail, so the monthly rule (1.2) gets no forward record.
+- 4.1 Average prices: 2021-26 +34.0 bp a month net (t 3.00), 2016-20 only +6.0 (t 0.44). Not a bounce, but not stable either.
+- 4.2 Fresh funds: losers minus class +3.5 bp net (t 0.19), -9.6 since 2021. The pass does not carry over to other funds. Fresh funds are smaller
+  and cost more (median spreads 28 to 38 bp against 16 to 19), and even before costs the gain is +17.1 (t 0.92).
+- 4.3 Weekly with a buffer: old funds +4.0 (t 2.05) and +3.4 (t 1.08) net, fresh funds -2.5 (t -0.78). Fails.
+- 4.4 The one-week reversal itself is real: +15.2, +16.4 and, on fresh funds, +15.3 bp a week gross at average prices (t 6.4, 4.4, 4.3). A
+  full spread is 16 to 38 bp. The market maker earns this premium; crossing the spread hands it back. Description only.

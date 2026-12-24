@@ -61,6 +61,25 @@ def vwap(syms, name):
     os.replace(path + ".tmp", path); print("vwap done", name, flush=True)
 
 
+def hilo(syms, name):
+    path = os.path.join(D, name)
+    with gzip.open(path + ".tmp", "wt") as f:
+        for i in range(0, len(syms), 40):
+            tok = None
+            while True:
+                q = {"symbols": ",".join(syms[i:i + 40]), "timeframe": "1Day", "start": "2015-12-01", "end": "2026-11-30", "adjustment": "all", "feed": "sip", "limit": 10000}
+                if tok:
+                    q["page_token"] = tok
+                d = get("/v2/stocks/bars", q)
+                for s, bs in (d.get("bars") or {}).items():
+                    for b in bs:
+                        f.write(json.dumps([s, b["t"][:10], b["h"], b["l"], b["c"]]) + "\n")
+                tok = d.get("next_page_token")
+                if not tok:
+                    break
+    os.replace(path + ".tmp", path); print("hilo done", name, flush=True)
+
+
 def quotes(syms=SYMS, name="alpaca_cef_quotes.jsonl"):
     path = os.path.join(D, name); have = {(r[0], r[1]) for r in map(json.loads, open(path))} if os.path.exists(path) else set(); n = 0
     with open(path, "a") as f:
@@ -78,7 +97,10 @@ def quotes(syms=SYMS, name="alpaca_cef_quotes.jsonl"):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "batch4":
+    if sys.argv[1] == "batch5":
+        from funds_fresh import SYMS as FS
+        hilo(SYMS, "alpaca_cef_hilo.jsonl.gz"); hilo(FS, "alpaca_fresh_hilo.jsonl.gz")
+    elif sys.argv[1] == "batch4":
         from funds_fresh import SYMS as FS
         bars(FS, "alpaca_fresh_daily.jsonl.gz"); vwap(SYMS, "alpaca_cef_vwap.jsonl.gz"); vwap(FS, "alpaca_fresh_vwap.jsonl.gz")
         have = sorted({json.loads(l)[0] for l in gzip.open(os.path.join(D, "alpaca_fresh_daily.jsonl.gz"), "rt")}); quotes(have, "alpaca_fresh_quotes.jsonl")
