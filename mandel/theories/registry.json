@@ -43664,11 +43664,15 @@
     "pass": "PUT difference > 0 with one-sided p < 0.05 with the roll day left out, still > 0 with the roll day added to the late bucket, and the same sign in at least two of PUTY, CNDR and BFLY",
     "controls": "One primary trial. The unconditional residual mean and spread were seen before registration: the smallest detectable difference is about 2.2 bp a day at the 5% level, so a null is weak evidence. PUTY before 2019-02-15 is Cboe's back-test and only confirms. Marks are midpoints: this measures premium, not profit. Ten trading days are about 14 calendar days, so the result speaks to a two-week exit and only loosely to a 21-day one."
    },
-   "experiments": [],
+   "experiments": [
+    "b28_premium_by_days_to_roll"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-99a4f697"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "spreadexpiry",
@@ -43712,11 +43716,16 @@
     "pass": "At both the worst-case and the best-case close: mean difference < 0 with the expiry-month-clustered 95% interval below 0, and tail reduction >= 30%. If the two cases disagree the verdict is inconclusive.",
     "controls": "One window, no grid. Quote days that break convexity by more than one tick are counted and also run without. The hold leg is already seen; the exit leg is not. Reported, not gated: the result split by whether SPY was below the short strike on the exit day, and the share of short puts whose mid time value was below K(1-exp(-rT)) that day. This window cannot speak for a 21-day exit."
    },
-   "experiments": [],
+   "experiments": [
+    "b28_put_spread_two_week_exit"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-088918dc",
+    "X-2217d20b"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "spreadexpiry",

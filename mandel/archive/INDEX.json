@@ -3332,10 +3332,10 @@
    "name": "cboe-PUTY-history",
    "kind": "data",
    "path": "mandel/archive/data/cboe-PUTY-history.jsonl.gz",
-   "created_at": "2026-10-15T14:27:56.779895+00:00",
-   "rows": 10148,
-   "bytes": 70951,
-   "sha256": "767d8ba82a79fc1d460098394c49d7ab0c4d308e7d6ae575d4bfbcef641dbbfe",
+   "created_at": "2026-12-24T03:26:41.788609+00:00",
+   "rows": 10197,
+   "bytes": 71425,
+   "sha256": "c00d589e6eb1a9b0c8e98fe2349ef5896babfc04859776806b4f711b1e17f87c",
    "tags": [
     "backtested",
     "cboe",
@@ -3344,7 +3344,7 @@
     "putwrite",
     "strategy-index"
    ],
-   "recipe": "GET https://cdn.cboe.com/api/global/us_indices/daily_prices/PUTY_History.csv (307 -> cdn-api.cboe.com, redirects followed) via mandel.data.cboe_strategy.fetch_cboe_strategy(symbols=['PUTY']); httpx, 0.7s pacing, 4 tries with exponential backoff on 429/5xx/transport errors, 403 = no file. available_at = 19:00 America/New_York on the index date; rows before launch 2019-02-15 are back-tested (backtest=true) and dated as published on 2019-02-15; never after observed_at (fetch time). Methodology: https://cdn-api.cboe.com/api/global/us_indices/governance/Cboe_PutWrite_Indices_Methodology.pdf. Source: Cboe Global Indices, https://www.cboe.com/us/indices/dashboard/PUTY/. Cboe website terms (https://www.cboe.com/terms/, updated 2022-11-16, s.2): personal non-commercial use only; not redistributed; local disk only (in_git=False).",
+   "recipe": "GET https://cdn.cboe.com/api/global/us_indices/daily_prices/PUTY_History.csv (307 -> cdn-api.cboe.com, redirects followed) via mandel.data.cboe_strategy.fetch_cboe_strategy(symbols=['PUTY']); httpx, 0.7s pacing, 1 tries with exponential backoff on 429/5xx/transport errors, 403 = no file. available_at = 19:00 America/New_York on the index date; rows before launch 2019-02-15 are back-tested (backtest=true) and dated as published on 2019-02-15; never after observed_at (fetch time). Methodology: https://cdn-api.cboe.com/api/global/us_indices/governance/Cboe_PutWrite_Indices_Methodology.pdf. Source: Cboe Global Indices, https://www.cboe.com/us/indices/dashboard/PUTY/. Cboe website terms (https://www.cboe.com/terms/, updated 2022-11-16, s.2): personal non-commercial use only; not redistributed; local disk only (in_git=False).",
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {day, close} (open/high/low too for SPRO, SPEN, SPAI, SPATI, LOVOL when published), index level; backtest = day before the index launch (false for VRO); flag = suspect print, known splice, stale settlement or row on a market-closed day (present only when set); VRO rows also carry expiry = VIX final settlement day and carried = repeat of an earlier settlement, not a new print"
@@ -3479,10 +3479,10 @@
    "name": "cboe-BFLY-history",
    "kind": "data",
    "path": "mandel/archive/data/cboe-BFLY-history.jsonl.gz",
-   "created_at": "2026-10-15T14:28:01.621233+00:00",
-   "rows": 10152,
-   "bytes": 74253,
-   "sha256": "699465326487709b08add7e0a8c2124b0bf650617d4afd3ac0617847dd3716ee",
+   "created_at": "2026-12-24T03:26:42.324072+00:00",
+   "rows": 10201,
+   "bytes": 74709,
+   "sha256": "00642cc687088ccffb10c3f8a54a5545f1c096dc586e0abf749def7da13540a4",
    "tags": [
     "backtested",
     "butterfly",
@@ -3491,7 +3491,7 @@
     "options",
     "strategy-index"
    ],
-   "recipe": "GET https://cdn.cboe.com/api/global/us_indices/daily_prices/BFLY_History.csv (307 -> cdn-api.cboe.com, redirects followed) via mandel.data.cboe_strategy.fetch_cboe_strategy(symbols=['BFLY']); httpx, 0.7s pacing, 4 tries with exponential backoff on 429/5xx/transport errors, 403 = no file. available_at = 19:00 America/New_York on the index date; rows before launch 2015-08-03 are back-tested (backtest=true) and dated as published on 2015-08-03; never after observed_at (fetch time). Methodology: https://cdn-api.cboe.com/api/global/us_indices/governance/BFLY_Methodology.pdf. Source: Cboe Global Indices, https://www.cboe.com/us/indices/dashboard/BFLY/. Cboe website terms (https://www.cboe.com/terms/, updated 2022-11-16, s.2): personal non-commercial use only; not redistributed; local disk only (in_git=False).",
+   "recipe": "GET https://cdn.cboe.com/api/global/us_indices/daily_prices/BFLY_History.csv (307 -> cdn-api.cboe.com, redirects followed) via mandel.data.cboe_strategy.fetch_cboe_strategy(symbols=['BFLY']); httpx, 0.7s pacing, 1 tries with exponential backoff on 429/5xx/transport errors, 403 = no file. available_at = 19:00 America/New_York on the index date; rows before launch 2015-08-03 are back-tested (backtest=true) and dated as published on 2015-08-03; never after observed_at (fetch time). Methodology: https://cdn-api.cboe.com/api/global/us_indices/governance/BFLY_Methodology.pdf. Source: Cboe Global Indices, https://www.cboe.com/us/indices/dashboard/BFLY/. Cboe website terms (https://www.cboe.com/terms/, updated 2022-11-16, s.2): personal non-commercial use only; not redistributed; local disk only (in_git=False).",
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {day, close} (open/high/low too for SPRO, SPEN, SPAI, SPATI, LOVOL when published), index level; backtest = day before the index launch (false for VRO); flag = suspect print, known splice, stale settlement or row on a market-closed day (present only when set); VRO rows also carry expiry = VIX final settlement day and carried = repeat of an earlier settlement, not a new print"

@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `bd1955ebc68b0382`). 953 theories. supported 73, not_supported 369, inconclusive 67, untested 107, blocked 312, parked 25.
+Rendered from `registry.json` (hash `8294c3b5129d3eb2`). 953 theories. supported 74, not_supported 370, inconclusive 67, untested 105, blocked 312, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (73)
+## Supported (74)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1161,7 +1161,23 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2159b783: supported — close-read rule 2006-07 on: non-down entries 340 on 263 dates earn +3.6 bp over matched drift (t 0.39, halves +2.6/+4.6); down entries 2486 earn +29.0 bp (t 6.09); down minus non-down +25.4 bp (t 2.46), per unit of volatility t 2.37. Verdict B: down days earn more. Earns a forward shadow at most; every period has been read by the family
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (369)
+### T-1017 · spy-put-spread-exit-14dte-convexity-bounds
+
+**Claim.** On archived SPY chains 2019-2026, closing the 5%/10% put spread at 12 to 17 days to expiry at the quoted cost gives a lower mean return on maximum loss than holding to expiry, and cuts the mean loss of the worst 5% of trades by at least 30%.
+
+- kind: options-strategy · origin: web sweep 2026-12-23 (spreadexpiry): Close at two weeks or hold: the weekly SPY 5%/10% spread with price bounds, https://optionmetrics.com/?p=460, https://optionalpha.com/blog/spy-put-credit-spread-backtest, https://www.tastylive.com/news-insights/Options-Trading-How-to-Cut-Your-Losses-in-Half, https://www.tastylive.com/news-insights/backtesting-duration-in-credit-spreads
+- statistic: Paired difference in return on maximum loss (close minus hold); ratio of the means of the worst 5% of outcomes of each rule
+- null: Mean difference >= 0, or tail reduction < 30%
+- procedure: Step 1, no P&L: fix the entry list as the Guide's 6.1 list (401 weekly entries) and publish the count of entries with both strikes bracketed on the first quote day at 12-17 days, and the median gap between the worst-case and best-case close as a share of maximum loss. Stop as inconclusive if that median gap exceeds 3% of maximum loss. Step 2: on that day buy the short leg at its ask and sell the long leg at its bid. For an unlisted strike the straight line between the neighbouring asks is the upper limit for the short leg, and the higher of the two extended neighbouring segments of the bids is the lower limit for the long leg; the reverse limits give the best case. Holding settles at intrinsic on SPY's raw close. Unbracketed entries are held to expiry under both rules.
+- data: dolt-chain-SPY, daily-history-SPY, fred-DTB3 (archived) · min n: 300
+- pass: At both the worst-case and the best-case close: mean difference < 0 with the expiry-month-clustered 95% interval below 0, and tail reduction >= 30%. If the two cases disagree the verdict is inconclusive.
+- controls: One window, no grid. Quote days that break convexity by more than one tick are counted and also run without. The hold leg is already seen; the exit leg is not. Reported, not gated: the result split by whether SPY was below the short strike on the exit day, and the share of short puts whose mid time value was below K(1-exp(-rT)) that day. This window cannot speak for a 21-day exit.
+- harness: b28_put_spread_two_week_exit
+- result X-088918dc: supported — 401 weekly entries, 379 with both strikes bracketed on the first quote day 12 to 17 days before expiry (19 with both listed exactly); the worst and best closing prices differ by 0.4% of maximum loss at the median; worst case: closing less holding -2.7% of maximum loss (se 0.9), worst 5% of trades +38% smaller; best case: closing less holding -2.1% of maximum loss (se 0.9), worst 5% of trades +41% smaller
+- result X-2217d20b: supported — 401 weekly entries, 379 with both strikes bracketed on the first quote day 12 to 17 days before expiry (19 with both listed exactly); the worst and best closing prices differ by 0.4% of maximum loss at the median; worst case: closing less holding -2.7% of maximum loss (se 0.9), worst 5% of trades +38% smaller; best case: closing less holding -2.1% of maximum loss (se 0.9), worst 5% of trades +41% smaller
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Not Supported (370)
 
 ### T-02 · longshot-bias
 
@@ -6893,6 +6909,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-f5c5c5f0: not_supported — The half-price stop less holding, tennis, from 2026-11-11: -0.81c a share (t -1.9, n 6838, 4033 sold at 17c on average, 18% of those won). By cell: U1 -0.9c (t -1.3); U2 -2.1c (t -2.2); UL -1.8c (t -2.0); F1 +0.1c (t 0.1); F2 -0.2c (t -0.3); D3 +0.1c (t 0.1). Not judged: before that day -1.37c a share (t -2.5, n 6359, 3786 sold at 18c on average, 19% of those won); table tennis -0.52c a share (t -1.4, n 6492, 3540 sold at 15c on average, 15% of those won). Not done: the live entries themselves, sales inside a minute
 - note: Registered 2026-12-23 after T-997's first period was read and before this rule was computed on any period.
 
+### T-1016 · cboe-short-vol-premium-by-days-to-roll
+
+**Claim.** From 2015-09 to 2026-12 the beta-adjusted daily return of Cboe's PUT index is higher in the last 10 trading days before each monthly roll than on the earlier days of the cycle, with the same sign in at least two of PUTY, CNDR and BFLY.
+
+- kind: volatility · origin: web sweep 2026-12-23 (spreadexpiry): How much of the condor and put-write premium is earned in the last ten trading days, https://optionmetrics.com/?p=460, https://www.cxoadvisory.com/short-selling/when-to-sell-equity-index-put-options/, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2909163, https://www.kellogg.northwestern.edu/faculty/todorov/htm/papers/wo.pdf
+- statistic: Mean daily residual of PUT in trading days 1-10 before the roll minus the mean over the other days; each bucket has its own intercept and beta to the S&P 500
+- null: Difference <= 0
+- procedure: Daily index levels, excess over DTB3 by calendar days. Roll day = third Friday or the session before if closed. Primary: the roll day's return is left out, since it mixes the opening settlement with the new position. Regress on the ^GSPC excess return and its square within each bucket, keep the difference of mean returns after removing the beta term only, and report the squared-term version beside it. Bootstrap whole cycles in blocks of 6. Also report 2007-2015 and the period without 2020.
+- data: cboe-PUT and CNDR histories (archived), BFLY and PUTY (keyless Cboe files, local only), daily-history--GSPC, fred-DTB3 · min n: 130
+- pass: PUT difference > 0 with one-sided p < 0.05 with the roll day left out, still > 0 with the roll day added to the late bucket, and the same sign in at least two of PUTY, CNDR and BFLY
+- controls: One primary trial. The unconditional residual mean and spread were seen before registration: the smallest detectable difference is about 2.2 bp a day at the 5% level, so a null is weak evidence. PUTY before 2019-02-15 is Cboe's back-test and only confirms. Marks are midpoints: this measures premium, not profit. Ten trading days are about 14 calendar days, so the result speaks to a two-week exit and only loosely to a 21-day one.
+- harness: b28_premium_by_days_to_roll
+- result X-99a4f697: not_supported — PUT, 136 monthly cycles since September 2015: the last ten days before the roll less the earlier days -1.34 bp a day after beta (standard error 1.40, one-sided p 0.850); with the roll day -1.41, with the squared term -0.44, 2007-2015 -2.03, without 2020 -1.11; PUTY -2.22, CNDR -1.20, BFLY -1.79. A gap under about 2.2 bp a day could not be seen here, so a null is weak evidence
+- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ## Inconclusive (67)
 
 ### T-01 · market-prices-beat-the-coin
@@ -7931,7 +7962,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-35f09cfb: inconclusive — Arithmetic benchmark, stated first: on a random walk the shared boundary minute alone gives a neighbour correlation of +0.0114 and +0.36 points of continuation for a true 60-second mean; for the stand-in itself the same arithmetic gives +0.0162 and +0.52 points, 1.43 times as much. Stop rule: the Coinbase stand-in, (open + high + low + close) / 4 of the minute ending at the boundary, gives the same window direction as the Polymarket US index candle stamped T-1 (public history, one-second bucket) in 10420 of 10735 BTC windows from 2026-09-01 to 2026-12-21 (97.07%; bar 98%). 9 windows the stand-in could not score count as disagreements; 17 of 10752 windows have no index candle at one of their boundaries and are not counted. The stamp was checked on settled events drawn at random: the venue's strike for the window that starts at T equals the candle stamped T-1 in 58 of 61, and its settlement equals the candle stamped one second before the window's end in 57 of 61. The strike equals the candle stamped T in 6 of the same events and the candle stamped T-2 in 0; the candle stamped T-1 is used over the whole span, as registered. For scale, on a made-up one-second random walk the same stand-in agrees with the true mean of the SAME prices in 97.90% of 400000 windows. The stand-in is below the bar, so the test stops as registered: the difference between the two scorings was not computed, and n is the number of BTC windows checked. Settled-value rate alone (BTC index candle stamped T-1, the venue's tie rule): 52.08% reversals on 2552 streak windows (standard error 0.99 points). The 2026 Coinbase months are a declared re-read of the sample that T-964, T-965 and T-966 read on closes.
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (107)
+## Untested (105)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9297,32 +9328,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi /margin/trades and Coinbase Exchange public trades, both keyless with microsecond stamps. · min n: 150
 - pass: Known-answer checks return 3 s and no significant lead; then the 95% lag interval lies inside 0.2 to 10 s and the lead-lag ratio is above 1 in both halves, on 150 blocks.
 - controls: Reported as a lag of prints. It does not decide T-875, which requires books. Previous-tick correlation is shown beside it as the biased version. Clock offset below 0.2 s cannot be separated.
-- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1016 · cboe-short-vol-premium-by-days-to-roll
-
-**Claim.** From 2015-09 to 2026-12 the beta-adjusted daily return of Cboe's PUT index is higher in the last 10 trading days before each monthly roll than on the earlier days of the cycle, with the same sign in at least two of PUTY, CNDR and BFLY.
-
-- kind: volatility · origin: web sweep 2026-12-23 (spreadexpiry): How much of the condor and put-write premium is earned in the last ten trading days, https://optionmetrics.com/?p=460, https://www.cxoadvisory.com/short-selling/when-to-sell-equity-index-put-options/, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2909163, https://www.kellogg.northwestern.edu/faculty/todorov/htm/papers/wo.pdf
-- statistic: Mean daily residual of PUT in trading days 1-10 before the roll minus the mean over the other days; each bucket has its own intercept and beta to the S&P 500
-- null: Difference <= 0
-- procedure: Daily index levels, excess over DTB3 by calendar days. Roll day = third Friday or the session before if closed. Primary: the roll day's return is left out, since it mixes the opening settlement with the new position. Regress on the ^GSPC excess return and its square within each bucket, keep the difference of mean returns after removing the beta term only, and report the squared-term version beside it. Bootstrap whole cycles in blocks of 6. Also report 2007-2015 and the period without 2020.
-- data: cboe-PUT and CNDR histories (archived), BFLY and PUTY (keyless Cboe files, local only), daily-history--GSPC, fred-DTB3 · min n: 130
-- pass: PUT difference > 0 with one-sided p < 0.05 with the roll day left out, still > 0 with the roll day added to the late bucket, and the same sign in at least two of PUTY, CNDR and BFLY
-- controls: One primary trial. The unconditional residual mean and spread were seen before registration: the smallest detectable difference is about 2.2 bp a day at the 5% level, so a null is weak evidence. PUTY before 2019-02-15 is Cboe's back-test and only confirms. Marks are midpoints: this measures premium, not profit. Ten trading days are about 14 calendar days, so the result speaks to a two-week exit and only loosely to a 21-day one.
-- note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1017 · spy-put-spread-exit-14dte-convexity-bounds
-
-**Claim.** On archived SPY chains 2019-2026, closing the 5%/10% put spread at 12 to 17 days to expiry at the quoted cost gives a lower mean return on maximum loss than holding to expiry, and cuts the mean loss of the worst 5% of trades by at least 30%.
-
-- kind: options-strategy · origin: web sweep 2026-12-23 (spreadexpiry): Close at two weeks or hold: the weekly SPY 5%/10% spread with price bounds, https://optionmetrics.com/?p=460, https://optionalpha.com/blog/spy-put-credit-spread-backtest, https://www.tastylive.com/news-insights/Options-Trading-How-to-Cut-Your-Losses-in-Half, https://www.tastylive.com/news-insights/backtesting-duration-in-credit-spreads
-- statistic: Paired difference in return on maximum loss (close minus hold); ratio of the means of the worst 5% of outcomes of each rule
-- null: Mean difference >= 0, or tail reduction < 30%
-- procedure: Step 1, no P&L: fix the entry list as the Guide's 6.1 list (401 weekly entries) and publish the count of entries with both strikes bracketed on the first quote day at 12-17 days, and the median gap between the worst-case and best-case close as a share of maximum loss. Stop as inconclusive if that median gap exceeds 3% of maximum loss. Step 2: on that day buy the short leg at its ask and sell the long leg at its bid. For an unlisted strike the straight line between the neighbouring asks is the upper limit for the short leg, and the higher of the two extended neighbouring segments of the bids is the lower limit for the long leg; the reverse limits give the best case. Holding settles at intrinsic on SPY's raw close. Unbracketed entries are held to expiry under both rules.
-- data: dolt-chain-SPY, daily-history-SPY, fred-DTB3 (archived) · min n: 300
-- pass: At both the worst-case and the best-case close: mean difference < 0 with the expiry-month-clustered 95% interval below 0, and tail reduction >= 30%. If the two cases disagree the verdict is inconclusive.
-- controls: One window, no grid. Quote days that break convexity by more than one tick are counted and also run without. The hold leg is already seen; the exit leg is not. Reported, not gated: the result split by whether SPY was below the short strike on the exit day, and the share of short puts whose mid time value was below K(1-exp(-rT)) that day. This window cannot speak for a 21-day exit.
 - note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Blocked (312)
