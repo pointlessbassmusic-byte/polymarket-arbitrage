@@ -53,3 +53,8 @@ GLD spread lost 437 dollars against a declared maximum of 415 this way (T-568). 
 So a pass here does not clear this trade for orders. Before any order, paper or live, one of these has to be registered first:
 a rule for closing before expiry with its cost, plus early assignment; or the same rule on XSP, which is cash settled and
 European, at XSP's own quotes. Either is a different rule and needs its own record.
+
+Note, 2026-12-24 (before any entry; no rule changes). Mandel read its T-1017 on the 401 backtest entries of test 6.1, by its report:
+closing 12 to 17 days before expiry costs 2.1 to 2.7% of maximum loss a trade (se 0.9) and leaves about +1.0% of the +3.7% held to
+expiry, while the worst 5% of trades get about 40% smaller. So the early-close route in A2 gives up most of the premium. The XSP
+route (cash settled, European, held to expiry) is the one to register if an order-ready version is ever wanted. Not reproduced here.
