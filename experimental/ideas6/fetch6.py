@@ -59,7 +59,7 @@ def quotes(syms=SYMS, name="alpaca_cef_quotes.jsonl"):
 
 if __name__ == "__main__":
     if len(sys.argv) > 2:
-        from pairs import SYMS as PS
-        {"bars": lambda: bars(PS, "alpaca_pairs_daily.jsonl.gz"), "quotes": lambda: quotes(PS, "alpaca_pairs_quotes.jsonl")}[sys.argv[1]]()
+        from slow import SYMS as PS
+        {"bars": lambda: bars(PS, "alpaca_slow_daily.jsonl.gz"), "quotes": lambda: quotes(PS, "alpaca_slow_quotes.jsonl")}[sys.argv[1]]()
     else:
         {"bars": bars, "quotes": quotes}[sys.argv[1]]()
