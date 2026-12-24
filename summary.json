@@ -4,53 +4,84 @@
  "counts": {
   "crypto15": {
    "20261222": 12885,
-   "20261223": 3229
+   "20261223": 21588,
+   "20261224": 3188
   },
   "daily": {
    "20261222": 6616,
-   "20261223": 1608
+   "20261223": 10768,
+   "20261224": 1544
   },
   "coinbase": {
    "20261222": 290,
-   "20261223": 70
+   "20261223": 477,
+   "20261224": 71
   },
   "windows": {
    "20261222": 448,
-   "20261223": 112
+   "20261223": 768,
+   "20261224": 112
   },
   "hourly": {
-   "20261223": 1733
+   "20261223": 21218,
+   "20261224": 3552
   },
   "hourly_outcomes": {
-   "20261223": 28
+   "20261223": 338,
+   "20261224": 56
   }
  },
  "failed": {
   "crypto15": {
    "20261222": 811,
-   "20261223": 163
+   "20261223": 1436,
+   "20261224": 196
   },
   "hourly": {
-   "20261223": 31
+   "20261223": 422,
+   "20261224": 42
+  },
+  "coinbase": {
+   "20261223": 2
   }
  },
  "malformed": {},
  "errors": {
-  "gateway.polymarket.us 404": 1005
+  "gateway.polymarket.us 404": 2907,
+  "api.exchange.coinbase.com TimeoutError": 2
  },
- "hosts": {},
+ "hosts": {
+  "api.exchange.coinbase.com": {
+   "until": 1798063264.120775,
+   "until_iso": "2026-12-23T22:01:04Z",
+   "why": "TimeoutError"
+  }
+ },
  "last_good": {
-  "crypto15": "2026-12-23T03:31:37Z",
-  "daily": "2026-12-23T03:31:50Z",
-  "coinbase": "2026-12-23T03:29:59Z",
-  "windows": "2026-12-23T03:19:24Z",
-  "hourly": "2026-12-23T03:31:46Z",
-  "hourly_outcomes": "2026-12-23T03:20:18Z"
+  "crypto15": "2026-12-24T03:31:39Z",
+  "daily": "2026-12-24T03:31:52Z",
+  "coinbase": "2026-12-24T03:29:59Z",
+  "windows": "2026-12-24T03:19:26Z",
+  "hourly": "2026-12-24T03:31:48Z",
+  "hourly_outcomes": "2026-12-24T03:20:20Z"
  },
- "gaps": [],
+ "gaps": [
+  {
+   "start": "2026-12-23T19:45:04Z",
+   "end": "2026-12-23T19:46:04Z",
+   "seconds": 60,
+   "why": "api.exchange.coinbase.com stood down after TimeoutError"
+  },
+  {
+   "start": "2026-12-23T22:00:04Z",
+   "end": "2026-12-23T22:01:04Z",
+   "seconds": 60,
+   "why": "api.exchange.coinbase.com stood down after TimeoutError"
+  }
+ ],
  "restarts": 3,
- "last_write": "2026-12-23T03:31:50Z",
- "last_write_ts": 1797996710.5213363,
+ "last_write": "2026-12-24T03:31:52Z",
+ "last_write_ts": 1798083112.2953851,
  "daily_markets": 12,
- "alive": "2026-12-23T03:31:50Z"
+ "alive": "2026-12-24T03:31:52Z"
 }
