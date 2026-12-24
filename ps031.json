@@ -1,12 +1,12 @@
 {
  "test": "PS-031",
- "status": "running",
- "calls_total": 9,
+ "status": "stopped at a bound; rerun to continue",
+ "calls_total": 535,
  "windows": 0,
  "orders": 0,
  "drops": {},
  "failed_reads": {
-  "ValueError": 1
+  "ValueError": 77
  },
  "prints": null
 }
