@@ -8,7 +8,7 @@ SYMS = sorted({s for v in CEF.values() for s in v} | set(ETF.values()))
 
 def get(path, q):
     for k in range(8):
-        time.sleep(0.9)
+        time.sleep(1.25)
         try:
             with urllib.request.urlopen(urllib.request.Request("https://data.alpaca.markets" + path + "?" + urllib.parse.urlencode(q), headers={"User-Agent": "research-reader"}), timeout=60) as r:
                 return json.loads(r.read())
