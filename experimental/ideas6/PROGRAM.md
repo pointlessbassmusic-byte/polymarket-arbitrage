@@ -8,3 +8,7 @@ part is net; samples end 2026-11-30; Alpaca data not committed; paper research o
 12. Costs are each fund's own measured quoted spread, not a flat number. A round trip pays one full spread.
 13. A long-short result that cannot be shorted by a small account is not tradeable, so part C is the long side alone, net.
 14. BH q 0.10 within program 6, and jointly with programs 1-5.
+
+## Status, 2026-12-24: open. 16 tests in 4 scored batches (batch 2 withdrawn before any data)
+Closed-end funds and slow income funds are done: 1.2 passed its bar and then failed its own follow-up; 4.4 is a real but untradeable
+one-week reversal. Nothing goes to a forward record. The code's "recommend" flag on 1.2 and 4.4 is not a recommendation.

@@ -17,3 +17,13 @@ Reported: share of orders filled; share of sales at the limit; days held; result
 adverse selection); by class.
 If 5.1 passes: a forward record with quotes, before anything else. If it fails, the closed-end fund reversal is closed.
 Adjusted highs and lows come from the same daily bars (adjustment=all).
+
+## After scoring (2026-12-24)
+Both fail; the closed-end fund reversal is closed.
+- 5.1 One-week signal: -16.2 bp a trade (t -2.62) in 2021-26, -17.0 before, -29.5 (t -3.36) on fresh funds. If every order had filled at its limit it would
+  have earned +16 to +19 bp. Only 63% fill, and the fills are the ones that keep falling: 32 to 48 bp a trade of adverse selection.
+- 5.2 Three-month signal: +77.5 bp (t 2.81) in 2021-26, -11.6 in 2016-20, -68.5 on fresh funds. Fails.
+- Seen after the fact and not claimed: muni funds alone are positive in almost every monthly version (4.1 +27.0, t 3.66; fresh +18.2, t 1.41; 5.2 +68.9
+  and +39.3) while equity funds drag. Muni funds hold nearly the same assets, so their gap is mostly discount, which fits the story. But the class
+  was picked after seeing the results, and batch 4's decision rule already said no to a forward record. It stays a note. A test would need
+  net asset values (Mandel's T-380), which would measure the discount instead of guessing it.

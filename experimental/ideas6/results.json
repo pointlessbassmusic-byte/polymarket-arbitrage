@@ -195,10 +195,38 @@
    "bh_survives": true,
    "bh_joint_survives": true,
    "recommend": true
+  },
+  {
+   "id": "5.1",
+   "idea": "closed-end fund reversal with resting orders, one-week signal, excess over class a trade (A old funds 2021-26, B 2016-20, C fresh funds)",
+   "stat": "A -16.16 t -2.62 n 307 | B -17.02 t -1.64 n 246 | C -29.50 t -3.36 n 549",
+   "p": 0.9956651702204184,
+   "p_B": 0.9499601093545067,
+   "p_C": 0.9996034842481414,
+   "own_pass": false,
+   "reported": "old: 9593 trades, 63% of orders filled, 75% sold at the limit, 14 days held; by class muni -4.4 (t -0.83), credit -11.9 (t -1.57), equity -28.4 (t -3.20); if every buy filled +16.3 (t +2.80) | fresh: 3958 trades, 63% of orders filled, 76% sold at the limit, 14 days held; by class muni +7.4 (t +0.96), credit -16.1 (t -1.64), equity -61.9 (t -3.82); if every buy filled +18.9 (t +2.34)",
+   "batch": 5,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "5.2",
+   "idea": "closed-end fund reversal with resting orders, three-month signal, excess over class a trade (A old funds 2021-26, B 2016-20, C fresh funds)",
+   "stat": "A +77.48 t +2.81 n 70 | B -11.63 t -0.45 n 56 | C -68.45 t -1.34 n 122",
+   "p": 0.002447401189260015,
+   "p_B": 0.674857129718683,
+   "p_C": 0.9096141398677455,
+   "own_pass": false,
+   "reported": "old: 1631 trades, 61% of orders filled, 81% sold at the limit, 84 days held; by class muni +68.9 (t +3.70), credit +31.4 (t +1.27), equity -11.9 (t -0.31); if every buy filled +69.7 (t +3.95) | fresh: 674 trades, 61% of orders filled, 78% sold at the limit, 87 days held; by class muni +39.3 (t +1.00), credit -94.9 (t -1.98), equity -42.3 (t -0.53); if every buy filled +34.4 (t +1.10)",
+   "batch": 5,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": false
   }
  ],
- "n_tests": 14,
- "bh_cutoff_rank": 9,
- "joint_n": 216,
- "joint_cutoff_rank": 45
+ "n_tests": 16,
+ "bh_cutoff_rank": 10,
+ "joint_n": 218,
+ "joint_cutoff_rank": 46
 }
