@@ -1,0 +1,4 @@
+{"ts": "2026-12-22T15:44:04-05:00", "kind": "pairs.decision", "dry_run": false, "day": "2026-12-22", "action": "none", "legs": null}
+{"ts": "2026-12-23T15:44:00-05:00", "kind": "pairs.decision", "dry_run": false, "commit": "00159e5631916bb746a2f46e0f66fe2b32033a55", "day": "2026-12-23", "action": "none", "legs": null}
+{"ts": "2026-12-23T15:44:00-05:00", "kind": "pairs.heartbeat", "dry_run": false, "commit": "00159e5631916bb746a2f46e0f66fe2b32033a55", "phase": "close", "day": "2026-12-23", "outcome": "decided none: no order"}
+{"ts": "2026-12-23T16:20:06-05:00", "kind": "pairs.heartbeat", "dry_run": false, "commit": "00159e5631916bb746a2f46e0f66fe2b32033a55", "phase": "reconcile", "day": "2026-12-23", "outcome": "0 pairs orders reconciled (0 new)"}

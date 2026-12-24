@@ -48,6 +48,18 @@
   "note": ""
  },
  {
+  "id": "T-1018",
+  "status": "blocked",
+  "claim": "Over monthly expiries from March 2024 to December 2026, the T-568 spread on GLD and USO, priced from same-hour option bars less a quoted-cost haircut and closed at 21 days to expir",
+  "data_ready": 1.0,
+  "new_data": null,
+  "missing": "",
+  "min_n": 50,
+  "score": 0.702,
+  "unblocked": true,
+  "note": "data present: check its coverage before running"
+ },
+ {
   "id": "T-550",
   "status": "inconclusive",
   "claim": "On DoltHub end-of-day SPY chains 2019-02 to 2026-10, a 45-DTE 0.16-delta short strangle sold at mid minus half the quoted spread on each standard monthly expiry and bought back at ",
@@ -224,18 +236,6 @@
   "missing": "",
   "min_n": 390,
   "score": 0.607,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-592",
-  "status": "inconclusive",
-  "claim": "Over 2007-06-20..2026-10, using live PUT marks, the Cboe PUT index's mean residual return over Friday-close-to-Monday-close intervals exceeds 1.5 times its mean residual over singl",
-  "data_ready": 1.0,
-  "new_data": true,
-  "missing": "",
-  "min_n": 500,
-  "score": 0.597,
   "unblocked": false,
   "note": ""
  }
