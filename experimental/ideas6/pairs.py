@@ -1,0 +1,6 @@
+"""US-listed twin securities (same company, two classes or two listings), from general knowledge, before any price was fetched."""
+PAIRS = [p.split("/") for p in """GOOGL/GOOG FOXA/FOX NWSA/NWS UAA/UA LBRDA/LBRDK LBTYA/LBTYK ZG/Z DISCA/DISCK HEI/HEI.A LEN/LEN.B BRK.B/BRK.A BF.B/BF.A
+VIAB/VIA RUSHA/RUSHB CWEN/CWEN.A GEF/GEF.B LSXMA/LSXMK FWONA/FWONK LILA/LILAK BATRA/BATRK CCL/CUK RDS.A/RDS.B BHP/BBL UN/UL CENT/CENTA
+MKC/MKC.V GTN/GTN.A BIO/BIO.B TAP/TAP.A HVT/HVT.A WSO/WSO.B BELFA/BELFB CRD.A/CRD.B PBR/PBR.A AKO.A/AKO.B LGF.A/LGF.B MOG.A/MOG.B
+AGM/AGM.A STZ/STZ.B EBR/EBR.B CIG/CIG.C""".split()]
+SYMS = sorted({s for p in PAIRS for s in p})
