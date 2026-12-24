@@ -20,3 +20,9 @@ overlap: the calendar is cut in blocks of the holding length.
 2.4 One-day gaps: the classes' returns on day t differ by >= 1%. Buy the laggard and sell the leader at the open of t+1, exit at that close.
     A 2021-2026 gross; B 2016-2020 gross; C long-only switch net, all years. t over days.
 Reported: the number of active pairs, results without the largest pair contribution, and cost share. No short borrow cost is modelled in A or B.
+
+## WITHDRAWN (2026-12-24, before any price was fetched)
+The registry check above was wrong. Mandel's T-470 (dual-class-share-spread, not_supported) tested nearly this rule: ten pairs, 640
+trades, 60-session z, 2014-2026, net losses in most pairs at 5 bp a leg. More pairs and other windows would be a second try at a failed
+idea. No test of this batch is scored or counted. The check had searched the wrong words; later checks search for the asset itself
+and its synonyms.
