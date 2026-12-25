@@ -1,7 +1,8 @@
 """Turn one raw capture (data/capture/<day>_<slot>.json, gitignored) into one committed row of forward/captures.jsonl.
 The row holds derived prices only (what each registered structure costs at quotes and at mids, and what yesterday's
 structure is worth now), never the chain. The raw file can be lost with the container; the row cannot.
-    python harness/summarise.py data/capture/2026-12-22_1530.json [--print]     # --print: show, do not append"""
+    python harness/summarise.py data/capture/2026-12-22_1530.json [--print]     # --print: show, do not append
+    ... --correct "<reason>"      # append a correction row for that capture's closing prices"""
 import json, os, sys
 from datetime import date, timedelta
 
@@ -19,6 +20,15 @@ def two_sided(q):
     return q and q[0] and q[1] and q[0] > 0 and q[1] >= q[0]
 
 
+def closing(q, side):
+    """Price to close a leg now. Only an ask is needed to buy back; a contract with an ask and no bid sells for zero.
+    Dropping such legs would drop the days with the largest moves (corrected 2026-12-25)."""
+    if not q or not q[1] or q[1] < (q[0] or 0):
+        return None
+    b = q[0] or 0
+    return {"bid": b, "ask": q[1], "mid": (b + q[1]) / 2}[side]
+
+
 def near(ch, exp, cp, target, below=None):
     c = [(k, s) for k, (r, e, t, s) in ((k, parse(k)) for k in ch) if e == exp and t == cp and two_sided(ch[k])
          and (below is None or s <= below)]
@@ -29,7 +39,7 @@ def mid(q):
     return (q[0] + q[1]) / 2
 
 
-def main(path, show=False):
+def main(path, show=False, correct=None):
     j = json.load(open(path))
     day, slot = os.path.basename(path)[:10], j["slot"]
     d = date.fromisoformat(day)
@@ -42,11 +52,10 @@ def main(path, show=False):
     exps = sorted({parse(k)[1] for k in S})
     prev = [json.loads(l) for l in open(OUT)] if os.path.exists(OUT) else []
     prev_days = sorted({r["day"] for r in prev if r["day"] < day})
-    last1530 = next((r for r in reversed(prev) if prev_days and r["day"] == prev_days[-1] and r["slot"] == "1530"), None)
+    last1530 = next((r for r in reversed(prev) if prev_days and r["day"] == prev_days[-1] and r["slot"] == "1530" and r.get("kind") != "correction"), None)
 
     def val(sym, side):                           # side 'bid' / 'ask' / 'mid' for one contract now
-        q = S.get(sym)
-        return None if not two_sided(q) else {"bid": q[0], "ask": q[1], "mid": mid(q)}[side]
+        return closing(S.get(sym), side)
 
     if slot in ("1530", "test"):
         e7 = next((e for e in exps if e >= (d + timedelta(days=7)).isoformat()), None)
@@ -67,13 +76,17 @@ def main(path, show=False):
                 x["A_close_quote"], x["A_close_mid"] = val(last1530["A"]["sym"], "bid"), val(last1530["A"]["sym"], "mid")
             if last1530.get("B"):
                 s_, l_ = last1530["B"]["short"], last1530["B"]["long"]
-                if val(s_, "ask") is not None and val(l_, "bid") is not None:
+                if val(s_, "ask") is None or val(l_, "bid") is None:
+                    x["B_unpriced"] = True
+                else:
                     x["B_debit_quote"] = round(val(s_, "ask") - val(l_, "bid"), 4)
                     x["B_debit_mid"] = round(val(s_, "mid") - val(l_, "mid"), 4)
             row["closes_of"] = {"day": last1530["day"], "spy_then": last1530["spy"], **x}
     if slot == "1230" and last1530 and last1530.get("straddle"):
         c, p = last1530["straddle"]["call"], last1530["straddle"]["put"]
-        if val(c, "ask") is not None and val(p, "ask") is not None:
+        if val(c, "ask") is None or val(p, "ask") is None:
+            row["closes_of"] = {"day": last1530["day"], "unpriced": True}      # counted, never silent
+        else:
             row["closes_of"] = {"day": last1530["day"], "straddle_debit_quote": round(val(c, "ask") + val(p, "ask"), 4),
                                 "straddle_debit_mid": round(val(c, "mid") + val(p, "mid"), 4)}
     # OD-008: USO, T-568's rule
@@ -87,6 +100,15 @@ def main(path, show=False):
                           "credit_mid": round(mid(U[ks]) - mid(U[kl]), 4)} if ks and kl else {"expiry": e, "missing": True})
     if show:
         print(json.dumps(row, indent=1)); return
+    if correct:                                    # a later row that supersedes closes_of; the first row stays as written
+        old = next(r for r in prev if r["day"] == day and r["slot"] == slot and r.get("kind") != "correction")
+        assert old.get("closes_of") != row.get("closes_of"), "nothing to correct"
+        assert not any(r["day"] == day and r["slot"] == slot and r.get("kind") == "correction" for r in prev), "already corrected"
+        row = {"kind": "correction", "day": day, "slot": slot, "label": row["label"], "supersedes": "closes_of",
+               "was": old.get("closes_of"), "closes_of": row["closes_of"], "reason": correct}
+        with open(OUT, "a") as f:
+            f.write(json.dumps(row, sort_keys=True) + "\n")
+        print("correction appended", day, slot); return
     assert not any(r["day"] == day and r["slot"] == slot for r in prev), "already summarised"
     with open(OUT, "a") as f:
         f.write(json.dumps(row, sort_keys=True) + "\n")
@@ -94,4 +116,4 @@ def main(path, show=False):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], "--print" in sys.argv)
+    main(sys.argv[1], "--print" in sys.argv, sys.argv[sys.argv.index("--correct") + 1] if "--correct" in sys.argv else None)
