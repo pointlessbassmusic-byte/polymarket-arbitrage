@@ -52,3 +52,5 @@ d381c79fb2b016d0ae2a522ab25536b8183e027d92bc636199d421389e64966f  ps001_nonblock
 86463755070c7bc22e58c7e6ce427fade5f6f88c4386a14784209135e20dcb5c  ps022_job.py
 # PS-031, second version: reads the result by an allowed route. Ledger row 8052, commit 0e897ed.
 4173646576bec2d50b7c19cce6f437803648ac1ed8158c4a5825885ccbdf2842  ps031_job.py
+# PS-031, third version: reads the busiest two minutes instead of dropping them. Ledger row 8166, commit b1a9da4.
+7f91570fc53c6e281e2488b81b731305497e726bf18c36377afa01d2db987cc8  ps031_job.py
