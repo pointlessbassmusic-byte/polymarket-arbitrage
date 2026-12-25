@@ -43,6 +43,17 @@ window that starts at the same time). Both legs should show near 50%.
 - a payout of 3.1x or more would be a buyer's price (cost at or under 0.32);
 - a payout near 4x would mean the maker multiplies the legs and ignores that one window sits inside the other.
 
+Payout needed for a closer look (fair payout before fee in brackets), by the leg prices shown. Use mid prices: about
+half a cent under each percentage the app shows. Valid only in the first half minute or so of the window.
+
+| 5-minute leg | 15m at 45% | 15m at 50% | 15m at 55% |
+|---|---|---|---|
+| 45% | 3.69x (3.32x) | 3.40x (3.09x) | 3.17x (2.90x) |
+| 50% | 3.40x (3.09x) | 3.12x (2.86x) | 2.91x (2.67x) |
+| 55% | 3.17x (2.90x) | 2.91x (2.67x) | 2.69x (2.49x) |
+
+Both markets carried the venue's combo flag for BTC and ETH on 2026-12-25; whether the app accepts the pair is untested.
+
 The same reading holds for the other three coins. If the app refuses to combine the two, that is an answer too.
 
 ## Probe 9: the four-corner check (needs no model at all)

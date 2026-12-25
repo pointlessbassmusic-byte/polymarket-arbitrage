@@ -103,3 +103,15 @@ New buy-side ideas:
 
 Non-buy side: sell-and-hedge and resting offers (need an account; RFQ_READ_NOTE.md); wide half-winner markets
 (CS-010 records their width); Kalshi combo tape (CS-012).
+
+## Addendum 3, 2026-12-25: new ideas after the Kalshi tape
+
+CS-012 closed the idea that Kalshi buyers overpay on unrelated games (median 0.996 of the leg asks). What it opens:
+
+| idea | status |
+|---|---|
+| Kalshi same-window crypto combos against the measured correlation (CS-019) | Job written, needs review and one run on the user's machine |
+| What Kalshi combo buyers actually won, from settled results (CS-020) | Same job |
+| Nested crypto pair on Polymarket US (probe 10) | Needs one slip from the app; thresholds in reports/QUOTE_PROBES.md |
+| Same combo on both venues at the same moment | Only if CS-019 shows Kalshi away from fair value; index and window rules must be read first |
+| Combos under a cent on Kalshi, where buyers paid about twice the leg product (97 rows) | A seller's shape; the tick is a hundredth of a cent there, and each sale risks $1 for a fraction of a cent |

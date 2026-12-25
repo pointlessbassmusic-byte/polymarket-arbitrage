@@ -420,6 +420,36 @@ three settled NBA events of 2026-11-30 (moneyline result and score of each) and 
   have known to drop them, so their settlement value must be read before any use.
 - family: 1 cell. Running count of registered cells: 51.
 
+## CS-019 · Kalshi same-window 15-minute crypto combos against the measured correlation
+
+- registered: 2026-12-25, after the CS-012 summary was read and before any price of a crypto combo was looked at
+  apart from the others. Declared: that summary showed median R 1.12 (against the leg PRODUCT) for the 997 combos
+  with no scheduled start found, a group that holds the crypto combos among others.
+- why: on Polymarket US the maker prices this correlation correctly. Kalshi is a second pricer of the same thing.
+- sample: CS-012's raw rows on the user's machine. Combos of 2 to 4 legs, all in KXBTC15M, KXETH15M, KXSOL15M,
+  KXXRP15M, one coin each, all legs on the same window; first taker-YES print; same drop rules as CS-012.
+- statistic: Q = print price / fair, fair = joint normal probability of the selected sides at the leg MIDS, with the
+  CS-005 fit-date correlations, sign flipped where sides differ.
+- pass bar, two-sided: at least 60 combos, and median Q <= 0.93 (buyer's side) or >= 1.07 (seller's side) with a
+  bootstrap 95% interval wholly on that side of 1. The buyer's side must also clear the 0.07 x p x (1 - p) fee.
+- reported: by number of legs, same-side and mixed-side combos apart, against the leg product.
+- limits: legs are read up to 120 s after the print in a market that moves by the second; that noise widens Q but
+  should not move its median. One evening. A pass must repeat on another evening before it means anything.
+
+## CS-020 · What Kalshi combo buyers actually won
+
+- registered: 2026-12-25, before any combo result was read.
+- why: comparing a price with its legs needs a model or a well-timed quote. The settled result needs neither.
+- sample: every combo market with a first taker-YES print in CS-012's raw rows, whose result is yes or no when read.
+- statistic: G = sum(result) / sum(price + fee) - 1, one contract per combo, taker fee 0.07 x p x (1 - p).
+  Primary cell: all combos with price 0.05 to 0.95. The seller's mirror: sum(price - result) / sum(price).
+- pass bar: NONE from one evening. Combos share legs and games, so 4,000 of them are far fewer independent bets.
+  This row can only say "worth a second evening" (|G| >= 0.10 and the same sign in all three 20-minute thirds) or
+  "nothing".
+- reported: by price band, by group (unrelated games, same game, crypto same window, in play), by number of legs.
+- cost: about 110 calls (results of about 4,200 combos in batches of 40), capped at 250.
+- family: CS-019 and CS-020, 2 cells. Running count of registered cells: 53.
+
 ---
 
 ## Verdicts (append only)
@@ -470,6 +500,9 @@ Trial counter after this row: 49 registered cells (35 judged, 14 not run) plus 6
 | 2026-12-22 | CS-017 | NOT SUPPORTED | Seller's margin at the ask in second-half winner markets: fit +0.052 (521 quotes, t 7.6), hold-out +0.014 (362 quotes, t 4.2) against a bar of +0.02. The markets tightened: mean width 0.116 on the fit dates, 0.046 on the hold-out; the median sum of three asks went from 1.13 to 1.06. The margin is about half the width by construction when prices are centred, so it shrank with the width. Fills were never measured. | (this commit) |
 
 Trial counter after these rows: 51 registered cells (48 judged, 3 not run: CS-001 blocked, CS-012 with the user, CS-018 waiting for fresh games) plus 60 exploratory and scenario rows; 111 trials in all.
+| 2026-12-25 | CS-012 | NOT SUPPORTED | Kalshi, 60 polls on the user's machine (run 2026-12-22, 685 calls, no refusal): 4,209 combo markets, 3,402 rows kept. Cell A (every leg a different game, all before the start), n 1,025: median print / product of leg asks 0.996 (bootstrap 95% 0.994 to 0.998), 0.995 / 0.995 / 0.998 by third. Buyers do not pay a markup over the leg asks; the bar was 1.02 or more. With the taker fee the median is 1.03 to 1.06 for combos above 1 cent. Below a tenth of a cent buyers paid about twice the product (97 of the stored rows). Not judged: same-game combos 1.086, in play 0.985, no start found 1.122. | (this commit) |
+
+Trial counter after this row: 53 registered cells (49 judged, 4 not run: CS-001 blocked, CS-018 waiting for fresh games, CS-019 and CS-020 written for the user's machine) plus 60 exploratory and scenario rows; 113 trials in all.
 
 ## Amendments (append only)
 
@@ -555,3 +588,7 @@ says the simple hope (makers price crypto combos near the leg product) is wrong 
   rule: ratios from 0.78 to 1.31. It is a description made after seeing the quotes, not a test.
 - 2026-12-22, clarification on the seller scenario: the "about 8 cents" cost of the hedge is mostly the hedge leg
   losing in that sample (first-half Overs won 44.3% against asks of 50.7%). Its spread and fee are about 2 cents.
+- 2026-12-25, 07:00:25Z: gateway.polymarket.us answered 429 on a /book read (about nine calls in 25 seconds, from two
+  scripts run back to back, so the one-call-a-second pace was not enforced between them). Stopped, no retry, no
+  further call that day, Mandel told. Both refusals so far were on /book; later scripts read best bid and ask from
+  /v1/events instead. One price was read first: BTC 15-minute, 07:00Z window, 0.49 bid, 0.50 ask.
