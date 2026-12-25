@@ -1,0 +1,72 @@
+rows 258350, windows 65362, outcome control 78924/78924, cells 69
+15-minute and third 5-minute window settle on the same number: 82147/82147
+   A price 0.03-0.10 at 0                 n   1387 closes   815 mean -0.69c se 0.78 t -0.88 paid 0.070
+   A price 0.03-0.10 at 60                n   6364 closes  3295 mean -1.82c se 0.33 t -5.50 paid 0.063
+   A price 0.03-0.10 at 120               n  10997 closes  5904 mean -2.36c se 0.22 t -10.74 paid 0.057
+   A price 0.03-0.10 at 180               n   8746 closes  5728 mean -2.66c se 0.20 t -13.11 paid 0.054
+   A price 0.10-0.25 at 0                 n   9610 closes  4794 mean -2.54c se 0.52 t -4.94 paid 0.180
+   A price 0.10-0.25 at 60                n  12824 closes  6782 mean -2.97c se 0.41 t -7.31 paid 0.167
+   A price 0.10-0.25 at 120               n  10923 closes  6592 mean -3.22c se 0.39 t -8.24 paid 0.161
+   A price 0.10-0.25 at 180               n   5304 closes  3870 mean -3.20c se 0.51 t -6.27 paid 0.158
+   A price 0.25-0.45 at 0                 n  19363 closes  8352 mean -3.08c se 0.46 t -6.75 paid 0.348
+   A price 0.25-0.45 at 60                n  13932 closes  6938 mean -4.19c se 0.47 t -8.88 paid 0.343
+   A price 0.25-0.45 at 120               n   9142 closes  5302 mean -3.98c se 0.53 t -7.45 paid 0.341
+   A price 0.25-0.45 at 180               n   4180 closes  3116 mean -3.78c se 0.74 t -5.11 paid 0.340
+   A price 0.45-0.55 at 0                 n  11107 closes  4784 mean -3.87c se 0.34 t -11.33 paid 0.495
+   A price 0.45-0.55 at 60                n   6887 closes  3617 mean -4.38c se 0.43 t -10.16 paid 0.495
+   A price 0.45-0.55 at 120               n   4201 closes  2517 mean -4.66c se 0.55 t -8.41 paid 0.495
+   A price 0.45-0.55 at 180               n   1895 closes  1322 mean -4.94c se 0.86 t -5.72 paid 0.495
+   A price 0.55-0.75 at 0                 n  21212 closes  8008 mean -4.37c se 0.42 t -10.50 paid 0.642
+   A price 0.55-0.75 at 60                n  14301 closes  6497 mean -3.75c se 0.45 t -8.31 paid 0.647
+   A price 0.55-0.75 at 120               n   8965 closes  4976 mean -4.96c se 0.52 t -9.47 paid 0.648
+   A price 0.55-0.75 at 180               n   4079 closes  2986 mean -7.88c se 0.74 t -10.65 paid 0.650
+   A price 0.75-0.90 at 0                 n  12761 closes  6353 mean -4.84c se 0.49 t -9.92 paid 0.814
+   A price 0.75-0.90 at 60                n  12890 closes  7050 mean -4.19c se 0.45 t -9.31 paid 0.823
+   A price 0.75-0.90 at 120               n   9579 closes  5912 mean -4.34c se 0.47 t -9.18 paid 0.826
+   A price 0.75-0.90 at 180               n   4750 closes  3458 mean -7.89c se 0.65 t -12.07 paid 0.827
+   A price 0.90-0.97 at 0                 n   3670 closes  2075 mean -7.40c se 0.70 t -10.53 paid 0.927
+   A price 0.90-0.97 at 60                n   8020 closes  4696 mean -3.58c se 0.40 t -8.87 paid 0.932
+   A price 0.90-0.97 at 120               n   8583 closes  5561 mean -2.96c se 0.36 t -8.25 paid 0.934
+   A price 0.90-0.97 at 180               n   4687 closes  3632 mean -3.87c se 0.47 t -8.30 paid 0.935
+   B fair value edge 0.02 at 0            n  26848 closes  9377 mean -2.87c se 0.39 t -7.31 paid 0.346
+   B fair value edge 0.02 at 60           n  26436 closes  9336 mean -2.74c se 0.35 t -7.85 paid 0.325
+   B fair value edge 0.02 at 120          n  23000 closes  8661 mean -3.59c se 0.32 t -11.16 paid 0.297
+   B fair value edge 0.02 at 180          n  15071 closes  6768 mean -3.04c se 0.33 t -9.32 paid 0.245
+   B fair value edge 0.05 at 0            n  21154 closes  8301 mean -2.86c se 0.43 t -6.57 paid 0.323
+   B fair value edge 0.05 at 60           n  20479 closes  8167 mean -3.01c se 0.40 t -7.61 paid 0.303
+   B fair value edge 0.05 at 120          n  18050 closes  7611 mean -3.74c se 0.37 t -10.17 paid 0.274
+   B fair value edge 0.05 at 180          n  12905 closes  6251 mean -3.06c se 0.36 t -8.57 paid 0.227
+   B fair value edge 0.10 at 0            n  13353 closes  5909 mean -2.53c se 0.53 t -4.80 paid 0.294
+   B fair value edge 0.10 at 60           n  12823 closes  5894 mean -3.23c se 0.49 t -6.55 paid 0.283
+   B fair value edge 0.10 at 120          n  11918 closes  5782 mean -4.15c se 0.45 t -9.16 paid 0.260
+   B fair value edge 0.10 at 180          n   9869 closes  5342 mean -3.05c se 0.41 t -7.47 paid 0.211
+   C btc leads by 1 sd at 0               n   2283 closes  1676 mean -4.84c se 1.09 t -4.43 paid 0.527
+   C btc leads by 1 sd at 60              n   2038 closes  1511 mean -5.13c se 0.98 t -5.26 paid 0.530
+   C btc leads by 1 sd at 120             n   1730 closes  1317 mean -4.60c se 1.02 t -4.51 paid 0.502
+   C btc leads by 1 sd at 180             n    895 closes   731 mean -6.32c se 1.29 t -4.90 paid 0.473
+   C btc leads by 2 sd at 0               n    245 closes   197 mean -6.21c se 2.71 t -2.29 paid 0.524
+   C btc leads by 2 sd at 60              n    219 closes   190 mean -3.79c se 2.84 t -1.33 paid 0.471
+   C btc leads by 2 sd at 120             n    148 closes   127 mean -7.77c se 3.25 t -2.39 paid 0.502
+   C btc leads by 2 sd at 180             n     58 closes    54 mean -14.54c se 6.41 t -2.27 paid 0.568
+   D follow quote jump 0.10 at 60         n  22338 closes  8530 mean -3.28c se 0.39 t -8.47 paid 0.754
+   D follow quote jump 0.10 at 120        n  17687 closes  7466 mean -3.14c se 0.39 t -7.99 paid 0.759
+   D follow quote jump 0.10 at 180        n  10448 closes  5546 mean -4.98c se 0.46 t -10.84 paid 0.775
+   D follow quote jump 0.20 at 60         n  11689 closes  5457 mean -3.28c se 0.51 t -6.40 paid 0.783
+   D follow quote jump 0.20 at 120        n  10022 closes  5109 mean -3.11c se 0.50 t -6.20 paid 0.790
+   D follow quote jump 0.20 at 180        n   7141 closes  4391 mean -5.01c se 0.55 t -9.15 paid 0.804
+   D fade quote jump 0.10 at 60           n  23346 closes  8657 mean -3.84c se 0.37 t -10.31 paid 0.285
+   D fade quote jump 0.10 at 120          n  19777 closes  7869 mean -4.20c se 0.35 t -11.84 paid 0.269
+   D fade quote jump 0.10 at 180          n  13514 closes  6387 mean -4.53c se 0.36 t -12.49 paid 0.245
+   D fade quote jump 0.20 at 60           n  12147 closes  5535 mean -3.74c se 0.49 t -7.57 paid 0.258
+   D fade quote jump 0.20 at 120          n  10959 closes  5325 mean -4.35c se 0.46 t -9.45 paid 0.247
+   D fade quote jump 0.20 at 180          n   9138 closes  5072 mean -4.38c se 0.44 t -10.04 paid 0.224
+   E follow big last move at 0            n   5264 closes  2581 mean -4.89c se 0.90 t -5.41 paid 0.543
+   E follow big last move at 60           n   5034 closes  2506 mean -3.45c se 0.83 t -4.15 paid 0.514
+   E fade big last move at 0              n   5273 closes  2585 mean -2.85c se 0.90 t -3.16 paid 0.505
+   E fade big last move at 60             n   5095 closes  2530 mean -3.93c se 0.82 t -4.78 paid 0.512
+   F nested 15m and 5m locked 0.00        n     63 closes    49 mean +12.20c se 5.33 t +2.29 paid 0.957
+   F nested 15m and 5m locked 0.02        n     29 closes    24 mean +25.65c se 10.21 t +2.51 paid 0.916
+   G learned model edge 0.02              n   7825 closes  2894 mean -1.52c se 0.79 t -1.92 paid 0.488
+   G learned model edge 0.05              n   2007 closes  1142 mean -2.52c se 1.42 t -1.77 paid 0.449
+   G learned model edge 0.10              n    177 closes   141 mean -8.68c se 4.09 t -2.12 paid 0.388
+selected: nothing; the hold-out is not read

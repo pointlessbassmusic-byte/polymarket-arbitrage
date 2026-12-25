@@ -1097,7 +1097,7 @@
    "family": "69 cells in seven families; at most five chosen on the fit days; one hold-out score",
    "registered_at": "2026-12-25",
    "prior": 0.04,
-   "status": "registered",
+   "status": "not_supported (nothing selected on the fit days; hold-out unread)",
    "claim": "Usable-edge claim: some rule built for the 5-minute Up/Down markets themselves, taken at the stored ask on Polymarket US, earns a positive settled return after the API fee. Prior 0.04 for the whole family: the same venue's 15-minute markets passed none of 29 cells, and a taker pays the spread and up to 1.74c in fee.",
    "trial": {
     "statistic": "Settled return per contract bought at the ask, net of 0.0695 p(1-p), standard error clustered by close time. BTC, ETH, SOL and XRP pooled.",
@@ -1110,6 +1110,35 @@
     "controls": "Outcome equals settlement >= strike in at least 99% of windows; the nested windows must settle on the same number. Before registering, the scorer ran with outcomes drawn from the quoted price (nothing real may be selected) and with a planted 8c lean (must be found). The first of these runs exposed stored points whose two asks sum to less than 1, a crossed book that cannot exist on one market: a cell that bought both sides was dropped and all such points are excluded.",
     "what_was_seen_before": "The hold-out days were already read for PS-033 and PS-034 (previous-window streaks and breakaways), and their fit and hold-out results were known. No other cell had been scored on them. A pass therefore still needs new days.",
     "data": "PS-033's stored prices and results, PS-012's 5-second coin prices and 15-minute windows. No new download."
+   },
+   "results": [
+    {
+     "at": "2026-12-25",
+     "verdict": "NOT SUPPORTED (nothing selected; hold-out unread)",
+     "summary": "Fit days scored once (reports/PS-036_fit.txt): 65,362 windows in the whole span, outcome control 78,924 of 78,924, nested settlement control 82,147 of 82,147. 67 of 69 cells had a negative mean. Price bands lost 0.7c to 7.9c everywhere, with no favourite or longshot bias to use. Fair value from the coin price lost 2.5c to 4.2c at every edge and time, and did no better at a 10c apparent edge than at 2c, so an apparent edge is the model's error or a quote that has moved. BTC leading the others lost 3.8c to 14.5c; following and fading quote jumps both lost 3c to 5c; the learned model lost 1.5c at a 2c edge and 8.7c at a 10c edge. The only positive cells were the two nested 15-minute and 5-minute pairs: 63 pairs in five weeks at a cost under 1 after fees (+12.2c, t 2.3) and 29 at 2c or more (+25.7c, t 2.5), far under the 300 needed. Most of that mean comes from the chance that both legs pay, on a handful of windows; the two legs are one-minute points that need not be from the same second, and no size is stored, so it is a note and not a finding. API takers get part of the fee back until 2026-12-31; that would not turn a loss of 2.5c or more. The hold-out days stay unread for these cells."
+    }
+   ],
+   "amendments": []
+  },
+  {
+   "id": "PS-037",
+   "slug": "five-minute-waiting-orders-live-clock",
+   "brief_item": "user's ask of 2026-12-25: new rules for the 5-minute markets, the waiting-order side",
+   "parent": "PS-033 (open maker question); PS-036 (every taker rule lost)",
+   "family": "three cells, one look each",
+   "registered_at": "2026-12-25",
+   "prior": 0.05,
+   "status": "recording",
+   "claim": "Usable-edge claim: on Polymarket US 5-minute markets a bid resting from the first public view of the book, about 25 to 60 s into the window, for 120 s earns a positive settled return on one of three sides: the reversal of a streak of 3 or more, the favourite, or the underdog.",
+   "trial": {
+    "statistic": "BTC, ETH, SOL and XRP. One bid on a side at the best bid of the first copy read within 60 s of the open, spread at most 3c, bid 0.10 to 0.90, resting from the moment it was read for 120 s, no fee, held to settlement, clustered by close time. Rows: strict fills (a later copy shows the ask at or below the bid, or a last trade strictly below it), the same without orders already passed at the next copy (a live post-only order may have been refused), touch fills, every bid filled, and a taker at the ask.",
+    "what_this_can_decide": "The two public views each refresh about every 30 s. On a made-up fair market seen every 15 s the strict row loses about 8c by construction, because fills that bounce between views are missed; every bid filled is an upper bound. So the recorder can rule a side out or pass it on, and only a very large edge could pass outright.",
+    "pass": "CANDIDATE: strict fills mean > 0, t >= 2.6, positive in both halves. OPEN, needs real order data: strict fails but every bid filled has mean > 0, t >= 2.6 and both halves positive. NOT SUPPORTED: neither. No reading is a case for money.",
+    "null": "every bid filled has mean <= 0 or t < 2.6",
+    "min_n": "1,500 orders and 500 strict fills in the cell over at least 5 UTC days; any cell short of that on 2027-01-10 is reported as too few",
+    "controls": "Streaks and results come from the venue's own outcomes. test_ps037_score.py: a fair made-up market yields no candidate and a planted favourite lean is found. A window whose book empties on one side is kept.",
+    "timing": "The recorder began at 2026-12-25 08:02Z, minutes before this row was committed; only row and window counts were looked at.",
+    "data": "gateway.polymarket.us, keyless, /v1/markets/{slug}/book and /bbo, 8 reads every 10 s; a 401 or 403 ends it, a 429 pauses it 5 minutes. Neither view exists before about 22 s into a window (watched live on 2026-12-25: 404 until then)."
    },
    "results": [],
    "amendments": []

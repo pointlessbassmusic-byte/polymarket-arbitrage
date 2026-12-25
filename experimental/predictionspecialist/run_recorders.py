@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 DATA = Path(os.environ["PS_DATA_DIR"])
-RECS = ["ps006_record.py", "ps007_record.py", "ps008_record.py", "ps010_record.py", "ps016_shadow.py", "ps017_record.py"]
+RECS = ["ps006_record.py", "ps007_record.py", "ps008_record.py", "ps010_record.py", "ps016_shadow.py", "ps017_record.py", "ps037_record.py"]
 end = time.time() + float(sys.argv[1] if len(sys.argv) > 1 else 1.96) * 3600
 kids = {}
 while time.time() < end - 400:
