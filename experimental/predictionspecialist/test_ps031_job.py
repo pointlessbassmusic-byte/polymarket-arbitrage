@@ -62,6 +62,36 @@ class Fake:
         return dict(markets=[dict(ticker=J.ticker(coin, w + 900), result="no"), dict(ticker=J.ticker(coin, w), result="yes")])
 
 
+class Busy:
+    """20,000 prints in the span, newest first, 1,000 a page, 167 a second; `at` prints through .49 at second 25 on both sides."""
+    def __init__(self, t0, through=True, per_s=167):
+        self.n = 0
+        self.t = [(t0 + i / per_s, ".50", "no" if i % 2 else "yes") for i in range(per_s * 121)]
+        if through:
+            self.t += [(t0 + 25, ".40", "no"), (t0 + 26, ".60", "yes")]
+        self.t.sort(reverse=True)
+
+    def get(self, path, params=None):
+        self.n += 1
+        z = [x for x in self.t if params["min_ts"] <= x[0] <= params["max_ts"]]
+        k = int(params.get("cursor") or 0)
+        return dict(cursor=str(k + 1000) if k + 1000 < len(z) else "", trades=[
+            dict(created_time=iso(a), yes_price_dollars=y, count_fp="1", taker_side=s, is_block_trade=False) for a, y, s in z[k:k + 1000]])
+
+
+def test_busy():
+    t0, bids = 1798000000.0, [("yes", .49, 5), ("no", .45, 5)]
+    r = Busy(t0)
+    c = J.Reads(r, dict(k=0))
+    assert J.prints_of(c, "X", t0, t0 + 120) is None                          # does not fit: the old job dropped it here
+    n0, out = r.n, J.busy_prints(c, "X", t0, bids)
+    assert [round(J.fill(s, p, q, t0, out) - t0) for s, p, q in bids] == [25, 26] and r.n - n0 <= 9, r.n - n0
+    quiet = Busy(t0, through=False)
+    out = J.busy_prints(J.Reads(quiet, dict(k=0)), "X", t0, bids)             # no fill: read to the end, each print once
+    assert all(J.fill(s, p, q, t0, out) is None for s, p, q in bids) and len(out) == 167 * 121, len(out)
+    assert J.busy_prints(J.Reads(Busy(t0, False, 700), dict(k=0)), "X", t0, bids) is None
+
+
 def run(bad=(), windows=6, orders=60, broken=False):
     clk = [1798000000.0]
     J.now, J.nap = (lambda: clk[0]), (lambda s: clk.__setitem__(0, clk[0] + s))

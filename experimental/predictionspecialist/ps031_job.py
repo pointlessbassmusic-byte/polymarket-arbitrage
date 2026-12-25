@@ -8,7 +8,7 @@ the best level. After the window it reads the public prints of the next 120 s an
 Research only: public market data in, files out. No order is sent, no account endpoint, no key handling.
 
 Bounds: at most MAX_CALLS reader.get calls in total across reruns (state.json), no new window after MAX_H hours of
-a run (the open one is still settled, at most half an hour more), about 16 to 30 calls a window. Resumable: one row per window in out_dir/raw/ps031/windows.jsonl (stays on the box). The summary
+a run (the open one is still settled, at most half an hour more), about 20 to 60 calls a window. Resumable: one row per window in out_dir/raw/ps031/windows.jsonl (stays on the box). The summary
 out_dir/summary/ps031.json carries counts only until the registered minimum is reached; then it carries the score once.
 """
 import json
@@ -23,8 +23,9 @@ ET = ZoneInfo("America/New_York")
 SERIES = {"btc": "KXBTC15M", "eth": "KXETH15M"}
 ENTRY = (60, 240, 420)       # seconds into the window
 LIFE, LAG = 120, 1.0         # a bid rests 120 s; prints in the first second after the book read are not counted
-MAX_PAGES = 8                # 1,000 prints a page; an order whose prints do not fit is dropped and counted
-MAX_CALLS, MAX_H = 20_000, 19
+MAX_PAGES = 8                # 1,000 prints a page for the whole 120 s; busier spans are read in time order instead
+SLICE, SLICE_PAGES = 10, 60  # those spans: 10 s at a time until both bids are decided, 60 pages at most, else dropped
+MAX_CALLS, MAX_H = 40_000, 19
 MIN_WINDOWS, MIN_ORDERS = 500, 4_000
 now, nap = time.time, time.sleep      # replaced in the self-test
 
@@ -97,11 +98,11 @@ class Reads:
         return self.r.get(path, params or {})
 
 
-def prints_of(c, tick, lo, hi):
-    """Public prints of the span, block prints left out and counted; None when they do not fit in MAX_PAGES."""
+def prints_of(c, tick, lo, hi, pages=MAX_PAGES):
+    """Public prints of the span, block prints left out and counted; None when they do not fit in `pages`."""
     seen = c.st.setdefault("prints", dict(read=0, with_block_flag=0, block_left_out=0))
     out, cur = [], None
-    for _ in range(MAX_PAGES):
+    for _ in range(pages):
         j = c.get("/markets/trades", dict(ticker=tick, min_ts=int(lo), max_ts=int(hi) + 1, limit=1000, **({"cursor": cur} if cur else {})))
         for p in j.get("trades") or []:
             seen["read"] += 1
@@ -119,6 +120,22 @@ def prints_of(c, tick, lo, hi):
         if not cur or not j.get("trades"):
             return out
     return None
+
+
+def busy_prints(c, tick, t0, bids):
+    """Prints of a busy span from its start, one slice at a time, stopping once every bid has filled: later prints cannot
+    change a fill that has happened. None only when SLICE_PAGES is not enough."""
+    out, k0 = [], c.st["k"]
+    for i in range(LIFE // SLICE):
+        a, left = t0 + i * SLICE, SLICE_PAGES - (c.st["k"] - k0)
+        b = a + SLICE if i < LIFE // SLICE - 1 else t0 + LIFE + 1
+        got = prints_of(c, tick, a, b, left) if left > 0 else None
+        if got is None:
+            return None
+        out += [x for x in got if a <= x[0] < b]
+        if all(fill(s, p, q, t0, out) is not None for s, p, q in bids):
+            break
+    return out
 
 
 def settle_window(c, w, books):
@@ -144,6 +161,9 @@ def settle_window(c, w, books):
                 row["drops"]["one-sided book"] += 2
                 continue
             pr = prints_of(c, tick, t0, t0 + LIFE)
+            if pr is None:
+                row["busy"] = row.get("busy", 0) + 1
+                pr = busy_prints(c, tick, t0, [(s, p, q) for s, (p, q) in (("yes", yb), ("no", nb)) if 0.10 <= p <= 0.90])
             if pr is None:
                 row["drops"]["too many prints"] += 2
                 continue
@@ -201,7 +221,7 @@ def score(rows):
 
 def job(reader, out_dir):
     out_dir = Path(out_dir)
-    raw = out_dir / "raw" / "ps031"
+    raw = out_dir / "raw" / "ps031v3"        # the first sample dropped the busiest spans; it is set aside unscored
     raw.mkdir(parents=True, exist_ok=True)
     (out_dir / "summary").mkdir(parents=True, exist_ok=True)
     sf, wf = raw / "state.json", raw / "windows.jsonl"
@@ -217,7 +237,7 @@ def job(reader, out_dir):
         for r in rows:
             drops.update(r["drops"])
         s = dict(test="PS-031", status=status, calls_total=st["k"], windows=sum(bool(r["orders"]) for r in rows),
-                 orders=sum(len(r["orders"]) for r in rows), drops=dict(drops), failed_reads=st["failed"], last_error=st.get("last_error"), prints=st.get("prints"))
+                 orders=sum(len(r["orders"]) for r in rows), drops=dict(drops), busy_spans=sum(r.get("busy", 0) for r in rows), version=3, failed_reads=st["failed"], last_error=st.get("last_error"), prints=st.get("prints"))
         if status == "complete":
             s["score"] = score(rows)
         (out_dir / "summary" / "ps031.json").write_text(json.dumps(s, indent=1))
