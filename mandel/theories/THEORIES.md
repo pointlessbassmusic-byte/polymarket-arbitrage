@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `c0c8ce9225b8ebda`). 1001 theories. supported 77, not_supported 371, inconclusive 68, untested 135, blocked 325, parked 25.
+Rendered from `registry.json` (hash `5f30679f2ffb2ac7`). 1003 theories. supported 77, not_supported 371, inconclusive 68, untested 135, blocked 327, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -9795,7 +9795,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Smoothing constant fixed at the paper's value. Starting value varied once (zero against the 48-month mean) and reported. A linear time trend as a placebo predictor: if it does as well, the pass is labelled uninformative.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (325)
+## Blocked (327)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -14327,6 +14327,34 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: One read. Quoted spreads decide whether any overshoot could be traded, and that is reported, not judged. The first sessions are thin and are shown apart.
 - blocked on: Readable feed=bruce weekend quotes; 52 weekends (about the end of 2027)
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1068 · pmus-updown5-streak-bid-paper
+
+**Claim.** On Polymarket US 5-minute BTC, ETH and SOL Up/Down markets, one contract resting at the best bid against a run of three or more same-way windows, placed on the live book at the open and cancelled after 40 s, gains on the live mid over the 60 seconds after it fills and at settlement.
+
+- kind: market-structure · origin: user request 2026-12-24, T-965, T-967, T-1042, PS-014, PS-016, PS-033
+- statistic: mean 60-second mark per filled contract in cents (live mid less price paid, own side), t clustered by quarter hour. Beside it: settled result per fill, fill share, queue ahead, run length, coin, and orders over the price cap
+- null: mean mark <= 0 or t < 2.5
+- procedure: mandel/live/updown_core.py, sha256 12216bd5d0d5f1cc4f334da83e0ccd19c1fa333d2a593ed37763e875542c0776, run on paper by a host with the live stream. Entry, cap (bid at or under 0.50), spread, quote age, queue and fill rules are in that file and are not restated differently anywhere. Paper only: no order is sent. Expected before any fee or fill effect: the measured lean is 1.5 points (T-1042), so the arm starts with a low prior (0.12).
+- data: Polymarket US authenticated markets stream (books and trades) on the host; settlement values from the venue's own events. The keyless book is a copy up to 30 s old and is not used. · min n: 600
+- pass: first 600 filled orders at or under the cap: mean mark > 0 with t >= 2.5, positive in both halves, and mean settled result > 0. Read once; counts only before that
+- controls: Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm.
+- blocked on: a host with the live Polymarket US stream (sportsbot, Kelly)
+- note: pre-registered 2026-12-25 before any paper order
+
+### T-1069 · pmus-updown15-streak-bid-paper
+
+**Claim.** On Polymarket US 15-minute BTC, ETH and SOL Up/Down markets, one contract resting at the best bid against a run of three or more same-way windows, placed on the live book at the open and cancelled after 120 s, gains on the live mid over the 60 seconds after it fills and at settlement.
+
+- kind: market-structure · origin: user request 2026-12-24, T-965, T-967, T-1042, PS-014, PS-016, PS-033
+- statistic: mean 60-second mark per filled contract in cents (live mid less price paid, own side), t clustered by quarter hour. Beside it: settled result per fill, fill share, queue ahead, run length, coin, and orders over the price cap
+- null: mean mark <= 0 or t < 2.5
+- procedure: mandel/live/updown_core.py, sha256 12216bd5d0d5f1cc4f334da83e0ccd19c1fa333d2a593ed37763e875542c0776, run on paper by a host with the live stream. Entry, cap (bid at or under 0.52), spread, quote age, queue and fill rules are in that file and are not restated differently anywhere. Paper only: no order is sent. The market is the same contract as Kalshi's 15-minute one (PS-006), so this arm never adds to a Kalshi bet: `route` names the one venue the order would go to, and the paired difference between venues on shared windows is reported. Prior 0.15: PS-014 put the bid between -6.3c and +2.7c depending on which orders fill.
+- data: Polymarket US authenticated markets stream (books and trades) on the host; settlement values from the venue's own events. The keyless book is a copy up to 30 s old and is not used. · min n: 300
+- pass: first 300 filled orders at or under the cap: mean mark > 0 with t >= 2.5, positive in both halves, and mean settled result > 0. Read once; counts only before that
+- controls: Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm.
+- blocked on: a host with the live Polymarket US stream (sportsbot, Kelly)
+- note: pre-registered 2026-12-25 before any paper order
 
 ## Parked (25)
 
