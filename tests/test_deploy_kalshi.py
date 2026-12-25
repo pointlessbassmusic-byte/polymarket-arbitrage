@@ -119,6 +119,7 @@ APPROVED = {
     "ps029_job.py": {"3ee9fb26c224f5462ad0b9da7f2b282a8444c1fbc3d6268c8c3323f794d3ec9c"},
     "ps027_job.py": {"e8fcbfefa356bc38da45fad39a8415818ec8a47c7b0810251ebffbfca71b9bfd"},
     "kalshi_job_cs012.py": {"805f1ce7594ede73f3f41773b81713b2be5c87b0226f0f06e8b5307c9b5ecbf4"},
+    "kalshi_job_cs019.py": {"bfe94b66c96bfe6c76efe10c90ff9b723ec1ffb2969faa1de298a9e4c6cbbada"},
     "cs012.py": {"805f1ce7594ede73f3f41773b81713b2be5c87b0226f0f06e8b5307c9b5ecbf4"},
     "t981_candle_clock.py": {"35a733b8e63eb31d8fd533f3d2b2041fcea7884b91b77f0d17336ccdf07dd148"},
     "t990_exit_flip.py": {"3f23dd15fbf2b9567b72448ffbe2dfae38d5c030a704a045626e1e23d537542c"},

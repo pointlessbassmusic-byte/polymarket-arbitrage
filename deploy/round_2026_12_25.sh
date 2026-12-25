@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Put the corrected PS-031 job in place and run the new hourly test (PS-035), then the rest of PS-022.
+# Put the corrected PS-031 job in place and run two new ones (CS-019, PS-035), then the rest of PS-022.
 #   curl -fsSL https://raw.githubusercontent.com/pointlessbassmusic-byte/polymarket-arbitrage/<commit>/deploy/round_2026_12_25.sh -o ~/round3.sh
 #   PIN=<commit> bash ~/round3.sh
-# It moves the read-only Kalshi reader to PIN (its key stays), puts two approved job files in place, and starts three jobs in the
+# It moves the read-only Kalshi reader to PIN (its key stays), puts three approved job files in place, and starts four jobs in the
 # background. Every job resumes from its own files. It places no order, touches no live test and deletes nothing.
 set -uo pipefail
 PIN=${PIN:?set PIN=<commit>}
@@ -19,13 +19,14 @@ echo "1. Kalshi reader (a few minutes)"
 curl -fsSL "$RAW/$PIN/deploy/kalshi/install.sh" -o "$W/kalshi-install.sh" && PIN=$PIN bash "$W/kalshi-install.sh" >"$W/kalshi-reader.log" 2>&1 </dev/null \
   || { tail -15 "$W/kalshi-reader.log" 2>/dev/null; echo "FAILED: the reader step. No job was started."; exit 1; }
 
-echo "2. the two job files"
+echo "2. the three job files"
 A=$HOME/mandel-kalshi/deploy/kalshi/approved_jobs.sha256
-fetch() {  # <commit> <file>: download, then check it against the approved list
-  curl -fsSL "$RAW/$1/experimental/predictionspecialist/$2" -o "$W/$2" && grep -qxF "$(sha256sum "$W/$2" | cut -d' ' -f1)  $2" "$A"
+fetch() {  # <commit> <file> [folder]: download, then check it against the approved list
+  curl -fsSL "$RAW/$1/experimental/${3:-predictionspecialist}/$2" -o "$W/$2" && grep -qxF "$(sha256sum "$W/$2" | cut -d' ' -f1)  $2" "$A"
 }
 fetch 4bbe67fe693520038aa7c633976f2940aa77e3ba ps035_job.py && fetch b1a9da449d2a729c1e597e7f5af1ae9c35f5a70c ps031_job.py \
-  && cp "$W/ps035_job.py" "$W/ps031_job.py" "$J/" \
+  && fetch 3390a9d2a87710356c237da1318d8363b6824fc1 kalshi_job_cs019.py combospecialist/harness \
+  && cp "$W/kalshi_job_cs019.py" "$W/ps035_job.py" "$W/ps031_job.py" "$J/" \
   || { echo "FAILED: a job file is missing or is not the approved one. No job was started."; exit 1; }
 
 echo "3. the jobs, in the background"
@@ -47,6 +48,7 @@ while read -r job summary tries pause; do
   done
   push
 done <<'L'
+kalshi_job_cs019 cs019 1 0
 ps035_job ps035 6 60
 ps022_job ps022 5 1800
 L

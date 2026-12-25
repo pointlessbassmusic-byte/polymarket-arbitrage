@@ -56,3 +56,5 @@ d381c79fb2b016d0ae2a522ab25536b8183e027d92bc636199d421389e64966f  ps001_nonblock
 7f91570fc53c6e281e2488b81b731305497e726bf18c36377afa01d2db987cc8  ps031_job.py
 # PS-035 (T-1070): hourly BTC and ETH ladders after a run of three. Ledger row 8230, commit 4bbe67f.
 3e636e9e1c895e59177a00cb3fb319460a0dfcd579208fc00c0765f8715ba26d  ps035_job.py
+# CS-019 and CS-020: crypto combos against fair value, and what combo buyers won. Ledger row 8232, commit 3390a9d.
+bfe94b66c96bfe6c76efe10c90ff9b723ec1ffb2969faa1de298a9e4c6cbbada  kalshi_job_cs019.py
