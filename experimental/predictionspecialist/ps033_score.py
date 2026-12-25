@@ -1,4 +1,5 @@
 """PS-033 (streak fade) and PS-034 (breakaway) on Polymarket US 5-minute windows. Written before any price was read.
+Clock (amendment 2026-12-25): a stored point stamped T is the quote at about T+60 s.
 Usage: python3 ps033_score.py"""
 import json
 import math
@@ -123,14 +124,14 @@ def block(x, extra=None):
     return J, a, b
 
 
-def verdict(J, a, b, need, taker):
+def verdict(J, a, b, need, taker, bar=2.5):
     if len(a) < need[0] or len(b) < need[1]:
         return "TOO FEW"
     s = lambda v, k, sub=None: stat([(r[k], r["T"]) for r in v if sub is None or r[sub]]) or (0, 0, 0, 0, 0)
     ok = lambda k, sub, t: s(a, k, sub)[2] > 0 and s(b, k, sub)[2] > 0 and s(b, k, sub)[4] >= t
-    if taker and ok("api", None, 2.5):
+    if taker and ok("api", None, bar):
         return "CANDIDATE as a taker"
-    if ok("mk", "through", 2.5):
+    if ok("mk", "through", bar):
         return "CANDIDATE as a resting order (strict fills)"
     e = s(J, "mk")
     if e[2] >= 2 and e[4] >= 3 and s(a, "mk")[2] > 0 and s(b, "mk")[2] > 0:
@@ -147,15 +148,20 @@ def main():
     print("points per window", dict(sorted(((k, sum(len(v) == k for v in ph.values())) for k in range(8)))))
     for off in (60, 0):
         R = streaks(up, ph, off)
-        print(f"\nPS-033 streak fade, stored point {off} s" + (" PRIMARY" if off == 60 else " (descriptive)"))
+        print(f"\nPS-033 streak fade, stored point {off} s" + (" = true 120 s, PRIMARY" if off == 60 else " = true 60 s (second look)"))
         got = block([r for r in R if r["streak"] >= 3])
         if off == 60:
             print("   VERDICT PS-033:", verdict(*got, (5000, 3000), True))
+        else:
+            print("   second look, true 60 s, bar 2.8:", verdict(*got, (5000, 3000), True, 2.8))
         for n in (1, 2, 3, 4, 5):
             print(f"   judged, streak {n}{'+' if n == 5 else ' '}:", line([r for r in R if r["c"] in JUDGED and (r["streak"] == n or n == 5 <= r["streak"])]))
-    print("\nPS-034 breakaway, stored point 60 s")
+    print("\nPS-034 breakaway, stamp 60 (true 120 s) PRIMARY")
     got = block(breakaways(up, ph), "over_mid")
     print("   VERDICT PS-034:", verdict(*got, (300, 300), False))
+    print("\nPS-034 second look, stamp 0 (true 60 s), bar 2.8")
+    got = block(breakaways(up, ph, 0), "over_mid")
+    print("   second look:", verdict(*got, (300, 300), False, 2.8))
 
 
 if __name__ == "__main__":
