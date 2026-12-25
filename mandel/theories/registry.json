@@ -45798,9 +45798,11 @@
     "b34_equity_night_legs"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-2ac226c3"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "nightstocks",
@@ -45847,9 +45849,11 @@
     "b34_metals_dark_leg"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-60f5f86d"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "nightstocks",

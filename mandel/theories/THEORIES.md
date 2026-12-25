@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `08f7bca37e5de288`). 1004 theories. supported 81, not_supported 373, inconclusive 69, untested 128, blocked 328, parked 25.
+Rendered from `registry.json` (hash `92c67907293813df`). 1004 theories. supported 81, not_supported 374, inconclusive 70, untested 126, blocked 328, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1282,7 +1282,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-43aeaf79: supported — 0 of 212 informative fund-sessions had the first night trade as Yahoo's open; opens more than 5 bp from the listing exchange's cross 18.9% of the time since 2026-12-07 against 15.6% before; highs and lows outside the regular session 0.0%. QQQM's Yahoo open was off by more than 5 bp on 8 of 14 sessions, a Yahoo fault older than the night prints. First read; Yahoo is refetched after five sessions
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (373)
+## Not Supported (374)
 
 ### T-02 · longshot-bias
 
@@ -7074,7 +7074,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-37320225: not_supported — 157090 five-minute windows after a run of three or more: those that start on a quarter hour reversed 52.26% of the time, the rest 52.08% (+0.19 points, t 0.7; BTC 2022-25 +0.59, five coins 2026 -0.60; placebo starts +0.42, -0.61). Direction only
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (69)
+### T-1060 · equity-night-five-leg-quote-split
+
+**Claim.** From 2018-01 to 2026-12 the pre-market legs (04:15 to 09:31 ET) of the equal-weight QQQ+IWM night have a positive mean and carry at least half of the close-to-09:31 return.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): Where in the clock the QQQ and IWM night is earned, at quotes, https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/, https://personal.lse.ac.uk/POLK/research/LPS_ClientelePerspectiveOnEquityPremium_20260603.pdf, https://ideas.repec.org/a/cup/jfinqa/v58y2023i3p939-967_1.html, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf
+- statistic: Mean log return and Newey-West t (5 lags) of L1 official close to 19:55; L2 19:55 to 04:15 (dark leg); L3 04:15 to 08:00; L4 08:00 to 09:25; L5 09:25 to 09:31. P = L3+L4+L5. Share = mean P / mean night, with a block-bootstrap (block 5) 90% interval.
+- null: Mean P <= 0, or share < 0.5.
+- procedure: 1. Last valid NBBO at or before 19:55 and 09:25, first at or after 04:15, 08:00 and 09:31, for QQQ and IWM. 2. A mark with bid <= 0, ask <= bid, spread above 25 bp or age over 120 s is invalid; a night with any invalid mark for a fund is dropped for that fund in all legs and counted by year. 3. Add the dividend to L2 on ex-date nights. 4. Print leg SDs, detectable means and drop counts before any leg mean. 5. Print the full-night mean on kept and dropped nights. 6. Compute leg means once. No trade is claimed; quoted spreads at each mark are reported as the cost of using it.
+- data: Alpaca market-data v2 historical quotes, feed=sip, Basic (free) plan, key required and held on the paper box, since 2016, latest 15 minutes excluded; derived rows only are stored; Yahoo daily official close and dividends (daily-history bundles). · min n: 1800
+- pass: P mean > 0 with NW t >= 2.0, share >= 0.5, and P mean positive in 2018-2022 and 2023-2026: recorded as 'pre-market premium'. If L2 instead has t >= 2.0, share >= 0.5 and both halves positive: recorded as 'dark-leg premium', claim not supported. Anything else is inconclusive. The share's interval is reported; if its lower end is below 0.25 the finding is labelled imprecise.
+- controls: Marks fixed before any fetch. Same nights for all legs. Two outcomes share the test, hence t 2.0 rather than 1.65. Sunday and post-holiday nights apart. Early-close days dropped. Run after night-prints-daily-bar-integrity-audit. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
+- harness: b34_equity_night_legs
+- result X-2ac226c3: not_supported — QQQ and IWM, 2061 nights: pre-market legs +1.01 bp (t 0.9), 15% of the night's +6.70 bp (90% range -19 to 37%); 19:55 to 04:15 +4.48 bp (t 4.1); close to 19:55 +1.22, 04:15 to 08:00 +0.91, 08:00 to 09:25 -0.04, 09:25 to 09:31 +0.13. Label: dark-leg premium. Quote mids, no cost, no trade
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Inconclusive (70)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -8127,6 +8142,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9907e64: inconclusive — 239 pre-holiday sessions, 110 of them inside the turn-of-month window: IWM's pre-holiday coefficient is +12.3 bp (95% -2.8 to +27.7, one-sided p 0.054) with the window and weekday held fixed, against +12.6 without; halves +1.3 and +22.0; +17.4 on events outside the window and +6.3 inside; net of 2 bp +10.3; Russell 2000 from 1987 +16.2 (p 0.002). The events are T-349's own, so this is a decomposition and no new evidence
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1061 · gld-slv-night-leg-split-quotes
+
+**Claim.** From 2018-01 to 2026-12 the equal-weight GLD+SLV dark leg (19:55 to 04:15 ET, Asian hours) has a positive mean.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): GLD and SLV night split by clock at quotes, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://docs.alpaca.markets/us/docs/about-market-data-api, https://docs.alpaca.markets/us/docs/245-trading-for-trading-api
+- statistic: Mean dark-leg log return with sponsor fee added back by calendar hours, NW t (5 lags). Reported: the other legs, and d = mean per hour in the dark leg minus mean per hour in 16:00-19:55 plus 04:15-09:31.
+- null: Dark-leg mean <= 0.
+- procedure: Marks and filters of equity-night-five-leg-quote-split, on GLD and SLV. Weekday nights only for d; Sunday nights apart. Print leg SDs, detectable means and drop counts before any mean. GDX+GDXJ+SIL with a 60 bp spread cap is a reported secondary.
+- data: Alpaca market-data v2 historical quotes, feed=sip, Basic (free) plan, key required and held on the paper box, since 2016, latest 15 minutes excluded; derived rows only are stored; Yahoo daily official close (daily-history bundles). · min n: 1500
+- pass: Dark-leg mean > 0 with NW t >= 2.0, and mean > 0 in the unseen part 2018-01 to 2024-07. The label 'Asian-hours premium' also needs d > 0 as a point estimate; otherwise the label is 'spread across the night'.
+- controls: Window fixed by the ETF quote hours. Buy-and-hold gold rose over the sample, so the 09:31-to-close leg is shown beside it: a positive dark leg with an equal day leg per hour is trend, not a night effect. T-892's period reported alone. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
+- harness: b34_metals_dark_leg
+- result X-60f5f86d: inconclusive — GLD and SLV, 1216 nights: 19:55 to 04:15 +0.74 bp (t 0.2), -0.05 bp to July 2024; per hour -0.31 bp against the rest of the night (t -0.7); 09:31 to the close -1.88 bp. Label: none. Quote mids, no cost, no trade
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1063 · boats-night-spread-size-census
 
 **Claim.** On Blue Ocean after 2026-12-06 the median quoted half-spread of QQQ, IWM, SPY and GLD at five fixed night times is at most 2.0 bp with at least 100 shares at the touch on both sides.
@@ -8142,7 +8172,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-123a5526: inconclusive — Early table on 14 nights, 60 needed: 20 of 20 judged cells are inside 2.0 bp and 100 shares; outside: none. Not a verdict
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (128)
+## Untested (126)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9755,34 +9785,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Polymarket US price history, asset-price history and market records, keyless, 2026-10-27 to 2026-12-24; Coinbase one-minute candles for BTC and ETH · min n: 15000
 - pass: mean >= +0.5c with t >= 3 in both coins, and settled Up minus mid not above 0
 - controls: Stamp offset of 60 s checked on the index before any mean is read. Basis from the past only, since a wrong basis is the one error that does not cancel; also report the mean with the basis set by the strike itself. Bar fixed before the fetch. A maker return is not computed: the history has no size and no trades.
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1060 · equity-night-five-leg-quote-split
-
-**Claim.** From 2018-01 to 2026-12 the pre-market legs (04:15 to 09:31 ET) of the equal-weight QQQ+IWM night have a positive mean and carry at least half of the close-to-09:31 return.
-
-- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): Where in the clock the QQQ and IWM night is earned, at quotes, https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/, https://personal.lse.ac.uk/POLK/research/LPS_ClientelePerspectiveOnEquityPremium_20260603.pdf, https://ideas.repec.org/a/cup/jfinqa/v58y2023i3p939-967_1.html, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf
-- statistic: Mean log return and Newey-West t (5 lags) of L1 official close to 19:55; L2 19:55 to 04:15 (dark leg); L3 04:15 to 08:00; L4 08:00 to 09:25; L5 09:25 to 09:31. P = L3+L4+L5. Share = mean P / mean night, with a block-bootstrap (block 5) 90% interval.
-- null: Mean P <= 0, or share < 0.5.
-- procedure: 1. Last valid NBBO at or before 19:55 and 09:25, first at or after 04:15, 08:00 and 09:31, for QQQ and IWM. 2. A mark with bid <= 0, ask <= bid, spread above 25 bp or age over 120 s is invalid; a night with any invalid mark for a fund is dropped for that fund in all legs and counted by year. 3. Add the dividend to L2 on ex-date nights. 4. Print leg SDs, detectable means and drop counts before any leg mean. 5. Print the full-night mean on kept and dropped nights. 6. Compute leg means once. No trade is claimed; quoted spreads at each mark are reported as the cost of using it.
-- data: Alpaca market-data v2 historical quotes, feed=sip, Basic (free) plan, key required and held on the paper box, since 2016, latest 15 minutes excluded; derived rows only are stored; Yahoo daily official close and dividends (daily-history bundles). · min n: 1800
-- pass: P mean > 0 with NW t >= 2.0, share >= 0.5, and P mean positive in 2018-2022 and 2023-2026: recorded as 'pre-market premium'. If L2 instead has t >= 2.0, share >= 0.5 and both halves positive: recorded as 'dark-leg premium', claim not supported. Anything else is inconclusive. The share's interval is reported; if its lower end is below 0.25 the finding is labelled imprecise.
-- controls: Marks fixed before any fetch. Same nights for all legs. Two outcomes share the test, hence t 2.0 rather than 1.65. Sunday and post-holiday nights apart. Early-close days dropped. Run after night-prints-daily-bar-integrity-audit. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
-- harness: b34_equity_night_legs
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1061 · gld-slv-night-leg-split-quotes
-
-**Claim.** From 2018-01 to 2026-12 the equal-weight GLD+SLV dark leg (19:55 to 04:15 ET, Asian hours) has a positive mean.
-
-- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): GLD and SLV night split by clock at quotes, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://docs.alpaca.markets/us/docs/about-market-data-api, https://docs.alpaca.markets/us/docs/245-trading-for-trading-api
-- statistic: Mean dark-leg log return with sponsor fee added back by calendar hours, NW t (5 lags). Reported: the other legs, and d = mean per hour in the dark leg minus mean per hour in 16:00-19:55 plus 04:15-09:31.
-- null: Dark-leg mean <= 0.
-- procedure: Marks and filters of equity-night-five-leg-quote-split, on GLD and SLV. Weekday nights only for d; Sunday nights apart. Print leg SDs, detectable means and drop counts before any mean. GDX+GDXJ+SIL with a 60 bp spread cap is a reported secondary.
-- data: Alpaca market-data v2 historical quotes, feed=sip, Basic (free) plan, key required and held on the paper box, since 2016, latest 15 minutes excluded; derived rows only are stored; Yahoo daily official close (daily-history bundles). · min n: 1500
-- pass: Dark-leg mean > 0 with NW t >= 2.0, and mean > 0 in the unseen part 2018-01 to 2024-07. The label 'Asian-hours premium' also needs d > 0 as a point estimate; otherwise the label is 'spread across the night'.
-- controls: Window fixed by the ETF quote hours. Buy-and-hold gold rose over the sample, so the 09:31-to-close leg is shown beside it: a positive dark leg with an equal day leg per hour is trend, not a night effect. T-892's period reported alone. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
-- harness: b34_metals_dark_leg
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1065 · boats-qqq-vs-nq-implied-gap-night

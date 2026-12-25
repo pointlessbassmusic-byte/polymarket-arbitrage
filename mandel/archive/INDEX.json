@@ -74994,6 +74994,25 @@
    "parked_reason": "",
    "in_git": false,
    "schema": ""
+  },
+  "night-marks-2018-2026": {
+   "name": "night-marks-2018-2026",
+   "kind": "data",
+   "path": "mandel/archive/data/night-marks-2018-2026.jsonl.gz",
+   "created_at": "2026-12-25T08:35:15.556010+00:00",
+   "rows": 15778,
+   "bytes": 613994,
+   "sha256": "9bc9e1c49bb69db3a7b5c2121b5c74d2b5ed505f9cada5112e3b35e3cf370b61",
+   "tags": [
+    "T-1060",
+    "T-1061",
+    "local-only",
+    "night-legs"
+   ],
+   "recipe": "python3 -m mandel.data.night_marks OUT 2018-01-02 2026-12-18",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": ""
   }
  }
 }
