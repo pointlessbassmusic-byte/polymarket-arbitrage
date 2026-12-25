@@ -1013,7 +1013,7 @@
    "family": "one judged cell with two ways to pass (taker, strict resting); lengths, coins and entry point descriptive",
    "registered_at": "2026-12-25",
    "prior": 0.05,
-   "status": "registered",
+   "status": "not_supported (open maker question)",
    "claim": "Usable-edge claim: on Polymarket US 5-minute Up/Down markets, after three or more same-way settled windows on the same coin, the reversal side bought 60 s into the next window earns a positive settled return, as a taker after the API fee or as a bid that is strictly traded through. Prior 0.05: T-1042 puts the reversal at 51.53% on 5-minute windows, less than the taker fee, and PS-014 failed on 15-minute windows where the lean is larger.",
    "trial": {
     "statistic": "PS-014's design. Streak from the venue's own results. Reversal side at the stored point 60 s in: ask, win rate, taker return net of 0.0695 p(1-p) (0.11 beside it). Resting at that side's best bid, no fee: every bid filled (upper bound), touch, and through (that side's ask at the next stored point at or below the bid). Held to settlement, standard error clustered by close time.",
@@ -1024,7 +1024,13 @@
     "controls": "Six stored points a window (0 to 300 s, one a minute); the book behind them is a copy up to 30 s old, a tenth of the window, so nothing is claimed about which second a price was available. Moves between points are unseen, so 'through' counts only bids still crossed at the next point. No size in this history. Outcome must equal settlement >= strike in at least 99% of windows, else VOID. A judged mean above +3c is a leak until shown otherwise. Depth was checked before registering by printing point counts and time stamps only; no price or result was printed.",
     "data": "gateway.polymarket.us, keyless: /v1/events by slug (20 to a call) and /v1/price-history, about 85,000 calls at 6 a second; a 401, 403 or 429 stops the run. BTC ETH SOL XRP from 2026-10-24, DOGE BNB HYPE ZEC from 2026-12-18 (the week they were listed), all to 2026-12-24."
    },
-   "results": [],
+   "results": [
+    {
+     "at": "2026-12-25",
+     "verdict": "NOT SUPPORTED (open maker question, as registered)",
+     "summary": "Scored once (reports/PS-033_034_output.txt). 79,160 results; outcome agreed with settlement >= strike in 78,924 of 78,924. On the true clock the judged entry is about 120 s into the 300 s window. BTC, ETH and SOL together, streak of 3+, 12,596 entries over 7,074 closes: ask 53.1c, reversal won 52.5%. Taker after the API fee: -1.72c (t -3.8); fit -2.17c, hold-out -1.10c (t -1.6). Strict resting fills: -14.7c (t -24). Every bid filled, an upper bound nobody can earn: +2.99c (t +6.6), fit +3.87c, hold-out +1.76c, so by the registered wording this is an open maker question and not a pass. The strict row is harsh by construction: with one stored point a minute it sees only fills where the price was still through the bid at the next point, and misses fills that bounced. The truth for a resting bid lies between the two and this data cannot place it. Descriptive: all eight coins lost as a taker, BTC least (-0.60c, t -1.0), HYPE most (-5.97c); every streak length lost, length 4 least (-1.01c). Second look at the true 60 s, bar 2.8: also not supported, taker -1.32c (fit -1.90c, hold-out -0.53c), strict -14.5c, every bid +3.78c. The reversal lean exists but the spread and the fee cost more than it."
+    }
+   ],
    "amendments": [
     "2026-12-25, before any price or result was scored or printed. Clock of the stored one-minute prices, measured 2026-12-25 on Mandel's pointer: 60 sampled 15-minute windows (165 points, BTC ETH SOL) compared with this desk's own one-second book reads. The mean gap between the stored mid and the live mid is 10.3c at the stamp itself, 4.4c 60 s after it, and smallest, 1.7c and 2.1c, at 75 s and 90 s after it; the live book is itself a copy up to 30 s old, so a point stamped T is the quote at about T+60 s, the last of the minute it names. One 5-minute window polled live agrees for BTC and ETH. The history holds no quote at the open. The registered rule is unchanged and stays the judged one; read on the true clock it buys about 120 s into a 300 s window, not 60 s. The stamp-0 row, already registered as descriptive, is the true 60 s entry the claim names. A second look that clears the same conditions at t >= 2.8 (two looks) is reported as a candidate that needs its own forward read; it does not change the verdict. If the open itself matters, only a live recorder can price it."
    ]
@@ -1037,7 +1043,7 @@
    "family": "one judged cell, one version; coins and the taker row descriptive",
    "registered_at": "2026-12-25",
    "prior": 0.07,
-   "status": "registered",
+   "status": "not_supported",
    "claim": "Usable-edge claim: on Polymarket US 5-minute Up/Down markets, when a coin's Up price stands 20c or more from the average of BTC, ETH and SOL early in the window, a bid resting on the side it broke away to earns a positive settled return even when only strict fills count. Prior 0.07: on Kalshi 15-minute markets the strict bound was +1.16c (t 1.6) after the version was picked from dozens on the same data.",
    "trial": {
     "statistic": "Rescaling rule fixed in advance: times scale by 5/15, price levels do not (at the same fraction of a window the spread of fair prices is the same). Minutes 2 to 4 of 15 become 40 to 80 s, where the one stored point is 60 s. At that point: |Up mid - average Up mid of BTC, ETH, SOL (of the other two, for one of those)| >= 0.20, every book used no wider than 3c, ask on the breakaway side 0.10 to 0.90. Rest at that side's best bid, no fee, until the next stored point (60 s; the Kalshi rule's two minutes would be 40 s). Rows: every bid, touch, through, the taker for reference, and settled result minus mid. Held to settlement, clustered by close time.",
@@ -1049,7 +1055,13 @@
     "controls": "Six stored points a window (0 to 300 s, one a minute); the book behind them is a copy up to 30 s old, a tenth of the window, so nothing is claimed about which second a price was available. Moves between points are unseen, so 'through' counts only bids still crossed at the next point. No size in this history. Outcome must equal settlement >= strike in at least 99% of windows, else VOID. A judged mean above +3c is a leak until shown otherwise. Depth was checked before registering by printing point counts and time stamps only; no price or result was printed.",
     "data": "gateway.polymarket.us, keyless: /v1/events by slug (20 to a call) and /v1/price-history, about 85,000 calls at 6 a second; a 401, 403 or 429 stops the run. BTC ETH SOL XRP from 2026-10-24, DOGE BNB HYPE ZEC from 2026-12-18 (the week they were listed), all to 2026-12-24."
    },
-   "results": [],
+   "results": [
+    {
+     "at": "2026-12-25",
+     "verdict": "NOT SUPPORTED",
+     "summary": "Scored once (reports/PS-033_034_output.txt), same data and control as PS-033. On the true clock the judged entry is about 120 s in (40% of the window). BTC, ETH and SOL together, 3,779 entries over 2,636 closes: strict fills -24.5c (t -21.5), fit -24.3c, hold-out -24.5c. The strict row is harsh by construction (see PS-033), but here even every bid filled, the upper bound, is only +0.60c (t 0.9), hold-out +0.30c (t 0.4), so no better fill model would rescue it. Taker -2.53c (t -3.9). Settled result minus mid: -0.27c (t -0.4), so the price already holds the breakaway. Second look at the true 60 s, the same fraction of the window as the live Kalshi rule's minutes 2 to 4: every bid -0.71c, minus mid -1.59c (t -1.6), taker -3.91c (t -3.8), strict -22.7c. No candidate. This is another venue and a shorter window; it does not decide the Kalshi 15-minute rule."
+    }
+   ],
    "amendments": [
     "2026-12-25, before any price or result was scored or printed. Clock of the stored one-minute prices, measured 2026-12-25 on Mandel's pointer: 60 sampled 15-minute windows (165 points, BTC ETH SOL) compared with this desk's own one-second book reads. The mean gap between the stored mid and the live mid is 10.3c at the stamp itself, 4.4c 60 s after it, and smallest, 1.7c and 2.1c, at 75 s and 90 s after it; the live book is itself a copy up to 30 s old, so a point stamped T is the quote at about T+60 s, the last of the minute it names. One 5-minute window polled live agrees for BTC and ETH. The history holds no quote at the open. The registered rule is unchanged and stays the judged one; read on the true clock it looks at about 120 s, or 40% of the window (minute 6 of 15), not 60 s, and the bid rests to about 180 s. The same rule at stamp 0 is added as a second look: it is the true 60 s, or 20% of the window, which is where the Kalshi rule's minutes 2 to 4 fall. A second look that clears the same conditions at t >= 2.8 (two looks) is reported as a candidate that needs its own forward read; it does not change the verdict. If the open itself matters, only a live recorder can price it."
    ]
