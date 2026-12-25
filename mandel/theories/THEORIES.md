@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `b5111cb91a26b910`). 976 theories. supported 74, not_supported 371, inconclusive 68, untested 118, blocked 320, parked 25.
+Rendered from `registry.json` (hash `703a5c54d62bd199`). 976 theories. supported 77, not_supported 371, inconclusive 68, untested 115, blocked 320, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (74)
+## Supported (77)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1176,6 +1176,51 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-088918dc: supported — 401 weekly entries, 379 with both strikes bracketed on the first quote day 12 to 17 days before expiry (19 with both listed exactly); the worst and best closing prices differ by 0.4% of maximum loss at the median; worst case: closing less holding -2.7% of maximum loss (se 0.9), worst 5% of trades +38% smaller; best case: closing less holding -2.1% of maximum loss (se 0.9), worst 5% of trades +41% smaller
 - result X-2217d20b: supported — 401 weekly entries, 379 with both strikes bracketed on the first quote day 12 to 17 days before expiry (19 with both listed exactly); the worst and best closing prices differ by 0.4% of maximum loss at the median; worst case: closing less holding -2.7% of maximum loss (se 0.9), worst 5% of trades +38% smaller; best case: closing less holding -2.1% of maximum loss (se 0.9), worst 5% of trades +41% smaller
 - note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1022 · preholiday-iwm-day-leg-vs-night-leg
+
+**Claim.** On pre-holiday sessions 2000-2026 IWM's open-to-close excess over ordinary sessions is positive and larger than the excess of the night leading into it.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-24 (holidaysessions): Night leg or day leg: where the pre-holiday return sits, mandel/state/experiments.jsonl, https://run.unl.pt/bitstreams/e4f74902-309f-431d-b4f7-17ea2d328e42/download, https://www.ubplj.org/index.php/jpm/article/view/1964
+- statistic: Excess of the open-to-close leg and of the close-to-open leg over their own non-event means, bps, and their difference.
+- null: Day-leg excess <= 0, studentized block bootstrap (block 10).
+- procedure: Split each pre-holiday close-to-close return at the official open, dividends added to the night leg on ex-dates as in T-549. Report the session after the holiday and sessions -3 and -2 as named secondaries (Holm over 4). Charge 2 bps a round trip.
+- data: daily-history-IWM opens and closes. Check: hourly-IWM first bar from 2023-11, alpaca-quote-rows 09:31 midpoint from 2018. · min n: 230
+- pass: Day-leg excess > 0 with p < 0.05, both halves > 0, and day excess minus night excess > 0. Report net of 2 bps.
+- controls: Decomposition on seen events: a pass describes T-349 and does not justify a new arm by itself, since entering at the open forgoes the ordinary night premium. Yahoo opens are checked against the 09:31 midpoint on 2018-2026.
+- harness: b31_preholiday_legs
+- result X-e377cbb8: supported — 239 pre-holiday IWM sessions: open-to-close excess +10.8 bp (95% -1.4 to +24.6, p 0.045), halves +3.1 and +18.0; the night before +1.8 bp; day minus night +9.1; net of 2 bp +8.8. Close to close: session after -3.7, two before +15.2, three before +27.7 (Holm p 0.70, 0.11, 0.01). T-349's own events, so a description and no new evidence
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1023 · preholiday-size-gradient-french-1991
+
+**Claim.** Over 1991-2026 the value-weighted smallest 30% of US stocks beat the largest 30% on pre-holiday sessions by at least 5 bps more than on other sessions, both halves positive.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-24 (holidaysessions): Size gradient of the pre-holiday premium since 1990, https://cfr.ivo-welch.org/published/papers/ko2021pre.pdf, https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html, https://knowledge.wpcarey.asu.edu/20190311-dont-bet-holiday-effect-boost-market-returns, mandel/state/experiments.jsonl
+- statistic: Coefficient (bps) on the pre-holiday flag in a daily regression of Lo 30 minus Hi 30 (value-weighted) on that flag, the T-59 window flag, weekday dummies and a pre-New Year flag. Reported: slope across deciles; IWM minus trailing-beta SPY on the same dates.
+- null: Coefficient <= 0, studentized block bootstrap (block 10).
+- procedure: French daily value-weighted size portfolios 1991-01 to the latest file, rule calendar. Halves split at 2008-12-31. No cost is charged because the portfolios are not tradeable.
+- data: Ken French Portfolios Formed on Size [Daily]. · min n: 300
+- pass: Coefficient >= 5 bps, one-sided p < 0.05, both halves > 0.
+- controls: Value weights only. One primary. The pre-New Year flag absorbs one of the eight or more holidays by design; the coefficient without it is reported. A pass says the effect is a small-firm effect; it does not license a microcap fund, which needs its own spread test.
+- harness: b31_size_gradient
+- result X-6fd4ecdd: supported — 314 pre-holiday sessions 1991-01-02 to 2026-10-30: small minus large stocks +8.5 bp more than on other sessions (95% +0.8 to +16.4, p 0.0141), New Year held apart and month window and weekday fixed; halves +2.9 and +14.0; +12.4 with New Year in; smallest tenth +25.4, largest +9.6. Not tradeable portfolios and no cost charged
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1026 · vix-holiday-calendar-clock
+
+**Claim.** From 1990 to 2026 VIX rises more from the pre-holiday close to the next session's close than over ordinary intervals that start on the same weekday, by at least half the rise implied by one missing session in a 30-day window, after the same-interval S&P 500 return.
+
+- kind: volatility · origin: web sweep 2026-12-24 (holidaysessions): VIX moves near holidays are partly the clock, https://cdn.cboe.com/resources/indices/Cboe_Volatility_Index_Mathematics_Methodology.pdf, https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_1-Day_Volatility_Index.pdf, https://www.cxoadvisory.com/volatility-effects/vix-behavior-around-holidays/, https://russellrhoads.substack.com/p/why-the-vix-future-premium-to-spot
+- statistic: D = mean over closures of (log VIX change minus the fitted value from a regression of log VIX change on the S&P 500 return, estimated on ordinary intervals with the same start weekday). Benchmark b = 0.5 x log(21/20), about 2.4%. Report D / b.
+- null: D <= 0, block bootstrap by month.
+- procedure: Rule calendar; pre-holiday close to next session's close. Controls: ordinary intervals with the same start weekday inside 60 sessions of the event, holiday-adjacent ones removed. The weekday effect is thus differenced out. Halves 1990-2008 and 2009-2026. Report the first four-day-weekend sessions separately, and how often VIX/VIX3M gates in existing rules flip on those closes once corrected.
+- data: cboe-VIX-history, daily-history--GSPC (archived); cboe-VIX3M-history for the reported gate count. · min n: 300
+- pass: D >= 0.5 x b (about 1.2%), one-sided p < 0.01, both halves > 0.
+- controls: Scheduled holidays only. A measurement: a pass is a data correction for VIX gates and never a VX trade, since VXX and the futures already allow for it. The benchmark is fixed before the run.
+- harness: b31_vix_holiday_clock
+- result X-7eeac90d: supported — 322 scheduled closures 1990 to 2026: VIX rose +2.75% more than on ordinary same-weekday intervals after the S&P 500's move (95% +2.26 to +3.26, p 0.0000), 1.13 of the 2.44% one missing session implies; halves +2.92% and +2.59%; a VIX over VIX3M gate read on pre-holiday closes flips on 2 of 157 once corrected. A data correction, never a trade
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Not Supported (371)
 
@@ -7992,7 +8037,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9907e64: inconclusive — 239 pre-holiday sessions, 110 of them inside the turn-of-month window: IWM's pre-holiday coefficient is +12.3 bp (95% -2.8 to +27.7, one-sided p 0.054) with the window and weekday held fixed, against +12.6 without; halves +1.3 and +22.0; +17.4 on events outside the window and +6.3 inside; net of 2 bp +10.3; Russell 2000 from 1987 +16.2 (p 0.002). The events are T-349's own, so this is a decomposition and no new evidence
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (118)
+## Untested (115)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9360,32 +9405,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Reported as a lag of prints. It does not decide T-875, which requires books. Previous-tick correlation is shown beside it as the biased version. Clock offset below 0.2 s cannot be separated.
 - note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1022 · preholiday-iwm-day-leg-vs-night-leg
-
-**Claim.** On pre-holiday sessions 2000-2026 IWM's open-to-close excess over ordinary sessions is positive and larger than the excess of the night leading into it.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-24 (holidaysessions): Night leg or day leg: where the pre-holiday return sits, mandel/state/experiments.jsonl, https://run.unl.pt/bitstreams/e4f74902-309f-431d-b4f7-17ea2d328e42/download, https://www.ubplj.org/index.php/jpm/article/view/1964
-- statistic: Excess of the open-to-close leg and of the close-to-open leg over their own non-event means, bps, and their difference.
-- null: Day-leg excess <= 0, studentized block bootstrap (block 10).
-- procedure: Split each pre-holiday close-to-close return at the official open, dividends added to the night leg on ex-dates as in T-549. Report the session after the holiday and sessions -3 and -2 as named secondaries (Holm over 4). Charge 2 bps a round trip.
-- data: daily-history-IWM opens and closes. Check: hourly-IWM first bar from 2023-11, alpaca-quote-rows 09:31 midpoint from 2018. · min n: 230
-- pass: Day-leg excess > 0 with p < 0.05, both halves > 0, and day excess minus night excess > 0. Report net of 2 bps.
-- controls: Decomposition on seen events: a pass describes T-349 and does not justify a new arm by itself, since entering at the open forgoes the ordinary night premium. Yahoo opens are checked against the 09:31 midpoint on 2018-2026.
-- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1023 · preholiday-size-gradient-french-1991
-
-**Claim.** Over 1991-2026 the value-weighted smallest 30% of US stocks beat the largest 30% on pre-holiday sessions by at least 5 bps more than on other sessions, both halves positive.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-24 (holidaysessions): Size gradient of the pre-holiday premium since 1990, https://cfr.ivo-welch.org/published/papers/ko2021pre.pdf, https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html, https://knowledge.wpcarey.asu.edu/20190311-dont-bet-holiday-effect-boost-market-returns, mandel/state/experiments.jsonl
-- statistic: Coefficient (bps) on the pre-holiday flag in a daily regression of Lo 30 minus Hi 30 (value-weighted) on that flag, the T-59 window flag, weekday dummies and a pre-New Year flag. Reported: slope across deciles; IWM minus trailing-beta SPY on the same dates.
-- null: Coefficient <= 0, studentized block bootstrap (block 10).
-- procedure: French daily value-weighted size portfolios 1991-01 to the latest file, rule calendar. Halves split at 2008-12-31. No cost is charged because the portfolios are not tradeable.
-- data: Ken French Portfolios Formed on Size [Daily]. · min n: 300
-- pass: Coefficient >= 5 bps, one-sided p < 0.05, both halves > 0.
-- controls: Value weights only. One primary. The pre-New Year flag absorbs one of the eight or more holidays by design; the coefficient without it is reported. A pass says the effect is a small-firm effect; it does not license a microcap fund, which needs its own spread test.
-- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1024 · early-close-iwm-closing-cost
 
 **Claim.** On 13:00 early-close sessions since 2018, IWM's quoted spread in the last seconds is at most twice its median over the ten sessions before and after, and the last midpoint sits within 1.5 bps of the official close at the median.
@@ -9397,19 +9416,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: alpaca-quote-rows (archived, no session missing for IWM 2018-01-02 to 2026-12-18; the builder uses the 13:00 calendar close). · min n: 19
 - pass: Both medians inside the bars.
 - controls: Trap found in this run: alpaca-10m-sessions holds 39 bars on 2026-11-27, so its last bar is after-hours trade, not the 13:00 close. Never use its last bar as the close on an early-close day. Large-size cost is not measured.
-- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1026 · vix-holiday-calendar-clock
-
-**Claim.** From 1990 to 2026 VIX rises more from the pre-holiday close to the next session's close than over ordinary intervals that start on the same weekday, by at least half the rise implied by one missing session in a 30-day window, after the same-interval S&P 500 return.
-
-- kind: volatility · origin: web sweep 2026-12-24 (holidaysessions): VIX moves near holidays are partly the clock, https://cdn.cboe.com/resources/indices/Cboe_Volatility_Index_Mathematics_Methodology.pdf, https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_1-Day_Volatility_Index.pdf, https://www.cxoadvisory.com/volatility-effects/vix-behavior-around-holidays/, https://russellrhoads.substack.com/p/why-the-vix-future-premium-to-spot
-- statistic: D = mean over closures of (log VIX change minus the fitted value from a regression of log VIX change on the S&P 500 return, estimated on ordinary intervals with the same start weekday). Benchmark b = 0.5 x log(21/20), about 2.4%. Report D / b.
-- null: D <= 0, block bootstrap by month.
-- procedure: Rule calendar; pre-holiday close to next session's close. Controls: ordinary intervals with the same start weekday inside 60 sessions of the event, holiday-adjacent ones removed. The weekday effect is thus differenced out. Halves 1990-2008 and 2009-2026. Report the first four-day-weekend sessions separately, and how often VIX/VIX3M gates in existing rules flip on those closes once corrected.
-- data: cboe-VIX-history, daily-history--GSPC (archived); cboe-VIX3M-history for the reported gate count. · min n: 300
-- pass: D >= 0.5 x b (about 1.2%), one-sided p < 0.01, both halves > 0.
-- controls: Scheduled holidays only. A measurement: a pass is a data correction for VIX gates and never a VX trade, since VXX and the futures already allow for it. The benchmark is fixed before the run.
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1027 · btc-us-session-variance-on-nyse-holidays

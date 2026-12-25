@@ -74941,6 +74941,24 @@
    "schema": {
     "value": "see mandel/data/batch27_store.py"
    }
+  },
+  "french-size-daily": {
+   "name": "french-size-daily",
+   "kind": "data",
+   "path": "mandel/archive/data/french-size-daily.jsonl.gz",
+   "created_at": "2026-12-25T03:25:41.126598+00:00",
+   "rows": 26360,
+   "bytes": 1432568,
+   "sha256": "30877e8d78ad1a6212eae44e29cb41c92853988f2789ba707fca38aaf1a78dca",
+   "tags": [
+    "french"
+   ],
+   "recipe": "Ken French data library, Portfolios_Formed_on_ME_Daily_CSV.zip, value-weighted daily block, percent",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": {
+    "value": "day plus size groups, percent"
+   }
   }
  }
 }

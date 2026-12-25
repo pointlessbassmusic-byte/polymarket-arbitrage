@@ -43963,11 +43963,15 @@
     "pass": "Day-leg excess > 0 with p < 0.05, both halves > 0, and day excess minus night excess > 0. Report net of 2 bps.",
     "controls": "Decomposition on seen events: a pass describes T-349 and does not justify a new arm by itself, since entering at the open forgoes the ordinary night premium. Yahoo opens are checked against the 09:31 midpoint on 2018-2026."
    },
-   "experiments": [],
+   "experiments": [
+    "b31_preholiday_legs"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-e377cbb8"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "holidaysessions",
@@ -44011,11 +44015,15 @@
     "pass": "Coefficient >= 5 bps, one-sided p < 0.05, both halves > 0.",
     "controls": "Value weights only. One primary. The pre-New Year flag absorbs one of the eight or more holidays by design; the coefficient without it is reported. A pass says the effect is a small-firm effect; it does not license a microcap fund, which needs its own spread test."
    },
-   "experiments": [],
+   "experiments": [
+    "b31_size_gradient"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-6fd4ecdd"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "holidaysessions",
@@ -44155,11 +44163,15 @@
     "pass": "D >= 0.5 x b (about 1.2%), one-sided p < 0.01, both halves > 0.",
     "controls": "Scheduled holidays only. A measurement: a pass is a data correction for VIX gates and never a VX trade, since VXX and the futures already allow for it. The benchmark is fixed before the run."
    },
-   "experiments": [],
+   "experiments": [
+    "b31_vix_holiday_clock"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-7eeac90d"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "holidaysessions",
