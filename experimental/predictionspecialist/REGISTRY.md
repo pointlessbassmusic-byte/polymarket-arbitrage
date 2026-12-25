@@ -345,6 +345,8 @@ Registered 2026-12-21. Parent: T-967, PS-014. Family: one rule, one shadow.
 
 *Amendment (before data)* 2026-12-22, hosting: the forward record moves from the chat container to one hosted module, hosted_recorder.py (Mandel's deploy/recorder contract), limited to one gateway call a second. On the host every coin's 15-minute book is read once per 30 s copy for the whole window (eight coins), dated by transactTime, instead of one- or two-second reads over part of the window; since the dating amendment a copy is the unit of observation, so nothing in the statistic changes. Shadow signals are no longer logged live: at scoring the streak is recomputed from the index candles stamped T-1 for every window (the recheck step already does this), so every streak window with a dated two-sided copy in its first 31 s is a shadow order. Scorers run where the raw rows are (the box), as a separately reviewed version; until then the host publishes counts only.
 
+*Amendment (before data)* 2026-12-25, disclosure, no change: at 275 of 300 shadow orders, while checking that the recorder was alive, this desk printed one line too many of the scorer's output and saw part of an interim figure (89 through fills, 60 s markout mean -7.19c, standard error cut off). It is not a reading of the result. Statistic, minimum n and pass bar are unchanged, no order is dropped or added because of it, and the score is taken once at 300 as registered.
+
 ## PS-017 early-window-flow-signals-15m
 
 Registered 2026-12-21. Parent: PS-012, PS-014. Family: early-window flow (3 signals x follow/fade = 6 cells).
