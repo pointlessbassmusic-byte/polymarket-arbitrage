@@ -2346,5 +2346,172 @@
   ],
   "added": "2026-12-24",
   "from": "web sweep 2026-12-24 (livejudge)"
+ },
+ "bid_ask_bounce": {
+  "label": "Bid-ask bounce and skipped minute",
+  "group": "sweep",
+  "patterns": [
+   "\\bbid[- ]ask bounce\\b",
+   "\\bskipped minute\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (fiveminute)"
+ },
+ "reversal_horizon_curve": {
+  "label": "Reversal by horizon",
+  "group": "sweep",
+  "patterns": [
+   "\\bhorizon curve\\b",
+   "\\bvariance ratios?\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (fiveminute)"
+ },
+ "nested_streak": {
+  "label": "Nested streaks",
+  "group": "sweep",
+  "patterns": [
+   "\\bnested (streaks?|runs?)\\b",
+   "\\brun inside a run\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (fiveminute)"
+ },
+ "shared_averaging_minute": {
+  "label": "Shared averaging minute",
+  "group": "sweep",
+  "patterns": [
+   "\\bshared averaging minute\\b",
+   "\\boverlap lean\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (fiveminute)"
+ },
+ "sign_edge": {
+  "label": "Sign edge against size edge",
+  "group": "sweep",
+  "patterns": [
+   "\\bsign edge\\b",
+   "\\bsign reversal\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (fiveminute)"
+ },
+ "opening_lean": {
+  "label": "Opening lean of the crowd price",
+  "group": "sweep",
+  "patterns": [
+   "\\bopening lean\\b",
+   "\\balready leans\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (fiveminute)"
+ },
+ "quote_stamp_offset": {
+  "label": "Quote stamped a minute early",
+  "group": "sweep",
+  "patterns": [
+   "\\bstamped a minute early\\b",
+   "\\bstamp check\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (fiveminute)"
+ },
+ "exchange_maintenance_pause": {
+  "label": "Exchange maintenance pause hour",
+  "group": "sweep",
+  "patterns": [
+   "\\bmaintenance pause\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (nightstocks)"
+ },
+ "static_price_band": {
+  "label": "Static overnight price bands",
+  "group": "sweep",
+  "patterns": [
+   "\\bstatic (overnight )?(price )?bands?\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (nightstocks)"
+ },
+ "dark_leg_split": {
+  "label": "Dark leg of the night",
+  "group": "sweep",
+  "patterns": [
+   "\\bdark leg\\b",
+   "\\bfive[- ]leg split\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (nightstocks)"
+ },
+ "overnight_clientele": {
+  "label": "Overnight and intraday clienteles",
+  "group": "sweep",
+  "patterns": [
+   "\\b(overnight|intraday) clienteles?\\b",
+   "\\bsmoothed overnight returns?\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (nightstocks)"
+ },
+ "trade_date_roll": {
+  "label": "Trade-date roll at 20:00",
+  "group": "sweep",
+  "patterns": [
+   "\\btrade[- ]date roll\\b",
+   "\\bnight prints?\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (nightstocks)"
+ },
+ "fee_shelter": {
+  "label": "Taker fee as shelter for a resting order",
+  "group": "sweep",
+  "patterns": [
+   "\\bfee shelter\\b",
+   "\\bstale by less than the fee\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (cancelrules)"
+ },
+ "cancel_delay": {
+  "label": "Cancel delay",
+  "group": "sweep",
+  "patterns": [
+   "\\bcancel delays?\\b",
+   "\\btwo[- ]second cancel\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (cancelrules)"
+ },
+ "order_group_cancel": {
+  "label": "Venue-side group cancel",
+  "group": "sweep",
+  "patterns": [
+   "\\border groups?\\b",
+   "\\bgroup cancel\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (cancelrules)"
+ },
+ "removed_fill_test": {
+  "label": "Removed-fill test",
+  "group": "sweep",
+  "patterns": [
+   "\\bremoved fills?\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (cancelrules)"
+ },
+ "unavoidable_fill_loss": {
+  "label": "Unavoidable part of fill loss",
+  "group": "sweep",
+  "patterns": [
+   "\\bunavoidable (part|loss)\\b",
+   "\\bavoidable (part|share|loss)\\b"
+  ],
+  "added": "2026-12-25",
+  "from": "web sweep 2026-12-25 (cancelrules)"
  }
 }

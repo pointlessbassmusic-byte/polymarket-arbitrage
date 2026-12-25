@@ -61,7 +61,7 @@
       "real_fills": 0.0
     },
     "report_count": 7,
-    "guidance_count": 11
+    "guidance_count": 12
   },
   "Brier": {
     "name": "Brier",
@@ -335,7 +335,7 @@
     "tags": [],
     "metrics": {},
     "report_count": 15,
-    "guidance_count": 2
+    "guidance_count": 3
   },
   "optionsdesk": {
     "name": "optionsdesk",

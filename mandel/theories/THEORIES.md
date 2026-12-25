@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `703a5c54d62bd199`). 976 theories. supported 77, not_supported 371, inconclusive 68, untested 115, blocked 320, parked 25.
+Rendered from `registry.json` (hash `c0c8ce9225b8ebda`). 1001 theories. supported 77, not_supported 371, inconclusive 68, untested 135, blocked 325, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -8037,7 +8037,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9907e64: inconclusive — 239 pre-holiday sessions, 110 of them inside the turn-of-month window: IWM's pre-holiday coefficient is +12.3 bp (95% -2.8 to +27.7, one-sided p 0.054) with the window and weekday held fixed, against +12.6 without; halves +1.3 and +22.0; +17.4 on events outside the window and +6.3 inside; net of 2 bp +10.3; Russell 2000 from 1987 +16.2 (p 0.002). The events are T-349's own, so this is a decomposition and no new evidence
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (115)
+## Untested (135)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9535,7 +9535,267 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: One threshold. A cap could only refuse orders and, for T-967, must wait until after the 150-fill read.
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (320)
+### T-1043 · spot-cancel-two-second-delay-streak-bid-replay
+
+**Claim.** On stored Kalshi 15-minute windows of BTC, ETH, SOL and XRP after a run of three or more, cancelling the reversal bid two seconds after its Coinbase-based fair value has fallen at least 1c below its value at placement raises the mean 60-second markout per order placed by at least 0.3c against the same bid left to rest until two minutes.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (cancelrules): Cancel a streak bid when spot moves through it, two seconds late, https://arxiv.org/pdf/2607.26245, https://faculty.chicagobooth.edu/-/media/faculty/eric-budish/research/hft-frequentbatchauctions.pdf, https://www.fca.org.uk/publication/occasional-papers/occasional-paper-50.pdf, https://arxiv.org/pdf/1610.00261
+- statistic: Mean over all orders placed of (rule minus no rule), 60-second markout in cents, an unfilled order counts 0; clustered by window close. Second: mean markout of the fills the rule removes. Printed: both arms' own means, share of fills that beat the cancel, share of never-filled orders cancelled, and settlement cents.
+- null: Difference at or below 0
+- procedure: 1. Freeze coins, dates (2026-10-28 to 2026-12-21) and code; take every eligible streak window, no draw. 2. Entry at open + 10 s; bid = the last price at which a taker sold our side in the first 10 s; no such print, no order. 3. Base fill: first later print at or through the bid before open + 120 s; again with strict through only. 4. FV(t) = Phi(ln(S(t)/K)/(sigma x sqrt(T - t - 39.5 s))), S = last Coinbase trade stamped at or before t minus a basis (mean Coinbase price over the 60 s before the open minus floor_strike), sigma from the 60 one-minute Coinbase candles that had closed before the open (Coinbase stamps candles by open time). 5. Trigger: FV(t) - FV(placement) <= -1c for the bid's side. The cancel lands at t + 2 s; a fill at or before that time stands. 6. mid60 from the tape as in T-1028. 7. Maker fee read for the date. 8. Print delays of 0, 1 and 5 s and DOGE beside it, not judged.
+- data: Kalshi public trades and markets, live and historical routes, box reader only; Coinbase Exchange public trades (open - 60 s to open + 180 s) and one-minute candles. Settlement from the market result field. · min n: 4000
+- pass: Difference >= +0.3c an order with clustered t >= 2.5 under at-or-through fills, same sign in both date halves and under strict fills, and removed fills with mean below 0. If the rule arm's own mean is still below 0, the record says that placing nothing beats it. A pass is a candidate for a new arm after T-967's read, never a change to it.
+- controls: One trigger and one delay, fixed now. Spot shifted by -1, +1 and +2 s: older spot must not do better. Placebo: the trigger from another day's spot path, and random cancels at the same times and rate. Days already seen by PS-023 and PS-024 at minute level: disclosed. Tighten-only: the rule may only cancel, skip or shrink; it never adds, enlarges or re-enters. T-967 keeps its rule, statistic and one read at 150 fills. Kalshi data through the box reader only.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1044 · fair-below-bid-at-placement-skip
+
+**Claim.** On Kalshi 15-minute windows of BTC, ETH, SOL and XRP after a run of three or more, filled reversal bids that stood at least 2c further above Coinbase-based fair value at placement than is usual for that coin and streak length have a negative mean 60-second markout, at least 2c below the other filled bids.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (cancelrules): Skip the bid when spot already says it is too high, https://www.govinfo.gov/content/pkg/FR-2020-09-01/pdf/2020-19204.pdf, https://arxiv.org/pdf/2502.18625v2, https://opus.lib.uts.edu.au/bitstream/10453/149350/3/Algos%20Gone%20Wild%20What%20Drives%20the%20Extreme%20Order%20Cancellation%20Rates%20in%20Modern%20Markets.pdf, repo:pointless-repo sportsbot/sleeves/crypto15.py (origin/main)
+- statistic: Mean 60-second markout of flagged minus unflagged filled bids, and the mean of the flagged fills alone; cents, clustered by window close.
+- null: Difference above -2c, or flagged mean at or above 0
+- procedure: Rows and fills of the cancel replay. FV(t) = Phi(ln(S(t)/K)/(sigma x sqrt(T - t - 39.5 s))), S = last Coinbase trade stamped at or before t minus a basis (mean Coinbase price over the 60 s before the open minus floor_strike), sigma from the 60 one-minute Coinbase candles that had closed before the open (Coinbase stamps candles by open time). Gap = bid minus FV at open + 8 s. Usual gap = median gap for the same coin and streak length (3, 4, 5+) over the previous 7 days, at least 20 rows, else no flag. Flag = gap minus usual gap >= 2c. Compare filled bids. Then print the value per order of the skip: minus the flagged mean times the flagged fill share. A 1c threshold is printed, not judged.
+- data: As the cancel replay. · min n: 3000
+- pass: At least 3,000 fills and 400 flagged; difference <= -2c with clustered t <= -2.5; flagged mean below 0 with its 95% upper bound below 0; both date halves negative. Fewer than 400 flagged: inconclusive.
+- controls: One flag and one time. Bid price matched in 5c steps. Placebo: spot read 10 minutes before the open. Holm correction with the other rules on these rows. Tighten-only: the rule may only cancel, skip or shrink; it never adds, enlarges or re-enters. T-967 keeps its rule, statistic and one read at 150 fills. Kalshi data through the box reader only.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1045 · avoidable-share-of-streak-fill-loss
+
+**Claim.** On filled reversal bids of the cancel replay, the fall in Coinbase-based fair value between placement and two seconds before the fill, counted only when it is a fall and net of the same number on matched unfilled bids, averages less than 1c a fill, so a two-second spot cancel has less than 1c a fill to work with.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (cancelrules): How much of the fill loss can any cancel rule reach?, https://arxiv.org/pdf/2407.16527, https://arxiv.org/pdf/2409.12721, https://ideas.repec.org/a/bla/jfinan/v65y2010i4p1473-1506.html, repo:polymarket-arbitrage experimental/predictionspecialist/REGISTRY.md (origin/claude/prediction-specialist)
+- statistic: Mean of max(0, FV(placement) - FV(fill - 2 s)) on filled bids minus the same mean on matched unfilled bids, cents a fill, clustered by window; the gross number and the numbers at 0, 1 and 5 s are printed beside it.
+- null: Mean at or above 1c
+- procedure: Rows of the cancel replay. FV(t) = Phi(ln(S(t)/K)/(sigma x sqrt(T - t - 39.5 s))), S = last Coinbase trade stamped at or before t minus a basis (mean Coinbase price over the 60 s before the open minus floor_strike), sigma from the 60 one-minute Coinbase candles that had closed before the open (Coinbase stamps candles by open time). For every filled bid take FV at placement and at the fill time less 0, 1, 2 and 5 s. Match each to bids of the same coin and 5c price step still unfilled at the same second of the window, and compute the same number. Print the share of fills with a fall over 1c.
+- data: As the cancel replay. · min n: 3000
+- pass: Supported if the 95% upper bound of the net number is below 1c in both halves. Refuted if the lower bound is above 1c, which would favour a cancel rule. Otherwise inconclusive.
+- controls: Read before the cancel replay's difference is opened. It is a ceiling for rules that read spot, not for every rule. Tighten-only: the rule may only cancel, skip or shrink; it never adds, enlarges or re-enters. T-967 keeps its rule, statistic and one read at 150 fills. Kalshi data through the box reader only.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1046 · sibling-coin-fill-order-group-cancel
+
+**Claim.** In Kalshi 15-minute windows where streak bids rest on the same side in at least two coins, bids that fill 1 to 15 seconds after another coin's bid has filled have a mean 60-second markout below -1c.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (cancelrules): After the first fill, pull the other coins' bids at the venue, https://docs.kalshi.com/getting_started/order_groups.md, https://arxiv.org/pdf/1105.3115, https://www.govinfo.gov/content/pkg/FR-2020-09-01/pdf/2020-19204.pdf, repo:pointless-repo telemetry/latest/sleeve_crypto15.txt (origin/telemetry)
+- statistic: Window mean of the 60-second markout of later sibling fills, cents, one value a window; beside it the first fills, and fills in windows with no sibling fill.
+- null: Mean at or above 0
+- procedure: 1. Streak orders on the nine coins, entry at open + 10 s as in the cancel replay, filled at the first public print at or through the bid. 2. First fill = earliest print time. Later sibling = same side, another coin on the same exchange index, 1 to 15 s after it. 3. Average the later fills in a window. 4. Count apart the siblings that filled inside 1 s: a group cancel could not have saved them. 5. Repeat under strict fills.
+- data: Kalshi public trades and market records through the box reader. · min n: 600
+- pass: At least 600 windows with a later sibling; mean <= -1c with t <= -2.5; both date halves and the strict-fill row negative; later mean not above that of no-sibling fills.
+- controls: Coins ordered by fill time only. The report prints how many live bids are too small to trip a one-contract limit. Tighten-only: the rule may only cancel, skip or shrink; it never adds, enlarges or re-enters. T-967 keeps its rule, statistic and one read at 150 fills. Kalshi data through the box reader only.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1048 · taker-burst-flat-spot-not-toxic
+
+**Claim.** On Kalshi 15-minute BTC and ETH markets, maker fills that arrive with three or more same-side taker prints in the prior two seconds and a Coinbase-based fair value move under 1c over the prior ten seconds have a 60-second markout no more than 1c below flat-spot fills without a burst.
+
+- kind: flow · origin: web sweep 2026-12-25 (cancelrules): A burst of sellers with no move in spot is not a reason to cancel, https://conference.nber.org/conf_papers/f243677.pdf, https://arxiv.org/pdf/2607.26245, https://arxiv.org/pdf/2612.12087, https://docs.kalshi.com/api-reference/market/get-trades.md
+- statistic: Mean 60-second markout of burst minus no-burst prints, both with flat spot, averaged within market first and then across markets, cents, clustered by close hour; the contract-weighted number is printed, not judged.
+- null: Difference at or below -1c
+- procedure: 1. PS-001's cached BTC and ETH 15-minute prints, more than 60 s before the close, price 0.10 to 0.90. Same time, price and side collapsed to one print. FV(t) = Phi(ln(S(t)/K)/(sigma x sqrt(T - t - 39.5 s))), S = last Coinbase trade stamped at or before t minus a basis (mean Coinbase price over the 60 s before the open minus floor_strike), sigma from the 60 one-minute Coinbase candles that had closed before the open (Coinbase stamps candles by open time). 2. Join spot 2 s before each print and keep prints with FV within 1c over the prior 10 s. 3. Burst flag from strictly earlier prints. 4. Difference within market and 10c price band. 5. Print bursts with a spot move beside it.
+- data: PS-001 cache on the box (427,754 kept prints, both contract types) and Coinbase public trades. · min n: 4000
+- pass: Supported if the 95% lower bound of the difference is above -1c with at least 4,000 burst prints and 200 close hours. Refuted if the upper bound is below -1c.
+- controls: The burst counts earlier prints only. Block prints dropped. Supported means the cancel rule should ignore bursts; it does not mean the fills make money. Tighten-only: the rule may only cancel, skip or shrink; it never adds, enlarges or re-enters. T-967 keeps its rule, statistic and one read at 150 fills. Kalshi data through the box reader only.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1049 · streak-bid-wait-time-split-thirty-seconds
+
+**Claim.** On stored Kalshi 15-minute windows of BTC, ETH, SOL, XRP and DOGE after a run of three or more, reversal bids placed 10 seconds after the open that fill more than 30 seconds after placement have a mean 60-second markout below -1c, so a 30-second life beats a two-minute life.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (cancelrules): Does a bid get worse as it waits?, https://arxiv.org/pdf/2612.12087, https://arxiv.org/pdf/1610.00261, repo:pointless-repo sportsbot/sleeves/crypto15.py (origin/main), repo:pointless-repo telemetry/latest/sleeve_crypto15.txt (origin/telemetry)
+- statistic: Mean 60-second markout of late fills (over 30 s after placement), cents a fill, clustered by window; late minus early beside it, within coin.
+- null: Late mean at or above 0
+- procedure: Orders, fills and marks of the cancel replay, no spot. Split at 30 s, fixed now. Print the gain per order placed from cancelling at 30 s: minus the late mean times the late fill share. After T-967's read, run the same split once on the bot's own streak fills with venue fill times, as a check.
+- data: Kalshi public trades through the box reader; later the bot's own order record. · min n: 3000
+- pass: At least 3,000 fills and 800 late; late mean <= -1c with t <= -2.5, both date halves negative, same sign under strict fills. The live check can only weaken a pass.
+- controls: One cut; 15 s and 60 s printed, not judged. Holm correction with the other rules on these rows. Tighten-only: the rule may only cancel, skip or shrink; it never adds, enlarges or re-enters. T-967 keeps its rule, statistic and one read at 150 fills. Kalshi data through the box reader only.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1051 · updown5-reversal-skip-minute-second-exchange
+
+**Claim.** For BTC 5-minute windows after three or more same-way windows on Coinbase closes, the next window still reverses at least 51% of the time when it is measured on Kraken closes from one minute after the open to the end, 2023-2025.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (fiveminute): Does the streak reversal survive a skipped minute and a second exchange, https://arxiv.org/pdf/2608.21888, https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232, https://mdpi-res.com/d_attachment/jrfm/jrfm-19-00143/article_deploy/jrfm-19-00143.pdf?version=1770974618, https://arxiv.org/abs/2003.13517
+- statistic: Reversal share in cell B; also the ratio of B's excess to A's excess
+- null: B's reversal share <= 50%
+- procedure: 1. Runs of three or more from Coinbase closes, BTC, 5-minute grid; an equal close or a missing boundary minute breaks the run. 2. Judged cell: sign of Kraken close at B+300 s minus Kraken close at B+60 s against the run. 3. Reported: Coinbase B to B+300 (bounce included), Coinbase B+60 to B+300 (the like-for-like 4-minute window), Kraken B to B+300, and all four at 15 minutes. One judged cell. No order is modelled and no cost charged.
+- data: Coinbase Exchange one-minute candles (keyless, archived): BTC-USD 2023-01 to 2025-12. Kraken XBTUSD one-minute bars built from public trades, 2023-01 to 2025-12, archived. No venue settlement is used. · min n: 40000
+- pass: B >= 51.0% with t >= 3, and >= 50.5% in each of 2023, 2024 and 2025
+- controls: Candles are stamped by their start: the close at time X is the candle stamped X-60. Windows with an equal Kraken start and end, or with no trade on either exchange in a needed minute, are dropped and counted. Errors clustered by UTC day. Bar fixed before the run, read once. A fail with the Coinbase 4-minute cell still above 51% means the two exchanges differ; a fail in both means the 5-minute effect is mostly bounce, and the size, clock and coin tests at 5 minutes are not run.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1052 · updown60-streak-reversal-hourly
+
+**Claim.** After three or more same-way 60-minute windows of a coin, scored on the averaging minute, the next 60-minute window goes the other way at least 52% of the time.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-25 (fiveminute): Hourly windows after a run, https://arxiv.org/pdf/2608.21888, https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232, https://arxiv.org/abs/2003.13517
+- statistic: Mean over window times of the share of streak coins that reversed, with day-clustered t
+- null: reversal share <= 50%
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the streak (T-1042's code). 2. Hour windows on the hour. 3. Judged cell: BTC 2022-2025 plus the five coins in 2026, streak of three or more. 4. Reported: 10, 30 and 120 minutes, streaks of 1 or 2, each coin, each year. One judged cell. No cost charged. A pass sends the rule to the venue-price desk.
+- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026. Settlement on the venue is an average of the last minute; the stand-in is close to it. · min n: 8000
+- pass: share >= 52.0% with t >= 3, and >= 51% in both 2022-2023 and 2024-2026
+- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. With about 11,000 streak times the standard error is near 0.5 points, so the bar sits about 4 standard errors from chance. The 10, 30 and 120 minute rows judge nothing. The expected value from the published horizon ratio, about 52.0%, is written down before the run.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1053 · updown5-first-window-after-15m-streak
+
+**Claim.** After three or more same-way 15-minute windows, the first 5-minute window of the next quarter hour goes against the run at least 52.5% of the time on the averaging minute.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-25 (fiveminute): Five-minute window inside a fifteen-minute run, https://arxiv.org/pdf/2608.21888, https://arxiv.org/pdf/2607.09426
+- statistic: Reversal share in the first 5-minute window after a 15-minute run of three or more
+- null: share <= 50% in the first window
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the run (T-1042's code). 2. Runs from 15-minute windows ending at B. 3. One judged cell: window B to B+5. 4. Reported: B+5 to B+10, B+10 to B+15, the full 15 minutes, the same on closes, and the first window split by whether a 5-minute run of three or more agrees.
+- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026.  · min n: 15000
+- pass: share >= 52.5% with t >= 3, and >= 51.5% in BTC 2022-2025 and in the five coins of 2026 separately
+- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. The 2026 minutes were read before at both lengths, so BTC 2022-2025 must agree by itself. Expected value if spread evenly is stated first. The averaging minute drags the first window, not the other two.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1054 · updown5-streak-move-size-tercile
+
+**Claim.** Among 5-minute runs of three or more, the third with the largest total move against recent volatility reverses at least 52.5% of the time on the averaging minute, and at least 1 point more often than the smallest third.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-25 (fiveminute): Reversal after large moves only, https://arxiv.org/pdf/2608.21888, https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232, https://arxiv.org/pdf/1704.08175, https://www.riksbank.se/globalassets/media/rapporter/working-papers/2022/no.-413-trading-volume-and-liquidity-provision-in-cryptocurreny-markets.pdf
+- statistic: Reversal share by tercile; top minus bottom with a day-block bootstrap
+- null: top tercile share <= 50% and difference <= 0
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the streak (T-1042's code). 2. Size = absolute log move from the start of the run to now, divided by the root mean square of the previous 288 five-minute returns times the square root of the run length. 3. Tercile cuts from BTC 2022, then fixed. 4. Score BTC 2023-2025 and the five coins in 2026. Three cells, two judged: top share and top minus bottom.
+- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026.  · min n: 20000
+- pass: top tercile >= 52.5% with t >= 3, top minus bottom >= 1.0 point with its lower 95% bound above 0, same sign in both samples
+- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. Volatility uses only windows that ended before the run began. Report the tercile rates on closes beside averages, since bounce is largest relative to small moves. Both judged numbers must pass; neither alone counts. Run only if the skipped-minute test passes, otherwise at 15 minutes only.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1055 · updown5-quarter-hour-start-contrast
+
+**Claim.** After a 5-minute run of three or more, windows that start at :00, :15, :30 or :45 reverse at least 1 point more often than windows that start at the other eight marks.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (fiveminute): Quarter-hour starts against the other five-minute starts, https://arxiv.org/pdf/2607.09426, https://arxiv.org/pdf/2109.12142v2.pdf, https://arxiv.org/pdf/2608.21888, https://researchportal.northumbria.ac.uk/en/publications/turn-of-the-candle-effect-in-bitcoin-returns/
+- statistic: Reversal share at quarter-hour starts minus share at other starts
+- null: difference <= 0
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the streak (T-1042's code). 2. One judged contrast. 3. Placebo: the same contrast for starts at :05, :20, :35, :50 and at :10, :25, :40, :55. 4. Reported: top of the hour alone, and hours with a funding time. No cost charged.
+- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026.  · min n: 50000
+- pass: difference >= 1.0 point with t >= 2.5, positive in BTC 2022-2025 and in the 2026 five coins, and larger than both placebo contrasts
+- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. One contrast only, two named placebos. Standard error is about 0.35 points on each sample, so 1 point can be seen.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1057 · updown5-streak-tilt-net-of-open-gap
+
+**Claim.** On Polymarket US 5-minute BTC windows, once the gap between spot at the open and the strike is allowed for, a run of three or more still lowers the chance of continuation by at least 2 points.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (fiveminute): The run effect after the opening strike gap is taken out, https://gateway.polymarket.us/v1/market/slug/cpc-btc-updown-5m-2026-12-24-1500z, https://docs.polymarket.us/api-reference/asset-prices/overview.md, https://arxiv.org/pdf/2608.21888
+- statistic: Coefficient of a run flag in a logistic regression of Up on the fair log-odds from the gap, converted to points at 50%
+- null: tilt against the run <= 0
+- procedure: 1. Strike and settlement from the venue's index candles stamped T-1 (T-979). 2. Spot at the open = close of the Coinbase minute stamped B-60, less the basis: median over the last hour of (Coinbase minute mean minus the index candle stamped at that minute's last second). 3. Fair = normal(gap / (sigma x sqrt(260 s))), sigma from the last 60 minutes. 4. Logistic: Up on fair log-odds and the signed run flag, all windows. One judged coefficient. 5. Reported: the same on 2022-2025 with the four-price stand-in, and with the run flag alone. No venue price, order or cost.
+- data: Polymarket US asset-price history, one-second, keyless, BTC from 2026-09-01; Coinbase one-minute candles · min n: 7000
+- pass: tilt >= 2.0 points against the run with t >= 2.0 on the index sample, and the same sign with t >= 3 on BTC 2022-2025 with the stand-in
+- controls: Candles are stamped by their start. Basis and sigma use only past minutes. Errors clustered by UTC day. Noise in the gap biases its slope towards zero and leaves some continuation in the run flag, so it works against a pass; the gap slope is reported and should be near 1. Bar fixed before the run and read once.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1058 · intl-updown5-open-lean-after-streaks
+
+**Claim.** On the international venue's 5-minute markets (read-only reference), after three or more same-way windows the reversal side's mid five seconds after the open is above 50c by at least 0.3c.
+
+- kind: flow · origin: web sweep 2026-12-25 (fiveminute): How much of the run effect the five-minute crowd already prices, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, https://arxiv.org/pdf/2607.26245, https://viktoriatsybko.substack.com/p/does-polymarket-know-which-way-btc, https://dune.com/blog/polymarket-fast-markets
+- statistic: Mean reversal-side mid minus 0.50, clustered by window time
+- null: mean lean <= 0
+- procedure: 1. Load the public dataset. 2. Runs from its own recorded outcomes; a null outcome or missing window breaks the run. 3. Mid at the first tick 5 s or more after the open, both sides quoted, spread 3c or less. 4. One judged number. 5. Reported: win minus mid (is the lean the right size), win minus ask with and without a 0.0695 fee, by run length and coin, and at 60 s.
+- data: Hugging Face dataset kachoio/polymarket-5-minute-crypto-up-down-markets (CC0): quotes and inferred outcomes, 2026-03-24 to 2026-05-18 · min n: 10000
+- pass: mean lean >= 0.3c with t >= 3, positive in both halves by date
+- controls: A third party made the files: check outcomes against Coinbase directions and drop days that agree in under 80% of windows, counted before prices are read. Outcomes settled on one oracle price, so runs differ from the US venue's. No trade on that venue is proposed.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1059 · pmus-updown5-up-side-premium
+
+**Claim.** On Polymarket US 5-minute BTC and ETH markets, about one minute into the window the mid of Up stands at least 0.5c above its fair chance on average.
+
+- kind: flow · origin: web sweep 2026-12-25 (fiveminute): Is Up dearer than Down at the open, https://viktoriatsybko.substack.com/p/does-polymarket-know-which-way-btc, https://www.bitquery.io/investigations/polymarket-five-minute-casino, https://neudata.co/literature-reviews/zero-day-to-expiry-options-a-losing-bet-for-retail-traders, https://docs.polymarket.us/api-reference/price-history/get-price-history.md
+- statistic: Mean of (Up mid minus fair chance of Up), clustered by UTC day
+- null: mean <= 0
+- procedure: 1. History point stamped at the window start T, which is the quote at about T+60 s; mid = (longPrice + 1 - shortPrice) / 2, spread 5c or less. 2. Fair = normal(gap / (sigma x sqrt(200 s))): gap = Coinbase close of the candle stamped T, less the past-hour median basis, minus the strike; sigma from the last 60 minutes. 3. One judged number. 4. Reported: settled Up minus mid, each coin, by hour, and the same with the two sides swapped as a check that the fair value has no lean.
+- data: Polymarket US price history, asset-price history and market records, keyless, 2026-10-27 to 2026-12-24; Coinbase one-minute candles for BTC and ETH · min n: 15000
+- pass: mean >= +0.5c with t >= 3 in both coins, and settled Up minus mid not above 0
+- controls: Stamp offset of 60 s checked on the index before any mean is read. Basis from the past only, since a wrong basis is the one error that does not cancel; also report the mean with the basis set by the strike itself. Bar fixed before the fetch. A maker return is not computed: the history has no size and no trades.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1060 · equity-night-five-leg-quote-split
+
+**Claim.** From 2018-01 to 2026-12 the pre-market legs (04:15 to 09:31 ET) of the equal-weight QQQ+IWM night have a positive mean and carry at least half of the close-to-09:31 return.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): Where in the clock the QQQ and IWM night is earned, at quotes, https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/, https://personal.lse.ac.uk/POLK/research/LPS_ClientelePerspectiveOnEquityPremium_20260603.pdf, https://ideas.repec.org/a/cup/jfinqa/v58y2023i3p939-967_1.html, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr917.pdf
+- statistic: Mean log return and Newey-West t (5 lags) of L1 official close to 19:55; L2 19:55 to 04:15 (dark leg); L3 04:15 to 08:00; L4 08:00 to 09:25; L5 09:25 to 09:31. P = L3+L4+L5. Share = mean P / mean night, with a block-bootstrap (block 5) 90% interval.
+- null: Mean P <= 0, or share < 0.5.
+- procedure: 1. Last valid NBBO at or before 19:55 and 09:25, first at or after 04:15, 08:00 and 09:31, for QQQ and IWM. 2. A mark with bid <= 0, ask <= bid, spread above 25 bp or age over 120 s is invalid; a night with any invalid mark for a fund is dropped for that fund in all legs and counted by year. 3. Add the dividend to L2 on ex-date nights. 4. Print leg SDs, detectable means and drop counts before any leg mean. 5. Print the full-night mean on kept and dropped nights. 6. Compute leg means once. No trade is claimed; quoted spreads at each mark are reported as the cost of using it.
+- data: Alpaca market-data v2 historical quotes, feed=sip, Basic (free) plan, key required and held on the paper box, since 2016, latest 15 minutes excluded; derived rows only are stored; Yahoo daily official close and dividends (daily-history bundles). · min n: 1800
+- pass: P mean > 0 with NW t >= 2.0, share >= 0.5, and P mean positive in 2018-2022 and 2023-2026: recorded as 'pre-market premium'. If L2 instead has t >= 2.0, share >= 0.5 and both halves positive: recorded as 'dark-leg premium', claim not supported. Anything else is inconclusive. The share's interval is reported; if its lower end is below 0.25 the finding is labelled imprecise.
+- controls: Marks fixed before any fetch. Same nights for all legs. Two outcomes share the test, hence t 2.0 rather than 1.65. Sunday and post-holiday nights apart. Early-close days dropped. Run after night-prints-daily-bar-integrity-audit. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1061 · gld-slv-night-leg-split-quotes
+
+**Claim.** From 2018-01 to 2026-12 the equal-weight GLD+SLV dark leg (19:55 to 04:15 ET, Asian hours) has a positive mean.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): GLD and SLV night split by clock at quotes, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://docs.alpaca.markets/us/docs/about-market-data-api, https://docs.alpaca.markets/us/docs/245-trading-for-trading-api
+- statistic: Mean dark-leg log return with sponsor fee added back by calendar hours, NW t (5 lags). Reported: the other legs, and d = mean per hour in the dark leg minus mean per hour in 16:00-19:55 plus 04:15-09:31.
+- null: Dark-leg mean <= 0.
+- procedure: Marks and filters of equity-night-five-leg-quote-split, on GLD and SLV. Weekday nights only for d; Sunday nights apart. Print leg SDs, detectable means and drop counts before any mean. GDX+GDXJ+SIL with a 60 bp spread cap is a reported secondary.
+- data: Alpaca market-data v2 historical quotes, feed=sip, Basic (free) plan, key required and held on the paper box, since 2016, latest 15 minutes excluded; derived rows only are stored; Yahoo daily official close (daily-history bundles). · min n: 1500
+- pass: Dark-leg mean > 0 with NW t >= 2.0, and mean > 0 in the unseen part 2018-01 to 2024-07. The label 'Asian-hours premium' also needs d > 0 as a point estimate; otherwise the label is 'spread across the night'.
+- controls: Window fixed by the ETF quote hours. Buy-and-hold gold rose over the sample, so the 09:31-to-close leg is shown beside it: a positive dark leg with an equal day leg per hour is trend, not a night effect. T-892's period reported alone. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1062 · night-prints-daily-bar-integrity-audit
+
+**Claim.** On sessions from 2026-12-07 Yahoo's daily open for the traded ETFs is still the regular-session open: the first night print appears as the open on at most 1% of informative fund-sessions.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): Do the new night prints change the daily bars the paper arms rely on, https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_(Arca_Equities)_(11.10.2026).pdf, https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-u.s.-equities-overnight-trading-faq/cboe-edgx-equities-overnight-trading-faq, https://docs.alpaca.markets/us/docs/nms-exchanges-235-overnight-dec-6-2026-faq, https://www.wilmerhale.com/en/insights/client-alerts/20260929-23x5-trading-comes-to-us-exchanges-what-firms-should-know-before-launch
+- statistic: Informative fund-session: |ln(first SIP trade of the trade date / 09:30 opening auction print)| > 10 bp. Signature share = informative fund-sessions where Yahoo's open is within 1 bp of that first night trade and more than 5 bp from the auction print. Also the share with |ln(Yahoo open / auction print)| > 5 bp, post against pre, and the share of Yahoo highs or lows more than 5 bp outside the 09:30-16:00 SIP range.
+- null: Signature share > 1%.
+- procedure: 17 ETFs of the overnight rows. Sessions from 2026-12-07 against the 60 sessions before. Compare raw unadjusted prices. Refetch Yahoo five sessions later and compare. Then check that every harness taking 'the first bar of the day' filters to the 09:30 bar and that UTC-day grouping does not pull night bars.
+- data: Yahoo daily chart (keyless); Alpaca historical auctions and trades, feed=sip, Basic plan (key on the box). · min n: 200
+- pass: At least 60 informative fund-sessions, signature share <= 1%, and the share beyond 5 bp not more than 5 points above the pre period. A fail stops new overnight verdicts until opens are rebuilt from the auction print.
+- controls: Pre period as baseline. Thin funds listed one by one. A systematic vendor fault would hit almost every fund-session, so 14 sessions are enough. No return is computed.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1063 · boats-night-spread-size-census
+
+**Claim.** On Blue Ocean after 2026-12-06 the median quoted half-spread of QQQ, IWM, SPY and GLD at five fixed night times is at most 2.0 bp with at least 100 shares at the touch on both sides.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): Spread and size census of the US night session, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://www.nyse.com/data-insights/night-moves-what-trades-and-when-in--the-overnight-market, https://www.tradersmagazine.com/featured_articles/23-5-trading-goes-live-as-exchanges-compete-for-overnight-liquidity/, https://www.zawya.com/en/capital-markets/americas/round-the-clock-us-stock-trading-starts-slow-but-american-market-rumbles-across-asia-2983875
+- statistic: Per fund and mark (20:30, 22:00, 00:00, 02:00, 03:30 ET): median and 90th percentile of the quoted half-spread, median touch size in shares, share of nights with no valid quote.
+- null: Any fund-mark cell has median half-spread > 2.0 bp or median touch < 100 shares.
+- procedure: Step 0: probe feed=boats for its first session and for the size unit (shares or round lots) against a print. Step 1: first valid quote within 60 s after each mark. A missing quote enters the median as infinite spread and zero size. Step 2: backfill up to 250 earlier sessions as a separate, unjudged table. QQQM, SLV, GDX, TLT, SOXL and TQQQ are reported rows.
+- data: Alpaca historical quotes, feed=boats, Basic plan (documented free, 15-minute delay; key on the box). Derived rows only. · min n: 60
+- pass: At 60 post-launch sessions all 20 fund-mark cells meet both limits. An early table at 13 sessions may be printed but is not a verdict. The table sets the cost line for every later night rule.
+- controls: Read before any night return is computed. Christmas and New Year weeks shown apart. One venue, about 65% of overnight volume in August 2026; the exchange NBBO is shown beside it from 21:00.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1065 · boats-qqq-vs-nq-implied-gap-night
+
+**Claim.** At hourly marks from 21:00 to 02:00 ET, when Blue Ocean's QQQ mid differs from the NQ-implied price by more than its own half-spread plus 2 bp, trading QQQ at the quote toward NQ earns a positive mean return one hour later at the opposite quote.
+
+- kind: flow · origin: web sweep 2026-12-25 (nightstocks): Blue Ocean QQQ against the Nasdaq future at night, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://bogousslavsky.github.io/files/ITAM_2026_discussion.pdf, https://arxiv.org/pdf/2611.41257
+- statistic: Mean net return per triggered trade in bp, clustered by night; share of marks that trigger.
+- null: Mean net <= 0.
+- procedure: Baseline: QQQ SIP mid at 19:00 ET over NQ at 19:00 (open of the bar stamped 19:00). Implied QQQ(t) = baseline x NQ(open of the bar stamped t), minus the dividend on ex-date nights. Signal from the last valid boats quote at or before t. Enter at the first valid boats ask or bid at or after t+60 s, exit at the opposite quote at t+60 min. NQ roll weeks dropped. SPY against ES is the replication.
+- data: Alpaca feed=boats and feed=sip historical quotes (key on the box); Yahoo 60m NQ=F and ES=F (keyless, archived). · min n: 300
+- pass: Mean net > 0 with one-sided p < 0.05 clustered by night for QQQ, and mean net > 0 for SPY. If fewer than 1% of marks trigger, record 'priced from the future' and close the question.
+- controls: Stale quotes older than 60 s at the signal dropped and counted: a stale quote is the likeliest false gap. Leak check: the result must not depend on entering before t+60 s; the zero-delay number is reported as an upper bound only. One threshold, no grid. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1066 · smoothed-overnight-return-forecasts-premium-qqq-iwm
+
+**Claim.** The exponentially weighted average (lambda 1/121 a month) of past overnight log returns forecasts the next quarter's excess return of QQQ and of IWM with a negative sign.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-25 (nightstocks): Smoothed past overnight returns forecast the market, on QQQ and IWM, https://personal.lse.ac.uk/POLK/research/LPS_ClientelePerspectiveOnEquityPremium_20260603.pdf
+- statistic: Slope on the smoothed overnight return in a quarterly regression that also holds the smoothed intraday return; one-sided p from a bootstrap that imposes no predictability and keeps the predictor's persistence. Reported: the slope after replacing each signal by its residual on SPY's signal; 2024-2026 forecast errors against the historical mean.
+- null: Slope >= 0 for either fund.
+- procedure: Step 1, construction check: on SPY, 1997Q1 to 2023Q4 (108 quarters), the slope must be negative with |t| >= 3; if not, stop and fix the construction. Step 2: monthly overnight and intraday log returns from official opens and closes with dividends; start-up from the first 48 months' mean; forecasts from 48 months after each fund's start to 2026Q3. Step 3: one run per fund.
+- data: daily-history-SPY, daily-history-QQQ, daily-history-IWM; FRED TB3MS (keyless). · min n: 88
+- pass: Construction check passes, and slope < 0 with bootstrap one-sided p < 0.05 on both funds. The verdict text must say 'same history, not an independent sample'. It funds nothing by itself.
+- controls: Smoothing constant fixed at the paper's value. Starting value varied once (zero against the 48-month mean) and reported. A linear time trend as a placebo predictor: if it does as well, the pass is labelled uninformative.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (325)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -13997,6 +14257,76 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Windows with stale or missing feed values counted apart. Half hours with a scheduled release apart. No streak or late-price variable.
 - blocked on: Rule text and settled values for KX2YRRATE15M, KX5YRRATE15M, KX10YRRATE15M, KX30YRRATE15M.
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1047 · queue-ahead-over-opening-flow-skip
+
+**Claim.** On live Kalshi coin streak bids, fills whose queue ahead at placement exceeds the contracts takers sold into our side in the same coin's first two minutes of the previous window have a 60-second markout at least 3c below the other fills of the same coin.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (cancelrules): The queue in front measured in minutes of flow, https://arxiv.org/pdf/2502.18625v2, https://docs.kalshi.com/api-reference/orders/get-order-queue-position.md, repo:pointless-repo telemetry/latest/sleeve_crypto15.txt (origin/telemetry), repo:pointless-repo sportsbot/sleeves/crypto15.py (origin/main)
+- statistic: Mean 60-second markout of long-queue minus short-queue fills, cents a fill, clustered by window, with coin fixed effects.
+- null: Difference above -3c
+- procedure: 1. After T-967's 150-fill read, export each filled coin streak order: queue_ahead, placement time, venue fill time, 60-second markout, coin, size; breakaway orders left out. 2. Flow = public taker contracts against our side in the previous window's first 120 s, own prints removed. 3. Ratio over 1 = long queue. 4. Compare within coin, each fill counted once. 5. Print tercile means, not judged.
+- data: The bot's own order record (private) and Kalshi public trades. · min n: 1000
+- pass: At least 1,000 coin fills with at least 250 on each side; difference <= -3c with t <= -2.3; the long-queue mean below 0.
+- controls: Within coin only, since BTC queues are thousands of contracts and ZEC queues are tens. The flow is from the window before, never the same one. Own prints removed. Tighten-only: the rule may only cancel, skip or shrink. It never adds, enlarges or re-enters. T-967 keeps its rule, its statistic and its one read at 150 fills; nothing here touches it before then. 
+- blocked on: Fill-level export of the live orders with no money totals; T-967's read.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1050 · removed-fill-mean-shadow-test-live-coins
+
+**Claim.** On live Kalshi coin streak fills outside T-967's sealed sample, the fills that the frozen spot cancel or placement skip would have removed have a mean 60-second markout below 0.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (cancelrules): The smallest real-fill test: are the removed fills losers?, repo:pointless-repo telemetry/latest/sleeve_crypto15.txt (origin/telemetry), repo:pointless-repo sportsbot/sleeves/crypto15.py (origin/main), https://docs.kalshi.com/websockets/cfbenchmarks-value.md, https://docs.kalshi.com/getting_started/rate_limits.md
+- statistic: Mean 60-second markout per removed fill, clustered by window close; the settlement mark, the kept fills and the share removed are printed.
+- null: Mean at or above 0
+- procedure: 1. Only if a replay rule passes: freeze it, code and all. 2. Past coin fills outside T-967: join Coinbase trades, flag, read once. A fit check, not proof. 3. Forward: log each second what the rule would do, with its own two-second delay, and never send it. 4. Read at 120 removed fills over at least 60 windows. If the mean is below 0 but t is short, read once more at 213 fills over at least 100 windows. No other look.
+- data: Own fills (private, needs the read key), Coinbase public trades, and the Kalshi index feed for the forward log. · min n: 120
+- pass: t <= -2.2 at either of the two looks, on forward fills only. A pass lets the user turn the rule on in a new arm after T-967's 150-fill read. It never changes T-967 or its marks.
+- controls: Cancelled orders that never fill count as zero. If both rules pass the replay, each has its own test with Holm correction. Tighten-only: the rule may only cancel, skip or shrink; it never adds, enlarges or re-enters. T-967 keeps its rule, statistic and one read at 150 fills. Kalshi data through the box reader only.
+- blocked on: Fill-level export with venue times; a one-second shadow log; a frozen rule from the replay.
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1056 · updown5-idiosyncratic-streak-vs-common
+
+**Claim.** A run of three or more 5-minute windows in ETH, SOL, XRP or DOGE reverses at least 1 point more often when BTC is not on a run of the same direction than when it is.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-25 (fiveminute): Coin-only runs against market-wide runs, https://arxiv.org/pdf/2608.21888, https://www.riksbank.se/globalassets/media/rapporter/working-papers/2022/no.-413-trading-volume-and-liquidity-provision-in-cryptocurreny-markets.pdf
+- statistic: Difference in reversal share between the two states, averaged over coins within a window time
+- null: difference <= 0
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the streak (T-1042's code). 2. State for coin X at time B: X on a run of three or more; BTC's current run in the same direction is three or more (common), or BTC's last window went the other way (own). Other cases are dropped. 3. One judged contrast. 4. Reported: each coin, and the own state against 52%.
+- data: Coinbase Exchange one-minute candles, keyless: ETH, SOL, XRP and DOGE 2024-01 to 2025-12 (to be fetched at 3 requests a second or slower, kept local), BTC-USD for the same dates (archived). 2026 reported only. · min n: 10000
+- pass: difference >= 1.0 point with t >= 2.5 on 2024-2025, same sign in each year
+- controls: Candles are stamped by their start: the boundary minute is the one stamped B-60. Bar fixed before the fetch and read once. Errors clustered by UTC day; coins at the same time averaged first. 2026 was pooled in T-1042 and is shown, not judged.
+- blocked on: Full one-minute (or 5-minute boundary) Coinbase candles for ETH, SOL, XRP and DOGE, 2024-2025: free and keyless, not yet fetched
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1064 · exchange-entry-night-spread-diff-in-diff
+
+**Claim.** On Blue Ocean the log quoted spread at 21:15-04:00 minus the log spread at 20:05-20:55 the same night is at least 10% lower from 2026-12-07 to 2027-03-12 than from 2026-11-02 to 2026-12-04.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): Did exchange entry tighten the night spread, https://financemagnates.com/institutional-forex/exchanges/five-us-exchanges-open-for-23-hour-trading-but-nights-draw-under-1-of-volume, https://www.zawya.com/en/capital-markets/americas/round-the-clock-us-stock-trading-starts-slow-but-american-market-rumbles-across-asia-2983875, https://www.tradersmagazine.com/featured_articles/23-5-trading-goes-live-as-exchanges-compete-for-overnight-liquidity/, https://www.wilmerhale.com/en/insights/client-alerts/20260929-23x5-trading-comes-to-us-exchanges-what-firms-should-know-before-launch
+- statistic: Difference in differences of log quoted spread, fund fixed effects, standard errors clustered by night, with a randomization p from fake break dates inside the post period.
+- null: Effect > -10%.
+- procedure: Marks every 15 minutes in the control hour and every 30 minutes after 21:15, feed=boats, on the 20 names with the most Blue Ocean volume in November 2026. Standard-time nights only. Drop 21 December to 1 January and holiday eves. Placebo: the same calendar window of 2024-25 with a fake break on 6 December 2024, when Korean brokers were absent throughout. Report the raw control-hour change: if it moved more than 10% itself, the reading is labelled confounded.
+- data: Alpaca historical quotes, feed=boats and feed=sip, Basic plan (key on the box). · min n: 65
+- pass: Point estimate <= -10% with one-sided p < 0.05, and the 2024-25 placebo inside +-5%. If the feed does not reach November 2024 the result is capped at inconclusive.
+- controls: About 23 pre nights only, so night clustering matters. Index level and VIX as covariates. One read, after 12 March 2027.
+- blocked on: Post period ends 12 March 2027
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1067 · weekend-ats-qqq-vs-sunday-futures-reopen
+
+**Claim.** On US weekend stock sessions QQQ overshoots: the Nasdaq future's move from Friday 16:55 to its first five minutes after the Sunday 18:00 ET reopening has a slope below 0.7 on QQQ's move from Friday 16:55 to Sunday 17:55.
+
+- kind: flow · origin: web sweep 2026-12-25 (nightstocks): Weekend ATS prices and the Sunday reopening, https://arxiv.org/pdf/2611.41257, https://financemagnates.com/institutional-forex/exchanges/five-us-exchanges-open-for-23-hour-trading-but-nights-draw-under-1-of-volume, https://www.zawya.com/en/capital-markets/americas/round-the-clock-us-stock-trading-starts-slow-but-american-market-rumbles-across-asia-2983875, https://docs.alpaca.markets/us/reference/stockbars
+- statistic: Instrumental-variable slope: the QQQ move to 17:55 instrumented by the QQQ move to 16:55 on Sunday, which removes one-off quote noise; 90% interval from a bootstrap over weekends. OLS slope reported.
+- null: Slope >= 0.7.
+- procedure: QQQ Friday 16:55 from the SIP mid; Sunday 16:55 and 17:55 from the last valid Bruce mids. NQ=F from the close of the 5m bar stamped 16:50 on Friday and the 18:00 bar on Sunday. Drop weekends with a Sunday quote older than 10 minutes, holiday weekends and roll weekends; count them. Report the spread at each mark. No order.
+- data: Alpaca historical quotes feed=bruce (plan coverage to be probed) and feed=sip; Yahoo 5m NQ=F, captured weekly. · min n: 52
+- pass: IV slope < 0.7 with its 90% upper bound below 1.0, at 52 weekends.
+- controls: One read. Quoted spreads decide whether any overshoot could be traded, and that is reported, not judged. The first sessions are thin and are shown apart.
+- blocked on: Readable feed=bruce weekend quotes; 52 weekends (about the end of 2027)
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (25)
 
