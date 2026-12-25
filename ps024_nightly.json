@@ -1,86 +1,86 @@
 {
  "test": "PS-024 nightly",
  "status": "complete",
- "at": "2026-12-24T00:20Z",
+ "at": "2026-12-25T00:20Z",
  "calls": 14,
- "forward_windows": 970,
- "last_close": 1798071300,
+ "forward_windows": 1410,
+ "last_close": 1798157700,
  "rules": {
   "registered rule (PS-023 base: reversal side, minute 1, best bid, 2 min, streak>=3)": {
    "all_forward": {
-    "orders": 280,
-    "through_fills": 238,
+    "orders": 390,
+    "through_fills": 327,
     "per_order_through": {
-     "n": 280,
-     "close_times": 111,
-     "mean_c": -4.889,
-     "se_c": 4.228,
-     "t": -1.16
+     "n": 390,
+     "close_times": 160,
+     "mean_c": -5.082,
+     "se_c": 3.363,
+     "t": -1.51
     },
     "per_fill_through": {
-     "n": 238,
-     "close_times": 97,
-     "mean_c": -5.752,
-     "se_c": 4.966,
-     "t": -1.16
+     "n": 327,
+     "close_times": 142,
+     "mean_c": -6.061,
+     "se_c": 4.007,
+     "t": -1.51
     },
     "per_order_touch": {
-     "n": 280,
-     "close_times": 111,
-     "mean_c": -3.764,
-     "se_c": 4.411,
-     "t": -0.85
+     "n": 390,
+     "close_times": 160,
+     "mean_c": -4.341,
+     "se_c": 3.506,
+     "t": -1.24
     },
     "per_order_every_bid_filled": {
-     "n": 280,
-     "close_times": 111,
-     "mean_c": -2.454,
-     "se_c": 4.727,
-     "t": -0.52
+     "n": 390,
+     "close_times": 160,
+     "mean_c": -4.103,
+     "se_c": 3.799,
+     "t": -1.08
     }
    },
    "taker_minute1_forward": {
-    "n": 280,
-    "close_times": 111,
-    "mean_c": -5.108,
-    "se_c": 4.728,
-    "t": -1.08
+    "n": 390,
+    "close_times": 160,
+    "mean_c": -6.758,
+    "se_c": 3.799,
+    "t": -1.78
    },
    "by_coin": {
     "btc": {
-     "n": 47,
-     "close_times": 47,
-     "mean_c": 7.064,
-     "se_c": 6.94,
-     "t": 1.02
+     "n": 70,
+     "close_times": 70,
+     "mean_c": 6.114,
+     "se_c": 5.437,
+     "t": 1.12
     },
     "eth": {
-     "n": 49,
-     "close_times": 49,
-     "mean_c": 2.939,
-     "se_c": 6.895,
+     "n": 68,
+     "close_times": 68,
+     "mean_c": 2.485,
+     "se_c": 5.841,
      "t": 0.43
     },
     "sol": {
-     "n": 60,
-     "close_times": 60,
-     "mean_c": -3.683,
-     "se_c": 5.932,
-     "t": -0.62
+     "n": 81,
+     "close_times": 81,
+     "mean_c": -3.272,
+     "se_c": 5.002,
+     "t": -0.65
     },
     "xrp": {
-     "n": 66,
-     "close_times": 66,
-     "mean_c": -11.924,
-     "se_c": 5.611,
-     "t": -2.13
+     "n": 85,
+     "close_times": 85,
+     "mean_c": -11.859,
+     "se_c": 4.91,
+     "t": -2.42
     },
     "doge": {
-     "n": 58,
-     "close_times": 58,
-     "mean_c": -14.431,
-     "se_c": 5.635,
-     "t": -2.56
+     "n": 86,
+     "close_times": 86,
+     "mean_c": -15.186,
+     "se_c": 4.503,
+     "t": -3.37
     }
    },
    "by_day": {
@@ -97,42 +97,48 @@
      "every_bid_filled_c": 1.809
     },
     "2026-12-24": {
-     "orders": 3,
-     "fills": 3,
-     "per_order_through_c": 24.667,
-     "every_bid_filled_c": 24.667
+     "orders": 113,
+     "fills": 92,
+     "per_order_through_c": -4.77,
+     "every_bid_filled_c": -7.425
+    },
+    "2026-12-25": {
+     "orders": 0,
+     "fills": 0,
+     "per_order_through_c": null,
+     "every_bid_filled_c": null
     }
    },
    "last_7_days": {
-    "orders": 280,
-    "through_fills": 238,
+    "orders": 390,
+    "through_fills": 327,
     "per_order_through": {
-     "n": 280,
-     "close_times": 111,
-     "mean_c": -4.889,
-     "se_c": 4.228,
-     "t": -1.16
+     "n": 390,
+     "close_times": 160,
+     "mean_c": -5.082,
+     "se_c": 3.363,
+     "t": -1.51
     },
     "per_fill_through": {
-     "n": 238,
-     "close_times": 97,
-     "mean_c": -5.752,
-     "se_c": 4.966,
-     "t": -1.16
+     "n": 327,
+     "close_times": 142,
+     "mean_c": -6.061,
+     "se_c": 4.007,
+     "t": -1.51
     },
     "per_order_touch": {
-     "n": 280,
-     "close_times": 111,
-     "mean_c": -3.764,
-     "se_c": 4.411,
-     "t": -0.85
+     "n": 390,
+     "close_times": 160,
+     "mean_c": -4.341,
+     "se_c": 3.506,
+     "t": -1.24
     },
     "per_order_every_bid_filled": {
-     "n": 280,
-     "close_times": 111,
-     "mean_c": -2.454,
-     "se_c": 4.727,
-     "t": -0.52
+     "n": 390,
+     "close_times": 160,
+     "mean_c": -4.103,
+     "se_c": 3.799,
+     "t": -1.08
     }
    }
   }

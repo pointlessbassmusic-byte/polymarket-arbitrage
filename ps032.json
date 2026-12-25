@@ -1,0 +1,241 @@
+{
+ "test": "PS-032",
+ "status": "complete",
+ "calls_this_run": 1286,
+ "rows": {
+  "race_windows": 4936,
+  "five_coin_windows": 4936,
+  "race_contracts": 24680,
+  "unnamed_race_contracts": 0,
+  "rules": "If Ripple has the highest return out of BTC (Bitcoin), ETH (Ethereum), SOL (Solana), XRP (Ripple), and HYPE (Hyperliquid) from Dec 22 - 6:30PM EST to 6:45PM EST, then the market resolves to Yes. | The return for each cryptocurrency in the specified set is calculated independently over the given time period using the formula: Return = (Ending Price \u2212 Starting Price) / Starting Price \u00d7 100. The Starting Price and Ending Price are defined as the time-weighted average of the Spot Rate values published by CFBenchmarks during the 60-second intervals immediately preceding the start and end of the time period, respectively. Final returns are calculated on an identical basis for every cryptocurrency in the set and rounded to three decimal places (as a percentage).\n\nIf two or more cryptocurrencies report an identical return (rounded to three decimal places) such that they are tied for the highe",
+  "fee_on_the_series_record": {
+   "fee_type": "quadratic",
+   "fee_multiplier": 1
+  },
+  "median_contracts_traded": {
+   "XRP": 114.54,
+   "SOL": 136.37,
+   "HYPE": 217.59,
+   "ETH": 106.95,
+   "BTC": 148.29
+  },
+  "winners_per_window": {
+   "1": 4920
+  },
+  "wins_by_coin": {
+   "BTC": 844,
+   "ETH": 711,
+   "SOL": 816,
+   "XRP": 970,
+   "HYPE": 1579
+  },
+  "result_check": {
+   "windows": 4920,
+   "race_paid_the_top_return": 0.9927
+  },
+  "dropped": {
+   "fewer than 300 settled windows before": 1500,
+   "race contract without a two-sided quote": 18375,
+   "an Up/Down market without a two-sided quote": 32,
+   "not settled on exactly one coin": 16
+  },
+  "brier": {
+   "fit minute 1": {
+    "n": 10998,
+    "model": 0.155,
+    "market_mid": 0.1534
+   },
+   "fit minute 3": {
+    "n": 10342,
+    "model": 0.1509,
+    "market_mid": 0.1487
+   },
+   "fit minute 5": {
+    "n": 9841,
+    "model": 0.1451,
+    "market_mid": 0.1413
+   },
+   "fit minute 8": {
+    "n": 8466,
+    "model": 0.1413,
+    "market_mid": 0.1334
+   },
+   "fit minute 11": {
+    "n": 6600,
+    "model": 0.1447,
+    "market_mid": 0.1269
+   },
+   "hold minute 1": {
+    "n": 11627,
+    "model": 0.1497,
+    "market_mid": 0.1492
+   },
+   "hold minute 3": {
+    "n": 11259,
+    "model": 0.1448,
+    "market_mid": 0.1434
+   },
+   "hold minute 5": {
+    "n": 10752,
+    "model": 0.1402,
+    "market_mid": 0.1382
+   },
+   "hold minute 8": {
+    "n": 9587,
+    "model": 0.1342,
+    "market_mid": 0.1304
+   },
+   "hold minute 11": {
+    "n": 7493,
+    "model": 0.135,
+    "market_mid": 0.1199
+   }
+  },
+  "buy_or_sell_all_five": {
+   "minute 1": {
+    "windows": 4477,
+    "locked_over_1c": 0,
+    "best_c": -0.38,
+    "median_c": -22.59,
+    "median_sum_of_spreads_c": 40.0
+   },
+   "minute 3": {
+    "windows": 3683,
+    "locked_over_1c": 0,
+    "best_c": -1.13,
+    "median_c": -16.29,
+    "median_sum_of_spreads_c": 27.0
+   },
+   "minute 5": {
+    "windows": 3061,
+    "locked_over_1c": 2,
+    "best_c": 7.08,
+    "median_c": -14.71,
+    "median_sum_of_spreads_c": 26.0
+   },
+   "minute 8": {
+    "windows": 1862,
+    "locked_over_1c": 3,
+    "best_c": 5.92,
+    "median_c": -12.95,
+    "median_sum_of_spreads_c": 25.0
+   },
+   "minute 11": {
+    "windows": 655,
+    "locked_over_1c": 0,
+    "best_c": -0.06,
+    "median_c": -12.64,
+    "median_sum_of_spreads_c": 28.0
+   }
+  },
+  "fit": {
+   "minute 1 edge>=0.02": {
+    "n": 1305,
+    "close_times": 926,
+    "mean_c": -2.789,
+    "se_c": 1.278,
+    "t": -2.18
+   },
+   "minute 1 edge>=0.05": {
+    "n": 453,
+    "close_times": 347,
+    "mean_c": -1.374,
+    "se_c": 2.295,
+    "t": -0.6
+   },
+   "minute 1 edge>=0.1": {
+    "n": 103,
+    "close_times": 87,
+    "mean_c": 3.533,
+    "se_c": 4.77,
+    "t": 0.74
+   },
+   "minute 3 edge>=0.02": {
+    "n": 2133,
+    "close_times": 1323,
+    "mean_c": -1.14,
+    "se_c": 0.991,
+    "t": -1.15
+   },
+   "minute 3 edge>=0.05": {
+    "n": 943,
+    "close_times": 676,
+    "mean_c": -2.334,
+    "se_c": 1.51,
+    "t": -1.55
+   },
+   "minute 3 edge>=0.1": {
+    "n": 293,
+    "close_times": 226,
+    "mean_c": -3.899,
+    "se_c": 2.788,
+    "t": -1.4
+   },
+   "minute 5 edge>=0.02": {
+    "n": 2489,
+    "close_times": 1397,
+    "mean_c": -3.085,
+    "se_c": 0.918,
+    "t": -3.36
+   },
+   "minute 5 edge>=0.05": {
+    "n": 1260,
+    "close_times": 834,
+    "mean_c": -2.861,
+    "se_c": 1.339,
+    "t": -2.14
+   },
+   "minute 5 edge>=0.1": {
+    "n": 501,
+    "close_times": 362,
+    "mean_c": -4.582,
+    "se_c": 2.147,
+    "t": -2.13
+   },
+   "minute 8 edge>=0.02": {
+    "n": 2547,
+    "close_times": 1414,
+    "mean_c": -3.962,
+    "se_c": 0.917,
+    "t": -4.32
+   },
+   "minute 8 edge>=0.05": {
+    "n": 1500,
+    "close_times": 934,
+    "mean_c": -3.828,
+    "se_c": 1.232,
+    "t": -3.11
+   },
+   "minute 8 edge>=0.1": {
+    "n": 692,
+    "close_times": 473,
+    "mean_c": -4.041,
+    "se_c": 1.84,
+    "t": -2.2
+   },
+   "minute 11 edge>=0.02": {
+    "n": 2478,
+    "close_times": 1388,
+    "mean_c": -4.767,
+    "se_c": 0.951,
+    "t": -5.01
+   },
+   "minute 11 edge>=0.05": {
+    "n": 1654,
+    "close_times": 1000,
+    "mean_c": -4.562,
+    "se_c": 1.166,
+    "t": -3.91
+   },
+   "minute 11 edge>=0.1": {
+    "n": 1040,
+    "close_times": 661,
+    "mean_c": -3.913,
+    "se_c": 1.503,
+    "t": -2.6
+   }
+  },
+  "VERDICT": "NOT SUPPORTED: nothing on the fit half reached n 100, a positive mean and t 1.5; hold-out left unread"
+ },
+ "note": "cents per contract bought at the ask and held to settlement, net of the Kalshi 100-lot fee; clusters = close times"
+}
