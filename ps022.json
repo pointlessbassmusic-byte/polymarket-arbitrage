@@ -3,9 +3,9 @@
  "status": "running",
  "kalshi_calls_total": 980,
  "public_calls_total": 5323,
- "polls": 980,
+ "polls": 1234,
  "windows_skipped_on_error": 16,
  "failed_reads": 83,
  "last_error": "HttpError: 404 on public GET gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-23-1515z/book: not retried | window KXBTC15M-26DEC231030-30 / cpc-btc-updown-15m-2026-12-23-1515z",
- "windows": 40
+ "windows": 50
 }
