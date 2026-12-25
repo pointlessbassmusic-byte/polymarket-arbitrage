@@ -1073,7 +1073,7 @@
    "parent": "T-1070 (twin: same judged cell, same bar, one read serves both); T-1052; PS-028 and PS-014 (same rule elsewhere, not supported)",
    "family": "one judged cell; run lengths, later asks, resting bounds, coins, halves and months reported only",
    "registered_at": "2026-12-25",
-   "status": "registered; ps035_job.py awaits review and two history routes in the box reader",
+   "status": "not_supported (best near-miss so far; long runs re-tested on SOL and XRP as PS-038)",
    "prior": 0.07,
    "claim": "After three or more hours in a row that settled the same way, buying the other side of Kalshi's hourly BTC or ETH price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.",
    "trial": {
@@ -1087,7 +1087,13 @@
     "scope": "KXBTCD's hourly favourite stays Hurst's; this is a different rule on the same ladder, asked for by Mandel.",
     "data": "Kalshi /historical/cutoff, /historical/markets and /markets by event, /historical/markets/{ticker}/candlesticks and /markets/candlesticks through the signed read-only reader; about 26,500 calls, at most 34,000, about 9,500 a run"
    },
-   "results": []
+   "results": [
+    {
+     "at": "2026-12-25",
+     "verdict": "NOT SUPPORTED",
+     "summary": "Run on the box, complete, scored once (reports/PS-035_summary.json; kalshi/status 0b7f36f). 26,657 calls, 17,362 of 18,480 hours with a value, results agree with the value in every market. Judged cell: 3,010 entries over 378 days, ask 51.9c, reversal won 55.1%, +1.57c a contract after the fee (se 0.94, t 1.67, bar 2.5). First half +2.15c (t 1.4), second half +1.23c (t 1.0). BTC +2.52c (t 2.4), ETH +0.12c. The lean itself is real in this sample: win minus mid +4.16c (t 4.4), of which the spread and the fee take 2.6c; the reversal rate was 55.3% on all 3,703 signal hours and 55.8% where a book was usable (18.7% of signal hours had none at 60 s). Control, runs of one or two: -1.20c. Later asks are worse: +0.60c at 5 minutes, +0.73c at 10. Reported only: a bid resting to 10 minutes +2.12c under the through bound (n 2,460, t 1.9) and +5.10c if every bid filled. Run length 3 +0.47c, 4 +0.19c, 5 or more +6.88c (n 551, t 3.5): the best of three rows in a failed test, so a lead and not a finding. By month, flat to negative in September (-0.1c), November (-1.1c) and December (-0.4c)."
+    }
+   ]
   },
   {
    "id": "PS-036",
@@ -1139,6 +1145,32 @@
     "controls": "Streaks and results come from the venue's own outcomes. test_ps037_score.py: a fair made-up market yields no candidate and a planted favourite lean is found. A window whose book empties on one side is kept.",
     "timing": "The recorder began at 2026-12-25 08:02Z, minutes before this row was committed; only row and window counts were looked at.",
     "data": "gateway.polymarket.us, keyless, /v1/markets/{slug}/book and /bbo, 8 reads every 10 s; a 401 or 403 ends it, a 429 pauses it 5 minutes. Neither view exists before about 22 s into a window (watched live on 2026-12-25: 404 until then)."
+   },
+   "results": [],
+   "amendments": []
+  },
+  {
+   "id": "PS-038",
+   "slug": "kalshi-hourly-long-run-reversal-sol-xrp",
+   "brief_item": "Mandel's T-1071 (request of 2026-12-25)",
+   "parent": "T-1071 (twin: same judged cell, same bar, one read serves both); PS-035 / T-1070",
+   "family": "one judged cell; the rest is reported only",
+   "registered_at": "2026-12-25",
+   "status": "registered; ps038_job.py awaits Mandel's review",
+   "prior": 0.12,
+   "claim": "After five or more hours in a row that settled the same way, buying the other side of Kalshi's hourly SOL or XRP price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.",
+   "trial": {
+    "statistic": "As T-1071 and PS-035: mean settled result a contract in cents after the taker fee of 7% x p x (1-p) rounded up to the cent on ten contracts, t clustered by UTC day, both coins pooled.",
+    "null": "mean net result <= 0 or t < 2.5",
+    "procedure": "ps038_job.py (sha256 bc86a7a84fd28745ce50a45b88e748fa2697c613136c69fd2d3a39169a732bd4), which imports ps035_job.py unchanged (3e636e9e1c895e59177a00cb3fb319460a0dfcd579208fc00c0765f8715ba26d) for parsing, fee, run and candle code. PS-035's steps with KXSOLD and KXXRPD and a run of five or more, closes 2025-12-01T01:00Z to 2026-12-21T00:00Z. Scored once, when every price is read.",
+    "min_n": "300 judged entries",
+    "pass": "mean net > 0 with t >= 2.5, both halves positive, each coin above -1c. A pass is a candidate for a paper arm, nothing more; it goes to Mandel.",
+    "halves": "split at the midpoint between the first hour with a value (either coin) and 2026-12-21; that hour is stated",
+    "controls": "Results must agree with the value in at least 99% of markets, else VOID. Reported: hours in which neither BTC nor ETH had a run of five or more the same way (from PS-035's raw file on the box) beside hours in which one had; before and from 2026-10-01; runs of three and of four; by month; win minus mid; the ask at 5 and 10 minutes; a bid resting to 10 minutes under the every-fill and through bounds; signal hours without a usable book. Because SOL and XRP move together, the clustering is by day across both.",
+    "reading": "If the result comes only from hours shared with a BTC or ETH long run, it repeats PS-035's lead and is not independent support, whatever the verdict.",
+    "completeness": "Ladders are read in pages of 1,000 with no page order assumed. A sample of 80 hours the pages did not show is asked for by name; if any exists, all are.",
+    "already_seen": "PS-004b read the last 12 minutes of KXSOLD and KXXRPD for closes 2026-10-28 to 12-15, favourites at 0.95-0.99 only. PS-028 priced hourly streak reversal on Polymarket US for these coins (not supported). No Kalshi SOL or XRP hourly price near the open and no streak return on them has been read.",
+    "data": "Kalshi through the signed read-only reader; about 5,000 calls expected, at most 9,500 a run and 34,000 in all"
    },
    "results": [],
    "amendments": []
