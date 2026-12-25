@@ -74976,6 +74976,24 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {fund, day, y_a, f_a, y_f, hi, lo} in basis points; see mandel/data/night_open_check.py"
+  },
+  "night-boats-2026-12-25": {
+   "name": "night-boats-2026-12-25",
+   "kind": "data",
+   "path": "mandel/archive/data/night-boats-2026-12-25.jsonl.gz",
+   "created_at": "2026-12-25T08:21:15.480208+00:00",
+   "rows": 700,
+   "bytes": 8672,
+   "sha256": "2f7c33010b8192eff1a04965341b27ba657c03f60312e585029589e9287b2a7b",
+   "tags": [
+    "T-1063",
+    "local-only",
+    "night-legs"
+   ],
+   "recipe": "python3 -m mandel.data.night_boats OUT 2026-12-07 2026-12-24",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": ""
   }
  }
 }

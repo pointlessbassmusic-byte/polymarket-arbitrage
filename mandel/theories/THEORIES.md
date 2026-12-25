@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `43583e6f6ebaa726`). 1004 theories. supported 81, not_supported 373, inconclusive 68, untested 129, blocked 328, parked 25.
+Rendered from `registry.json` (hash `08f7bca37e5de288`). 1004 theories. supported 81, not_supported 373, inconclusive 69, untested 128, blocked 328, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7074,7 +7074,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-37320225: not_supported — 157090 five-minute windows after a run of three or more: those that start on a quarter hour reversed 52.26% of the time, the rest 52.08% (+0.19 points, t 0.7; BTC 2022-25 +0.59, five coins 2026 -0.60; placebo starts +0.42, -0.61). Direction only
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (68)
+## Inconclusive (69)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -8127,7 +8127,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9907e64: inconclusive — 239 pre-holiday sessions, 110 of them inside the turn-of-month window: IWM's pre-holiday coefficient is +12.3 bp (95% -2.8 to +27.7, one-sided p 0.054) with the window and weekday held fixed, against +12.6 without; halves +1.3 and +22.0; +17.4 on events outside the window and +6.3 inside; net of 2 bp +10.3; Russell 2000 from 1987 +16.2 (p 0.002). The events are T-349's own, so this is a decomposition and no new evidence
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (129)
+### T-1063 · boats-night-spread-size-census
+
+**Claim.** On Blue Ocean after 2026-12-06 the median quoted half-spread of QQQ, IWM, SPY and GLD at five fixed night times is at most 2.0 bp with at least 100 shares at the touch on both sides.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): Spread and size census of the US night session, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://www.nyse.com/data-insights/night-moves-what-trades-and-when-in--the-overnight-market, https://www.tradersmagazine.com/featured_articles/23-5-trading-goes-live-as-exchanges-compete-for-overnight-liquidity/, https://www.zawya.com/en/capital-markets/americas/round-the-clock-us-stock-trading-starts-slow-but-american-market-rumbles-across-asia-2983875
+- statistic: Per fund and mark (20:30, 22:00, 00:00, 02:00, 03:30 ET): median and 90th percentile of the quoted half-spread, median touch size in shares, share of nights with no valid quote.
+- null: Any fund-mark cell has median half-spread > 2.0 bp or median touch < 100 shares.
+- procedure: Step 0: probe feed=boats for its first session and for the size unit (shares or round lots) against a print. Step 1: first valid quote within 60 s after each mark. A missing quote enters the median as infinite spread and zero size. Step 2: backfill up to 250 earlier sessions as a separate, unjudged table. QQQM, SLV, GDX, TLT, SOXL and TQQQ are reported rows.
+- data: Alpaca historical quotes, feed=boats, Basic plan (documented free, 15-minute delay; key on the box). Derived rows only. · min n: 60
+- pass: At 60 post-launch sessions all 20 fund-mark cells meet both limits. An early table at 13 sessions may be printed but is not a verdict. The table sets the cost line for every later night rule.
+- controls: Read before any night return is computed. Christmas and New Year weeks shown apart. One venue, about 65% of overnight volume in August 2026; the exchange NBBO is shown beside it from 21:00.
+- harness: b34_boats_quotes
+- result X-123a5526: inconclusive — Early table on 14 nights, 60 needed: 20 of 20 judged cells are inside 2.0 bp and 100 shares; outside: none. Not a verdict
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (128)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9768,20 +9783,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Dark-leg mean > 0 with NW t >= 2.0, and mean > 0 in the unseen part 2018-01 to 2024-07. The label 'Asian-hours premium' also needs d > 0 as a point estimate; otherwise the label is 'spread across the night'.
 - controls: Window fixed by the ETF quote hours. Buy-and-hold gold rose over the sample, so the 09:31-to-close leg is shown beside it: a positive dark leg with an equal day leg per hour is trend, not a night effect. T-892's period reported alone. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
 - harness: b34_metals_dark_leg
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1063 · boats-night-spread-size-census
-
-**Claim.** On Blue Ocean after 2026-12-06 the median quoted half-spread of QQQ, IWM, SPY and GLD at five fixed night times is at most 2.0 bp with at least 100 shares at the touch on both sides.
-
-- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): Spread and size census of the US night session, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://www.nyse.com/data-insights/night-moves-what-trades-and-when-in--the-overnight-market, https://www.tradersmagazine.com/featured_articles/23-5-trading-goes-live-as-exchanges-compete-for-overnight-liquidity/, https://www.zawya.com/en/capital-markets/americas/round-the-clock-us-stock-trading-starts-slow-but-american-market-rumbles-across-asia-2983875
-- statistic: Per fund and mark (20:30, 22:00, 00:00, 02:00, 03:30 ET): median and 90th percentile of the quoted half-spread, median touch size in shares, share of nights with no valid quote.
-- null: Any fund-mark cell has median half-spread > 2.0 bp or median touch < 100 shares.
-- procedure: Step 0: probe feed=boats for its first session and for the size unit (shares or round lots) against a print. Step 1: first valid quote within 60 s after each mark. A missing quote enters the median as infinite spread and zero size. Step 2: backfill up to 250 earlier sessions as a separate, unjudged table. QQQM, SLV, GDX, TLT, SOXL and TQQQ are reported rows.
-- data: Alpaca historical quotes, feed=boats, Basic plan (documented free, 15-minute delay; key on the box). Derived rows only. · min n: 60
-- pass: At 60 post-launch sessions all 20 fund-mark cells meet both limits. An early table at 13 sessions may be printed but is not a verdict. The table sets the cost line for every later night rule.
-- controls: Read before any night return is computed. Christmas and New Year weeks shown apart. One venue, about 65% of overnight volume in August 2026; the exchange NBBO is shown beside it from 21:00.
-- harness: b34_boats_quotes
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1065 · boats-qqq-vs-nq-implied-gap-night

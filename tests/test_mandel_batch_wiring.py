@@ -24,7 +24,7 @@ def test_every_batch_harness_is_wired_with_declared_bundles():
 
 # Declared but not yet fetched: the harness only probes for it, so run_all records "missing data bundles" (inconclusive) until the
 # named fetch stores it. Remove an entry once its bundle is archived.
-AWAITING_FETCH: set[str] = {"alpaca-quote-rows", "night-marks-2018-2026", "night-boats-2026-12-25"}
+AWAITING_FETCH: set[str] = {"alpaca-quote-rows", "night-marks-2018-2026"}
 
 
 def test_batch_bundles_are_archived_names():
