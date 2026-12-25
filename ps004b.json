@@ -1,7 +1,261 @@
 {
  "test": "PS-004 group B",
- "status": "stopped at the call bound; rerun to resume from the cache",
- "calls_this_run": 6000,
- "rows": {},
+ "status": "complete",
+ "calls_this_run": 2929,
+ "rows": {
+  "coverage": {
+   "markets": 803079,
+   "close_times": 1148,
+   "no_candle_m3": 712000,
+   "no_candle_m10": 655085,
+   "no_candle_m1": 659888,
+   "no_candle_m2": 652976,
+   "no_candle_m5": 662267
+  },
+  "cells": {
+   "m=10 0.95-0.99": {
+    "n": 4270,
+    "close_times": 1124,
+    "avg_ask": 0.9785,
+    "loss_rate": 0.02529,
+    "break_even_loss": 0.01998,
+    "net_c": -0.531,
+    "se_c": 0.31,
+    "t": -1.71,
+    "worst_close_time_c": -485.0
+   },
+   "m=10 0.95-0.97": {
+    "n": 834,
+    "close_times": 616,
+    "avg_ask": 0.9553,
+    "loss_rate": 0.05036,
+    "break_even_loss": 0.04166,
+    "net_c": -0.87,
+    "se_c": 0.84,
+    "t": -1.04,
+    "worst_close_time_c": -192.0
+   },
+   "m=10 0.97-0.99": {
+    "n": 3436,
+    "close_times": 1096,
+    "avg_ask": 0.9842,
+    "loss_rate": 0.01921,
+    "break_even_loss": 0.01472,
+    "net_c": -0.449,
+    "se_c": 0.305,
+    "t": -1.47,
+    "worst_close_time_c": -485.0
+   },
+   "m=5 0.95-0.99": {
+    "n": 2744,
+    "close_times": 1048,
+    "avg_ask": 0.9778,
+    "loss_rate": 0.02551,
+    "break_even_loss": 0.02069,
+    "net_c": -0.482,
+    "se_c": 0.344,
+    "t": -1.4,
+    "worst_close_time_c": -292.0
+   },
+   "m=5 0.95-0.97": {
+    "n": 590,
+    "close_times": 472,
+    "avg_ask": 0.9553,
+    "loss_rate": 0.05932,
+    "break_even_loss": 0.04165,
+    "net_c": -1.767,
+    "se_c": 1.003,
+    "t": -1.76,
+    "worst_close_time_c": -192.0
+   },
+   "m=5 0.97-0.99": {
+    "n": 2154,
+    "close_times": 967,
+    "avg_ask": 0.9839,
+    "loss_rate": 0.01625,
+    "break_even_loss": 0.01495,
+    "net_c": -0.13,
+    "se_c": 0.33,
+    "t": -0.39,
+    "worst_close_time_c": -292.0
+   },
+   "m=3 0.95-0.99": {
+    "n": 2009,
+    "close_times": 935,
+    "avg_ask": 0.9776,
+    "loss_rate": 0.02987,
+    "break_even_loss": 0.02087,
+    "net_c": -0.9,
+    "se_c": 0.412,
+    "t": -2.19,
+    "worst_close_time_c": -195.0
+   },
+   "m=3 0.95-0.97": {
+    "n": 453,
+    "close_times": 379,
+    "avg_ask": 0.9553,
+    "loss_rate": 0.05077,
+    "break_even_loss": 0.04163,
+    "net_c": -0.914,
+    "se_c": 1.102,
+    "t": -0.83,
+    "worst_close_time_c": -193.0
+   },
+   "m=3 0.97-0.99": {
+    "n": 1556,
+    "close_times": 833,
+    "avg_ask": 0.9841,
+    "loss_rate": 0.02378,
+    "break_even_loss": 0.01482,
+    "net_c": -0.896,
+    "se_c": 0.415,
+    "t": -2.16,
+    "worst_close_time_c": -197.0
+   },
+   "m=2 0.95-0.99": {
+    "n": 1608,
+    "close_times": 832,
+    "avg_ask": 0.9782,
+    "loss_rate": 0.04602,
+    "break_even_loss": 0.02027,
+    "net_c": -2.575,
+    "se_c": 0.977,
+    "t": -2.63,
+    "worst_close_time_c": -1059.0
+   },
+   "m=2 0.95-0.97": {
+    "n": 332,
+    "close_times": 285,
+    "avg_ask": 0.9551,
+    "loss_rate": 0.07831,
+    "break_even_loss": 0.04187,
+    "net_c": -3.645,
+    "se_c": 2.464,
+    "t": -1.48,
+    "worst_close_time_c": -577.0
+   },
+   "m=2 0.97-0.99": {
+    "n": 1276,
+    "close_times": 744,
+    "avg_ask": 0.9842,
+    "loss_rate": 0.03762,
+    "break_even_loss": 0.01466,
+    "net_c": -2.296,
+    "se_c": 0.731,
+    "t": -3.14,
+    "worst_close_time_c": -580.0
+   },
+   "m=1 0.95-0.99": {
+    "n": 885,
+    "close_times": 633,
+    "avg_ask": 0.9785,
+    "loss_rate": 0.07458,
+    "break_even_loss": 0.02005,
+    "net_c": -5.453,
+    "se_c": 1.719,
+    "t": -3.17,
+    "worst_close_time_c": -980.0
+   },
+   "m=1 0.95-0.97": {
+    "n": 167,
+    "close_times": 146,
+    "avg_ask": 0.9549,
+    "loss_rate": 0.13772,
+    "break_even_loss": 0.04209,
+    "net_c": -9.564,
+    "se_c": 3.891,
+    "t": -2.46,
+    "worst_close_time_c": -383.0
+   },
+   "m=1 0.97-0.99": {
+    "n": 718,
+    "close_times": 542,
+    "avg_ask": 0.984,
+    "loss_rate": 0.05989,
+    "break_even_loss": 0.01492,
+    "net_c": -4.497,
+    "se_c": 1.496,
+    "t": -3.01,
+    "worst_close_time_c": -788.0
+   }
+  },
+  "m=3 0.95-0.99 one-contract fee": {
+   "n": 2009,
+   "close_times": 935,
+   "avg_ask": 0.9776,
+   "loss_rate": 0.02987,
+   "break_even_loss": 0.02087,
+   "net_c": -1.745,
+   "se_c": 0.412,
+   "t": -4.24,
+   "worst_close_time_c": -199.0
+  },
+  "m=3 first half": {
+   "n": 1019,
+   "close_times": 472,
+   "avg_ask": 0.9777,
+   "loss_rate": 0.02846,
+   "break_even_loss": 0.02073,
+   "net_c": -0.773,
+   "se_c": 0.556,
+   "t": -1.39,
+   "worst_close_time_c": -195.0
+  },
+  "m=3 second half": {
+   "n": 990,
+   "close_times": 463,
+   "avg_ask": 0.9774,
+   "loss_rate": 0.03131,
+   "break_even_loss": 0.02101,
+   "net_c": -1.03,
+   "se_c": 0.609,
+   "t": -1.69,
+   "worst_close_time_c": -193.0
+  },
+  "m=3 KXETHD": {
+   "n": 927,
+   "close_times": 704,
+   "avg_ask": 0.977,
+   "loss_rate": 0.02913,
+   "break_even_loss": 0.02137,
+   "net_c": -0.775,
+   "se_c": 0.563,
+   "t": -1.38,
+   "worst_close_time_c": -193.0
+  },
+  "m=3 KXSOLD": {
+   "n": 893,
+   "close_times": 665,
+   "avg_ask": 0.9779,
+   "loss_rate": 0.03135,
+   "break_even_loss": 0.02061,
+   "net_c": -1.074,
+   "se_c": 0.574,
+   "t": -1.87,
+   "worst_close_time_c": -99.0
+  },
+  "m=3 KXXRPD": {
+   "n": 148,
+   "close_times": 146,
+   "avg_ask": 0.9797,
+   "loss_rate": 0.02703,
+   "break_even_loss": 0.01893,
+   "net_c": -0.809,
+   "se_c": 1.327,
+   "t": -0.61,
+   "worst_close_time_c": -99.0
+  },
+  "m=3 KXDOGED": {
+   "n": 41,
+   "close_times": 41,
+   "avg_ask": 0.9763,
+   "loss_rate": 0.02439,
+   "break_even_loss": 0.02203,
+   "net_c": -0.236,
+   "se_c": 2.385,
+   "t": -0.1,
+   "worst_close_time_c": -95.0
+  }
+ },
  "note": "cents per contract held to settlement, net of the Kalshi 100-lot taker fee; clusters = close times"
 }
