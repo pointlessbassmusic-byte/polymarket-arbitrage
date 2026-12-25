@@ -960,6 +960,49 @@
      "summary": "Run on the box, read once, status complete, 1,286 calls (reports/PS-032_summary.json). 4,936 Coin Race windows; control passed: the race paid the coin with the top Up/Down return in 99.3% of 4,920 windows; fee quadratic x1. No fit cell reached n 100, a positive mean and t 1.5, so the hold-out was not scored. 14 of 15 fit cells were negative: at the 2c edge -1.1c to -4.8c a contract, worst at minute 11 (t -5.0). The one positive cell, minute 1 with an edge of 10c or more, was +3.5c on 103 orders (t 0.74). The race's own mid beat the model's Brier score at every minute in both halves, and by more later in the window, so an apparent edge is the model's error and not the race's. (The Brier rows on the hold-out half were registered as descriptive; no hold-out return was read.) Buying or selling all five for a locked profit over 1c appeared in 5 of 13,738 window-minutes with quotes on all five; the median was 13c to 23c short. The five spreads sum to 25c to 40c and a contract trades a median of 107 to 218 lots a window. No follow-up and no book-size record."
     }
    ]
+  },
+  {
+   "id": "PS-033",
+   "slug": "fade-a-streak-5m-polymarket-us",
+   "brief_item": "new (user question of 2026-12-24, relayed by Mandel: the 15-minute rules on 5-minute markets)",
+   "parent": "PS-014 (15-minute markets, not supported); T-1042",
+   "family": "one judged cell with two ways to pass (taker, strict resting); lengths, coins and entry point descriptive",
+   "registered_at": "2026-12-25",
+   "prior": 0.05,
+   "status": "registered",
+   "claim": "Usable-edge claim: on Polymarket US 5-minute Up/Down markets, after three or more same-way settled windows on the same coin, the reversal side bought 60 s into the next window earns a positive settled return, as a taker after the API fee or as a bid that is strictly traded through. Prior 0.05: T-1042 puts the reversal at 51.53% on 5-minute windows, less than the taker fee, and PS-014 failed on 15-minute windows where the lean is larger.",
+   "trial": {
+    "statistic": "PS-014's design. Streak from the venue's own results. Reversal side at the stored point 60 s in: ask, win rate, taker return net of 0.0695 p(1-p) (0.11 beside it). Resting at that side's best bid, no fee: every bid filled (upper bound), touch, and through (that side's ask at the next stored point at or below the bid). Held to settlement, standard error clustered by close time.",
+    "how_the_sample_is_treated": "Fit part: windows closing up to 2026-11-28T00:00Z; hold-out: the rest. Nothing is chosen on the fit part, so the split is a consistency check and the hold-out carries the test. Scored once by ps033_score.py as committed.",
+    "null": "mean <= 0 in either part, or hold-out t < 2.5, for both the taker and the through row",
+    "pass": "Judged on BTC, ETH and SOL together. A bound or the taker passes with mean > 0 in both parts and t >= 2.5 on the hold-out. If only 'every bid' is positive (at least +2c, t >= 3.0 over the whole span, positive in both parts) it is reported as an open maker question, not a pass. A pass is a candidate for a forward paper record of resting orders, not for money. Other coins, other streak lengths, the 0 s point and the 0.11 fee are descriptive.",
+    "min_n": "5,000 judged entries in the fit part and 3,000 in the hold-out",
+    "controls": "Six stored points a window (0 to 300 s, one a minute); the book behind them is a copy up to 30 s old, a tenth of the window, so nothing is claimed about which second a price was available. Moves between points are unseen, so 'through' counts only bids still crossed at the next point. No size in this history. Outcome must equal settlement >= strike in at least 99% of windows, else VOID. A judged mean above +3c is a leak until shown otherwise. Depth was checked before registering by printing point counts and time stamps only; no price or result was printed.",
+    "data": "gateway.polymarket.us, keyless: /v1/events by slug (20 to a call) and /v1/price-history, about 85,000 calls at 6 a second; a 401, 403 or 429 stops the run. BTC ETH SOL XRP from 2026-10-24, DOGE BNB HYPE ZEC from 2026-12-18 (the week they were listed), all to 2026-12-24."
+   },
+   "results": []
+  },
+  {
+   "id": "PS-034",
+   "slug": "breakaway-5m-polymarket-us",
+   "brief_item": "new (user question of 2026-12-24, relayed by Mandel: the 15-minute rules on 5-minute markets)",
+   "parent": "pointless-repo docs/COIN_BREAKAWAY_2026-12-23.md (runs live at small size on Kalshi 15-minute markets)",
+   "family": "one judged cell, one version; coins and the taker row descriptive",
+   "registered_at": "2026-12-25",
+   "prior": 0.07,
+   "status": "registered",
+   "claim": "Usable-edge claim: on Polymarket US 5-minute Up/Down markets, when a coin's Up price stands 20c or more from the average of BTC, ETH and SOL early in the window, a bid resting on the side it broke away to earns a positive settled return even when only strict fills count. Prior 0.07: on Kalshi 15-minute markets the strict bound was +1.16c (t 1.6) after the version was picked from dozens on the same data.",
+   "trial": {
+    "statistic": "Rescaling rule fixed in advance: times scale by 5/15, price levels do not (at the same fraction of a window the spread of fair prices is the same). Minutes 2 to 4 of 15 become 40 to 80 s, where the one stored point is 60 s. At that point: |Up mid - average Up mid of BTC, ETH, SOL (of the other two, for one of those)| >= 0.20, every book used no wider than 3c, ask on the breakaway side 0.10 to 0.90. Rest at that side's best bid, no fee, until the next stored point (60 s; the Kalshi rule's two minutes would be 40 s). Rows: every bid, touch, through, the taker for reference, and settled result minus mid. Held to settlement, clustered by close time.",
+    "difference_from_the_live_rule": "The live rule skips a window that already has a streak order; that is not applied here.",
+    "how_the_sample_is_treated": "Fit part: windows closing up to 2026-11-28T00:00Z; hold-out: the rest. One version, nothing chosen. Scored once by ps033_score.py as committed.",
+    "null": "through mean <= 0 in either part, or hold-out t < 2.5",
+    "pass": "Judged on BTC, ETH and SOL together. A bound or the taker passes with mean > 0 in both parts and t >= 2.5 on the hold-out. If only 'every bid' is positive (at least +2c, t >= 3.0 over the whole span, positive in both parts) it is reported as an open maker question, not a pass. A pass is a candidate for a forward paper record of resting orders, not for money. Other coins, other streak lengths, the 0 s point and the 0.11 fee are descriptive. The taker row cannot pass this test.",
+    "min_n": "300 judged entries in each part",
+    "controls": "Six stored points a window (0 to 300 s, one a minute); the book behind them is a copy up to 30 s old, a tenth of the window, so nothing is claimed about which second a price was available. Moves between points are unseen, so 'through' counts only bids still crossed at the next point. No size in this history. Outcome must equal settlement >= strike in at least 99% of windows, else VOID. A judged mean above +3c is a leak until shown otherwise. Depth was checked before registering by printing point counts and time stamps only; no price or result was printed.",
+    "data": "gateway.polymarket.us, keyless: /v1/events by slug (20 to a call) and /v1/price-history, about 85,000 calls at 6 a second; a 401, 403 or 429 stops the run. BTC ETH SOL XRP from 2026-10-24, DOGE BNB HYPE ZEC from 2026-12-18 (the week they were listed), all to 2026-12-24."
+   },
+   "results": []
   }
  ]
 }
