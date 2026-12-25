@@ -14,7 +14,7 @@ Each session (New York time):
             target 10 R, shares so that the stop costs 1% of the paper
             capital, at most 4x
   every 30s the mid: stop or target touched -> flatten
-  15:55     still open -> flatten
+  15:55     still open -> flatten (five minutes before the session's own close, so 12:55 on a 13:00 day)
 Every session goes to state/orb/sessions.jsonl.
 
     python -m cryptobot.orb_bot --state state --report     # the pilot so far, against the backtest
@@ -36,7 +36,8 @@ from .orb_study import ET, OrbRule
 logger = logging.getLogger(__name__)
 
 DECISION_ET = dt.time(9, 35, 10)
-FLAT_ET = dt.time(15, 55)
+FLAT_ET = dt.time(15, 55)          # used only when the broker's clock cannot be read
+FLAT_BEFORE_CLOSE = dt.timedelta(minutes=5)
 PILOT_SESSIONS = 60
 BACKTEST = {"mean_r": 0.26, "hit": 0.20, "net_pct_year": 0.326}      # orb_study 2020-2026 at 1 c/share
 
@@ -89,6 +90,19 @@ class OrbBot:
     def mode(self) -> str:
         return getattr(self._executor(), "mode", "dry-run")
 
+    async def _flat_at(self, day: dt.date) -> dt.datetime:
+        """Five minutes before this session's real close, from the broker's
+        clock: 15:55 on a full day, 12:55 on a 13:00 close. Until 2026-12-25
+        it was always 15:55, after hours on an early close."""
+        try:
+            nxt = dt.datetime.fromisoformat(str((await self._executor().clock())["next_close"]).replace("Z", "+00:00")).astimezone(ET)
+            if nxt.date() == day:
+                return nxt - FLAT_BEFORE_CLOSE
+            logger.warning("orb: the broker's next close is %s, not today; flat at %s", nxt, FLAT_ET)
+        except Exception as exc:                          # noqa: BLE001
+            logger.warning("orb: no session close from the broker (%s); flat at %s", exc, FLAT_ET)
+        return dt.datetime.combine(day, FLAT_ET, ET)
+
     # -- one session ----------------------------------------------------------
 
     async def run_session(self, day: Optional[dt.date] = None) -> Optional[dict]:
@@ -109,6 +123,7 @@ class OrbBot:
             rec.update(reason="doji", side=0, net=0.0, net_pct=0.0, r=0.0, first_open=first.open, first_close=first.close)
             return self._record(rec)
         side = 1 if first.close > first.open else -1
+        flat_at = await self._flat_at(day)
         mid = await ex.mid(self.symbol)
         held = (await ex.positions()).get(self.symbol, 0.0) if hasattr(ex, "positions") else 0.0
         if held and hasattr(ex, "open_orders") and await ex.open_orders(self.symbol):
@@ -126,23 +141,29 @@ class OrbBot:
         entry, qty = fill.price, fill.qty
         stop = entry - side * dist
         target = entry + side * self.rule.target_r * dist
-        rec.update(side=side, entry=entry, shares=qty, stop=stop, target=target, dry_run=bool(getattr(fill, "dry_run", False)))
+        rec.update(side=side, entry=entry, shares=qty, stop=stop, target=target, flat_at=flat_at.isoformat(), dry_run=bool(getattr(fill, "dry_run", False)))
         logger.info("orb %s %s x%.0f at %.2f, stop %.2f, target %.2f (%s)", self.symbol,
                     "long" if side > 0 else "short", qty, entry, stop, target, self.mode)
         reason, exit_px = "close", entry
         while True:
             await self._sleep(self.poll_s)
             px = await ex.mid(self.symbol)
-            t = self._now().astimezone(ET).time()
+            t = self._now().astimezone(ET)
             if (side > 0 and px <= stop) or (side < 0 and px >= stop):
                 reason = "stop"
             elif (side > 0 and px >= target) or (side < 0 and px <= target):
                 reason = "target"
-            elif t >= FLAT_ET:
+            elif t >= flat_at:
                 reason = "close"
             else:
                 continue
-            out = await ex.close(self.symbol, qty, px)
+            try:
+                out = await ex.close(self.symbol, qty, px)
+            except Exception as exc:                      # noqa: BLE001 - keep the entry on file; not scored as a fill
+                logger.warning("orb: %s exit did not fill: %s", reason, exc)
+                rec.update(reason="exit_unfilled", exit_due=reason, error=str(exc)[:300], net=0.0, net_pct=0.0, r=0.0,
+                           exit_time=self._now().isoformat())
+                return self._record(rec)
             exit_px = out.price
             break
         gross = side * (exit_px - entry) * qty

@@ -176,3 +176,40 @@ def test_session_flattens_a_leftover_position_first(tmp_path):
     rec = asyncio.run(bot.run_session(day))
     assert ex.orders[0] == ("close", 133.0, 401.0) and ex.orders[1][0] == "sell"
     assert rec["flattened_leftover"]["shares"] == 133.0
+
+
+class ClockExec(FakeExec):
+    def __init__(self, mids, close_at, fail_close=False):
+        super().__init__(mids)
+        self.close_at, self.fail_close = close_at, fail_close
+
+    async def clock(self):
+        return {"is_open": True, "next_close": self.close_at}
+
+    async def close(self, symbol, qty, mid):
+        if self.fail_close:
+            raise RuntimeError("QQQ close: order x still accepted after 60 s; left working")
+        return await super().close(symbol, qty, mid)
+
+
+def test_an_early_close_is_flattened_five_minutes_before_it(tmp_path):
+    day = dt.date(2026, 12, 24)
+    ex = ClockExec([401.0, 401.5, 401.6, 401.7], "2026-12-24T13:00:00-05:00")
+    bot = _bot(tmp_path, FakeFeed(day, 400.0, 401.0), ex, _times(day, (9, 35), (12, 54), (12, 56), (12, 57)))
+    rec = asyncio.run(bot.run_session(day))
+    assert rec["reason"] == "close" and "12:5" in dt.datetime.fromisoformat(rec["exit_time"]).astimezone(ET).strftime("%H:%M")
+    assert rec["flat_at"].startswith("2026-12-24T12:55")
+    full = ClockExec([401.0], "2026-12-28T16:00:00-05:00")
+    bot = _bot(tmp_path, None, full, _times(dt.date(2026, 12, 28), (9, 35)))
+    assert asyncio.run(bot._flat_at(dt.date(2026, 12, 28))).time() == O.FLAT_ET              # a full day is unchanged
+    bot = _bot(tmp_path, None, FakeExec([401.0]), _times(day, (9, 35)))
+    assert asyncio.run(bot._flat_at(day)).time() == O.FLAT_ET                               # no close in the answer: the old time
+
+
+def test_an_exit_that_does_not_fill_keeps_the_entry_and_is_not_scored(tmp_path):
+    day = dt.date(2026, 10, 14)
+    ex = ClockExec([401.0, 400.1], "2026-10-14T16:00:00-04:00", fail_close=True)
+    bot = _bot(tmp_path, FakeFeed(day, 400.0, 401.0), ex, _times(day, (9, 35), (9, 36), (9, 37)))
+    rec = asyncio.run(bot.run_session(day))
+    assert rec["reason"] == "exit_unfilled" and rec["exit_due"] == "stop" and rec["entry"] == 401.0 and rec["side"] == 1
+    assert O.report(tmp_path)["traded"] == 0 and O.report(tmp_path)["sessions"] == 1
