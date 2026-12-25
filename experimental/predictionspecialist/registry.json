@@ -1088,6 +1088,31 @@
     "data": "Kalshi /historical/cutoff, /historical/markets and /markets by event, /historical/markets/{ticker}/candlesticks and /markets/candlesticks through the signed read-only reader; about 26,500 calls, at most 34,000, about 9,500 a run"
    },
    "results": []
+  },
+  {
+   "id": "PS-036",
+   "slug": "five-minute-rules-from-scratch-polymarket-us",
+   "brief_item": "user's ask of 2026-12-25: craft new rules from scratch for the 5-minute markets",
+   "parent": "PS-033, PS-034 (carried-over rules, not supported); PS-012 (15-minute version of the index cells, wrong clock)",
+   "family": "69 cells in seven families; at most five chosen on the fit days; one hold-out score",
+   "registered_at": "2026-12-25",
+   "prior": 0.04,
+   "status": "registered",
+   "claim": "Usable-edge claim: some rule built for the 5-minute Up/Down markets themselves, taken at the stored ask on Polymarket US, earns a positive settled return after the API fee. Prior 0.04 for the whole family: the same venue's 15-minute markets passed none of 29 cells, and a taker pays the spread and up to 1.74c in fee.",
+   "trial": {
+    "statistic": "Settled return per contract bought at the ask, net of 0.0695 p(1-p), standard error clustered by close time. BTC, ETH, SOL and XRP pooled.",
+    "cells": "A: buy any side priced in one of seven bands at one of four times (28). B: buy when a fair value from the coin price, strike, last half hour's volatility and the 60-second settlement average beats the ask and fee by 2, 5 or 10c (12). C: ETH, SOL or XRP in the direction of a BTC move that they have not matched by 1 or 2 sd (8). D: follow or fade a one-minute quote jump of 10 or 20c (12). E: follow or fade a previous window of 1.5 sd or more, at the first two points (4). F: the third 5-minute window and the 15-minute window around it settle on the same number, so Up on the lower strike plus Down on the higher strike pays at least 1: buy both when they cost less than 1 after fees, by 0 or 2c (2). G: a gradient-boosted model on all of these inputs, trained on windows before 2026-11-14 and traded after, at an edge of 2, 5 or 10c (3).",
+    "clock": "A stored point stamped o is the quote at about o+60 s from a copy up to 30 s old. Signals use the coin price only up to o+30 s. Stamp 240 is the close itself and is not traded.",
+    "selection": "Fit: windows closing to 2026-11-28T00:00Z (G: from 11-14). A cell is chosen with n >= 300, mean > 0, t >= 2 and a positive sum in both halves of its closes; the five with the highest t at most. None chosen: the hold-out is not read.",
+    "null": "mean <= 0 or t < 2.6 on the hold-out",
+    "pass": "Hold-out (2026-11-28 to 2026-12-21) mean > 0, t >= 2.6 (five looks), n >= 200. A pass is a candidate for a live-clock paper record, not for money. A mean above +3c is a leak until shown otherwise.",
+    "min_n": "300 fit trades and 200 hold-out trades in the cell",
+    "controls": "Outcome equals settlement >= strike in at least 99% of windows; the nested windows must settle on the same number. Before registering, the scorer ran with outcomes drawn from the quoted price (nothing real may be selected) and with a planted 8c lean (must be found). The first of these runs exposed stored points whose two asks sum to less than 1, a crossed book that cannot exist on one market: a cell that bought both sides was dropped and all such points are excluded.",
+    "what_was_seen_before": "The hold-out days were already read for PS-033 and PS-034 (previous-window streaks and breakaways), and their fit and hold-out results were known. No other cell had been scored on them. A pass therefore still needs new days.",
+    "data": "PS-033's stored prices and results, PS-012's 5-second coin prices and 15-minute windows. No new download."
+   },
+   "results": [],
+   "amendments": []
   }
  ]
 }
