@@ -213,3 +213,15 @@ def test_an_exit_that_does_not_fill_keeps_the_entry_and_is_not_scored(tmp_path):
     rec = asyncio.run(bot.run_session(day))
     assert rec["reason"] == "exit_unfilled" and rec["exit_due"] == "stop" and rec["entry"] == 401.0 and rec["side"] == 1
     assert O.report(tmp_path)["traded"] == 0 and O.report(tmp_path)["sessions"] == 1
+
+
+def test_the_early_close_session_is_scored_by_the_registered_rule(tmp_path):
+    from cryptobot.data.nasdaq import append_jsonl
+    f = O.sessions_file(tmp_path)
+    append_jsonl(f, {"day": "2026-12-24", "symbol": "QQQ", "reason": "error: RuntimeError", "side": 0, "net": 0.0, "net_pct": 0.0, "r": 0.0})
+    s = O.report(tmp_path)
+    assert s["traded"] == 1 and s["mean_r"] == pytest.approx(0.1805, abs=1e-3) and s["net_pct"] == pytest.approx(40.88 / 25_000)
+    assert "not by a broker fill: 2026-12-24 +0.18 R" in O.render(s)
+    assert O.read_jsonl(f)[0]["r"] == 0.0                                   # the log itself is untouched
+    real = {"day": "2026-12-24", "symbol": "QQQ", "reason": "stop", "side": 1, "r": -1.0, "net_pct": -0.01}
+    assert O.corrected([real]) == [real]                                    # a real exit is never replaced

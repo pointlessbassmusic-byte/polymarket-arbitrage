@@ -41,6 +41,27 @@ FLAT_BEFORE_CLOSE = dt.timedelta(minutes=5)
 PILOT_SESSIONS = 60
 BACKTEST = {"mean_r": 0.26, "hit": 0.20, "net_pct_year": 0.326}      # orb_study 2020-2026 at 1 c/share
 
+# Sessions the bot could not close in time, scored by the rule written in the
+# registry before their price was read. The log keeps its own row; the report
+# puts these in its place and says so.
+CORRECTIONS = {
+    "2026-12-24": {"side": 1, "entry": 680.56, "shares": 146.0, "atr": 15.512142857142871, "exit": 680.84, "reason": "close",
+                   "why": "13:00 close, the exit order went out at 15:55; stop and target untouched on public one-minute bars"},
+}
+
+
+def corrected(rows: list[dict], capital: float = 25_000.0) -> list[dict]:
+    """The log with each correctable row (an error or an unfilled exit) scored; a row with a real exit is never replaced."""
+    out = []
+    for r in rows:
+        c = CORRECTIONS.get(r.get("day"))
+        if c and r.get("symbol") == "QQQ" and (str(r.get("reason", "")).startswith("error") or r.get("reason") == "exit_unfilled"):
+            gross = c["side"] * (c["exit"] - c["entry"]) * c["shares"]
+            r = {**r, **c, "r": c["side"] * (c["exit"] - c["entry"]) / (OrbRule().stop_atr * c["atr"]), "net": gross,
+                 "net_pct": gross / capital, "corrected": True}
+        out.append(r)
+    return out
+
 
 def sessions_file(state_dir: Path) -> Path:
     return Path(state_dir) / "orb" / "sessions.jsonl"
@@ -310,10 +331,11 @@ async def check(bot: "OrbBot") -> list[tuple[str, bool, str]]:
 # ------------------------------------------------------------------ scoring
 
 def report(state_dir: Path) -> dict:
-    rows = read_jsonl(sessions_file(state_dir))
+    rows = corrected(read_jsonl(sessions_file(state_dir)))
     traded = [r for r in rows if r.get("side") and r.get("reason") in ("stop", "target", "close")]
     out = {"sessions": len(rows), "traded": len(traded), "first": rows[0]["day"] if rows else None,
            "last": rows[-1]["day"] if rows else None, "target_sessions": PILOT_SESSIONS, "backtest": BACKTEST}
+    out["corrected"] = [f"{r['day']} {r['r']:+.2f} R ({r['why']})" for r in traded if r.get("corrected")]
     if traded:
         rs = [t["r"] for t in traded]
         nets = [t["net_pct"] for t in traded]
@@ -345,6 +367,8 @@ def render(s: dict) -> str:
         o.append(f"  mean {s['mean_r']:+.2f} R (backtest {s['backtest']['mean_r']:+.2f}), hit {s['hit']*100:.0f}% "
                  f"(backtest {s['backtest']['hit']*100:.0f}%), net {s['net_pct']*100:+.2f}% of paper capital, "
                  f"{s['net_pct_year']*100:+.1f}%/yr at this rate (backtest {s['backtest']['net_pct_year']*100:+.1f}%); exits {s['exits']}")
+    for c in s.get("corrected") or []:
+        o.append(f"  scored by the registered rule, not by a broker fill: {c}")
     v, why = s["verdict"]
     o.append(f"verdict: {v} ({why})")
     return "\n".join(o)
