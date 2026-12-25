@@ -1,7 +1,7 @@
 {
  "test": "PS-032",
  "status": "complete",
- "calls_this_run": 1286,
+ "calls_this_run": 0,
  "rows": {
   "race_windows": 4936,
   "five_coin_windows": 4936,
