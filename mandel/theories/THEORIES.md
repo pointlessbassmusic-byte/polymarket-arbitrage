@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `75624983622a431a`). 975 theories. supported 74, not_supported 370, inconclusive 68, untested 118, blocked 320, parked 25.
+Rendered from `registry.json` (hash `b5111cb91a26b910`). 976 theories. supported 74, not_supported 371, inconclusive 68, untested 118, blocked 320, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1177,7 +1177,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2217d20b: supported — 401 weekly entries, 379 with both strikes bracketed on the first quote day 12 to 17 days before expiry (19 with both listed exactly); the worst and best closing prices differ by 0.4% of maximum loss at the median; worst case: closing less holding -2.7% of maximum loss (se 0.9), worst 5% of trades +38% smaller; best case: closing less holding -2.1% of maximum loss (se 0.9), worst 5% of trades +41% smaller
 - note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (370)
+## Not Supported (371)
 
 ### T-02 · longshot-bias
 
@@ -6923,6 +6923,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b28_premium_by_days_to_roll
 - result X-99a4f697: not_supported — PUT, 136 monthly cycles since September 2015: the last ten days before the roll less the earlier days -1.34 bp a day after beta (standard error 1.40, one-sided p 0.850); with the roll day -1.41, with the squared term -0.44, 2007-2015 -2.03, without 2020 -1.11; PUTY -2.22, CNDR -1.20, BFLY -1.79. A gap under about 2.2 bp a day could not be seen here, so a null is weak evidence
 - note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1042 · updown5-streak-reversal
+
+**Claim.** After three or more 5-minute windows of a coin that settled the same way, the next 5-minute window settles the other way at least 52% of the time, scored on a one-minute average at each boundary as the venue does.
+
+- kind: underlying-strategy · origin: user request 2026-12-24: can the 15-minute rules run on Polymarket's 5-minute crypto markets, T-965, T-967, https://gateway.polymarket.us/v1/events (btc-updown-5m settles on the mean of 60 BRTI prices before each boundary, a tie settles Up)
+- statistic: mean over window times of the share of streak coins that reversed; t against 0.50 with day-clustered errors
+- null: reversal share <= 0.50
+- procedure: Coinbase one-minute candles, BTC, ETH, SOL, XRP and DOGE, windows from 2026-01-01 to 2026-12-20. Boundary value = (open + high + low + close) / 4 of the minute that ends at the boundary, T-983's stand-in for the 60-second mean. End >= start is Up. A missing boundary minute leaves its windows unscored and breaks the streak. One cell, read once.
+- data: Coinbase one-minute candles already stored (local only). The same minutes were read for 15-minute windows in T-964 to T-966, never for 5-minute windows. · min n: 20000
+- pass: reversal share >= 52% with t >= 3, and >= 51% in each half (January to May, June to December)
+- controls: Reported, not judged: 15-minute windows from the same data and scoring, streaks of 3, 4 and 5 or more, each coin, streaks of 1 or 2, minute closes in place of averages. Overlap of the averaging minute alone leans a random walk about 1.1 points (true mean) to 1.8 points (stand-in) towards continuation at 5 minutes, so this scoring is hard on the claim. A pass is about direction only; the venue's price and fills are a separate test.
+- harness: b30_updown5_streak
+- result X-3d156891: not_supported — 5-minute windows, 55154 window times after a streak of three or more: the next one reversed 51.53% of the time (t 7.4 against 50%); January to May 51.49%, June to December 51.55%; streak 3 51.31%, 4 52.09%, 5 or more 51.98%; on minute closes 52.46%. 15-minute windows on the same data 53.46% (closes 53.75%). Direction only: no venue price or fill is in this
+- note: pre-registered 2026-12-25 before any 5-minute window was scored
 
 ## Inconclusive (68)
 

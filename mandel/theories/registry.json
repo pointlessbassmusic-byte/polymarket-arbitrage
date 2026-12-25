@@ -44898,6 +44898,38 @@
     }
    },
    "notes": "pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1042",
+   "slug": "updown5-streak-reversal",
+   "kind": "underlying-strategy",
+   "claim": "After three or more 5-minute windows of a coin that settled the same way, the next 5-minute window settles the other way at least 52% of the time, scored on a one-minute average at each boundary as the venue does.",
+   "origin": [
+    "user request 2026-12-24: can the 15-minute rules run on Polymarket's 5-minute crypto markets",
+    "T-965",
+    "T-967",
+    "https://gateway.polymarket.us/v1/events (btc-updown-5m settles on the mean of 60 BRTI prices before each boundary, a tie settles Up)"
+   ],
+   "trial": {
+    "statistic": "mean over window times of the share of streak coins that reversed; t against 0.50 with day-clustered errors",
+    "null": "reversal share <= 0.50",
+    "procedure": "Coinbase one-minute candles, BTC, ETH, SOL, XRP and DOGE, windows from 2026-01-01 to 2026-12-20. Boundary value = (open + high + low + close) / 4 of the minute that ends at the boundary, T-983's stand-in for the 60-second mean. End >= start is Up. A missing boundary minute leaves its windows unscored and breaks the streak. One cell, read once.",
+    "data": "Coinbase one-minute candles already stored (local only). The same minutes were read for 15-minute windows in T-964 to T-966, never for 5-minute windows.",
+    "min_n": 20000,
+    "pass": "reversal share >= 52% with t >= 3, and >= 51% in each half (January to May, June to December)",
+    "controls": "Reported, not judged: 15-minute windows from the same data and scoring, streaks of 3, 4 and 5 or more, each coin, streaks of 1 or 2, minute closes in place of averages. Overlap of the averaging minute alone leans a random walk about 1.1 points (true mean) to 1.8 points (stand-in) towards continuation at 5 minutes, so this scoring is hard on the claim. A pass is about direction only; the venue's price and fills are a separate test."
+   },
+   "experiments": [
+    "b30_updown5_streak"
+   ],
+   "testable_now": true,
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "X-3d156891"
+   ],
+   "parent": "T-965",
+   "notes": "pre-registered 2026-12-25 before any 5-minute window was scored"
   }
  ]
 }
