@@ -58,3 +58,5 @@ d381c79fb2b016d0ae2a522ab25536b8183e027d92bc636199d421389e64966f  ps001_nonblock
 3e636e9e1c895e59177a00cb3fb319460a0dfcd579208fc00c0765f8715ba26d  ps035_job.py
 # CS-019 and CS-020: crypto combos against fair value, and what combo buyers won. Ledger row 8232, commit 3390a9d.
 bfe94b66c96bfe6c76efe10c90ff9b723ec1ffb2969faa1de298a9e4c6cbbada  kalshi_job_cs019.py
+# PS-038 (T-1071): hourly SOL and XRP ladders after a run of five. Ledger row 8251, commit f074639. Imports ps035_job.
+bc86a7a84fd28745ce50a45b88e748fa2697c613136c69fd2d3a39169a732bd4  ps038_job.py
