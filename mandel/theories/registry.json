@@ -46250,11 +46250,38 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "hourly ladder prices (prediction desk)",
-   "results": [],
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "PS-035 (origin/kalshi/status 0b7f36f, ps035.json)"
+   ],
    "parent": "T-1052",
    "notes": "pre-registered 2026-12-25 before any hourly price was read for this rule"
+  },
+  {
+   "id": "T-1071",
+   "slug": "kalshi-hourly-long-run-reversal-sol-xrp",
+   "kind": "market-structure",
+   "claim": "After five or more hours in a row that settled the same way, buying the other side of Kalshi's hourly SOL or XRP price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.",
+   "origin": [
+    "T-1070 / PS-035: runs of five or more on BTC and ETH made +6.88c (t 3.5, 551 hours), a reported row and not the judged one"
+   ],
+   "trial": {
+    "statistic": "mean settled result per contract in cents, after Kalshi's taker fee of 7% x p x (1-p) rounded up to the cent on ten contracts, t clustered by UTC day",
+    "null": "mean net result <= 0",
+    "procedure": "T-1070's steps unchanged (hour values, nearest strike, ask closing the one-minute candle that ends 60 s in, book two-sided and at most 5c wide, held to settlement), with the run length five or more and the coins SOL (KXSOLD) and XRP (KXXRPD). One judged cell, both coins pooled.",
+    "data": "Kalshi public historical markets and one-minute candles, 2025-12-01 to 2026-12-20, through the signed read-only reader. If hourly events cover less than this, the first available month is stated before scoring.",
+    "min_n": 300,
+    "pass": "mean net > 0 with t >= 2.5, both halves of the period positive, and each coin above -1c",
+    "controls": "Reported, not judged: runs of three and four; hours in which neither BTC nor ETH had a run of five the same way (the coins move together, so shared hours repeat what PS-035 already showed); results by month, with 2026-10 to 2026-12 apart because PS-035's judged cell was flat to negative in November and December. A pass is a candidate for a paper arm on all four coins, nothing more. Prior 0.12: the lead is the best of three run lengths in a test that failed."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "a read-only Kalshi job (prediction desk)",
+   "results": [],
+   "parent": "T-1070",
+   "notes": "pre-registered 2026-12-25 after PS-035 was read; no SOL or XRP hourly price has been read for this rule"
   }
  ]
 }

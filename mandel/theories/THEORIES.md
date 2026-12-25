@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `92c67907293813df`). 1004 theories. supported 81, not_supported 374, inconclusive 70, untested 126, blocked 328, parked 25.
+Rendered from `registry.json` (hash `f9116e72956f3ba9`). 1005 theories. supported 81, not_supported 375, inconclusive 70, untested 126, blocked 328, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1282,7 +1282,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-43aeaf79: supported — 0 of 212 informative fund-sessions had the first night trade as Yahoo's open; opens more than 5 bp from the listing exchange's cross 18.9% of the time since 2026-12-07 against 15.6% before; highs and lows outside the regular session 0.0%. QQQM's Yahoo open was off by more than 5 bp on 8 of 14 sessions, a Yahoo fault older than the night prints. First read; Yahoo is refetched after five sessions
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (374)
+## Not Supported (375)
 
 ### T-02 · longshot-bias
 
@@ -7088,6 +7088,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b34_equity_night_legs
 - result X-2ac226c3: not_supported — QQQ and IWM, 2061 nights: pre-market legs +1.01 bp (t 0.9), 15% of the night's +6.70 bp (90% range -19 to 37%); 19:55 to 04:15 +4.48 bp (t 4.1); close to 19:55 +1.22, 04:15 to 08:00 +0.91, 08:00 to 09:25 -0.04, 09:25 to 09:31 +0.13. Label: dark-leg premium. Quote mids, no cost, no trade
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1070 · kalshi-hourly-streak-reversal-at-price
+
+**Claim.** After three or more hours in a row that settled the same way, buying the other side of Kalshi's hourly BTC or ETH price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.
+
+- kind: market-structure · origin: T-1052 (55.0%; BTC 56.0%, and 56.0% on Bitstamp hourly closes as an independent check), user request 2026-12-24: keep developing and layering the short-window strategies
+- statistic: mean settled result per contract in cents, after Kalshi's taker fee of 7% x p x (1-p) rounded up to the cent on ten contracts, t clustered by UTC day
+- null: mean net result <= 0
+- procedure: 1. Hour values: the settlement value Kalshi published for each hourly KXBTCD and KXETHD event; end >= start is Up; a missing hour breaks the run. 2. Signal: a run of three or more ending at B. 3. Strike: the one nearest the value at B, the lower one on a tie. 4. After an up run buy NO, after a down run buy YES, at the ask that closes the one-minute candle ending B+60 s; the book must be two-sided and at most 5c wide, else the hour is dropped and counted. 5. Hold to settlement. One judged cell, both coins pooled.
+- data: Kalshi public historical markets and one-minute candles, 2025-12-01 to 2026-12-20, read by the approved reader or a source the desk already holds. No price in this window has been read for this rule. If hourly events cover less than this, the first available month is stated before scoring. · min n: 2000
+- pass: mean net > 0 with t >= 2.5, both halves of the period positive, and each coin above -0.5c
+- controls: Reported, not judged: the same hours after a run of one or two (should be near minus the fee), a resting bid at the best bid under the through-fill and every-fill bounds, the ask at 5 and 10 minutes, and run lengths 3, 4 and 5+. Power: about 1,900 signal hours a coin a year, so the error is near 1c; 56% against a fair price of 50c would leave about 3c after costs. A pass is a candidate for a paper arm, nothing more. Prior 0.15: at 15 minutes the same lean (53.5%) lost 1.08c as a taker (PS-014).
+- result PS-035 (origin/kalshi/status 0b7f36f, ps035.json)
+- note: pre-registered 2026-12-25 before any hourly price was read for this rule
 
 ## Inconclusive (70)
 
@@ -14374,19 +14388,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: a host with the live Polymarket US stream (sportsbot, Kelly)
 - note: pre-registered 2026-12-25 before any paper order
 
-### T-1070 · kalshi-hourly-streak-reversal-at-price
+### T-1071 · kalshi-hourly-long-run-reversal-sol-xrp
 
-**Claim.** After three or more hours in a row that settled the same way, buying the other side of Kalshi's hourly BTC or ETH price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.
+**Claim.** After five or more hours in a row that settled the same way, buying the other side of Kalshi's hourly SOL or XRP price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.
 
-- kind: market-structure · origin: T-1052 (55.0%; BTC 56.0%, and 56.0% on Bitstamp hourly closes as an independent check), user request 2026-12-24: keep developing and layering the short-window strategies
+- kind: market-structure · origin: T-1070 / PS-035: runs of five or more on BTC and ETH made +6.88c (t 3.5, 551 hours), a reported row and not the judged one
 - statistic: mean settled result per contract in cents, after Kalshi's taker fee of 7% x p x (1-p) rounded up to the cent on ten contracts, t clustered by UTC day
 - null: mean net result <= 0
-- procedure: 1. Hour values: the settlement value Kalshi published for each hourly KXBTCD and KXETHD event; end >= start is Up; a missing hour breaks the run. 2. Signal: a run of three or more ending at B. 3. Strike: the one nearest the value at B, the lower one on a tie. 4. After an up run buy NO, after a down run buy YES, at the ask that closes the one-minute candle ending B+60 s; the book must be two-sided and at most 5c wide, else the hour is dropped and counted. 5. Hold to settlement. One judged cell, both coins pooled.
-- data: Kalshi public historical markets and one-minute candles, 2025-12-01 to 2026-12-20, read by the approved reader or a source the desk already holds. No price in this window has been read for this rule. If hourly events cover less than this, the first available month is stated before scoring. · min n: 2000
-- pass: mean net > 0 with t >= 2.5, both halves of the period positive, and each coin above -0.5c
-- controls: Reported, not judged: the same hours after a run of one or two (should be near minus the fee), a resting bid at the best bid under the through-fill and every-fill bounds, the ask at 5 and 10 minutes, and run lengths 3, 4 and 5+. Power: about 1,900 signal hours a coin a year, so the error is near 1c; 56% against a fair price of 50c would leave about 3c after costs. A pass is a candidate for a paper arm, nothing more. Prior 0.15: at 15 minutes the same lean (53.5%) lost 1.08c as a taker (PS-014).
-- blocked on: hourly ladder prices (prediction desk)
-- note: pre-registered 2026-12-25 before any hourly price was read for this rule
+- procedure: T-1070's steps unchanged (hour values, nearest strike, ask closing the one-minute candle that ends 60 s in, book two-sided and at most 5c wide, held to settlement), with the run length five or more and the coins SOL (KXSOLD) and XRP (KXXRPD). One judged cell, both coins pooled.
+- data: Kalshi public historical markets and one-minute candles, 2025-12-01 to 2026-12-20, through the signed read-only reader. If hourly events cover less than this, the first available month is stated before scoring. · min n: 300
+- pass: mean net > 0 with t >= 2.5, both halves of the period positive, and each coin above -1c
+- controls: Reported, not judged: runs of three and four; hours in which neither BTC nor ETH had a run of five the same way (the coins move together, so shared hours repeat what PS-035 already showed); results by month, with 2026-10 to 2026-12 apart because PS-035's judged cell was flat to negative in November and December. A pass is a candidate for a paper arm on all four coins, nothing more. Prior 0.12: the lead is the best of three run lengths in a test that failed.
+- blocked on: a read-only Kalshi job (prediction desk)
+- note: pre-registered 2026-12-25 after PS-035 was read; no SOL or XRP hourly price has been read for this rule
 
 ## Parked (25)
 
