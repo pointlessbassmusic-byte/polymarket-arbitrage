@@ -113,6 +113,8 @@ ROUTES = tuple(re.compile(p) for p in (
     r"/markets/" + _SEG + r"/orderbook",
     r"/milestones",
     r"/historical/cutoff",
+    r"/historical/markets",
+    r"/historical/markets/" + _SEG + r"/candlesticks",
 ))
 _NEVER_IN_A_PATH = ("..", "//", "%", "\\", "?", "#")
 _KEY_ID = re.compile(r"[A-Za-z0-9-]{8,64}")

@@ -23,7 +23,8 @@ KEY = ed25519.Ed25519PrivateKey.generate()
 URL = "https://gateway.polymarket.us/v1/markets/x/book"
 NOT_JSON = object()
 ROUTES_IN_USE = ("/exchange/status", "/series/KXBTC15M", "/events/multivariate", "/markets", "/markets/trades",
-                 "/markets/candlesticks", "/markets/KXBTC15M-26DEC220615-15/orderbook", "/milestones", "/historical/cutoff")
+                 "/markets/candlesticks", "/markets/KXBTC15M-26DEC220615-15/orderbook", "/milestones", "/historical/cutoff",
+                 "/historical/markets", "/historical/markets/KXBTCD-26JUL0117-T107499.99/candlesticks")
 
 
 class Resp:
@@ -182,7 +183,7 @@ def test_every_command_checks_the_scopes_first(monkeypatch, tmp_path, capsys):
 # --------------------------------------------------------------------------------------------- paths --
 
 @pytest.mark.parametrize("path", ["/portfolio/balance", "/portfolio/fills", "/portfolio/positions", "/portfolio/orders", "/historical/fills",
-                                  "/historical/orders", "/historical/positions", "/api_keys", "/communications/rfqs", "/account/limits",
+                                  "/historical/trades", "/historical/markets/KXBTCD-26JUL0117", "/historical/markets/A/B/candlesticks", "/historical/orders", "/historical/positions", "/api_keys", "/communications/rfqs", "/account/limits",
                                   "/fcm/orders", "/margin/x", "/markets/../portfolio/balance", "/../../../other", "/markets/%2e%2e/x",
                                   "/markets/..", "/markets?limit=1", "/markets#x", "/markets/ trades", "/markets\t", "/markets\n",
                                   "/markets//trades", "/markets\\trades", "markets", "/markets/", "/series", "/series/", "/series/.x",
