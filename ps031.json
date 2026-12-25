@@ -1,20 +1,13 @@
 {
  "test": "PS-031",
  "status": "running",
- "calls_total": 1503,
- "windows": 28,
- "orders": 264,
- "drops": {
-  "too many prints": 48,
-  "price outside 0.10-0.90": 16
- },
- "failed_reads": {
-  "ValueError": 77
- },
+ "calls_total": 0,
+ "windows": 0,
+ "orders": 0,
+ "drops": {},
+ "busy_spans": 0,
+ "version": 3,
+ "failed_reads": {},
  "last_error": null,
- "prints": {
-  "read": 609571,
-  "with_block_flag": 609571,
-  "block_left_out": 0
- }
+ "prints": null
 }
