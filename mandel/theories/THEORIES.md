@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `3cf20d2585d373c5`). 1004 theories. supported 80, not_supported 371, inconclusive 68, untested 132, blocked 328, parked 25.
+Rendered from `registry.json` (hash `43583e6f6ebaa726`). 1004 theories. supported 81, not_supported 373, inconclusive 68, untested 129, blocked 328, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (80)
+## Supported (81)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1222,6 +1222,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-7eeac90d: supported — 322 scheduled closures 1990 to 2026: VIX rose +2.75% more than on ordinary same-weekday intervals after the S&P 500's move (95% +2.26 to +3.26, p 0.0000), 1.13 of the 2.44% one missing session implies; halves +2.92% and +2.59%; a VIX over VIX3M gate read on pre-holiday closes flips on 2 of 157 once corrected. A data correction, never a trade
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1027 · btc-us-session-variance-on-nyse-holidays
+
+**Claim.** On Coinbase BTC-USD, 2022-2026, realised variance from 09:30 to 16:00 ET on weekday NYSE holidays is below 0.7 times its level on ordinary sessions of the same weekday, compared by medians.
+
+- kind: volatility · origin: web sweep 2026-12-24 (holidaysessions): Bitcoin is quiet when Wall Street is shut on a weekday, mandel/state/experiments.jsonl, https://www.coingecko.com/learn/best-days-to-buy-bitcoin, https://authors.library.caltech.edu/95112
+- statistic: Mean of d = log RV(holiday, 09:30-16:00 ET) minus the average log RV of the four nearest same weekdays; ratio = exp(mean d). Placebo: the same statistic on ordinary sessions.
+- null: Mean d >= 0; one-sided t and sign test against the placebo distribution.
+- procedure: Coinbase one-minute returns in New York time. Two control days each side, none itself holiday-adjacent or an early close. Report by holiday and for the hour after the reopening. No trade.
+- data: coinbase-1m-BTC-USD-2022-01 to 2026-12 (archived). · min n: 45
+- pass: exp(mean d) < 0.7, one-sided p < 0.01, and below the 5th percentile of the placebo means for samples of the same size.
+- controls: Log scale removes the ratio bias. Same weekday and season. Variance only: no direction claim. A pass informs variance inputs for Kalshi bitcoin ladders on holidays and is not a trade.
+- harness: b34_btc_holiday_variance
+- result X-a29c7977: supported — Bitcoin on 48 weekday NYSE holidays, 09:30 to 16:00 ET: variance 0.37 times its level on matched weekdays (t -7.7, 42 of 48 lower; ordinary days 1.00, 5th percentile 0.85); the first hour after the reopening 0.82 times. An input for bitcoin ladders on holidays, not a trade
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1052 · updown60-streak-reversal-hourly
 
 **Claim.** After three or more same-way 60-minute windows of a coin, scored on the averaging minute, the next 60-minute window goes the other way at least 52% of the time.
@@ -1267,7 +1282,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-43aeaf79: supported — 0 of 212 informative fund-sessions had the first night trade as Yahoo's open; opens more than 5 bp from the listing exchange's cross 18.9% of the time since 2026-12-07 against 15.6% before; highs and lows outside the regular session 0.0%. QQQM's Yahoo open was off by more than 5 bp on 8 of 14 sessions, a Yahoo fault older than the night prints. First read; Yahoo is refetched after five sessions
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (371)
+## Not Supported (373)
 
 ### T-02 · longshot-bias
 
@@ -7014,6 +7029,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-99a4f697: not_supported — PUT, 136 monthly cycles since September 2015: the last ten days before the roll less the earlier days -1.34 bp a day after beta (standard error 1.40, one-sided p 0.850); with the roll day -1.41, with the squared term -0.44, 2007-2015 -2.03, without 2020 -1.11; PUTY -2.22, CNDR -1.20, BFLY -1.79. A gap under about 2.2 bp a day could not be seen here, so a null is weak evidence
 - note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1024 · early-close-iwm-closing-cost
+
+**Claim.** On 13:00 early-close sessions since 2018, IWM's quoted spread in the last seconds is at most twice its median over the ten sessions before and after, and the last midpoint sits within 1.5 bps of the official close at the median.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (holidaysessions): What an early close costs in IWM, https://russellinvestments.com/content/ri/us/en/insights/russell-research/2026/11/holiday-trading-effect.html, https://www.nyse.com/markets/hours-calendars, https://docs.alpaca.markets/us/docs/orders-at-alpaca, mandel/state/experiments.jsonl
+- statistic: Median ratio of close_spread_bp to its neighbours; median |close_mid_bp|.
+- null: Ratio > 2 or median gap > 1.5 bps.
+- procedure: Take IWM rows for the 19 early closes from 2018 to 2026-11-27 and 20 neighbours each. Report the 83 pre-holiday sessions beside them. No trade.
+- data: alpaca-quote-rows (archived, no session missing for IWM 2018-01-02 to 2026-12-18; the builder uses the 13:00 calendar close). · min n: 19
+- pass: Both medians inside the bars.
+- controls: Trap found in this run: alpaca-10m-sessions holds 39 bars on 2026-11-27, so its last bar is after-hours trade, not the 13:00 close. Never use its last bar as the close on an early-close day. Large-size cost is not measured.
+- harness: b34_early_close
+- result X-fa0a8c0b: not_supported — IWM on 19 early closes: last-seconds spread 1.00 times its neighbours (limit 2), last mid 1.67 bp from the official close (limit 1.5); 83 pre-holiday sessions 1.00 times and 1.25 bp. Large-size cost is not measured
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1042 · updown5-streak-reversal
 
 **Claim.** After three or more 5-minute windows of a coin that settled the same way, the next 5-minute window settles the other way at least 52% of the time, scored on a one-minute average at each boundary as the venue does.
@@ -7028,6 +7058,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b30_updown5_streak
 - result X-3d156891: not_supported — 5-minute windows, 55154 window times after a streak of three or more: the next one reversed 51.53% of the time (t 7.4 against 50%); January to May 51.49%, June to December 51.55%; streak 3 51.31%, 4 52.09%, 5 or more 51.98%; on minute closes 52.46%. 15-minute windows on the same data 53.46% (closes 53.75%). Direction only: no venue price or fill is in this
 - note: pre-registered 2026-12-25 before any 5-minute window was scored
+
+### T-1055 · updown5-quarter-hour-start-contrast
+
+**Claim.** After a 5-minute run of three or more, windows that start at :00, :15, :30 or :45 reverse at least 1 point more often than windows that start at the other eight marks.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (fiveminute): Quarter-hour starts against the other five-minute starts, https://arxiv.org/pdf/2607.09426, https://arxiv.org/pdf/2109.12142v2.pdf, https://arxiv.org/pdf/2608.21888, https://researchportal.northumbria.ac.uk/en/publications/turn-of-the-candle-effect-in-bitcoin-returns/
+- statistic: Reversal share at quarter-hour starts minus share at other starts
+- null: difference <= 0
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the streak (T-1042's code). 2. One judged contrast. 3. Placebo: the same contrast for starts at :05, :20, :35, :50 and at :10, :25, :40, :55. 4. Reported: top of the hour alone, and hours with a funding time. No cost charged.
+- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026.  · min n: 50000
+- pass: difference >= 1.0 point with t >= 2.5, positive in BTC 2022-2025 and in the 2026 five coins, and larger than both placebo contrasts
+- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. One contrast only, two named placebos. Standard error is about 0.35 points on each sample, so 1 point can be seen.
+- harness: b34_quarter_marks
+- result X-37320225: not_supported — 157090 five-minute windows after a run of three or more: those that start on a quarter hour reversed 52.26% of the time, the rest 52.08% (+0.19 points, t 0.7; BTC 2022-25 +0.59, five coins 2026 -0.60; placebo starts +0.42, -0.61). Direction only
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Inconclusive (68)
 
@@ -8082,7 +8127,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9907e64: inconclusive — 239 pre-holiday sessions, 110 of them inside the turn-of-month window: IWM's pre-holiday coefficient is +12.3 bp (95% -2.8 to +27.7, one-sided p 0.054) with the window and weekday held fixed, against +12.6 without; halves +1.3 and +22.0; +17.4 on events outside the window and +6.3 inside; net of 2 bp +10.3; Russell 2000 from 1987 +16.2 (p 0.002). The events are T-349's own, so this is a decomposition and no new evidence
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (132)
+## Untested (129)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9450,32 +9495,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Reported as a lag of prints. It does not decide T-875, which requires books. Previous-tick correlation is shown beside it as the biased version. Clock offset below 0.2 s cannot be separated.
 - note: pre-registered from the 2026-12-23 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1024 · early-close-iwm-closing-cost
-
-**Claim.** On 13:00 early-close sessions since 2018, IWM's quoted spread in the last seconds is at most twice its median over the ten sessions before and after, and the last midpoint sits within 1.5 bps of the official close at the median.
-
-- kind: market-structure · origin: web sweep 2026-12-24 (holidaysessions): What an early close costs in IWM, https://russellinvestments.com/content/ri/us/en/insights/russell-research/2026/11/holiday-trading-effect.html, https://www.nyse.com/markets/hours-calendars, https://docs.alpaca.markets/us/docs/orders-at-alpaca, mandel/state/experiments.jsonl
-- statistic: Median ratio of close_spread_bp to its neighbours; median |close_mid_bp|.
-- null: Ratio > 2 or median gap > 1.5 bps.
-- procedure: Take IWM rows for the 19 early closes from 2018 to 2026-11-27 and 20 neighbours each. Report the 83 pre-holiday sessions beside them. No trade.
-- data: alpaca-quote-rows (archived, no session missing for IWM 2018-01-02 to 2026-12-18; the builder uses the 13:00 calendar close). · min n: 19
-- pass: Both medians inside the bars.
-- controls: Trap found in this run: alpaca-10m-sessions holds 39 bars on 2026-11-27, so its last bar is after-hours trade, not the 13:00 close. Never use its last bar as the close on an early-close day. Large-size cost is not measured.
-- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1027 · btc-us-session-variance-on-nyse-holidays
-
-**Claim.** On Coinbase BTC-USD, 2022-2026, realised variance from 09:30 to 16:00 ET on weekday NYSE holidays is below 0.7 times its level on ordinary sessions of the same weekday, compared by medians.
-
-- kind: volatility · origin: web sweep 2026-12-24 (holidaysessions): Bitcoin is quiet when Wall Street is shut on a weekday, mandel/state/experiments.jsonl, https://www.coingecko.com/learn/best-days-to-buy-bitcoin, https://authors.library.caltech.edu/95112
-- statistic: Mean of d = log RV(holiday, 09:30-16:00 ET) minus the average log RV of the four nearest same weekdays; ratio = exp(mean d). Placebo: the same statistic on ordinary sessions.
-- null: Mean d >= 0; one-sided t and sign test against the placebo distribution.
-- procedure: Coinbase one-minute returns in New York time. Two control days each side, none itself holiday-adjacent or an early close. Report by holiday and for the hour after the reopening. No trade.
-- data: coinbase-1m-BTC-USD-2022-01 to 2026-12 (archived). · min n: 45
-- pass: exp(mean d) < 0.7, one-sided p < 0.01, and below the 5th percentile of the placebo means for samples of the same size.
-- controls: Log scale removes the ratio bias. Same weekday and season. Variance only: no direction claim. A pass informs variance inputs for Kalshi bitcoin ladders on holidays and is not a trade.
-- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1028 · mark60-unbiased-for-settlement-streak-bids
 
 **Claim.** On Kalshi 15-minute crypto windows after a run of three or more, for a bid at the first-minute best bid that a later public print touches, settlement minus the mid 60 seconds after the fill averages within 2c of zero.
@@ -9684,19 +9703,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. Volatility uses only windows that ended before the run began. Report the tercile rates on closes beside averages, since bounce is largest relative to small moves. Both judged numbers must pass; neither alone counts. Run only if the skipped-minute test passes, otherwise at 15 minutes only.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1055 · updown5-quarter-hour-start-contrast
-
-**Claim.** After a 5-minute run of three or more, windows that start at :00, :15, :30 or :45 reverse at least 1 point more often than windows that start at the other eight marks.
-
-- kind: market-structure · origin: web sweep 2026-12-25 (fiveminute): Quarter-hour starts against the other five-minute starts, https://arxiv.org/pdf/2607.09426, https://arxiv.org/pdf/2109.12142v2.pdf, https://arxiv.org/pdf/2608.21888, https://researchportal.northumbria.ac.uk/en/publications/turn-of-the-candle-effect-in-bitcoin-returns/
-- statistic: Reversal share at quarter-hour starts minus share at other starts
-- null: difference <= 0
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the streak (T-1042's code). 2. One judged contrast. 3. Placebo: the same contrast for starts at :05, :20, :35, :50 and at :10, :25, :40, :55. 4. Reported: top of the hour alone, and hours with a funding time. No cost charged.
-- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026.  · min n: 50000
-- pass: difference >= 1.0 point with t >= 2.5, positive in BTC 2022-2025 and in the 2026 five coins, and larger than both placebo contrasts
-- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. One contrast only, two named placebos. Standard error is about 0.35 points on each sample, so 1 point can be seen.
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1057 · updown5-streak-tilt-net-of-open-gap
 
 **Claim.** On Polymarket US 5-minute BTC windows, once the gap between spot at the open and the strike is allowed for, a run of three or more still lowers the chance of continuation by at least 2 points.
@@ -9747,6 +9753,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Alpaca market-data v2 historical quotes, feed=sip, Basic (free) plan, key required and held on the paper box, since 2016, latest 15 minutes excluded; derived rows only are stored; Yahoo daily official close and dividends (daily-history bundles). · min n: 1800
 - pass: P mean > 0 with NW t >= 2.0, share >= 0.5, and P mean positive in 2018-2022 and 2023-2026: recorded as 'pre-market premium'. If L2 instead has t >= 2.0, share >= 0.5 and both halves positive: recorded as 'dark-leg premium', claim not supported. Anything else is inconclusive. The share's interval is reported; if its lower end is below 0.25 the finding is labelled imprecise.
 - controls: Marks fixed before any fetch. Same nights for all legs. Two outcomes share the test, hence t 2.0 rather than 1.65. Sunday and post-holiday nights apart. Early-close days dropped. Run after night-prints-daily-bar-integrity-audit. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
+- harness: b34_equity_night_legs
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1061 · gld-slv-night-leg-split-quotes
@@ -9760,6 +9767,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Alpaca market-data v2 historical quotes, feed=sip, Basic (free) plan, key required and held on the paper box, since 2016, latest 15 minutes excluded; derived rows only are stored; Yahoo daily official close (daily-history bundles). · min n: 1500
 - pass: Dark-leg mean > 0 with NW t >= 2.0, and mean > 0 in the unseen part 2018-01 to 2024-07. The label 'Asian-hours premium' also needs d > 0 as a point estimate; otherwise the label is 'spread across the night'.
 - controls: Window fixed by the ETF quote hours. Buy-and-hold gold rose over the sample, so the 09:31-to-close leg is shown beside it: a positive dark leg with an equal day leg per hour is trend, not a night effect. T-892's period reported alone. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
+- harness: b34_metals_dark_leg
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1063 · boats-night-spread-size-census
@@ -9773,6 +9781,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Alpaca historical quotes, feed=boats, Basic plan (documented free, 15-minute delay; key on the box). Derived rows only. · min n: 60
 - pass: At 60 post-launch sessions all 20 fund-mark cells meet both limits. An early table at 13 sessions may be printed but is not a verdict. The table sets the cost line for every later night rule.
 - controls: Read before any night return is computed. Christmas and New Year weeks shown apart. One venue, about 65% of overnight volume in August 2026; the exchange NBBO is shown beside it from 21:00.
+- harness: b34_boats_quotes
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1065 · boats-qqq-vs-nq-implied-gap-night

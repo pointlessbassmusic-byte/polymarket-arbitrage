@@ -48,7 +48,7 @@ from mandel.experiments import batch15_discovery
 from mandel.experiments import batch16_discovery
 from mandel.experiments import batch17_arms
 from mandel.experiments import batch18_weakclose
-from mandel.experiments import batch19_pmus, batch21_fomc_split, batch22_rackets, batch23_tennis_traits, batch25_racket_bids, batch26_racket_exits, batch27_weakclose_fomc, batch28_put_exit, batch29_holiday_net, batch30_updown5, batch31_holiday_parts, batch32_updown_horizons, batch33_night_opens
+from mandel.experiments import batch19_pmus, batch21_fomc_split, batch22_rackets, batch23_tennis_traits, batch25_racket_bids, batch26_racket_exits, batch27_weakclose_fomc, batch28_put_exit, batch29_holiday_net, batch30_updown5, batch31_holiday_parts, batch32_updown_horizons, batch33_night_opens, batch34_night_legs
 from mandel.experiments import batch20_fomc_europe, batch20_gold_hours, batch20_letf_dose, batch20_pmus_cache, batch20_pmus_lag, batch20_pmus_settle, batch20_streak_avg
 from mandel.experiments import batch7_cal, batch7_crypto, batch7_pm, batch7_vol
 from mandel.experiments import batch8_markov
@@ -1011,11 +1011,11 @@ BATCH_MODULES = (batch4_fomc, batch4_fact, batch4_carry, batch4_ohlc, batch4_vx,
                  batch13_crossasset_b, batch13_cryptoderiv_a, batch13_cryptoderiv_b, batch13_earnings, batch13_flow, batch13_gaps_fx, batch13_gaps_russell,
                  batch13_implied_a, batch13_implied_b, batch13_intraday_a, batch13_intraday_b, batch13_intraday_c, batch13_short_a, batch13_short_b,
                  batch13_volregime_a, batch13_volregime_b, batch13_volume_a, batch13_volume_b, batch14_review, batch15_discovery, batch16_discovery, batch17_arms, batch18_weakclose, batch19_pmus,
-                 batch20_fomc_europe, batch20_gold_hours, batch20_letf_dose, batch20_pmus_cache, batch20_pmus_lag, batch20_pmus_settle, batch20_streak_avg, batch21_fomc_split, batch22_rackets, batch23_tennis_traits, batch25_racket_bids, batch26_racket_exits, batch27_weakclose_fomc, batch28_put_exit, batch29_holiday_net, batch30_updown5, batch31_holiday_parts, batch32_updown_horizons, batch33_night_opens)
+                 batch20_fomc_europe, batch20_gold_hours, batch20_letf_dose, batch20_pmus_cache, batch20_pmus_lag, batch20_pmus_settle, batch20_streak_avg, batch21_fomc_split, batch22_rackets, batch23_tennis_traits, batch25_racket_bids, batch26_racket_exits, batch27_weakclose_fomc, batch28_put_exit, batch29_holiday_net, batch30_updown5, batch31_holiday_parts, batch32_updown_horizons, batch33_night_opens, batch34_night_legs)
 BATCH_HARNESSES = {h: fn for m in BATCH_MODULES for h, fn in m.HARNESSES.items()}
 BATCH_THEORY = {h: tid for m in BATCH_MODULES for tid, h in m.THEORY_MAP.items()}
 BATCH_BUNDLES = {
-    **{h: sorted(b) for m in (batch20_fomc_europe, batch20_gold_hours, batch20_letf_dose, batch20_pmus_cache, batch20_pmus_lag, batch20_pmus_settle, batch20_streak_avg, batch21_fomc_split, batch22_rackets, batch23_tennis_traits, batch25_racket_bids, batch26_racket_exits, batch27_weakclose_fomc, batch28_put_exit, batch29_holiday_net, batch30_updown5, batch31_holiday_parts, batch32_updown_horizons, batch33_night_opens) for h, b in m.BUNDLES.items()},
+    **{h: sorted(b) for m in (batch20_fomc_europe, batch20_gold_hours, batch20_letf_dose, batch20_pmus_cache, batch20_pmus_lag, batch20_pmus_settle, batch20_streak_avg, batch21_fomc_split, batch22_rackets, batch23_tennis_traits, batch25_racket_bids, batch26_racket_exits, batch27_weakclose_fomc, batch28_put_exit, batch29_holiday_net, batch30_updown5, batch31_holiday_parts, batch32_updown_horizons, batch33_night_opens, batch34_night_legs) for h, b in m.BUNDLES.items()},
     "b19_pmus_pickoff_replay": ["pmus-daily-updown-minute-history-2026-12-22"],
     "b18_weak_close_clock": ["daily-history-IWM", "daily-history-QQQ", "daily-history-SPY"],
     "b18_weak_close_nondown": ["daily-history-IWM", "daily-history-QQQ", "daily-history-SPY"],

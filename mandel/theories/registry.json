@@ -44067,11 +44067,15 @@
     "pass": "Both medians inside the bars.",
     "controls": "Trap found in this run: alpaca-10m-sessions holds 39 bars on 2026-11-27, so its last bar is after-hours trade, not the 13:00 close. Never use its last bar as the close on an early-close day. Large-size cost is not measured."
    },
-   "experiments": [],
+   "experiments": [
+    "b34_early_close"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-fa0a8c0b"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "holidaysessions",
@@ -44214,11 +44218,15 @@
     "pass": "exp(mean d) < 0.7, one-sided p < 0.01, and below the 5th percentile of the placebo means for samples of the same size.",
     "controls": "Log scale removes the ratio bias. Same weekday and season. Variance only: no direction claim. A pass informs variance inputs for Kalshi bitcoin ladders on holidays and is not a trade."
    },
-   "experiments": [],
+   "experiments": [
+    "b34_btc_holiday_variance"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-a29c7977"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "holidaysessions",
@@ -45545,11 +45553,15 @@
     "pass": "difference >= 1.0 point with t >= 2.5, positive in BTC 2022-2025 and in the 2026 five coins, and larger than both placebo contrasts",
     "controls": "A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. One contrast only, two named placebos. Standard error is about 0.35 points on each sample, so 1 point can be seen."
    },
-   "experiments": [],
+   "experiments": [
+    "b34_quarter_marks"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-37320225"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fiveminute",
@@ -45782,7 +45794,9 @@
     "pass": "P mean > 0 with NW t >= 2.0, share >= 0.5, and P mean positive in 2018-2022 and 2023-2026: recorded as 'pre-market premium'. If L2 instead has t >= 2.0, share >= 0.5 and both halves positive: recorded as 'dark-leg premium', claim not supported. Anything else is inconclusive. The share's interval is reported; if its lower end is below 0.25 the finding is labelled imprecise.",
     "controls": "Marks fixed before any fetch. Same nights for all legs. Two outcomes share the test, hence t 2.0 rather than 1.65. Sunday and post-holiday nights apart. Early-close days dropped. Run after night-prints-daily-bar-integrity-audit. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows."
    },
-   "experiments": [],
+   "experiments": [
+    "b34_equity_night_legs"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -45829,7 +45843,9 @@
     "pass": "Dark-leg mean > 0 with NW t >= 2.0, and mean > 0 in the unseen part 2018-01 to 2024-07. The label 'Asian-hours premium' also needs d > 0 as a point estimate; otherwise the label is 'spread across the night'.",
     "controls": "Window fixed by the ETF quote hours. Buy-and-hold gold rose over the sample, so the 09:31-to-close leg is shown beside it: a positive dark leg with an equal day leg per hour is trend, not a night effect. T-892's period reported alone. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows."
    },
-   "experiments": [],
+   "experiments": [
+    "b34_metals_dark_leg"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -45929,7 +45945,9 @@
     "pass": "At 60 post-launch sessions all 20 fund-mark cells meet both limits. An early table at 13 sessions may be printed but is not a verdict. The table sets the cost line for every later night rule.",
     "controls": "Read before any night return is computed. Christmas and New Year weeks shown apart. One venue, about 65% of overnight volume in August 2026; the exchange NBBO is shown beside it from 21:00."
    },
-   "experiments": [],
+   "experiments": [
+    "b34_boats_quotes"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
