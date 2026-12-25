@@ -360,6 +360,14 @@ def calendar_progress(journal: list[dict], today: Optional[date] = None) -> dict
         if not p:
             return None
         return p.get("close") if when == "cls" else p.get("open")
+    crosses = {(r.get("symbol"), str(r.get("day"))): r for r in journal if r.get("kind") == "print.auction"}
+    cross_bp = []                                          # the same gap against the exchange's own cross (T-744, T-931)
+    for r in fills:
+        x = str(r.get("client_order_id")).split("-") + [""] * 6
+        when, sym, day = x[1], x[2], "-".join(x[3:6])
+        ref = (crosses.get((sym, day)) or {}).get("close" if when == "cls" else "open")
+        if ref:
+            cross_bp.append(abs(float(r["filled_avg_price"]) - ref) / ref * 1e4)
     gaps_bp = []                                           # T-559 criterion (a): |fill - official print| per side, bp, every filled order
     no_print = 0                                           # filled orders, older than a day, that criterion cannot score
     for r in fills:
@@ -435,7 +443,11 @@ def calendar_progress(journal: list[dict], today: Optional[date] = None) -> dict
             "fill_gap_bp_mean": round(sum(gaps_bp) / len(gaps_bp), 2) if gaps_bp else None,
             "fill_gap_bp_upper95": (round(sum(gaps_bp) / len(gaps_bp) + 1.645 * _sd(gaps_bp) / len(gaps_bp) ** 0.5, 2)
                                     if len(gaps_bp) > 1 else None),
-            "fill_gap_n": len(gaps_bp)}
+            "fill_gap_n": len(gaps_bp),
+            "cross_gap_bp_mean": round(sum(cross_bp) / len(cross_bp), 2) if cross_bp else None,
+            "cross_gap_bp_upper95": (round(sum(cross_bp) / len(cross_bp) + 1.645 * _sd(cross_bp) / len(cross_bp) ** 0.5, 2)
+                                     if len(cross_bp) > 1 else None),
+            "cross_gap_n": len(cross_bp)}
 
 
 def _sd(x: list) -> float:
@@ -1491,9 +1503,9 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                        next_step="none: runs on its timers", started=REGISTERED.get(tid) if p["filled"] else None,
                        source="capture box wide-journal.jsonl", **_spread_fields(p))
         elif tid == "T-744":
-            gap = live["fill_gap_bp_mean"]
+            gap = live["cross_gap_bp_mean"]            # amended before any live order: the exchange's cross, not Yahoo's bar
             row.update(n_now=live["fill_days"], fills=live["fills"], pnl_usd=live["pnl_usd"], capital_usd=400,
-                       fill_gap_bp_mean=gap, fill_gap_bp_upper95=live["fill_gap_bp_upper95"], fill_gap_n=live["fill_gap_n"],
+                       fill_gap_bp_mean=gap, fill_gap_bp_upper95=live["cross_gap_bp_upper95"], fill_gap_n=live["cross_gap_n"], yahoo_gap_bp_mean=live["fill_gap_bp_mean"],
                        auction_fill_share=live["auction_fill_share"], unfilled=live["unfilled"], expired=live["expired"],
                        rejected_auction=live["rejected_auction"], sessions_undecided=live["sessions_undecided"],
                        phase_missed=live["phase_missed"], phase_failed=live["phase_failed"],
@@ -1514,10 +1526,10 @@ def build(today: date, journal_path: Path, out: Path = OUT, live_journal_path: P
                                   "echo MANDEL_ALPACA_LIVE=I-UNDERSTAND | sudo tee -a /etc/mandel-live.env (the user's switch)"),
                        started=live["first_armed"], source="live journal (branch live/journal)")
         elif tid == "T-931":
-            gap = wide["fill_gap_bp_mean"]
+            gap = wide["cross_gap_bp_mean"]
             on = any(r.get("wide") for r in live_wide if r.get("kind") == "live.armed")
             row.update(n_now=wide["fill_days"], fills=wide["fills"], pnl_usd=wide["pnl_usd"], capital_usd=None,
-                       fill_gap_bp_mean=gap, fill_gap_bp_upper95=wide["fill_gap_bp_upper95"], fill_gap_n=wide["fill_gap_n"],
+                       fill_gap_bp_mean=gap, fill_gap_bp_upper95=wide["cross_gap_bp_upper95"], fill_gap_n=wide["cross_gap_n"],
                        auction_fill_share=wide["auction_fill_share"], unfilled=wide["unfilled"],
                        realised_pnl_usd=wide["realised_pnl_usd"],
                        status=(f"running: {wide['fill_days']} session(s) with an IEF/IWM fill, {wide['fills']} auction fills"

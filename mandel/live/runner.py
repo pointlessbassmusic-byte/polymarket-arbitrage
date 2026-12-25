@@ -69,7 +69,7 @@ import json
 import sys
 import traceback
 import uuid
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 from zoneinfo import ZoneInfo
@@ -970,6 +970,29 @@ def journal_official_prints(fills: list[dict], prefix: str, fetch=None, now: Opt
     return n
 
 
+def journal_auction_prints(api, fills: list[dict], prefix: str, now: Optional[datetime] = None) -> int:
+    """``print.auction`` rows: the listing exchange's own opening and closing cross for every day a sleeve order filled,
+    beside Yahoo's ``print.official``. Yahoo's open is not always the cross (QQQM: over 5 bp away on 8 of 14 sessions in
+    December 2026), so the live arms' fill gap is read against these. A day is written once both crosses are in."""
+    if not hasattr(api, "auction_prints"):
+        return 0
+    now = now or _now()
+    rows = _rows()
+    need = {(o["symbol"], d) for o in [*(r for r in rows if r.get("kind") == "order.fill"), *fills] if _stock_fill(o, prefix)
+            for d in _fill_days(o)} - {(r.get("symbol"), str(r.get("day"))) for r in rows if r.get("kind") == "print.auction"}
+    if not need:
+        return 0
+    end = (now - timedelta(minutes=16)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    got = api.auction_prints(sorted({s for s, _ in need}), min(d for _, d in need), end)
+    n = 0
+    for sym, day in sorted(need):
+        row = (got.get(sym) or {}).get(day) or {}
+        if "open" in row and "close" in row:
+            _journal("print.auction", {"day": day, "symbol": sym, "open": row["open"], "close": row["close"], "source": "alpaca sip auctions"}, False)
+            n += 1
+    return n
+
+
 def phase_reconcile(api) -> int:
     """Journal every sleeve order the broker has closed in the last RECONCILE_DAYS that the journal does not hold yet,
     then the official prints those fills are scored against. 14 days, not 3: with a 3-day reach one failed reconcile
@@ -993,6 +1016,10 @@ def phase_reconcile(api) -> int:
     except Exception as e:  # noqa: BLE001 - a Yahoo outage or odd body must not fail the reconcile
         n_prints = 0
         _journal("print.official.error", {"error": str(e)[:300]}, False)
+    try:
+        journal_auction_prints(api, fills, "m-")
+    except Exception as e:  # noqa: BLE001 - as above: a data outage must not fail the reconcile
+        _journal("print.auction.error", {"error": str(e)[:300]}, False)
     print(f"{len(fills)} Mandel orders reconciled ({len(new)} new), {n_prints} official prints journaled")
     if getattr(api, "live", False):
         return 0

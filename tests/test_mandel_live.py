@@ -140,6 +140,7 @@ def test_tracker_counts_journal_sessions_fills_and_round_trip_pnl(tmp_path):
     c = T.calendar_progress(T._journal(j))
     assert c == {"n_now": 2, "fills": 2, "rejected": 0, "expired": 0, "old_code": False, "pnl_usd": 3.0, "round_trips": 1, "auction_fill_share": 1.0,
                  "shadow_pnl_usd": None, "slippage_usd": None, "shadowed_trips": 0,
+                 "cross_gap_bp_mean": None, "cross_gap_bp_upper95": None, "cross_gap_n": 0,
                  "fill_gap_bp_mean": None, "fill_gap_bp_upper95": None, "fill_gap_n": 0,   # no print.official rows: no shadow
                  # added 2026-12-10 (tests/test_mandel_tracker_outage.py): what went wrong, counted; nothing did here
                  "rejected_auction": 0, "unfilled": 0, "outage_trips": 0, "outage_pnl_usd": None, "outage_trip_list": [],

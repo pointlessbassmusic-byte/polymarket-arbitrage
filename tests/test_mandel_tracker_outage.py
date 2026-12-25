@@ -204,7 +204,8 @@ def test_status_lines_say_what_went_wrong_and_stay_as_they_were_when_nothing_did
         return {r["id"]: r for r in T.build(TODAY, tmp_path / "paper.jsonl", out=tmp_path, live_journal_path=tmp_path / "live.jsonl")}
     armed = {"ts": "2026-12-14T20:30:00+00:00", "kind": "live.armed", "phase": "close", "switch": True, "read_only": False}
     live_fill = _fill("m-cls-QQQM-2026-12-14-aaaaaa", "buy", 1, 300.0, "2026-12-14T21:00:00Z")
-    good = rows(BEFORE_THE_OUTAGE, [armed, live_fill, _print("QQQM", "2026-12-14", 299.0, 300.0)])
+    cross = {**_print("QQQM", "2026-12-14", 299.0, 300.0), "kind": "print.auction"}      # the live gap is read against the exchange's cross
+    good = rows(BEFORE_THE_OUTAGE, [armed, live_fill, _print("QQQM", "2026-12-14", 299.0, 300.0), cross])
     assert good["T-559"]["status"] == "running" and good["T-559"]["outage_trips"] == 0
     assert good["T-744"]["status"] == "running: 1 session(s) with a fill, 1 auction fills, mean gap 0.0 bp"
     assert good["T-744"]["unfilled"] == 0 and good["T-744"]["phase_missed"] == 0

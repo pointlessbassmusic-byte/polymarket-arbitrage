@@ -208,6 +208,25 @@ class Alpaca:
                 break
         return out
 
+    def auction_prints(self, symbols: list[str], start: str, end: str) -> dict:
+        """{symbol: {day: {open, close}}} from the exchanges' own crosses (prints.primary_auctions). ``end`` must be at
+        least 15 minutes old: the free plan refuses newer SIP data."""
+        from mandel.live.prints import primary_auctions
+        out: dict = {}
+        token = None
+        for _ in range(20):
+            p = {"symbols": ",".join(symbols), "start": start, "end": end, "feed": "sip", "limit": 1000}
+            if token:
+                p["page_token"] = token
+            d = self._req("GET", f"{DATA}/v2/stocks/auctions", params=p)
+            for sym, days in primary_auctions(d).items():
+                for day, row in days.items():
+                    out.setdefault(sym, {}).setdefault(day, {}).update(row)
+            token = d.get("next_page_token")
+            if not token:
+                break
+        return out
+
     def option_snapshots(self, symbols: list[str]) -> dict:
         out: dict[str, Any] = {}
         for i in range(0, len(symbols), 100):

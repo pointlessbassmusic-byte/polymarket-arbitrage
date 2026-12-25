@@ -193,7 +193,10 @@ paired with the previous night's purchase, and every later trip was booked as an
 
 ## Limits of the measurement
 
-- The reference print is Yahoo's daily bar, fetched once a day, not the exchange's auction record. Three opens in the
+- Amended 2026-12-25, before any live order: the fill gap is read against `print.auction`, the listing exchange's own
+  cross from Alpaca's auction record. Yahoo's bar stays beside it. On QQQM Yahoo's open was more than 5 bp from the
+  Nasdaq cross on 8 of 14 sessions in December 2026, so a perfect fill would have failed the 1.5 bp criterion.
+- The older reference, `print.official`, is Yahoo's daily bar, fetched once a day, not the exchange's auction record. Three opens in the
   paper journal are sub-penny values (SPYM 2026-11-06 86.495, QQQM 2026-11-09 272.875, QQQM 2026-11-16 276.291), which no
   opening auction prints. Half a cent is 0.2 bp on QQQM and 0.6 bp on SPYM, against a 1.5 bp criterion: the fill-gap
   statistic has a reference error of its own, and a pass or a fail within that margin should be read with it in mind.

@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `5f30679f2ffb2ac7`). 1003 theories. supported 77, not_supported 371, inconclusive 68, untested 135, blocked 327, parked 25.
+Rendered from `registry.json` (hash `3cf20d2585d373c5`). 1004 theories. supported 80, not_supported 371, inconclusive 68, untested 132, blocked 328, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (77)
+## Supported (80)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1221,6 +1221,51 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b31_vix_holiday_clock
 - result X-7eeac90d: supported — 322 scheduled closures 1990 to 2026: VIX rose +2.75% more than on ordinary same-weekday intervals after the S&P 500's move (95% +2.26 to +3.26, p 0.0000), 1.13 of the 2.44% one missing session implies; halves +2.92% and +2.59%; a VIX over VIX3M gate read on pre-holiday closes flips on 2 of 157 once corrected. A data correction, never a trade
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1052 · updown60-streak-reversal-hourly
+
+**Claim.** After three or more same-way 60-minute windows of a coin, scored on the averaging minute, the next 60-minute window goes the other way at least 52% of the time.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-25 (fiveminute): Hourly windows after a run, https://arxiv.org/pdf/2608.21888, https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232, https://arxiv.org/abs/2003.13517
+- statistic: Mean over window times of the share of streak coins that reversed, with day-clustered t
+- null: reversal share <= 50%
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the streak (T-1042's code). 2. Hour windows on the hour. 3. Judged cell: BTC 2022-2025 plus the five coins in 2026, streak of three or more. 4. Reported: 10, 30 and 120 minutes, streaks of 1 or 2, each coin, each year. One judged cell. No cost charged. A pass sends the rule to the venue-price desk.
+- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026. Settlement on the venue is an average of the last minute; the stand-in is close to it. · min n: 8000
+- pass: share >= 52.0% with t >= 3, and >= 51% in both 2022-2023 and 2024-2026
+- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. With about 11,000 streak times the standard error is near 0.5 points, so the bar sits about 4 standard errors from chance. The 10, 30 and 120 minute rows judge nothing. The expected value from the published horizon ratio, about 52.0%, is written down before the run.
+- harness: b32_updown60
+- result X-b19773cf: supported — Hourly windows, 11810 window times after a run of three or more: the next one reversed 55.00% of the time (t 11.4), 58.19% in 2022-23 and 53.63% in 2024-26, about 52.0% expected; 10 minutes 53.30%, 30 54.95%, 120 55.08%. Direction only: no venue price or fill is in this
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1053 · updown5-first-window-after-15m-streak
+
+**Claim.** After three or more same-way 15-minute windows, the first 5-minute window of the next quarter hour goes against the run at least 52.5% of the time on the averaging minute.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-25 (fiveminute): Five-minute window inside a fifteen-minute run, https://arxiv.org/pdf/2608.21888, https://arxiv.org/pdf/2607.09426
+- statistic: Reversal share in the first 5-minute window after a 15-minute run of three or more
+- null: share <= 50% in the first window
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the run (T-1042's code). 2. Runs from 15-minute windows ending at B. 3. One judged cell: window B to B+5. 4. Reported: B+5 to B+10, B+10 to B+15, the full 15 minutes, the same on closes, and the first window split by whether a 5-minute run of three or more agrees.
+- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026.  · min n: 15000
+- pass: share >= 52.5% with t >= 3, and >= 51.5% in BTC 2022-2025 and in the five coins of 2026 separately
+- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. The 2026 minutes were read before at both lengths, so BTC 2022-2025 must agree by itself. Expected value if spread evenly is stated first. The averaging minute drags the first window, not the other two.
+- harness: b32_updown_nested
+- result X-8e7749cf: supported — 48743 quarter hours after a run of three or more 15-minute windows: the first five minutes went against the run 53.88% of the time (t 16.9; 52.0% if the effect were spread evenly), the second 52.67%, the third 52.03%, all fifteen 54.52%; BTC 2022-25 54.70%, five coins 2026 52.41%; 55.29% when a five-minute run of three agrees, 53.45% when not; on closes 54.42%. Direction only
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1062 · night-prints-daily-bar-integrity-audit
+
+**Claim.** On sessions from 2026-12-07 Yahoo's daily open for the traded ETFs is still the regular-session open: the first night print appears as the open on at most 1% of informative fund-sessions.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): Do the new night prints change the daily bars the paper arms rely on, https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_(Arca_Equities)_(11.10.2026).pdf, https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-u.s.-equities-overnight-trading-faq/cboe-edgx-equities-overnight-trading-faq, https://docs.alpaca.markets/us/docs/nms-exchanges-235-overnight-dec-6-2026-faq, https://www.wilmerhale.com/en/insights/client-alerts/20260929-23x5-trading-comes-to-us-exchanges-what-firms-should-know-before-launch
+- statistic: Informative fund-session: |ln(first SIP trade of the trade date / 09:30 opening auction print)| > 10 bp. Signature share = informative fund-sessions where Yahoo's open is within 1 bp of that first night trade and more than 5 bp from the auction print. Also the share with |ln(Yahoo open / auction print)| > 5 bp, post against pre, and the share of Yahoo highs or lows more than 5 bp outside the 09:30-16:00 SIP range.
+- null: Signature share > 1%.
+- procedure: 17 ETFs of the overnight rows. Sessions from 2026-12-07 against the 60 sessions before. Compare raw unadjusted prices. Refetch Yahoo five sessions later and compare. Then check that every harness taking 'the first bar of the day' filters to the 09:30 bar and that UTC-day grouping does not pull night bars.
+- data: Yahoo daily chart (keyless); Alpaca historical auctions and trades, feed=sip, Basic plan (key on the box). · min n: 200
+- pass: At least 60 informative fund-sessions, signature share <= 1%, and the share beyond 5 bp not more than 5 points above the pre period. A fail stops new overnight verdicts until opens are rebuilt from the auction print.
+- controls: Pre period as baseline. Thin funds listed one by one. A systematic vendor fault would hit almost every fund-session, so 14 sessions are enough. No return is computed.
+- harness: b33_night_opens
+- result X-43aeaf79: supported — 0 of 212 informative fund-sessions had the first night trade as Yahoo's open; opens more than 5 bp from the listing exchange's cross 18.9% of the time since 2026-12-07 against 15.6% before; highs and lows outside the regular session 0.0%. QQQM's Yahoo open was off by more than 5 bp on 8 of 14 sessions, a Yahoo fault older than the night prints. First read; Yahoo is refetched after five sessions
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Not Supported (371)
 
@@ -8037,7 +8082,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9907e64: inconclusive — 239 pre-holiday sessions, 110 of them inside the turn-of-month window: IWM's pre-holiday coefficient is +12.3 bp (95% -2.8 to +27.7, one-sided p 0.054) with the window and weekday held fixed, against +12.6 without; halves +1.3 and +22.0; +17.4 on events outside the window and +6.3 inside; net of 2 bp +10.3; Russell 2000 from 1987 +16.2 (p 0.002). The events are T-349's own, so this is a decomposition and no new evidence
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (135)
+## Untested (132)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9626,32 +9671,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Candles are stamped by their start: the close at time X is the candle stamped X-60. Windows with an equal Kraken start and end, or with no trade on either exchange in a needed minute, are dropped and counted. Errors clustered by UTC day. Bar fixed before the run, read once. A fail with the Coinbase 4-minute cell still above 51% means the two exchanges differ; a fail in both means the 5-minute effect is mostly bounce, and the size, clock and coin tests at 5 minutes are not run.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1052 · updown60-streak-reversal-hourly
-
-**Claim.** After three or more same-way 60-minute windows of a coin, scored on the averaging minute, the next 60-minute window goes the other way at least 52% of the time.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-25 (fiveminute): Hourly windows after a run, https://arxiv.org/pdf/2608.21888, https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232, https://arxiv.org/abs/2003.13517
-- statistic: Mean over window times of the share of streak coins that reversed, with day-clustered t
-- null: reversal share <= 50%
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the streak (T-1042's code). 2. Hour windows on the hour. 3. Judged cell: BTC 2022-2025 plus the five coins in 2026, streak of three or more. 4. Reported: 10, 30 and 120 minutes, streaks of 1 or 2, each coin, each year. One judged cell. No cost charged. A pass sends the rule to the venue-price desk.
-- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026. Settlement on the venue is an average of the last minute; the stand-in is close to it. · min n: 8000
-- pass: share >= 52.0% with t >= 3, and >= 51% in both 2022-2023 and 2024-2026
-- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. With about 11,000 streak times the standard error is near 0.5 points, so the bar sits about 4 standard errors from chance. The 10, 30 and 120 minute rows judge nothing. The expected value from the published horizon ratio, about 52.0%, is written down before the run.
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1053 · updown5-first-window-after-15m-streak
-
-**Claim.** After three or more same-way 15-minute windows, the first 5-minute window of the next quarter hour goes against the run at least 52.5% of the time on the averaging minute.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-25 (fiveminute): Five-minute window inside a fifteen-minute run, https://arxiv.org/pdf/2608.21888, https://arxiv.org/pdf/2607.09426
-- statistic: Reversal share in the first 5-minute window after a 15-minute run of three or more
-- null: share <= 50% in the first window
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the run (T-1042's code). 2. Runs from 15-minute windows ending at B. 3. One judged cell: window B to B+5. 4. Reported: B+5 to B+10, B+10 to B+15, the full 15 minutes, the same on closes, and the first window split by whether a 5-minute run of three or more agrees.
-- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026.  · min n: 15000
-- pass: share >= 52.5% with t >= 3, and >= 51.5% in BTC 2022-2025 and in the five coins of 2026 separately
-- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. The 2026 minutes were read before at both lengths, so BTC 2022-2025 must agree by itself. Expected value if spread evenly is stated first. The averaging minute drags the first window, not the other two.
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1054 · updown5-streak-move-size-tercile
 
 **Claim.** Among 5-minute runs of three or more, the third with the largest total move against recent volatility reverses at least 52.5% of the time on the averaging minute, and at least 1 point more often than the smallest third.
@@ -9743,19 +9762,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Window fixed by the ETF quote hours. Buy-and-hold gold rose over the sample, so the 09:31-to-close leg is shown beside it: a positive dark leg with an equal day leg per hour is trend, not a night effect. T-892's period reported alone. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1062 · night-prints-daily-bar-integrity-audit
-
-**Claim.** On sessions from 2026-12-07 Yahoo's daily open for the traded ETFs is still the regular-session open: the first night print appears as the open on at most 1% of informative fund-sessions.
-
-- kind: market-structure · origin: web sweep 2026-12-25 (nightstocks): Do the new night prints change the daily bars the paper arms rely on, https://www.nyse.com/publicdocs/nyse/markets/nyse-arca/rule-interpretations/2026/Extended_Hours_Trading_(Arca_Equities)_(11.10.2026).pdf, https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-u.s.-equities-overnight-trading-faq/cboe-edgx-equities-overnight-trading-faq, https://docs.alpaca.markets/us/docs/nms-exchanges-235-overnight-dec-6-2026-faq, https://www.wilmerhale.com/en/insights/client-alerts/20260929-23x5-trading-comes-to-us-exchanges-what-firms-should-know-before-launch
-- statistic: Informative fund-session: |ln(first SIP trade of the trade date / 09:30 opening auction print)| > 10 bp. Signature share = informative fund-sessions where Yahoo's open is within 1 bp of that first night trade and more than 5 bp from the auction print. Also the share with |ln(Yahoo open / auction print)| > 5 bp, post against pre, and the share of Yahoo highs or lows more than 5 bp outside the 09:30-16:00 SIP range.
-- null: Signature share > 1%.
-- procedure: 17 ETFs of the overnight rows. Sessions from 2026-12-07 against the 60 sessions before. Compare raw unadjusted prices. Refetch Yahoo five sessions later and compare. Then check that every harness taking 'the first bar of the day' filters to the 09:30 bar and that UTC-day grouping does not pull night bars.
-- data: Yahoo daily chart (keyless); Alpaca historical auctions and trades, feed=sip, Basic plan (key on the box). · min n: 200
-- pass: At least 60 informative fund-sessions, signature share <= 1%, and the share beyond 5 bp not more than 5 points above the pre period. A fail stops new overnight verdicts until opens are rebuilt from the auction print.
-- controls: Pre period as baseline. Thin funds listed one by one. A systematic vendor fault would hit almost every fund-session, so 14 sessions are enough. No return is computed.
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1063 · boats-night-spread-size-census
 
 **Claim.** On Blue Ocean after 2026-12-06 the median quoted half-spread of QQQ, IWM, SPY and GLD at five fixed night times is at most 2.0 bp with at least 100 shares at the touch on both sides.
@@ -9795,7 +9801,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Smoothing constant fixed at the paper's value. Starting value varied once (zero against the 48-month mean) and reported. A linear time trend as a placebo predictor: if it does as well, the pass is labelled uninformative.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (327)
+## Blocked (328)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -14355,6 +14361,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm.
 - blocked on: a host with the live Polymarket US stream (sportsbot, Kelly)
 - note: pre-registered 2026-12-25 before any paper order
+
+### T-1070 · kalshi-hourly-streak-reversal-at-price
+
+**Claim.** After three or more hours in a row that settled the same way, buying the other side of Kalshi's hourly BTC or ETH price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.
+
+- kind: market-structure · origin: T-1052 (55.0%; BTC 56.0%, and 56.0% on Bitstamp hourly closes as an independent check), user request 2026-12-24: keep developing and layering the short-window strategies
+- statistic: mean settled result per contract in cents, after Kalshi's taker fee of 7% x p x (1-p) rounded up to the cent on ten contracts, t clustered by UTC day
+- null: mean net result <= 0
+- procedure: 1. Hour values: the settlement value Kalshi published for each hourly KXBTCD and KXETHD event; end >= start is Up; a missing hour breaks the run. 2. Signal: a run of three or more ending at B. 3. Strike: the one nearest the value at B, the lower one on a tie. 4. After an up run buy NO, after a down run buy YES, at the ask that closes the one-minute candle ending B+60 s; the book must be two-sided and at most 5c wide, else the hour is dropped and counted. 5. Hold to settlement. One judged cell, both coins pooled.
+- data: Kalshi public historical markets and one-minute candles, 2025-12-01 to 2026-12-20, read by the approved reader or a source the desk already holds. No price in this window has been read for this rule. If hourly events cover less than this, the first available month is stated before scoring. · min n: 2000
+- pass: mean net > 0 with t >= 2.5, both halves of the period positive, and each coin above -0.5c
+- controls: Reported, not judged: the same hours after a run of one or two (should be near minus the fee), a resting bid at the best bid under the through-fill and every-fill bounds, the ask at 5 and 10 minutes, and run lengths 3, 4 and 5+. Power: about 1,900 signal hours a coin a year, so the error is near 1c; 56% against a fair price of 50c would leave about 3c after costs. A pass is a candidate for a paper arm, nothing more. Prior 0.15: at 15 minutes the same lean (53.5%) lost 1.08c as a taker (PS-014).
+- blocked on: hourly ladder prices (prediction desk)
+- note: pre-registered 2026-12-25 before any hourly price was read for this rule
 
 ## Parked (25)
 

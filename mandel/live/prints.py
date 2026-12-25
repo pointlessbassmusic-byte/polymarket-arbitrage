@@ -43,6 +43,25 @@ def _parse(body: dict) -> dict[str, dict]:
     return out
 
 
+def primary_auctions(payload: dict) -> dict[str, dict[str, dict]]:
+    """{symbol: {day: {open, close}}} from Alpaca's historical auctions (SIP): the price of the largest cross that day,
+    which is the primary listing exchange's. The feed also carries other exchanges' "official opens", some of them one
+    share: on 2026-12-15 QQQM's was 262.52 on Arca against the 48,239-share Nasdaq cross at 262.77. Conditions: O and Q
+    mark an open, 6 and M a close; a day with no cross print (O, 6) falls back to the largest official one."""
+    out: dict[str, dict[str, dict]] = {}
+    for sym, days in (payload.get("auctions") or {}).items():
+        for d in days:
+            row = {}
+            for name, key, cross in (("open", "o", "O"), ("close", "c", "6")):
+                got = [x for x in d.get(key) or [] if x.get("p") and x.get("s")]
+                got = [x for x in got if x.get("c") == cross] or got
+                if got:
+                    row[name] = float(max(got, key=lambda x: x["s"])["p"])
+            if row:
+                out.setdefault(sym, {})[str(d["d"])] = row
+    return out
+
+
 def official_prints(symbols: list[str], days: int = 10, client: Optional[httpx.Client] = None) -> dict[str, dict[str, dict]]:
     """{symbol: {YYYY-MM-DD: {open, close}}} for the last ``days`` sessions; a symbol Yahoo refuses is simply absent.
     ``days`` may be any count, not only the chart's named ranges (range=45d returned 45 daily bars, checked 2026-12-10).

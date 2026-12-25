@@ -45395,11 +45395,15 @@
     "pass": "share >= 52.0% with t >= 3, and >= 51% in both 2022-2023 and 2024-2026",
     "controls": "A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. With about 11,000 streak times the standard error is near 0.5 points, so the bar sits about 4 standard errors from chance. The 10, 30 and 120 minute rows judge nothing. The expected value from the published horizon ratio, about 52.0%, is written down before the run."
    },
-   "experiments": [],
+   "experiments": [
+    "b32_updown60"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-b19773cf"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fiveminute",
@@ -45441,11 +45445,15 @@
     "pass": "share >= 52.5% with t >= 3, and >= 51.5% in BTC 2022-2025 and in the five coins of 2026 separately",
     "controls": "A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. The 2026 minutes were read before at both lengths, so BTC 2022-2025 must agree by itself. Expected value if spread evenly is stated first. The averaging minute drags the first window, not the other two."
    },
-   "experiments": [],
+   "experiments": [
+    "b32_updown_nested"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-8e7749cf"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fiveminute",
@@ -45869,11 +45877,15 @@
     "pass": "At least 60 informative fund-sessions, signature share <= 1%, and the share beyond 5 bp not more than 5 points above the pre period. A fail stops new overnight verdicts until opens are rebuilt from the auction print.",
     "controls": "Pre period as baseline. Thin funds listed one by one. A systematic vendor fault would hit almost every fund-session, so 14 sessions are enough. No return is computed."
    },
-   "experiments": [],
+   "experiments": [
+    "b33_night_opens"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-43aeaf79"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "nightstocks",
@@ -46193,6 +46205,32 @@
    "results": [],
    "parent": "T-967",
    "notes": "pre-registered 2026-12-25 before any paper order"
+  },
+  {
+   "id": "T-1070",
+   "slug": "kalshi-hourly-streak-reversal-at-price",
+   "kind": "market-structure",
+   "claim": "After three or more hours in a row that settled the same way, buying the other side of Kalshi's hourly BTC or ETH price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.",
+   "origin": [
+    "T-1052 (55.0%; BTC 56.0%, and 56.0% on Bitstamp hourly closes as an independent check)",
+    "user request 2026-12-24: keep developing and layering the short-window strategies"
+   ],
+   "trial": {
+    "statistic": "mean settled result per contract in cents, after Kalshi's taker fee of 7% x p x (1-p) rounded up to the cent on ten contracts, t clustered by UTC day",
+    "null": "mean net result <= 0",
+    "procedure": "1. Hour values: the settlement value Kalshi published for each hourly KXBTCD and KXETHD event; end >= start is Up; a missing hour breaks the run. 2. Signal: a run of three or more ending at B. 3. Strike: the one nearest the value at B, the lower one on a tie. 4. After an up run buy NO, after a down run buy YES, at the ask that closes the one-minute candle ending B+60 s; the book must be two-sided and at most 5c wide, else the hour is dropped and counted. 5. Hold to settlement. One judged cell, both coins pooled.",
+    "data": "Kalshi public historical markets and one-minute candles, 2025-12-01 to 2026-12-20, read by the approved reader or a source the desk already holds. No price in this window has been read for this rule. If hourly events cover less than this, the first available month is stated before scoring.",
+    "min_n": 2000,
+    "pass": "mean net > 0 with t >= 2.5, both halves of the period positive, and each coin above -0.5c",
+    "controls": "Reported, not judged: the same hours after a run of one or two (should be near minus the fee), a resting bid at the best bid under the through-fill and every-fill bounds, the ask at 5 and 10 minutes, and run lengths 3, 4 and 5+. Power: about 1,900 signal hours a coin a year, so the error is near 1c; 56% against a fair price of 50c would leave about 3c after costs. A pass is a candidate for a paper arm, nothing more. Prior 0.15: at 15 minutes the same lean (53.5%) lost 1.08c as a taker (PS-014)."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "hourly ladder prices (prediction desk)",
+   "results": [],
+   "parent": "T-1052",
+   "notes": "pre-registered 2026-12-25 before any hourly price was read for this rule"
   }
  ]
 }
