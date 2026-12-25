@@ -937,7 +937,7 @@
    "parent": null,
    "family": "Coin Race: 15 cells (5 minutes x 3 edge levels) chosen on the fit half, one hold-out score; the buy-all/sell-all count, coin and side rows are descriptive",
    "registered_at": "2026-12-23",
-   "status": "registered (job ps032_job.py awaiting review and a run on the box reader)",
+   "status": "not_supported (nothing selected on the fit half; hold-out unread)",
    "prior": 0.12,
    "claim": "Usable-edge claim: Kalshi's Coin Race (KXCRYPTOLEAD15M, which of BTC, ETH, SOL, XRP and HYPE has the highest 15-minute return) is quoted by fewer makers than the five Up/Down markets, so when its ask is further than a fixed edge from the chance those five markets imply, buying it and holding to settlement pays after the fee.",
    "trial": {
@@ -953,7 +953,13 @@
    "amendments": [
     "2026-12-23, before the job was run or any race price was read, on Mandel's two conditions: (1) the job reads the series record and prints its fee type and multiplier; a pass is stated as conditional unless they are quadratic and 1. (2) The hold-out is also scored on orders whose race quote had a candle in that very minute, with the share carried from an earlier minute reported; a pass now also needs a positive mean on the orders that were not carried."
    ],
-   "results": []
+   "results": [
+    {
+     "at": "2026-12-25",
+     "verdict": "NOT SUPPORTED (nothing selected; hold-out unread)",
+     "summary": "Run on the box, read once, status complete, 1,286 calls (reports/PS-032_summary.json). 4,936 Coin Race windows; control passed: the race paid the coin with the top Up/Down return in 99.3% of 4,920 windows; fee quadratic x1. No fit cell reached n 100, a positive mean and t 1.5, so the hold-out was not scored. 14 of 15 fit cells were negative: at the 2c edge -1.1c to -4.8c a contract, worst at minute 11 (t -5.0). The one positive cell, minute 1 with an edge of 10c or more, was +3.5c on 103 orders (t 0.74). The race's own mid beat the model's Brier score at every minute in both halves, and by more later in the window, so an apparent edge is the model's error and not the race's. (The Brier rows on the hold-out half were registered as descriptive; no hold-out return was read.) Buying or selling all five for a locked profit over 1c appeared in 5 of 13,738 window-minutes with quotes on all five; the median was 13c to 23c short. The five spreads sum to 25c to 40c and a contract trades a median of 107 to 218 lots a window. No follow-up and no book-size record."
+    }
+   ]
   }
  ]
 }
