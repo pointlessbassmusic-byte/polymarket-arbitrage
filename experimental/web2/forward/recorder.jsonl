@@ -71,3 +71,4 @@
 {"kind": "settlement", "ts": "2026-12-24T10:51:03.793427+00:00", "ticker": "KXCBDTHAILAND-26DEC23-HOLD", "result": "yes"}
 {"kind": "heartbeat", "ts": "2026-12-24T10:51:03.876148+00:00", "kalshi_open_buckets": 160, "poly_open_buckets": 110, "rows": 0}
 {"kind": "heartbeat", "ts": "2026-12-25T10:51:04.861646+00:00", "kalshi_open_buckets": 175, "poly_open_buckets": 110, "rows": 0}
+{"kind": "heartbeat", "ts": "2026-12-26T10:50:59.531981+00:00", "kalshi_open_buckets": 175, "poly_open_buckets": 110, "rows": 0}
