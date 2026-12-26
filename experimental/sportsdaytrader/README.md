@@ -52,6 +52,9 @@ Also dropped (2026-12-26): following or fading a pre-match price move between 90
 (`harness/explore_rise.py`, 32 cells on two months already read). No cell is positive in both months except table-tennis
 players who fell 7c or more (+1.2c, +1.9c after the fee, t 0.6 and 0.8): too weak to register.
 
+Also dropped (2026-12-26): a resting buy 2c to 10c below the bid (`harness/explore_deep.py`, 20 rows, two months already read, queue
+ignored). Tennis and all underdogs lose or flip sign; table-tennis favourites 4c to 10c lower make +0.4c to +2.0c in both months, best t 1.0.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
