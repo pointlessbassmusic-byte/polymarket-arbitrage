@@ -39,7 +39,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-028 | table tennis: bet against a 70c+ favourite that collapses under 45c | 0.10 | **FAIL** | 12,040 unread matches: -4.39c a share, n 742, t -2.53; the +6.8c lead on 129 matches was chance |
 | SDT-029 | favourites in small tennis and table-tennis events, bought at the ask | 0.07 | **FAIL** | -0.80c tennis (n 6,106), -1.57c table tennis (n 10,763); underdogs -3.3c: the bias is real but smaller than spread plus fee |
 | SDT-030 | resting buy order on the favourite before the match, no spread or fee | 0.12 | recording | `harness/rest_paper.py`, queue model on traded shares; arm 1 on an unread month: inconclusive once voids are counted: tennis +0.36c (t 0.83), table tennis +0.92c (t 1.87) if every order fills, -2.2c and -3.6c on orders the price fell to |
-| SDT-031 | table tennis: back the player whose last ten results most outran their prices | 0.10 | recording | `harness/form_paper.py`; unread month 2026-09-23..10-22 as arm 1, `harness/form_score.py` |
+| SDT-031 | table tennis: back the player whose last ten results most outran their prices | 0.10 | **FAIL** | unread month 2026-09-23..10-22: -6.84c a share, n 626, t -3.56; coefficient changed sign (`harness/form_score.py`) |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | **FAIL** | five-minute CLV -1.32c, t -1.12 (n 98 of 100, re-priced, fee 0.11); -0.55c at 0.0695; `reports/SDT-007_tennis_fade.md` |
 
 ## Layout
