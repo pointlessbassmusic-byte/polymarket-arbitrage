@@ -48,6 +48,10 @@ Looked at in development and dropped, not registered (2026-12-26): betting again
 (`harness/explore_inverse.py`, `explore_inverse2.py`, 20 variants). +4.4c (t 2.5) as first found fell to about zero (n 554, t -0.01)
 when the fill waits for the next book and 10 shares. The model has no information either way: its books lose the trading cost.
 
+Also dropped (2026-12-26): following or fading a pre-match price move between 90 and 20 minutes before the start
+(`harness/explore_rise.py`, 32 cells on two months already read). No cell is positive in both months except table-tennis
+players who fell 7c or more (+1.2c, +1.9c after the fee, t 0.6 and 0.8): too weak to register.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
