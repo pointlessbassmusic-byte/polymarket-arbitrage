@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `f9116e72956f3ba9`). 1005 theories. supported 81, not_supported 375, inconclusive 70, untested 126, blocked 328, parked 25.
+Rendered from `registry.json` (hash `af926ecc99bdf850`). 1005 theories. supported 81, not_supported 376, inconclusive 70, untested 125, blocked 328, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1282,7 +1282,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-43aeaf79: supported — 0 of 212 informative fund-sessions had the first night trade as Yahoo's open; opens more than 5 bp from the listing exchange's cross 18.9% of the time since 2026-12-07 against 15.6% before; highs and lows outside the regular session 0.0%. QQQM's Yahoo open was off by more than 5 bp on 8 of 14 sessions, a Yahoo fault older than the night prints. First read; Yahoo is refetched after five sessions
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (375)
+## Not Supported (376)
 
 ### T-02 · longshot-bias
 
@@ -7089,6 +7089,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2ac226c3: not_supported — QQQ and IWM, 2061 nights: pre-market legs +1.01 bp (t 0.9), 15% of the night's +6.70 bp (90% range -19 to 37%); 19:55 to 04:15 +4.48 bp (t 4.1); close to 19:55 +1.22, 04:15 to 08:00 +0.91, 08:00 to 09:25 -0.04, 09:25 to 09:31 +0.13. Label: dark-leg premium. Quote mids, no cost, no trade
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1066 · smoothed-overnight-return-forecasts-premium-qqq-iwm
+
+**Claim.** The exponentially weighted average (lambda 1/121 a month) of past overnight log returns forecasts the next quarter's excess return of QQQ and of IWM with a negative sign.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-25 (nightstocks): Smoothed past overnight returns forecast the market, on QQQ and IWM, https://personal.lse.ac.uk/POLK/research/LPS_ClientelePerspectiveOnEquityPremium_20260603.pdf
+- statistic: Slope on the smoothed overnight return in a quarterly regression that also holds the smoothed intraday return; one-sided p from a bootstrap that imposes no predictability and keeps the predictor's persistence. Reported: the slope after replacing each signal by its residual on SPY's signal; 2024-2026 forecast errors against the historical mean.
+- null: Slope >= 0 for either fund.
+- procedure: Step 1, construction check: on SPY, 1997Q1 to 2023Q4 (108 quarters), the slope must be negative with |t| >= 3; if not, stop and fix the construction. Step 2: monthly overnight and intraday log returns from official opens and closes with dividends; start-up from the first 48 months' mean; forecasts from 48 months after each fund's start to 2026Q3. Step 3: one run per fund.
+- data: daily-history-SPY, daily-history-QQQ, daily-history-IWM; FRED TB3MS (keyless). · min n: 88
+- pass: Construction check passes, and slope < 0 with bootstrap one-sided p < 0.05 on both funds. The verdict text must say 'same history, not an independent sample'. It funds nothing by itself.
+- controls: Smoothing constant fixed at the paper's value. Starting value varied once (zero against the 48-month mean) and reported. A linear time trend as a placebo predictor: if it does as well, the pass is labelled uninformative.
+- harness: b35_smoothed_overnight
+- result X-4b982b98: inconclusive — the construction check failed: SPY 1997-2023 slope -1.80% a quarter per standard deviation, t -2.19 on 107 quarters (the paper reports -5.4 on 108); nothing else was read
+- result X-66e0dcc8: not_supported — slope per standard deviation of the smoothed overnight return: QQQ -5.40% a quarter (t -3.4, bootstrap p 0.025, 94 quarters; net of SPY's signal t -0.4; started at the mean t -4.1; 2024-26 error ratio 0.97); IWM -2.01% a quarter (t -2.1, bootstrap p 0.287, 89 quarters; net of SPY's signal t 0.7; started at the mean t -4.3; 2024-26 error ratio 1.12). SPY check t -4.6. Same history, not an independent sample
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1070 · kalshi-hourly-streak-reversal-at-price
 
 **Claim.** After three or more hours in a row that settled the same way, buying the other side of Kalshi's hourly BTC or ETH price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.
@@ -8186,7 +8202,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-123a5526: inconclusive — Early table on 14 nights, 60 needed: 20 of 20 judged cells are inside 2.0 bp and 100 shares; outside: none. Not a verdict
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (126)
+## Untested (125)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9812,19 +9828,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Alpaca feed=boats and feed=sip historical quotes (key on the box); Yahoo 60m NQ=F and ES=F (keyless, archived). · min n: 300
 - pass: Mean net > 0 with one-sided p < 0.05 clustered by night for QQQ, and mean net > 0 for SPY. If fewer than 1% of marks trigger, record 'priced from the future' and close the question.
 - controls: Stale quotes older than 60 s at the signal dropped and counted: a stale quote is the likeliest false gap. Leak check: the result must not depend on entering before t+60 s; the zero-delay number is reported as an upper bound only. One threshold, no grid. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1066 · smoothed-overnight-return-forecasts-premium-qqq-iwm
-
-**Claim.** The exponentially weighted average (lambda 1/121 a month) of past overnight log returns forecasts the next quarter's excess return of QQQ and of IWM with a negative sign.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-25 (nightstocks): Smoothed past overnight returns forecast the market, on QQQ and IWM, https://personal.lse.ac.uk/POLK/research/LPS_ClientelePerspectiveOnEquityPremium_20260603.pdf
-- statistic: Slope on the smoothed overnight return in a quarterly regression that also holds the smoothed intraday return; one-sided p from a bootstrap that imposes no predictability and keeps the predictor's persistence. Reported: the slope after replacing each signal by its residual on SPY's signal; 2024-2026 forecast errors against the historical mean.
-- null: Slope >= 0 for either fund.
-- procedure: Step 1, construction check: on SPY, 1997Q1 to 2023Q4 (108 quarters), the slope must be negative with |t| >= 3; if not, stop and fix the construction. Step 2: monthly overnight and intraday log returns from official opens and closes with dividends; start-up from the first 48 months' mean; forecasts from 48 months after each fund's start to 2026Q3. Step 3: one run per fund.
-- data: daily-history-SPY, daily-history-QQQ, daily-history-IWM; FRED TB3MS (keyless). · min n: 88
-- pass: Construction check passes, and slope < 0 with bootstrap one-sided p < 0.05 on both funds. The verdict text must say 'same history, not an independent sample'. It funds nothing by itself.
-- controls: Smoothing constant fixed at the paper's value. Starting value varied once (zero against the 48-month mean) and reported. A linear time trend as a placebo predictor: if it does as well, the pass is labelled uninformative.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Blocked (328)
