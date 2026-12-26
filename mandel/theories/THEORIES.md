@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `af926ecc99bdf850`). 1005 theories. supported 81, not_supported 376, inconclusive 70, untested 125, blocked 328, parked 25.
+Rendered from `registry.json` (hash `6d9847a5763b6f75`). 1005 theories. supported 81, not_supported 377, inconclusive 70, untested 126, blocked 326, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1282,7 +1282,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-43aeaf79: supported — 0 of 212 informative fund-sessions had the first night trade as Yahoo's open; opens more than 5 bp from the listing exchange's cross 18.9% of the time since 2026-12-07 against 15.6% before; highs and lows outside the regular session 0.0%. QQQM's Yahoo open was off by more than 5 bp on 8 of 14 sessions, a Yahoo fault older than the night prints. First read; Yahoo is refetched after five sessions
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (376)
+## Not Supported (377)
 
 ### T-02 · longshot-bias
 
@@ -6850,6 +6850,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a101e6bf: not_supported — hold-out from 2026-09-30, 38794 coin-windows on minute closes (a proxy for the 60-second settlement average): 1 momentum 48.44% (t -3.9); 2 last three minutes 49.13% (t -2.2); 3 BTC lead (other coins) 48.41% (t -3.4); 4 logistic 51.17% (t 2.9); 5 boosted trees 51.19% (t 3.3); 6 logistic, most confident fifth 51.83% (t 2.3). No predictor reaches 52% with both halves at 51%
 - note: pre-registered 2026-12-21: the user asked to assume a 52% predictor can be found and to start building; this measures whether one exists at the window open, where the venue's price is near 0.50 and about 2c of cost sets the 52% bar
 
+### T-967 · updown15-streak-maker-live
+
+**Claim.** A post-only resting bid at the best bid on the reversal side of a Polymarket US 15-minute crypto Up/Down market, placed at the window's open after three or more same-direction settled windows on that market, earns more than zero per filled contract after fees, judged on real fills at minimum size.
+
+- kind: execution-test · origin: user-2026-12-21-15m-markets, T-965, PS-014
+- statistic: primary: mean markout per filled contract, the venue mid 60 seconds after the fill minus the fill price, in cents, clustered by window close time. Secondary, reported: settlement profit per filled contract, fill share of orders placed, markout at 5 seconds and 5 minutes, and all of these split by streak length 3, 4 and 5+
+- null: mean 60-second markout <= 0
+- procedure: Stage 1, paper shadow, no money: the same rule logs the order it would have placed, the venue's best bid and ask at that second and each second for five minutes, and whether the public trade tape printed through the bid. At least 300 shadow orders before any live order. Stage 2, live, only by the user's own hand: one order per signal, minimum venue size, post-only, cancelled if unfilled two minutes into the window, held to settlement, never more than one open position per market, no adding to losers, no order outside the rule. Streaks are built from the venue's own settled results. Read once at 150 live fills.
+- data: Polymarket US order books, authenticated fills and settlements; the paper shadow's log · min n: 150
+- pass: mean 60-second markout > 0 with clustered t >= 2.0 at 150 fills, and settlement profit per fill not below -1c. A pass moves the rule to a larger paper book and a second 150-fill read; it does not by itself size anything up. A fail parks the rule
+- controls: registered 2026-12-21 before any shadow or live order; budget cap 50 US dollars of total realised loss, which halts the test for good; stored quotes bound the result between +2.74c (every bid filled) and -6.27c (bids price traded through) per PS-014, and this test exists to find where real fills fall; markout is the judged statistic because settlement profit on 150 half-dollar binaries cannot separate these cases; taker entry is not tested here (PS-014: -1.08c)
+- result the one read at 150 live fills, 2026-12-26 (pointless-repo telemetry aae1a5f, t967_read.txt)
+- note: pre-registered 2026-12-21: the user offered 50 dollars of live money on 2026-12-21 to refine a 15-minute strategy; PS-014 showed the only open version of the streak reversal is a resting order, which stored quotes cannot settle
+
 ### T-985 · weak-close-letf-demand-residual-dose
 
 **Claim.** Among weak-close entries in SPY, QQQ and IWM from 2006-07 to 2026-12, the net return rises with implied leveraged-ETF selling per dollar of 20-day volume, beyond what the size of the fall explains in each fund and each year.
@@ -8202,7 +8216,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-123a5526: inconclusive — Early table on 14 nights, 60 needed: 20 of 20 judged cells are inside 2.0 bp and 100 shares; outside: none. Not a verdict
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (125)
+## Untested (126)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9348,19 +9362,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: registered 2026-12-21 before any shadow row; forward only; record only; the sleeve's rule and T-959 are untouched; the daytrader child's backtest (DT-17 family: n 684, +18.3 bp, t 2.79, DSR 0.2-0.3 at N=1,112, picked as the top of 60 variants) is the prior, not part of this read; the threshold 0.30 and the 0.5 exit are the child's confirmed variant and are not tuned here
 - note: pre-registered 2026-12-21 before any shadow row exists: daytrader P15: a conditional exit lifted the weak-close trade to +18.3 bp at 1.8 sessions out of sample, but it was the best of 60 variants after 1,112 trials. Only unread forward signals can count.
 
-### T-967 · updown15-streak-maker-live
-
-**Claim.** A post-only resting bid at the best bid on the reversal side of a Polymarket US 15-minute crypto Up/Down market, placed at the window's open after three or more same-direction settled windows on that market, earns more than zero per filled contract after fees, judged on real fills at minimum size.
-
-- kind: execution-test · origin: user-2026-12-21-15m-markets, T-965, PS-014
-- statistic: primary: mean markout per filled contract, the venue mid 60 seconds after the fill minus the fill price, in cents, clustered by window close time. Secondary, reported: settlement profit per filled contract, fill share of orders placed, markout at 5 seconds and 5 minutes, and all of these split by streak length 3, 4 and 5+
-- null: mean 60-second markout <= 0
-- procedure: Stage 1, paper shadow, no money: the same rule logs the order it would have placed, the venue's best bid and ask at that second and each second for five minutes, and whether the public trade tape printed through the bid. At least 300 shadow orders before any live order. Stage 2, live, only by the user's own hand: one order per signal, minimum venue size, post-only, cancelled if unfilled two minutes into the window, held to settlement, never more than one open position per market, no adding to losers, no order outside the rule. Streaks are built from the venue's own settled results. Read once at 150 live fills.
-- data: Polymarket US order books, authenticated fills and settlements; the paper shadow's log · min n: 150
-- pass: mean 60-second markout > 0 with clustered t >= 2.0 at 150 fills, and settlement profit per fill not below -1c. A pass moves the rule to a larger paper book and a second 150-fill read; it does not by itself size anything up. A fail parks the rule
-- controls: registered 2026-12-21 before any shadow or live order; budget cap 50 US dollars of total realised loss, which halts the test for good; stored quotes bound the result between +2.74c (every bid filled) and -6.27c (bids price traded through) per PS-014, and this test exists to find where real fills fall; markout is the judged statistic because settlement profit on 150 half-dollar binaries cannot separate these cases; taker entry is not tested here (PS-014: -1.08c)
-- note: pre-registered 2026-12-21: the user offered 50 dollars of live money on 2026-12-21 to refine a 15-minute strategy; PS-014 showed the only open version of the streak reversal is a resting order, which stored quotes cannot settle
-
 ### T-968 · tennis-head-to-head-underdog-value
 
 **Claim.** A tennis underdog priced at 35% or less wins more often than the price implies when the two players' own past meetings are level or favour the underdog, so the head-to-head record carries information the closing price lacks.
@@ -9830,7 +9831,33 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Stale quotes older than 60 s at the signal dropped and counted: a stale quote is the likeliest false gap. Leak check: the result must not depend on entering before t+60 s; the zero-delay number is reported as an upper bound only. One threshold, no grid. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (328)
+### T-1068 · pmus-updown5-streak-bid-paper
+
+**Claim.** On Polymarket US 5-minute BTC, ETH and SOL Up/Down markets, one contract resting at the best bid against a run of three or more same-way windows, placed on the live book at the open and cancelled after 40 s, gains on the live mid over the 60 seconds after it fills and at settlement.
+
+- kind: market-structure · origin: user request 2026-12-24, T-965, T-967, T-1042, PS-014, PS-016, PS-033
+- statistic: mean 60-second mark per filled contract in cents (live mid less price paid, own side), t clustered by quarter hour. Beside it: settled result per fill, fill share, queue ahead, run length, coin, and orders over the price cap
+- null: mean mark <= 0 or t < 2.5
+- procedure: mandel/live/updown_core.py, sha256 12216bd5d0d5f1cc4f334da83e0ccd19c1fa333d2a593ed37763e875542c0776, run on paper by a host with the live stream. Entry, cap (bid at or under 0.50), spread, quote age, queue and fill rules are in that file and are not restated differently anywhere. Paper only: no order is sent. Expected before any fee or fill effect: the measured lean is 1.5 points (T-1042), so the arm starts with a low prior (0.12).
+- data: Polymarket US authenticated markets stream (books and trades) on the host; settlement values from the venue's own events. The keyless book is a copy up to 30 s old and is not used. · min n: 600
+- pass: first 600 filled orders at or under the cap: mean mark > 0 with t >= 2.5, positive in both halves, and mean settled result > 0. Read once; counts only before that
+- controls: Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm.
+- note: pre-registered 2026-12-25 before any paper order
+
+### T-1069 · pmus-updown15-streak-bid-paper
+
+**Claim.** On Polymarket US 15-minute BTC, ETH and SOL Up/Down markets, one contract resting at the best bid against a run of three or more same-way windows, placed on the live book at the open and cancelled after 120 s, gains on the live mid over the 60 seconds after it fills and at settlement.
+
+- kind: market-structure · origin: user request 2026-12-24, T-965, T-967, T-1042, PS-014, PS-016, PS-033
+- statistic: mean 60-second mark per filled contract in cents (live mid less price paid, own side), t clustered by quarter hour. Beside it: settled result per fill, fill share, queue ahead, run length, coin, and orders over the price cap
+- null: mean mark <= 0 or t < 2.5
+- procedure: mandel/live/updown_core.py, sha256 12216bd5d0d5f1cc4f334da83e0ccd19c1fa333d2a593ed37763e875542c0776, run on paper by a host with the live stream. Entry, cap (bid at or under 0.52), spread, quote age, queue and fill rules are in that file and are not restated differently anywhere. Paper only: no order is sent. The market is the same contract as Kalshi's 15-minute one (PS-006), so this arm never adds to a Kalshi bet: `route` names the one venue the order would go to, and the paired difference between venues on shared windows is reported. Prior 0.15: PS-014 put the bid between -6.3c and +2.7c depending on which orders fill.
+- data: Polymarket US authenticated markets stream (books and trades) on the host; settlement values from the venue's own events. The keyless book is a copy up to 30 s old and is not used. · min n: 300
+- pass: first 300 filled orders at or under the cap: mean mark > 0 with t >= 2.5, positive in both halves, and mean settled result > 0. Read once; counts only before that
+- controls: Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm.
+- note: pre-registered 2026-12-25 before any paper order
+
+## Blocked (326)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -14362,34 +14389,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: One read. Quoted spreads decide whether any overshoot could be traded, and that is reported, not judged. The first sessions are thin and are shown apart.
 - blocked on: Readable feed=bruce weekend quotes; 52 weekends (about the end of 2027)
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1068 · pmus-updown5-streak-bid-paper
-
-**Claim.** On Polymarket US 5-minute BTC, ETH and SOL Up/Down markets, one contract resting at the best bid against a run of three or more same-way windows, placed on the live book at the open and cancelled after 40 s, gains on the live mid over the 60 seconds after it fills and at settlement.
-
-- kind: market-structure · origin: user request 2026-12-24, T-965, T-967, T-1042, PS-014, PS-016, PS-033
-- statistic: mean 60-second mark per filled contract in cents (live mid less price paid, own side), t clustered by quarter hour. Beside it: settled result per fill, fill share, queue ahead, run length, coin, and orders over the price cap
-- null: mean mark <= 0 or t < 2.5
-- procedure: mandel/live/updown_core.py, sha256 12216bd5d0d5f1cc4f334da83e0ccd19c1fa333d2a593ed37763e875542c0776, run on paper by a host with the live stream. Entry, cap (bid at or under 0.50), spread, quote age, queue and fill rules are in that file and are not restated differently anywhere. Paper only: no order is sent. Expected before any fee or fill effect: the measured lean is 1.5 points (T-1042), so the arm starts with a low prior (0.12).
-- data: Polymarket US authenticated markets stream (books and trades) on the host; settlement values from the venue's own events. The keyless book is a copy up to 30 s old and is not used. · min n: 600
-- pass: first 600 filled orders at or under the cap: mean mark > 0 with t >= 2.5, positive in both halves, and mean settled result > 0. Read once; counts only before that
-- controls: Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm.
-- blocked on: a host with the live Polymarket US stream (sportsbot, Kelly)
-- note: pre-registered 2026-12-25 before any paper order
-
-### T-1069 · pmus-updown15-streak-bid-paper
-
-**Claim.** On Polymarket US 15-minute BTC, ETH and SOL Up/Down markets, one contract resting at the best bid against a run of three or more same-way windows, placed on the live book at the open and cancelled after 120 s, gains on the live mid over the 60 seconds after it fills and at settlement.
-
-- kind: market-structure · origin: user request 2026-12-24, T-965, T-967, T-1042, PS-014, PS-016, PS-033
-- statistic: mean 60-second mark per filled contract in cents (live mid less price paid, own side), t clustered by quarter hour. Beside it: settled result per fill, fill share, queue ahead, run length, coin, and orders over the price cap
-- null: mean mark <= 0 or t < 2.5
-- procedure: mandel/live/updown_core.py, sha256 12216bd5d0d5f1cc4f334da83e0ccd19c1fa333d2a593ed37763e875542c0776, run on paper by a host with the live stream. Entry, cap (bid at or under 0.52), spread, quote age, queue and fill rules are in that file and are not restated differently anywhere. Paper only: no order is sent. The market is the same contract as Kalshi's 15-minute one (PS-006), so this arm never adds to a Kalshi bet: `route` names the one venue the order would go to, and the paired difference between venues on shared windows is reported. Prior 0.15: PS-014 put the bid between -6.3c and +2.7c depending on which orders fill.
-- data: Polymarket US authenticated markets stream (books and trades) on the host; settlement values from the venue's own events. The keyless book is a copy up to 30 s old and is not used. · min n: 300
-- pass: first 300 filled orders at or under the cap: mean mark > 0 with t >= 2.5, positive in both halves, and mean settled result > 0. Read once; counts only before that
-- controls: Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm.
-- blocked on: a host with the live Polymarket US stream (sportsbot, Kelly)
-- note: pre-registered 2026-12-25 before any paper order
 
 ### T-1071 · kalshi-hourly-long-run-reversal-sol-xrp
 

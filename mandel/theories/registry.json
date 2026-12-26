@@ -41541,9 +41541,11 @@
    },
    "experiments": [],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "the one read at 150 live fills, 2026-12-26 (pointless-repo telemetry aae1a5f, t967_read.txt)"
+   ],
    "notes": "pre-registered 2026-12-21: the user offered 50 dollars of live money on 2026-12-21 to refine a 15-minute strategy; PS-014 showed the only open version of the streak reversal is a resting order, which stored quotes cannot settle"
   },
   {
@@ -46197,9 +46199,9 @@
     "controls": "Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm."
    },
    "experiments": [],
-   "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "a host with the live Polymarket US stream (sportsbot, Kelly)",
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
    "results": [],
    "parent": "T-1042",
    "notes": "pre-registered 2026-12-25 before any paper order"
@@ -46228,9 +46230,9 @@
     "controls": "Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm."
    },
    "experiments": [],
-   "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "a host with the live Polymarket US stream (sportsbot, Kelly)",
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
    "results": [],
    "parent": "T-967",
    "notes": "pre-registered 2026-12-25 before any paper order"
