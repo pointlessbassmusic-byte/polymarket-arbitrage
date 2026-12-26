@@ -11,9 +11,9 @@ def cal(n, y=1993):
 
 def test_smoothing_starts_at_the_mean_of_48_months():
     x = np.arange(60, dtype=float)
-    s = B.smooth(x)
+    s = B.smooth(x, None)
     assert np.isnan(s[46]) and s[47] == x[:48].mean() and s[48] == pytest.approx(s[47] + (48 - s[47]) / 121)
-    assert B.smooth(np.stack([x, x]))[1, 59] == s[59]
+    assert B.smooth(np.stack([x, x]), None)[1, 59] == s[59]
     assert B.smooth(np.ones(60), start=0.0)[59] == pytest.approx(1 - (120 / 121) ** 60)
 
 
@@ -27,14 +27,20 @@ def test_the_signal_never_sees_the_quarter_it_forecasts():
     assert B.smooth(on)[q[5]] == a
 
 
-def test_slope_is_the_regression_slope():
+def test_slope_is_the_regression_slope_with_a_newey_west_error():
     r = np.random.default_rng(1)
     x, z, e = r.normal(size=(3, 80))
     y = 0.5 * x - 0.3 * z + e
     Z = (x - x.mean()) / x.std()
     X = np.column_stack([np.ones(80), Z, z])
-    c, res = np.linalg.lstsq(X, y, rcond=None)[:2]
-    se = np.sqrt(res[0] / 77 * np.linalg.inv(X.T @ X)[1, 1])
+    c = np.linalg.lstsq(X, y, rcond=None)[0]
+    u = X * (y - X @ c)[:, None]
+    M = u.T @ u
+    for k in range(1, 5):
+        G = u[k:].T @ u[:-k]
+        M = M + (1 - k / 5) * (G + G.T)
+    I = np.linalg.inv(X.T @ X)
+    se = np.sqrt((I @ M @ I)[1, 1])
     b, t = B.slope(y, x, z)
     assert b == pytest.approx(c[1]) and t == pytest.approx(c[1] / se)
 

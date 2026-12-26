@@ -46093,11 +46093,15 @@
     "pass": "Construction check passes, and slope < 0 with bootstrap one-sided p < 0.05 on both funds. The verdict text must say 'same history, not an independent sample'. It funds nothing by itself.",
     "controls": "Smoothing constant fixed at the paper's value. Starting value varied once (zero against the 48-month mean) and reported. A linear time trend as a placebo predictor: if it does as well, the pass is labelled uninformative."
    },
-   "experiments": [],
+   "experiments": [
+    "b35_smoothed_overnight"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-4b982b98"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "nightstocks",
