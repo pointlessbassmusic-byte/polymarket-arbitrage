@@ -75013,6 +75013,24 @@
    "parked_reason": "",
    "in_git": false,
    "schema": ""
+  },
+  "fred-TB3MS": {
+   "name": "fred-TB3MS",
+   "kind": "data",
+   "path": "mandel/archive/data/fred-TB3MS.jsonl.gz",
+   "created_at": "2026-12-26T01:31:06.614713+00:00",
+   "rows": 443,
+   "bytes": 4816,
+   "sha256": "137cc1dd01dfc21946d9a2c91ad97e66a8255a5ccc1a2e9104eaca5b9ce14ff0",
+   "tags": [
+    "T-1066",
+    "fred",
+    "rates"
+   ],
+   "recipe": "GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS (keyless), rows from 1990, pulled 2026-12-26; monthly average of the 3-month Treasury bill, percent a year. available_at is set to the 5th of the next month. Used only as the bill return subtracted from past months, never as a predictor.",
+   "parked_reason": "",
+   "in_git": true,
+   "schema": "value = {day (month start), value (percent a year)}"
   }
  }
 }
