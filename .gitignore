@@ -2130,3 +2130,6 @@ mandel/archive/data/french-size-daily.jsonl.gz
 mandel/archive/data/night-open-check-*.jsonl.gz
 mandel/archive/data/night-marks-*.jsonl.gz
 mandel/archive/data/night-boats-*.jsonl.gz
+# T-1058 / T-1072: third-party book recording (size) and Coinbase candles (terms): local only
+mandel/archive/data/intl-updown5-books-*.jsonl.gz
+mandel/archive/data/coinbase-5m-*.jsonl.gz

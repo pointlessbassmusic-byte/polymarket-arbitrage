@@ -75031,6 +75031,41 @@
    "parked_reason": "",
    "in_git": true,
    "schema": "value = {day (month start), value (percent a year)}"
+  },
+  "coinbase-5m-HYPE-BNB-2026-04-05": {
+   "name": "coinbase-5m-HYPE-BNB-2026-04-05",
+   "kind": "data",
+   "path": "mandel/archive/data/coinbase-5m-HYPE-BNB-2026-04-05.jsonl.gz",
+   "created_at": "2026-12-26T01:51:56.819365+00:00",
+   "rows": 25207,
+   "bytes": 591124,
+   "sha256": "bf2827ca5424c2bdb4bb4eea5220ae1533a83f42ddb49b9e86ec31862ff6cb08",
+   "tags": [
+    "coinbase",
+    "crypto"
+   ],
+   "recipe": "python3 -m mandel.data.updown5_books: Coinbase Exchange public candles, granularity 300, 2026-04-05..05-18",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": ""
+  },
+  "intl-updown5-books-2026-04-05": {
+   "name": "intl-updown5-books-2026-04-05",
+   "kind": "data",
+   "path": "mandel/archive/data/intl-updown5-books-2026-04-05.jsonl.gz",
+   "created_at": "2026-12-26T01:52:44.469052+00:00",
+   "rows": 89233,
+   "bytes": 25115886,
+   "sha256": "e6ddb52c5354c823ed8f5d8e331beaae8f8167ce013ee00a313cc422e78f2a4c",
+   "tags": [
+    "crypto",
+    "reference-only",
+    "updown5"
+   ],
+   "recipe": "python3 -m mandel.data.updown5_books <dir>: https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets at 42d917dc8e3205dde8ac909792af0cce2d715c9f, CC0",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {coin, t (window start), outcome (inferred by the recorder), s (seconds), bu, au, bd, ad (tenths of a cent)}"
   }
  }
 }
