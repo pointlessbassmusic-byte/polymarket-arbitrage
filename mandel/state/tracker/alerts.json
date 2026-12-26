@@ -172,11 +172,11 @@
   "severity": "info",
   "kind": "box-report",
   "node": "box:paths",
-  "message": "box branches as read 2026-12-26T01:10Z: paper/journal 2026-12-24T22:00Z; capture/status 2026-12-26T00:30Z; live/journal not yet seen; pairs/journal 2026-12-25T22:10Z; kalshi/status 2026-12-26T00:40Z; rec/pmus-pools 2026-12-25T03:43Z; sports/telemetry 2026-12-25T20:31Z (as of the sibling checkout's last fetch); control/desk last written 2026-12-22T07:47Z, 3.7 days before this read (written from here and only read by the box: its age is reported and it is never an alert)",
+  "message": "box branches as read 2026-12-26T02:41Z: paper/journal 2026-12-24T22:00Z; capture/status 2026-12-26T00:30Z; live/journal not yet seen; pairs/journal 2026-12-25T22:10Z; kalshi/status 2026-12-26T00:40Z; rec/pmus-pools 2026-12-25T03:43Z; sports/telemetry 2026-12-26T01:31Z (as of the sibling checkout's last fetch); control/desk last written 2026-12-22T07:47Z, 3.8 days before this read (written from here and only read by the box: its age is reported and it is never an alert)",
   "affected": "",
   "n_affected": 0,
   "action": "none: this line reports and the box alerts above it, when there are any, say what to do",
-  "checked_at": "2026-12-26T01:10:36+00:00",
+  "checked_at": "2026-12-26T02:41:30+00:00",
   "paths": {
    "paper/journal": {
     "last_push": "2026-12-24T22:00:08+00:00",
@@ -203,7 +203,7 @@
     "state": "on time"
    },
    "sports/telemetry": {
-    "last_push": "2026-12-25T20:31:20+00:00",
+    "last_push": "2026-12-26T01:31:33+00:00",
     "state": "not watched"
    },
    "control/desk": {

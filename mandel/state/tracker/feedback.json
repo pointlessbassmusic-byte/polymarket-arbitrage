@@ -1,5 +1,5 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "grades": {
   "F": 2,
   "D": 3,
@@ -8,7 +8,7 @@
   "A": 7,
   "-": 7
  },
- "supported": 74,
+ "supported": 82,
  "converted": 28,
  "reaching_live": 6,
  "lineage": [
@@ -529,9 +529,13 @@
   }
  ],
  "backlog_underlying": [
-  "T-552"
+  "T-552",
+  "T-1022",
+  "T-1023",
+  "T-1052",
+  "T-1053"
  ],
- "backlog_options": 18,
+ "backlog_options": 22,
  "findings": 27,
- "tradeable": 47
+ "tradeable": 55
 }
