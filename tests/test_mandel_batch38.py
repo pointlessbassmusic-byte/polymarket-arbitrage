@@ -57,3 +57,10 @@ def test_voids_count_at_what_they_paid_and_the_bar_needs_both_periods():
     assert B.judge([{**x, "r": x["r"] if x["date"] < B.SPLIT else -.01} for x in v])[0] == "inconclusive"
     assert B.judge([{**x, "r": -x["r"]} for x in v])[0] == "not_supported"
     assert B.judge(v[:100])[0] == "inconclusive"
+
+
+def test_one_player_on_three_tours_is_one_history():
+    def m(slug, a, b, i, day):
+        return {"slug": slug, "period": "FT", "start": f"2026-09-{day:02d}T10:00:00Z", "score": "6-4, 6-4", "long": {"id": i, "name": a}, "short": {"id": i + 1, "name": b}}
+    H = B.history([m("aec-atp-x", "Joao Pérez Silva", "A B", 1, 3), m("aec-itfme-y", "Joao Perez Silva", "C D", 50, 2), m("aec-utr-z", "Perez Silva, Joao", "E, F", 90, 1)])
+    assert [x[1] for x in H[B.key("Joao Perez Silva")]] == ["utr", "itfme", "atp"]

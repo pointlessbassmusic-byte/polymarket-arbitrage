@@ -8,6 +8,7 @@ the whole sample is judged, and both periods must be above zero. Voided matches 
 
 from __future__ import annotations
 
+import unicodedata
 from collections import defaultdict
 from datetime import datetime
 
@@ -20,6 +21,14 @@ MIN_N, T_PASS, MAX_SPREAD, STOP_S = 150, 2.5, 0.03, 120
 WIDE, BACK_OFF = 0.05, 0.02
 H, DAY = 3600, 86400
 LEVEL = {"atp": 2, "wta": 2, "itfme": 1, "itfwo": 1, "utr": 0}
+
+
+def key(name: str) -> str:
+    """One key a person: the venue gives a player another id on every tour, and UTR writes 'Last, First'."""
+    n = name or ""
+    if n.count(",") == 1:
+        n = " ".join(reversed(n.split(",")))
+    return "".join(c for c in unicodedata.normalize("NFKD", n.lower()) if c.isalpha())
 
 
 def paid(px) -> float | None:
@@ -40,7 +49,7 @@ def unique(rows: list) -> list:
 
 
 def history(results: list) -> dict:
-    """{player: [(start, league, sets played)]}: loads only, never who won. Finished matches."""
+    """{player key: [(start, league, sets played)]}: loads only, never who won. Finished matches."""
     out, seen = defaultdict(list), set()
     for r in results:
         if r["slug"] in seen or r["period"] != "FT" or not r["start"]:
@@ -48,7 +57,7 @@ def history(results: list) -> dict:
         seen.add(r["slug"])
         t = datetime.fromisoformat(r["start"].replace("Z", "+00:00")).timestamp()
         for k in ("long", "short"):
-            out[r[k]["id"]].append((t, r["slug"].split("-")[1], len(sets(r["score"]))))
+            out[key(r[k]["name"])].append((t, r["slug"].split("-")[1], len(sets(r["score"]))))
     return {k: sorted(v) for k, v in out.items()}
 
 
@@ -91,7 +100,7 @@ def trait_bets(rule: str, rows: list, results: list) -> list:
         lg = r["slug"].split("-")[1]
         if r["tag"] != "tennis" or lg not in LEVEL or g is None or v is None:
             continue
-        s = pick(rule, Hs.get(g["long"]["id"], []), Hs.get(g["short"]["id"], []), lg, r["t0"])
+        s = pick(rule, Hs.get(key(g["long"]["name"]), []), Hs.get(key(g["short"]["name"]), []), lg, r["t0"])
         if s is None or not 0.05 <= v[s] <= 0.95:
             continue
         p, w = v[s], paid(r["px"]) if s == 0 else 1 - paid(r["px"])

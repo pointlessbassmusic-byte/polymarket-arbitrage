@@ -47449,9 +47449,11 @@
     "b38_two_sided"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-88e8cdff"
+   ],
    "parent": "T-992",
    "notes": "pre-registered 2026-12-26"
   },
@@ -47476,9 +47478,11 @@
     "b38_tired"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-b67b161e"
+   ],
    "parent": "T-992",
    "notes": "pre-registered 2026-12-26"
   },
@@ -47503,9 +47507,11 @@
     "b38_class_drop"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-24e01e0b"
+   ],
    "parent": "T-992",
    "notes": "pre-registered 2026-12-26"
   },
@@ -47530,9 +47536,11 @@
     "b38_layoff"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-2add5a5b"
+   ],
    "parent": "T-992",
    "notes": "pre-registered 2026-12-26"
   }
