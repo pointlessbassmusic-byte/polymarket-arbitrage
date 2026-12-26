@@ -56,7 +56,7 @@ Also dropped (2026-12-26): a resting buy 2c to 10c below the bid (`harness/explo
 ignored). Tennis and all underdogs lose or flip sign; table-tennis favourites 4c to 10c lower make +0.4c to +2.0c in both months, best t 1.0.
 
 Also dropped (2026-12-26): resting buys on both players at once to collect the spread (`harness/explore_twoside.py`, 24 rows, two months
-already read). Both sides fill in only 4% to 9% of the filled 1c-spread pairs. The one-sided rest loses: tennis -0.3c to -1.7c held to the end,
+already read). Both sides fill in only 3% to 9% of the 1c-spread pairs with a fill. All fills together lose (touch fill rule): tennis -0.3c to -1.7c held to the end,
 table tennis -2.6c to -3.6c, worse if sold before the start. The few positive wide-spread rows do not hold in both months or rest on under 160 pairs.
 
 ## Layout
