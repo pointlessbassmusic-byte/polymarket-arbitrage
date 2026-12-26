@@ -68,6 +68,10 @@ Also dropped (2026-12-26): placing the resting buy on the favourite earlier or l
 months, except placed 15 and 8 minutes before under the generous fill rule (0.0c to +1.8c, t under 0.9), which turns negative in one month under the strict one.
 The cross-venue comparison with Kalshi is parked for good: one more public read, 16 hours after the last, was answered 429.
 
+Also dropped (2026-12-26): telling good resting fills from bad ones when they fill (`harness/explore_close.py`, 24 rows, two months already read):
+by wait, price, spread, or a sudden drop of 3c. Fills on a sudden drop lose in both sports and both months (-0.7c to -3.7c), but leaving them out does not
+make the rest pay. Only tennis orders placed at a spread of 2c or more are clearly up in both months (+7.0c, +2.2c, n 84 and 74): too few to register.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
