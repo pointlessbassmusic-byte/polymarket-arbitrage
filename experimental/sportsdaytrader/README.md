@@ -73,6 +73,10 @@ Also dropped (2026-12-26): telling good resting fills from bad ones when they fi
 by wait, price, spread, or a sudden drop of 3c. Fills on a sudden drop lose in both sports and both months (-0.7c to -3.7c), but leaving them out does not
 make the rest pay. Only tennis orders placed at a spread of 2c or more are clearly up in both months (+7.0c, +2.2c, n 84 and 74): too few to register.
 
+Lopsided order size during play (`harness/explore_imb_live.py`, 22 to 26 December, 12 variants, two date halves): backing the side with 200+
+shares and 3, 10 or 30 times the other lost after costs in 21 of 24 cells, table tennis in all 12. Dropped. It is a mark against SDT-035,
+which makes the same claim before the start; that test runs on unchanged.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
