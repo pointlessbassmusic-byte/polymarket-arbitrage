@@ -42,6 +42,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-031 | table tennis: back the player whose last ten results most outran their prices | 0.10 | **FAIL** | unread month 2026-09-23..10-22: -6.84c a share, n 626, t -3.56; coefficient changed sign (`harness/form_score.py`) |
 | SDT-032 | tour doubles favourites at the ask | 0.12 | **FAIL** | 795 unread favourites before 2026-10-23: -0.15c net (t -0.10), lean over the mid +1.9c (t 1.25); `harness/dbl_score.py`; same-day rematch and daily load in table tennis were stopped in development |
 | SDT-033 | esoccer three-way sets below their payout, in real size | 0.03 | recording | `harness/set_paper.py`; the gaps in the minute history sit on best prices of under one share |
+| SDT-034 | table tennis: buy the strong favourite after a longshot (5-20c) surges 1.5 times | 0.08 | recording | arm 1 on unread in-play rows: +0.14c a share, n 120, t 0.03: alive by the letter of the rule, no evidence; forward book `harness/surge_paper.py`, read at 200 signals |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | **FAIL** | five-minute CLV -1.32c, t -1.12 (n 98 of 100, re-priced, fee 0.11); -0.55c at 0.0695; `reports/SDT-007_tennis_fade.md` |
 
 Looked at in development and dropped, not registered (2026-12-26): betting against the real-time table-tennis model
@@ -58,6 +59,9 @@ ignored). Tennis and all underdogs lose or flip sign; table-tennis favourites 4c
 Also dropped (2026-12-26): resting buys on both players at once to collect the spread (`harness/explore_twoside.py`, 24 rows, two months
 already read). Both sides fill in only 3% to 9% of the 1c-spread pairs with a fill. All fills together lose (touch fill rule): tennis -0.3c to -1.7c held to the end,
 table tennis -2.6c to -3.6c, worse if sold before the start. The few positive wide-spread rows do not hold in both months or rest on under 160 pairs.
+
+Also dropped (2026-12-26): buying the underdog and leaving a resting sell at 1.25 to 3 times the price (`harness/explore_target.py`, two months
+already read). Every row loses after costs, and almost every target does worse than holding: the price jumps 2c to 9c past the target.
 
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
