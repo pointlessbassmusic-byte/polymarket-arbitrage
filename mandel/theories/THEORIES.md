@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `8b790f5eacf63b56`). 1029 theories. supported 82, not_supported 378, inconclusive 70, untested 141, blocked 333, parked 25.
+Rendered from `registry.json` (hash `f31c2a1248c52b1c`). 1029 theories. supported 82, not_supported 378, inconclusive 71, untested 140, blocked 333, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -7163,7 +7163,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-34eed824: not_supported — breakaway side's result less its mid -0.13c (t -0.2, n 3220), halves -0.40 and +0.30; worst-case fills -4.62c (t -4.3, n 1843), every accepted order +1.29c (t 1.5, n 2775). Outcomes agree with Coinbase in 96.1% of windows; 0 of 320 coin-days dropped. Reference venue only, no trade there
 - note: pre-registered 2026-12-26; only the dataset's description and file sizes had been read. No trade on that venue is proposed
 
-## Inconclusive (70)
+## Inconclusive (71)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -8246,7 +8246,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-123a5526: inconclusive — Early table on 14 nights, 60 needed: 20 of 20 judged cells are inside 2.0 bp and 100 shares; outside: none. Not a verdict
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (141)
+### T-1074 · muni-cef-january-xmpt-vs-mub
+
+**Claim.** Buying XMPT at the official close of the last December session and selling at the close of the last January session earns more than its trailing-beta position in MUB by at least 0.75 percentage points on average, net of 10 basis points per side, over the 15 Januaries 2012-2026.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-26 (closedend): The same January, in one ETF that holds the funds, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://www.bus.umich.edu/pdf/mitsui/workshopdocs/ZhengJanuaryEffect.pdf, https://index-docs.vettafi.com/Factsheets/CEFMX%20Factsheet.pdf, https://www.ftportfolios.com/Commentary/Insights/2026/10/6/third-quarter-2026
+- statistic: Mean over years of r(XMPT) - beta x r(MUB) - 0.20%, total returns, beta from weekly returns over the trailing 104 weeks ending in November (at least 18 weeks for the first year).
+- null: Mean <= 0, one-sided, against 10,000 draws that take one non-January calendar month from each February-January year with the same beta rule.
+- procedure: Compute beta on weekly total returns over the trailing 104 weeks to the last November close (at least 18 weeks for the first year). Enter at the last December close, exit at the last January close. Subtract 20 basis points for the round trip of XMPT. MUB is a benchmark, not a traded leg. Reported only: count of positive years, median, mean without the best year, HYD blended in the benchmark, loss years against the others, entry one session earlier.
+- data: Yahoo daily history of XMPT (2011-07-13 on) and MUB, with distributions. Fund costs are already in the XMPT price. · min n: 15
+- pass: Mean net excess >= 0.75 points with one-sided p < 0.05 over the 15 Januaries, and mean > 0 over 2020-2026. A miss is 'inconclusive' while the 90% interval still holds 1 point, otherwise 'not supported'.
+- controls: One window, fixed here. With 15 years and a yearly spread near 2.6 points (derived from the paper's p-value, so approximate) the standard error is about 0.67: a true effect of 1 point usually fails. The index rebalances on the last business day of December, so the entry close can carry that flow. Holm across this test, the NAV-gap test and the PCEF test.
+- harness: b37_muni_january
+- result X-4fc176de: inconclusive — XMPT less beta x MUB in January, net of 0.20%: +0.60 points a year (t 0.9, one-sided p 0.018 against other months, 10 of 15 years positive, median +0.24, without the best year +0.32, 2020-2026 -0.67); 90% interval -0.56 to +1.75; other months average -0.14; with half HYD in the benchmark +0.50
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (140)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9885,20 +9900,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Yahoo daily closes and distributions for the shares; Yahoo daily closes for the X...X NAV symbols; Nasdaq Trader otherlisted.txt for the list. · min n: 26
 - pass: Mean January excess >= 1.0 point with permutation p < 0.05 over the 26 turns, and mean > 0 in the seven Januaries 2020-2026. If the seven fail, the verdict is not supported whatever the long sample says.
 - controls: Each year is one event: no fund-level t-statistic. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. January against other months of the same funds removes a constant bias, not a seasonal one, so the XMPT test is the check. NAV staleness: repeat with the NAV one session later at both ends. Year-end bid bounce: repeat on closing midpoints for the years with quotes; a gain under 1 point that halves on midpoints is not a pass. Holm across this test, the XMPT test and the PCEF test.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1074 · muni-cef-january-xmpt-vs-mub
-
-**Claim.** Buying XMPT at the official close of the last December session and selling at the close of the last January session earns more than its trailing-beta position in MUB by at least 0.75 percentage points on average, net of 10 basis points per side, over the 15 Januaries 2012-2026.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-26 (closedend): The same January, in one ETF that holds the funds, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://www.bus.umich.edu/pdf/mitsui/workshopdocs/ZhengJanuaryEffect.pdf, https://index-docs.vettafi.com/Factsheets/CEFMX%20Factsheet.pdf, https://www.ftportfolios.com/Commentary/Insights/2026/10/6/third-quarter-2026
-- statistic: Mean over years of r(XMPT) - beta x r(MUB) - 0.20%, total returns, beta from weekly returns over the trailing 104 weeks ending in November (at least 18 weeks for the first year).
-- null: Mean <= 0, one-sided, against 10,000 draws that take one non-January calendar month from each February-January year with the same beta rule.
-- procedure: Compute beta on weekly total returns over the trailing 104 weeks to the last November close (at least 18 weeks for the first year). Enter at the last December close, exit at the last January close. Subtract 20 basis points for the round trip of XMPT. MUB is a benchmark, not a traded leg. Reported only: count of positive years, median, mean without the best year, HYD blended in the benchmark, loss years against the others, entry one session earlier.
-- data: Yahoo daily history of XMPT (2011-07-13 on) and MUB, with distributions. Fund costs are already in the XMPT price. · min n: 15
-- pass: Mean net excess >= 0.75 points with one-sided p < 0.05 over the 15 Januaries, and mean > 0 over 2020-2026. A miss is 'inconclusive' while the 90% interval still holds 1 point, otherwise 'not supported'.
-- controls: One window, fixed here. With 15 years and a yearly spread near 2.6 points (derived from the paper's p-value, so approximate) the standard error is about 0.67: a true effect of 1 point usually fails. The index rebalances on the last business day of December, so the entry close can carry that flow. Holm across this test, the NAV-gap test and the PCEF test.
-- harness: b37_muni_january
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1076 · muni-cef-loser-january-gradient

@@ -3,7 +3,7 @@
 "theories_unmatched": [],
 "stats": {
 "nodes": 437,
-"edges": 4829,
+"edges": 4833,
 "documents": 83,
 "layers": {
 "substrate": 97,
@@ -2741,9 +2741,9 @@
 "supported": 7,
 "not_supported": 39,
 "blocked": 20,
-"inconclusive": 6,
+"inconclusive": 7,
 "parked": 1,
-"untested": 5
+"untested": 4
 }
 }
 }
@@ -2827,7 +2827,8 @@
 "verdicts": {
 "Mandel's tested theories": {
 "blocked": 4,
-"untested": 7
+"untested": 6,
+"inconclusive": 1
 }
 }
 }
@@ -9002,8 +9003,8 @@
 "not_supported": 132,
 "supported": 33,
 "parked": 3,
-"inconclusive": 25,
-"untested": 140
+"inconclusive": 26,
+"untested": 139
 },
 "Children's research ledger": {
 "FAIL": 1,
@@ -11766,7 +11767,7 @@
 "meta": {
 "status": "active",
 "report_count": 10,
-"guidance_count": 9
+"guidance_count": 10
 }
 },
 {
@@ -11794,7 +11795,7 @@
 "meta": {
 "status": "active",
 "report_count": 15,
-"guidance_count": 0
+"guidance_count": 1
 }
 },
 {
@@ -48302,6 +48303,22 @@
 "label": "the child's reports mention it 1 time"
 },
 {
+"s": "child:Guide",
+"t": "k:closed_end_fund",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:Guide",
+"t": "k:municipal_bonds",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
 "s": "child:daytrader",
 "t": "k:forking_paths",
 "type": "evidence",
@@ -48631,7 +48648,23 @@
 },
 {
 "s": "child:sportsdaytrader",
+"t": "k:settlement_rule_divergence",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:sportsdaytrader",
 "t": "k:match_fixing_risk",
+"type": "evidence",
+"sign": 1,
+"w": 1.6931471805599454,
+"label": "the child's reports mention it 1 time"
+},
+{
+"s": "child:sportsdaytrader",
+"t": "k:closing_mid_control",
 "type": "evidence",
 "sign": 1,
 "w": 1.6931471805599454,
@@ -48971,7 +49004,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 6.0,
-"label": "218 blocked, 140 untested, 132 not supported, 33 supported, 25 inconclusive, 3 parked (33 of 165 decided passed)"
+"label": "218 blocked, 139 untested, 132 not supported, 33 supported, 26 inconclusive, 3 parked (33 of 165 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -49259,7 +49292,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 5.3694478524670215,
-"label": "39 not supported, 20 blocked, 7 supported, 6 inconclusive, 5 untested, 1 parked (7 of 46 decided passed)"
+"label": "39 not supported, 20 blocked, 7 supported, 7 inconclusive, 4 untested, 1 parked (7 of 46 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -50323,7 +50356,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 3.4849066497880004,
-"label": "7 untested, 4 blocked"
+"label": "6 untested, 4 blocked, 1 inconclusive"
 },
 {
 "s": "stream:theories",
