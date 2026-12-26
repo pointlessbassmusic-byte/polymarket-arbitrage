@@ -48,6 +48,8 @@ if __name__ == "__main__":
         line(f"{s} (b) only orders the price fell to", [(o["t"], o["v"] - o["px"]) for o in D[s] if o["hit"]])
         line(f"{s} orders the price did not fall to", [(o["t"], o["v"] - o["px"]) for o in D[s] if not o["hit"]])
         line(f"{s} B: result minus last pre-start mid", [(o["t"], o["v"] - o["mid"]) for o in D[s]])
+        for h, w in ((True, "hit"), (False, "not hit")):      # Mandel's check: does B hold for the orders that fill?
+            line(f"{s} B, {w}", [(o["t"], o["v"] - o["mid"]) for o in D[s] if o["hit"] == h])
         line(f"{s} C: last mid minus order price, all", [(o["t"], o["mid"] - o["px"]) for o in D[s]])
         line(f"{s} C, orders the price fell to", [(o["t"], o["mid"] - o["px"]) for o in D[s] if o["hit"]])
         for lg in sorted({o["lg"] for o in D[s]}):
