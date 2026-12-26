@@ -31,7 +31,7 @@
   "group": "Paper",
   "progress": 0.4667,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-560",
@@ -190,7 +190,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-542",
@@ -215,7 +215,7 @@
   "group": "Forward record",
   "progress": 0.1,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-541",
@@ -240,7 +240,7 @@
   "group": "Forward record",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-543",
@@ -265,7 +265,7 @@
   "group": "Forward record",
   "progress": 0.1333,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-565",
@@ -290,7 +290,7 @@
   "group": "Forward record",
   "progress": 0.8611,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-566",
@@ -315,7 +315,7 @@
   "group": "Forward record",
   "progress": 0.155,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-573",
@@ -340,7 +340,7 @@
   "group": "Forward record",
   "progress": 0.155,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-576",
@@ -365,7 +365,7 @@
   "group": "Paper",
   "progress": 0.0417,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-567",
@@ -390,7 +390,7 @@
   "group": "Paper",
   "progress": 0.037,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-568",
@@ -636,7 +636,7 @@
   "group": "Paper",
   "progress": 0.0556,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-957",
@@ -663,7 +663,7 @@
   "group": "Paper",
   "progress": 0.05,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-959",
@@ -700,7 +700,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-963",
@@ -753,7 +753,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-958",
@@ -780,7 +780,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-744",
@@ -803,6 +803,7 @@
   "fill_gap_bp_mean": null,
   "fill_gap_bp_upper95": null,
   "fill_gap_n": 0,
+  "yahoo_gap_bp_mean": null,
   "auction_fill_share": null,
   "unfilled": 0,
   "expired": 0,
@@ -823,7 +824,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-931",
@@ -855,7 +856,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-bounce-short",
@@ -881,7 +882,7 @@
   "group": "Live money",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-orb-qqq",
@@ -907,7 +908,7 @@
   "group": "Paper",
   "progress": 0.0833,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-2s10s-xlf",
@@ -933,7 +934,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-btc-us500-lead",
@@ -958,8 +959,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 1.0,
-  "days_to_read": -50,
-  "as_of": "2026-12-25"
+  "days_to_read": -51,
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-book-imbalance",
@@ -984,8 +985,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": -43,
-  "as_of": "2026-12-25"
+  "days_to_read": -44,
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-btc-favourite",
@@ -1010,8 +1011,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.8833,
-  "days_to_read": 48,
-  "as_of": "2026-12-25"
+  "days_to_read": 47,
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-hype-fade",
@@ -1036,8 +1037,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": 18,
-  "as_of": "2026-12-25"
+  "days_to_read": 17,
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-ibit-carry",
@@ -1062,8 +1063,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.4667,
-  "days_to_read": 49,
-  "as_of": "2026-12-25"
+  "days_to_read": 48,
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-ibit-ladder",
@@ -1088,8 +1089,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": 280,
-  "as_of": "2026-12-25"
+  "days_to_read": 279,
+  "as_of": "2026-12-26"
  },
  {
   "id": "K-maker-kalshi",
@@ -1115,7 +1116,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "K-tennis-longshot-no",
@@ -1141,7 +1142,7 @@
   "group": "Forward record",
   "progress": 0.7267,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "B-maker-pmus",
@@ -1167,7 +1168,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "B-paper-book",
@@ -1193,7 +1194,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "S-fed-g10",
@@ -1219,7 +1220,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-btc-tom",
@@ -1245,7 +1246,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-us500-overnight",
@@ -1271,7 +1272,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-gold-perp-carry",
@@ -1297,7 +1298,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "B-longshot-calibration",
@@ -1323,7 +1324,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "K-thin-queue-maker",
@@ -1349,7 +1350,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "S-kalshi-crypto-short",
@@ -1375,7 +1376,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "S-macro-buckets",
@@ -1401,7 +1402,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "K-queue-markov-fill",
@@ -1427,7 +1428,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "H-meme-judge",
@@ -1453,7 +1454,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "B-book-lines",
@@ -1479,7 +1480,7 @@
   "group": "Forward record",
   "progress": 0.18,
   "days_to_read": null,
-  "as_of": "2026-12-25"
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-858",
@@ -1504,8 +1505,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1102,
-  "as_of": "2026-12-25"
+  "days_to_read": 1101,
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-859",
@@ -1530,8 +1531,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1102,
-  "as_of": "2026-12-25"
+  "days_to_read": 1101,
+  "as_of": "2026-12-26"
  },
  {
   "id": "T-860",
@@ -1556,7 +1557,7 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1102,
-  "as_of": "2026-12-25"
+  "days_to_read": 1101,
+  "as_of": "2026-12-26"
  }
 ]

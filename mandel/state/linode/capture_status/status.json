@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-24T23:32:22+00:00",
+ "as_of": "2026-12-25T23:32:22+00:00",
  "families": {
   "social-reddit": {
    "latest": "2026-11-16",
@@ -7,24 +7,24 @@
    "bytes": 4294345
   },
   "social-stocktwits": {
-   "latest": "2026-12-24",
-   "count": 24,
-   "bytes": 952021
+   "latest": "2026-12-25",
+   "count": 25,
+   "bytes": 998651
   },
   "social-crypto": {
-   "latest": "2026-12-24",
-   "count": 24,
-   "bytes": 179827
+   "latest": "2026-12-25",
+   "count": 25,
+   "bytes": 187334
   },
   "social-prices": {
-   "latest": "2026-12-24",
-   "count": 24,
-   "bytes": 529955
+   "latest": "2026-12-25",
+   "count": 25,
+   "bytes": 551964
   },
   "social-house-ptr": {
-   "latest": "2026-12-24",
-   "count": 24,
-   "bytes": 259032
+   "latest": "2026-12-25",
+   "count": 25,
+   "bytes": 270873
   },
   "social-derived": {
    "latest": "2026-12-14",
@@ -107,29 +107,29 @@
    "bytes": 435968
   },
   "deribit-book-BTC": {
-   "latest": "2026-12-24",
-   "count": 24,
-   "bytes": 814874
+   "latest": "2026-12-25",
+   "count": 25,
+   "bytes": 848770
   },
   "deribit-surface-BTC": {
-   "latest": "2026-12-24",
-   "count": 24,
-   "bytes": 14278
+   "latest": "2026-12-25",
+   "count": 25,
+   "bytes": 14909
   },
   "deribit-book-ETH": {
-   "latest": "2026-12-24",
-   "count": 24,
-   "bytes": 610311
+   "latest": "2026-12-25",
+   "count": 25,
+   "bytes": 634374
   },
   "deribit-surface-ETH": {
-   "latest": "2026-12-24",
-   "count": 24,
-   "bytes": 13726
+   "latest": "2026-12-25",
+   "count": 25,
+   "bytes": 14328
   },
   "polymarket-books": {
-   "latest": "2026-12-24",
-   "count": 23,
-   "bytes": 6404880
+   "latest": "2026-12-25",
+   "count": 24,
+   "bytes": 6717303
   },
   "spy-smile": {
    "latest": "2026-11-16",
@@ -162,9 +162,9 @@
    "bytes": 2483541
   },
   "stocktwits-derived": {
-   "latest": "2026-12-24",
-   "count": 8,
-   "bytes": 14550
+   "latest": "2026-12-25",
+   "count": 9,
+   "bytes": 16457
   }
  },
  "undated": {
@@ -3426,40 +3426,40 @@
   "hourly--VIX": "2026-12-20T12:38:00",
   "cboe-PUT-history": "2026-12-20T12:38:01",
   "cboe-BXM-history": "2026-12-20T12:38:02",
-  "cboe-VIX-history": "2026-12-24T23:30:15",
-  "cboe-VIX9D-history": "2026-12-24T23:30:16",
-  "cboe-VIX3M-history": "2026-12-24T23:30:17",
-  "cboe-VIX6M-history": "2026-12-24T23:30:17",
-  "cboe-VIX1D-history": "2026-12-24T23:30:18",
-  "cboe-VVIX-history": "2026-12-24T23:30:19",
-  "cboe-SKEW-history": "2026-12-24T23:30:19",
-  "cboe-GVZ-history": "2026-12-24T23:30:20",
-  "cboe-OVX-history": "2026-12-24T23:30:21",
-  "cboe-VXN-history": "2026-12-24T23:30:21",
-  "cboe-RVX-history": "2026-12-24T23:30:22",
-  "cboe-VXD-history": "2026-12-24T23:30:23",
-  "cboe-VXTLT-history": "2026-12-24T23:30:24",
-  "cboe-VXEEM-history": "2026-12-24T23:30:24",
-  "cboe-COR1M-history": "2026-12-24T23:30:25",
-  "cboe-DSPX-history": "2026-12-24T23:30:26",
-  "cboe-VXAPL-history": "2026-12-24T23:30:26",
-  "cboe-VXGOG-history": "2026-12-24T23:30:27",
-  "cboe-VXAZN-history": "2026-12-24T23:30:28",
-  "fred-DTB3": "2026-12-24T23:30:29",
-  "fred-DGS10": "2026-12-24T23:30:30",
-  "fred-DGS2": "2026-12-24T23:30:30",
-  "fred-DFF": "2026-12-24T23:30:31",
-  "deribit-dvol-BTC-history": "2026-12-24T23:30:34",
-  "deribit-dvol-ETH-history": "2026-12-24T23:30:38"
+  "cboe-VIX-history": "2026-12-25T23:30:15",
+  "cboe-VIX9D-history": "2026-12-25T23:30:16",
+  "cboe-VIX3M-history": "2026-12-25T23:30:16",
+  "cboe-VIX6M-history": "2026-12-25T23:30:17",
+  "cboe-VIX1D-history": "2026-12-25T23:30:18",
+  "cboe-VVIX-history": "2026-12-25T23:30:18",
+  "cboe-SKEW-history": "2026-12-25T23:30:19",
+  "cboe-GVZ-history": "2026-12-25T23:30:20",
+  "cboe-OVX-history": "2026-12-25T23:30:21",
+  "cboe-VXN-history": "2026-12-25T23:30:21",
+  "cboe-RVX-history": "2026-12-25T23:30:22",
+  "cboe-VXD-history": "2026-12-25T23:30:23",
+  "cboe-VXTLT-history": "2026-12-25T23:30:23",
+  "cboe-VXEEM-history": "2026-12-25T23:30:24",
+  "cboe-COR1M-history": "2026-12-25T23:30:25",
+  "cboe-DSPX-history": "2026-12-25T23:30:25",
+  "cboe-VXAPL-history": "2026-12-25T23:30:26",
+  "cboe-VXGOG-history": "2026-12-25T23:30:27",
+  "cboe-VXAZN-history": "2026-12-25T23:30:28",
+  "fred-DTB3": "2026-12-25T23:30:29",
+  "fred-DGS10": "2026-12-25T23:30:29",
+  "fred-DGS2": "2026-12-25T23:30:30",
+  "fred-DFF": "2026-12-25T23:30:31",
+  "deribit-dvol-BTC-history": "2026-12-25T23:30:33",
+  "deribit-dvol-ETH-history": "2026-12-25T23:30:37"
  },
  "last_runs": {
   "daily": {
-   "ts": "2026-12-24T23:32:22+00:00",
+   "ts": "2026-12-25T23:32:22+00:00",
    "steps": [
     {
      "step": "options-fetch",
      "rc": 0,
-     "seconds": 2.9,
+     "seconds": 3.0,
      "tail": [
       "  },",
       "  \"chain_source\": \"closed: Cboe's delayed-quote endpoint has answered this client 403 since 2026-11-19 and Cboe's terms prohibit automated extraction; not requested (MANDEL_CHAIN_SOURCES does not name cboe)\"",
@@ -3471,7 +3471,7 @@
     {
      "step": "options-fetch --smile",
      "rc": 0,
-     "seconds": 4.1,
+     "seconds": 3.7,
      "tail": [
       "  \"2026-11-13\": \"skipped\",",
       "  \"2026-11-16\": \"skipped\"",
@@ -3483,10 +3483,10 @@
     {
      "step": "options-fetch --history",
      "rc": 0,
-     "seconds": 23.6,
+     "seconds": 23.3,
      "tail": [
-      "  \"DVOL-BTC\": 2102,",
-      "  \"DVOL-ETH\": 2102",
+      "  \"DVOL-BTC\": 2103,",
+      "  \"DVOL-ETH\": 2103",
       "}"
      ],
      "http_failures": [],
@@ -3495,10 +3495,10 @@
     {
      "step": "social-fetch",
      "rc": 0,
-     "seconds": 30.1,
+     "seconds": 30.3,
      "tail": [
       "  ],",
-      "  \"wall_seconds\": 29.3",
+      "  \"wall_seconds\": 29.5",
       "}"
      ],
      "http_failures": [],
@@ -3509,7 +3509,7 @@
      "rc": 0,
      "seconds": 74.1,
      "tail": [
-      "  \"markets\": 297,",
+      "  \"markets\": 298,",
       "  \"api_calls\": 600",
       "}"
      ],
@@ -3517,7 +3517,7 @@
       {
        "host": "clob.polymarket.com",
        "status": 404,
-       "n": 6,
+       "n": 4,
        "also_ok": true
       }
      ],
