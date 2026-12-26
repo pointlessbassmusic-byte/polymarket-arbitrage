@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `df6a24239f9a91c2`). 1006 theories. supported 82, not_supported 378, inconclusive 70, untested 125, blocked 326, parked 25.
+Rendered from `registry.json` (hash `8b790f5eacf63b56`). 1029 theories. supported 82, not_supported 378, inconclusive 70, untested 141, blocked 333, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -8246,7 +8246,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-123a5526: inconclusive — Early table on 14 nights, 60 needed: 20 of 20 judged cells are inside 2.0 bp and 100 shares; outside: none. Not a verdict
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (125)
+## Untested (141)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9874,7 +9874,216 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm.
 - note: pre-registered 2026-12-25 before any paper order
 
-## Blocked (326)
+### T-1073 · muni-cef-january-discount-not-nav
+
+**Claim.** For US municipal closed-end funds with a published daily net asset value, the total return on price minus the total return on net asset value from the last December close to the last January close exceeds the mean of the same gap in the other eleven months by at least 1.0 percentage point, over the 26 turns of year 2000/01 to 2025/26, and the excess is above zero on average over the seven Januaries 2020-2026 that no paper used.
+
+- kind: flow · origin: web sweep 2026-12-26 (closedend): January narrows the municipal fund discount, not the bonds, https://www.bus.umich.edu/pdf/mitsui/workshopdocs/ZhengJanuaryEffect.pdf, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://ideas.repec.org/a/bla/jfnres/v47y2024i4p1207-1227.html, https://ideas.repec.org/a/oup/rfinst/v3y1990i2p255-80.html
+- statistic: Equal-weighted mean over funds of g = ln((P1+D)/P0) - ln((N1+D)/N0) for each calendar month, then January minus the mean of the other eleven months of the same February-to-January year. One number per turn of year. D is the distributions with ex-dates in the month.
+- null: Mean January excess <= 0. Exact test: permute the month label inside each year.
+- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). A fund enters a February-to-January year if price and NAV both exist on at least 95% of its sessions; a year needs 20 funds. Compute g by fund and month from unadjusted closes plus distributions, average over funds, then over years. Report 2000/01-2018/19 as replication and 2019/20-2025/26 as out of sample. Report the December gap and the number of positive years. No cost is charged: this measures an effect, it is not a trade.
+- data: Yahoo daily closes and distributions for the shares; Yahoo daily closes for the X...X NAV symbols; Nasdaq Trader otherlisted.txt for the list. · min n: 26
+- pass: Mean January excess >= 1.0 point with permutation p < 0.05 over the 26 turns, and mean > 0 in the seven Januaries 2020-2026. If the seven fail, the verdict is not supported whatever the long sample says.
+- controls: Each year is one event: no fund-level t-statistic. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. January against other months of the same funds removes a constant bias, not a seasonal one, so the XMPT test is the check. NAV staleness: repeat with the NAV one session later at both ends. Year-end bid bounce: repeat on closing midpoints for the years with quotes; a gain under 1 point that halves on midpoints is not a pass. Holm across this test, the XMPT test and the PCEF test.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1074 · muni-cef-january-xmpt-vs-mub
+
+**Claim.** Buying XMPT at the official close of the last December session and selling at the close of the last January session earns more than its trailing-beta position in MUB by at least 0.75 percentage points on average, net of 10 basis points per side, over the 15 Januaries 2012-2026.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-26 (closedend): The same January, in one ETF that holds the funds, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://www.bus.umich.edu/pdf/mitsui/workshopdocs/ZhengJanuaryEffect.pdf, https://index-docs.vettafi.com/Factsheets/CEFMX%20Factsheet.pdf, https://www.ftportfolios.com/Commentary/Insights/2026/10/6/third-quarter-2026
+- statistic: Mean over years of r(XMPT) - beta x r(MUB) - 0.20%, total returns, beta from weekly returns over the trailing 104 weeks ending in November (at least 18 weeks for the first year).
+- null: Mean <= 0, one-sided, against 10,000 draws that take one non-January calendar month from each February-January year with the same beta rule.
+- procedure: Compute beta on weekly total returns over the trailing 104 weeks to the last November close (at least 18 weeks for the first year). Enter at the last December close, exit at the last January close. Subtract 20 basis points for the round trip of XMPT. MUB is a benchmark, not a traded leg. Reported only: count of positive years, median, mean without the best year, HYD blended in the benchmark, loss years against the others, entry one session earlier.
+- data: Yahoo daily history of XMPT (2011-07-13 on) and MUB, with distributions. Fund costs are already in the XMPT price. · min n: 15
+- pass: Mean net excess >= 0.75 points with one-sided p < 0.05 over the 15 Januaries, and mean > 0 over 2020-2026. A miss is 'inconclusive' while the 90% interval still holds 1 point, otherwise 'not supported'.
+- controls: One window, fixed here. With 15 years and a yearly spread near 2.6 points (derived from the paper's p-value, so approximate) the standard error is about 0.67: a true effect of 1 point usually fails. The index rebalances on the last business day of December, so the entry close can carry that flow. Holm across this test, the NAV-gap test and the PCEF test.
+- harness: b37_muni_january
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1076 · muni-cef-loser-january-gradient
+
+**Claim.** Among municipal closed-end funds in the same year, the January change in the discount falls with the fund's price return from the last prior December close to the last September close: the mean within-year slope over 26 turns (2000/01 to 2025/26) is at most -0.05, so a fund that lost 10 points more narrows by at least 0.5 points more.
+
+- kind: flow · origin: web sweep 2026-12-26 (closedend): Bigger losers rebound more, inside the same January, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://www.bus.umich.edu/pdf/mitsui/workshopdocs/ZhengJanuaryEffect.pdf, https://ideas.repec.org/a/oup/rfinst/v3y1990i2p255-80.html, https://query1.finance.yahoo.com/v8/finance/chart/XNEAX
+- statistic: Yearly cross-sectional slope of the January discount change (log price over NAV) on the January-September price return; mean of the yearly slopes.
+- null: Mean slope >= 0. Sign-flip test over years.
+- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). One regression per turn of year with at least 20 funds: January change in log(price/NAV) on (a) the total price return from the last prior December close to the last September close and (b) the September discount z-score over the trailing 252 sessions. Average the yearly slopes on (a). Placebo: for each other calendar month m the same regression, with the nine-month return ending three month-ends before the start of m.
+- data: Yahoo price and X...X NAV series, as in muni-cef-january-discount-not-nav. · min n: 26
+- pass: Mean slope <= -0.05 with sign-flip p < 0.05 over years, and January among the two most negative of the twelve calendar months.
+- controls: The z-score and the placebo months separate tax selling from plain reversion. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. The Januaries to 2019 were seen by the authors; 2020-2026 is reported apart. A flat slope with a real January mean says the cause is not loss selling.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1077 · muni-cef-long-only-discount-z-monthly
+
+**Claim.** From 2012 to 2026, holding each month the fifth of municipal closed-end funds with the lowest discount z-score earns at least 1.5 percentage points a year more than the equal-weighted average of all of them, net of 10 basis points per side on the turnover.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-26 (closedend): Buy the widest fifth of municipal funds against their own peers, https://www.cxoadvisory.com/mutual-hedge-funds/enhanced-exploitation-of-closed-end-fund-discounts/, https://www.vassar.edu/sites/default/files/2021-07/economics-VCEWP69.pdf, https://academicnewsletter.sufe.edu.cn/info/358172, https://ideas.repec.org/a/oup/qjecon/v111y1996i4p1135-1151..html
+- statistic: Annualized mean of the monthly return of the bottom quintile by z minus the equal-weighted panel, net of costs.
+- null: Mean <= 0, studentized block bootstrap by month (block 6).
+- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). At the last session of each month take NAVs of the session before, compute z of the discount over the trailing 252 sessions, buy the lowest quintile at the next session's close, hold to the next formation. Charge 10 basis points per side on names that change. Report gross, net and turnover. Report 2003-2011 as replication.
+- data: Yahoo price, distribution and X...X NAV series. · min n: 170
+- pass: Net excess >= 1.5% a year with p < 0.05 over at least 170 months, both halves positive, and still >= 0 at 20 basis points per side.
+- controls: NAV lagged one session, entry one session after the signal. January is reported alone: if the excess vanishes without it, the result belongs to the January theory. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. A fund that liquidates pays NAV to a discounted holder, so missing dead funds may hide gains; merged funds could go either way. One lookback, one quintile, two costs. Supersedes the municipal part of T-380, whose verdict stays its own.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1078 · muni-cef-nav-gap-next-session
+
+**Claim.** In a daily panel from 2016 to 2026, a municipal closed-end fund's net asset value return on day t predicts its price return on day t+1 with a coefficient of at least 0.05, holding fixed the fund's own price returns on t and t-1 and MUB's returns on t-1, t and t+1.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (closedend): Does yesterday's net asset value lead today's price, https://query1.finance.yahoo.com/v8/finance/chart/XNEAX, https://ideas.repec.org/a/oup/qjecon/v111y1996i4p1135-1151..html, https://ideas.repec.org/a/oup/rfinst/v22y2009i1p257-297.html, https://business.columbia.edu/sites/default/files-efs/citation_file_upload/Lochstoer%20Tetlock%20Feb%2023%20Model-Free%20Mispricing%20Factors_0.pdf
+- statistic: Pooled coefficient on the NAV return of day t, day-clustered, in a regression of the price return of t+1 on NAV return t, own price returns t and t-1, MUB returns t-1, t and t+1, and fund effects.
+- null: Coefficient <= 0.
+- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). Use unadjusted closes plus distributions. Skip ex-dates, zero-volume fund-days and days when more than half of the NAVs are unchanged. Economic check: each day rank funds by the fitted NAV term alone, buy the top quintile at the close of t+1, hold five sessions, against the equal-weighted panel, net of 10 basis points per side.
+- data: Yahoo daily price and X...X NAV series, MUB. Alpaca closing quotes for the bounce check. · min n: 2500
+- pass: NAV coefficient >= 0.05 with t >= 3, and the same sign and at least half the size when prices are closing midpoints. Tradable only if the net five-session excess over the panel is > 0 with p < 0.05.
+- controls: The own-price terms take up bid-ask bounce; the midpoint run is the second guard. If the MUB terms absorb the NAV term, report MUB as the reference, not the NAV. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. One horizon for information, one for money.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1079 · pcef-january-vs-lookthrough-etfs
+
+**Claim.** PCEF, a fund of taxable closed-end funds, beats its trailing-beta mix of HYG, LQD and SPY in January by at least 0.5 percentage points on average over the 16 Januaries 2011-2026, net of 20 basis points.
+
+- kind: flow · origin: web sweep 2026-12-26 (closedend): January in taxable funds: is it municipal only, https://ideas.repec.org/a/oup/rfinst/v3y1990i2p255-80.html, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://www.advisorperspectives.com/commentaries/2019/12/10/sifting-through-the-froth, https://www.ftportfolios.com/Commentary/Insights/2026/10/6/third-quarter-2026
+- statistic: Mean over years of r(PCEF) minus the three-ETF replica minus 0.20%, replica weights from a regression on trailing 104 weekly returns.
+- null: Mean <= 0, month-label draws as for XMPT.
+- procedure: Regress weekly total returns of PCEF on HYG, LQD and SPY over the trailing 104 weeks to the last November close (about 40 weeks for the first year). Enter at the last December close, exit at the last January close, subtract 20 basis points. Reported only: count of positive years, fit of the replica, a version with BKLN added.
+- data: Yahoo daily history of PCEF (2010-02-19 on), HYG, LQD, SPY. · min n: 16
+- pass: Mean net excess >= 0.5 points with p < 0.05 after Holm with the two municipal January tests, and median > 0 and mean without the largest year > 0. A miss is 'inconclusive' while the 90% interval holds 1 point.
+- controls: January 2019 followed a deep December fall and can carry a mean on its own, so the median and the mean without the largest year must both be > 0. The replica misses senior loans and covered calls; report the fit.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1080 · muni-cef-distribution-cut-discount-drift
+
+**Claim.** After a municipal closed-end fund first goes ex a regular monthly distribution at least 10% lower than the month before, its discount widens relative to the median fund by at least 0.75 percentage points over the next 60 sessions.
+
+- kind: flow · origin: web sweep 2026-12-26 (closedend): After a distribution cut the discount keeps widening, https://seekingalpha.com/article/4734276-nvg-distribution-increase-leads-to-expected-discount-narrowing, https://www.ou.edu/dam/price/Finance/CFS/paper/pdf/92107.pdf, https://ideas.repec.org/a/oup/qjecon/v111y1996i4p1135-1151..html
+- statistic: Mean over calendar months of the average event change in discount minus the panel median change, from the close of the ex-date to 60 sessions later.
+- null: Mean <= 0.
+- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). Build regular monthly payments from Yahoo dividend events: drop any above 1.5 times the trailing 12-payment median and any second payment within 18 days. An event is a regular payment at least 10% below the one before. Average events within a month, then over months. Match each event to panel funds with a similar discount change over the 60 sessions before. Mirror test on increases, reported.
+- data: Yahoo dividend events, prices and X...X NAV symbols. · min n: 60
+- pass: Mean widening >= 0.75 points with p < 0.05 over at least 60 event months (block bootstrap, three-month blocks), positive with 2022-2023 left out.
+- controls: The jump at the announcement is before the window and is not counted. Overlapping 60-session windows are handled by the block bootstrap. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. A pass is a rule for what not to hold; no short leg is assumed.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1083 · rest-favourite-half-dollar-void-cost
+
+**Claim.** On Polymarket US ITF and UTR tennis scheduled 2026-10-23 to 2026-11-21, including the matches that settled at $0.50 lowers the mean result of 'every favourite order filled' (bid at T-90, held) below the mean on matches that settled 0 or 1, by more than 0.2c a share.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (prematchrest): Voided ITF and UTR matches left out of the resting-favourite result, https://docs.polymarket.us/faqs/sports-faqs.md, https://docs.polymarket.us/learn/markets/last-fair-market-price.md, https://robinhood.com/us/en/prediction-markets/tennis/events/atkinson-vs-rye-dec-08-2026/, https://doi.org/10.1371/journal.pone.0304638
+- statistic: Mean(result minus bid) on all orders minus the same mean on 0/1 orders, per share, ITF and UTR together; ITF and UTR shown apart
+- null: Difference >= -0.2c
+- procedure: 1. List every ITF and UTR moneyline in the window, voids included. 2. Pull minute history for the voided ones. 3. Apply SDT-030's order rule at the first book 80 to 90 minutes before the start (spread at most 5c, bid 0.50 to 0.95). 4. Score voids at their settlement value. 5. Report the every-fill and price-fell cases with and without voids. 6. Do the same for 2026-11-22 to 12-21 as the control window. No fee (resting buy).
+- data: Polymarket US minute price history (desk pull; keyless gateway, not called from this machine) and settlement values; Mandel archive pmus-rackets-minute-2026-12-22 for a first check · min n: 1000
+- pass: Match-bootstrap 95% upper bound of the difference below -0.2c on at least 1,000 orders. Control window 2026-11-22 to 12-21 is shown and must lie inside +-0.3c for the rule change to be named as the cause. SDT-030 arm 1 is then quoted with both figures; its registered verdict is not changed
+- controls: Run only after SDT-030 arm 1 has been read. Void flag from settlement value only. Order rule copied unchanged. One cell, no search. Count the voided matches with no usable book at T-90 apart. Development figures are from days before 2026-10-23.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1084 · rest-order-stop-two-minutes-early-table-tennis
+
+**Claim.** In Polymarket US table tennis, favourite orders placed 90 minutes out that the price falls to have a mean (last mid minus order price) at least 0.5c a share better when both the order and the closing mid stop at T-2 minutes than when both stop at the listed start.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (prematchrest): Stop the resting order before the listed start in table tennis, https://docs.polymarket.us/learn/trading/basics/order-types.md, https://docs.polymarket.us/concepts/orders.md, https://docs.polymarket.us/api-reference/price-history/get-price-history.md, https://ibia.bet/media/documents/IBIA_Q2_Report_2026_236x420mm_v4_2.pdf
+- statistic: Difference in mean C (last mid minus order price) on fell-to orders, T-2 stop minus T-0 stop, match bootstrap
+- null: Difference <= 0
+- procedure: 1. Clock check first: compare minute rows with timed current books and record which seconds a stamp describes. 2. Same orders as SDT-030. 3. Stops at T-10, T-5, T-2, T-1 and T-0; only T-2 against T-0 is judged. 4. A fill is the first row at or before the stop with the favourite's ask at or under the order price. 5. Closing mid is the last two-sided mid at or before the same stop. 6. Report the share of fills lost and total C over all placed orders, so fewer fills cannot look like a gain. No fee.
+- data: Polymarket US minute price history (desk pull; keyless gateway, not called from this machine) and settlement values · min n: 800
+- pass: Difference >= 0.5c with match-bootstrap t >= 2 on at least 800 fell-to orders at T-0, both date halves positive. If the clock check shows a T-0 row describes time after the start, a pass changes only the closing-mid rule
+- controls: Fresh matches only (started after 2026-12-22 or before 2026-09-21); the archive days suggested the rule. Match results are not read. One judged stop. Paper only.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1085 · last-mid-bias-by-pre-start-price-move
+
+**Claim.** On Polymarket US tennis, and separately table tennis, the result minus the last pre-start mid of the favourite depends on how the favourite's mid moved from T-90 to T-12 minutes: the slope is not zero.
+
+- kind: flow · origin: web sweep 2026-12-26 (prematchrest): Is the closing price fair on the orders that fill?, https://arxiv.org/pdf/2509.14645, https://conference.nber.org/conf_papers/f92072/f92072.pdf, https://mpra.ub.uni-muenchen.de/126351/1/MPRA_paper_126351.pdf, https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2004_12.pdf
+- statistic: OLS slope of (result minus mid at T-2) on (mid at T-12 minus mid at T-90), favourite side, robust error, with its 95% interval; mean B for fell, flat and rose shown
+- null: Slope = 0 (two-sided)
+- procedure: 1. Favourite fixed at T-90. 2. Move from T-90 to T-12, cut at +-15c. 3. Result minus the two-sided mid at T-2. 4. Tennis and table tennis apart. 5. Groups shown: fell 1c or more, within 1c, rose 1c or more. 6. Whatever the verdict, restate SDT-030's sum with B at the mean move of the filled orders at both ends of the slope's interval. No trade, no cost.
+- data: Polymarket US minute price history (desk pull; keyless gateway, not called from this machine) and settlement values; voids excluded and counted · min n: 9000
+- pass: Slope named if |t| >= 2.24 (two sports, Bonferroni) with the same sign in both date halves. If not, the verdict is INCONCLUSIVE unless the 95% interval lies inside +-0.25, and only then may the plain sum C + B be used without a range
+- controls: Read only after SDT-030 arm 1. Judged on matches outside 2026-11-22 to 12-21, which is development. At least 9,000 matches in a sport or that sport stays open. Voids out and counted.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1088 · taker-side-share-into-tennis-favourite-bids
+
+**Claim.** On Kalshi tennis match markets in the last 6 hours before the scheduled start, more than half of small taker orders (under $50) are on the underdog side, so they trade against a resting bid on the favourite.
+
+- kind: flow · origin: web sweep 2026-12-26 (prematchrest): Who sells into the favourite's bid, https://mpra.ub.uni-muenchen.de/126350/1/MPRA_paper_126350.pdf, https://mpra.ub.uni-muenchen.de/126351/1/MPRA_paper_126351.pdf, https://arxiv.org/pdf/2609.12878, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/TENNISMATCHWINNER.pdf
+- statistic: Share of small taker orders on the underdog side, equal weight per match; markout of the favourite buyer for small and for large ($500 or more) orders shown
+- null: Share <= 0.50
+- procedure: 1. Settled tennis match markets from 2026-10. 2. Map both contracts of a match to the favourite, set by the last two-sided minute mid before each trade, 0.50 to 0.95. 3. Join prints with the same time and side into one order. 4. Share per match, then the mean over matches with at least 5 small orders. 5. Shown: share by price band and by hour, and markout to the last two-sided mid 10 minutes before the start, small and large.
+- data: Kalshi public trades (taker side is given) and one-minute candles, read from the server and never from this machine · min n: 1000
+- pass: Mean share above 0.50 with a match-clustered 95% lower bound over 0.50 on at least 1,000 matches. The size is reported; under 0.52 it is called too small to matter
+- controls: Block trades out. Favourite set before the trade. The markouts count every print as our fill, so their level is an upper bound and is not judged here; that belongs to T-828.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1091 · open-size-imbalance-separates-good-fills
+
+**Claim.** On international 5-minute coin markets (read-only reference), bids joined at the best bid at the open while our side was the thinner one (lowest third of size imbalance) are worth at least 1c less 60 seconds later than bids joined while it was the thicker one (highest third), counting every accepted order.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Thin own side at the open: skip that bid, https://arxiv.org/pdf/2502.18625, https://arxiv.org/pdf/1512.03492, https://arxiv.org/pdf/1610.00261, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets
+- statistic: Mean of (mid 60 s after placement minus bid price) over all accepted orders, lowest third of I minus highest third, cents, clustered by window time. I = (size at our bid - size at our ask) / (their sum), read one second before placement.
+- null: Difference >= 0
+- procedure: 1. Mirror gate first, before any result is printed: Up bid size equals Down ask size, and Down bid size equals Up ask size, in at least 95% of seconds with both books two-sided. If it fails, stop and report. Prices already pass: Up bid plus Down ask is 100c in over 99.99% of 11.2 million two-sided seconds of the stored cut. 2. All windows, one side per coin and window picked by a fixed seed. 3. Order: the best bid at the first two-sided tick 6 to 15 s after the open, spread at most 3c; live one second later; accepted if the ask is still above our price. 4. Thirds of I cut on the fit part within coin, then frozen. 5. One read of the held-out part. 6. Sign check on strict fills: the ask comes to our price within 40 s; mark 60 s after the fill. 7. Reported only: ten groups of I with fill share, result per fill and result per order; reversal bids after runs of three or more.
+- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), all seven coins, 2026-04-05 to 2026-05-18; columns su, sd, sau, sad and the four prices. Fit part: windows that start before 2026-05-04 00:00 UTC. Held-out part: 2026-05-04 to 2026-05-18, read once. · min n: 12000
+- pass: Held-out difference <= -1.0c with t <= -2.5 after Holm, same sign on the fit part, on BTC, ETH and SOL pooled, and on strict fills
+- controls: The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. Placebo: I read from the same coin's window before. Holm correction across this lane's three tests that read the held-out days. A pass allows skipping bids and nothing else; the mean of the kept bids under strict fills is printed, and if it is below zero the record says that placing nothing beats it. Reference venue only.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1092 · open-queue-imbalance-next-mid-move
+
+**Claim.** In the first 60 seconds of international 5-minute BTC, ETH and SOL windows (read-only reference), size imbalance at the best quotes calls the direction of the next mid change with an area under the ROC curve of at least 0.55 for each coin on held-out days.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Does size at the best quotes call the next price change?, https://arxiv.org/pdf/1512.03492, https://arxiv.org/pdf/1011.6402, https://arxiv.org/pdf/2602.00776, https://arxiv.org/pdf/2108.09750
+- statistic: ROC area of I for the sign of the first mid change after the look, within 10 s, by coin. Reported: mean move in cents by tenth of I; share of looks with no change.
+- null: Area <= 0.52 in at least one coin
+- procedure: 1. Mirror gate first, before any result is printed: Up bid size equals Down ask size, and Down bid size equals Up ask size, in at least 95% of seconds with both books two-sided. If it fails, stop and report. Prices already pass: Up bid plus Down ask is 100c in over 99.99% of 11.2 million two-sided seconds of the stored cut. 2. One look a window at a second drawn from 5 to 60 by a fixed seed; two-sided book, spread at most 3c. 3. I from that second; the first mid that differs in the ten seconds after. 4. Nothing is fitted. 5. Print the area of the last mid change before the look, and the area of I among looks where the last change was up and where it was down. 6. Print the mean move beside half the spread and beside 0.0695 p(1-p).
+- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), BTC, ETH and SOL. Fit part: windows that start before 2026-05-04 00:00 UTC. Held-out part: 2026-05-04 to 2026-05-18, read once. · min n: 9000
+- pass: Held-out area >= 0.55 in each of the three coins, lower 95% limit (days resampled) above 0.52, and above 0.52 within both groups of the last price change
+- controls: The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. At least 3,000 looks a coin. Looks with no change are dropped and counted. Placebo: I of the same second in the window before. Holm correction across this lane's three tests on the held-out days. A pass is a fact about the book and no trade.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1093 · print-counted-queue-places-streak-bid-between-bounds
+
+**Claim.** For reversal bids joined at the open after three or more same-way windows on international BTC, ETH and SOL 5-minute markets (read-only reference), fills counted by working printed contracts off the size shown ahead of us have a 60-second result nearer the worst-case bound than the every-order-filled bound.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Count the queue from the size path, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf, https://arxiv.org/pdf/2502.18625, https://arxiv.org/pdf/2407.16527
+- statistic: Position = (counted - worst case) / (every accepted order - worst case) of the mean 60-second mark, cents, on the same drawn orders; interval by resampling days. Printed: the three means and fill shares.
+- null: Position >= 0.5
+- procedure: 1. Draw 1,500 eligible windows by a fixed seed from T-1058's BTC, ETH and SOL rows; windows with a blank outcome stay in. 2. Order: one contract at the best bid of the reversal side at the first two-sided tick 5 to 15 s after the open, spread at most 3c, live one second later, resting 40 s. 3. Queue ahead = size shown at our price at that second. 4. Fetch the window's prints newest first and walk the pages back past the open. 5. A print counts when a taker sells our token, or buys the other token, at our price; stamps are moved back by 2 s. Filled when printed contracts reach the queue ahead plus one, or at any print below our price. No cancel ahead of us is credited. 6. Second count, printed: falls in shown size that no print explains also leave the queue. 7. Marks: worst case 60 s after the ask first reaches our price; counted 60 s after the counted fill; every order 60 s after it goes live.
+- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), BTC, ETH and SOL, sizes at the best bid; public prints of the same markets from the venue's keyless v2 trades route, by condition id. · min n: 1000
+- pass: At least 1,000 windows with a complete print walk; bounds at least 1c apart; position below 0.5 with its upper 90% limit below 0.8. Bounds under 1c apart, or a walk that fails in over 10% of windows: inconclusive
+- controls: Shifts of 0 and 5 s are printed. If the position with cancels credited is on the other side of 0.5, the record says inconclusive. Queue size check: the two tokens' mirrored sizes must agree in 95% of seconds. Settled results are printed and not judged, because both bounds' settled means have been read. No strategy verdict is drawn; the number tells which bound to use when other resting bids are read. Reference venue only.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1094 · streak-open-lean-grows-with-run-size
+
+**Claim.** On international 5-minute coin markets (read-only reference), after three or more same-way windows the reversal side's opening mid is at least 0.5c higher in the third of runs with the largest move against recent volatility than in the third with the smallest.
+
+- kind: flow · origin: web sweep 2026-12-26 (streakbooks): Is the open lean a habit or a forecast?, https://www.stat.berkeley.edu/~aldous/157/Papers/croson.pdf, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets
+- statistic: Difference in mean opening mid, top third minus bottom third of size, cents, from a regression with coin, run length (3, 4, 5 or more) and the last minute's signed move held fixed; clustered by window time.
+- null: Difference <= 0
+- procedure: 1. T-1058's rows for BTC, ETH, SOL, XRP and DOGE. 2. Size = absolute log move over the run, divided by the root mean square of the previous 288 five-minute returns times the root of the run length (T-1054's measure), from one-minute candles that closed by the open. 3. Thirds within coin and run length over all days. 4. One read. 5. Reported only: the raw difference, and settled minus mid by third.
+- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), stored cut, 2026-03-24 (BTC) or 2026-04-05 to 2026-05-18; Coinbase one-minute candles on disk. · min n: 9000
+- pass: Difference >= 0.5c with t >= 2.5, and above zero in both halves by date
+- controls: The pooled lean was seen, this split was not. No third may be picked for a trade from this output. Read T-1054 on its own terms. Reference venue only.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1095 · imbalance-flip-cancel-beats-random-cancel
+
+**Claim.** For bids joined at the open of international 5-minute coin windows (read-only reference), cancelling two seconds after our side falls to a quarter or less of the size at the best quotes raises the 60-second result per order by at least 0.3c more than cancelling the same share of orders at random times drawn from the same waiting times.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Pull the bid when the book turns over, https://arxiv.org/pdf/2502.18625, https://arxiv.org/pdf/1610.00261, https://arxiv.org/pdf/2607.26245, https://arxiv.org/pdf/2108.09750
+- statistic: Mean over orders placed of (result with the rule minus result with random cancels), cents, zero when unfilled, worst-case fills; clustered by window time.
+- null: Mean <= 0
+- procedure: 1. Mirror gate first, before any result is printed: Up bid size equals Down ask size, and Down bid size equals Up ask size, in at least 95% of seconds with both books two-sided. If it fails, stop and report. Prices already pass: Up bid plus Down ask is 100c in over 99.99% of 11.2 million two-sided seconds of the stored cut. 2. Orders as in the skip test: one side per coin and window by a fixed seed, best bid at the first two-sided tick 6 to 15 s after the open, live one second later, resting 40 s; filled when the ask comes to our price. 3. Trigger: our size / (our size + other size) <= 0.25 at a second after placement, book still at our price. 4. The cancel lands two seconds later; a fill at or before that second stands. 5. Random arm: within coin, give each order the cancel time, or the lack of one, of another order drawn at random; 200 draws, averaged. 6. Print the gain against no cancel, delays of one and five seconds, and the same under the every-order-filled mark for orders the rule removes. 7. One read of the held-out part.
+- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), all seven coins. Fit part: windows that start before 2026-05-04 00:00 UTC. Held-out part: 2026-05-04 to 2026-05-18, read once. · min n: 12000
+- pass: Held-out gain over random cancels >= 0.3c an order with t >= 2.5 after Holm, same sign on the fit part, and removed fills with a mean below zero
+- controls: The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. Run only if the next-move test passes. Holm correction across this lane's three tests on the held-out days. The rule only cancels; it never re-enters. If the rule's own mean is still below zero, the record says that placing nothing beats it. Reference venue only.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (333)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -14420,6 +14629,104 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Reported, not judged: runs of three and four; hours in which neither BTC nor ETH had a run of five the same way (the coins move together, so shared hours repeat what PS-035 already showed); results by month, with 2026-10 to 2026-12 apart because PS-035's judged cell was flat to negative in November and December. A pass is a candidate for a paper arm on all four coins, nothing more. Prior 0.12: the lead is the best of three run lengths in a test that failed.
 - blocked on: a read-only Kalshi job (prediction desk)
 - note: pre-registered 2026-12-25 after PS-035 was read; no SOL or XRP hourly price has been read for this rule
+
+### T-1075 · muni-cef-yearend-forward-record-2026
+
+**Claim.** From the official close of 2026-12-31 to the official close of 2027-01-29, XMPT beats its trailing-beta MUB position net of 20 basis points, and the ten largest CEFMX funds named in the index fact sheet of 2026-09-30, equal-weighted, gain more on price than on net asset value. The verdict is read only after ten Januaries of the same rule.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-26 (closedend): A forward paper record for this January, by a fixed list, https://index-docs.vettafi.com/Factsheets/CEFMX%20Factsheet.pdf, https://www.ftportfolios.com/Commentary/Insights/2026/10/6/third-quarter-2026, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://docs.alpaca.markets/us/docs/market-data-faq.md
+- statistic: Per year: (a) r(XMPT) - beta x r(MUB) - 0.20%; (b) equal-weighted mean of price return minus NAV return over the ten funds; (c) the quoted half-spread of the 11 symbols at 15:50-15:59 ET on both dates.
+- null: (a) mean <= 0 and (b) mean <= 0 over the recorded Januaries.
+- procedure: By 2026-12-30: commit the rule, the symbols (XMPT; NEA, MHD, NAD, MQY, NZF, NVG, BTT, NMZ, NUV, MYI) and the beta to the last November close. 2026-12-30 evening: store the NAV of every symbol as a dry run. 2026-12-31: store official closes, that day's NAV when it posts, and the 15:50-15:59 quotes. One paper share each, bought in the last minutes; the official close is the scored price. 2027-01-29: the same on exit. Each later year takes the ten names from the latest CEFMX fact sheet dated 30 September or earlier in the year.
+- data: Forward capture: Alpaca bars and quotes (SIP history is free when the query ends at least 15 minutes ago), Yahoo X...X NAV symbols, the archived fact sheet with its hash. · min n: 10
+- pass: After ten Januaries: mean (a) > 0 with one-sided p < 0.05 and mean (b) >= 1.0 point. Before that the record prints numbers and no verdict.
+- controls: The list is a public document older than the rule. No name is added, dropped or swapped; a fund that merges is replaced by cash from its last session. BTT (2030 end date) is also shown apart. The history tests do not alter this record and this record does not alter their verdicts. Paper fills carry no closing auction, so they are not the scored price. Report-only until ten Januaries.
+- blocked on: Ten Januaries. First capture is due 2026-12-30.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1081 · term-cef-terminal-discount-convergence
+
+**Claim.** US closed-end funds with a stated termination date, bought 12 months before it at a discount of at least 2%, return on average at least 1.0 percentage point more than their own net asset value to the last trading day or payment, net of 20 basis points, over all such funds with end dates in 2012-2026.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (closedend): Term funds: collect the discount at the stated end date, https://link.springer.com/article/10.1007/s11156-017-0634-0, https://interim.business.utsa.edu/wps/fin/0049FIN-092-2008.pdf, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2014/04/0623.pdf, https://www.ici.org/25-view-academic-literature-support-cef-activism
+- statistic: Mean over funds of the price total return minus the NAV total return from entry to the end, less 0.20 points. Reported: the share of the starting discount captured.
+- null: Mean <= 0, bootstrap by sponsor-year.
+- procedure: List every fund with a termination date in its prospectus. For each, take the discount 252 sessions before the date as it stood then. Hold to liquidation, or to the original date if the board extends. Report extensions and conversions as outcomes, not exclusions.
+- data: EDGAR prospectuses and N-CSR reports for dates, final liquidation payments and dead tickers; prices for dead tickers. · min n: 25
+- pass: Mean >= 1.0 point with p < 0.05 by sponsor-year clusters, at least 25 funds, extensions and conversions included at their real outcome.
+- controls: Using today's list would keep only the funds that have not ended, which is the opposite of what is needed. The date used is the one known at entry. Falling leverage near the end lowers income, not NAV.
+- blocked on: A dated list of term funds, their end dates, final payments and delisted prices. Yahoo dropped the dead tickers tried here (NPP, NQM, MHI).
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1082 · cef-free-nav-stamp-and-survivorship-audit
+
+**Claim.** Yahoo's X...X symbols carry the sponsor's net asset value for the stated date: on at least 98% of 400 sampled fund-dates the value is within one cent of the one in the fund's own shareholder report, and closer to it than the value one session either side in at least 95% of the cases where they differ; and at least 95% of the municipal funds that filed as closed-end funds in 2012 can be matched to a price history or a dated merger.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (closedend): Audit: the free NAV symbols, their stamps and the missing dead, https://query1.finance.yahoo.com/v8/finance/chart/XNEAX, https://www.sec.gov/data-research/sec-markets-data/closed-end-fund-information, https://docs.alpaca.markets/us/docs/market-data-faq.md, https://www.vassar.edu/sites/default/files/2021-07/economics-VCEWP69.pdf
+- statistic: Share within one cent; share where the stated date is the best of the three; share of 2012 funds traced to their end.
+- null: Any of the three below its bar.
+- procedure: Sample 20 funds and 20 fiscal half-year ends. Read the NAV per share in the report. Compare with Yahoo on that date and one session either side. Then list the 2012 filers and trace each. Cap any theory at 'inconclusive' if coverage stays below 95%.
+- data: Yahoo X...X symbols; N-CSR and N-CSRS reports on EDGAR; the SEC yearly closed-end fund files (all to be read from a machine EDGAR accepts). · min n: 400
+- pass: All three bars reached. If only the first two pass, the NAV data are cleared and every panel verdict keeps its 'survivors only' label.
+- controls: No discount or return is computed in this audit. Probe of this run on 104 tickers: 55 have both series up to 24 December 2026, eight have a NAV series that starts only on 2 January 2026 and no price, and tickers of merged funds return 404. For the 54 pairs with NAV history before 2026, the NAV covered at least 99.9% of the share's sessions since it began.
+- blocked on: EDGAR refused this machine (403), so the report half needs another host.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1086 · rest-window-hours-before-start-fill-loss
+
+**Claim.** On Polymarket US tennis, a favourite order resting from T-5h30 to T-3h40 that the price falls to has a mean (mid 30 minutes after the fill minus order price) at least 0.5c better than one resting from T-2h30 to T-0h40.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (prematchrest): Which hours are safest to rest, https://www.economics.ku.dk/research/workingpapers/centerpapers/fru-wp/archive/2004_12.pdf, https://arxiv.org/pdf/2509.14645, https://docs.polymarket.us/api-reference/price-history/get-price-history.md, https://docs.polymarket.us/concepts/orders.md
+- statistic: Difference in mean 30-minute markout on fell-to fills, early window minus late window
+- null: Difference <= 0
+- procedure: 1. For each match place a virtual order at the favourite's bid at T-5h30 and another at T-2h30, spread at most 5c. 2. Each is cancelled after 110 minutes. 3. Fill when the favourite's ask reaches the order price. 4. Mark at the two-sided mid exactly 30 minutes after the fill, which ends by T-10 minutes. 5. Show fill rates and median spread per window. No fee.
+- data: Polymarket US minute history in custom windows of up to 24 hours; the desk's pull starts only 2 hours out, so a wider pull is needed · min n: 1100
+- pass: Difference >= 0.5c, one-sided t >= 2 with match clusters, at least 1,100 fills in each window, and still above 0 when books unchanged for 60 minutes before placement are left out
+- controls: Same matches in both windows, only matches with a valid book at both placement times. The two windows are fixed now; no other split is judged.
+- blocked on: Prices from 6 to 2 hours before the start
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1087 · skip-rest-when-intl-mid-below-pmus-mid
+
+**Claim.** On Polymarket US tennis, favourite orders placed at T-90 while the international Polymarket mid for the same player is at least 1c under the Polymarket US mid have a mean (last mid minus order price) at least 0.7c worse than orders placed with the two mids within 1c.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (prematchrest): Skip when the reference book is below our price, https://docs.polymarket.us/learn/markets/last-fair-market-price.md, https://mpra.ub.uni-muenchen.de/126351/1/MPRA_paper_126351.pdf, https://ideas.repec.org/a/bla/jfinan/v65y2010i4p1473-1506.html
+- statistic: Difference in mean C on all orders, flagged minus within 1c; the same on fell-to orders and for the mirror flag shown
+- null: Difference >= 0
+- procedure: 1. Count matches listed on both books; stop if under 2,000. 2. Match players and date by exact names; unmatched means unused. 3. Read both two-sided mids from the last minute at or before placement, the reference no older than 10 minutes. 4. Flag at 1c under; mirror flag at 1c over. 5. Orders as SDT-030, closing mid at T-2. 6. Report the share of orders removed.
+- data: Polymarket US minute price history (desk pull; keyless gateway, not called from this machine) and settlement values; international Polymarket price history as a read-only reference · min n: 250
+- pass: Difference <= -0.7c on all orders, one-sided t >= 2, at least 250 flagged orders, same sign on fell-to orders, and the flagged effect larger in size than the mirror flag's effect
+- controls: Reference stamped before placement. Voided matches apart. Mirror flag separates news from plain noise in the US mid. The international book is never traded.
+- blocked on: Paired tennis minute mids for both books; share of matches listed on both
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1089 · skip-favourite-with-recent-retirement
+
+**Claim.** On Polymarket US tennis singles, favourites who retired from or withdrew before a match in the previous 21 days have a mean (result minus last pre-start mid) below that of other favourites by at least 3c.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-26 (prematchrest): Skip favourites who retired or withdrew lately, https://doi.org/10.1371/journal.pone.0304638, https://www.jssm.org/tablejssm-11-270.xml/table002.xml, https://docs.polymarket.us/faqs/sports-faqs.md, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/TENNISMATCHWINNER.pdf
+- statistic: Difference in mean B, flagged favourites minus others
+- null: Difference >= 0
+- procedure: 1. Build each player's last 21 days from stored results: lost an unfinished match or withdrew. 2. Flag at T-90 from matches finished before then. 3. B from the two-sided mid at T-2. 4. Match each flagged favourite to four unflagged ones within 5c of price, same tour group and week. 5. Report how often flagged favourites retire again.
+- data: Polymarket US finished events and settlement values; Mandel archive pmus-tennis-results-2026-12-22; official tour results as a check · min n: 1000
+- pass: Difference <= -3c with one-sided t >= 2 on at least 1,000 flagged favourites with four matched each. Error is about 1.5c, so an effect under 3c will usually be missed and a miss is INCONCLUSIVE unless the mean is above 0
+- controls: One window length, fixed here. Players with no listed match in the window are out of both groups. Results from 2026-10-23 to 11-21 are used only after SDT-030 arm 1 is read.
+- blocked on: Price history back to 2026-07 for flagged and matched favourites, or six months forward
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1090 · streak-underpricing-under-averaged-settlement
+
+**Claim.** On the international 5-minute coin markets recorded from 2026-08-21 on, settled on a 60-second average, the reversal side after three or more same-way windows settles less than 1c above its opening mid.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Is the under-pricing gone where settlement is an average?, https://huggingface.co/datasets/polydata5/polymarket-updown-5m-ws, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, https://docs.polymarket.us/fees.md
+- statistic: Mean of (settled 0 or 100 minus the reversal side's opening mid), cents, clustered by window time, with a two-sided 95% interval. Beside it: the opening lean.
+- null: Mean >= 1c
+- procedure: 1. Rebuild the best bid and ask each second from book and price-change frames, by receive time. 2. Outcomes and runs from the venue's resolution; a missing window breaks a run. 3. T-1058's rules unchanged: three or more same-way windows; first two-sided tick 5 to 15 s after the open; spread at most 3c. 4. One read, all coins pooled. 5. Three outcomes: supported if the whole interval is below 1c; refuted if the mean is at least 1c with t >= 2.5; anything else is inconclusive. 6. Reported only: by month, and BTC, ETH and SOL pooled.
+- data: huggingface.co/datasets/polydata5/polymarket-updown-5m-ws (gated, CC-BY-4.0 by its card as the research agent read it), 2026-08-21 to 2026-11-30. Resolutions from the public Gamma API by slug. · min n: 25000
+- pass: Upper end of the 95% interval below 1c. A mean of at least 1c with t >= 2.5 refutes the claim and is reported as evidence for the averaged version of the lean
+- controls: Reference venue only, no trade. The rule is frozen from T-1058. Days with a price-feed gap or a trading halt are listed and left out before any price is scored. At this sample the standard error is about 0.44c, so a true lean between 0.2c and 1c will most likely end inconclusive. A refutation still has to be seen on Polymarket US's own stream.
+- blocked on: The user's acceptance of the dataset's terms.
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (25)
 

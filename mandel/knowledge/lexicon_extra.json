@@ -2513,5 +2513,155 @@
   ],
   "added": "2026-12-25",
   "from": "web sweep 2026-12-25 (cancelrules)"
+ },
+ "mirrored_token_books": {
+  "label": "Mirrored token books",
+  "group": "sweep",
+  "patterns": [
+   "\\bmirror gate\\b",
+   "\\bbooks?\\b[^.]{0,30}\\bmirrors\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (streakbooks)"
+ },
+ "gamblers_fallacy": {
+  "label": "Gambler's fallacy",
+  "group": "sweep",
+  "patterns": [
+   "\\bgambler['\\u2019]?s fallacy\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (streakbooks)"
+ },
+ "null_outcome_selection": {
+  "label": "Blank outcomes that are not random",
+  "group": "sweep",
+  "patterns": [
+   "\\bblank outcomes?\\b",
+   "\\bnull outcomes?\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (streakbooks)"
+ },
+ "print_counted_queue": {
+  "label": "Queue counted from public prints or sizes",
+  "group": "sweep",
+  "patterns": [
+   "\\bprint[- ]counted\\b",
+   "\\bsize[- ]path\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (streakbooks)"
+ },
+ "random_cancel_placebo": {
+  "label": "Random cancels as the yardstick",
+  "group": "sweep",
+  "patterns": [
+   "\\brandom cancels?\\b",
+   "\\bbook turns over\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (streakbooks)"
+ },
+ "closed_end_fund": {
+  "label": "Closed-end funds",
+  "group": "sweep",
+  "patterns": [
+   "\\bclosed-end funds?\\b",
+   "\\bcefmx\\b",
+   "\\bxmpt\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (closedend)"
+ },
+ "fund_discount": {
+  "label": "Discount to net asset value",
+  "group": "sweep",
+  "patterns": [
+   "\\bnet asset values?\\b",
+   "\\bdiscounts?\\b[^.]{0,30}\\b(widens?|narrows?|widened|narrowed)\\b",
+   "\\bdiscount z-scores?\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (closedend)"
+ },
+ "january_rebound": {
+  "label": "January rebound",
+  "group": "sweep",
+  "patterns": [
+   "\\bjanuary (effect|rebound|seasonal)\\b",
+   "\\bturns? of (the )?year\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (closedend)"
+ },
+ "municipal_bonds": {
+  "label": "Municipal bonds",
+  "group": "sweep",
+  "patterns": [
+   "\\bmunicipal\\b",
+   "\\bmatrix-priced\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (closedend)"
+ },
+ "terminal_nav_event": {
+  "label": "Liquidation at net asset value",
+  "group": "sweep",
+  "patterns": [
+   "\\bopen-ending\\b",
+   "\\bterm (funds?|trusts?)\\b",
+   "\\btender offers?\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (closedend)"
+ },
+ "start_clock_error": {
+  "label": "Listed start against real start",
+  "group": "sweep",
+  "patterns": [
+   "\\bstart clock\\b",
+   "\\bearly starts?\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (prematchrest)"
+ },
+ "resting_window": {
+  "label": "Resting window before an event",
+  "group": "sweep",
+  "patterns": [
+   "\\bresting windows?\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (prematchrest)"
+ },
+ "placement_skip_rule": {
+  "label": "Skip rule known at placement",
+  "group": "sweep",
+  "patterns": [
+   "\\bskip rules?\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (prematchrest)"
+ },
+ "closing_mid_control": {
+  "label": "Closing mid as a control",
+  "group": "sweep",
+  "patterns": [
+   "\\blast pre-start mid\\b",
+   "\\bclosing mid\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (prematchrest)"
+ },
+ "late_informed_money": {
+  "label": "Late informed money",
+  "group": "sweep",
+  "patterns": [
+   "\\blate money\\b",
+   "\\blate informed\\b"
+  ],
+  "added": "2026-12-26",
+  "from": "web sweep 2026-12-26 (prematchrest)"
  }
 }
