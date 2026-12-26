@@ -47481,7 +47481,8 @@
    "status": "not_supported",
    "blocked_on": "",
    "results": [
-    "X-b67b161e"
+    "X-b67b161e",
+    "X-f3322dd4"
    ],
    "parent": "T-992",
    "notes": "pre-registered 2026-12-26"
@@ -47507,10 +47508,11 @@
     "b38_class_drop"
    ],
    "testable_now": true,
-   "status": "inconclusive",
+   "status": "not_supported",
    "blocked_on": "",
    "results": [
-    "X-24e01e0b"
+    "X-24e01e0b",
+    "X-57f5fd54"
    ],
    "parent": "T-992",
    "notes": "pre-registered 2026-12-26"
@@ -47536,10 +47538,11 @@
     "b38_layoff"
    ],
    "testable_now": true,
-   "status": "not_supported",
+   "status": "inconclusive",
    "blocked_on": "",
    "results": [
-    "X-2add5a5b"
+    "X-2add5a5b",
+    "X-b01a992c"
    ],
    "parent": "T-992",
    "notes": "pre-registered 2026-12-26"

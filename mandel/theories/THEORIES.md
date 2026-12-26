@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `f31c2a1248c52b1c`). 1029 theories. supported 82, not_supported 378, inconclusive 71, untested 140, blocked 333, parked 25.
+Rendered from `registry.json` (hash `2235507bc5fc60ef`). 1033 theories. supported 82, not_supported 381, inconclusive 72, untested 140, blocked 333, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1297,7 +1297,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-43aeaf79: supported — 0 of 212 informative fund-sessions had the first night trade as Yahoo's open; opens more than 5 bp from the listing exchange's cross 18.9% of the time since 2026-12-07 against 15.6% before; highs and lows outside the regular session 0.0%. QQQM's Yahoo open was off by more than 5 bp on 8 of 14 sessions, a Yahoo fault older than the night prints. First read; Yahoo is refetched after five sessions
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (378)
+## Not Supported (381)
 
 ### T-02 · longshot-bias
 
@@ -7163,7 +7163,54 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-34eed824: not_supported — breakaway side's result less its mid -0.13c (t -0.2, n 3220), halves -0.40 and +0.30; worst-case fills -4.62c (t -4.3, n 1843), every accepted order +1.29c (t 1.5, n 2775). Outcomes agree with Coinbase in 96.1% of windows; 0 of 320 coin-days dropped. Reference venue only, no trade there
 - note: pre-registered 2026-12-26; only the dataset's description and file sizes had been read. No trade on that venue is proposed
 
-## Inconclusive (71)
+### T-1096 · rackets-quote-both-sides-of-wide-books
+
+**Claim.** On Polymarket US tennis or table tennis, bidding on both players before the start when the book is at least 5c wide earns more than zero per match filled.
+
+- kind: sports · origin: user request 2026-12-26: try new tennis and table tennis strategies
+- statistic: mean cents a share (T-1096: a match with a fill), net of the fee, voids at what they paid
+- null: mean <= 0
+- procedure: In the 30 minutes before the start, at the first minute with the two asks summing to 1.05 or more and a mid of 10c to 90c, bid 2c under the mid on both sides, rounded down. No fee. A side counts as filled only if its ask later comes to the bid, up to 2 minutes before the start. Whatever filled is held to the end. Each sport judged; with two sports a pass needs t >= 2.8. The matches were used before by T-992, T-993, T-996 and T-997 for other questions; the number of matches each trait covers was counted beforehand, no result by trait was read. A pass is repeated on the sports desk's unread months before any paper arm. Rule fixed in advance, one cell, nothing selected.
+- data: pmus-rackets-minute-2026-12-22 (44 days, 2026-09-15 to 2026-12-21, split 2026-11-11), pmus-tennis-results-2026-12-22 for loads only · min n: 150
+- pass: n >= 150, mean above zero with t >= 2.5 (the harder of clustering by hour and by day) and above zero in both periods; a mean at or below zero is not_supported; anything else inconclusive
+- controls: Reported beside it: the result against the mid without costs, and both periods. Nothing here touches a live or paper size. Prior 0.1.
+- harness: b38_two_sided
+- result X-88e8cdff: not_supported — Bids 2c under the mid on both sides of a book 5c wide or more, no fee, filled only when the ask comes to the bid. tennis: 1342 wide books quoted, 297 with a fill, 13 with both; -13.17c (se 2.58, t -5.10, n 297) a match filled, first period -14.31c (se 3.53, t -4.05, n 181), second -11.39c (se 3.96, t -2.88, n 116). table-tennis: 1466 wide books quoted, 518 with a fill, 28 with both; -1.36c (se 2.20, t -0.62, n 518) a match filled, first period -0.67c (se 2.78, t -0.24, n 313), second -2.41c (se 3.72, t -0.65, n 205). Not done: fills by sellers who trade at our bid without the displayed ask moving (these would help), size
+- note: pre-registered 2026-12-26
+
+### T-1097 · tennis-tired-player
+
+**Claim.** On Polymarket US tennis singles, a player who played three sets in the previous 30 hours is priced too high against one who did not.
+
+- kind: sports · origin: user request 2026-12-26: try new tennis and table tennis strategies
+- statistic: mean cents a share (T-1096: a match with a fill), net of the fee, voids at what they paid
+- null: mean <= 0
+- procedure: Tired means a finished match of three sets or more that was scheduled 4 to 30 hours earlier. When exactly one player is tired, take the other. Buy at the ask on the last two-sided quote at least 2 minutes before the listed start, spread 3c or less, price 5c to 95c, fee 0.0695 x p x (1-p), hold to the end. The matches were used before by T-992, T-993, T-996 and T-997 for other questions; the number of matches each trait covers was counted beforehand, no result by trait was read. A pass is repeated on the sports desk's unread months before any paper arm. Rule fixed in advance, one cell, nothing selected.
+- data: pmus-rackets-minute-2026-12-22 (44 days, 2026-09-15 to 2026-12-21, split 2026-11-11), pmus-tennis-results-2026-12-22 for loads only · min n: 150
+- pass: n >= 150, mean above zero with t >= 2.5 (the harder of clustering by hour and by day) and above zero in both periods; a mean at or below zero is not_supported; anything else inconclusive
+- controls: Reported beside it: the result against the mid without costs, and both periods. Nothing here touches a live or paper size. Prior 0.08.
+- harness: b38_tired
+- result X-b67b161e: not_supported — The player without a three-set match in the last 30 hours against one with, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -1.08c (se 2.29, t -0.47, n 482) a share; to 2026-11-11: +0.92c (se 2.86, t 0.32, n 206); after: -2.57c (se 3.45, t -0.75, n 276). Against the mid, no costs: +0.87c (se 2.30, t 0.38, n 482). Not done: displayed size, real match length, tiredness from doubles or events off this venue
+- result X-f3322dd4: not_supported — The player without a three-set match in the last 30 hours against one with, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -1.35c (se 2.34, t -0.58, n 490) a share; to 2026-11-11: +1.16c (se 2.86, t 0.41, n 210); after: -3.23c (se 3.50, t -0.92, n 280). Against the mid, no costs: +0.60c (se 2.34, t 0.26, n 490). Not done: displayed size, real match length, tiredness from doubles or events off this venue
+- note: pre-registered 2026-12-26
+
+### T-1098 · tennis-class-drop
+
+**Claim.** On Polymarket US tennis singles, a player who has been playing at a higher level is priced too low against one who has not.
+
+- kind: sports · origin: user request 2026-12-26: try new tennis and table tennis strategies
+- statistic: mean cents a share (T-1096: a match with a fill), net of the fee, voids at what they paid
+- null: mean <= 0
+- procedure: Levels: ATP and WTA 2, ITF 1, UTR 0. When one player has three or more finished matches above the level of this event in 90 days and the other has none, take the first. Buy at the ask on the last two-sided quote at least 2 minutes before the listed start, spread 3c or less, price 5c to 95c, fee 0.0695 x p x (1-p), hold to the end. The matches were used before by T-992, T-993, T-996 and T-997 for other questions; the number of matches each trait covers was counted beforehand, no result by trait was read. A pass is repeated on the sports desk's unread months before any paper arm. Rule fixed in advance, one cell, nothing selected.
+- data: pmus-rackets-minute-2026-12-22 (44 days, 2026-09-15 to 2026-12-21, split 2026-11-11), pmus-tennis-results-2026-12-22 for loads only · min n: 150
+- pass: n >= 150, mean above zero with t >= 2.5 (the harder of clustering by hour and by day) and above zero in both periods; a mean at or below zero is not_supported; anything else inconclusive
+- controls: Reported beside it: the result against the mid without costs, and both periods. Nothing here touches a live or paper size. Prior 0.08.
+- harness: b38_class_drop
+- result X-24e01e0b: inconclusive — The player with three or more matches at a higher level in 90 days against one with none, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: n 0 a share; to 2026-11-11: n 0; after: n 0. Against the mid, no costs: n 0. Not done: displayed size, real match length, tiredness from doubles or events off this venue
+- result X-57f5fd54: not_supported — The player with three or more matches at a higher level in 90 days against one with none, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -2.09c (se 2.36, t -0.88, n 271) a share; to 2026-11-11: +0.41c (se 3.96, t 0.10, n 96); after: -3.46c (se 3.10, t -1.12, n 175). Against the mid, no costs: -0.31c (se 2.35, t -0.13, n 271). Not done: displayed size, real match length, tiredness from doubles or events off this venue
+- note: pre-registered 2026-12-26
+
+## Inconclusive (72)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -8260,6 +8307,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b37_muni_january
 - result X-4fc176de: inconclusive — XMPT less beta x MUB in January, net of 0.20%: +0.60 points a year (t 0.9, one-sided p 0.018 against other months, 10 of 15 years positive, median +0.24, without the best year +0.32, 2020-2026 -0.67); 90% interval -0.56 to +1.75; other months average -0.14; with half HYD in the benchmark +0.50
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1099 · tennis-back-from-a-break
+
+**Claim.** On Polymarket US tennis singles, a player back from four weeks or more without a match is priced too high against an active one.
+
+- kind: sports · origin: user request 2026-12-26: try new tennis and table tennis strategies
+- statistic: mean cents a share (T-1096: a match with a fill), net of the fee, voids at what they paid
+- null: mean <= 0
+- procedure: When one player's last finished match on the venue was 28 days ago or more and the other's 10 days ago or less, take the active one. Both need a match on record since 2026-07. Buy at the ask on the last two-sided quote at least 2 minutes before the listed start, spread 3c or less, price 5c to 95c, fee 0.0695 x p x (1-p), hold to the end. The matches were used before by T-992, T-993, T-996 and T-997 for other questions; the number of matches each trait covers was counted beforehand, no result by trait was read. A pass is repeated on the sports desk's unread months before any paper arm. Rule fixed in advance, one cell, nothing selected.
+- data: pmus-rackets-minute-2026-12-22 (44 days, 2026-09-15 to 2026-12-21, split 2026-11-11), pmus-tennis-results-2026-12-22 for loads only · min n: 150
+- pass: n >= 150, mean above zero with t >= 2.5 (the harder of clustering by hour and by day) and above zero in both periods; a mean at or below zero is not_supported; anything else inconclusive
+- controls: Reported beside it: the result against the mid without costs, and both periods. Nothing here touches a live or paper size. Prior 0.08.
+- harness: b38_layoff
+- result X-2add5a5b: not_supported — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -2.05c (se 3.98, t -0.51, n 150) a share; to 2026-11-11: -1.31c (se 5.87, t -0.22, n 77); after: -2.82c (se 5.51, t -0.51, n 73). Against the mid, no costs: -0.22c (se 3.97, t -0.06, n 150). Not done: displayed size, real match length, tiredness from doubles or events off this venue
+- result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
+- note: pre-registered 2026-12-26
 
 ## Untested (140)
 
