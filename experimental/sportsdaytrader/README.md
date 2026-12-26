@@ -63,6 +63,11 @@ table tennis -2.6c to -3.6c, worse if sold before the start. The few positive wi
 Also dropped (2026-12-26): buying the underdog and leaving a resting sell at 1.25 to 3 times the price (`harness/explore_target.py`, two months
 already read). Every row loses after costs, and almost every target does worse than holding: the price jumps 2c to 9c past the target.
 
+Also dropped (2026-12-26): placing the resting buy on the favourite earlier or later, 110 to 8 minutes before the start
+(`harness/explore_when.py`, 24 rows, two months already read). Table tennis loses at every time in both months; tennis changes sign between
+months, except placed 15 and 8 minutes before under the generous fill rule (0.0c to +1.8c, t under 0.9), which turns negative under the strict one.
+The cross-venue comparison with Kalshi is parked for good: one more public read, 16 hours after the last, was answered 429.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
