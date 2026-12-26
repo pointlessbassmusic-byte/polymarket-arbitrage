@@ -150,7 +150,7 @@ class Recorder:
 
     def bbo(self, slug: str) -> dict:
         d = (get(self.client, f"/v1/markets/{slug}/bbo") or {}).get("marketData") or {}
-        return {"bid": _px(d.get("bestBid")), "ask": _px(d.get("bestAsk")), "settle": _px(d.get("settlementPx")),
+        return {"bid": _px(d.get("bestBid")), "ask": _px(d.get("bestAsk")), "settle": _px(d.get("settlementPx")) if d.get("state") == "MARKET_STATE_EXPIRED" else None,
                 "traded": d.get("sharesTraded")}
 
     def touch_size(self, slug: str, side: str, price: float) -> float:

@@ -1,6 +1,6 @@
 """SDT-030 arm 2: paper resting orders on favourites before tennis and table-tennis matches. Public reads only, sends nothing.
 
-  python3 rest_paper.py run | status      ->  data/rest/orders.jsonl (closed orders), books.jsonl, state.json
+  python3 rest_paper.py run | status | recheck      ->  data/rest/orders.jsonl (closed orders), books.jsonl, state.json
 """
 from __future__ import annotations
 
@@ -58,6 +58,8 @@ def place(slug: str, m: dict, b: dict) -> dict | None:
 
 def step(o: dict, b: dict) -> None:
     """Move one order from its last book to this one."""
+    if b["t"] > o["start"] - 120 and "f2" not in o:   # what a withdrawal two minutes before the start would have held (shown only)
+        o.update(f2=o["filled"], C2=round(o["mid"] - o["px"], 4))
     w, p = view(b, o["long"]), o["last"]
     if o["filled"] < QTY and w["ask"] is not None and w["ask"] <= o["px"] + 1e-9:
         o.update(filled=QTY, how="crossed", t_fill=b["t"])
@@ -146,9 +148,27 @@ def run() -> None:
         time.sleep(1)
 
 
+def orders() -> list[dict]:
+    """Finished orders; a later row for the same market corrects an earlier one."""
+    p = OUT / "orders.jsonl"
+    return list({r["slug"]: r for r in map(json.loads, p.open())}.values()) if p.exists() else []
+
+
+def recheck() -> None:
+    """Orders written before 26 Dec 2026 09:00 UTC could carry a provisional payout: add a corrected row once the venue's is final."""
+    for r in orders():
+        time.sleep(GAP)
+        px = bbo(r["slug"])["settle"]
+        v = None if px is None else px if r["long"] else round(1 - px, 4)
+        if v is None:
+            print("not final yet", r["title"], r["value"])
+        elif abs(v - r["value"]) > 1e-9:
+            log("orders.jsonl", r | {"value": v, "pnl": round(r["filled"] * (v - r["px"]), 4), "was": r["value"]})
+            print("corrected", r["title"], r["value"], "->", v)
+
+
 def status() -> None:
-    S, p = json.loads((OUT / "state.json").read_text()), OUT / "orders.jsonl"
-    R = [json.loads(x) for x in p.open()] if p.exists() else []
+    S, R = json.loads((OUT / "state.json").read_text()), orders()
     for sp in ("tennis", "tt"):
         r = [x for x in R if x["sport"] == sp]
         f = [x for x in r if x["filled"] > 0]
@@ -157,7 +177,11 @@ def status() -> None:
               f"{sum(x['filled'] * x['px'] for x in f):.2f}, mean C filled {100 * sum(x['C'] for x in f) / max(1, len(f)):+.2f}c, unfilled "
               f"{100 * sum(x['C'] for x in r if not x['filled']) / max(1, len(r) - len(f)):+.2f}c | working {k('open')} (filled {sum(x['sport'] == sp and x['filled'] > 0 for x in S['open'].values())}), "
               f"in play {k('wait')} (filled {sum(x['sport'] == sp and x['filled'] > 0 for x in S['wait'].values())}), due {k('due')}")
+        if e := [x for x in r if "f2" in x]:
+            pl = lambda key: sum(x[key] * (x["value"] - x["px"]) for x in e)
+            print(f"   withdrawn 2 minutes early (shown only): {len(e)} orders, filled {sum(x['f2'] > 0 for x in e)} against {sum(x['filled'] > 0 for x in e)}, "
+                  f"pnl {pl('f2'):+.2f} against {pl('filled'):+.2f}")
 
 
 if __name__ == "__main__":
-    status() if sys.argv[1:] == ["status"] else run()
+    {"status": status, "recheck": recheck}.get(" ".join(sys.argv[1:]), run)()

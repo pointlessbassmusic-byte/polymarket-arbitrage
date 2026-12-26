@@ -89,4 +89,5 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     python3 hist_score.py 28              # SDT-028; 29 for SDT-029
     python3 explore_hist.py tennis        # development search on that history (also explore_hist2.py)
     python3 rest_paper.py run             # SDT-030 forward book
+    HIST=hist2 python3 void_check.py      # SDT-030 arm 1 on final payouts only
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.

@@ -46,3 +46,13 @@ def test_trades_above_our_price_are_not_ours():
     R.step(o, bk(60, .63, .65))
     R.step(o, bk(120, .63, .65, v=500, n=500 * .63))
     assert o["filled"] == 0
+
+
+def test_two_minute_line_keeps_what_was_filled_before():
+    o = {"start": 1000.0, "filled": 0.0, "px": 0.6, "mid": 0.61, "long": True, "ahead": 0.0, "how": None, "t_fill": None,
+         "last": {"bid": 0.6, "ask": 0.62, "at": {0.6: 5.0}, "v": 0.0, "n": 0.0}}
+    b = lambda t, bid, ask: {"t": t, "bid": bid, "ask": ask, "B": {bid: 5.0}, "A": {ask: 5.0}, "v": 0.0, "n": 0.0}
+    R.step(o, b(870.0, 0.6, 0.62))
+    assert "f2" not in o
+    R.step(o, b(890.0, 0.55, 0.58))
+    assert o["f2"] == 0.0 and o["C2"] == 0.01 and o["filled"] == R.QTY

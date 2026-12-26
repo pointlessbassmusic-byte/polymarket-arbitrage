@@ -105,7 +105,9 @@ def _px(v):
 
 def bbo(slug: str) -> dict:
     d = (_get(f"/v1/markets/{slug}/bbo") or {}).get("marketData") or {}
-    return {"bid": _px(d.get("bestBid")), "ask": _px(d.get("bestAsk")), "settle": _px(d.get("settlementPx")),
+    # While a market is CLOSED the venue posts a provisional settlementPx (0.99, 0.82); the payout is final once it is EXPIRED.
+    final = d.get("state") == "MARKET_STATE_EXPIRED"
+    return {"bid": _px(d.get("bestBid")), "ask": _px(d.get("bestAsk")), "settle": _px(d.get("settlementPx")) if final else None,
             "traded": d.get("sharesTraded")}
 
 
