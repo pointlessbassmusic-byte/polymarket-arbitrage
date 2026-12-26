@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `bc61a1a6f4eb285a`). 1006 theories. supported 81, not_supported 377, inconclusive 70, untested 127, blocked 326, parked 25.
+Rendered from `registry.json` (hash `df6a24239f9a91c2`). 1006 theories. supported 82, not_supported 378, inconclusive 70, untested 125, blocked 326, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (81)
+## Supported (82)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1267,6 +1267,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-8e7749cf: supported — 48743 quarter hours after a run of three or more 15-minute windows: the first five minutes went against the run 53.88% of the time (t 16.9; 52.0% if the effect were spread evenly), the second 52.67%, the third 52.03%, all fifteen 54.52%; BTC 2022-25 54.70%, five coins 2026 52.41%; 55.29% when a five-minute run of three agrees, 53.45% when not; on closes 54.42%. Direction only
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1058 · intl-updown5-open-lean-after-streaks
+
+**Claim.** On the international venue's 5-minute markets (read-only reference), after three or more same-way windows the reversal side's mid five seconds after the open is above 50c by at least 0.3c.
+
+- kind: flow · origin: web sweep 2026-12-25 (fiveminute): How much of the run effect the five-minute crowd already prices, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, https://arxiv.org/pdf/2607.26245, https://viktoriatsybko.substack.com/p/does-polymarket-know-which-way-btc, https://dune.com/blog/polymarket-fast-markets
+- statistic: Mean reversal-side mid minus 0.50, clustered by window time
+- null: mean lean <= 0
+- procedure: 1. Load the public dataset. 2. Runs from its own recorded outcomes; a null outcome or missing window breaks the run. 3. Mid at the first tick 5 s or more after the open, both sides quoted, spread 3c or less. 4. One judged number. 5. Reported: win minus mid (is the lean the right size), win minus ask with and without a 0.0695 fee, by run length and coin, and at 60 s.
+- data: Hugging Face dataset kachoio/polymarket-5-minute-crypto-up-down-markets (CC0): quotes and inferred outcomes, 2026-03-24 to 2026-05-18 · min n: 10000
+- pass: mean lean >= 0.3c with t >= 3, positive in both halves by date
+- controls: A third party made the files: check outcomes against Coinbase directions and drop days that agree in under 80% of windows, counted before prices are read. Outcomes settled on one oracle price, so runs differ from the US venue's. No trade on that venue is proposed.
+- harness: b36_open_lean
+- result X-e68db794: supported — after three or more same-way windows the reversal side's mid at the open, less 50c: +1.94c (t 22.1, n 11301), halves +1.94 and +1.95; its result less that mid +1.82c (t 2.7, n 10276), less the ask +1.12c (t 1.7, n 10276). Outcomes agree with Coinbase in 96.1% of windows; 0 of 320 coin-days dropped. Reference venue only, no trade there
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1062 · night-prints-daily-bar-integrity-audit
 
 **Claim.** On sessions from 2026-12-07 Yahoo's daily open for the traded ETFs is still the regular-session open: the first night print appears as the open on at most 1% of informative fund-sessions.
@@ -1282,7 +1297,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-43aeaf79: supported — 0 of 212 informative fund-sessions had the first night trade as Yahoo's open; opens more than 5 bp from the listing exchange's cross 18.9% of the time since 2026-12-07 against 15.6% before; highs and lows outside the regular session 0.0%. QQQM's Yahoo open was off by more than 5 bp on 8 of 14 sessions, a Yahoo fault older than the night prints. First read; Yahoo is refetched after five sessions
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (377)
+## Not Supported (378)
 
 ### T-02 · longshot-bias
 
@@ -7133,6 +7148,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result PS-035 (origin/kalshi/status 0b7f36f, ps035.json)
 - note: pre-registered 2026-12-25 before any hourly price was read for this rule
 
+### T-1072 · intl-updown5-breakaway-lean
+
+**Claim.** On the international venue's 5-minute coin markets (read-only reference), when a coin's price of Up first stands 20c or more from the average of Bitcoin, Ethereum and Solana, the side it broke away to is priced at least 1c too low.
+
+- kind: market-structure · origin: the live Kalshi 'breakaway' arm (pointless-repo docs/COIN_BREAKAWAY_2026-12-23.md): rule, minutes and gap chosen after November and December 2026 had both been seen, T-1058 (same public dataset), user request 2026-12-24: a 5 and 15 minute strategy
+- statistic: mean of (settled 0 or 1 minus the mid of the breakaway side at the signal), in cents, one row a signal, t clustered by window time
+- null: mean <= 0
+- procedure: 1. The live rule scaled by a third to 5-minute windows: looks at 40, 60 and 80 s (first tick at or after, at most 3 s late). 2. Every book used is two-sided and at most 3c wide. 3. Anchor: mean Up mid of BTC, ETH and SOL, or of the other two for one of those. 4. First look with a gap of 20c or more, and the ask of the breakaway side between 10c and 90c. 5. Coins whose last three windows went the same way are left out, as on the live bot; a missing or null outcome among those three also leaves the window out. 6. One judged cell: seven coins pooled.
+- data: kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc8e3205dde8ac909792af0cce2d715c9f (CC0): all seven coins, 2026-04-05 to 2026-05-18 · min n: 1500
+- pass: mean >= 1c with t >= 2.5 and above zero in both halves by date
+- controls: Outcome check first: coin-days whose recorded outcomes agree with Coinbase in under 80% of windows are dropped before a price is read. Reported, not judged: a resting bid at the best bid one second after the look, for 40 s, under the worst case (filled only when the ask comes down to our price) and the best case (every accepted order filled); the same mid statistic on windows with a gap under 10c and the same side price (is it only a favourite effect); gaps of 10-20c; runs of three or more; by coin; by look; null outcomes settled at 50c. What follows: the lean alone is a mechanism, not a trade. A 5-minute paper arm on the US venue is considered only if the worst case is also above zero with t >= 1.65. A mean below zero is reported to the user as evidence against the live arm. Nothing here raises a live size. Prior 0.4: the lean was +2.4c to +3.5c on Kalshi in two seen months; five-minute books and another venue may differ.
+- harness: b36_breakaway
+- result X-34eed824: not_supported — breakaway side's result less its mid -0.13c (t -0.2, n 3220), halves -0.40 and +0.30; worst-case fills -4.62c (t -4.3, n 1843), every accepted order +1.29c (t 1.5, n 2775). Outcomes agree with Coinbase in 96.1% of windows; 0 of 320 coin-days dropped. Reference venue only, no trade there
+- note: pre-registered 2026-12-26; only the dataset's description and file sizes had been read. No trade on that venue is proposed
+
 ## Inconclusive (70)
 
 ### T-01 · market-prices-beat-the-coin
@@ -8216,7 +8246,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-123a5526: inconclusive — Early table on 14 nights, 60 needed: 20 of 20 judged cells are inside 2.0 bp and 100 shares; outside: none. Not a verdict
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (127)
+## Untested (125)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -9792,20 +9822,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Candles are stamped by their start. Basis and sigma use only past minutes. Errors clustered by UTC day. Noise in the gap biases its slope towards zero and leaves some continuation in the run flag, so it works against a pass; the gap slope is reported and should be near 1. Bar fixed before the run and read once.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1058 · intl-updown5-open-lean-after-streaks
-
-**Claim.** On the international venue's 5-minute markets (read-only reference), after three or more same-way windows the reversal side's mid five seconds after the open is above 50c by at least 0.3c.
-
-- kind: flow · origin: web sweep 2026-12-25 (fiveminute): How much of the run effect the five-minute crowd already prices, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, https://arxiv.org/pdf/2607.26245, https://viktoriatsybko.substack.com/p/does-polymarket-know-which-way-btc, https://dune.com/blog/polymarket-fast-markets
-- statistic: Mean reversal-side mid minus 0.50, clustered by window time
-- null: mean lean <= 0
-- procedure: 1. Load the public dataset. 2. Runs from its own recorded outcomes; a null outcome or missing window breaks the run. 3. Mid at the first tick 5 s or more after the open, both sides quoted, spread 3c or less. 4. One judged number. 5. Reported: win minus mid (is the lean the right size), win minus ask with and without a 0.0695 fee, by run length and coin, and at 60 s.
-- data: Hugging Face dataset kachoio/polymarket-5-minute-crypto-up-down-markets (CC0): quotes and inferred outcomes, 2026-03-24 to 2026-05-18 · min n: 10000
-- pass: mean lean >= 0.3c with t >= 3, positive in both halves by date
-- controls: A third party made the files: check outcomes against Coinbase directions and drop days that agree in under 80% of windows, counted before prices are read. Outcomes settled on one oracle price, so runs differ from the US venue's. No trade on that venue is proposed.
-- harness: b36_open_lean
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1059 · pmus-updown5-up-side-premium
 
 **Claim.** On Polymarket US 5-minute BTC and ETH markets, about one minute into the window the mid of Up stands at least 0.5c above its fair chance on average.
@@ -9857,20 +9873,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: first 300 filled orders at or under the cap: mean mark > 0 with t >= 2.5, positive in both halves, and mean settled result > 0. Read once; counts only before that
 - controls: Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm.
 - note: pre-registered 2026-12-25 before any paper order
-
-### T-1072 · intl-updown5-breakaway-lean
-
-**Claim.** On the international venue's 5-minute coin markets (read-only reference), when a coin's price of Up first stands 20c or more from the average of Bitcoin, Ethereum and Solana, the side it broke away to is priced at least 1c too low.
-
-- kind: market-structure · origin: the live Kalshi 'breakaway' arm (pointless-repo docs/COIN_BREAKAWAY_2026-12-23.md): rule, minutes and gap chosen after November and December 2026 had both been seen, T-1058 (same public dataset), user request 2026-12-24: a 5 and 15 minute strategy
-- statistic: mean of (settled 0 or 1 minus the mid of the breakaway side at the signal), in cents, one row a signal, t clustered by window time
-- null: mean <= 0
-- procedure: 1. The live rule scaled by a third to 5-minute windows: looks at 40, 60 and 80 s (first tick at or after, at most 3 s late). 2. Every book used is two-sided and at most 3c wide. 3. Anchor: mean Up mid of BTC, ETH and SOL, or of the other two for one of those. 4. First look with a gap of 20c or more, and the ask of the breakaway side between 10c and 90c. 5. Coins whose last three windows went the same way are left out, as on the live bot; a missing or null outcome among those three also leaves the window out. 6. One judged cell: seven coins pooled.
-- data: kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc8e3205dde8ac909792af0cce2d715c9f (CC0): all seven coins, 2026-04-05 to 2026-05-18 · min n: 1500
-- pass: mean >= 1c with t >= 2.5 and above zero in both halves by date
-- controls: Outcome check first: coin-days whose recorded outcomes agree with Coinbase in under 80% of windows are dropped before a price is read. Reported, not judged: a resting bid at the best bid one second after the look, for 40 s, under the worst case (filled only when the ask comes down to our price) and the best case (every accepted order filled); the same mid statistic on windows with a gap under 10c and the same side price (is it only a favourite effect); gaps of 10-20c; runs of three or more; by coin; by look; null outcomes settled at 50c. What follows: the lean alone is a mechanism, not a trade. A 5-minute paper arm on the US venue is considered only if the worst case is also above zero with t >= 1.65. A mean below zero is reported to the user as evidence against the live arm. Nothing here raises a live size. Prior 0.4: the lean was +2.4c to +3.5c on Kalshi in two seen months; five-minute books and another venue may differ.
-- harness: b36_breakaway
-- note: pre-registered 2026-12-26; only the dataset's description and file sizes had been read. No trade on that venue is proposed
 
 ## Blocked (326)
 

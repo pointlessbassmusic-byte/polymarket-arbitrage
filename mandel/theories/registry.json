@@ -45704,9 +45704,11 @@
     "b36_open_lean"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-e68db794"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fiveminute",
@@ -46315,9 +46317,11 @@
     "b36_breakaway"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-34eed824"
+   ],
    "parent": "T-1068",
    "notes": "pre-registered 2026-12-26; only the dataset's description and file sizes had been read. No trade on that venue is proposed"
   }
