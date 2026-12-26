@@ -44,6 +44,10 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-033 | esoccer three-way sets below their payout, in real size | 0.03 | recording | `harness/set_paper.py`; the gaps in the minute history sit on best prices of under one share |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | **FAIL** | five-minute CLV -1.32c, t -1.12 (n 98 of 100, re-priced, fee 0.11); -0.55c at 0.0695; `reports/SDT-007_tennis_fade.md` |
 
+Looked at in development and dropped, not registered (2026-12-26): betting against the real-time table-tennis model
+(`harness/explore_inverse.py`, `explore_inverse2.py`, 20 variants). +4.4c (t 2.5) as first found fell to about zero (n 554, t -0.01)
+when the fill waits for the next book and 10 shares. The model has no information either way: its books lose the trading cost.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
