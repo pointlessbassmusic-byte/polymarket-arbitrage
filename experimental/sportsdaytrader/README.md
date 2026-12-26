@@ -65,7 +65,7 @@ already read). Every row loses after costs, and almost every target does worse t
 
 Also dropped (2026-12-26): placing the resting buy on the favourite earlier or later, 110 to 8 minutes before the start
 (`harness/explore_when.py`, 24 rows, two months already read). Table tennis loses at every time in both months; tennis changes sign between
-months, except placed 15 and 8 minutes before under the generous fill rule (0.0c to +1.8c, t under 0.9), which turns negative under the strict one.
+months, except placed 15 and 8 minutes before under the generous fill rule (0.0c to +1.8c, t under 0.9), which turns negative in one month under the strict one.
 The cross-venue comparison with Kalshi is parked for good: one more public read, 16 hours after the last, was answered 429.
 
 ## Layout
