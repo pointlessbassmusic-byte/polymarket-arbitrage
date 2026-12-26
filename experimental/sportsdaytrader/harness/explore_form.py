@@ -12,7 +12,7 @@ def load(sport):
     for d in DIRS:
         for l in (DATA / d / f"prices-{sport}.jsonl").open():
             m = json.loads(l)
-            if " vs. " not in (m["title"] or "") or m["long"] not in (0.0, 1.0): continue
+            if " vs. " not in (m["title"] or "") or m["long"] is None: continue
             h = [r for r in m["h"] if r[1] and r[2] and 0 < r[1] + r[2] - 1 <= .05 + 1e-9]
             r = at(h, m["start"])
             a, b = (x.strip().lower() for x in m["title"].split(" vs. ", 1))
@@ -25,6 +25,7 @@ def feats(R, sport):
     for i, (t, fin, a, b, w, q, g) in enumerate(R):
         while pend and pend[0][0] <= t - 60:
             f, j = heapq.heappop(pend); _, _, x, y, v, pq, _ = R[j]
+            if v not in (0.0, 1.0): continue                  # a void is no result
             p = (pq[0] + 1 - pq[1]) / 2 if pq else None
             e = .15 * (v - sg(E[x] - E[y])); E[x] += e; E[y] -= e
             H[x].append((f, v, p, y)); H[y].append((f, 1 - v, None if p is None else 1 - p, x))
@@ -47,6 +48,7 @@ def fit(D, ks, ridge=1e-6):
     for _ in range(12):
         g = [0.0] * k; H = [[ridge * (i == j) for j in range(k)] for i in range(k)]
         for t, q, w, F, n, _ in D:
+            if w not in (0.0, 1.0): continue
             x = [F[c] for c in ks]; p = sg(sum(u * v for u, v in zip(b, x))); s = p * (1 - p)
             for i in range(k):
                 g[i] += (w - p) * x[i]

@@ -13,8 +13,11 @@ def line(name, X):
     print(f"{name:34s} n {n:5d} {100*m:+6.2f}c t {t:+5.2f}  halves {100*a[1]:+6.2f} ({a[0]}) {100*b[1]:+6.2f} ({b[0]})")
 
 
-def bets(D, need, bid=False):
+def bets(D, need, bid=False, voids=True):
+    """Voids count at what they paid (registry amendment, before the month was read)."""
     for t, q, w, f, n, lg in D:
+        if not voids and w not in (0.0, 1.0):
+            continue
         g = f["resid10"]
         if abs(g) >= need:
             a, o, v = (q[0], q[1], w) if g > 0 else (q[1], q[0], 1 - w)
@@ -29,5 +32,7 @@ if __name__ == "__main__":
     for need in (.75, .5, 1.0):
         line(f"gap {need}+ at the ask", [x for x, _ in bets(D, need)])
         line(f"gap {need}+ at the bid, all filled", [x for x, _ in bets(D, need, True)])
+    line("gap 0.75+ at the ask, voids left out", [x for x, _ in bets(D, .75, voids=False)])
+    print("voids", sum(d[2] not in (0.0, 1.0) for d in D), "of", len(D))
     for lg in sorted({d[5] for d in D}):
         line("  " + lg, [x for x, g in bets(D, .75) if g == lg])

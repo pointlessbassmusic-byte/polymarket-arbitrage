@@ -83,7 +83,7 @@ def listing(d0, d1):
 
 def prices(sport):
     M = [json.loads(x) for x in (OUT / "matches.jsonl").open()]
-    M = [m for m in M if m["sport"] == sport and m["long"] in (0.0, 1.0) and m["start"]]
+    M = [m for m in M if m["sport"] == sport and m["start"] and (m["long"] in (0.0, 1.0) or m["long"] is not None and m["start"] < time.time() - 2 * 86400)]  # past matches that paid a fraction are voids
     p = OUT / f"prices-{sport}.jsonl"
     done = {json.loads(x)["slug"] for x in p.open()} if p.exists() else set()
     M = [m for m in M if m["slug"] not in done]

@@ -16,10 +16,11 @@ def rows(sport):
             yield m
 
 
-def orders(M):
+def orders(M, stop=0):
+    """stop: seconds before the scheduled start when the order is withdrawn and the last mid is read."""
     for m in M:
         t0 = m["start"] - 5400
-        r, e = at(m["h"], t0), at(m["h"], m["start"])
+        r, e = at(m["h"], t0), at(m["h"], m["start"] - stop)
         if not r or r[1] == r[2]:
             continue
         L = r[1] > r[2]
@@ -30,7 +31,7 @@ def orders(M):
         k = 1 if L else 2
         mid = (e[k] + 1 - e[3 - k]) / 2
         yield {"t": m["start"], "lg": m["lg"], "px": px, "v": m["long"] if L else 1 - m["long"], "mid": mid,
-               "hit": any(t0 < q[0] <= m["start"] and q[k] <= px + 1e-9 for q in m["h"])}
+               "hit": any(t0 < q[0] <= m["start"] - stop and q[k] <= px + 1e-9 for q in m["h"])}
 
 
 def line(name, X, p=None):
@@ -40,7 +41,9 @@ def line(name, X, p=None):
 
 
 if __name__ == "__main__":
-    D = {s: list(orders(rows(s))) for s in ("tennis", "tt")}
+    R = {s: list(rows(s)) for s in ("tennis", "tt")}
+    D = {s: list(orders(m for m in R[s] if m["long"] in (0.0, 1.0))) for s in R}
+    V = {(s, k): list(orders(R[s], k)) for s in R for k in (0, 120)}
     A = {s: [(o["t"], o["v"] - o["px"]) for o in D[s]] for s in D}
     P = dict(zip(D, holm([stats([x for _, x in A[s]])[3] for s in D])))
     for s in D:
@@ -54,3 +57,13 @@ if __name__ == "__main__":
         line(f"{s} C, orders the price fell to", [(o["t"], o["mid"] - o["px"]) for o in D[s] if o["hit"]])
         for lg in sorted({o["lg"] for o in D[s]}):
             line(f"   {lg} (a)", [(o["t"], o["v"] - o["px"]) for o in D[s] if o["lg"] == lg])
+        print(f"   -- {s}, voids counted at what they paid: {sum(o['v'] not in (0.0, 1.0) for o in V[s, 0])} of {len(V[s, 0])} orders")
+        for k in (0, 120):
+            for nm, Z in (("all", V[s, k]), ("UTR", [o for o in V[s, k] if o["lg"] == "utr"]), ("without UTR", [o for o in V[s, k] if o["lg"] != "utr"])):
+                if s == "tt" and nm != "all":
+                    continue
+                line(f"   T-{k // 60} {nm} (a) with voids", [(o["t"], o["v"] - o["px"]) for o in Z])
+                line(f"   T-{k // 60} {nm} (b) with voids", [(o["t"], o["v"] - o["px"]) for o in Z if o["hit"]])
+                line(f"   T-{k // 60} {nm} B with voids", [(o["t"], o["v"] - o["mid"]) for o in Z])
+        for lg in sorted({o["lg"] for o in V[s, 0]}):
+            line(f"   {lg} (a) with voids", [(o["t"], o["v"] - o["px"]) for o in V[s, 0] if o["lg"] == lg])
