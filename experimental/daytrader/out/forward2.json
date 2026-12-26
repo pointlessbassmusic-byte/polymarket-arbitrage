@@ -1,28 +1,47 @@
 {
  "id": "FWD-2",
  "start": 20261222,
- "built_utc": "2026-12-22T06:59Z",
+ "built_utc": "2026-12-26T18:24Z",
  "capital": 10000.0,
  "books": {
   "A_1x": {
-   "equity": 10000.0,
-   "return_pct": 0.0,
-   "max_drawdown_pct": 0.0,
-   "closed_trades": 0,
+   "equity": 10014.27,
+   "return_pct": 0.14,
+   "max_drawdown_pct": -0.0,
+   "closed_trades": 1,
    "open_positions": 0,
-   "avg_invested": 0.0,
-   "sessions": 0,
-   "curve": []
+   "avg_invested": 0.17,
+   "sessions": 2,
+   "curve": [
+    [
+     20261222,
+     9999.67
+    ],
+    [
+     20261223,
+     10014.27
+    ]
+   ]
   },
   "B_2x": {
-   "equity": 10000.0,
-   "return_pct": 0.0,
-   "max_drawdown_pct": 0.0,
-   "closed_trades": 0,
+   "equity": 10011.75,
+   "return_pct": 0.12,
+   "max_drawdown_pct": -0.01,
+   "closed_trades": 1,
    "open_positions": 0,
-   "avg_invested": 0.0,
-   "sessions": 0,
-   "curve": []
+   "avg_invested": 0.17,
+   "sessions": 2,
+   "curve": [
+    [
+     20261222,
+     9999.33
+    ],
+    [
+     20261223,
+     10011.75
+    ]
+   ]
   }
- }
+ },
+ "spy_hold_return_pct": 0.79
 }

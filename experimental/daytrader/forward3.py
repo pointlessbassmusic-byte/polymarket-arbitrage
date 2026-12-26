@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 from experimental.daytrader.forward1 import SYMS, START, ledger
 from experimental.daytrader.forward_common import update
+from experimental.daytrader.halfdays import is_half_day
 from experimental.daytrader.program1 import OUT
 from experimental.daytrader.sip import Client
 
@@ -28,7 +29,7 @@ def sessions10(bars, now):
     out = []
     for d in sorted(by):
         m = by[d]
-        if len(m) != 39 or (d == today and now.astimezone(NY).hour < 17):
+        if len(m) != 39 or is_half_day(d) or (d == today and now.astimezone(NY).hour < 17):
             continue
         hi = max(m[k]["h"] for k in range(38)); lo = min(m[k]["l"] for k in range(38))
         H, L = max(hi, m[38]["h"]), min(lo, m[38]["l"])

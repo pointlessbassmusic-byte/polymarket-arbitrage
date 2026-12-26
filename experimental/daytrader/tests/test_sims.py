@@ -179,3 +179,17 @@ def test_forward_common_append_only_and_mismatch():
     ev4, app4, mm4 = merge(ev2, [])
     assert len(ev4) == 2 and len(mm4) == 2
     assert stat(ev2, "net_bp")["closed_trades"] == 1
+
+
+def test_half_days_skipped_even_with_after_hours_bars():
+    from datetime import datetime, timedelta, timezone
+    from experimental.daytrader.halfdays import is_half_day
+    from experimental.daytrader.forward1 import sessions
+    from experimental.daytrader.forward3 import sessions10
+    assert [d for d in (20261224, 20261127, 20250703, 20261223, 20211224, 20200703, 20261120) if is_half_day(d)] == [20261224, 20261127, 20250703]
+    for fn, step, n in ((sessions, 30, 13), (sessions10, 10, 39)):
+        bars = []
+        for day in (23, 24):
+            t0 = datetime(2026, 12, day, 14, 30, tzinfo=timezone.utc)
+            bars += [{"t": (t0 + timedelta(minutes=step * k)).strftime("%Y-%m-%dT%H:%M:%SZ"), "o": 10, "h": 11, "l": 9, "c": 10, "v": 1} for k in range(n)]
+        assert [s[0] for s in fn(bars, datetime(2026, 12, 26, tzinfo=timezone.utc))] == [20261223]

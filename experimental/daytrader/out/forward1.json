@@ -1,22 +1,58 @@
 {
  "id": "FWD-1",
  "start": 20261222,
- "last_check_utc": "2026-12-22T07:44Z",
+ "last_check_utc": "2026-12-26T18:24Z",
  "statistic": "net bp averaged by entry day, Newey-West t (5 lags)",
  "summary": {
   "net_bp_primary": {
-   "closed_trades": 0,
-   "entry_days": 0,
-   "mean_bp": null
+   "closed_trades": 1,
+   "entry_days": 1,
+   "mean_bp": 46.1
   },
   "net_bp_secondary": {
-   "closed_trades": 0,
-   "entry_days": 0,
-   "mean_bp": null
+   "closed_trades": 1,
+   "entry_days": 1,
+   "mean_bp": 42.3
   }
  },
- "open_trades": 0,
+ "open_trades": 1,
  "appended_this_run": 0,
- "mismatches_vs_bars": [],
- "events": []
+ "mismatches_vs_bars": [
+  {
+   "event": [
+    "entry",
+    "QQQ",
+    20261224
+   ],
+   "field": "(missing on recompute)",
+   "stored": true,
+   "recomputed": null
+  }
+ ],
+ "events": [
+  {
+   "type": "entry",
+   "sym": "QQQ",
+   "entry_day": 20261224,
+   "pos_1530": 0.184,
+   "written_utc": "2026-12-26T18:23:52Z"
+  },
+  {
+   "type": "entry",
+   "sym": "IWM",
+   "entry_day": 20261222,
+   "pos_1530": 0.296,
+   "written_utc": "2026-12-26T18:23:52Z"
+  },
+  {
+   "type": "exit",
+   "sym": "IWM",
+   "entry_day": 20261222,
+   "exit_day": 20261223,
+   "sessions": 1,
+   "net_bp_primary": 46.1,
+   "net_bp_secondary": 42.3,
+   "written_utc": "2026-12-26T18:23:52Z"
+  }
+ ]
 }
