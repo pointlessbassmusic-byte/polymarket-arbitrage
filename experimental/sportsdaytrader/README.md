@@ -55,6 +55,10 @@ players who fell 7c or more (+1.2c, +1.9c after the fee, t 0.6 and 0.8): too wea
 Also dropped (2026-12-26): a resting buy 2c to 10c below the bid (`harness/explore_deep.py`, 20 rows, two months already read, queue
 ignored). Tennis and all underdogs lose or flip sign; table-tennis favourites 4c to 10c lower make +0.4c to +2.0c in both months, best t 1.0.
 
+Also dropped (2026-12-26): resting buys on both players at once to collect the spread (`harness/explore_twoside.py`, 24 rows, two months
+already read). Both sides fill in only 4% to 9% of the filled 1c-spread pairs. The one-sided rest loses: tennis -0.3c to -1.7c held to the end,
+table tennis -2.6c to -3.6c, worse if sold before the start. The few positive wide-spread rows do not hold in both months or rest on under 160 pairs.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
