@@ -70,10 +70,13 @@ def update(path, ident, start, trades, ret_keys, write=True):
     stored = json.loads(path.read_text()).get("events", []) if path.exists() and "events" in path.read_text() else []
     events, appended, mism = merge(stored, to_events(trades, ret_keys))
     closed = {(e["sym"], e["entry_day"]) for e in events if e["type"] == "exit"}
+    # entries the registered rule no longer reproduces (e.g. the 2026-12-24 early close): kept, counted, never scored
+    invalid = {(m["event"][1], m["event"][2]) for m in mism if m["event"][0] == "entry" and m["field"] == "(missing on recompute)"}
     out = {"id": ident, "start": start, "last_check_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
            "statistic": "net bp averaged by entry day, Newey-West t (5 lags)",
            "summary": {k: stat(events, k) for k in ret_keys},
-           "open_trades": sum(e["type"] == "entry" and (e["sym"], e["entry_day"]) not in closed for e in events),
+           "open_trades": sum(e["type"] == "entry" and (e["sym"], e["entry_day"]) not in closed | invalid for e in events),
+           "invalid_entries_stored": len(invalid),
            "appended_this_run": len(appended), "mismatches_vs_bars": mism, "events": events}
     if write:
         path.write_text(json.dumps(out, indent=1))

@@ -1,7 +1,7 @@
 {
  "id": "FWD-4",
  "start": 20261222,
- "last_check_utc": "2026-12-26T18:24Z",
+ "last_check_utc": "2026-12-26T18:26Z",
  "statistic": "net bp averaged by entry day, Newey-West t (5 lags)",
  "summary": {
   "net_bp": {
@@ -10,7 +10,8 @@
    "mean_bp": 47.3
   }
  },
- "open_trades": 1,
+ "open_trades": 0,
+ "invalid_entries_stored": 1,
  "appended_this_run": 0,
  "mismatches_vs_bars": [
   {
