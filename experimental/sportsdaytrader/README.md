@@ -36,6 +36,9 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-025 | tennis salvage roll: move money recovered at a stop into a strong trade (user's idea) | 0.04 | recording | `harness/salvage_roll.py`; first look: 2 moves, +$0.07; adding to winners in general -0.20 per $ (n 6) |
 | SDT-026 | real-time books: SDT-007 and SDT-018 rules on a current order book paired with the current score | 0.05 | **FAIL**, both sports | tennis -16.8% a dollar, t -2.15 (n 100), `reports/SDT-026_tennis.md`; table tennis -7.2%, t -0.69 (n 100), `reports/SDT-026_table_tennis.md`; `harness/rt_paper.py`; `harness/gap_split.py` splits the old gap |
 | SDT-027 | tennis: serve points, break points, price drift and next server on top of the price, held to the end (user's direction, split with T-993) | 0.04 | recording | `harness/serve_state.py`; read at 150 bets |
+| SDT-028 | table tennis: bet against a 70c+ favourite that collapses under 45c | 0.10 | **FAIL** | 12,040 unread matches: -4.39c a share, n 742, t -2.53; the +6.8c lead on 129 matches was chance |
+| SDT-029 | favourites in small tennis and table-tennis events, bought at the ask | 0.07 | **FAIL** | -0.80c tennis (n 6,106), -1.57c table tennis (n 10,763); underdogs -3.3c: the bias is real but smaller than spread plus fee |
+| SDT-030 | resting buy order on the favourite before the match, no spread or fee | 0.12 | recording | `harness/rest_paper.py`, queue model on traded shares; unread month 2026-10-23..11-21 as arm 1 |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | **FAIL** | five-minute CLV -1.32c, t -1.12 (n 98 of 100, re-priced, fee 0.11); -0.55c at 0.0695; `reports/SDT-007_tennis_fade.md` |
 
 ## Layout
@@ -79,4 +82,8 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
     python3 serve_state.py fetch && python3 serve_state.py fit     # SDT-027 development; then: score 2026-12-22T22:59:06Z
     MANDEL_REC_STATE=<dir> python3 -m experimental.sportsdaytrader.rec_serve   # from the repo root: tour serve statistics (Kalshi) beside the Polymarket US book; data only
     python3 hist_clock.py                                          # which moment a minute-history row describes
+    python3 hist_pull.py list 2026-11-22 2026-12-22 && python3 hist_pull.py prices tt   # minute history of finished matches
+    python3 hist_score.py 28              # SDT-028; 29 for SDT-029
+    python3 explore_hist.py tennis        # development search on that history (also explore_hist2.py)
+    python3 rest_paper.py run             # SDT-030 forward book
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.

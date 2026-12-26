@@ -5,6 +5,7 @@
 """
 import gzip
 import json
+import os
 import random
 import sys
 import threading
@@ -14,7 +15,7 @@ from datetime import datetime, timezone
 
 from common import DATA, US_GATEWAY, iso_ts, session
 
-OUT = DATA / "hist"
+OUT = DATA / os.environ.get("HIST", "hist")
 ML = "SPORTS_MARKET_TYPE_MONEYLINE"
 GAP, lock, stop, nxt = 0.33, threading.Lock(), threading.Event(), [0.0]
 
