@@ -1189,6 +1189,26 @@
    },
    "results": [],
    "amendments": []
+  },
+  {
+   "id": "PS-039",
+   "slug": "kalshi-15m-run-size-against-the-price",
+   "brief_item": "Mandel T-1130 (brief of 2026-12-27 11:43Z)",
+   "parent": "Mandel T-1130; T-1054 (direction, passed 2026-12-27) and T-1094 (international books)",
+   "family": "streak reversal on Kalshi 15-minute coins (PS-023, PS-024, PS-031). One judged claim of two parts, one version; every other row descriptive.",
+   "registered_at": "2026-12-27",
+   "prior": 0.25,
+   "status": "registered",
+   "claim": "On KXBTC15M, KXETH15M and KXSOL15M, after three or more windows that settled the same way, the reversal side settles at least 1.5c above its mid one minute in when the run was a big move (top third by frozen cuts), and by more than after a small one.",
+   "trial": {
+    "statistic": "Settled result of the reversal side less its mid (cents) at the close of the first one-minute candle, by third of run size. Judged: mean in the big third, and big less small. Standard errors clustered by UTC day over all three coins together.",
+    "null": "big-third mean below 1.5c or t < 2.5; difference <= 0 or t < 1.65",
+    "procedure": "1. Runs, their length and the outcome from Kalshi's settled results; a missing window breaks the run; lengths 3 to 12. 2. Size = T-1054's: absolute log move over the run on Coinbase boundary values (mean of open, high, low and close of the minute that ends at the boundary) over the root mean square of the 96 quarter-hour returns before the run and the root of the length; cuts frozen at 0.8217 and 1.4425. Worked out off the box by ps039_sizes.py into thirds only; a test checks it equals Mandel's sized_calls. 3. Price = yes bid and ask closing the candle that ends 60 s after the open, two-sided, spread 5c or less. 4. Read once, when every price is read.",
+    "data": "Kalshi signed read-only reader on the box, windows starting 2026-01-01 to 2026-12-26 (from each series' first listed run); Coinbase Exchange one-minute candles, kept out of git.",
+    "min_n": "6,000 big and small runs with a usable price",
+    "pass": "big third >= +1.5c with t >= 2.5; big less small > 0 with t >= 1.65; big third above zero in both date halves and in each of the three coins.",
+    "controls": "Seen before: no price split by run size in any PS test. PS-023 read the same 15-minute-one price pooled over sizes for 2026-10-28 to 2026-12-21 on five coins (result less mid about +1.8c after runs of three or more, about +1c on BTC and on ETH), so rows before and from 2026-10-28 are shown apart. T-1054 saw the direction of the 2026 coin moves used here, by third, but no price. The middle third is priced after the venue's cutoff only, to save about 7,000 calls, and is never judged. A pass is against the MID: buying at the ask costs about half a cent of spread and up to 1.75c of fee, and PS-023 showed that resting bids on this side fill mostly when about to lose; both rows are reported. So a pass can say which streaks deserve a smaller or larger share, not that a bet pays."
+   }
   }
  ]
 }
