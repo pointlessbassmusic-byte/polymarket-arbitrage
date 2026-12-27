@@ -1,0 +1,5 @@
+alpaca_*
+*.csv
+*.json
+*.npz
+__pycache__/
