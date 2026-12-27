@@ -80,6 +80,10 @@ which makes the same claim before the start; that test runs on unchanged.
 Payout and id audit, 27 December (`reports/PAYOUT_audit.md`): stored payouts re-read, no verdict changes; SDT-032 on final payouts only is
 -0.01c instead of -0.15c. SDT-018's head-to-head join on ids gives the same groups as a join on names.
 
+Also dropped (2026-12-27): a table-tennis player's next match being slow to price the match that just ended (`harness/explore_nextmatch.py`,
+18 rows, two months already read, 19,836 pairs). The lag is real: with the last result known, the price still drifts 0.4c towards it before the
+start (t 9.6 and 13.6). Fee and spread cost about 2.3c, so buying loses in both months in 14 of 18 rows; the 4 others, all surprises of 70c or more, flip sign.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
