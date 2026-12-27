@@ -41,6 +41,8 @@
 #                         background pull (7 to 10 hours, survives closing the terminal), check it, read the verdict; maker = the resting-order variant
 #   ./desk.sh tournament  the paper tournament's scoreboard: every rule variant's trades, profit after costs, cuts and flags
 #   ./desk.sh filltest    REAL: six ~$15 round trips on Kalshi perps to check the paper fills (shows the plan, then asks)
+#   ./desk.sh datakey     save the Alpaca data account's key (prices only, never orders)
+#   ./desk.sh ibit        fill the missing IBIT option days from Alpaca, compare with Cboe's, show what is on file
 #   ./desk.sh lateday     the late-day momentum backtest on SPY and QQQ (late-day-momentum-etf): pulls six years of bars, about 10 minutes
 #
 # `keys`, `arm` and `disarm` edit files only; the restart is skipped when
@@ -134,6 +136,15 @@ cmd_keys() {
   echo
   restart_if_running
   echo "next: ./desk.sh status"
+}
+
+cmd_datakey() {
+  ensure_env
+  echo "The Alpaca DATA account's paper key: prices only, never orders. It goes into $ENV_FILE (mode 600)."
+  prompt CRYPTOBOT_ALPACA_DATA_KEY_ID "Alpaca data key id"
+  prompt CRYPTOBOT_ALPACA_DATA_SECRET_KEY "Alpaca data secret" secret
+  restart_if_running
+  echo "the desk fills the missing IBIT days by itself now (about 5 minutes); then: ./desk.sh ibit"
 }
 
 set_live() {
@@ -468,6 +479,8 @@ EOF
 case "${1:-}" in
   status) cmd_status ;;
   keys) cmd_keys ;;
+  datakey) cmd_datakey ;;
+  ibit) dc run --rm desk python -m cryptobot.ibit_alpaca --state /data ;;
   arm) cmd_arm ;;
   disarm) cmd_disarm ;;
   update) cmd_update ;;
@@ -508,5 +521,5 @@ case "${1:-}" in
   polyus) cmd_polyus ;;
   polyhistory) dc run --rm desk python -m cryptobot.polymarket_us_history --out /data/polymarket_us_record.json ;;
   digest) dc run --rm desk python -m cryptobot.desk --digest --state-dir /data ;;
-  *) sed -n '2,44p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,46p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

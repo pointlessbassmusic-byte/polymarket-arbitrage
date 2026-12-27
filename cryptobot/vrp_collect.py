@@ -331,8 +331,14 @@ class Collector:
     async def run_once(self) -> dict:
         out: dict = {}
         try:
-            row = await self.options_snapshot()
-            out["options"] = "stored" if row else "already stored today"
+            from .ibit_alpaca import IbitAlpaca
+            src = IbitAlpaca(self.state, self._c, now=self._now)
+            if self.symbol == "IBIT" and src.has_key:     # Cboe refuses automated requests since 2026-12
+                out["options"] = await src.update()
+                row = None
+            else:
+                row = await self.options_snapshot()
+                out["options"] = "stored" if row else "already stored today"
             if row:
                 out["options_row"] = {k: row[k] for k in ("date", "spot", "iv30_atm", "rv20", "iv_minus_rv20", "gate_open")}
         except Exception as exc:                      # noqa: BLE001

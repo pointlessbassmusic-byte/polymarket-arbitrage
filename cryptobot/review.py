@@ -210,6 +210,11 @@ def render(state: Path, bench: dict, today: Optional[dt.date] = None) -> str:
             o.append(tournament_report(state))
     except Exception:
         pass
+    try:
+        from .ibit_alpaca import stale
+        o += [f"DATA STOPPED: {s}" for s in stale(state)]
+    except Exception:
+        pass
     return "\n".join(o)
 
 
@@ -248,6 +253,14 @@ async def review_once(state: Path, alerter, weekday: int = 0, now: Optional[dt.d
     if st.startswith("WARNING") and not prev.startswith("WARNING"):
         await alerter.send("REVIEW WARNING: the real book is doing worse than its backtest beyond bad luck.\n" + text)
     status_file.write_text(st + "\n")
+    # A collection that stops is said once, when it stops; the Monday review repeats it.
+    from .ibit_alpaca import stale
+    gone, seen_file = stale(state, now), state / "stale_data.json"
+    seen = json.loads(seen_file.read_text()) if seen_file.exists() else []
+    names = [g.split(":")[0] for g in gone]
+    if set(names) - set(seen):
+        await alerter.send("DATA STOPPED\n" + "\n".join(gone))
+    seen_file.write_text(json.dumps(names))
     if now.weekday() == weekday:
         await alerter.send(text)
     return st
