@@ -125,6 +125,8 @@ APPROVED = {
     "t981_candle_clock.py": {"35a733b8e63eb31d8fd533f3d2b2041fcea7884b91b77f0d17336ccdf07dd148"},
     "t990_exit_flip.py": {"3f23dd15fbf2b9567b72448ffbe2dfae38d5c030a704a045626e1e23d537542c"},
     "t1036_streak_risk.py": {"1be781c4d7703a09084ad4aa9fef4b34bb0960089310f481a0ed1d10fd8741a0"},
+    "ps039_job.py": {"0efa7a2c7686967960e166465923b494bd8d569979aae8cca6c50c40b5e4cc94"},
+    "ps039_sizes.json": {"a52cec833e96ce80a5def85a18813238866b7b0bfa9164c781929bf8ab27e222"},
 }
 
 
