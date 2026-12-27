@@ -850,5 +850,17 @@
   "cost": "15 bp long, 25 bp short",
   "survivorship": "today's names only",
   "family": "108 candidates; cumulative daytrader N=1,343 (1,349 with P41-42)"
+ },
+ {
+  "id": "DT-43",
+  "registered": "2026-12-27",
+  "program": "PROGRAM-43.md",
+  "status": "not_supported",
+  "claim": "Mandel's T-1128: non-S&P 500 US stocks that fall 8 points below the eligible mean on under 2x median volume, bought at the next open and sold five sessions after the fall, beat the eligible mean by at least 0.5% after 0.4% cost.",
+  "statistic": "event mean, t clustered by day",
+  "pass_bar": "mean>=0.5%, t>=2.5, both halves>0, >0 without 2020, n>=1,000",
+  "cost": "40 bp round trip",
+  "survivorship": "delisted names where Alpaca serves them",
+  "family": "1 trial; cumulative daytrader N=1,350"
  }
 ]

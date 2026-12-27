@@ -1,0 +1,74 @@
+{
+ "first_event": 20200826,
+ "last_event": 20261211,
+ "quiet": {
+  "n": 10262,
+  "days": 1443,
+  "mean_pct": -0.227,
+  "t": -0.8906006208456125,
+  "median_pct": -0.769,
+  "won": 0.465,
+  "worst_pct": -86.6
+ },
+ "halves": [
+  {
+   "n": 5057,
+   "days": 721,
+   "mean_pct": -0.155,
+   "t": -0.5044212513635143,
+   "median_pct": -0.642,
+   "won": 0.471,
+   "worst_pct": -72.8
+  },
+  {
+   "n": 5205,
+   "days": 722,
+   "mean_pct": -0.297,
+   "t": -0.735044137940665,
+   "median_pct": -0.96,
+   "won": 0.459,
+   "worst_pct": -86.6
+  }
+ ],
+ "split_at": 20231016,
+ "without_2020": {
+  "n": 9633,
+  "days": 1361,
+  "mean_pct": -0.281,
+  "t": -1.0583679254656706,
+  "median_pct": -0.802,
+  "won": 0.462,
+  "worst_pct": -86.6
+ },
+ "heavy_volume": {
+  "n": 14950,
+  "days": 1556,
+  "mean_pct": -0.579,
+  "t": -4.052519392579397,
+  "median_pct": -1.017,
+  "won": 0.444,
+  "worst_pct": -91.1
+ },
+ "quiet_by_year_mean_pct": {
+  "2020": 0.59,
+  "2021": -0.65,
+  "2022": 0.15,
+  "2023": -0.41,
+  "2024": 0.39,
+  "2025": -1.29,
+  "2026": 0.07
+ },
+ "eligible_stocks": 4481,
+ "of_which_stopped_trading": 1278,
+ "quiet_events_in_stopped": 1720,
+ "index_members_matched_per_day_mean": 500.2,
+ "eligible_per_day_mean": 2081.0,
+ "checks": {
+  "mean>=0.5%": false,
+  "t>=2.5": false,
+  "both_halves>0": false,
+  "without_2020>0": false,
+  "n>=1000": true
+ },
+ "verdict": "not supported"
+}
