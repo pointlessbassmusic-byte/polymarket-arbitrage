@@ -109,6 +109,11 @@ Table tennis, regulars against newcomers (`harness/explore_tt_unseen.py`, 15 row
 listed matches the regular made +1.8c and +6.4c after the fee in the two periods (n 443 and 152, t 0.8 and 1.8), but against one never listed -9.3c
 (n 157, t -2.5) and then too few to read. The two should agree if new players were too dear; they do not. Not registered.
 
+Tennis, the previous match ended in a retirement (`harness/explore_retired.py`, 16 rows, 2026-09-23 to 12-21; dropped 2026-12-27). Backing the
+opponent of a player who retired in the last 30 days changes sign between the two periods (-2.06c and +1.94c after the fee, n 908 and 327). The
+player who won that way did better than the middle price within 3 days (+1.26c and +3.50c, n 1,094 and 447, t 0.95 and 1.72), but at the ask that is
+about +1.2c before a fee of about the same size. Not registered.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
