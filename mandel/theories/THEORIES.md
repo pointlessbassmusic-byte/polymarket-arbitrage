@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `6eb547e88dfa1c6c`). 1062 theories. supported 85, not_supported 389, inconclusive 72, untested 145, blocked 346, parked 25.
+Rendered from `registry.json` (hash `69fefddf52385910`). 1063 theories. supported 85, not_supported 396, inconclusive 72, untested 139, blocked 346, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1342,7 +1342,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-6e45b117: supported — the reversal side opens +0.75c (t 3.7, n 9966) dearer after the third of runs with the largest moves than after the smallest, coin, run length and last minute held fixed; halves +0.89c and +0.66c; raw +0.66c (t 3.1, n 6650). Result less the opening mid by third, smallest first: +0.15c (t 0.2, n 3008), +2.20c (t 2.1, n 3022), +4.19c (t 3.4, n 3097). Reference venue only
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (389)
+## Not Supported (396)
 
 ### T-02 · longshot-bias
 
@@ -7208,6 +7208,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-34eed824: not_supported — breakaway side's result less its mid -0.13c (t -0.2, n 3220), halves -0.40 and +0.30; worst-case fills -4.62c (t -4.3, n 1843), every accepted order +1.29c (t 1.5, n 2775). Outcomes agree with Coinbase in 96.1% of windows; 0 of 320 coin-days dropped. Reference venue only, no trade there
 - note: pre-registered 2026-12-26; only the dataset's description and file sizes had been read. No trade on that venue is proposed
 
+### T-1095 · imbalance-flip-cancel-beats-random-cancel
+
+**Claim.** For bids joined at the open of international 5-minute coin windows (read-only reference), cancelling two seconds after our side falls to a quarter or less of the size at the best quotes raises the 60-second result per order by at least 0.3c more than cancelling the same share of orders at random times drawn from the same waiting times.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Pull the bid when the book turns over, https://arxiv.org/pdf/2502.18625, https://arxiv.org/pdf/1610.00261, https://arxiv.org/pdf/2607.26245, https://arxiv.org/pdf/2108.09750
+- statistic: Mean over orders placed of (result with the rule minus result with random cancels), cents, zero when unfilled, worst-case fills; clustered by window time.
+- null: Mean <= 0
+- procedure: 1. Mirror gate first, before any result is printed: Up bid size equals Down ask size, and Down bid size equals Up ask size, in at least 95% of seconds with both books two-sided. If it fails, stop and report. Prices already pass: Up bid plus Down ask is 100c in over 99.99% of 11.2 million two-sided seconds of the stored cut. 2. Orders as in the skip test: one side per coin and window by a fixed seed, best bid at the first two-sided tick 6 to 15 s after the open, live one second later, resting 40 s; filled when the ask comes to our price. 3. Trigger: our size / (our size + other size) <= 0.25 at a second after placement, book still at our price. 4. The cancel lands two seconds later; a fill at or before that second stands. 5. Random arm: within coin, give each order the cancel time, or the lack of one, of another order drawn at random; 200 draws, averaged. 6. Print the gain against no cancel, delays of one and five seconds, and the same under the every-order-filled mark for orders the rule removes. 7. One read of the held-out part.
+- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), all seven coins. Fit part: windows that start before 2026-05-04 00:00 UTC. Held-out part: 2026-05-04 to 2026-05-18, read once. · min n: 12000
+- pass: Held-out gain over random cancels >= 0.3c an order with t >= 2.5 after Holm, same sign on the fit part, and removed fills with a mean below zero
+- controls: The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. Run only if the next-move test passes. Holm correction across this lane's three tests on the held-out days. The rule only cancels; it never re-enters. If the rule's own mean is still below zero, the record says that placing nothing beats it. Reference venue only.
+- harness: b41_thin_cancel
+- result X-8e6e6e6c: not_supported — cancelling two seconds after our side goes thin, against the same cancels at random, held-out days: +0.22c (t 4.8, n 15995) an order; fit days +0.19c (t 6.2, n 35435). 27% of orders trigger; fills removed were worth -5.58c (t -12.5, n 1890). Rule's own result -2.65c (t -21.4, n 15995) an order, no cancel -3.31c (t -23.9, n 15995). Delay 1 s +0.27c (t 5.1, n 15995), 5 s +0.11c (t 2.8, n 15995). Worst-case fills, reference venue only
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1096 · rackets-quote-both-sides-of-wide-books
 
 **Claim.** On Polymarket US tennis or table tennis, bidding on both players before the start when the book is at least 5c wide earns more than zero per match filled.
@@ -7254,6 +7269,96 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-24e01e0b: inconclusive — The player with three or more matches at a higher level in 90 days against one with none, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: n 0 a share; to 2026-11-11: n 0; after: n 0. Against the mid, no costs: n 0. Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - result X-57f5fd54: not_supported — The player with three or more matches at a higher level in 90 days against one with none, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -2.09c (se 2.36, t -0.88, n 271) a share; to 2026-11-11: +0.41c (se 3.96, t 0.10, n 96); after: -3.46c (se 3.10, t -1.12, n 175). Against the mid, no costs: -0.31c (se 2.35, t -0.13, n 271). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
+
+### T-1100 · ig-corporate-turn-of-month-hedged-credit-leg
+
+**Claim.** From 2010-12 to 2026-11, VCIT hedged with its trailing IEF and SPY betas earns more from the T-4 close to the T+5 close around month end than over the same number of ordinary sessions, and the window alone earns at least 5 bp a month net.
+
+- kind: flow · origin: web sweep 2026-12-27 (monthendbonds): Corporate credit leg over the turn of the month, hedged for Treasuries and stocks, https://seanshin.com/papers/recurring-demand-corporate-bonds.pdf, https://paperswithbacktest.com/strategies/recurring-demand-for-corporate-bonds, https://www.dimensional.com/us-en/insights/the-hidden-costs-of-index-reconstitution-bond-edition, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf
+- statistic: (a) Mean over months of the nine-session hedged window return minus nine times that cycle's mean hedged daily return outside the window, bp. (b) Mean hedged window return net of 5 bp.
+- null: (a) is zero or less; (b) is below 5 bp.
+- procedure: Adjusted closes; T is the last NYSE session of the month. Two-regressor least squares on IEF and SPY over the 252 sessions ending at T-4, fixed for the window; for the other sessions use the beta set at the previous entry. Charge a flat 5 bp a month. Bootstrap in blocks of 3 months. Halves split at 2018-12. Report: IEF-only hedge; months from 2025-01 alone with a 90% interval; the window without the last session (since T-908 already read it); LQD 2003-2010, where the paper expects nothing; VCSH and VCLT if fetched.
+- data: daily-history-VCIT, LQD, IEF, SPY (archived). · min n: 180
+- pass: (a) above zero with one-sided p < 0.05 after Holm over this and the first-session test, positive in both halves, and (b) at least 5 bp on the point estimate.
+- controls: Label a pass 'replicates in the paper's own sample with a stock hedge', never as new evidence. No sleeve may use it before a forward record. No other window may be tried.
+- harness: b41_credit_window
+- result X-2837756f: not_supported — VCIT hedged with IEF and SPY, T-4 to T+5 round the month end, 192 months: +7.6 bp over ordinary sessions (p 0.030; halves +13.8, +1.1); +1.1 bp a month net of 5. Months from 2025: -1.1 bp (-13.4 to +11.2). LQD 2003 to 2010: -13.1 bp. IEF hedge alone +12.5 bp
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1101 · ig-corporate-first-session-credit-residual
+
+**Claim.** On the first NYSE session of the month, VCIT less its trailing IEF and SPY betas returns at least 3 bp more than on sessions outside the T-4 to T+5 window, 2010-12 to 2026-11, both halves positive.
+
+- kind: flow · origin: web sweep 2026-12-27 (monthendbonds): Corporate funds on the first session of the month, https://seanshin.com/papers/recurring-demand-corporate-bonds.pdf, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf, https://www.dimensional.com/us-en/insights/the-hidden-costs-of-index-reconstitution-bond-edition
+- statistic: Mean first-session hedged residual minus the mean residual of sessions outside the T-4 to T+5 window, bp.
+- null: Difference is zero or less.
+- procedure: Adjusted closes, close to close. Betas on IEF and SPY from the 252 sessions ending on the last session of the prior month. Circular block bootstrap, 21 sessions. Halves split at 2018-12. Report each session from T-4 to T+5, the run without January, LQD from 2003, and the figure net of 4 bp.
+- data: daily-history-VCIT, LQD, MBB, IEF, SPY (archived). · min n: 180
+- pass: Gross difference at least 3 bp, one-sided p < 0.05 after Holm with the window test, both halves positive.
+- controls: Payroll and ISM days cluster here, so report the run without days that carry them. The per-session table is descriptive and picks no new day. A gross pass at 3 bp does not pay its cost.
+- harness: b41_credit_first
+- result X-eac2fcdc: not_supported — VCIT hedged with IEF and SPY on the first session of the month, 192 months: +1.4 bp over sessions away from the month end (p 0.110; halves +2.8, +0.0); net of 4 bp -2.6. Without January +1.4 bp; LQD from 2003 -0.2 bp
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1102 · last-session-bond-day-leg-vs-overnight-leg
+
+**Claim.** On the last NYSE session of the month, the open-to-close excess return of IEF and TIP exceeds their close-to-open excess by at least 4 bp, 2003-12 to 2026-11.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (monthendbonds): Is the last-session bond return earned overnight or in the day?, https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://www.alphainacademia.com/p/recent-academic-research-de8
+- statistic: Mean over month ends of (day excess minus overnight excess), equal weight IEF and TIP, bp; each leg less its own mean on other sessions.
+- null: Difference is zero or less.
+- procedure: Overnight = adjusted close-to-close return minus the raw open-to-close return, so dividends fall in the night. Day = raw open to close. Pooled month-level series, bootstrap in blocks of 3 months. Halves split at 2015-01. Report without bars: TLT, LQD, AGG; before and after 2021-01-14; March, June and September against other months, December apart; SIFMA early closes apart; and the night after the last session.
+- data: daily-history-IEF, TIP, TLT, LQD, AGG (archived; dividends from the adjusted-to-raw ratio). · min n: 270
+- pass: Difference at least 4 bp, one-sided p < 0.05, positive in both halves.
+- controls: Rerun without sessions that open at the prior close and without 2003 to 2005. Scheduled 8:30 releases sit in the night; report month ends without one. The reported rows may not be promoted to findings.
+- harness: b41_day_leg
+- result X-b44ad0ec: not_supported — last session of the month, IEF and TIP, 276 month ends: the day leg beats the night leg by +0.6 bp (p 0.401; halves +1.4, -0.2); day +5.1, night +4.6, the night after -1.6. Clean opens from 2006: +0.1 bp (p 0.495). TLT -2.3, LQD +1.4, AGG +1.0 bp
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1105 · agency-mortgage-etf-last-session-residual
+
+**Claim.** MBB less its trailing IEF beta returns at least 3 bp more on the last NYSE session of the month than on other sessions, 2008-03 to 2026-09, both halves positive.
+
+- kind: flow · origin: web sweep 2026-12-27 (monthendbonds): Agency mortgage funds on the last session, beyond Treasuries, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf, https://seanshin.com/papers/recurring-demand-corporate-bonds.pdf
+- statistic: Mean last-session residual minus the mean of other sessions, bp.
+- null: Difference is zero or less.
+- procedure: Adjusted closes. IEF beta from the 252 sessions ending the session before. Circular block bootstrap, 21 sessions. Halves split at 2017-06. Report a 63-session beta, an IEF plus SPY hedge, the run without quarter ends, and the run without 2008-09 to 2009-03 and 2020-03.
+- data: daily-history-MBB, IEF, SPY (archived). · min n: 215
+- pass: Difference at least 3 bp gross, one-sided p < 0.05, both halves positive, and the same sign with the 63-session beta.
+- controls: The bar about equals the hedged cost, so a pass maps the flow and funds nothing. The first session is not read as a flow. MUB is left out.
+- harness: b41_mbb_last
+- result X-3be94ee5: not_supported — MBB less its IEF beta on the last session of the month, 223 month ends: +1.2 bp over other sessions (p 0.119; halves +2.9, -0.4); 63-session beta +1.2, IEF and SPY +1.3, without quarter ends +0.6, without crises -0.0 bp. Hedged cost is about 3 bp
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1117 · updown5-bid-result-by-width-at-placement
+
+**Claim.** On international 5-minute ETH, SOL and XRP markets (read-only reference), one-contract bids joined at the best bid 5 s after the open in books 4c or wider earn at least 1c less per order placed over the next 60 s than bids joined in the same coin on the same day at 2c or less, with fills counted from public prints against the size ahead.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): Width at placement as a skip rule on old coin books, https://www.cis.upenn.edu/~mkearns/finread/hollifield-liquid2.pdf, https://arxiv.org/pdf/2502.18625, https://arxiv.org/pdf/2407.16527, https://www.edegan.com/pdfs/Glosten%20Milgrom%20(1985)%20-%20Bid%20Ask%20and%20Transaction%20Prices%20in%20a%20Specialist%20Market%20with%20Heterogeneously%20Informed%20Trades.pdf
+- statistic: Result per order placed (zero if unfilled, else mid 60 s after the fill minus price), wide minus narrow, within coin, day and 10c price band, clustered by quarter hour.
+- null: Difference at or above zero.
+- procedure: One order a coin-window, side by a fixed seed, live one second later, resting 40 s. Stage 1, on disk: all windows, filled only when the ask later stands at or under the bid. If the wide-minus-narrow difference is above zero with t over 2.5, stop: the skip is not supported. Stage 2: 1,500 wide and 1,500 narrow windows drawn from the held-out days by a fixed seed, filled when printed contracts reach the size shown ahead plus one, or at any print below the price, exactly as in T-1093. Stage 2 is judged. For the chart only: 1c, 2 to 3c, 4 to 5c, 6 to 10c, over 10c.
+- data: The archived one-second prices and sizes (seconds 0 to 125), and public v2 prints by condition id for stage 2. · min n: 3000
+- pass: Stage 2 difference at most -1c with t at most -2.5 and below zero in SOL and in XRP. ETH is reported and not judged alone (about 300 wide held-out windows).
+- controls: The bound that fills every order is reported as (mid later minus mid at placement), never as a gate: measured from the bid it contains the half-spread and favours wide books by construction. Day matching is needed because wide SOL and XRP books became far more common in the held-out days. A shuffle of widths within coin and day must show nothing. One Holm family with bid-after-wide-book-narrows-vs-never-wide.
+- harness: b41_wide_join
+- result X-799afd98: not_supported — stage 1, fills only when the ask comes down to us: bids joined in books 4c or wider less those at 2c or narrower +0.64c (t 2.5, n 29962) an order; held-out days +0.71c (t 1.8, n 10358); eth +0.26c (t 0.3, n 9673), sol +0.44c (t 1.1, n 10128), xrp +0.89c (t 2.5, n 10161); shuffled widths -0.13c (t -0.6, n 29962). Wide books do better, so the test stops here
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1119 · bid-after-wide-book-narrows-vs-never-wide
+
+**Claim.** On international 5-minute SOL and XRP markets (read-only reference), a bid joined once a book that stood 5c or wider at second 5 has been 3c or narrower for three seconds does at least 0.5c worse per order placed over 60 s than a bid joined at the same second in windows of the same coin that had not been wide up to that second.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): Does the warning linger after a wide book closes up, https://www.nuff.ox.ac.uk/economics/papers/2004/W5/JLargeLimitOBFeb404.pdf, https://www.economics.utoronto.ca/public/workingPapers/tecipa-365.pdf, https://www.edegan.com/pdfs/Glosten%20Milgrom%20(1985)%20-%20Bid%20Ask%20and%20Transaction%20Prices%20in%20a%20Specialist%20Market%20with%20Heterogeneously%20Informed%20Trades.pdf, https://faculty.haas.berkeley.edu/hender/After_Hours_Costs.pdf
+- statistic: Matched difference in result per order placed (coin, second of joining, 10c price band, within 12 hours either side), clustered by quarter hour.
+- null: Difference at or above zero.
+- procedure: Join at the first second from 8 to 60 that ends three straight seconds at 3c or less. Controls: windows at 3c or less at second 5 that had shown no spread of 5c or more up to the joining second and are also at 3c or less for those three seconds; what they do later is not looked at. Average all controls of a match. Filled when the ask later stands at or under the bid. Rest 40 s; mark 60 s after the fill or at second 125, whichever is first, in both groups. The mid's drift from placement is shown beside it.
+- data: The archived one-second bundle. · min n: 3000
+- pass: Difference at most -0.5c with t at most -2.5, and both coins negative. If the 95% interval lies above -0.5c the read is 'waiting is safe', which is as useful.
+- controls: Same-second matching removes the age of the window. Three quiet seconds are asked of both groups, so that the group which has just narrowed is not compared at the moment a quote jumped. The share of wide windows that never narrowed is reported by coin. One Holm family with updown5-bid-result-by-width-at-placement.
+- harness: b41_after_narrow
+- result X-045c8b80: not_supported — bids joined after a wide book narrowed less bids in books that were never wide, same coin, second and price band: +0.21c (t 0.9, n 4694) an order; sol -0.10c (t -0.3, n 1814), xrp +0.41c (t 1.3, n 2880). Filled 66% against 66%. Their own result -3.91c (t -17.6, n 4694). The 95% interval lies above -0.5c: waiting is safe. Reference venue only
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1121 · own-long-bitcoin-short-seasoned-altcoins
 
@@ -8488,7 +8593,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (145)
+## Untested (139)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10259,71 +10364,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Shifts of 0 and 5 s are printed. If the position with cancels credited is on the other side of 0.5, the record says inconclusive. Queue size check: the two tokens' mirrored sizes must agree in 95% of seconds. Settled results are printed and not judged, because both bounds' settled means have been read. No strategy verdict is drawn; the number tells which bound to use when other resting bids are read. Reference venue only.
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1095 · imbalance-flip-cancel-beats-random-cancel
-
-**Claim.** For bids joined at the open of international 5-minute coin windows (read-only reference), cancelling two seconds after our side falls to a quarter or less of the size at the best quotes raises the 60-second result per order by at least 0.3c more than cancelling the same share of orders at random times drawn from the same waiting times.
-
-- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Pull the bid when the book turns over, https://arxiv.org/pdf/2502.18625, https://arxiv.org/pdf/1610.00261, https://arxiv.org/pdf/2607.26245, https://arxiv.org/pdf/2108.09750
-- statistic: Mean over orders placed of (result with the rule minus result with random cancels), cents, zero when unfilled, worst-case fills; clustered by window time.
-- null: Mean <= 0
-- procedure: 1. Mirror gate first, before any result is printed: Up bid size equals Down ask size, and Down bid size equals Up ask size, in at least 95% of seconds with both books two-sided. If it fails, stop and report. Prices already pass: Up bid plus Down ask is 100c in over 99.99% of 11.2 million two-sided seconds of the stored cut. 2. Orders as in the skip test: one side per coin and window by a fixed seed, best bid at the first two-sided tick 6 to 15 s after the open, live one second later, resting 40 s; filled when the ask comes to our price. 3. Trigger: our size / (our size + other size) <= 0.25 at a second after placement, book still at our price. 4. The cancel lands two seconds later; a fill at or before that second stands. 5. Random arm: within coin, give each order the cancel time, or the lack of one, of another order drawn at random; 200 draws, averaged. 6. Print the gain against no cancel, delays of one and five seconds, and the same under the every-order-filled mark for orders the rule removes. 7. One read of the held-out part.
-- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), all seven coins. Fit part: windows that start before 2026-05-04 00:00 UTC. Held-out part: 2026-05-04 to 2026-05-18, read once. · min n: 12000
-- pass: Held-out gain over random cancels >= 0.3c an order with t >= 2.5 after Holm, same sign on the fit part, and removed fills with a mean below zero
-- controls: The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. Run only if the next-move test passes. Holm correction across this lane's three tests on the held-out days. The rule only cancels; it never re-enters. If the rule's own mean is still below zero, the record says that placing nothing beats it. Reference venue only.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1100 · ig-corporate-turn-of-month-hedged-credit-leg
-
-**Claim.** From 2010-12 to 2026-11, VCIT hedged with its trailing IEF and SPY betas earns more from the T-4 close to the T+5 close around month end than over the same number of ordinary sessions, and the window alone earns at least 5 bp a month net.
-
-- kind: flow · origin: web sweep 2026-12-27 (monthendbonds): Corporate credit leg over the turn of the month, hedged for Treasuries and stocks, https://seanshin.com/papers/recurring-demand-corporate-bonds.pdf, https://paperswithbacktest.com/strategies/recurring-demand-for-corporate-bonds, https://www.dimensional.com/us-en/insights/the-hidden-costs-of-index-reconstitution-bond-edition, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf
-- statistic: (a) Mean over months of the nine-session hedged window return minus nine times that cycle's mean hedged daily return outside the window, bp. (b) Mean hedged window return net of 5 bp.
-- null: (a) is zero or less; (b) is below 5 bp.
-- procedure: Adjusted closes; T is the last NYSE session of the month. Two-regressor least squares on IEF and SPY over the 252 sessions ending at T-4, fixed for the window; for the other sessions use the beta set at the previous entry. Charge a flat 5 bp a month. Bootstrap in blocks of 3 months. Halves split at 2018-12. Report: IEF-only hedge; months from 2025-01 alone with a 90% interval; the window without the last session (since T-908 already read it); LQD 2003-2010, where the paper expects nothing; VCSH and VCLT if fetched.
-- data: daily-history-VCIT, LQD, IEF, SPY (archived). · min n: 180
-- pass: (a) above zero with one-sided p < 0.05 after Holm over this and the first-session test, positive in both halves, and (b) at least 5 bp on the point estimate.
-- controls: Label a pass 'replicates in the paper's own sample with a stock hedge', never as new evidence. No sleeve may use it before a forward record. No other window may be tried.
-- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1101 · ig-corporate-first-session-credit-residual
-
-**Claim.** On the first NYSE session of the month, VCIT less its trailing IEF and SPY betas returns at least 3 bp more than on sessions outside the T-4 to T+5 window, 2010-12 to 2026-11, both halves positive.
-
-- kind: flow · origin: web sweep 2026-12-27 (monthendbonds): Corporate funds on the first session of the month, https://seanshin.com/papers/recurring-demand-corporate-bonds.pdf, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf, https://www.dimensional.com/us-en/insights/the-hidden-costs-of-index-reconstitution-bond-edition
-- statistic: Mean first-session hedged residual minus the mean residual of sessions outside the T-4 to T+5 window, bp.
-- null: Difference is zero or less.
-- procedure: Adjusted closes, close to close. Betas on IEF and SPY from the 252 sessions ending on the last session of the prior month. Circular block bootstrap, 21 sessions. Halves split at 2018-12. Report each session from T-4 to T+5, the run without January, LQD from 2003, and the figure net of 4 bp.
-- data: daily-history-VCIT, LQD, MBB, IEF, SPY (archived). · min n: 180
-- pass: Gross difference at least 3 bp, one-sided p < 0.05 after Holm with the window test, both halves positive.
-- controls: Payroll and ISM days cluster here, so report the run without days that carry them. The per-session table is descriptive and picks no new day. A gross pass at 3 bp does not pay its cost.
-- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1102 · last-session-bond-day-leg-vs-overnight-leg
-
-**Claim.** On the last NYSE session of the month, the open-to-close excess return of IEF and TIP exceeds their close-to-open excess by at least 4 bp, 2003-12 to 2026-11.
-
-- kind: market-structure · origin: web sweep 2026-12-27 (monthendbonds): Is the last-session bond return earned overnight or in the day?, https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://www.alphainacademia.com/p/recent-academic-research-de8
-- statistic: Mean over month ends of (day excess minus overnight excess), equal weight IEF and TIP, bp; each leg less its own mean on other sessions.
-- null: Difference is zero or less.
-- procedure: Overnight = adjusted close-to-close return minus the raw open-to-close return, so dividends fall in the night. Day = raw open to close. Pooled month-level series, bootstrap in blocks of 3 months. Halves split at 2015-01. Report without bars: TLT, LQD, AGG; before and after 2021-01-14; March, June and September against other months, December apart; SIFMA early closes apart; and the night after the last session.
-- data: daily-history-IEF, TIP, TLT, LQD, AGG (archived; dividends from the adjusted-to-raw ratio). · min n: 270
-- pass: Difference at least 4 bp, one-sided p < 0.05, positive in both halves.
-- controls: Rerun without sessions that open at the prior close and without 2003 to 2005. Scheduled 8:30 releases sit in the night; report month ends without one. The reported rows may not be promoted to findings.
-- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1105 · agency-mortgage-etf-last-session-residual
-
-**Claim.** MBB less its trailing IEF beta returns at least 3 bp more on the last NYSE session of the month than on other sessions, 2008-03 to 2026-09, both halves positive.
-
-- kind: flow · origin: web sweep 2026-12-27 (monthendbonds): Agency mortgage funds on the last session, beyond Treasuries, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf, https://seanshin.com/papers/recurring-demand-corporate-bonds.pdf
-- statistic: Mean last-session residual minus the mean of other sessions, bp.
-- null: Difference is zero or less.
-- procedure: Adjusted closes. IEF beta from the 252 sessions ending the session before. Circular block bootstrap, 21 sessions. Halves split at 2017-06. Report a 63-session beta, an IEF plus SPY hedge, the run without quarter ends, and the run without 2008-09 to 2009-03 and 2020-03.
-- data: daily-history-MBB, IEF, SPY (archived). · min n: 215
-- pass: Difference at least 3 bp gross, one-sided p < 0.05, both halves positive, and the same sign with the 63-session beta.
-- controls: The bar about equals the hedged cost, so a pass maps the flow and funds nothing. The first session is not read as a flow. MUB is left out.
-- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1110 · oddlot-forward-paper-record-2027
 
 **Claim.** Among US exchange-listed issuer cash tenders with odd-lot priority first filed on or after 2027-01-04 whose lowest price is at least 1% above the first close after filing, the logged 99-share paper trades have a positive mean net profit at a 30 dollar fee.
@@ -10350,31 +10390,18 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The settled read is there because an idle wide quote may not move after the maker is picked off, which makes its own mid a kind judge. Shift the print clock by 3 s and 6 s and report both. The 30c to 70c band keeps the payoffs alike once prices have drifted. Report the share of wide windows with no print: that is the real price of waiting. Walks that fail in over 10% of windows void the read. The settled standard error is near 1c or more, so it can only veto.
 - note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1117 · updown5-bid-result-by-width-at-placement
+### T-1129 · pmus-updown-thin-side-cancel-forward
 
-**Claim.** On international 5-minute ETH, SOL and XRP markets (read-only reference), one-contract bids joined at the best bid 5 s after the open in books 4c or wider earn at least 1c less per order placed over the next 60 s than bids joined in the same coin on the same day at 2c or less, with fills counted from public prints against the size ahead.
+**Claim.** On Polymarket US 5- and 15-minute coin markets, cancelling a resting reversal bid two seconds after our side falls to a quarter or less of the size at the best quotes beats the same share of cancels at random times by at least 0.2c an order.
 
-- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): Width at placement as a skip rule on old coin books, https://www.cis.upenn.edu/~mkearns/finread/hollifield-liquid2.pdf, https://arxiv.org/pdf/2502.18625, https://arxiv.org/pdf/2407.16527, https://www.edegan.com/pdfs/Glosten%20Milgrom%20(1985)%20-%20Bid%20Ask%20and%20Transaction%20Prices%20in%20a%20Specialist%20Market%20with%20Heterogeneously%20Informed%20Trades.pdf
-- statistic: Result per order placed (zero if unfilled, else mid 60 s after the fill minus price), wide minus narrow, within coin, day and 10c price band, clustered by quarter hour.
-- null: Difference at or above zero.
-- procedure: One order a coin-window, side by a fixed seed, live one second later, resting 40 s. Stage 1, on disk: all windows, filled only when the ask later stands at or under the bid. If the wide-minus-narrow difference is above zero with t over 2.5, stop: the skip is not supported. Stage 2: 1,500 wide and 1,500 narrow windows drawn from the held-out days by a fixed seed, filled when printed contracts reach the size shown ahead plus one, or at any print below the price, exactly as in T-1093. Stage 2 is judged. For the chart only: 1c, 2 to 3c, 4 to 5c, 6 to 10c, over 10c.
-- data: The archived one-second prices and sizes (seconds 0 to 125), and public v2 prints by condition id for stage 2. · min n: 3000
-- pass: Stage 2 difference at most -1c with t at most -2.5 and below zero in SOL and in XRP. ETH is reported and not judged alone (about 300 wide held-out windows).
-- controls: The bound that fills every order is reported as (mid later minus mid at placement), never as a gate: measured from the bid it contains the half-spread and favours wide books by construction. Day matching is needed because wide SOL and XRP books became far more common in the held-out days. A shuffle of widths within coin and day must show nothing. One Holm family with bid-after-wide-book-narrows-vs-never-wide.
-- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1119 · bid-after-wide-book-narrows-vs-never-wide
-
-**Claim.** On international 5-minute SOL and XRP markets (read-only reference), a bid joined once a book that stood 5c or wider at second 5 has been 3c or narrower for three seconds does at least 0.5c worse per order placed over 60 s than a bid joined at the same second in windows of the same coin that had not been wide up to that second.
-
-- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): Does the warning linger after a wide book closes up, https://www.nuff.ox.ac.uk/economics/papers/2004/W5/JLargeLimitOBFeb404.pdf, https://www.economics.utoronto.ca/public/workingPapers/tecipa-365.pdf, https://www.edegan.com/pdfs/Glosten%20Milgrom%20(1985)%20-%20Bid%20Ask%20and%20Transaction%20Prices%20in%20a%20Specialist%20Market%20with%20Heterogeneously%20Informed%20Trades.pdf, https://faculty.haas.berkeley.edu/hender/After_Hours_Costs.pdf
-- statistic: Matched difference in result per order placed (coin, second of joining, 10c price band, within 12 hours either side), clustered by quarter hour.
-- null: Difference at or above zero.
-- procedure: Join at the first second from 8 to 60 that ends three straight seconds at 3c or less. Controls: windows at 3c or less at second 5 that had shown no spread of 5c or more up to the joining second and are also at 3c or less for those three seconds; what they do later is not looked at. Average all controls of a match. Filled when the ask later stands at or under the bid. Rest 40 s; mark 60 s after the fill or at second 125, whichever is first, in both groups. The mid's drift from placement is shown beside it.
-- data: The archived one-second bundle. · min n: 3000
-- pass: Difference at most -0.5c with t at most -2.5, and both coins negative. If the 95% interval lies above -0.5c the read is 'waiting is safe', which is as useful.
-- controls: Same-second matching removes the age of the window. Three quiet seconds are asked of both groups, so that the group which has just narrowed is not compared at the moment a quote jumped. The share of wide windows that never narrowed is reported by coin. One Holm family with updown5-bid-result-by-width-at-placement.
-- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+- kind: underlying-strategy · origin: F, o, l, l, o, w, -, u, p,  , o, f,  , T, -, 1, 0, 9, 5,  , (, X, -, 8, e, 6, e, 6, e, 6, c, ), ,,  , r, e, g, i, s, t, e, r, e, d,  , 2, 0, 2, 6, -, 1, 2, -, 2, 7,  , b, e, f, o, r, e,  , t, h, e,  , v, e, n, u, e, ', s,  , p, e, r, -, s, e, c, o, n, d,  , s, i, z, e, s,  , w, e, r, e,  , s, t, o, r, e, d
+- statistic: Mean over paper orders of (60-second result with the rule less the same with random cancels), cents, zero when unfilled; clustered by window time
+- null: Mean <= 0
+- procedure: T-1095's code and rule, nothing refitted: share 0.25, book still at our price, cancel lands two seconds later, random cancels drawn inside coin and length, 200 draws. Fills are the paper host's own, from printed trades; where a trade names no taker side, both answers are scored.
+- data: Orders of the T-1068 and T-1069 paper host with sizes stored each second, first such order onward. Forward only, never backfilled. · min n: 6000
+- pass: At least 0.2c an order with t >= 2.5 under both answers, removed fills below zero, and the same sign at 5 and at 15 minutes. Read once at 6,000 orders
+- controls: The bar is lower than T-1095's 0.3c because its size there (0.22c) has been seen; the venue and the fills are new. Even a pass only cancels bids: it never places, resizes or re-enters, and it says nothing about whether the bids earn money. If the rule's own mean is below zero the record says placing nothing beats it.
+- blocked on: the paper host must store the sizes each second (pointless-repo PR 195), then 6,000 orders
 
 ## Blocked (346)
 

@@ -47413,11 +47413,15 @@
     "pass": "Held-out gain over random cancels >= 0.3c an order with t >= 2.5 after Holm, same sign on the fit part, and removed fills with a mean below zero",
     "controls": "The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. Run only if the next-move test passes. Holm correction across this lane's three tests on the held-out days. The rule only cancels; it never re-enters. If the rule's own mean is still below zero, the record says that placing nothing beats it. Reference venue only."
    },
-   "experiments": [],
+   "experiments": [
+    "b41_thin_cancel"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-8e6e6e6c"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "streakbooks",
@@ -47580,11 +47584,15 @@
     "pass": "(a) above zero with one-sided p < 0.05 after Holm over this and the first-session test, positive in both halves, and (b) at least 5 bp on the point estimate.",
     "controls": "Label a pass 'replicates in the paper's own sample with a stock hedge', never as new evidence. No sleeve may use it before a forward record. No other window may be tried."
    },
-   "experiments": [],
+   "experiments": [
+    "b41_credit_window"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-2837756f"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "monthendbonds",
@@ -47627,11 +47635,15 @@
     "pass": "Gross difference at least 3 bp, one-sided p < 0.05 after Holm with the window test, both halves positive.",
     "controls": "Payroll and ISM days cluster here, so report the run without days that carry them. The per-session table is descriptive and picks no new day. A gross pass at 3 bp does not pay its cost."
    },
-   "experiments": [],
+   "experiments": [
+    "b41_credit_first"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-eac2fcdc"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "monthendbonds",
@@ -47674,11 +47686,15 @@
     "pass": "Difference at least 4 bp, one-sided p < 0.05, positive in both halves.",
     "controls": "Rerun without sessions that open at the prior close and without 2003 to 2005. Scheduled 8:30 releases sit in the night; report month ends without one. The reported rows may not be promoted to findings."
    },
-   "experiments": [],
+   "experiments": [
+    "b41_day_leg"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-b44ad0ec"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "monthendbonds",
@@ -47816,11 +47832,15 @@
     "pass": "Difference at least 3 bp gross, one-sided p < 0.05, both halves positive, and the same sign with the 63-session beta.",
     "controls": "The bar about equals the hedged cost, so a pass maps the flow and funds nothing. The first session is not read as a flow. MUB is left out."
    },
-   "experiments": [],
+   "experiments": [
+    "b41_mbb_last"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-3be94ee5"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "monthendbonds",
@@ -48391,11 +48411,15 @@
     "pass": "Stage 2 difference at most -1c with t at most -2.5 and below zero in SOL and in XRP. ETH is reported and not judged alone (about 300 wide held-out windows).",
     "controls": "The bound that fills every order is reported as (mid later minus mid at placement), never as a gate: measured from the bid it contains the half-spread and favours wide books by construction. Day matching is needed because wide SOL and XRP books became far more common in the held-out days. A shuffle of widths within coin and day must show nothing. One Holm family with bid-after-wide-book-narrows-vs-never-wide."
    },
-   "experiments": [],
+   "experiments": [
+    "b41_wide_join"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-799afd98"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "widebooks",
@@ -48487,11 +48511,15 @@
     "pass": "Difference at most -0.5c with t at most -2.5, and both coins negative. If the 95% interval lies above -0.5c the read is 'waiting is safe', which is as useful.",
     "controls": "Same-second matching removes the age of the window. Three quiet seconds are asked of both groups, so that the group which has just narrowed is not compared at the moment a quote jumped. The share of wide windows that never narrowed is reported by coin. One Holm family with updown5-bid-result-by-width-at-placement."
    },
-   "experiments": [],
+   "experiments": [
+    "b41_after_narrow"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-045c8b80"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "widebooks",
@@ -48791,6 +48819,29 @@
    ],
    "parent": "T-1125",
    "notes": "prior 0.2; stocks not looked at by T-1125."
+  },
+  {
+   "id": "T-1129",
+   "slug": "pmus-updown-thin-side-cancel-forward",
+   "kind": "underlying-strategy",
+   "claim": "On Polymarket US 5- and 15-minute coin markets, cancelling a resting reversal bid two seconds after our side falls to a quarter or less of the size at the best quotes beats the same share of cancels at random times by at least 0.2c an order.",
+   "origin": "Follow-up of T-1095 (X-8e6e6e6c), registered 2026-12-27 before the venue's per-second sizes were stored",
+   "trial": {
+    "statistic": "Mean over paper orders of (60-second result with the rule less the same with random cancels), cents, zero when unfilled; clustered by window time",
+    "null": "Mean <= 0",
+    "procedure": "T-1095's code and rule, nothing refitted: share 0.25, book still at our price, cancel lands two seconds later, random cancels drawn inside coin and length, 200 draws. Fills are the paper host's own, from printed trades; where a trade names no taker side, both answers are scored.",
+    "data": "Orders of the T-1068 and T-1069 paper host with sizes stored each second, first such order onward. Forward only, never backfilled.",
+    "min_n": 6000,
+    "pass": "At least 0.2c an order with t >= 2.5 under both answers, removed fills below zero, and the same sign at 5 and at 15 minutes. Read once at 6,000 orders",
+    "controls": "The bar is lower than T-1095's 0.3c because its size there (0.22c) has been seen; the venue and the fills are new. Even a pass only cancels bids: it never places, resizes or re-enters, and it says nothing about whether the bids earn money. If the rule's own mean is below zero the record says placing nothing beats it."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "untested",
+   "blocked_on": "the paper host must store the sizes each second (pointless-repo PR 195), then 6,000 orders",
+   "results": [],
+   "parent": "T-1095",
+   "notes": ""
   }
  ]
 }
