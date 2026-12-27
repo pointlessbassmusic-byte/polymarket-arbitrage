@@ -48978,6 +48978,56 @@
    ],
    "parent": "T-1077",
    "notes": ""
+  },
+  {
+   "id": "T-1134",
+   "slug": "updown15-reversal-after-dry-day",
+   "kind": "underlying-strategy",
+   "claim": "On 15-minute windows, a run of three or more reverses at least 1 point more often when the day before it held few such runs than when it held many.",
+   "origin": [
+    "the user's question of 2026-12-27, why so few 15-minute bets; registered before any number was read"
+   ],
+   "trial": {
+    "statistic": "Reversal share after runs that follow the driest third of days less that after the richest third",
+    "null": "Difference <= 0",
+    "procedure": "Runs and boundary values as T-1054. Dryness: share of the 96 windows that ended before the run began which open after three or more windows one way. Thirds cut on BTC 2022, never refitted. Judged on BTC 2023 to 2025 with five coins in 2026, whole-day resampling.",
+    "data": "Coinbase one-minute candles, archived: BTC-USD 2022-01 to 2025-12, five coins in 2026.",
+    "min_n": 20000,
+    "pass": "Difference >= 1 point with its 95% interval above zero, and above zero in both samples",
+    "controls": "Direction only. A pass changes no bet: it would need Kalshi's prices first. One cut, no search."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-1054",
+   "notes": ""
+  },
+  {
+   "id": "T-1135",
+   "slug": "updown15-streak-share-day-carry",
+   "kind": "underlying-strategy",
+   "claim": "The share of bitcoin's 15-minute windows that open after a run of three or more on one day says nothing about the next day: the correlation lies inside plus or minus 0.10.",
+   "origin": [
+    "the user's question of 2026-12-27, why so few 15-minute bets; registered before any number was read"
+   ],
+   "trial": {
+    "statistic": "Correlation of the share on consecutive UTC days",
+    "null": "|correlation| >= 0.10",
+    "procedure": "Full UTC days of 96 windows, BTC, 2022-01 to 2026-12. 95% interval from 5,000 draws of blocks of 20 day-pairs. Reported: the four other coins in 2026, and the day after the driest fifth of days.",
+    "data": "Coinbase one-minute candles, archived: BTC-USD 2022-01 to 2025-12, five coins in 2026.",
+    "min_n": 1500,
+    "pass": "The whole interval inside plus or minus 0.10",
+    "controls": "Asked because live bets fell with the number of streaks on 12-26 and 12-27. It explains the pace of bets and claims no edge."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-1054",
+   "notes": ""
   }
  ]
 }
