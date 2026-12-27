@@ -838,5 +838,17 @@
   "cost": "30 bp round trip",
   "survivorship": "delisted names where Alpaca serves them",
   "family": "1 trial; cumulative daytrader N=1,349"
+ },
+ {
+  "id": "DT-40",
+  "registered": "2026-12-27",
+  "program": "PROGRAM-40.md",
+  "status": "not_supported",
+  "claim": "US stocks: entering at the open after an off-hours 8-K of some item type (18, earnings excluded), long or short, to the close, +1 or +2 sessions, has a positive mean net return over SPY.",
+  "statistic": "in-sample gate NW t>=3, then OOS",
+  "pass_bar": "OOS net>0, Holm p<0.05, t>=2, >0 at double cost, ADV>=$20M >0",
+  "cost": "15 bp long, 25 bp short",
+  "survivorship": "today's names only",
+  "family": "108 candidates; cumulative daytrader N=1,343 (1,349 with P41-42)"
  }
 ]
