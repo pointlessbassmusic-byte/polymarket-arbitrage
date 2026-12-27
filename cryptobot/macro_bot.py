@@ -123,10 +123,18 @@ class MacroBot:
             self.open["sessions_held"] = self.open.get("sessions_held", 0) + 1
             if self.open["sessions_held"] >= HOLD_SESSIONS:
                 mid = await ex.mid(self.symbol)
-                fill = await ex.close(self.symbol, self.open["qty"], mid)
                 side = self.open["side"]
-                net_bp = side * (fill.price / self.open["entry"] - 1) * 1e4 - 8.0
-                self.open.update(status="closed", exit=fill.price, exit_date=today.isoformat(), net_bp=net_bp)
+                # The desk moved to its own paper account on 2026-12-27 with a trade
+                # open in the old one. A trade this account does not hold is scored
+                # at the quote at its registered exit, and flagged.
+                if hasattr(ex, "positions") and not (await ex.positions()).get(self.symbol, 0.0):
+                    exit_px = mid
+                    self.open["exit_at_quote"] = True
+                    logger.warning("macro: %s is not in this account; scored at the quote %.2f", self.symbol, mid)
+                else:
+                    exit_px = (await ex.close(self.symbol, self.open["qty"], mid)).price
+                net_bp = side * (exit_px / self.open["entry"] - 1) * 1e4 - 8.0
+                self.open.update(status="closed", exit=exit_px, exit_date=today.isoformat(), net_bp=net_bp)
                 self._save(self.open)
                 logger.info("macro: closed %s after %d sessions, %+.0f bp", self.symbol, HOLD_SESSIONS, net_bp)
                 out = self.open
@@ -195,6 +203,7 @@ def report(state_dir: Path) -> dict:
         nets = [r["net_bp"] for r in closed]
         out.update(mean_bp=statistics.fmean(nets), net_pct=sum(nets) / 1e4 * 100,
                    hit=statistics.fmean(1.0 if x > 0 else 0.0 for x in nets))
+    out["at_quote"] = sum(1 for r in closed if r.get("exit_at_quote"))
     out["verdict"] = passes(out)
     return out
 
@@ -214,6 +223,8 @@ def render(s: dict) -> str:
     o = [f"macro pilot (2s10s -> XLF, Alpaca paper): {s['closed']} closed of {s['target']} trades" + (", one open" if s.get("open") else "")]
     if s.get("closed"):
         o.append(f"  mean {s['mean_bp']:+.0f} bp a trade (backtest {s['backtest_bp']:+.0f}), hit {s['hit']*100:.0f}%, net {s['net_pct']:+.2f}% of a position")
+    if s.get("at_quote"):
+        o.append(f"  {s['at_quote']} trade(s) scored at the quote, not a broker fill (the account changed while open)")
     v, why = s["verdict"]
     o.append(f"verdict: {v} ({why})")
     return "\n".join(o)

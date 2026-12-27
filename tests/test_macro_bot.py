@@ -114,3 +114,28 @@ def test_execute_does_not_flatten_twice_while_a_close_is_working(tmp_path):
     bot = M.MacroBot(tmp_path, {}, executor=ex, now=lambda: dt.datetime(2026, 10, 20, 13, 31, tzinfo=dt.timezone.utc))
     asyncio.run(bot.execute())
     assert ex.orders == []
+
+
+def test_a_trade_left_in_the_old_account_is_scored_at_the_quote(tmp_path):
+    M.trades_file(tmp_path).parent.mkdir(parents=True)
+    rec = {"id": "2026-12-18-XLF", "symbol": "XLF", "side": -1, "entry": 54.48, "qty": 2.0, "sessions_held": M.HOLD_SESSIONS - 1, "status": "open"}
+
+    class Ex(FakeExec):
+        held = {}
+
+        async def positions(self):
+            return self.held
+
+        async def close(self, symbol, qty, mid):
+            if not self.held:
+                raise RuntimeError("position does not exist")
+            self.held = {}
+            return await super().close(symbol, qty, mid)
+    for held, at_quote in (({}, True), ({"XLF": -2.0}, None)):
+        M.trades_file(tmp_path).write_text(__import__("json").dumps(rec) + "\n")
+        ex = Ex(mid=54.0)
+        ex.held = held
+        closed = asyncio.run(M.MacroBot(tmp_path, {}, executor=ex).execute())
+        assert closed["status"] == "closed" and closed["net_bp"] > 70 and closed.get("exit_at_quote") is at_quote
+        assert ex.orders == ([] if at_quote else ["close"])
+        assert ("not a broker fill" in M.render(M.report(tmp_path))) is bool(at_quote)

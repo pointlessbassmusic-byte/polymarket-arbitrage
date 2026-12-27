@@ -38,6 +38,7 @@ Forward reads due: none (next: btc-leads-us500-intraday about 2026-11-05).
 - Re-entry wait now survives restarts (2026-12-22): the bounce-short's rule of one entry per coin per 14 days was kept only in memory, so any desk update after a stop-out allowed an immediate re-entry, sim or real. It is rebuilt from the saved books at startup. Found by reading the code after the report above, not from a trade.
 - Opening-range pilot, early close (2026-12-25): the bot's exit was fixed at 15:55 ET and 2026-12-24 closed at 13:00, so a QQQ paper position may be held to the 12-28 open (reported by another session from the paper account; the pilot's own row not yet seen). Fixed: the exit is five minutes before the session's own close. An exit that does not fill now keeps its entry on file. The scoring rule for 12-24 is in the registry, written before the price was read. Paper only.
 - 2026-12-24 confirmed from the operator's paste (146 QQQ still held, the 15:55 sell queued for the 12-28 open) and scored by the registered rule: +0.18 R at the 13:00 close.
+- The desk moves to its own Alpaca paper account (2026-12-27, operator's decision; it had shared one with another bot). The macro pilot's open XLF short from 2026-12-18 stays on the desk's file, runs its 20 sessions and is scored at the quote at its registered exit, flagged, because the new account does not hold it. Decided before its result is known.
 
 ## 2026-12-14 (scheduled Monday check)
 
