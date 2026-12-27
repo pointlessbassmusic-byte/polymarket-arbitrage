@@ -307,10 +307,24 @@
    "bh_survives": true,
    "bh_joint_survives": false,
    "recommend": false
+  },
+  {
+   "id": "7.1",
+   "idea": "industry breakout rule 6.1 on 23 country funds, fresh assets, run by Mandel (A alpha to the equal-weight basket, B to the US market, C basket 2010 on, net)",
+   "stat": "A +19.77 t +1.81 n 355 | B +16.82 t +1.33 n 355 | C +4.06 t +0.41 n 202",
+   "p": 0.0351478935840388,
+   "p_B": 0.09175913565028083,
+   "p_C": 0.34090297377232265,
+   "own_pass": false,
+   "reported": "6.4% a year against 7.7% for the basket and 10.3% for the US market; Sharpe 0.51 against 0.37 and 0.56; worst fall 14% against 59%; 47% invested; frozen script at 6a674b0",
+   "batch": 7,
+   "bh_survives": true,
+   "bh_joint_survives": false,
+   "recommend": false
   }
  ],
- "n_tests": 22,
- "bh_cutoff_rank": 13,
- "joint_n": 224,
+ "n_tests": 23,
+ "bh_cutoff_rank": 14,
+ "joint_n": 225,
  "joint_cutoff_rank": 46
 }

@@ -18,3 +18,10 @@ Decision: 6.1 becomes a forward record only if 7.1 passes. 7.2 alone cannot carr
 Sector funds, 2000 to 2026: +15.0 bp a month over the basket (t 1.64, bar 2), +18.0 over the market (t 1.95), net since 2010 +6.6 (t 0.73, bar 1). 6.1% a
 year against 9.0%, worst fall 10% against 49%, 55% invested. The same picture as 6.1: less risk, less return, no proof of extra return.
 7.1 waits for Mandel's run.
+
+## 7.1 scored (2026-12-27, run once by Mandel with the frozen script; all 23 files present): FAILS
++19.8 bp a month over the basket (t 1.81, bar 2), +16.8 over the US market (t 1.33), net since 2010 +4.1 (t 0.41, bar 1). By the registered decision the
+breakout rule gets no forward record and is closed.
+What the three samples agree on (industries, sectors, countries): alpha of 14 to 20 bp a month with t of 1.6 to 1.8, about half invested, worst falls of 10 to 14%
+where holding everything fell 49 to 59%, and almost nothing in excess since 2010. They share the same crashes, so they are not three independent
+votes. It is a way to hold less risk, not a source of extra return.
