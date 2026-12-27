@@ -1208,7 +1208,10 @@
     "min_n": "6,000 big and small runs with a usable price",
     "pass": "big third >= +1.5c with t >= 2.5; big less small > 0 with t >= 1.65; big third above zero in both date halves and in each of the three coins.",
     "controls": "Seen before: no price split by run size in any PS test. PS-023 read the same 15-minute-one price pooled over sizes for 2026-10-28 to 2026-12-21 on five coins (result less mid about +1.8c after runs of three or more, about +1c on BTC and on ETH), so rows before and from 2026-10-28 are shown apart. T-1054 saw the direction of the 2026 coin moves used here, by third, but no price. The middle third is priced after the venue's cutoff only, to save about 7,000 calls, and is never judged. A pass is against the MID: buying at the ask costs about half a cent of spread and up to 1.75c of fee, and PS-023 showed that resting bids on this side fill mostly when about to lose; both rows are reported. So a pass can say which streaks deserve a smaller or larger share, not that a bet pays."
-   }
+   },
+   "amendments": [
+    "2026-12-27, before any price was read: Mandel's T-1130 was pushed after this row was written and says standard errors are clustered by window start time, not by UTC day; the job now does that for every row. The windows start on 2026-01-01, so any Kalshi windows of December 2025 are not used. The live bot's own fills by run size, which T-1130 prints apart and judges nothing by, are not in this job. A pass allows one proposal only: skipping small runs; it raises no bet."
+   ]
   }
  ]
 }

@@ -6,7 +6,7 @@ Question: after three or more 15-minute windows in a row that settled the same w
 Kalshi's own price one minute in, when the run was a big move? KXBTC15M, KXETH15M, KXSOL15M. Research only: public market
 data in, files out. No order, no account endpoint, no key handling.
 
-Needs two approved files beside it: ps035_job.py (call bounds, parsing, fee, day clustering) and ps039_sizes.json (which
+Needs two approved files beside it: ps035_job.py (call bounds, parsing, fee, clustering) and ps039_sizes.json (which
 third of size a run is in, worked out from Coinbase minutes by ps039_sizes.py because the reader reaches no Coinbase host;
 thirds only, cuts frozen by T-1054). Runs, their length and the result come from Kalshi's settled results alone.
 Routes, all signed already: /historical/cutoff, /historical/markets, /markets, /historical/markets/{ticker}/candlesticks,
@@ -137,8 +137,14 @@ def price(r, q):
     return (a + b) / 2, b, a
 
 
+def mean(v):
+    """[(x in dollars, window start)] -> cents, clustered by window start as T-1130 registers it."""
+    d = P.cmean(v)
+    return {"windows" if k == "days" else k: x for k, x in d.items()}
+
+
 def less(a, b):
-    """Mean of a less mean of b, in cents, clustered by UTC day over both together."""
+    """Mean of a less mean of b, in cents, clustered by window start over both together."""
     if not a or not b:
         return dict(n=0)
     g, m = defaultdict(float), []
@@ -148,7 +154,7 @@ def less(a, b):
         for x, d in v:
             g[d] += s * (x - k) / len(v)
     se = math.sqrt(sum(e * e for e in g.values()) * len(g) / max(len(g) - 1, 1))
-    return dict(n=len(a) + len(b), days=len(g), mean_c=round(100 * (m[0] - m[1]), 3), se_c=round(100 * se, 3), t=round((m[0] - m[1]) / se, 2) if se else None)
+    return dict(n=len(a) + len(b), windows=len(g), mean_c=round(100 * (m[0] - m[1]), 3), se_c=round(100 * se, 3), t=round((m[0] - m[1]) / se, 2) if se else None)
 
 
 def score(S, Q, cut):
@@ -157,26 +163,28 @@ def score(S, Q, cut):
         e = price(r, Q.get(h)) if r["z"] is not None else None
         if e:
             win = int(r["up"] != r["d"])
-            R.append(dict(r, day=r["t"] // 86400, mid=e[0], over=win - e[0], win=win, net=win - e[2] - P.fee(e[2]), mk=win - e[1], ask=e[2]))
+            R.append(dict(r, mid=e[0], over=win - e[0], win=win, net=win - e[2] - P.fee(e[2]), mk=win - e[1], ask=e[2]))
     half = (min((r["t"] for r in R), default=T0) + T1) // 2
     ps023 = int(datetime(2026, 10, 28, tzinfo=timezone.utc).timestamp())
 
     def show(x):
         if not x:
             return dict(n=0)
-        d = P.cmean([(r["over"], r["day"]) for r in x])
+        d = mean([(r["over"], r["t"]) for r in x])
         d.update(reversed=round(sum(r["win"] for r in x) / len(x), 4), mid=round(sum(r["mid"] for r in x) / len(x), 4), ask=round(sum(r["ask"] for r in x) / len(x), 4),
-                 buy_at_the_ask_after_fee=P.cmean([(r["net"], r["day"]) for r in x]), rest_if_every_bid_filled=P.cmean([(r["mk"], r["day"]) for r in x]))
+                 buy_at_the_ask_after_fee=mean([(r["net"], r["t"]) for r in x]), rest_if_every_bid_filled=mean([(r["mk"], r["t"]) for r in x]))
         return d
 
     pick = lambda z, f=lambda r: True: [r for r in R if r["z"] == z and f(r)]
-    v = lambda x: [(r["over"], r["day"]) for r in x]
+    v = lambda x: [(r["over"], r["t"]) for r in x]
     judged = pick(0) + pick(2)
     out = dict(big=show(pick(2)), small=show(pick(0)), big_less_small=less(v(pick(2)), v(pick(0))), middle_after_the_cutoff_only=show([r for r in pick(1) if r["t"] >= cut]),
                halves_split_at=day(half).strftime("%Y-%m-%d"), big_first_half=show(pick(2, lambda r: r["t"] < half)), big_second_half=show(pick(2, lambda r: r["t"] >= half)),
                **{f"big_{c}": show(pick(2, lambda r: r["c"] == c)) for c in SERIES},
                **{f"{NAMES[z]}_{a}": show(pick(z, f)) for z in (0, 2) for a, f in (("before_ps023", lambda r: r["t"] < ps023), ("from_ps023", lambda r: r["t"] >= ps023),
                   ("run_3", lambda r: r["n"] == 3), ("run_4", lambda r: r["n"] == 4), ("run_5_or_more", lambda r: r["n"] >= 5))},
+               dropped=dict(Counter(f"{NAMES[r['z']]}: " + ("no candle ending 60 s in" if Q.get(h) is None else "one-sided or wider than 5c") for h, r in S.items()
+                                    if r["z"] in (0, 2) and price(r, Q.get(h)) is None)), runs_of_unknown_size=sum(r["z"] is None for r in S.values()),
                runs_judged=len(judged), big_and_small_runs=sum(r["z"] in (0, 2) for r in S.values()),
                reversal_rate_all_runs_by_third={NAMES[z]: round(sum(r["up"] != r["d"] for r in S.values() if r["z"] == z) / max(sum(r["z"] == z for r in S.values()), 1), 4) for z in range(3)})
     b, d = out["big"], out["big_less_small"]
