@@ -20,3 +20,9 @@ for i in range(3000):
     x = [random.gauss(0, 1) for _ in range(5)]; D.append((i, [(x, float(random.random() < sig(x[0] + .5 * x[1])), None, .5)]))
 w = fit(D); assert abs(w[0] - 1) < .15 and abs(w[1] - .5) < .15 and max(map(abs, w[2:])) < .15, w
 print("ok")
+
+
+def test_payout_only_when_final():
+    from serve_state import final
+    px = {"value": "0.9900"}
+    assert final({"state": "MARKET_STATE_CLOSED", "settlementPx": px}) is None and final({"state": "MARKET_STATE_EXPIRED", "settlementPx": px}) == px

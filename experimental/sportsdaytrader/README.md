@@ -77,6 +77,9 @@ Lopsided order size during play (`harness/explore_imb_live.py`, 22 to 26 Decembe
 shares and 3, 10 or 30 times the other lost after costs in 21 of 24 cells, table tennis in all 12. Dropped. It is a mark against SDT-035,
 which makes the same claim before the start; that test runs on unchanged.
 
+Payout and id audit, 27 December (`reports/PAYOUT_audit.md`): stored payouts re-read, no verdict changes; SDT-032 on final payouts only is
+-0.01c instead of -0.15c. SDT-018's head-to-head join on ids gives the same groups as a join on names.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,

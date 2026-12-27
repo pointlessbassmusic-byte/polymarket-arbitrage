@@ -15,6 +15,7 @@ from live_paper import _get, bbo
 
 OUT = DATA / "rest"
 ML = "SPORTS_MARKET_TYPE_MONEYLINE"
+DOUBLES = ("atpdb", "wtadb")
 EARLY, LATE, QTY, POLL, LIST, GAP = 5400, 4800, 10.0, 60, 600, 0.35
 
 
@@ -169,14 +170,15 @@ def recheck() -> None:
 
 def status() -> None:
     S, R = json.loads((OUT / "state.json").read_text()), orders()
-    for sp in ("tennis", "tt"):
-        r = [x for x in R if x["sport"] == sp]
+    for sp in ("tennis", "tt", "tour doubles (part of tennis, shown only)"):
+        own = (lambda x: x["lg"] in DOUBLES) if "doubles" in sp else (lambda x: x["sport"] == sp)
+        r = [x for x in R if own(x)]
         f = [x for x in r if x["filled"] > 0]
-        k = lambda q: sum(x["sport"] == sp for x in S[q].values())
+        k = lambda q: sum(map(own, S[q].values()))
         print(f"SDT-030 {sp}: orders finished {len(r)}, filled {len(f)}, won {sum(x['value'] == 1 for x in f)}, pnl {sum(x['pnl'] for x in f):+.2f} on "
               f"{sum(x['filled'] * x['px'] for x in f):.2f}, mean C filled {100 * sum(x['C'] for x in f) / max(1, len(f)):+.2f}c, unfilled "
-              f"{100 * sum(x['C'] for x in r if not x['filled']) / max(1, len(r) - len(f)):+.2f}c | working {k('open')} (filled {sum(x['sport'] == sp and x['filled'] > 0 for x in S['open'].values())}), "
-              f"in play {k('wait')} (filled {sum(x['sport'] == sp and x['filled'] > 0 for x in S['wait'].values())}), due {k('due')}")
+              f"{100 * sum(x['C'] for x in r if not x['filled']) / max(1, len(r) - len(f)):+.2f}c | working {k('open')} (filled {sum(own(x) and x['filled'] > 0 for x in S['open'].values())}), "
+              f"in play {k('wait')} (filled {sum(own(x) and x['filled'] > 0 for x in S['wait'].values())}), due {k('due')}")
         if e := [x for x in r if "f2" in x]:
             pl = lambda key: sum(x[key] * (x["value"] - x["px"]) for x in e)
             print(f"   withdrawn 2 minutes early (shown only): {len(e)} orders, filled {sum(x['f2'] > 0 for x in e)} against {sum(x['filled'] > 0 for x in e)}, "

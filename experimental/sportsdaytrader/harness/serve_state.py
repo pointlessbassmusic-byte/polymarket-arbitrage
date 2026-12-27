@@ -104,6 +104,11 @@ def early(v: list) -> bool:
     return bool(st) and st["done"] <= 2
 
 
+def final(d: dict):
+    """The payout only once the venue marks the market expired; while it is closed the figure is provisional."""
+    return d.get("settlementPx") if d.get("state") == "MARKET_STATE_EXPIRED" else None
+
+
 def fetch() -> None:
     HIST.parent.mkdir(parents=True, exist_ok=True)
     H = json.loads(HIST.read_text()) if HIST.exists() else {}
@@ -113,7 +118,7 @@ def fetch() -> None:
         r = session().get(f"{US_GATEWAY}/v1/price-history", timeout=20, params={
             "symbol": s, "timestamp.startTimestamp": v[0]["t"] - 600, "timestamp.endTimestamp": v[-1]["t"] + 7200, "fidelity": 1})
         r.raise_for_status()
-        px = (session().get(f"{US_GATEWAY}/v1/markets/{s}/bbo", timeout=20).json().get("marketData") or {}).get("settlementPx")
+        px = final((session().get(f"{US_GATEWAY}/v1/markets/{s}/bbo", timeout=20).json().get("marketData") or {}))
         H[s] = {"h": [(x["timestamp"] + 60, x.get("longPrice"), x.get("shortPrice")) for x in r.json()["history"]],
                 "won": float(px["value"]) if px else None}
         HIST.write_text(json.dumps(H))
@@ -238,7 +243,7 @@ def score() -> None:
             rows.append((x, q, m))
             if e is None and (d := trade(b, x, q)) and (r["asz"] if d[0] == "long" else r["bsz"]) >= 1:
                 e = {"slug": s, "t": r["t"], "side": d[0], "price": d[1], "fair": round(d[2], 4), "score": r["score"]}
-        px = (session().get(f"{US_GATEWAY}/v1/markets/{s}/bbo", timeout=20).json().get("marketData") or {}).get("settlementPx")
+        px = final((session().get(f"{US_GATEWAY}/v1/markets/{s}/bbo", timeout=20).json().get("marketData") or {}))
         w = float(px["value"]) if px else None
         time.sleep(.3)
         if w in (0.0, 1.0) and rows:
