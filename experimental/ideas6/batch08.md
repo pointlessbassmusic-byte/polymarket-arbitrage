@@ -32,3 +32,8 @@ If one passes: fresh check on its own terms before a forward record, as in batch
   stays (volume and price are adjusted together, so splits do not distort it).
 - The size of a special dividend is its rate over the UNADJUSTED close before the ex-date, so raw closes are fetched for those names.
 - "Without a suffix" means one to four letters, or five letters not ending in P, Q, R, W, X, Y or Z (preferreds, bankruptcies, rights, warrants, funds, foreign lines).
+
+## Amendment A2 (2026-12-27, prices are downloading, none has been read)
+The filters leave 3,082 regular payers, too many for companies alone: exchange-traded notes and preferreds with plain tickers also pay a constant amount each
+quarter. A name is dropped from every list if the standard deviation of its daily returns over its whole life, days beyond +-20% left out, is under 0.8%. Listed
+companies are not that calm; notes and preferreds are. Counts are reported. Event counts: 418 splits, 1,869 special dividends.

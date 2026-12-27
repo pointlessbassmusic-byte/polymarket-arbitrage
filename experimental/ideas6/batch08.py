@@ -46,6 +46,11 @@ def main():
         s, d, w, c = json.loads(r); RAW[(s, d)] = c
     for i in range(1, T):
         F[i] = np.where(H[i], F[i], F[i - 1])
+    global SPLITS, spec, PAY                  # amendment A2: calm names are notes and preferreds
+    with np.errstate(all="ignore"):
+        Z = np.where(H[1:] & H[:-1], F[1:] / F[:-1] - 1, np.nan); Z[np.abs(Z) > 0.2] = np.nan; sd = np.nanstd(Z, axis=0)
+    calm = {s for s in NEED if not sd[sy[s]] >= 0.008}; before = len(PAY)
+    SPLITS = [x for x in SPLITS if x[1] not in calm]; spec = [x for x in spec if x[1] not in calm]; PAY = {s: k for s, k in PAY.items() if s not in calm}
     S = np.array([spy[d] for d in days]); payj = np.array([sy[s] for s in PAY])
 
     def okay(i, j):
@@ -114,7 +119,7 @@ def main():
     a = lib6.record(8, rows)
     for r in rows:
         print(r["id"], r["idea"][:80], "|", r["stat"], f"| p {r['p']:.4f}", "PASS" if r["own_pass"] else "fail"); print("     ", r["reported"])
-    print("names", len(NEED), "with bars", int(H.any(0).sum()), "| program 6 tests", a["n_tests"], "BH", a["bh_cutoff_rank"], "| joint", a["joint_n"], a["joint_cutoff_rank"])
+    print("names", len(NEED), "with bars", int(H.any(0).sum()), "calm or no bars, dropped", len(calm), "payers", before, "->", len(PAY), "| program 6 tests", a["n_tests"], "BH", a["bh_cutoff_rank"], "| joint", a["joint_n"], a["joint_cutoff_rank"])
 
 
 if __name__ == "__main__":
