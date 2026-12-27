@@ -1171,7 +1171,7 @@
    "parent": "T-1071 (twin: same judged cell, same bar, one read serves both); PS-035 / T-1070",
    "family": "one judged cell; the rest is reported only",
    "registered_at": "2026-12-25",
-   "status": "registered; ps038_job.py awaits Mandel's review",
+   "status": "too few (264 of 300 entries); no support",
    "prior": 0.12,
    "claim": "After five or more hours in a row that settled the same way, buying the other side of Kalshi's hourly SOL or XRP price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.",
    "trial": {
@@ -1187,7 +1187,13 @@
     "already_seen": "PS-004b read the last 12 minutes of KXSOLD and KXXRPD for closes 2026-10-28 to 12-15, favourites at 0.95-0.99 only. PS-028 priced hourly streak reversal on Polymarket US for these coins (not supported). No Kalshi SOL or XRP hourly price near the open and no streak return on them has been read.",
     "data": "Kalshi through the signed read-only reader; about 5,000 calls expected, at most 9,500 a run and 34,000 in all"
    },
-   "results": [],
+   "results": [
+    {
+     "at": "2026-12-27",
+     "verdict": "TOO FEW",
+     "summary": "Run on the box, complete, scored once (reports/PS-038_summary.json; kalshi/status 3513eb4). 5,893 calls, 8,000 hours a coin, results agree with the value in every market. Judged cell: 264 entries over 113 days against a minimum of 300, because 456 of 720 signal hours had no usable book at 60 s. Mean after the fee +0.88c (se 2.61, t 0.34, bar 2.5): it would not have passed on what there is. First half only 2 entries, second half +1.19c (t 0.45). SOL +3.65c (t 0.8), XRP -1.09c (t -0.4; bar above -1c). Hours without a BTC or ETH long run +0.11c (n 155). Runs of three +0.01c, of four -2.02c. So PS-035's lead on runs of five or more is not repeated on SOL and XRP; this sample is too small to rule it out."
+    }
+   ],
    "amendments": []
   },
   {
@@ -1198,7 +1204,7 @@
    "family": "streak reversal on Kalshi 15-minute coins (PS-023, PS-024, PS-031). One judged claim of two parts, one version; every other row descriptive.",
    "registered_at": "2026-12-27",
    "prior": 0.25,
-   "status": "registered",
+   "status": "passed against the mid; not a profitable bet by itself; with Mandel",
    "claim": "On KXBTC15M, KXETH15M and KXSOL15M, after three or more windows that settled the same way, the reversal side settles at least 1.5c above its mid one minute in when the run was a big move (top third by frozen cuts), and by more than after a small one.",
    "trial": {
     "statistic": "Settled result of the reversal side less its mid (cents) at the close of the first one-minute candle, by third of run size. Judged: mean in the big third, and big less small. Standard errors clustered by UTC day over all three coins together.",
@@ -1211,6 +1217,13 @@
    },
    "amendments": [
     "2026-12-27, before any price was read: Mandel's T-1130 was pushed after this row was written and says standard errors are clustered by window start time, not by UTC day; the job now does that for every row. The windows start on 2026-01-01, so any Kalshi windows of December 2025 are not used. The live bot's own fills by run size, which T-1130 prints apart and judges nothing by, are not in this job. A pass allows one proposal only: skipping small runs; it raises no bet."
+   ],
+   "results": [
+    {
+     "at": "2026-12-27",
+     "verdict": "PASS",
+     "summary": "Run on the box, complete, scored once (reports/PS-039_summary.json; kalshi/status d743343). 13,905 calls, 14,262 big and small runs judged (bar 6,000). Big third: reversal side settles +3.51c above its mid (se 0.71, t 4.9, n 7,464 over 4,592 windows; bar 1.5c, t 2.5). Big less small +2.61c (t 2.7, bar 1.65). BTC +3.78c, ETH +2.56c, SOL +4.13c. Halves +6.49c (t 6.0) to 2026-06-30, then +1.32c (t 1.4): positive as registered, but the second half alone is under 1.5c, so the effect has faded. Small third +0.89c (t 1.35): not shown to lose against the mid. What it does not show: a profitable bet. Buying big runs at the ask after the fee is +1.00c (t 1.4) over the year and -0.93c in the second half; small runs -1.66c (t -2.5). A bid that always filled would make +4.33c on big and +1.75c on small, an upper bound, since PS-023 showed resting bids here fill mostly when about to lose. From 2026-10-28 big is +2.92c (t 1.7) and small +1.30c (t 0.8). Leak check: size uses only prices up to the window's open and the quote is taken 60 s after it; the labels match Mandel's sized_calls; none found. The direction by size on these same 2026 moves was already seen in T-1054, so only the price comparison is new evidence. One price was lost in two runs. Allows one proposal: skipping small runs. No bet is raised."
+    }
    ]
   }
  ]

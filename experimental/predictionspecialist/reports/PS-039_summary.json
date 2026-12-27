@@ -1,0 +1,490 @@
+{
+ "test": "PS-039 / T-1130",
+ "status": "complete",
+ "calls_total": 13905,
+ "pages": {
+  "btc:live": 5,
+  "btc:history": 32,
+  "eth:live": 5,
+  "eth:history": 32,
+  "sol:live": 5,
+  "sol:history": 30
+ },
+ "cutoff": "2026-11-14",
+ "first_run": {
+  "btc": "2026-01-01",
+  "eth": "2026-01-01",
+  "sol": "2026-01-09"
+ },
+ "runs_of_3_or_more": 22938,
+ "by_third": {
+  "middle": 7585,
+  "big": 7930,
+  "small": 7230,
+  "unknown": 193
+ },
+ "prices_read": 16112,
+ "prices_missing": 53,
+ "prices_lost_in_two_runs": 1,
+ "failed_reads": {
+  "HttpError": 6
+ },
+ "last_error": "HttpError: 404 on GET /historical/markets/KXBTC15M-26NOV161900-00/candlesticks: not retried",
+ "score": {
+  "big": {
+   "n": 7464,
+   "windows": 4592,
+   "mean_c": 3.505,
+   "se_c": 0.712,
+   "t": 4.92,
+   "reversed": 0.5497,
+   "mid": 0.5147,
+   "ask": 0.5229,
+   "buy_at_the_ask_after_fee": {
+    "n": 7464,
+    "windows": 4592,
+    "mean_c": 1.0,
+    "se_c": 0.712,
+    "t": 1.4
+   },
+   "rest_if_every_bid_filled": {
+    "n": 7464,
+    "windows": 4592,
+    "mean_c": 4.329,
+    "se_c": 0.713,
+    "t": 6.07
+   }
+  },
+  "small": {
+   "n": 6798,
+   "windows": 5288,
+   "mean_c": 0.891,
+   "se_c": 0.662,
+   "t": 1.35,
+   "reversed": 0.5237,
+   "mid": 0.5148,
+   "ask": 0.5233,
+   "buy_at_the_ask_after_fee": {
+    "n": 6798,
+    "windows": 5288,
+    "mean_c": -1.655,
+    "se_c": 0.663,
+    "t": -2.5
+   },
+   "rest_if_every_bid_filled": {
+    "n": 6798,
+    "windows": 5288,
+    "mean_c": 1.746,
+    "se_c": 0.662,
+    "t": 2.64
+   }
+  },
+  "big_less_small": {
+   "n": 14262,
+   "windows": 9667,
+   "mean_c": 2.614,
+   "se_c": 0.967,
+   "t": 2.7
+  },
+  "middle_after_the_cutoff_only": {
+   "n": 952,
+   "windows": 714,
+   "mean_c": 1.112,
+   "se_c": 1.83,
+   "t": 0.61,
+   "reversed": 0.5231,
+   "mid": 0.512,
+   "ask": 0.5173,
+   "buy_at_the_ask_after_fee": {
+    "n": 952,
+    "windows": 714,
+    "mean_c": -1.098,
+    "se_c": 1.83,
+    "t": -0.6
+   },
+   "rest_if_every_bid_filled": {
+    "n": 952,
+    "windows": 714,
+    "mean_c": 1.644,
+    "se_c": 1.83,
+    "t": 0.9
+   }
+  },
+  "halves_split_at": "2026-06-30",
+  "big_first_half": {
+   "n": 3159,
+   "windows": 1965,
+   "mean_c": 6.488,
+   "se_c": 1.079,
+   "t": 6.01,
+   "reversed": 0.5723,
+   "mid": 0.5075,
+   "ask": 0.5191,
+   "buy_at_the_ask_after_fee": {
+    "n": 3159,
+    "windows": 1965,
+    "mean_c": 3.633,
+    "se_c": 1.078,
+    "t": 3.37
+   },
+   "rest_if_every_bid_filled": {
+    "n": 3159,
+    "windows": 1965,
+    "mean_c": 7.652,
+    "se_c": 1.08,
+    "t": 7.09
+   }
+  },
+  "big_second_half": {
+   "n": 4305,
+   "windows": 2627,
+   "mean_c": 1.317,
+   "se_c": 0.945,
+   "t": 1.39,
+   "reversed": 0.5331,
+   "mid": 0.5199,
+   "ask": 0.5257,
+   "buy_at_the_ask_after_fee": {
+    "n": 4305,
+    "windows": 2627,
+    "mean_c": -0.932,
+    "se_c": 0.945,
+    "t": -0.99
+   },
+   "rest_if_every_bid_filled": {
+    "n": 4305,
+    "windows": 2627,
+    "mean_c": 1.89,
+    "se_c": 0.945,
+    "t": 2.0
+   }
+  },
+  "big_btc": {
+   "n": 2592,
+   "windows": 2592,
+   "mean_c": 3.784,
+   "se_c": 0.945,
+   "t": 4.0,
+   "reversed": 0.5563,
+   "mid": 0.5185,
+   "ask": 0.5248,
+   "buy_at_the_ask_after_fee": {
+    "n": 2592,
+    "windows": 2592,
+    "mean_c": 1.465,
+    "se_c": 0.945,
+    "t": 1.55
+   },
+   "rest_if_every_bid_filled": {
+    "n": 2592,
+    "windows": 2592,
+    "mean_c": 4.415,
+    "se_c": 0.946,
+    "t": 4.67
+   }
+  },
+  "big_eth": {
+   "n": 2390,
+   "windows": 2390,
+   "mean_c": 2.557,
+   "se_c": 0.994,
+   "t": 2.57,
+   "reversed": 0.5448,
+   "mid": 0.5192,
+   "ask": 0.5279,
+   "buy_at_the_ask_after_fee": {
+    "n": 2390,
+    "windows": 2390,
+    "mean_c": 0.009,
+    "se_c": 0.993,
+    "t": 0.01
+   },
+   "rest_if_every_bid_filled": {
+    "n": 2390,
+    "windows": 2390,
+    "mean_c": 3.428,
+    "se_c": 0.995,
+    "t": 3.44
+   }
+  },
+  "big_sol": {
+   "n": 2482,
+   "windows": 2482,
+   "mean_c": 4.128,
+   "se_c": 0.961,
+   "t": 4.29,
+   "reversed": 0.5475,
+   "mid": 0.5063,
+   "ask": 0.5161,
+   "buy_at_the_ask_after_fee": {
+    "n": 2482,
+    "windows": 2482,
+    "mean_c": 1.468,
+    "se_c": 0.961,
+    "t": 1.53
+   },
+   "rest_if_every_bid_filled": {
+    "n": 2482,
+    "windows": 2482,
+    "mean_c": 5.108,
+    "se_c": 0.962,
+    "t": 5.31
+   }
+  },
+  "small_before_ps023": {
+   "n": 5570,
+   "windows": 4340,
+   "mean_c": 0.801,
+   "se_c": 0.731,
+   "t": 1.1,
+   "reversed": 0.5237,
+   "mid": 0.5157,
+   "ask": 0.5249,
+   "buy_at_the_ask_after_fee": {
+    "n": 5570,
+    "windows": 4340,
+    "mean_c": -1.816,
+    "se_c": 0.731,
+    "t": -2.48
+   },
+   "rest_if_every_bid_filled": {
+    "n": 5570,
+    "windows": 4340,
+    "mean_c": 1.725,
+    "se_c": 0.731,
+    "t": 2.36
+   }
+  },
+  "small_from_ps023": {
+   "n": 1228,
+   "windows": 948,
+   "mean_c": 1.301,
+   "se_c": 1.565,
+   "t": 0.83,
+   "reversed": 0.5236,
+   "mid": 0.5106,
+   "ask": 0.5161,
+   "buy_at_the_ask_after_fee": {
+    "n": 1228,
+    "windows": 948,
+    "mean_c": -0.923,
+    "se_c": 1.565,
+    "t": -0.59
+   },
+   "rest_if_every_bid_filled": {
+    "n": 1228,
+    "windows": 948,
+    "mean_c": 1.845,
+    "se_c": 1.565,
+    "t": 1.18
+   }
+  },
+  "small_run_3": {
+   "n": 4530,
+   "windows": 3638,
+   "mean_c": 0.972,
+   "se_c": 0.804,
+   "t": 1.21,
+   "reversed": 0.5232,
+   "mid": 0.5135,
+   "ask": 0.522,
+   "buy_at_the_ask_after_fee": {
+    "n": 4530,
+    "windows": 3638,
+    "mean_c": -1.569,
+    "se_c": 0.804,
+    "t": -1.95
+   },
+   "rest_if_every_bid_filled": {
+    "n": 4530,
+    "windows": 3638,
+    "mean_c": 1.824,
+    "se_c": 0.804,
+    "t": 2.27
+   }
+  },
+  "small_run_4": {
+   "n": 1520,
+   "windows": 1329,
+   "mean_c": 0.574,
+   "se_c": 1.347,
+   "t": 0.43,
+   "reversed": 0.5197,
+   "mid": 0.514,
+   "ask": 0.5226,
+   "buy_at_the_ask_after_fee": {
+    "n": 1520,
+    "windows": 1329,
+    "mean_c": -1.985,
+    "se_c": 1.348,
+    "t": -1.47
+   },
+   "rest_if_every_bid_filled": {
+    "n": 1520,
+    "windows": 1329,
+    "mean_c": 1.434,
+    "se_c": 1.347,
+    "t": 1.06
+   }
+  },
+  "small_run_5_or_more": {
+   "n": 748,
+   "windows": 684,
+   "mean_c": 1.049,
+   "se_c": 1.853,
+   "t": 0.57,
+   "reversed": 0.5348,
+   "mid": 0.5243,
+   "ask": 0.5329,
+   "buy_at_the_ask_after_fee": {
+    "n": 748,
+    "windows": 684,
+    "mean_c": -1.504,
+    "se_c": 1.852,
+    "t": -0.81
+   },
+   "rest_if_every_bid_filled": {
+    "n": 748,
+    "windows": 684,
+    "mean_c": 1.912,
+    "se_c": 1.854,
+    "t": 1.03
+   }
+  },
+  "big_before_ps023": {
+   "n": 6101,
+   "windows": 3776,
+   "mean_c": 3.636,
+   "se_c": 0.786,
+   "t": 4.62,
+   "reversed": 0.5496,
+   "mid": 0.5132,
+   "ask": 0.5221,
+   "buy_at_the_ask_after_fee": {
+    "n": 6101,
+    "windows": 3776,
+    "mean_c": 1.063,
+    "se_c": 0.786,
+    "t": 1.35
+   },
+   "rest_if_every_bid_filled": {
+    "n": 6101,
+    "windows": 3776,
+    "mean_c": 4.526,
+    "se_c": 0.787,
+    "t": 5.75
+   }
+  },
+  "big_from_ps023": {
+   "n": 1363,
+   "windows": 816,
+   "mean_c": 2.919,
+   "se_c": 1.681,
+   "t": 1.74,
+   "reversed": 0.5503,
+   "mid": 0.5211,
+   "ask": 0.5263,
+   "buy_at_the_ask_after_fee": {
+    "n": 1363,
+    "windows": 816,
+    "mean_c": 0.718,
+    "se_c": 1.681,
+    "t": 0.43
+   },
+   "rest_if_every_bid_filled": {
+    "n": 1363,
+    "windows": 816,
+    "mean_c": 3.448,
+    "se_c": 1.681,
+    "t": 2.05
+   }
+  },
+  "big_run_3": {
+   "n": 3198,
+   "windows": 2075,
+   "mean_c": 3.389,
+   "se_c": 1.059,
+   "t": 3.2,
+   "reversed": 0.5441,
+   "mid": 0.5102,
+   "ask": 0.5186,
+   "buy_at_the_ask_after_fee": {
+    "n": 3198,
+    "windows": 2075,
+    "mean_c": 0.865,
+    "se_c": 1.058,
+    "t": 0.82
+   },
+   "rest_if_every_bid_filled": {
+    "n": 3198,
+    "windows": 2075,
+    "mean_c": 4.232,
+    "se_c": 1.059,
+    "t": 4.0
+   }
+  },
+  "big_run_4": {
+   "n": 1999,
+   "windows": 1401,
+   "mean_c": 5.261,
+   "se_c": 1.281,
+   "t": 4.11,
+   "reversed": 0.5743,
+   "mid": 0.5217,
+   "ask": 0.5299,
+   "buy_at_the_ask_after_fee": {
+    "n": 1999,
+    "windows": 1401,
+    "mean_c": 2.758,
+    "se_c": 1.28,
+    "t": 2.15
+   },
+   "rest_if_every_bid_filled": {
+    "n": 1999,
+    "windows": 1401,
+    "mean_c": 6.084,
+    "se_c": 1.282,
+    "t": 4.75
+   }
+  },
+  "big_run_5_or_more": {
+   "n": 2267,
+   "windows": 1632,
+   "mean_c": 2.121,
+   "se_c": 1.238,
+   "t": 1.71,
+   "reversed": 0.536,
+   "mid": 0.5147,
+   "ask": 0.5227,
+   "buy_at_the_ask_after_fee": {
+    "n": 2267,
+    "windows": 1632,
+    "mean_c": -0.36,
+    "se_c": 1.238,
+    "t": -0.29
+   },
+   "rest_if_every_bid_filled": {
+    "n": 2267,
+    "windows": 1632,
+    "mean_c": 2.919,
+    "se_c": 1.239,
+    "t": 2.36
+   }
+  },
+  "dropped": {
+   "big: no candle ending 60 s in": 25,
+   "small: one-sided or wider than 5c": 404,
+   "small: no candle ending 60 s in": 28,
+   "big: one-sided or wider than 5c": 441
+  },
+  "runs_of_unknown_size": 193,
+  "runs_judged": 14262,
+  "big_and_small_runs": 15160,
+  "reversal_rate_all_runs_by_third": {
+   "small": 0.5227,
+   "middle": 0.5438,
+   "big": 0.5507
+  },
+  "VERDICT": "PASS"
+ }
+}
