@@ -48941,6 +48941,31 @@
    "results": [],
    "parent": "T-1077",
    "notes": ""
+  },
+  {
+   "id": "T-1133",
+   "slug": "other-cef-long-only-discount-z-monthly",
+   "kind": "underlying-strategy",
+   "claim": "From 2012 to 2026, holding each month the fifth of listed closed-end funds outside municipal bonds with the lowest discount z-score earns at least 1.5 percentage points a year more than the equal-weighted average of all of them, net of 20 basis points a side, and the gain comes from the discount and not from the kind of assets held.",
+   "origin": [
+    "T-1077 (X-512f460d) carried to every other listed closed-end fund with a NAV series; frees part of T-380. Registered 2026-12-27 before any price or NAV of these funds was downloaded"
+   ],
+   "trial": {
+    "statistic": "Annualized mean monthly return of the bottom fifth by z less the equal-weighted panel, net at 20 bp a side; and the same for price return less the fund's own NAV return, gross",
+    "null": "Either mean <= 0",
+    "procedure": "T-1077's rule unchanged: at a month's last session, z of ln(close / NAV of the session before) over 252 sessions, lowest fifth, entry at the next session's close, held to the next entry. Funds: names of at most three letters in the hashed candidate list for which Yahoo has an X...X NAV series. A fund's NAVs before its last split are dropped, since the NAV symbol is not adjusted for it. Days with price and NAV more than exp(0.5) apart are bad prints and out, as before; so are funds whose median gap is over 0.35.",
+    "data": "Yahoo daily closes, distributions, splits and X...X NAV symbols.",
+    "min_n": 170,
+    "pass": "Net excess >= 1.5% a year at 20 bp a side with studentized block p < 0.05 over at least 170 months, both halves positive, and the price-less-NAV part > 0 with p < 0.05.",
+    "controls": "Unlike municipal funds these hold many kinds of assets, so a plain excess could be a bet on a sector that has just fallen; the price-less-NAV part has no such bet in it. Also shown: entry 3 and 5 sessions late, January left out, each year, funds trading $1m a day. All funds are alive today: a pass is 'supported (survivors only)'. One rule, no search."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-1077",
+   "notes": ""
   }
  ]
 }

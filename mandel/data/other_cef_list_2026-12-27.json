@@ -1,0 +1,1084 @@
+{
+"source": [
+"https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
+"https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt"
+],
+"stamp": [
+"File Creation Time: 1224202618:01",
+"File Creation Time: 1224202618:01"
+],
+"funds": [
+{
+"symbol": "AAT",
+"name": "American Assets Trust, Inc. Common Stock"
+},
+{
+"symbol": "ABR",
+"name": "Arbor Realty Trust Common Stock"
+},
+{
+"symbol": "ACP",
+"name": "abrdn Income Credit Strategies Fund Common Shares"
+},
+{
+"symbol": "ACV",
+"name": "Virtus Diversified Income & Convertible Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "ADX",
+"name": "Adams Diversified Equity Fund Inc."
+},
+{
+"symbol": "AEF",
+"name": "abrdn Emerging Markets ex-China Fund, Inc. Common Stock"
+},
+{
+"symbol": "AGD",
+"name": "abrdn Global Dynamic Dividend Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "AIO",
+"name": "Virtus Artificial Intelligence & Technology Opportunities Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "AKR",
+"name": "Acadia Realty Trust Common Stock"
+},
+{
+"symbol": "AMH",
+"name": "American Homes 4 Rent Common Shares of Beneficial Interest"
+},
+{
+"symbol": "AOD",
+"name": "abrdn Total Dynamic Dividend Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "ASG",
+"name": "Liberty All-Star Growth Fund, Inc."
+},
+{
+"symbol": "AVK",
+"name": "Advent Convertible and Income Fund"
+},
+{
+"symbol": "AWF",
+"name": "Alliancebernstein Global High Income Fund"
+},
+{
+"symbol": "AWP",
+"name": "abrdn Global Premier Properties Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "BAR",
+"name": "GraniteShares Gold Trust Shares of Beneficial Interest"
+},
+{
+"symbol": "BBN",
+"name": "BlackRock Taxable Municipal Bond Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "BCV",
+"name": "Bancroft Fund, Ltd."
+},
+{
+"symbol": "BCX",
+"name": "BlackRock Resources Common Shares of Beneficial Interest"
+},
+{
+"symbol": "BDJ",
+"name": "Blackrock Enhanced Equity Dividend Trust"
+},
+{
+"symbol": "BDN",
+"name": "Brandywine Realty Trust Common Stock"
+},
+{
+"symbol": "BGB",
+"name": "Blackstone Strategic Credit 2027 Term Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "BGH",
+"name": "Barings Global Short Duration High Yield Fund Common Shares of Beneficial Interests"
+},
+{
+"symbol": "BGR",
+"name": "BlackRock Energy and Resources Trust"
+},
+{
+"symbol": "BGT",
+"name": "BlackRock Floating Rate Income Trust"
+},
+{
+"symbol": "BGX",
+"name": "Blackstone Long Short Credit Income Fund Common Shares"
+},
+{
+"symbol": "BGY",
+"name": "Blackrock Enhanced International Dividend Trust"
+},
+{
+"symbol": "BHK",
+"name": "Blackrock Core Bond Trust"
+},
+{
+"symbol": "BHM",
+"name": "Bluerock Homes Trust, Inc. Class A Common Stock"
+},
+{
+"symbol": "BIT",
+"name": "BlackRock Multi-Sector Income Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "BKT",
+"name": "BlackRock Income Trust Inc. (The)"
+},
+{
+"symbol": "BLW",
+"name": "Blackrock Limited Duration Income Trust"
+},
+{
+"symbol": "BME",
+"name": "Blackrock Health Sciences Trust"
+},
+{
+"symbol": "BOE",
+"name": "Blackrock Enhanced Global Dividend Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "BRW",
+"name": "Saba Capital Income & Opportunities Fund SBI"
+},
+{
+"symbol": "BSL",
+"name": "Blackstone Senior Floating Rate 2027 Term Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "BST",
+"name": "BlackRock Science and Technology Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "BTO",
+"name": "John Hancock Financial Opportunities Fund Common Stock"
+},
+{
+"symbol": "BTX",
+"name": "BlackRock Technology and Private Equity Term Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "BTZ",
+"name": "BlackRock Credit Allocation Income Trust"
+},
+{
+"symbol": "BUI",
+"name": "BlackRock Utility, Infrastructure & Power Opportunities Trust"
+},
+{
+"symbol": "BWG",
+"name": "BrandywineGLOBAL Global Income Opportunities Fund Inc."
+},
+{
+"symbol": "CAF",
+"name": "Morgan Stanley China A Share Fund Inc. Common Stock"
+},
+{
+"symbol": "CCD",
+"name": "Calamos Dynamic Convertible & Income Fund - Closed End Fund"
+},
+{
+"symbol": "CDP",
+"name": "COPT Defense Properties Common Shares of Beneficial Interest"
+},
+{
+"symbol": "CEE",
+"name": "The Central and Eastern Europe Fund, Inc. (The) Common Stock"
+},
+{
+"symbol": "CGO",
+"name": "Calamos Global Total Return Fund - Closed End Fund"
+},
+{
+"symbol": "CHI",
+"name": "Calamos Convertible Opportunities and Income Fund - Closed End Fund"
+},
+{
+"symbol": "CHW",
+"name": "Calamos Global Dynamic Income Fund - Closed End Fund"
+},
+{
+"symbol": "CHY",
+"name": "Calamos Convertible and High Income Fund - Closed End Fund"
+},
+{
+"symbol": "CII",
+"name": "BlackRock Enhanced Large Cap Core Fund, Inc. Common Stock"
+},
+{
+"symbol": "CIK",
+"name": "UBS Asset Management Income Fund, Inc. Common Stock"
+},
+{
+"symbol": "CLM",
+"name": "Cornerstone Strategic Investment Fund, Inc. Common Shares"
+},
+{
+"symbol": "CPT",
+"name": "Camden Property Trust Common Stock"
+},
+{
+"symbol": "CPZ",
+"name": "Calamos Long/Short Equity & Dynamic Income Trust - Closed End Fund"
+},
+{
+"symbol": "CRF",
+"name": "Cornerstone Total Return Fund, Inc. (The) Common Stock"
+},
+{
+"symbol": "CRT",
+"name": "Cross Timbers Royalty Trust Common Stock"
+},
+{
+"symbol": "CSQ",
+"name": "Calamos Strategic Total Return Fund - Closed End Fund"
+},
+{
+"symbol": "DBL",
+"name": "DoubleLine Opportunistic Credit Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "DDT",
+"name": "Dillard's Capital Trust I"
+},
+{
+"symbol": "DHC",
+"name": "Diversified Healthcare Trust  - Common Shares of Beneficial Interest"
+},
+{
+"symbol": "DHF",
+"name": "BNY Mellon High Yield Strategies Fund Common Stock"
+},
+{
+"symbol": "DHY",
+"name": "UBS Asset Management High Yield Credit Fund Common Stock"
+},
+{
+"symbol": "DLR",
+"name": "Digital Realty Trust, Inc. Common Stock"
+},
+{
+"symbol": "DLY",
+"name": "DoubleLine Yield Opportunities Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "DMA",
+"name": "Destra Multi-Alternative Fund Common Stock"
+},
+{
+"symbol": "DMO",
+"name": "Western Asset Mortgage Opportunity Fund Inc. Common Stock"
+},
+{
+"symbol": "DNP",
+"name": "DNP Select Income Fund, Inc. Common Stock"
+},
+{
+"symbol": "DPG",
+"name": "Duff & Phelps Utility and Infrastructure Fund Inc."
+},
+{
+"symbol": "DSL",
+"name": "DoubleLine Income Solutions Fund Common Shares of Beneficial Interests"
+},
+{
+"symbol": "DSU",
+"name": "Blackrock Debt Strategies Fund, Inc. Common Stock"
+},
+{
+"symbol": "DXR",
+"name": "Daxor Corporation - Closed End Fund"
+},
+{
+"symbol": "EAD",
+"name": "Allspring Income Opportunities Fund Common Shares"
+},
+{
+"symbol": "ECC",
+"name": "Eagle Point Credit Company Common Share of Beneficial Interest"
+},
+{
+"symbol": "ECF",
+"name": "Ellsworth Growth and Income Fund Ltd."
+},
+{
+"symbol": "EDD",
+"name": "Morgan Stanley Emerging Markets Domestic Debt Fund, Inc. Common Stock"
+},
+{
+"symbol": "EDF",
+"name": "Virtus Stone Harbor Emerging Markets Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "EEA",
+"name": "The European Equity Fund, Inc. Common Stock"
+},
+{
+"symbol": "EFR",
+"name": "Eaton Vance Senior Floating-Rate Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "EFT",
+"name": "Eaton Vance Floating Rate Income Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "EHI",
+"name": "Western Asset Global High Income Fund Inc Common Stock"
+},
+{
+"symbol": "EIC",
+"name": "Eagle Point Income Company Common Shares of Beneficial Interest"
+},
+{
+"symbol": "ELC",
+"name": "Entergy Louisiana, Inc. Collateral Trust Mortgage Bonds, 4.875 % Series due September 1, 2066"
+},
+{
+"symbol": "EMD",
+"name": "Western Asset Emerging Markets Debt Fund Inc Common Stock"
+},
+{
+"symbol": "EMF",
+"name": "Templeton Emerging Markets Fund Common Stock"
+},
+{
+"symbol": "EMO",
+"name": "ClearBridge Energy Midstream Opportunity Fund Inc. Common Stock"
+},
+{
+"symbol": "EOD",
+"name": "Allspring Global Dividend Opportunity Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "EOI",
+"name": "Eaton Vance Enhance Equity Income Fund Eaton Vance Enhanced Equity Income Fund Shares of Beneficial Interest"
+},
+{
+"symbol": "EOS",
+"name": "Eaton Vance Enhance Equity Income Fund II Common Stock"
+},
+{
+"symbol": "ERC",
+"name": "Allspring Multi-Sector Income Fund Common Stock"
+},
+{
+"symbol": "ERH",
+"name": "Allspring Utilities and High Income Fund Common Shares"
+},
+{
+"symbol": "ESS",
+"name": "Essex Property Trust, Inc. Common Stock"
+},
+{
+"symbol": "ETB",
+"name": "Eaton Vance Tax-Managed Buy-Write Income Fund Eaton Vance Tax-Managed Buy-Write Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "ETG",
+"name": "Eaton Vance Tax-Advantaged Global Dividend Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "ETJ",
+"name": "Eaton Vance Risk-Managed Diversified Equity Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "ETV",
+"name": "Eaton Vance Corporation Eaton Vance Tax-Managed Buy-Write Opportunities Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "ETW",
+"name": "Eaton Vance Corporation Eaton Vance Tax-Managed Global Buy-Write Opportunites Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "ETY",
+"name": "Eaton Vance Tax-Managed Diversified Equity Income Fund Common Shares of Beneficial Interest,"
+},
+{
+"symbol": "EVF",
+"name": "Eaton Vance Senior Income Trust Common Stock"
+},
+{
+"symbol": "EVG",
+"name": "Eaton Vance Short Diversified Income Fund Eaton Vance Short Duration Diversified Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "EVT",
+"name": "Eaton Vance Tax Advantaged Dividend Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "EVV",
+"name": "Eaton Vance Limited Duration Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "EXG",
+"name": "Eaton Vance Tax-Managed Global Diversified Equity Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "FAX",
+"name": "abrdn Asia-Pacific Income Fund, Inc. Common Stock"
+},
+{
+"symbol": "FFA",
+"name": "First Trust Enhanced Equity Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "FFM",
+"name": "Fairmount Biotech Opportunities Corp. - Class A Ordinary Shares"
+},
+{
+"symbol": "FLC",
+"name": "Flaherty & Crumrine Total Return Fund Inc Common Stock"
+},
+{
+"symbol": "FMY",
+"name": "First Trust Mortgage Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "FOF",
+"name": "Cohen & Steers Closed-End Opportunity Fund, Inc. Common Stock"
+},
+{
+"symbol": "FR",
+"name": "First Industrial Realty Trust, Inc. Common Stock"
+},
+{
+"symbol": "FRA",
+"name": "Blackrock Floating Rate Income Strategies Fund Inc  Common Stock"
+},
+{
+"symbol": "FRT",
+"name": "Federal Realty Investment Trust Common Stock"
+},
+{
+"symbol": "FT",
+"name": "Franklin Universal Trust Common Stock"
+},
+{
+"symbol": "FTF",
+"name": "Franklin Limited Duration Income Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "GAB",
+"name": "Gabelli Equity Trust, Inc. (The) Common Stock"
+},
+{
+"symbol": "GCV",
+"name": "Gabelli Convertible and Income Securities Fund, Inc. (The) Common Stock"
+},
+{
+"symbol": "GDL",
+"name": "GDL Fund, The Common Shares of Beneficial Interest"
+},
+{
+"symbol": "GDO",
+"name": "Western Asset Global Corporate Opportunity Fund Inc. Common Stock"
+},
+{
+"symbol": "GDV",
+"name": "Gabelli Dividend & Income Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "GF",
+"name": "New Germany Fund, Inc. (The) Common Stock"
+},
+{
+"symbol": "GGN",
+"name": "GAMCO Global Gold, Natural Resources & Income Trust"
+},
+{
+"symbol": "GGT",
+"name": "Gabelli Multi-Media Trust, Inc. (The) Common Stock"
+},
+{
+"symbol": "GGZ",
+"name": "Gabelli Global Small and Mid Cap Value Trust (The) Common Shares of Beneficial Interest"
+},
+{
+"symbol": "GHY",
+"name": "PGIM Global High Yield Fund, Inc."
+},
+{
+"symbol": "GJH",
+"name": "Synthetic Fixed-Income Securities Inc 6.375% (STRATS) Cl A-1"
+},
+{
+"symbol": "GJO",
+"name": "Synthetic Fixed-Income Securities, Inc. on behalf of STRATS(SM) Trust for Wal-Mart Stores, Inc. Securities, Series 2004-5"
+},
+{
+"symbol": "GJP",
+"name": "Synthetic Fixed-Income Securities, Inc. on behalf of STRATS (SM) Trust for Dominion Resources, Inc. Securities, Series 2005-6, Floating Rate Structured Repackaged Asset-Backed Trust Securities (STRATS) Certificates"
+},
+{
+"symbol": "GJR",
+"name": "Synthetic Fixed-Income Securities, Inc. STRATS Trust for Procter&Gamble Securities, Series 2006-1"
+},
+{
+"symbol": "GJS",
+"name": "Goldman Sachs Group Securities STRATS Trust for Goldman Sachs Group Securities, Series 2006-2"
+},
+{
+"symbol": "GJT",
+"name": "Synthetic Fixed-Income Securities, Inc. Floating Rate Structured Repackaged Asset-Backed Trust Securities Certificates, Series 2006-3"
+},
+{
+"symbol": "GLO",
+"name": "Clough Global Opportunities Fund Common Stock"
+},
+{
+"symbol": "GLQ",
+"name": "Clough Global Equity Fund Clough Global Equity Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "GLV",
+"name": "Clough Global Dividend and Income Fund Common Shares of beneficial interest"
+},
+{
+"symbol": "GNT",
+"name": "GAMCO Natural Resources, Gold & Income Trust"
+},
+{
+"symbol": "GOF",
+"name": "Guggenheim Strategic Opportunities Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "GRF",
+"name": "Eagle Capital Growth Fund, Inc. Common Stock"
+},
+{
+"symbol": "GRX",
+"name": "The Gabelli Healthcare & Wellness Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "GUG",
+"name": "Guggenheim Active Allocation Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "GUT",
+"name": "Gabelli Utility Trust (The) Common Stock"
+},
+{
+"symbol": "HEQ",
+"name": "John Hancock Diversified Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "HIO",
+"name": "Western Asset High Income Opportunity Fund, Inc. Common Stock"
+},
+{
+"symbol": "HIX",
+"name": "Western Asset High Income Fund II Inc. Common Stock"
+},
+{
+"symbol": "HPF",
+"name": "John Hancock Pfd Income Fund II Pfd Income Fund II"
+},
+{
+"symbol": "HQH",
+"name": "abrdn Healthcare Investors Shares of Beneficial Interest"
+},
+{
+"symbol": "HQL",
+"name": "abrdn Life Sciences Investors Shares of Beneficial Interest"
+},
+{
+"symbol": "HR",
+"name": "Healthcare Realty Trust Incorporated Common Stock"
+},
+{
+"symbol": "HTD",
+"name": "John Hancock Tax Advantaged Dividend Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "HYI",
+"name": "Western Asset High Yield Opportunity Fund Inc. Common Stock"
+},
+{
+"symbol": "HYT",
+"name": "Blackrock Corporate High Yield Fund, Inc. Common Stock"
+},
+{
+"symbol": "IAF",
+"name": "abrdn Australia Equity Fund, Inc. Common Stock"
+},
+{
+"symbol": "IDE",
+"name": "Voya Infrastructure, Industrials and Materials Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "IFN",
+"name": "Aberdeen India Fund, Inc. Common Stock"
+},
+{
+"symbol": "IGA",
+"name": "Voya Global Advantage and Premium Opportunity Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "IGD",
+"name": "Voya Global Equity Dividend and Premium Opportunity Fund"
+},
+{
+"symbol": "IGI",
+"name": "Western Asset Investment Grade Opportunity Trust Inc. Common Stock"
+},
+{
+"symbol": "IGR",
+"name": "CBRE Global Real Estate Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "IHT",
+"name": "InnSuites Hospitality Trust Shares of Beneficial Interest"
+},
+{
+"symbol": "IIF",
+"name": "Morgan Stanley India Investment Fund, Inc. Common Stock"
+},
+{
+"symbol": "IOR",
+"name": "Income Opportunity Realty Investors, Inc. Common Stock"
+},
+{
+"symbol": "IRT",
+"name": "Independence Realty Trust, Inc. Common Stock"
+},
+{
+"symbol": "ISD",
+"name": "PGIM High Yield Bond Fund, Inc."
+},
+{
+"symbol": "JCE",
+"name": "Nuveen Core Equity Alpha Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "JFR",
+"name": "Nuveen Floating Rate Income Fund Common Stock"
+},
+{
+"symbol": "JGH",
+"name": "Nuveen Global Credit Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "JHI",
+"name": "John Hancock Investors Trust Common Stock"
+},
+{
+"symbol": "JHS",
+"name": "John Hancock Income Securities Trust Common Stock"
+},
+{
+"symbol": "JLS",
+"name": "Nuveen Mortgage and Income Fund"
+},
+{
+"symbol": "JMM",
+"name": "Nuveen Multi-Market Income Fund (MA)"
+},
+{
+"symbol": "JOF",
+"name": "Japan Smaller Capitalization Fund Inc Common Stock"
+},
+{
+"symbol": "JQC",
+"name": "Nuveen Credit Strategies Income Fund Shares of Beneficial Interest"
+},
+{
+"symbol": "JRI",
+"name": "Nuveen Real Asset Income and Growth Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "JRS",
+"name": "Nuveen Real Estate Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "KF",
+"name": "Korea Fund, Inc. (The) New Common Stock"
+},
+{
+"symbol": "KIO",
+"name": "KKR Income Opportunities Fund Common Shares"
+},
+{
+"symbol": "KRG",
+"name": "Kite Realty Group Trust Common Stock"
+},
+{
+"symbol": "KTN",
+"name": "Structured Products Corp 8.205% CorTS 8.205% Corporate Backed Trust Securities (CorTS)"
+},
+{
+"symbol": "KYN",
+"name": "Kayne Anderson Energy Infrastructure Fund, Inc."
+},
+{
+"symbol": "LFT",
+"name": "Lument Finance Trust, Inc. Common Stock"
+},
+{
+"symbol": "LGI",
+"name": "Lazard Global Total Return and Income Fund Common Stock"
+},
+{
+"symbol": "MCN",
+"name": "XAI Madison Equity Premium Income Fund Common Shares"
+},
+{
+"symbol": "MGF",
+"name": "Aberdeen Government Markets Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "MIN",
+"name": "Aberdeen Intermediate Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "MMT",
+"name": "Aberdeen Multi-Market Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "MPT",
+"name": "Medical Properties Trust, Inc. common stock"
+},
+{
+"symbol": "MSB",
+"name": "Mesabi Trust Common Stock"
+},
+{
+"symbol": "MSD",
+"name": "Morgan Stanley Emerging Markets Debt Fund, Inc. Common Stock"
+},
+{
+"symbol": "MTR",
+"name": "Mesa Royalty Trust Common Stock"
+},
+{
+"symbol": "MXE",
+"name": "Mexico Equity and Income Fund, Inc. (The) Common Stock"
+},
+{
+"symbol": "MXF",
+"name": "Mexico Fund, Inc. (The) Common Stock"
+},
+{
+"symbol": "NBB",
+"name": "Nuveen Taxable Municipal Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "NCV",
+"name": "Virtus Convertible & Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "NCZ",
+"name": "Virtus Convertible & Income Fund II Common Shares of Beneficial Interest"
+},
+{
+"symbol": "NFJ",
+"name": "Virtus Dividend, Interest & Premium Strategy Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "NHS",
+"name": "Neuberger High Yield Strategies Fund Inc. Common Stock"
+},
+{
+"symbol": "NIE",
+"name": "Virtus Equity & Convertible Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "NML",
+"name": "Neuberger Energy Infrastructure and Income Fund Inc. Common Stock"
+},
+{
+"symbol": "NRO",
+"name": "Neuberger Real Estate Securities Income Fund Inc. Common Stock"
+},
+{
+"symbol": "NRT",
+"name": "North European Oil Royality Trust Common Stock"
+},
+{
+"symbol": "NXG",
+"name": "NXG NextGen Infrastructure Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "O",
+"name": "Realty Income Corporation Common Stock"
+},
+{
+"symbol": "OFS",
+"name": "OFS Capital Corporation - Closed End Fund"
+},
+{
+"symbol": "OPI",
+"name": "Office Properties Income Trust - Common shares of beneficial interest"
+},
+{
+"symbol": "OPP",
+"name": "RiverNorth/DoubleLine Strategic Opportunity Fund, Inc. Common Stock"
+},
+{
+"symbol": "PAI",
+"name": "Western Asset Investment Grade Income Fund Inc."
+},
+{
+"symbol": "PCF",
+"name": "High Income Securities Fund Common Stock"
+},
+{
+"symbol": "PCM",
+"name": "PCM Fund, Inc. Common Stock"
+},
+{
+"symbol": "PCN",
+"name": "Pimco Corporate & Income Strategy Fund Common Stock"
+},
+{
+"symbol": "PDI",
+"name": "PIMCO Dynamic Income Fund Common Stock"
+},
+{
+"symbol": "PDM",
+"name": "Piedmont Realty Trust, Inc. Class A Common Stock"
+},
+{
+"symbol": "PDO",
+"name": "PIMCO Dynamic Income Opportunities Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "PDT",
+"name": "John Hancock Premium Dividend Fund"
+},
+{
+"symbol": "PDX",
+"name": "PIMCO Dynamic Income Strategy Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "PEB",
+"name": "Pebblebrook Hotel Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "PEO",
+"name": "Adams Natural Resources Fund, Inc. Common Stock"
+},
+{
+"symbol": "PFL",
+"name": "PIMCO Income Strategy Fund Shares of Beneficial Interest"
+},
+{
+"symbol": "PFN",
+"name": "PIMCO Income Strategy Fund II"
+},
+{
+"symbol": "PGP",
+"name": "Pimco Global StocksPlus & Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "PGZ",
+"name": "Principal Real Estate Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "PHK",
+"name": "Pimco High Income Fund"
+},
+{
+"symbol": "PIM",
+"name": "Franklin Master Intermediate Income Trust Shares of Beneficial Interest"
+},
+{
+"symbol": "PMT",
+"name": "PennyMac Mortgage Investment Trust Common Shares of Beneficial Interest"
+},
+{
+"symbol": "PPT",
+"name": "Franklin Premier Income Trust Shares of Beneficial Interest"
+},
+{
+"symbol": "PTY",
+"name": "Pimco Corporate & Income Opportunity Fund"
+},
+{
+"symbol": "RA",
+"name": "Brookfield Real Assets Income Fund Inc. Common Stock"
+},
+{
+"symbol": "RCG",
+"name": "RENN Fund, Inc Common Stock"
+},
+{
+"symbol": "RCS",
+"name": "PIMCO Strategic Income Fund, Inc."
+},
+{
+"symbol": "RFI",
+"name": "Cohen & Steers Total Return Realty Fund, Inc. Common Stock"
+},
+{
+"symbol": "RGT",
+"name": "Royce Global Trust, Inc. Common Stock"
+},
+{
+"symbol": "RIV",
+"name": "RiverNorth Opportunities Fund, Inc. Common Stock"
+},
+{
+"symbol": "RLJ",
+"name": "RLJ Lodging Trust Common Shares of Beneficial Interest $0.01 par value"
+},
+{
+"symbol": "RMT",
+"name": "Royce Micro-Cap Trust, Inc. Common Stock"
+},
+{
+"symbol": "RPT",
+"name": "Rithm Property Trust Inc. Common stock"
+},
+{
+"symbol": "RQI",
+"name": "Cohen & Steers Quality Income Realty Fund Inc Common Shares"
+},
+{
+"symbol": "RSF",
+"name": "RiverNorth Capital and Income Fund Common Stock"
+},
+{
+"symbol": "RVI",
+"name": "Robinhood Ventures Fund I Common Shares of Beneficial Interest"
+},
+{
+"symbol": "RVT",
+"name": "Royce Small-Cap Trust, Inc. Common Stock"
+},
+{
+"symbol": "RWT",
+"name": "Redwood Trust, Inc. Common Stock"
+},
+{
+"symbol": "SBR",
+"name": "Sabine Royalty Trust Common Stock"
+},
+{
+"symbol": "SCD",
+"name": "LMP Capital and Income Fund Inc. Common Stock"
+},
+{
+"symbol": "SJT",
+"name": "San Juan Basin Royalty Trust Common Stock"
+},
+{
+"symbol": "SPE",
+"name": "Special Opportunities Fund, Inc Common Stock"
+},
+{
+"symbol": "SRV",
+"name": "NXG Cushing Energy Infrastructure Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "STK",
+"name": "Columbia Seligman Premium Technology Growth Fund Inc"
+},
+{
+"symbol": "SVC",
+"name": "Service Properties Trust - Common Shares of Beneficial Interest"
+},
+{
+"symbol": "SWZ",
+"name": "Total Return Securities Fund Common Stock"
+},
+{
+"symbol": "TDF",
+"name": "Templeton Dragon Fund, Inc. Common Stock"
+},
+{
+"symbol": "TEI",
+"name": "Templeton Emerging Markets Income Fund, Inc. Common Stock"
+},
+{
+"symbol": "THQ",
+"name": "abrdn Healthcare Opportunities Fund Shares of Beneficial Interest"
+},
+{
+"symbol": "THW",
+"name": "abrdn World Healthcare Fund Shares of Beneficial Interest"
+},
+{
+"symbol": "TSI",
+"name": "TCW Strategic Income Fund, Inc. Common Stock"
+},
+{
+"symbol": "TWN",
+"name": "Taiwan Fund, Inc. (The) Common Stock"
+},
+{
+"symbol": "UE",
+"name": "Urban Edge Properties Common Shares of Beneficial Interest"
+},
+{
+"symbol": "UHT",
+"name": "Universal Health Realty Income Trust Common Stock"
+},
+{
+"symbol": "USA",
+"name": "Liberty All-Star Equity Fund Common Stock"
+},
+{
+"symbol": "UTF",
+"name": "Cohen & Steers Infrastructure Fund, Inc Common Stock"
+},
+{
+"symbol": "UTG",
+"name": "Reaves Utility Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "VBF",
+"name": "Invesco Bond Fund Common Stock"
+},
+{
+"symbol": "VCX",
+"name": "Fundrise Innovation Fund, LLC Common Shares of Limited Liability Company Interests"
+},
+{
+"symbol": "VGI",
+"name": "Virtus Global Multi-Sector Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "VLT",
+"name": "Invesco High Income Trust II"
+},
+{
+"symbol": "VNO",
+"name": "Vornado Realty Trust Common Stock"
+},
+{
+"symbol": "VVR",
+"name": "Invesco Senior Income Trust Common Stock (DE)"
+},
+{
+"symbol": "WDI",
+"name": "Western Asset Diversified Income Fund Common Shares of Beneficial Interest"
+},
+{
+"symbol": "WEA",
+"name": "Western Asset Bond Fund Share of Beneficial Interest"
+},
+{
+"symbol": "WHF",
+"name": "WhiteHorse Finance, Inc. - Closed End Fund"
+},
+{
+"symbol": "WIA",
+"name": "Western Asset Inflation-Linked Income Fund"
+},
+{
+"symbol": "WIW",
+"name": "Western Asset Inflation-Linked Opportunities & Income Fund"
+},
+{
+"symbol": "ZTR",
+"name": "Virtus Total Return Fund Inc."
+}
+]
+}
