@@ -48959,11 +48959,15 @@
     "pass": "Net excess >= 1.5% a year at 20 bp a side with studentized block p < 0.05 over at least 170 months, both halves positive, and the price-less-NAV part > 0 with p < 0.05.",
     "controls": "Unlike municipal funds these hold many kinds of assets, so a plain excess could be a bet on a sector that has just fallen; the price-less-NAV part has no such bet in it. Also shown: entry 3 and 5 sessions late, January left out, each year, funds trading $1m a day. All funds are alive today: a pass is 'supported (survivors only)'. One rule, no search."
    },
-   "experiments": [],
+   "experiments": [
+    "b44_other_funds"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-af59d928"
+   ],
    "parent": "T-1077",
    "notes": ""
   }

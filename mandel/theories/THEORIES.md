@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `e019ad690b142916`). 1066 theories. supported 90, not_supported 397, inconclusive 73, untested 134, blocked 347, parked 25.
+Rendered from `registry.json` (hash `023e3ebce88e3473`). 1067 theories. supported 90, not_supported 398, inconclusive 73, untested 134, blocked 347, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1417,7 +1417,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-6e45b117: supported — the reversal side opens +0.75c (t 3.7, n 9966) dearer after the third of runs with the largest moves than after the smallest, coin, run length and last minute held fixed; halves +0.89c and +0.66c; raw +0.66c (t 3.1, n 6650). Result less the opening mid by third, smallest first: +0.15c (t 0.2, n 3008), +2.20c (t 2.1, n 3022), +4.19c (t 3.4, n 3097). Reference venue only
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (397)
+## Not Supported (398)
 
 ### T-02 · longshot-bias
 
@@ -7568,6 +7568,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: State whether delisted stocks are in the panel; a pass on survivors only is recorded as inconclusive. One read, no other threshold.
 - result daytrader DT-43, commit 05c8b60
 - note: prior 0.2; stocks not looked at by T-1125.
+
+### T-1133 · other-cef-long-only-discount-z-monthly
+
+**Claim.** From 2012 to 2026, holding each month the fifth of listed closed-end funds outside municipal bonds with the lowest discount z-score earns at least 1.5 percentage points a year more than the equal-weighted average of all of them, net of 20 basis points a side, and the gain comes from the discount and not from the kind of assets held.
+
+- kind: underlying-strategy · origin: T-1077 (X-512f460d) carried to every other listed closed-end fund with a NAV series; frees part of T-380. Registered 2026-12-27 before any price or NAV of these funds was downloaded
+- statistic: Annualized mean monthly return of the bottom fifth by z less the equal-weighted panel, net at 20 bp a side; and the same for price return less the fund's own NAV return, gross
+- null: Either mean <= 0
+- procedure: T-1077's rule unchanged: at a month's last session, z of ln(close / NAV of the session before) over 252 sessions, lowest fifth, entry at the next session's close, held to the next entry. Funds: names of at most three letters in the hashed candidate list for which Yahoo has an X...X NAV series. A fund's NAVs before its last split are dropped, since the NAV symbol is not adjusted for it. Days with price and NAV more than exp(0.5) apart are bad prints and out, as before; so are funds whose median gap is over 0.35.
+- data: Yahoo daily closes, distributions, splits and X...X NAV symbols. · min n: 170
+- pass: Net excess >= 1.5% a year at 20 bp a side with studentized block p < 0.05 over at least 170 months, both halves positive, and the price-less-NAV part > 0 with p < 0.05.
+- controls: Unlike municipal funds these hold many kinds of assets, so a plain excess could be a bet on a sector that has just fallen; the price-less-NAV part has no such bet in it. Also shown: entry 3 and 5 sessions late, January left out, each year, funds trading $1m a day. All funds are alive today: a pass is 'supported (survivors only)'. One rule, no search.
+- harness: b44_other_funds
+- result X-af59d928: not_supported — cheapest fifth by discount z-score over the average of 117 to 183 other closed-end funds: gross +3.95, net at 20 bp a side +1.75 points a year (p 0.022), halves -0.13 / +3.61; price less own NAV +4.19 (p 0.000); three sessions later +0.82, five +0.25, without January +1.72; survivors only
 
 ## Inconclusive (73)
 

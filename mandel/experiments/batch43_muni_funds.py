@@ -23,10 +23,12 @@ FUNDS, DRAWS, SEED, WIDE = [PRICES, NAVS], 20_000, 43, 0.5
 SURV = "survivors only"
 
 
-def panel(archive) -> dict:
-    """days (datetime64), P, N, D, V as sessions x funds; NaN where there is no print, D is 0 without an ex-date."""
+def panel(archive, bundles=(PRICES, NAVS)) -> dict:
+    """days (datetime64), P, N, D, V as sessions x funds; NaN where there is no print, D is 0 without an ex-date.
+    NAVs before a fund's last split are dropped: Yahoo adjusts the price for it and not the NAV (no municipal fund had one)."""
     px: dict = {}
-    for name, col in ((PRICES, 0), (NAVS, 1)):
+    split: dict = {}
+    for name, col in ((bundles[0], 0), (bundles[1], 1)):
         for r in archive.load(name):
             v = r["value"]
             d = datetime.fromtimestamp(v["t"], timezone.utc).date()
@@ -35,6 +37,8 @@ def panel(archive) -> dict:
                 px[v["symbol"]][d][2] = float(v.get("volume") or 0)
             elif r["kind"] == "dividend" and col == 0:
                 px.setdefault(v["symbol"], {}).setdefault(d, [np.nan, 0.0, 0.0])[1] += float(v["amount"])
+            elif r["kind"] == "split" and col == 0:
+                split[v["symbol"]] = max(split.get(v["symbol"], d), d)
     syms = sorted(s for s in px if nav_symbol(s) in px)
     count: dict = {}
     for s in syms:
@@ -48,7 +52,7 @@ def panel(archive) -> dict:
             if d in at:
                 P[at[d], j], D[at[d], j], V[at[d], j] = x
         for d, x in px[nav_symbol(s)].items():
-            if d in at:
+            if d in at and d >= split.get(s, d):
                 N[at[d], j] = x[0]
     return clean({"days": np.array(days, dtype="datetime64[D]"), "syms": syms, "P": P, "N": N, "D": D, "V": V})
 

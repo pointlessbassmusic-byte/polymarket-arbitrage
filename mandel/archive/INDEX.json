@@ -75307,6 +75307,40 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "other-cef-navs-2026-12-27": {
+   "name": "other-cef-navs-2026-12-27",
+   "kind": "data",
+   "path": "mandel/archive/data/other-cef-navs-2026-12-27.jsonl.gz",
+   "created_at": "2026-12-27T12:42:04.451284+00:00",
+   "rows": 970592,
+   "bytes": 23038038,
+   "sha256": "5ef6373d7f7408d6b38477c31b58564b673a2cedc128b618fac3d0eb12bd7b13",
+   "tags": [
+    "closed-end",
+    "yahoo"
+   ],
+   "recipe": "mandel.data.muni_funds fetch: Yahoo v8 chart, 1d, events div|split, for the funds in other_cef_list_2026-12-27.json; no answer: 74 symbols, XAATX, XABRX, XADXX, XAKRX, XAMHX, XBARX, XBCXX, XBDNX, XBGXX, XBHMX, XBTXX, XCDPX, XCPTX, XDDTX, XDHCX, XDLRX, XDXRX, XECCX, XEICX, XELCX, XESSX, XFAXX, XFFMX, XFRX, XFRTX, XFTX, XGFX, XGJHX, XGJOX, XGJPX, XGJRX, XGJSX, XGJTX, XGRFX, XGRXX, XHIXX, XHRX, XIHTX, XIORX, XIRTX, XJOFX, XKFX, XKRGX, XKTNX, XLFTX, XMPTX, XMSBX, XMTRX, XMXFX, XNRTX, XOX, XOFSX, XOPIX, XPDMX, XPDXX, XPEBX, XPMTX, XRAX, XRCGX, XRLJX, XRMTX, XRPTX, XRVIX, XRWTX, XSBRX, XSJTX, XSVCX, XTSIX, XTWNX, XUEX, XUHTX, XVCXX, XVNOX, XWHFX. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": ""
+  },
+  "other-cef-prices-2026-12-27": {
+   "name": "other-cef-prices-2026-12-27",
+   "kind": "data",
+   "path": "mandel/archive/data/other-cef-prices-2026-12-27.jsonl.gz",
+   "created_at": "2026-12-27T12:42:28.338229+00:00",
+   "rows": 1220769,
+   "bytes": 39818827,
+   "sha256": "1060164e3f9580f0ffbe3e735a6cd008bebad9603ca87afb4813bd2b4b95484c",
+   "tags": [
+    "closed-end",
+    "yahoo"
+   ],
+   "recipe": "mandel.data.muni_funds fetch: Yahoo v8 chart, 1d, events div|split, for the funds in other_cef_list_2026-12-27.json; no answer: 0 symbols, none. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": ""
   }
  }
 }

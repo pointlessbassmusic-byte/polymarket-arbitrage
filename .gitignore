@@ -2147,3 +2147,5 @@ mandel/archive/data/daily-history-PCEF.jsonl.gz
 mandel/archive/data/daily-events-PCEF.jsonl.gz
 mandel/archive/data/daily-history-BKLN.jsonl.gz
 mandel/archive/data/daily-events-BKLN.jsonl.gz
+mandel/archive/data/other-cef-prices-2026-12-27.jsonl.gz
+mandel/archive/data/other-cef-navs-2026-12-27.jsonl.gz
