@@ -20,3 +20,12 @@ Returns in bp a month; t is Newey-West with 3 lags.
 1.5 Surprise confirmed by price: events in the top third by surprise and the top third by reaction (close before the calendar date to the close one session after it,
     minus the universe) against events in the bottom third by both. Same clock and parts as 1.4.
 Reported: by size (dollar volume $2 to 20 million, above $20 million), long side against SPY, number of names, turnover, and results without the best and worst month.
+
+## After scoring (2026-12-27)
+All five fail. About 2,000 companies a month, 52,089 earnings events, delisted names included.
+- 1.2 Three-month revision is closest: +80 bp a month in 2022-26 (t 1.80), nothing in 2018-21 (+0, t 0.00); the long side beats the universe by 39 bp net (t 1.66) and SPY by 17 (t 0.40).
+- 1.1 One-month revision: right sign in both eras (+41, +34), t 1.31 and 0.61. 1.3 Zacks rank: +16 then -47; nothing.
+- 1.4 Surprise drift: +117 in 2023-26 (t 0.93), -304 in 2020-22. 1.5 Surprise confirmed by price: +124 (t 2.11), -76 before (t -0.53).
+- The months of 2020-21 swing by thousands of basis points (junk rallies hurt every "good news minus bad news" book), so these tests had little power.
+  The medians of both sides are negative because a few big winners carry the averages.
+No result here is large enough to suspect a leak.

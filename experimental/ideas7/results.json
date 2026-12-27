@@ -1,0 +1,78 @@
+{
+ "tests": [
+  {
+   "id": "1.1",
+   "idea": "one-month forecast revision, top minus bottom tenth (bp a month; A 2022-26, B 2018-21, C long side minus universe, net)",
+   "stat": "A +40.66 t +1.31 n 58 | B +34.09 t +0.61 n 49 | C +17.02 t +0.79 n 107",
+   "p": 0.09541590443433162,
+   "p_B": 0.272098802367157,
+   "p_C": 0.2144328700271474,
+   "own_pass": false,
+   "reported": "names 203 long, 203 short; turnover 80% a month; long side net against SPY -7 (t -0.15); $2-20m names: long-short +53 (t +1.81), long net +30 (t +1.31); above $20m: +39 (t +1.11), +6 (t +0.24); all years without the best and worst month +51 (t +2.02)",
+   "batch": 1,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "1.2",
+   "idea": "three-month forecast revision, top minus bottom tenth (bp a month; A 2022-26, B 2018-21, C long side minus universe, net)",
+   "stat": "A +79.91 t +1.80 n 58 | B +0.12 t +0.00 n 47 | C +39.47 t +1.66 n 105",
+   "p": 0.03588256709249243,
+   "p_B": 0.4992197503933591,
+   "p_C": 0.0485016797802376,
+   "own_pass": false,
+   "reported": "names 201 long, 201 short; turnover 37% a month; long side net against SPY +17 (t +0.40); $2-20m names: long-short +31 (t +0.62), long net +38 (t +1.61); above $20m: +68 (t +1.70), +44 (t +1.74); all years without the best and worst month +53 (t +1.42)",
+   "batch": 1,
+   "bh_survives": true,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "1.3",
+   "idea": "Zacks Strong Buy minus Strong Sell (bp a month; A 2022-26, B 2018-21, C long side minus universe, net)",
+   "stat": "A +15.65 t +0.32 n 58 | B -46.64 t -0.77 n 50 | C -0.41 t -0.02 n 108",
+   "p": 0.37333827166741457,
+   "p_B": 0.7804920195726022,
+   "p_C": 0.5071436387750109,
+   "own_pass": false,
+   "reported": "names 102 long, 88 short; turnover 64% a month; long side net against SPY -23 (t -0.74); $2-20m names: long-short -25 (t -0.49), long net -15 (t -0.37); above $20m: -2 (t -0.06), +4 (t +0.16); all years without the best and worst month -7 (t -0.20)",
+   "batch": 1,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "1.4",
+   "idea": "earnings surprise, top minus bottom tenth (bp over 60 sessions; A 2023-26, B 2020-22, C long side minus universe, net)",
+   "stat": "A +116.62 t +0.93 n 45 | B -304.12 t -0.92 n 35 | C +29.70 t +0.39 n 80",
+   "p": 0.17571405236337845,
+   "p_B": 0.8224834817163201,
+   "p_C": 0.3487752075150404,
+   "own_pass": false,
+   "reported": "5370 long events, 5527 short; long side net against SPY +3 (t +0.02); long median -121, short median -376; $2-20m long-short +197 (t +1.21), above $20m -96 (t -0.45); without best and worst month -8 (t -0.06)",
+   "batch": 1,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  },
+  {
+   "id": "1.5",
+   "idea": "earnings surprise confirmed by the price reaction, both top third minus both bottom third (bp over 60 sessions; A 2023-26, B 2020-22, C long side minus universe, net)",
+   "stat": "A +123.59 t +2.11 n 44 | B -76.34 t -0.53 n 35 | C -32.30 t -0.59 n 80",
+   "p": 0.017248516020821933,
+   "p_B": 0.7023173763040637,
+   "p_C": 0.7224856701321207,
+   "own_pass": false,
+   "reported": "7993 long events, 7731 short; long side net against SPY -56 (t -0.46); long median -108, short median -253; $2-20m long-short +50 (t +0.38), above $20m +21 (t +0.26); without best and worst month +61 (t +1.01)",
+   "batch": 1,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": false
+  }
+ ],
+ "n_tests": 5,
+ "bh_cutoff_rank": 2,
+ "joint_n": 235,
+ "joint_cutoff_rank": 48
+}
