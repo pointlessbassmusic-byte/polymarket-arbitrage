@@ -1,5 +1,35 @@
 [
  {
+  "id": "stream:stream:child:Hurst:kalshi-perp-books",
+  "severity": "critical",
+  "kind": "stream",
+  "node": "stream:child:Hurst:kalshi-perp-books",
+  "message": "child:Hurst:kalshi-perp-books: no data since 2026-12-16 (11 days)",
+  "affected": "H-book-imbalance, H-bounce-short, H-btc-tom, H-btc-us500-lead, H-us500-overnight",
+  "n_affected": 5,
+  "action": "pause the live strategies that read it until it is fresh (touch KILL / tell the child)"
+ },
+ {
+  "id": "stream:stream:child:Kelly:kalshi-books",
+  "severity": "critical",
+  "kind": "stream",
+  "node": "stream:child:Kelly:kalshi-books",
+  "message": "child:Kelly:kalshi-books: no data since 2026-12-16 (11 days)",
+  "affected": "K-maker-kalshi, K-queue-markov-fill, K-tennis-longshot-no, K-thin-queue-maker",
+  "n_affected": 4,
+  "action": "pause the live strategies that read it until it is fresh (touch KILL / tell the child)"
+ },
+ {
+  "id": "stream:stream:child:Brier:pmus-books",
+  "severity": "critical",
+  "kind": "stream",
+  "node": "stream:child:Brier:pmus-books",
+  "message": "child:Brier:pmus-books: no data since 2026-12-16 (11 days)",
+  "affected": "B-longshot-calibration, B-maker-pmus",
+  "n_affected": 2,
+  "action": "pause the live strategies that read it until it is fresh (touch KILL / tell the child)"
+ },
+ {
   "id": "checkpoint:H-book-imbalance",
   "severity": "action",
   "kind": "checkpoint",
@@ -24,7 +54,7 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:finra-short-interest",
-  "message": "finra-short-interest: no data since 2026-09-30 (87 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
+  "message": "finra-short-interest: no data since 2026-09-30 (88 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -42,15 +72,107 @@
   "action": "give each owner its own paper account"
  },
  {
+  "id": "stream:stream:child:Hurst:alpaca-bars",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:child:Hurst:alpaca-bars",
+  "message": "child:Hurst:alpaca-bars: no data since 2026-12-16 (11 days)",
+  "affected": "H-2s10s-xlf, H-orb-qqq",
+  "n_affected": 2,
+  "action": "ask the child for its weekly status"
+ },
+ {
+  "id": "stream:stream:child:Hurst:ibit-surface",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:child:Hurst:ibit-surface",
+  "message": "child:Hurst:ibit-surface: no data since 2026-12-16 (11 days)",
+  "affected": "H-ibit-carry, H-ibit-ladder",
+  "n_affected": 2,
+  "action": "ask the child for its weekly status"
+ },
+ {
+  "id": "stream:stream:child:Hurst:perp-funding",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:child:Hurst:perp-funding",
+  "message": "child:Hurst:perp-funding: no data since 2026-12-16 (11 days)",
+  "affected": "H-gold-perp-carry, H-ibit-carry",
+  "n_affected": 2,
+  "action": "ask the child for its weekly status"
+ },
+ {
+  "id": "stream:stream:child:Shannon:cb-watch",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:child:Shannon:cb-watch",
+  "message": "child:Shannon:cb-watch: no data since 2026-12-16 (11 days)",
+  "affected": "S-fed-g10, S-macro-buckets",
+  "n_affected": 2,
+  "action": "ask the child for its weekly status"
+ },
+ {
+  "id": "stream:stream:child:Brier:polymarket-tape",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:child:Brier:polymarket-tape",
+  "message": "child:Brier:polymarket-tape: no data since 2026-12-16 (11 days)",
+  "affected": "B-paper-book",
+  "n_affected": 1,
+  "action": "ask the child for its weekly status"
+ },
+ {
+  "id": "stream:stream:child:Hurst:hype-signals",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:child:Hurst:hype-signals",
+  "message": "child:Hurst:hype-signals: no data since 2026-12-16 (11 days)",
+  "affected": "H-hype-fade",
+  "n_affected": 1,
+  "action": "ask the child for its weekly status"
+ },
+ {
+  "id": "stream:stream:child:Hurst:kalshi-settled-binaries",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:child:Hurst:kalshi-settled-binaries",
+  "message": "child:Hurst:kalshi-settled-binaries: no data since 2026-12-16 (11 days)",
+  "affected": "H-btc-favourite",
+  "n_affected": 1,
+  "action": "ask the child for its weekly status"
+ },
+ {
+  "id": "stream:stream:child:Shannon:kalshi-crypto-recorder",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:child:Shannon:kalshi-crypto-recorder",
+  "message": "child:Shannon:kalshi-crypto-recorder: no data since 2026-12-16 (11 days)",
+  "affected": "S-kalshi-crypto-short",
+  "n_affected": 1,
+  "action": "ask the child for its weekly status"
+ },
+ {
   "id": "stream:stream:coinbase-products",
   "severity": "warning",
   "kind": "stream",
   "node": "stream:coinbase-products",
-  "message": "coinbase-products: no data since 2026-10-16 (71 days); it also holds back 1 blocked theory (T-609)",
+  "message": "coinbase-products: no data since 2026-10-16 (72 days); it also holds back 1 blocked theory (T-609)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
   "latest": "2026-10-16",
+  "theories_held": 1
+ },
+ {
+  "id": "stream:stream:pmus-tennis-results",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:pmus-tennis-results",
+  "message": "pmus-tennis-results: no data since 2026-12-22 (5 days); it also holds back 1 blocked theory (T-1089)",
+  "affected": "",
+  "n_affected": 0,
+  "action": "restart the capture",
+  "latest": "2026-12-22",
   "theories_held": 1
  },
  {
@@ -172,11 +294,11 @@
   "severity": "info",
   "kind": "box-report",
   "node": "box:paths",
-  "message": "box branches as read 2026-12-26T02:41Z: paper/journal 2026-12-24T22:00Z; capture/status 2026-12-26T00:30Z; live/journal not yet seen; pairs/journal 2026-12-25T22:10Z; kalshi/status 2026-12-26T00:40Z; rec/pmus-pools 2026-12-25T03:43Z; sports/telemetry 2026-12-26T01:31Z (as of the sibling checkout's last fetch); control/desk last written 2026-12-22T07:47Z, 3.8 days before this read (written from here and only read by the box: its age is reported and it is never an alert)",
+  "message": "box branches as read 2026-12-27T02:41Z: paper/journal 2026-12-24T22:00Z; capture/status 2026-12-26T00:30Z; live/journal not yet seen; pairs/journal 2026-12-25T22:10Z; kalshi/status 2026-12-27T00:40Z; rec/pmus-pools 2026-12-26T03:43Z; sports/telemetry 2026-12-26T20:31Z (as of the sibling checkout's last fetch); control/desk last written 2026-12-22T07:47Z, 4.8 days before this read (written from here and only read by the box: its age is reported and it is never an alert)",
   "affected": "",
   "n_affected": 0,
   "action": "none: this line reports and the box alerts above it, when there are any, say what to do",
-  "checked_at": "2026-12-26T02:41:30+00:00",
+  "checked_at": "2026-12-27T02:41:30+00:00",
   "paths": {
    "paper/journal": {
     "last_push": "2026-12-24T22:00:08+00:00",
@@ -195,15 +317,15 @@
     "state": "on time"
    },
    "kalshi/status": {
-    "last_push": "2026-12-26T00:40:01+00:00",
+    "last_push": "2026-12-27T00:40:01+00:00",
     "state": "on time"
    },
    "rec/pmus-pools": {
-    "last_push": "2026-12-25T03:43:00+00:00",
+    "last_push": "2026-12-26T03:43:01+00:00",
     "state": "on time"
    },
    "sports/telemetry": {
-    "last_push": "2026-12-26T01:31:33+00:00",
+    "last_push": "2026-12-26T20:31:36+00:00",
     "state": "not watched"
    },
    "control/desk": {

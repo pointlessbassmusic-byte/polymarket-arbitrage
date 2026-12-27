@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-26",
+ "as_of": "2026-12-27",
  "nodes": [
   {
    "id": "T-559",
@@ -104,7 +104,7 @@
    "kind": "stream",
    "label": "options-chain-SPX",
    "state": "stale",
-   "age_days": 40,
+   "age_days": 41,
    "latest": "2026-11-16",
    "captures": 3
   },
@@ -132,7 +132,7 @@
    "kind": "stream",
    "label": "options-chain-VIX",
    "state": "stale",
-   "age_days": 40,
+   "age_days": 41,
    "latest": "2026-11-16",
    "captures": 3
   },
@@ -141,7 +141,7 @@
    "kind": "stream",
    "label": "cboe-VVIX-history",
    "state": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "latest": "2026-12-25",
    "captures": null
   },
@@ -163,7 +163,7 @@
    "kind": "stream",
    "label": "deribit-dvol-BTC-history",
    "state": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "latest": "2026-12-25",
    "captures": null
   },
@@ -172,7 +172,7 @@
    "kind": "stream",
    "label": "fomc-meetings",
    "state": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-21",
    "captures": null
   },
@@ -181,7 +181,7 @@
    "kind": "stream",
    "label": "macro-release-cpi",
    "state": "ok",
-   "age_days": 5,
+   "age_days": 6,
    "latest": "2026-12-21",
    "captures": null
   },
@@ -209,7 +209,7 @@
    "kind": "stream",
    "label": "cboe-PUT-history",
    "state": "ok",
-   "age_days": 6,
+   "age_days": 7,
    "latest": "2026-12-20",
    "captures": null
   },
@@ -367,8 +367,8 @@
    "id": "stream:child:Hurst:kalshi-perp-books",
    "kind": "stream",
    "label": "child:Hurst:kalshi-perp-books",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
@@ -405,8 +405,8 @@
    "id": "stream:child:Hurst:alpaca-bars",
    "kind": "stream",
    "label": "child:Hurst:alpaca-bars",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
@@ -465,8 +465,8 @@
    "id": "stream:child:Hurst:kalshi-settled-binaries",
    "kind": "stream",
    "label": "child:Hurst:kalshi-settled-binaries",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
@@ -492,8 +492,8 @@
    "id": "stream:child:Hurst:hype-signals",
    "kind": "stream",
    "label": "child:Hurst:hype-signals",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
@@ -513,16 +513,16 @@
    "id": "stream:child:Hurst:perp-funding",
    "kind": "stream",
    "label": "child:Hurst:perp-funding",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
    "id": "stream:child:Hurst:ibit-surface",
    "kind": "stream",
    "label": "child:Hurst:ibit-surface",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
@@ -561,8 +561,8 @@
    "id": "stream:child:Kelly:kalshi-books",
    "kind": "stream",
    "label": "child:Kelly:kalshi-books",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
@@ -590,8 +590,8 @@
    "id": "stream:child:Brier:pmus-books",
    "kind": "stream",
    "label": "child:Brier:pmus-books",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
@@ -622,8 +622,8 @@
    "id": "stream:child:Brier:polymarket-tape",
    "kind": "stream",
    "label": "child:Brier:polymarket-tape",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
@@ -649,8 +649,8 @@
    "id": "stream:child:Shannon:cb-watch",
    "kind": "stream",
    "label": "child:Shannon:cb-watch",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
@@ -682,7 +682,7 @@
    "kind": "stream",
    "label": "fred-DTB3",
    "state": "ok",
-   "age_days": 1,
+   "age_days": 2,
    "latest": "2026-12-25",
    "captures": null
   },
@@ -719,8 +719,8 @@
    "id": "stream:child:Shannon:kalshi-crypto-recorder",
    "kind": "stream",
    "label": "child:Shannon:kalshi-crypto-recorder",
-   "state": "child",
-   "age_days": 10,
+   "state": "stale",
+   "age_days": 11,
    "latest": "2026-12-16"
   },
   {
