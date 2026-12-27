@@ -45,6 +45,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-034 | table tennis: buy the strong favourite after a longshot (5-20c) surges 1.5 times | 0.08 | recording | arm 1 on unread in-play rows: +0.14c a share, n 120, t 0.03: alive by the letter of the rule, no evidence; forward book `harness/surge_paper.py`, read at 200 signals |
 | SDT-035 | table tennis before the start: buy the side with a far larger waiting order | 0.06 | recording | scored from the SDT-020 recorder by `harness/imbalance_score.py`; early stop at 400 bets, final at 1,000; development net +1.4c a share, t 0.5 |
 | SDT-036 | tennis: resting buy on the player whose previous match, the day before, was 4+ games shorter | 0.08 | **FAIL** | unread month 2026-09-23..10-22: -0.68c a share, n 548, t -0.37; the tired control +1.04c, so the development pattern (+2.7c against -2.3c, best of 36 rows) reversed (`harness/tired_score.py`) |
+| SDT-037 | table tennis: back the favourite who lost to the same opponent earlier the same day | 0.15 | **INCONCLUSIVE** | 2026-07-01..09-22, unread: -1.40c a share after the fee, n 112 (150 needed; fewer than half of the 718 rematches had a usable price), t -0.30, both halves below zero; development had +7.06c (n 204, t 2.15, best of 21 rows). Not confirmed, no paper book (`harness/rematch_score.py`) |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | **FAIL** | five-minute CLV -1.32c, t -1.12 (n 98 of 100, re-priced, fee 0.11); -0.55c at 0.0695; `reports/SDT-007_tennis_fade.md` |
 
 Looked at in development and dropped, not registered (2026-12-26): betting against the real-time table-tennis model
@@ -99,6 +100,10 @@ matches listed from 07-01). A player back after 21 or more days shows nothing st
 than the middle price, +2.96c (n 1,092, t 2.69, picked from 18 rows, so not significant after deflation), but only +1.00c (t 0.91) at the ask with the
 fee. A resting buy 90 minutes before the start made +0.32c when touched (n 219) and missed +4.69c (n 731). Shorter lookbacks are weaker. Not registered:
 at +1c a test needs about 6,000 bets, and the unread months hold far fewer. Possible use: a small tilt inside another tennis rule.
+
+Table tennis, a player's day so far (`harness/explore_session.py`, 21 rows, `harness/explore_rematch.py`; 2026-09-23 to 12-21): matches already
+played, rest between matches and results earlier that day give nothing that lasts through both periods after the fee. The one row that did, same-day
+rematches, became SDT-037 and did not repeat.
 
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
