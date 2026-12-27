@@ -47211,11 +47211,15 @@
     "pass": "Held-out difference <= -1.0c with t <= -2.5 after Holm, same sign on the fit part, on BTC, ETH and SOL pooled, and on strict fills",
     "controls": "The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. Placebo: I read from the same coin's window before. Holm correction across this lane's three tests that read the held-out days. A pass allows skipping bids and nothing else; the mean of the kept bids under strict fills is printed, and if it is below zero the record says that placing nothing beats it. Reference venue only."
    },
-   "experiments": [],
+   "experiments": [
+    "b39_thin_side"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-22dbfb10"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "streakbooks",
@@ -47259,11 +47263,15 @@
     "pass": "Held-out area >= 0.55 in each of the three coins, lower 95% limit (days resampled) above 0.52, and above 0.52 within both groups of the last price change",
     "controls": "The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. At least 3,000 looks a coin. Looks with no change are dropped and counted. Placebo: I of the same second in the window before. Holm correction across this lane's three tests on the held-out days. A pass is a fact about the book and no trade."
    },
-   "experiments": [],
+   "experiments": [
+    "b39_next_move"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-a724ab18"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "streakbooks",
@@ -47353,11 +47361,15 @@
     "pass": "Difference >= 0.5c with t >= 2.5, and above zero in both halves by date",
     "controls": "The pooled lean was seen, this split was not. No third may be picked for a trade from this output. Read T-1054 on its own terms. Reference venue only."
    },
-   "experiments": [],
+   "experiments": [
+    "b39_run_size"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-6e45b117"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "streakbooks",
