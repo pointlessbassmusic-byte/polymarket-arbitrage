@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `056c5d567ddbf564`). 1062 theories. supported 85, not_supported 388, inconclusive 72, untested 145, blocked 347, parked 25.
+Rendered from `registry.json` (hash `6eb547e88dfa1c6c`). 1062 theories. supported 85, not_supported 389, inconclusive 72, untested 145, blocked 346, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1342,7 +1342,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-6e45b117: supported — the reversal side opens +0.75c (t 3.7, n 9966) dearer after the third of runs with the largest moves than after the smallest, coin, run length and last minute held fixed; halves +0.89c and +0.66c; raw +0.66c (t 3.1, n 6650). Result less the opening mid by third, smallest first: +0.15c (t 0.2, n 3008), +2.20c (t 2.1, n 3022), +4.19c (t 3.4, n 3097). Reference venue only
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (388)
+## Not Supported (389)
 
 ### T-02 · longshot-bias
 
@@ -7360,6 +7360,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-7db696a5: not_supported — stocks, Treasuries and gold in equal risk: Sharpe 0.79 against SPY's 0.53 (p 0.138); halves 0.95 v 0.34 and 0.64 v 0.75; 6.9% a year, worst drawdown -17%, against 10.6% and -55%; at 2.0 times, 10.7% and -33%
 - note: prior 0.45; registered with its code before any result.
 
+### T-1128 · own-quiet-volume-fall-outside-the-index
+
+**Claim.** Outside the S&P 500, a US stock that falls 8% or more against the average stock on less than twice its usual volume beats the average stock by at least 0.5% net from the next open to the fifth close after the fall.
+
+- kind: underlying-strategy · origin: T-1125, near miss: +1.29% net, t 2.1, 1,185 trades
+- statistic: Mean net excess per event, clustered by day; the same for falls on at least twice usual volume beside it.
+- null: Mean is zero or less.
+- procedure: Rule of T-1125 frozen (batch40_own_ideas.shocks, kind 'down'): move against the equal-weight mean of eligible stocks that day; usual volume = median of the 60 sessions before; price $5 or more; no overlapping trades in a stock; next open to the close five sessions after the fall. Eligible: median daily dollar volume of the 60 sessions before at least $5 million, not an S&P 500 member that day. Cost 0.4% round trip.
+- data: daytrader's daily bars for its US stock universe · min n: 1000
+- pass: Mean at least 0.5%, t >= 2.5 by day, both halves positive, and positive without 2020.
+- controls: State whether delisted stocks are in the panel; a pass on survivors only is recorded as inconclusive. One read, no other threshold.
+- result daytrader DT-43, commit 05c8b60
+- note: prior 0.2; stocks not looked at by T-1125.
+
 ## Inconclusive (72)
 
 ### T-01 · market-prices-beat-the-coin
@@ -10362,7 +10376,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Same-second matching removes the age of the window. Three quiet seconds are asked of both groups, so that the group which has just narrowed is not compared at the moment a quote jumped. The share of wide windows that never narrowed is reported by coin. One Holm family with updown5-bid-result-by-width-at-placement.
 - note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (347)
+## Blocked (346)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15188,20 +15202,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The reference stamp must be at or before the placement minute. Names and dates of 30 pairs checked by hand. Voided matches are listed apart at what they paid. The international book is a read-only price reference and is never traded. The final mark is the reference two minutes or more before the start, so a late start cannot leak play into it.
 - blocked on: Paired minute books with US prints and size.
 - note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1128 · own-quiet-volume-fall-outside-the-index
-
-**Claim.** Outside the S&P 500, a US stock that falls 8% or more against the average stock on less than twice its usual volume beats the average stock by at least 0.5% net from the next open to the fifth close after the fall.
-
-- kind: underlying-strategy · origin: T-1125, near miss: +1.29% net, t 2.1, 1,185 trades
-- statistic: Mean net excess per event, clustered by day; the same for falls on at least twice usual volume beside it.
-- null: Mean is zero or less.
-- procedure: Rule of T-1125 frozen (batch40_own_ideas.shocks, kind 'down'): move against the equal-weight mean of eligible stocks that day; usual volume = median of the 60 sessions before; price $5 or more; no overlapping trades in a stock; next open to the close five sessions after the fall. Eligible: median daily dollar volume of the 60 sessions before at least $5 million, not an S&P 500 member that day. Cost 0.4% round trip.
-- data: daytrader's daily bars for its US stock universe · min n: 1000
-- pass: Mean at least 0.5%, t >= 2.5 by day, both halves positive, and positive without 2020.
-- controls: State whether delisted stocks are in the panel; a pass on survivors only is recorded as inconclusive. One read, no other threshold.
-- blocked on: daytrader runs it on its own daily bars
-- note: prior 0.2; stocks not looked at by T-1125.
 
 ## Parked (25)
 

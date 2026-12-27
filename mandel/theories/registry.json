@@ -48784,9 +48784,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "daytrader runs it on its own daily bars",
-   "results": [],
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "daytrader DT-43, commit 05c8b60"
+   ],
    "parent": "T-1125",
    "notes": "prior 0.2; stocks not looked at by T-1125."
   }
