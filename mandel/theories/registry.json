@@ -46296,9 +46296,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "a read-only Kalshi job (prediction desk)",
-   "results": [],
+   "status": "inconclusive",
+   "blocked_on": "",
+   "results": [
+    "PS-038 (origin/kalshi/status 3513eb4, ps038.json)"
+   ],
    "parent": "T-1070",
    "notes": "pre-registered 2026-12-25 after PS-035 was read; no SOL or XRP hourly price has been read for this rule"
   },
@@ -48892,9 +48894,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "untested",
-   "blocked_on": "a Kalshi reader job by the prediction desk",
-   "results": [],
+   "status": "supported",
+   "blocked_on": "",
+   "results": [
+    "PS-039 (origin/kalshi/status 3513eb4, ps039.json)"
+   ],
    "parent": "T-1054",
    "notes": ""
   },

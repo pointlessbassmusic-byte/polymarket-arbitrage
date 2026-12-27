@@ -15,7 +15,8 @@ T-1034  autocorrelation of the window-mean result, averaged over lags 1 to 4, al
         Bar: 95% interval inside plus or minus 0.05.
 T-1033  resampled books of 1,000 filled bets, six contracts each, starting 47 dollars up: a fixed floor 50 below zero,
         that floor raised by half of the peak, and 50 below the peak, at an imposed edge of -1c, 0 and +1c.
-The judged coins are the eight with stored data that trade live on 2026-12-26. All ten stored coins are reported too.
+The judged coins are the seven that trade live. Cardano, named here until 2026-12-27, has no 15-minute market and no stored window, so the
+first run (12-27) stopped before computing anything. Every stored coin is reported too.
 """
 import json
 import math
@@ -27,7 +28,7 @@ import ps023_job as base
 import ps024_job as v
 
 TEN = {**base.SER, "near": "KXNEAR15M", "hype": "KXHYPE15M", "bnb": "KXBNB15M", "zec": "KXZEC15M", "ada": "KXADA15M"}
-EIGHT = ("btc", "eth", "sol", "near", "zec", "bnb", "hype", "ada")
+LIVE = ("btc", "eth", "sol", "near", "zec", "bnb", "hype")
 CORE = ("btc", "eth", "sol")
 DRAWS, BOOKS, MIX_BOOKS, SEED = 2000, 20000, 5000, 103620261226
 PHI_BAR, PHI_N, AC_BAR, AC_N = 0.35, 1500, 0.05, 2500
@@ -252,11 +253,11 @@ def evaluate(W, books=BOOKS, mix_books=MIX_BOOKS):
     ts = sorted({t for _, t in W})
     mid = ts[len(ts) // 2]
     halves = dict(first_half=(ts[0], mid), second_half=(mid, ts[-1] + 1))
-    B = bids(W, EIGHT)
+    B = bids(W, LIVE)
     out = dict(windows=len(W), closes=len(ts), days=len({(t - 1) // DAY for t in ts}), bids=len(B), bids_with_a_quote=sum(b["bid"] is not None for b in B),
                filled=sum(b["filled"] for b in B), windows_by_coin={c: sum(k[0] == c for k in W) for c in TEN})
-    p = phi(W, B, EIGHT, rng)
-    a = dict(judged=p, **{h: phi(W, B, EIGHT, rng, span=s) for h, s in halves.items()}, all_windows=phi(W, B, EIGHT, rng, everywhere=True),
+    p = phi(W, B, LIVE, rng)
+    a = dict(judged=p, **{h: phi(W, B, LIVE, rng, span=s) for h, s in halves.items()}, all_windows=phi(W, B, LIVE, rng, everywhere=True),
              btc_eth_sol=phi(W, B, CORE, rng), ten_coins=phi(W, bids(W, TEN), tuple(TEN), rng))
     a["verdict"] = ("too few" if p["windows"] < PHI_N or p["lo"] is None else "supported" if p["lo"] > PHI_BAR else
                     "refuted" if p["hi"] < PHI_BAR else "inconclusive")
@@ -286,7 +287,7 @@ def job(reader, out_dir):
         base.SER = old
     W = {k: m for k, m in W.items() if base.T0 < k[1] < base.T1 and k[1] % 900 == 0}
     have = {k[0] for k in W}
-    ok = all(c in have for c in EIGHT) and len(W) >= 40000
+    ok = all(c in have for c in LIVE) and len(W) >= 40000
     res = evaluate(W) if ok else dict(windows=len(W), coins=sorted(have), verdict="not run: the stored responses are not all here")
     s = dict(test="T-1036 T-1034 T-1033", status="complete" if ok else "stopped", calls_this_run=0, rows=res)
     (out_dir / "summary").mkdir(parents=True, exist_ok=True)

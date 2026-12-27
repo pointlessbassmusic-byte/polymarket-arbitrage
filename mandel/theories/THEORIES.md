@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `fa5d685a1a911d5b`). 1067 theories. supported 90, not_supported 399, inconclusive 73, untested 133, blocked 347, parked 25.
+Rendered from `registry.json` (hash `9875685e08bbafd5`). 1067 theories. supported 91, not_supported 399, inconclusive 74, untested 132, blocked 346, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (90)
+## Supported (91)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1416,6 +1416,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b39_run_size
 - result X-6e45b117: supported — the reversal side opens +0.75c (t 3.7, n 9966) dearer after the third of runs with the largest moves than after the smallest, coin, run length and last minute held fixed; halves +0.89c and +0.66c; raw +0.66c (t 3.1, n 6650). Result less the opening mid by third, smallest first: +0.15c (t 0.2, n 3008), +2.20c (t 2.1, n 3022), +4.19c (t 3.4, n 3097). Reference venue only
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1130 · kxcoin15m-run-size-vs-kalshi-price
+
+**Claim.** On Kalshi 15-minute BTC, ETH and SOL markets, after three or more same-way settled windows whose total move is large against the last day, the reversal side settles at least 1.5c above its own mid in the first minute, and the gap is larger than after small runs.
+
+- kind: underlying-strategy · origin: F, o, l, l, o, w, -, u, p,  , o, f,  , T, -, 1, 0, 5, 4,  , (, X, -, 4, 4, f, f, 9, 1, 7, 2, ),  , a, n, d,  , T, -, 1, 0, 9, 4,  , (, X, -, 6, e, 4, 5, b, 1, 1, 7, ), ,,  , r, e, g, i, s, t, e, r, e, d,  , 2, 0, 2, 6, -, 1, 2, -, 2, 7,  , b, e, f, o, r, e,  , a, n, y,  , K, a, l, s, h, i,  , p, r, i, c, e,  , w, a, s,  , r, e, a, d,  , b, y,  , r, u, n,  , s, i, z, e
+- statistic: Mean of (100 if the reversal side wins, else 0) less its mid, cents, in the big third of runs; and the same less that of the small third. Clustered by window time
+- null: Big third <= 0; difference <= 0
+- procedure: 1. Runs from Kalshi's own settled results, windows in a row, a gap breaks the run. 2. Size = absolute log move of the coin over the run divided by the root mean square of the 96 fifteen-minute returns that ended before the run began and by the square root of the run length, on Coinbase minutes with T-1054's boundary value. 3. Cuts fixed: small at 0.8217 or less, big at 1.4425 or more, from T-1054 (BTC 2022), never refitted. 4. Price = the reversal side's bid and ask at the close of the window's first one-minute candle, two-sided books only, spread 5c or less. 5. Read once.
+- data: Kalshi settled markets KXBTC15M, KXETH15M, KXSOL15M and their one-minute candles, as far back as the signed read-only reader can serve; Coinbase one-minute candles. · min n: 6000
+- pass: Big third at least +1.5c with t >= 2.5, big less small above zero with t >= 1.65, and the big third above zero in both halves of the sample and in each coin
+- controls: Printed beside it: result less the ask and the taker fee, result less the bid and the maker fee (every order filled, an upper bound), the middle third, and the share of windows dropped. The live bot's own fills by run size are printed apart and judge nothing. A pass allows only one change to be proposed: skipping small runs. It never raises a bet by itself, and any raise needs its own forward record and the user's word.
+- result PS-039 (origin/kalshi/status 3513eb4, ps039.json)
 
 ## Not Supported (399)
 
@@ -7598,7 +7611,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b44_other_funds
 - result X-af59d928: not_supported — cheapest fifth by discount z-score over the average of 117 to 183 other closed-end funds: gross +3.95, net at 20 bp a side +1.75 points a year (p 0.022), halves -0.13 / +3.61; price less own NAV +4.19 (p 0.000); three sessions later +0.82, five +0.25, without January +1.72; survivors only
 
-## Inconclusive (73)
+## Inconclusive (74)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -8681,6 +8694,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-123a5526: inconclusive — Early table on 14 nights, 60 needed: 20 of 20 judged cells are inside 2.0 bp and 100 shares; outside: none. Not a verdict
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1071 · kalshi-hourly-long-run-reversal-sol-xrp
+
+**Claim.** After five or more hours in a row that settled the same way, buying the other side of Kalshi's hourly SOL or XRP price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.
+
+- kind: market-structure · origin: T-1070 / PS-035: runs of five or more on BTC and ETH made +6.88c (t 3.5, 551 hours), a reported row and not the judged one
+- statistic: mean settled result per contract in cents, after Kalshi's taker fee of 7% x p x (1-p) rounded up to the cent on ten contracts, t clustered by UTC day
+- null: mean net result <= 0
+- procedure: T-1070's steps unchanged (hour values, nearest strike, ask closing the one-minute candle that ends 60 s in, book two-sided and at most 5c wide, held to settlement), with the run length five or more and the coins SOL (KXSOLD) and XRP (KXXRPD). One judged cell, both coins pooled.
+- data: Kalshi public historical markets and one-minute candles, 2025-12-01 to 2026-12-20, through the signed read-only reader. If hourly events cover less than this, the first available month is stated before scoring. · min n: 300
+- pass: mean net > 0 with t >= 2.5, both halves of the period positive, and each coin above -1c
+- controls: Reported, not judged: runs of three and four; hours in which neither BTC nor ETH had a run of five the same way (the coins move together, so shared hours repeat what PS-035 already showed); results by month, with 2026-10 to 2026-12 apart because PS-035's judged cell was flat to negative in November and December. A pass is a candidate for a paper arm on all four coins, nothing more. Prior 0.12: the lead is the best of three run lengths in a test that failed.
+- result PS-038 (origin/kalshi/status 3513eb4, ps038.json)
+- note: pre-registered 2026-12-25 after PS-035 was read; no SOL or XRP hourly price has been read for this rule
+
 ### T-1074 · muni-cef-january-xmpt-vs-mub
 
 **Claim.** Buying XMPT at the official close of the last December session and selling at the close of the last January session earns more than its trailing-beta position in MUB by at least 0.75 percentage points on average, net of 10 basis points per side, over the 15 Januaries 2012-2026.
@@ -8727,7 +8754,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (133)
+## Untested (132)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10433,19 +10460,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The bar is lower than T-1095's 0.3c because its size there (0.22c) has been seen; the venue and the fills are new. Even a pass only cancels bids: it never places, resizes or re-enters, and it says nothing about whether the bids earn money. If the rule's own mean is below zero the record says placing nothing beats it.
 - blocked on: the paper host must store the sizes each second (pointless-repo PR 195), then 6,000 orders
 
-### T-1130 · kxcoin15m-run-size-vs-kalshi-price
-
-**Claim.** On Kalshi 15-minute BTC, ETH and SOL markets, after three or more same-way settled windows whose total move is large against the last day, the reversal side settles at least 1.5c above its own mid in the first minute, and the gap is larger than after small runs.
-
-- kind: underlying-strategy · origin: F, o, l, l, o, w, -, u, p,  , o, f,  , T, -, 1, 0, 5, 4,  , (, X, -, 4, 4, f, f, 9, 1, 7, 2, ),  , a, n, d,  , T, -, 1, 0, 9, 4,  , (, X, -, 6, e, 4, 5, b, 1, 1, 7, ), ,,  , r, e, g, i, s, t, e, r, e, d,  , 2, 0, 2, 6, -, 1, 2, -, 2, 7,  , b, e, f, o, r, e,  , a, n, y,  , K, a, l, s, h, i,  , p, r, i, c, e,  , w, a, s,  , r, e, a, d,  , b, y,  , r, u, n,  , s, i, z, e
-- statistic: Mean of (100 if the reversal side wins, else 0) less its mid, cents, in the big third of runs; and the same less that of the small third. Clustered by window time
-- null: Big third <= 0; difference <= 0
-- procedure: 1. Runs from Kalshi's own settled results, windows in a row, a gap breaks the run. 2. Size = absolute log move of the coin over the run divided by the root mean square of the 96 fifteen-minute returns that ended before the run began and by the square root of the run length, on Coinbase minutes with T-1054's boundary value. 3. Cuts fixed: small at 0.8217 or less, big at 1.4425 or more, from T-1054 (BTC 2022), never refitted. 4. Price = the reversal side's bid and ask at the close of the window's first one-minute candle, two-sided books only, spread 5c or less. 5. Read once.
-- data: Kalshi settled markets KXBTC15M, KXETH15M, KXSOL15M and their one-minute candles, as far back as the signed read-only reader can serve; Coinbase one-minute candles. · min n: 6000
-- pass: Big third at least +1.5c with t >= 2.5, big less small above zero with t >= 1.65, and the big third above zero in both halves of the sample and in each coin
-- controls: Printed beside it: result less the ask and the taker fee, result less the bid and the maker fee (every order filled, an upper bound), the middle third, and the share of windows dropped. The live bot's own fills by run size are printed apart and judge nothing. A pass allows only one change to be proposed: skipping small runs. It never raises a bet by itself, and any raise needs its own forward record and the user's word.
-- blocked on: a Kalshi reader job by the prediction desk
-
 ### T-1131 · pmus-updown5-big-run-take-the-ask-forward
 
 **Claim.** On Polymarket US 5-minute BTC, ETH and SOL markets, buying the reversal side at the ask as soon as the window has a live book, after a run of three or more whose total move is large, earns at least 1c a contract after the taker fee.
@@ -10459,7 +10473,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Beside it: the small and middle thirds, result less mid, each coin, and the same on 15-minute markets with cuts 0.8217 and 1.4425. The host skips books wider than 3c, so this says nothing about wide ones. Paper only: a pass earns a one-contract live proposal for the user, nothing more.
 - blocked on: 3,000 big runs from the paper host (pointless-repo PR 195)
 
-## Blocked (347)
+## Blocked (346)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -14991,20 +15005,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: One read. Quoted spreads decide whether any overshoot could be traded, and that is reported, not judged. The first sessions are thin and are shown apart.
 - blocked on: Readable feed=bruce weekend quotes; 52 weekends (about the end of 2027)
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1071 · kalshi-hourly-long-run-reversal-sol-xrp
-
-**Claim.** After five or more hours in a row that settled the same way, buying the other side of Kalshi's hourly SOL or XRP price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread.
-
-- kind: market-structure · origin: T-1070 / PS-035: runs of five or more on BTC and ETH made +6.88c (t 3.5, 551 hours), a reported row and not the judged one
-- statistic: mean settled result per contract in cents, after Kalshi's taker fee of 7% x p x (1-p) rounded up to the cent on ten contracts, t clustered by UTC day
-- null: mean net result <= 0
-- procedure: T-1070's steps unchanged (hour values, nearest strike, ask closing the one-minute candle that ends 60 s in, book two-sided and at most 5c wide, held to settlement), with the run length five or more and the coins SOL (KXSOLD) and XRP (KXXRPD). One judged cell, both coins pooled.
-- data: Kalshi public historical markets and one-minute candles, 2025-12-01 to 2026-12-20, through the signed read-only reader. If hourly events cover less than this, the first available month is stated before scoring. · min n: 300
-- pass: mean net > 0 with t >= 2.5, both halves of the period positive, and each coin above -1c
-- controls: Reported, not judged: runs of three and four; hours in which neither BTC nor ETH had a run of five the same way (the coins move together, so shared hours repeat what PS-035 already showed); results by month, with 2026-10 to 2026-12 apart because PS-035's judged cell was flat to negative in November and December. A pass is a candidate for a paper arm on all four coins, nothing more. Prior 0.12: the lead is the best of three run lengths in a test that failed.
-- blocked on: a read-only Kalshi job (prediction desk)
-- note: pre-registered 2026-12-25 after PS-035 was read; no SOL or XRP hourly price has been read for this rule
 
 ### T-1075 · muni-cef-yearend-forward-record-2026
 

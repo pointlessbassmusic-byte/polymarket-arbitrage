@@ -54,7 +54,7 @@ def test_a_bid_needs_three_settled_windows_in_a_row_and_takes_the_other_side(J):
 
 @pytest.mark.parametrize("rho, verdict", [(0.60, "supported"), (0.10, "refuted")])
 def test_the_correlation_is_found_and_judged(J, rho, verdict):
-    got = J.evaluate(world(J.TEN, rho), books=300, mix_books=100)
+    got = J.evaluate(world(J.TEN, rho, windows=7000), books=300, mix_books=100)
     p = got["T-1036"]
     assert p["judged"]["value"] == pytest.approx(rho, abs=0.06) and p["verdict"] == verdict
     assert p["all_windows"]["value"] == pytest.approx(rho, abs=0.04)
@@ -105,7 +105,7 @@ def test_it_sends_nothing_and_says_when_the_files_are_missing(J, tmp_path):
 def test_the_imposed_edge_holds_in_the_live_bet_mix_too(J):
     """Cheap bids buy more contracts for the same dollars; the edge is still per contract."""
     r = random.Random(4)
-    B = [dict(coin=("btc", "ada")[i % 2], close=900 * i, yes=True, win=float(r.random() < 0.5), bid=(0.3, 0.7)[i % 3 == 0], filled=True) for i in range(1, 4001)]
+    B = [dict(coin=("btc", "zec")[i % 2], close=900 * i, yes=True, win=float(r.random() < 0.5), bid=(0.3, 0.7)[i % 3 == 0], filled=True) for i in range(1, 4001)]
     J.STOP = 1e9
     got = J.floors(B, random.Random(1), 400, mix=True)
     a = got["edge_+0c"]["trail_50"]

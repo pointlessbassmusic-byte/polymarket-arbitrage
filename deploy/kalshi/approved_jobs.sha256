@@ -67,3 +67,5 @@ bc86a7a84fd28745ce50a45b88e748fa2697c613136c69fd2d3a39169a732bd4  ps038_job.py
 # reads ps039_sizes.json (thirds of size, no price).
 0efa7a2c7686967960e166465923b494bd8d569979aae8cca6c50c40b5e4cc94  ps039_job.py
 a52cec833e96ce80a5def85a18813238866b7b0bfa9164c781929bf8ab27e222  ps039_sizes.json
+# T-1036, T-1034 and T-1033 again: the judged coins without Cardano, which has no stored window. Ledger row 8562.
+bfb3a14b441c4687972a4e2b949185f5bd0561b7027f9b966c5dc772c2472a29  t1036_streak_risk.py
