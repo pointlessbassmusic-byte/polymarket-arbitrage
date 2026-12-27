@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `0ecb20dee412ef7a`). 1064 theories. supported 86, not_supported 396, inconclusive 72, untested 139, blocked 346, parked 25.
+Rendered from `registry.json` (hash `33855187f43078c3`). 1065 theories. supported 86, not_supported 396, inconclusive 72, untested 140, blocked 346, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -8608,7 +8608,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (139)
+## Untested (140)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10417,6 +10417,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Big third at least +1.5c with t >= 2.5, big less small above zero with t >= 1.65, and the big third above zero in both halves of the sample and in each coin
 - controls: Printed beside it: result less the ask and the taker fee, result less the bid and the maker fee (every order filled, an upper bound), the middle third, and the share of windows dropped. The live bot's own fills by run size are printed apart and judge nothing. A pass allows only one change to be proposed: skipping small runs. It never raises a bet by itself, and any raise needs its own forward record and the user's word.
 - blocked on: a Kalshi reader job by the prediction desk
+
+### T-1131 · pmus-updown5-big-run-take-the-ask-forward
+
+**Claim.** On Polymarket US 5-minute BTC, ETH and SOL markets, buying the reversal side at the ask as soon as the window has a live book, after a run of three or more whose total move is large, earns at least 1c a contract after the taker fee.
+
+- kind: underlying-strategy · origin: F, o, l, l, o, w, -, u, p,  , o, f,  , T, -, 1, 0, 9, 4,  , (, X, -, 6, e, 4, 5, b, 1, 1, 7, ),  , a, n, d,  , T, -, 1, 0, 5, 4,  , (, X, -, 4, 4, f, f, 9, 1, 7, 2, ), ,,  , r, e, g, i, s, t, e, r, e, d,  , 2, 0, 2, 6, -, 1, 2, -, 2, 7, ;,  , t, h, e,  , p, a, p, e, r,  , h, o, s, t,  , b, e, g, a, n,  , s, t, o, r, i, n, g,  , r, u, n,  , s, i, z, e,  , t, o, d, a, y,  , a, n, d,  , n, o, n, e,  , o, f,  , i, t,  , h, a, s,  , b, e, e, n,  , r, e, a, d
+- statistic: Mean of (100 if the side wins, else 0) less the ask less the fee 0.0695 x p x (1-p), cents, over big runs; clustered by window time
+- null: Mean <= 0
+- procedure: 1. Every reversal order the T-1068 paper host writes down, over the cap or not, filled or not, from the first with a stored run size. 2. Size = |run_move| / (usual_5m_move x square root of the run length). 3. Big is 1.4173 or more, small 0.8320 or less: the thirds of BTC runs in 2022 on Coinbase minutes, no outcome read. 4. Price = the reversal side's ask at the second the order was written, one contract, size shown at least one. 5. Result from the venue's settlement. Read once.
+- data: The paper host's own orders, forward only, never backfilled. · min n: 3000
+- pass: At least +1c with t >= 2, above zero in both halves of the sample, and above the small third's mean
+- controls: Beside it: the small and middle thirds, result less mid, each coin, and the same on 15-minute markets with cuts 0.8217 and 1.4425. The host skips books wider than 3c, so this says nothing about wide ones. Paper only: a pass earns a one-contract live proposal for the user, nothing more.
+- blocked on: 3,000 big runs from the paper host (pointless-repo PR 195)
 
 ## Blocked (346)
 

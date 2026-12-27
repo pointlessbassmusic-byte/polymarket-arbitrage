@@ -48869,6 +48869,29 @@
    "results": [],
    "parent": "T-1054",
    "notes": ""
+  },
+  {
+   "id": "T-1131",
+   "slug": "pmus-updown5-big-run-take-the-ask-forward",
+   "kind": "underlying-strategy",
+   "claim": "On Polymarket US 5-minute BTC, ETH and SOL markets, buying the reversal side at the ask as soon as the window has a live book, after a run of three or more whose total move is large, earns at least 1c a contract after the taker fee.",
+   "origin": "Follow-up of T-1094 (X-6e45b117) and T-1054 (X-44ff9172), registered 2026-12-27; the paper host began storing run size today and none of it has been read",
+   "trial": {
+    "statistic": "Mean of (100 if the side wins, else 0) less the ask less the fee 0.0695 x p x (1-p), cents, over big runs; clustered by window time",
+    "null": "Mean <= 0",
+    "procedure": "1. Every reversal order the T-1068 paper host writes down, over the cap or not, filled or not, from the first with a stored run size. 2. Size = |run_move| / (usual_5m_move x square root of the run length). 3. Big is 1.4173 or more, small 0.8320 or less: the thirds of BTC runs in 2022 on Coinbase minutes, no outcome read. 4. Price = the reversal side's ask at the second the order was written, one contract, size shown at least one. 5. Result from the venue's settlement. Read once.",
+    "data": "The paper host's own orders, forward only, never backfilled.",
+    "min_n": 3000,
+    "pass": "At least +1c with t >= 2, above zero in both halves of the sample, and above the small third's mean",
+    "controls": "Beside it: the small and middle thirds, result less mid, each coin, and the same on 15-minute markets with cuts 0.8217 and 1.4425. The host skips books wider than 3c, so this says nothing about wide ones. Paper only: a pass earns a one-contract live proposal for the user, nothing more."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "untested",
+   "blocked_on": "3,000 big runs from the paper host (pointless-repo PR 195)",
+   "results": [],
+   "parent": "T-1094",
+   "notes": ""
   }
  ]
 }
