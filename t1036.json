@@ -1,0 +1,20 @@
+{
+ "test": "T-1036 T-1034 T-1033",
+ "status": "stopped",
+ "calls_this_run": 0,
+ "rows": {
+  "windows": 46935,
+  "coins": [
+   "bnb",
+   "btc",
+   "doge",
+   "eth",
+   "hype",
+   "near",
+   "sol",
+   "xrp",
+   "zec"
+  ],
+  "verdict": "not run: the stored responses are not all here"
+ }
+}
