@@ -89,9 +89,10 @@ The same lag with a resting buy, which pays no fee, was dropped too (`harness/ex
 both. Fills on the player the last result favours lose less than fills on the opponent when all prices are taken together, but
 not by enough to make a profit.
 
-Under study, not registered (2026-12-27): a tennis rating built from games won, added to the price (`harness/explore_games.py`, 16 rows, three
-months already read). The rating coefficient is positive in the check month in all eight fits (t 1.1 to 2.2), stronger for games than for wins; buys with
-any edge after the fee, players with 10+ rated matches: +4.1c (n 105) and +2.0c (n 282), t 1.1 and 1.0. Needs unread matches before it means anything.
+Also dropped (2026-12-27): a tennis rating built from games won, added to the price (`harness/explore_games.py`, 16 rows, `harness/games_rule.py`;
+three months already read). The rating carries a little (z 1.7 with one set of weights), but buying whenever it shows an edge after the fee makes +0.2c
+a share (n 582, t 0.1). The +4.1c and +2.0c first seen came from weights refitted per period. Matches of 2026-07-01 to 09-22 are listed (scores only,
+22,706 tennis singles, `data/hist5`); their prices are unread and kept for a stronger idea.
 
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
