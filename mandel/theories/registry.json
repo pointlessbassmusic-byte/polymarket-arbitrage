@@ -45507,11 +45507,15 @@
     "pass": "top tercile >= 52.5% with t >= 3, top minus bottom >= 1.0 point with its lower 95% bound above 0, same sign in both samples",
     "controls": "A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. Volatility uses only windows that ended before the run began. Report the tercile rates on closes beside averages, since bounce is largest relative to small moves. Both judged numbers must pass; neither alone counts. Run only if the skipped-minute test passes, otherwise at 15 minutes only."
    },
-   "experiments": [],
+   "experiments": [
+    "b42_run_size"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-44ff9172"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fiveminute",
@@ -48841,6 +48845,29 @@
    "blocked_on": "the paper host must store the sizes each second (pointless-repo PR 195), then 6,000 orders",
    "results": [],
    "parent": "T-1095",
+   "notes": ""
+  },
+  {
+   "id": "T-1130",
+   "slug": "kxcoin15m-run-size-vs-kalshi-price",
+   "kind": "underlying-strategy",
+   "claim": "On Kalshi 15-minute BTC, ETH and SOL markets, after three or more same-way settled windows whose total move is large against the last day, the reversal side settles at least 1.5c above its own mid in the first minute, and the gap is larger than after small runs.",
+   "origin": "Follow-up of T-1054 (X-44ff9172) and T-1094 (X-6e45b117), registered 2026-12-27 before any Kalshi price was read by run size",
+   "trial": {
+    "statistic": "Mean of (100 if the reversal side wins, else 0) less its mid, cents, in the big third of runs; and the same less that of the small third. Clustered by window time",
+    "null": "Big third <= 0; difference <= 0",
+    "procedure": "1. Runs from Kalshi's own settled results, windows in a row, a gap breaks the run. 2. Size = absolute log move of the coin over the run divided by the root mean square of the 96 fifteen-minute returns that ended before the run began and by the square root of the run length, on Coinbase minutes with T-1054's boundary value. 3. Cuts fixed: small at 0.8217 or less, big at 1.4425 or more, from T-1054 (BTC 2022), never refitted. 4. Price = the reversal side's bid and ask at the close of the window's first one-minute candle, two-sided books only, spread 5c or less. 5. Read once.",
+    "data": "Kalshi settled markets KXBTC15M, KXETH15M, KXSOL15M and their one-minute candles, as far back as the signed read-only reader can serve; Coinbase one-minute candles.",
+    "min_n": 6000,
+    "pass": "Big third at least +1.5c with t >= 2.5, big less small above zero with t >= 1.65, and the big third above zero in both halves of the sample and in each coin",
+    "controls": "Printed beside it: result less the ask and the taker fee, result less the bid and the maker fee (every order filled, an upper bound), the middle third, and the share of windows dropped. The live bot's own fills by run size are printed apart and judge nothing. A pass allows only one change to be proposed: skipping small runs. It never raises a bet by itself, and any raise needs its own forward record and the user's word."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "untested",
+   "blocked_on": "a Kalshi reader job by the prediction desk",
+   "results": [],
+   "parent": "T-1054",
    "notes": ""
   }
  ]

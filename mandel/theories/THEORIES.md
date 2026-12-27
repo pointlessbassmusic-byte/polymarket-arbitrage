@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `69fefddf52385910`). 1063 theories. supported 85, not_supported 396, inconclusive 72, untested 139, blocked 346, parked 25.
+Rendered from `registry.json` (hash `0ecb20dee412ef7a`). 1064 theories. supported 86, not_supported 396, inconclusive 72, untested 139, blocked 346, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (85)
+## Supported (86)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1265,6 +1265,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. The 2026 minutes were read before at both lengths, so BTC 2022-2025 must agree by itself. Expected value if spread evenly is stated first. The averaging minute drags the first window, not the other two.
 - harness: b32_updown_nested
 - result X-8e7749cf: supported — 48743 quarter hours after a run of three or more 15-minute windows: the first five minutes went against the run 53.88% of the time (t 16.9; 52.0% if the effect were spread evenly), the second 52.67%, the third 52.03%, all fifteen 54.52%; BTC 2022-25 54.70%, five coins 2026 52.41%; 55.29% when a five-minute run of three agrees, 53.45% when not; on closes 54.42%. Direction only
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1054 · updown5-streak-move-size-tercile
+
+**Claim.** Among 5-minute runs of three or more, the third with the largest total move against recent volatility reverses at least 52.5% of the time on the averaging minute, and at least 1 point more often than the smallest third.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-25 (fiveminute): Reversal after large moves only, https://arxiv.org/pdf/2608.21888, https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232, https://arxiv.org/pdf/1704.08175, https://www.riksbank.se/globalassets/media/rapporter/working-papers/2022/no.-413-trading-volume-and-liquidity-provision-in-cryptocurreny-markets.pdf
+- statistic: Reversal share by tercile; top minus bottom with a day-block bootstrap
+- null: top tercile share <= 50% and difference <= 0
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the streak (T-1042's code). 2. Size = absolute log move from the start of the run to now, divided by the root mean square of the previous 288 five-minute returns times the square root of the run length. 3. Tercile cuts from BTC 2022, then fixed. 4. Score BTC 2023-2025 and the five coins in 2026. Three cells, two judged: top share and top minus bottom.
+- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026.  · min n: 20000
+- pass: top tercile >= 52.5% with t >= 3, top minus bottom >= 1.0 point with its lower 95% bound above 0, same sign in both samples
+- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. Volatility uses only windows that ended before the run began. Report the tercile rates on closes beside averages, since bounce is largest relative to small moves. Both judged numbers must pass; neither alone counts. Run only if the skipped-minute test passes, otherwise at 15 minutes only.
+- harness: b42_run_size
+- result X-44ff9172: supported — 15-minute windows after a run of three or more, reversal share for small, middle and big runs: 52.4% / 55.0% / 55.5% (big t 11.6); big less small +3.16 points (+1.85 to +4.51). BTC 2023 to 2025 53.5% / 56.2% / 55.8%; five coins in 2026 51.7% / 54.3% / 55.4%; on closes 52.8% / 55.4% / 56.1%. Direction only: no price or fill is in this
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1058 · intl-updown5-open-lean-after-streaks
@@ -10143,19 +10158,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Candles are stamped by their start: the close at time X is the candle stamped X-60. Windows with an equal Kraken start and end, or with no trade on either exchange in a needed minute, are dropped and counted. Errors clustered by UTC day. Bar fixed before the run, read once. A fail with the Coinbase 4-minute cell still above 51% means the two exchanges differ; a fail in both means the 5-minute effect is mostly bounce, and the size, clock and coin tests at 5 minutes are not run.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1054 · updown5-streak-move-size-tercile
-
-**Claim.** Among 5-minute runs of three or more, the third with the largest total move against recent volatility reverses at least 52.5% of the time on the averaging minute, and at least 1 point more often than the smallest third.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-25 (fiveminute): Reversal after large moves only, https://arxiv.org/pdf/2608.21888, https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232, https://arxiv.org/pdf/1704.08175, https://www.riksbank.se/globalassets/media/rapporter/working-papers/2022/no.-413-trading-volume-and-liquidity-provision-in-cryptocurreny-markets.pdf
-- statistic: Reversal share by tercile; top minus bottom with a day-block bootstrap
-- null: top tercile share <= 50% and difference <= 0
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary; end >= start is Up; a missing minute breaks the streak (T-1042's code). 2. Size = absolute log move from the start of the run to now, divided by the root mean square of the previous 288 five-minute returns times the square root of the run length. 3. Tercile cuts from BTC 2022, then fixed. 4. Score BTC 2023-2025 and the five coins in 2026. Three cells, two judged: top share and top minus bottom.
-- data: Coinbase Exchange one-minute candles (keyless, stored locally): BTC-USD 2022-01 to 2026-12, ETH, SOL, XRP and DOGE for 2026.  · min n: 20000
-- pass: top tercile >= 52.5% with t >= 3, top minus bottom >= 1.0 point with its lower 95% bound above 0, same sign in both samples
-- controls: A candle is stamped by its start, so the boundary minute is the one stamped B-60. Pass bar fixed before the run and read once. Errors clustered by UTC day. Volatility uses only windows that ended before the run began. Report the tercile rates on closes beside averages, since bounce is largest relative to small moves. Both judged numbers must pass; neither alone counts. Run only if the skipped-minute test passes, otherwise at 15 minutes only.
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1057 · updown5-streak-tilt-net-of-open-gap
 
 **Claim.** On Polymarket US 5-minute BTC windows, once the gap between spot at the open and the strike is allowed for, a run of three or more still lowers the chance of continuation by at least 2 points.
@@ -10402,6 +10404,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: At least 0.2c an order with t >= 2.5 under both answers, removed fills below zero, and the same sign at 5 and at 15 minutes. Read once at 6,000 orders
 - controls: The bar is lower than T-1095's 0.3c because its size there (0.22c) has been seen; the venue and the fills are new. Even a pass only cancels bids: it never places, resizes or re-enters, and it says nothing about whether the bids earn money. If the rule's own mean is below zero the record says placing nothing beats it.
 - blocked on: the paper host must store the sizes each second (pointless-repo PR 195), then 6,000 orders
+
+### T-1130 · kxcoin15m-run-size-vs-kalshi-price
+
+**Claim.** On Kalshi 15-minute BTC, ETH and SOL markets, after three or more same-way settled windows whose total move is large against the last day, the reversal side settles at least 1.5c above its own mid in the first minute, and the gap is larger than after small runs.
+
+- kind: underlying-strategy · origin: F, o, l, l, o, w, -, u, p,  , o, f,  , T, -, 1, 0, 5, 4,  , (, X, -, 4, 4, f, f, 9, 1, 7, 2, ),  , a, n, d,  , T, -, 1, 0, 9, 4,  , (, X, -, 6, e, 4, 5, b, 1, 1, 7, ), ,,  , r, e, g, i, s, t, e, r, e, d,  , 2, 0, 2, 6, -, 1, 2, -, 2, 7,  , b, e, f, o, r, e,  , a, n, y,  , K, a, l, s, h, i,  , p, r, i, c, e,  , w, a, s,  , r, e, a, d,  , b, y,  , r, u, n,  , s, i, z, e
+- statistic: Mean of (100 if the reversal side wins, else 0) less its mid, cents, in the big third of runs; and the same less that of the small third. Clustered by window time
+- null: Big third <= 0; difference <= 0
+- procedure: 1. Runs from Kalshi's own settled results, windows in a row, a gap breaks the run. 2. Size = absolute log move of the coin over the run divided by the root mean square of the 96 fifteen-minute returns that ended before the run began and by the square root of the run length, on Coinbase minutes with T-1054's boundary value. 3. Cuts fixed: small at 0.8217 or less, big at 1.4425 or more, from T-1054 (BTC 2022), never refitted. 4. Price = the reversal side's bid and ask at the close of the window's first one-minute candle, two-sided books only, spread 5c or less. 5. Read once.
+- data: Kalshi settled markets KXBTC15M, KXETH15M, KXSOL15M and their one-minute candles, as far back as the signed read-only reader can serve; Coinbase one-minute candles. · min n: 6000
+- pass: Big third at least +1.5c with t >= 2.5, big less small above zero with t >= 1.65, and the big third above zero in both halves of the sample and in each coin
+- controls: Printed beside it: result less the ask and the taker fee, result less the bid and the maker fee (every order filled, an upper bound), the middle third, and the share of windows dropped. The live bot's own fills by run size are printed apart and judge nothing. A pass allows only one change to be proposed: skipping small runs. It never raises a bet by itself, and any raise needs its own forward record and the user's word.
+- blocked on: a Kalshi reader job by the prediction desk
 
 ## Blocked (346)
 
