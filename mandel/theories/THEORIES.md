@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `1a9ed8e02a98cbe4`). 1069 theories. supported 91, not_supported 399, inconclusive 74, untested 134, blocked 346, parked 25.
+Rendered from `registry.json` (hash `915f0c246e5b094a`). 1069 theories. supported 92, not_supported 400, inconclusive 74, untested 132, blocked 346, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (91)
+## Supported (92)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1430,7 +1430,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Printed beside it: result less the ask and the taker fee, result less the bid and the maker fee (every order filled, an upper bound), the middle third, and the share of windows dropped. The live bot's own fills by run size are printed apart and judge nothing. A pass allows only one change to be proposed: skipping small runs. It never raises a bet by itself, and any raise needs its own forward record and the user's word.
 - result PS-039 (origin/kalshi/status 3513eb4, ps039.json)
 
-## Not Supported (399)
+### T-1135 · updown15-streak-share-day-carry
+
+**Claim.** The share of bitcoin's 15-minute windows that open after a run of three or more on one day says nothing about the next day: the correlation lies inside plus or minus 0.10.
+
+- kind: underlying-strategy · origin: the user's question of 2026-12-27, why so few 15-minute bets; registered before any number was read
+- statistic: Correlation of the share on consecutive UTC days
+- null: |correlation| >= 0.10
+- procedure: Full UTC days of 96 windows, BTC, 2022-01 to 2026-12. 95% interval from 5,000 draws of blocks of 20 day-pairs. Reported: the four other coins in 2026, and the day after the driest fifth of days.
+- data: Coinbase one-minute candles, archived: BTC-USD 2022-01 to 2025-12, five coins in 2026. · min n: 1500
+- pass: The whole interval inside plus or minus 0.10
+- controls: Asked because live bets fell with the number of streaks on 12-26 and 12-27. It explains the pace of bets and claims no edge.
+- harness: b46_dry_carry
+- result X-8c40a6be: supported — bitcoin's share of streak windows, one day against the next: correlation +0.015 (-0.033 to +0.069) over 1797 days; mean 22.5%, driest fifth 15.6%, the day after those 22.3%
+
+## Not Supported (400)
 
 ### T-02 · longshot-bias
 
@@ -7611,6 +7625,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b44_other_funds
 - result X-af59d928: not_supported — cheapest fifth by discount z-score over the average of 117 to 183 other closed-end funds: gross +3.95, net at 20 bp a side +1.75 points a year (p 0.022), halves -0.13 / +3.61; price less own NAV +4.19 (p 0.000); three sessions later +0.82, five +0.25, without January +1.72; survivors only
 
+### T-1134 · updown15-reversal-after-dry-day
+
+**Claim.** On 15-minute windows, a run of three or more reverses at least 1 point more often when the day before it held few such runs than when it held many.
+
+- kind: underlying-strategy · origin: the user's question of 2026-12-27, why so few 15-minute bets; registered before any number was read
+- statistic: Reversal share after runs that follow the driest third of days less that after the richest third
+- null: Difference <= 0
+- procedure: Runs and boundary values as T-1054. Dryness: share of the 96 windows that ended before the run began which open after three or more windows one way. Thirds cut on BTC 2022, never refitted. Judged on BTC 2023 to 2025 with five coins in 2026, whole-day resampling.
+- data: Coinbase one-minute candles, archived: BTC-USD 2022-01 to 2025-12, five coins in 2026. · min n: 20000
+- pass: Difference >= 1 point with its 95% interval above zero, and above zero in both samples
+- controls: Direction only. A pass changes no bet: it would need Kalshi's prices first. One cut, no search.
+- harness: b46_dry_reversal
+- result X-85454f8d: not_supported — reversal share after a run of three or more, by the day before it, from many streaks to few: 54.0% / 54.6% / 54.5%; driest less richest +0.52 points (-0.52 to +1.53); BTC 2023 to 2025 55.2% / 55.5% / 54.9%, five coins in 2026 53.3% / 54.0% / 54.3%
+
 ## Inconclusive (74)
 
 ### T-01 · market-prices-beat-the-coin
@@ -8754,7 +8782,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (134)
+## Untested (132)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10472,30 +10500,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: At least +1c with t >= 2, above zero in both halves of the sample, and above the small third's mean
 - controls: Beside it: the small and middle thirds, result less mid, each coin, and the same on 15-minute markets with cuts 0.8217 and 1.4425. The host skips books wider than 3c, so this says nothing about wide ones. Paper only: a pass earns a one-contract live proposal for the user, nothing more.
 - blocked on: 3,000 big runs from the paper host (pointless-repo PR 195)
-
-### T-1134 · updown15-reversal-after-dry-day
-
-**Claim.** On 15-minute windows, a run of three or more reverses at least 1 point more often when the day before it held few such runs than when it held many.
-
-- kind: underlying-strategy · origin: the user's question of 2026-12-27, why so few 15-minute bets; registered before any number was read
-- statistic: Reversal share after runs that follow the driest third of days less that after the richest third
-- null: Difference <= 0
-- procedure: Runs and boundary values as T-1054. Dryness: share of the 96 windows that ended before the run began which open after three or more windows one way. Thirds cut on BTC 2022, never refitted. Judged on BTC 2023 to 2025 with five coins in 2026, whole-day resampling.
-- data: Coinbase one-minute candles, archived: BTC-USD 2022-01 to 2025-12, five coins in 2026. · min n: 20000
-- pass: Difference >= 1 point with its 95% interval above zero, and above zero in both samples
-- controls: Direction only. A pass changes no bet: it would need Kalshi's prices first. One cut, no search.
-
-### T-1135 · updown15-streak-share-day-carry
-
-**Claim.** The share of bitcoin's 15-minute windows that open after a run of three or more on one day says nothing about the next day: the correlation lies inside plus or minus 0.10.
-
-- kind: underlying-strategy · origin: the user's question of 2026-12-27, why so few 15-minute bets; registered before any number was read
-- statistic: Correlation of the share on consecutive UTC days
-- null: |correlation| >= 0.10
-- procedure: Full UTC days of 96 windows, BTC, 2022-01 to 2026-12. 95% interval from 5,000 draws of blocks of 20 day-pairs. Reported: the four other coins in 2026, and the day after the driest fifth of days.
-- data: Coinbase one-minute candles, archived: BTC-USD 2022-01 to 2025-12, five coins in 2026. · min n: 1500
-- pass: The whole interval inside plus or minus 0.10
-- controls: Asked because live bets fell with the number of streaks on 12-26 and 12-27. It explains the pace of bets and claims no edge.
 
 ## Blocked (346)
 

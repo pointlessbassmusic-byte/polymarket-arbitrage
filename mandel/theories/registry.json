@@ -48996,11 +48996,15 @@
     "pass": "Difference >= 1 point with its 95% interval above zero, and above zero in both samples",
     "controls": "Direction only. A pass changes no bet: it would need Kalshi's prices first. One cut, no search."
    },
-   "experiments": [],
+   "experiments": [
+    "b46_dry_reversal"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-85454f8d"
+   ],
    "parent": "T-1054",
    "notes": ""
   },
@@ -49021,11 +49025,15 @@
     "pass": "The whole interval inside plus or minus 0.10",
     "controls": "Asked because live bets fell with the number of streaks on 12-26 and 12-27. It explains the pace of bets and claims no edge."
    },
-   "experiments": [],
+   "experiments": [
+    "b46_dry_carry"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-8c40a6be"
+   ],
    "parent": "T-1054",
    "notes": ""
   }
