@@ -82,7 +82,7 @@ Payout and id audit, 27 December (`reports/PAYOUT_audit.md`): stored payouts re-
 
 Also dropped (2026-12-27): a table-tennis player's next match being slow to price the match that just ended (`harness/explore_nextmatch.py`,
 18 rows, two months already read, 19,836 pairs). The lag is real: with the last result known, the price still drifts 0.4c towards it before the
-start (t 9.6 and 13.6). Fee and spread cost about 2.3c, so buying loses in both months in 14 of 18 rows; the 4 others, all surprises of 70c or more, flip sign.
+start (t 9.6 and 13.6). Fee and spread cost about 2.3c, so buying loses in both months in 12 of 18 rows; the 6 others, all surprises of 70c or more, flip sign.
 
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
