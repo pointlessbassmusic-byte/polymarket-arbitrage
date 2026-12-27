@@ -46350,11 +46350,15 @@
     "pass": "Mean January excess >= 1.0 point with permutation p < 0.05 over the 26 turns, and mean > 0 in the seven Januaries 2020-2026. If the seven fail, the verdict is not supported whatever the long sample says.",
     "controls": "Each year is one event: no fund-level t-statistic. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. January against other months of the same funds removes a constant bias, not a seasonal one, so the XMPT test is the check. NAV staleness: repeat with the NAV one session later at both ends. Year-end bid bounce: repeat on closing midpoints for the years with quotes; a gain under 1 point that halves on midpoints is not a pass. Holm across this test, the XMPT test and the PCEF test."
    },
-   "experiments": [],
+   "experiments": [
+    "b43_january"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-0c5f2bb7"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "closedend",
@@ -46498,11 +46502,15 @@
     "pass": "Mean slope <= -0.05 with sign-flip p < 0.05 over years, and January among the two most negative of the twelve calendar months.",
     "controls": "The z-score and the placebo months separate tax selling from plain reversion. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. The Januaries to 2019 were seen by the authors; 2020-2026 is reported apart. A flat slope with a real January mean says the cause is not loss selling."
    },
-   "experiments": [],
+   "experiments": [
+    "b43_losers"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-b8a16831"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "closedend",
@@ -46546,11 +46554,15 @@
     "pass": "Net excess >= 1.5% a year with p < 0.05 over at least 170 months, both halves positive, and still >= 0 at 20 basis points per side.",
     "controls": "NAV lagged one session, entry one session after the signal. January is reported alone: if the excess vanishes without it, the result belongs to the January theory. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. A fund that liquidates pays NAV to a discounted holder, so missing dead funds may hide gains; merged funds could go either way. One lookback, one quintile, two costs. Supersedes the municipal part of T-380, whose verdict stays its own."
    },
-   "experiments": [],
+   "experiments": [
+    "b43_monthly_z"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-512f460d"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "closedend",
@@ -46594,11 +46606,15 @@
     "pass": "NAV coefficient >= 0.05 with t >= 3, and the same sign and at least half the size when prices are closing midpoints. Tradable only if the net five-session excess over the panel is > 0 with p < 0.05.",
     "controls": "The own-price terms take up bid-ask bounce; the midpoint run is the second guard. If the MUB terms absorb the NAV term, report MUB as the reference, not the NAV. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. One horizon for information, one for money."
    },
-   "experiments": [],
+   "experiments": [
+    "b43_nav_lead"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-4ae8f321"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "closedend",
@@ -46642,11 +46658,15 @@
     "pass": "Mean net excess >= 0.5 points with p < 0.05 after Holm with the two municipal January tests, and median > 0 and mean without the largest year > 0. A miss is 'inconclusive' while the 90% interval holds 1 point.",
     "controls": "January 2019 followed a deep December fall and can carry a mean on its own, so the median and the mean without the largest year must both be > 0. The replica misses senior loans and covered calls; report the fit."
    },
-   "experiments": [],
+   "experiments": [
+    "b43_pcef"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-a5fd4b1f"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "closedend",
@@ -46689,11 +46709,15 @@
     "pass": "Mean widening >= 0.75 points with p < 0.05 over at least 60 event months (block bootstrap, three-month blocks), positive with 2022-2023 left out.",
     "controls": "The jump at the announcement is before the window and is not counted. Overlapping 60-session windows are handled by the block bootstrap. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. A pass is a rule for what not to hold; no short leg is assumed."
    },
-   "experiments": [],
+   "experiments": [
+    "b43_cuts"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-55388202"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "closedend",
@@ -48891,6 +48915,31 @@
    "blocked_on": "3,000 big runs from the paper host (pointless-repo PR 195)",
    "results": [],
    "parent": "T-1094",
+   "notes": ""
+  },
+  {
+   "id": "T-1132",
+   "slug": "muni-cef-wide-discount-monthly-forward",
+   "kind": "underlying-strategy",
+   "claim": "From the 2026-12-31 formation on, holding each month the fifth of municipal closed-end funds whose discount is widest against its own year beats the equal-weighted average of all of them, net of 10 basis points a side on what is traded.",
+   "origin": [
+    "T-1077 (X-512f460d, supported on survivors only), registered 2026-12-27 before the first formation"
+   ],
+   "trial": {
+    "statistic": "Mean monthly net excess of the picked fifth over the equal-weighted panel, one row a month",
+    "null": "Mean <= 0",
+    "procedure": "mandel/experiments/muni_forward.py, T-1077's rule unchanged: at a month's last session, z of ln(close / NAV of the session before) over 252 sessions, lowest fifth, entry and exit at the close of the first session of the next month. Names, panel, closes and discounts go to the ledger before the entry close. A month missed is lost, never filled in.",
+    "data": "Yahoo daily closes, distributions and X...X NAV symbols for the 71 names hashed on 2026-12-27; no name added.",
+    "min_n": 12,
+    "pass": "Read at 12 months: mean net excess > 0 with t >= 1.8. If short of that and above zero, one last read at 24 months with the same bar. Mean <= 0 at either read fails.",
+    "controls": "Also shown: the rule's own return and worst fall beside MUB's, since the excess is over funds that can all fall together; the cost at measured closing half-spreads; months with a fund that merged or ended, which stays in the panel to its last price. A pass earns a small one-account proposal for the user. The fund list ends the survivorship question from here on."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "twelve finished months from the 2026-12-31 formation",
+   "results": [],
+   "parent": "T-1077",
    "notes": ""
   }
  ]

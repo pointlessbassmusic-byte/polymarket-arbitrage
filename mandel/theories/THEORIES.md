@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `33855187f43078c3`). 1065 theories. supported 86, not_supported 396, inconclusive 72, untested 140, blocked 346, parked 25.
+Rendered from `registry.json` (hash `e019ad690b142916`). 1066 theories. supported 90, not_supported 397, inconclusive 73, untested 134, blocked 347, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (86)
+## Supported (90)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1312,6 +1312,66 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-43aeaf79: supported — 0 of 212 informative fund-sessions had the first night trade as Yahoo's open; opens more than 5 bp from the listing exchange's cross 18.9% of the time since 2026-12-07 against 15.6% before; highs and lows outside the regular session 0.0%. QQQM's Yahoo open was off by more than 5 bp on 8 of 14 sessions, a Yahoo fault older than the night prints. First read; Yahoo is refetched after five sessions
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1073 · muni-cef-january-discount-not-nav
+
+**Claim.** For US municipal closed-end funds with a published daily net asset value, the total return on price minus the total return on net asset value from the last December close to the last January close exceeds the mean of the same gap in the other eleven months by at least 1.0 percentage point, over the 26 turns of year 2000/01 to 2025/26, and the excess is above zero on average over the seven Januaries 2020-2026 that no paper used.
+
+- kind: flow · origin: web sweep 2026-12-26 (closedend): January narrows the municipal fund discount, not the bonds, https://www.bus.umich.edu/pdf/mitsui/workshopdocs/ZhengJanuaryEffect.pdf, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://ideas.repec.org/a/bla/jfnres/v47y2024i4p1207-1227.html, https://ideas.repec.org/a/oup/rfinst/v3y1990i2p255-80.html
+- statistic: Equal-weighted mean over funds of g = ln((P1+D)/P0) - ln((N1+D)/N0) for each calendar month, then January minus the mean of the other eleven months of the same February-to-January year. One number per turn of year. D is the distributions with ex-dates in the month.
+- null: Mean January excess <= 0. Exact test: permute the month label inside each year.
+- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). A fund enters a February-to-January year if price and NAV both exist on at least 95% of its sessions; a year needs 20 funds. Compute g by fund and month from unadjusted closes plus distributions, average over funds, then over years. Report 2000/01-2018/19 as replication and 2019/20-2025/26 as out of sample. Report the December gap and the number of positive years. No cost is charged: this measures an effect, it is not a trade.
+- data: Yahoo daily closes and distributions for the shares; Yahoo daily closes for the X...X NAV symbols; Nasdaq Trader otherlisted.txt for the list. · min n: 26
+- pass: Mean January excess >= 1.0 point with permutation p < 0.05 over the 26 turns, and mean > 0 in the seven Januaries 2020-2026. If the seven fail, the verdict is not supported whatever the long sample says.
+- controls: Each year is one event: no fund-level t-statistic. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. January against other months of the same funds removes a constant bias, not a seasonal one, so the XMPT test is the check. NAV staleness: repeat with the NAV one session later at both ends. Year-end bid bounce: repeat on closing midpoints for the years with quotes; a gain under 1 point that halves on midpoints is not a pass. Holm across this test, the XMPT test and the PCEF test.
+- harness: b43_january
+- result X-0c5f2bb7: supported — January price gain over net asset value, less the other months: +1.64 points a year (t 3.3, p 0.0000, Holm 0.0001), 20 of 26 positive; to 2019 +2.18, 2020-2026 +0.19; NAV a session later +1.66; December -0.06; survivors only
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1077 · muni-cef-long-only-discount-z-monthly
+
+**Claim.** From 2012 to 2026, holding each month the fifth of municipal closed-end funds with the lowest discount z-score earns at least 1.5 percentage points a year more than the equal-weighted average of all of them, net of 10 basis points per side on the turnover.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-26 (closedend): Buy the widest fifth of municipal funds against their own peers, https://www.cxoadvisory.com/mutual-hedge-funds/enhanced-exploitation-of-closed-end-fund-discounts/, https://www.vassar.edu/sites/default/files/2021-07/economics-VCEWP69.pdf, https://academicnewsletter.sufe.edu.cn/info/358172, https://ideas.repec.org/a/oup/qjecon/v111y1996i4p1135-1151..html
+- statistic: Annualized mean of the monthly return of the bottom quintile by z minus the equal-weighted panel, net of costs.
+- null: Mean <= 0, studentized block bootstrap by month (block 6).
+- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). At the last session of each month take NAVs of the session before, compute z of the discount over the trailing 252 sessions, buy the lowest quintile at the next session's close, hold to the next formation. Charge 10 basis points per side on names that change. Report gross, net and turnover. Report 2003-2011 as replication.
+- data: Yahoo price, distribution and X...X NAV series. · min n: 170
+- pass: Net excess >= 1.5% a year with p < 0.05 over at least 170 months, both halves positive, and still >= 0 at 20 basis points per side.
+- controls: NAV lagged one session, entry one session after the signal. January is reported alone: if the excess vanishes without it, the result belongs to the January theory. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. A fund that liquidates pays NAV to a discounted holder, so missing dead funds may hide gains; merged funds could go either way. One lookback, one quintile, two costs. Supersedes the municipal part of T-380, whose verdict stays its own.
+- harness: b43_monthly_z
+- result X-512f460d: supported — cheapest fifth by discount z-score over the average fund: gross +5.87, net +4.71 points a year (p 0.000), halves +4.46 / +4.96, at 20 bp a side +3.55, without January +4.10, 48% turned over a month; 2003-2011 net +5.47; survivors only
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1079 · pcef-january-vs-lookthrough-etfs
+
+**Claim.** PCEF, a fund of taxable closed-end funds, beats its trailing-beta mix of HYG, LQD and SPY in January by at least 0.5 percentage points on average over the 16 Januaries 2011-2026, net of 20 basis points.
+
+- kind: flow · origin: web sweep 2026-12-26 (closedend): January in taxable funds: is it municipal only, https://ideas.repec.org/a/oup/rfinst/v3y1990i2p255-80.html, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://www.advisorperspectives.com/commentaries/2019/12/10/sifting-through-the-froth, https://www.ftportfolios.com/Commentary/Insights/2026/10/6/third-quarter-2026
+- statistic: Mean over years of r(PCEF) minus the three-ETF replica minus 0.20%, replica weights from a regression on trailing 104 weekly returns.
+- null: Mean <= 0, month-label draws as for XMPT.
+- procedure: Regress weekly total returns of PCEF on HYG, LQD and SPY over the trailing 104 weeks to the last November close (about 40 weeks for the first year). Enter at the last December close, exit at the last January close, subtract 20 basis points. Reported only: count of positive years, fit of the replica, a version with BKLN added.
+- data: Yahoo daily history of PCEF (2010-02-19 on), HYG, LQD, SPY. · min n: 16
+- pass: Mean net excess >= 0.5 points with p < 0.05 after Holm with the two municipal January tests, and median > 0 and mean without the largest year > 0. A miss is 'inconclusive' while the 90% interval holds 1 point.
+- controls: January 2019 followed a deep December fall and can carry a mean on its own, so the median and the mean without the largest year must both be > 0. The replica misses senior loans and covered calls; report the fit.
+- harness: b43_pcef
+- result X-a5fd4b1f: supported — PCEF less its HYG, LQD and SPY mix in January, net of 0.20%: +0.85 points a year (t 2.2, p 0.000, Holm 0.000), 12 of 16 positive, median +0.88, without the best +0.67, other months -0.52, fit 0.75
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1080 · muni-cef-distribution-cut-discount-drift
+
+**Claim.** After a municipal closed-end fund first goes ex a regular monthly distribution at least 10% lower than the month before, its discount widens relative to the median fund by at least 0.75 percentage points over the next 60 sessions.
+
+- kind: flow · origin: web sweep 2026-12-26 (closedend): After a distribution cut the discount keeps widening, https://seekingalpha.com/article/4734276-nvg-distribution-increase-leads-to-expected-discount-narrowing, https://www.ou.edu/dam/price/Finance/CFS/paper/pdf/92107.pdf, https://ideas.repec.org/a/oup/qjecon/v111y1996i4p1135-1151..html
+- statistic: Mean over calendar months of the average event change in discount minus the panel median change, from the close of the ex-date to 60 sessions later.
+- null: Mean <= 0.
+- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). Build regular monthly payments from Yahoo dividend events: drop any above 1.5 times the trailing 12-payment median and any second payment within 18 days. An event is a regular payment at least 10% below the one before. Average events within a month, then over months. Match each event to panel funds with a similar discount change over the 60 sessions before. Mirror test on increases, reported.
+- data: Yahoo dividend events, prices and X...X NAV symbols. · min n: 60
+- pass: Mean widening >= 0.75 points with p < 0.05 over at least 60 event months (block bootstrap, three-month blocks), positive with 2022-2023 left out.
+- controls: The jump at the announcement is before the window and is not counted. Overlapping 60-session windows are handled by the block bootstrap. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. A pass is a rule for what not to hold; no short leg is assumed.
+- harness: b43_cuts
+- result X-55388202: supported — discount over the 60 sessions after a payout cut of 10% or more: +0.87 points wider than the median fund (p 0.000, 308 cuts in 114 months), +1.15 against matched funds, +0.88 without 2022-23; after rises -0.57; survivors only
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1091 · open-size-imbalance-separates-good-fills
 
 **Claim.** On international 5-minute coin markets (read-only reference), bids joined at the best bid at the open while our side was the thinner one (lowest third of size imbalance) are worth at least 1c less 60 seconds later than bids joined while it was the thicker one (highest third), counting every accepted order.
@@ -1357,7 +1417,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-6e45b117: supported — the reversal side opens +0.75c (t 3.7, n 9966) dearer after the third of runs with the largest moves than after the smallest, coin, run length and last minute held fixed; halves +0.89c and +0.66c; raw +0.66c (t 3.1, n 6650). Result less the opening mid by third, smallest first: +0.15c (t 0.2, n 3008), +2.20c (t 2.1, n 3022), +4.19c (t 3.4, n 3097). Reference venue only
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (396)
+## Not Supported (397)
 
 ### T-02 · longshot-bias
 
@@ -7223,6 +7283,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-34eed824: not_supported — breakaway side's result less its mid -0.13c (t -0.2, n 3220), halves -0.40 and +0.30; worst-case fills -4.62c (t -4.3, n 1843), every accepted order +1.29c (t 1.5, n 2775). Outcomes agree with Coinbase in 96.1% of windows; 0 of 320 coin-days dropped. Reference venue only, no trade there
 - note: pre-registered 2026-12-26; only the dataset's description and file sizes had been read. No trade on that venue is proposed
 
+### T-1076 · muni-cef-loser-january-gradient
+
+**Claim.** Among municipal closed-end funds in the same year, the January change in the discount falls with the fund's price return from the last prior December close to the last September close: the mean within-year slope over 26 turns (2000/01 to 2025/26) is at most -0.05, so a fund that lost 10 points more narrows by at least 0.5 points more.
+
+- kind: flow · origin: web sweep 2026-12-26 (closedend): Bigger losers rebound more, inside the same January, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://www.bus.umich.edu/pdf/mitsui/workshopdocs/ZhengJanuaryEffect.pdf, https://ideas.repec.org/a/oup/rfinst/v3y1990i2p255-80.html, https://query1.finance.yahoo.com/v8/finance/chart/XNEAX
+- statistic: Yearly cross-sectional slope of the January discount change (log price over NAV) on the January-September price return; mean of the yearly slopes.
+- null: Mean slope >= 0. Sign-flip test over years.
+- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). One regression per turn of year with at least 20 funds: January change in log(price/NAV) on (a) the total price return from the last prior December close to the last September close and (b) the September discount z-score over the trailing 252 sessions. Average the yearly slopes on (a). Placebo: for each other calendar month m the same regression, with the nine-month return ending three month-ends before the start of m.
+- data: Yahoo price and X...X NAV series, as in muni-cef-january-discount-not-nav. · min n: 26
+- pass: Mean slope <= -0.05 with sign-flip p < 0.05 over years, and January among the two most negative of the twelve calendar months.
+- controls: The z-score and the placebo months separate tax selling from plain reversion. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. The Januaries to 2019 were seen by the authors; 2020-2026 is reported apart. A flat slope with a real January mean says the cause is not loss selling.
+- harness: b43_losers
+- result X-b8a16831: not_supported — January discount change per unit of the January-September return: -0.018 (p 0.2629, 12 of 26 years negative, rank 2 of 12 months); to 2019 -0.024, 2020-2026 -0.002; survivors only
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1095 · imbalance-flip-cancel-beats-random-cancel
 
 **Claim.** For bids joined at the open of international 5-minute coin windows (read-only reference), cancelling two seconds after our side falls to a quarter or less of the size at the best quotes raises the 60-second result per order by at least 0.3c more than cancelling the same share of orders at random times drawn from the same waiting times.
@@ -7494,7 +7569,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result daytrader DT-43, commit 05c8b60
 - note: prior 0.2; stocks not looked at by T-1125.
 
-## Inconclusive (72)
+## Inconclusive (73)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -8592,6 +8667,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-4fc176de: inconclusive — XMPT less beta x MUB in January, net of 0.20%: +0.60 points a year (t 0.9, one-sided p 0.018 against other months, 10 of 15 years positive, median +0.24, without the best year +0.32, 2020-2026 -0.67); 90% interval -0.56 to +1.75; other months average -0.14; with half HYD in the benchmark +0.50
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1078 · muni-cef-nav-gap-next-session
+
+**Claim.** In a daily panel from 2016 to 2026, a municipal closed-end fund's net asset value return on day t predicts its price return on day t+1 with a coefficient of at least 0.05, holding fixed the fund's own price returns on t and t-1 and MUB's returns on t-1, t and t+1.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (closedend): Does yesterday's net asset value lead today's price, https://query1.finance.yahoo.com/v8/finance/chart/XNEAX, https://ideas.repec.org/a/oup/qjecon/v111y1996i4p1135-1151..html, https://ideas.repec.org/a/oup/rfinst/v22y2009i1p257-297.html, https://business.columbia.edu/sites/default/files-efs/citation_file_upload/Lochstoer%20Tetlock%20Feb%2023%20Model-Free%20Mispricing%20Factors_0.pdf
+- statistic: Pooled coefficient on the NAV return of day t, day-clustered, in a regression of the price return of t+1 on NAV return t, own price returns t and t-1, MUB returns t-1, t and t+1, and fund effects.
+- null: Coefficient <= 0.
+- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). Use unadjusted closes plus distributions. Skip ex-dates, zero-volume fund-days and days when more than half of the NAVs are unchanged. Economic check: each day rank funds by the fitted NAV term alone, buy the top quintile at the close of t+1, hold five sessions, against the equal-weighted panel, net of 10 basis points per side.
+- data: Yahoo daily price and X...X NAV series, MUB. Alpaca closing quotes for the bounce check. · min n: 2500
+- pass: NAV coefficient >= 0.05 with t >= 3, and the same sign and at least half the size when prices are closing midpoints. Tradable only if the net five-session excess over the panel is > 0 with p < 0.05.
+- controls: The own-price terms take up bid-ask bounce; the midpoint run is the second guard. If the MUB terms absorb the NAV term, report MUB as the reference, not the NAV. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. One horizon for information, one for money.
+- harness: b43_nav_lead
+- result X-4ae8f321: inconclusive — NAV return today on the price return tomorrow: +0.451 (t 3.6, 113983 fund-days); top fifth over the panel for five sessions +4.3 bp gross, -15.7 net; the closing-price half passes and the midpoint half is still to be read; survivors only
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1099 · tennis-back-from-a-break
 
 **Claim.** On Polymarket US tennis singles, a player back from four weeks or more without a match is priced too high against an active one.
@@ -8608,7 +8698,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (140)
+## Untested (134)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10223,84 +10313,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Two arms, so t 2.5 and not 2.0. Void if over 5% of fills have no live quote 60 s later, or if the trade record misses the rest period of over 10% of orders. Orders over the cap are recorded and judge nothing. Filled orders are the ones the market chose to give us, so the mark is judged and not the win share. A pass is a candidate for a minimum-size live test that only the user can start; it sizes nothing. A fail parks the arm.
 - note: pre-registered 2026-12-25 before any paper order
 
-### T-1073 · muni-cef-january-discount-not-nav
-
-**Claim.** For US municipal closed-end funds with a published daily net asset value, the total return on price minus the total return on net asset value from the last December close to the last January close exceeds the mean of the same gap in the other eleven months by at least 1.0 percentage point, over the 26 turns of year 2000/01 to 2025/26, and the excess is above zero on average over the seven Januaries 2020-2026 that no paper used.
-
-- kind: flow · origin: web sweep 2026-12-26 (closedend): January narrows the municipal fund discount, not the bonds, https://www.bus.umich.edu/pdf/mitsui/workshopdocs/ZhengJanuaryEffect.pdf, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://ideas.repec.org/a/bla/jfnres/v47y2024i4p1207-1227.html, https://ideas.repec.org/a/oup/rfinst/v3y1990i2p255-80.html
-- statistic: Equal-weighted mean over funds of g = ln((P1+D)/P0) - ln((N1+D)/N0) for each calendar month, then January minus the mean of the other eleven months of the same February-to-January year. One number per turn of year. D is the distributions with ex-dates in the month.
-- null: Mean January excess <= 0. Exact test: permute the month label inside each year.
-- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). A fund enters a February-to-January year if price and NAV both exist on at least 95% of its sessions; a year needs 20 funds. Compute g by fund and month from unadjusted closes plus distributions, average over funds, then over years. Report 2000/01-2018/19 as replication and 2019/20-2025/26 as out of sample. Report the December gap and the number of positive years. No cost is charged: this measures an effect, it is not a trade.
-- data: Yahoo daily closes and distributions for the shares; Yahoo daily closes for the X...X NAV symbols; Nasdaq Trader otherlisted.txt for the list. · min n: 26
-- pass: Mean January excess >= 1.0 point with permutation p < 0.05 over the 26 turns, and mean > 0 in the seven Januaries 2020-2026. If the seven fail, the verdict is not supported whatever the long sample says.
-- controls: Each year is one event: no fund-level t-statistic. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. January against other months of the same funds removes a constant bias, not a seasonal one, so the XMPT test is the check. NAV staleness: repeat with the NAV one session later at both ends. Year-end bid bounce: repeat on closing midpoints for the years with quotes; a gain under 1 point that halves on midpoints is not a pass. Holm across this test, the XMPT test and the PCEF test.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1076 · muni-cef-loser-january-gradient
-
-**Claim.** Among municipal closed-end funds in the same year, the January change in the discount falls with the fund's price return from the last prior December close to the last September close: the mean within-year slope over 26 turns (2000/01 to 2025/26) is at most -0.05, so a fund that lost 10 points more narrows by at least 0.5 points more.
-
-- kind: flow · origin: web sweep 2026-12-26 (closedend): Bigger losers rebound more, inside the same January, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://www.bus.umich.edu/pdf/mitsui/workshopdocs/ZhengJanuaryEffect.pdf, https://ideas.repec.org/a/oup/rfinst/v3y1990i2p255-80.html, https://query1.finance.yahoo.com/v8/finance/chart/XNEAX
-- statistic: Yearly cross-sectional slope of the January discount change (log price over NAV) on the January-September price return; mean of the yearly slopes.
-- null: Mean slope >= 0. Sign-flip test over years.
-- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). One regression per turn of year with at least 20 funds: January change in log(price/NAV) on (a) the total price return from the last prior December close to the last September close and (b) the September discount z-score over the trailing 252 sessions. Average the yearly slopes on (a). Placebo: for each other calendar month m the same regression, with the nine-month return ending three month-ends before the start of m.
-- data: Yahoo price and X...X NAV series, as in muni-cef-january-discount-not-nav. · min n: 26
-- pass: Mean slope <= -0.05 with sign-flip p < 0.05 over years, and January among the two most negative of the twelve calendar months.
-- controls: The z-score and the placebo months separate tax selling from plain reversion. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. The Januaries to 2019 were seen by the authors; 2020-2026 is reported apart. A flat slope with a real January mean says the cause is not loss selling.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1077 · muni-cef-long-only-discount-z-monthly
-
-**Claim.** From 2012 to 2026, holding each month the fifth of municipal closed-end funds with the lowest discount z-score earns at least 1.5 percentage points a year more than the equal-weighted average of all of them, net of 10 basis points per side on the turnover.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-26 (closedend): Buy the widest fifth of municipal funds against their own peers, https://www.cxoadvisory.com/mutual-hedge-funds/enhanced-exploitation-of-closed-end-fund-discounts/, https://www.vassar.edu/sites/default/files/2021-07/economics-VCEWP69.pdf, https://academicnewsletter.sufe.edu.cn/info/358172, https://ideas.repec.org/a/oup/qjecon/v111y1996i4p1135-1151..html
-- statistic: Annualized mean of the monthly return of the bottom quintile by z minus the equal-weighted panel, net of costs.
-- null: Mean <= 0, studentized block bootstrap by month (block 6).
-- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). At the last session of each month take NAVs of the session before, compute z of the discount over the trailing 252 sessions, buy the lowest quintile at the next session's close, hold to the next formation. Charge 10 basis points per side on names that change. Report gross, net and turnover. Report 2003-2011 as replication.
-- data: Yahoo price, distribution and X...X NAV series. · min n: 170
-- pass: Net excess >= 1.5% a year with p < 0.05 over at least 170 months, both halves positive, and still >= 0 at 20 basis points per side.
-- controls: NAV lagged one session, entry one session after the signal. January is reported alone: if the excess vanishes without it, the result belongs to the January theory. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. A fund that liquidates pays NAV to a discounted holder, so missing dead funds may hide gains; merged funds could go either way. One lookback, one quintile, two costs. Supersedes the municipal part of T-380, whose verdict stays its own.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1078 · muni-cef-nav-gap-next-session
-
-**Claim.** In a daily panel from 2016 to 2026, a municipal closed-end fund's net asset value return on day t predicts its price return on day t+1 with a coefficient of at least 0.05, holding fixed the fund's own price returns on t and t-1 and MUB's returns on t-1, t and t+1.
-
-- kind: market-structure · origin: web sweep 2026-12-26 (closedend): Does yesterday's net asset value lead today's price, https://query1.finance.yahoo.com/v8/finance/chart/XNEAX, https://ideas.repec.org/a/oup/qjecon/v111y1996i4p1135-1151..html, https://ideas.repec.org/a/oup/rfinst/v22y2009i1p257-297.html, https://business.columbia.edu/sites/default/files-efs/citation_file_upload/Lochstoer%20Tetlock%20Feb%2023%20Model-Free%20Mispricing%20Factors_0.pdf
-- statistic: Pooled coefficient on the NAV return of day t, day-clustered, in a regression of the price return of t+1 on NAV return t, own price returns t and t-1, MUB returns t-1, t and t+1, and fund effects.
-- null: Coefficient <= 0.
-- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). Use unadjusted closes plus distributions. Skip ex-dates, zero-volume fund-days and days when more than half of the NAVs are unchanged. Economic check: each day rank funds by the fitted NAV term alone, buy the top quintile at the close of t+1, hold five sessions, against the equal-weighted panel, net of 10 basis points per side.
-- data: Yahoo daily price and X...X NAV series, MUB. Alpaca closing quotes for the bounce check. · min n: 2500
-- pass: NAV coefficient >= 0.05 with t >= 3, and the same sign and at least half the size when prices are closing midpoints. Tradable only if the net five-session excess over the panel is > 0 with p < 0.05.
-- controls: The own-price terms take up bid-ask bounce; the midpoint run is the second guard. If the MUB terms absorb the NAV term, report MUB as the reference, not the NAV. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. One horizon for information, one for money.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1079 · pcef-january-vs-lookthrough-etfs
-
-**Claim.** PCEF, a fund of taxable closed-end funds, beats its trailing-beta mix of HYG, LQD and SPY in January by at least 0.5 percentage points on average over the 16 Januaries 2011-2026, net of 20 basis points.
-
-- kind: flow · origin: web sweep 2026-12-26 (closedend): January in taxable funds: is it municipal only, https://ideas.repec.org/a/oup/rfinst/v3y1990i2p255-80.html, https://bondcasebriefs.com/wp-content/uploads/2021/08/SSRN-id3907044.pdf, https://www.advisorperspectives.com/commentaries/2019/12/10/sifting-through-the-froth, https://www.ftportfolios.com/Commentary/Insights/2026/10/6/third-quarter-2026
-- statistic: Mean over years of r(PCEF) minus the three-ETF replica minus 0.20%, replica weights from a regression on trailing 104 weekly returns.
-- null: Mean <= 0, month-label draws as for XMPT.
-- procedure: Regress weekly total returns of PCEF on HYG, LQD and SPY over the trailing 104 weeks to the last November close (about 40 weeks for the first year). Enter at the last December close, exit at the last January close, subtract 20 basis points. Reported only: count of positive years, fit of the replica, a version with BKLN added.
-- data: Yahoo daily history of PCEF (2010-02-19 on), HYG, LQD, SPY. · min n: 16
-- pass: Mean net excess >= 0.5 points with p < 0.05 after Holm with the two municipal January tests, and median > 0 and mean without the largest year > 0. A miss is 'inconclusive' while the 90% interval holds 1 point.
-- controls: January 2019 followed a deep December fall and can carry a mean on its own, so the median and the mean without the largest year must both be > 0. The replica misses senior loans and covered calls; report the fit.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1080 · muni-cef-distribution-cut-discount-drift
-
-**Claim.** After a municipal closed-end fund first goes ex a regular monthly distribution at least 10% lower than the month before, its discount widens relative to the median fund by at least 0.75 percentage points over the next 60 sessions.
-
-- kind: flow · origin: web sweep 2026-12-26 (closedend): After a distribution cut the discount keeps widening, https://seekingalpha.com/article/4734276-nvg-distribution-increase-leads-to-expected-discount-narrowing, https://www.ou.edu/dam/price/Finance/CFS/paper/pdf/92107.pdf, https://ideas.repec.org/a/oup/qjecon/v111y1996i4p1135-1151..html
-- statistic: Mean over calendar months of the average event change in discount minus the panel median change, from the close of the ex-date to 60 sessions later.
-- null: Mean <= 0.
-- procedure: Fund list: every NYSE/NYSE American name in the Nasdaq Trader symbol directory (otherlisted.txt, keyless) whose name marks a municipal or tax-free closed-end fund, taxable municipal funds excluded, saved with its hash before any return is read. The verifier's coverage pull on the file stamped 2026-12-24 found 64 funds with both a price and an X...X NAV series (27 with both by December 1999, 45 by December 2003, 55 by December 2007, 60 by December 2016). Build regular monthly payments from Yahoo dividend events: drop any above 1.5 times the trailing 12-payment median and any second payment within 18 days. An event is a regular payment at least 10% below the one before. Average events within a month, then over months. Match each event to panel funds with a similar discount change over the 60 sessions before. Mirror test on increases, reported.
-- data: Yahoo dividend events, prices and X...X NAV symbols. · min n: 60
-- pass: Mean widening >= 0.75 points with p < 0.05 over at least 60 event months (block bootstrap, three-month blocks), positive with 2022-2023 left out.
-- controls: The jump at the announcement is before the window and is not counted. Overlapping 60-session windows are handled by the block bootstrap. Survivorship: the list holds only funds alive in December 2026. The verdict is capped at 'supported (survivors only)' and says so. A pass is a rule for what not to hold; no short leg is assumed.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1083 · rest-favourite-half-dollar-void-cost
 
 **Claim.** On Polymarket US ITF and UTR tennis scheduled 2026-10-23 to 2026-11-21, including the matches that settled at $0.50 lowers the mean result of 'every favourite order filled' (bid at T-90, held) below the mean on matches that settled 0 or 1, by more than 0.2c a share.
@@ -10431,7 +10443,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Beside it: the small and middle thirds, result less mid, each coin, and the same on 15-minute markets with cuts 0.8217 and 1.4425. The host skips books wider than 3c, so this says nothing about wide ones. Paper only: a pass earns a one-contract live proposal for the user, nothing more.
 - blocked on: 3,000 big runs from the paper host (pointless-repo PR 195)
 
-## Blocked (346)
+## Blocked (347)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15257,6 +15269,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The reference stamp must be at or before the placement minute. Names and dates of 30 pairs checked by hand. Voided matches are listed apart at what they paid. The international book is a read-only price reference and is never traded. The final mark is the reference two minutes or more before the start, so a late start cannot leak play into it.
 - blocked on: Paired minute books with US prints and size.
 - note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1132 · muni-cef-wide-discount-monthly-forward
+
+**Claim.** From the 2026-12-31 formation on, holding each month the fifth of municipal closed-end funds whose discount is widest against its own year beats the equal-weighted average of all of them, net of 10 basis points a side on what is traded.
+
+- kind: underlying-strategy · origin: T-1077 (X-512f460d, supported on survivors only), registered 2026-12-27 before the first formation
+- statistic: Mean monthly net excess of the picked fifth over the equal-weighted panel, one row a month
+- null: Mean <= 0
+- procedure: mandel/experiments/muni_forward.py, T-1077's rule unchanged: at a month's last session, z of ln(close / NAV of the session before) over 252 sessions, lowest fifth, entry and exit at the close of the first session of the next month. Names, panel, closes and discounts go to the ledger before the entry close. A month missed is lost, never filled in.
+- data: Yahoo daily closes, distributions and X...X NAV symbols for the 71 names hashed on 2026-12-27; no name added. · min n: 12
+- pass: Read at 12 months: mean net excess > 0 with t >= 1.8. If short of that and above zero, one last read at 24 months with the same bar. Mean <= 0 at either read fails.
+- controls: Also shown: the rule's own return and worst fall beside MUB's, since the excess is over funds that can all fall together; the cost at measured closing half-spreads; months with a fund that merged or ended, which stays in the panel to its last price. A pass earns a small one-account proposal for the user. The fund list ends the survivorship question from here on.
+- blocked on: twelve finished months from the 2026-12-31 formation
 
 ## Parked (25)
 

@@ -42,6 +42,28 @@ def nav_symbol(sym: str) -> str:
     return f"X{sym}X"
 
 
+def download(c, start: int = 0, end: int = 1798329600) -> dict:
+    """{bundle: (rows, symbols without an answer, symbols read)}; the end is exclusive, 2026-12-27 unless told otherwise."""
+    th, out = Throttle(0.25), {}
+    syms = [f["symbol"] for f in json.loads(LIST.read_text())["funds"]]
+
+    def one(s):
+        res, info = yahoo_chart(s, {"period1": start, "period2": end, "interval": "1d", "events": "div|split"}, c, th)
+        return s, res, info
+
+    for name, names in ((PRICES, syms), (NAVS, [nav_symbol(s) for s in syms])):
+        rows, lost = [], []
+        with ThreadPoolExecutor(4) as ex:
+            for s, res, info in ex.map(one, names):
+                bars = parse_daily(res) if res else []
+                if not bars:
+                    lost.append(f"{s}: {info.get('error')}")
+                    continue
+                rows += history_rows(s, bars) + event_rows(s, parse_events(res))
+        out[name] = (rows, lost, len(names) - len(lost))
+    return out
+
+
 def main() -> None:
     from mandel.archive import Archive
     from mandel.ledger import Ledger
@@ -55,26 +77,11 @@ def main() -> None:
             Ledger().append("note.recorded", {"what": "municipal closed-end fund list fixed before any return is read (T-1073, T-1076 to T-1080)", "file": LIST.name, "sha256": h, "funds": len(rows)}, actor="mandel")
             print(len(rows), h)
             return
-        th = Throttle(0.25)
-        syms = [f["symbol"] for f in json.loads(LIST.read_text())["funds"]]
         arch = Archive()
-
-        def one(s):
-            res, info = yahoo_chart(s, {"period1": 0, "period2": 1798329600, "interval": "1d", "events": "div|split"}, c, th)       # to 2026-12-27
-            return s, res, info
-
-        for name, names in ((PRICES, syms), (NAVS, [nav_symbol(s) for s in syms])):
-            rows, lost = [], []
-            with ThreadPoolExecutor(4) as ex:
-                for s, res, info in ex.map(one, names):
-                    bars = parse_daily(res) if res else []
-                    if not bars:
-                        lost.append(f"{s}: {info.get('error')}")
-                        continue
-                    rows += history_rows(s, bars) + event_rows(s, parse_events(res))
+        for name, (rows, lost, n) in download(c).items():
             arch.store(name, "data", rows, f"mandel.data.muni_funds fetch: Yahoo v8 chart, 1d, events div|split, for the funds in {LIST.name}; no answer: {'; '.join(lost) or 'none'}. {YAHOO_LICENCE}",
                        tags=("yahoo", "municipal", "closed-end"), in_git=False)
-            print(name, len(rows), "rows;", len(names) - len(lost), "symbols; lost", lost)
+            print(name, len(rows), "rows;", n, "symbols; lost", lost)
 
 
 if __name__ == "__main__":
