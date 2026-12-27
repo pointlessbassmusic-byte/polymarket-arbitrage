@@ -2141,3 +2141,9 @@ mandel/archive/data/daily-history-HYD.jsonl.gz
 mandel/archive/data/daily-events-XMPT.jsonl.gz
 mandel/archive/data/daily-events-MUB.jsonl.gz
 mandel/archive/data/daily-events-HYD.jsonl.gz
+mandel/archive/data/muni-cef-prices-2026-12-27.jsonl.gz
+mandel/archive/data/muni-cef-navs-2026-12-27.jsonl.gz
+mandel/archive/data/daily-history-PCEF.jsonl.gz
+mandel/archive/data/daily-events-PCEF.jsonl.gz
+mandel/archive/data/daily-history-BKLN.jsonl.gz
+mandel/archive/data/daily-events-BKLN.jsonl.gz

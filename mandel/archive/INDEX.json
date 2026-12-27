@@ -75195,6 +75195,118 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {coin, t (window start), s (seconds), su, sau, sd, sad (hundredths of a contract)}"
+  },
+  "muni-cef-prices-2026-12-27": {
+   "name": "muni-cef-prices-2026-12-27",
+   "kind": "data",
+   "path": "mandel/archive/data/muni-cef-prices-2026-12-27.jsonl.gz",
+   "created_at": "2026-12-27T12:19:58.803700+00:00",
+   "rows": 508820,
+   "bytes": 15626112,
+   "sha256": "503d7aad27875645974a70c55ee9c300753f2dd349a7d23b665cb5d3dd7aaf9f",
+   "tags": [
+    "closed-end",
+    "municipal",
+    "yahoo"
+   ],
+   "recipe": "mandel.data.muni_funds fetch: Yahoo v8 chart, 1d, events div|split, for the funds in muni_fund_list_2026-12-27.json; no answer: none. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": ""
+  },
+  "muni-cef-navs-2026-12-27": {
+   "name": "muni-cef-navs-2026-12-27",
+   "kind": "data",
+   "path": "mandel/archive/data/muni-cef-navs-2026-12-27.jsonl.gz",
+   "created_at": "2026-12-27T12:20:08.988505+00:00",
+   "rows": 383715,
+   "bytes": 8168498,
+   "sha256": "b6623a1617cf34b72636ab066f51d5ae5b5e1227c76ea377be4d8d443aac74bc",
+   "tags": [
+    "closed-end",
+    "municipal",
+    "yahoo"
+   ],
+   "recipe": "mandel.data.muni_funds fetch: Yahoo v8 chart, 1d, events div|split, for the funds in muni_fund_list_2026-12-27.json; no answer: XETXX: Not Found: No data found, symbol may be delisted; XNDMOX: Not Found: No data found, symbol may be delisted; XNKXX: Not Found: No data found, symbol may be delisted; XNMCOX: Not Found: No data found, symbol may be delisted; XNMSX: Not Found: No data found, symbol may be delisted; XRFMZX: Not Found: No data found, symbol may be delisted; XRMMZX: Not Found: No data found, symbol may be delisted. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": ""
+  },
+  "daily-history-PCEF": {
+   "name": "daily-history-PCEF",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-PCEF.jsonl.gz",
+   "created_at": "2026-12-27T12:20:14.676092+00:00",
+   "rows": 4239,
+   "bytes": 150698,
+   "sha256": "0660156cccf2b9c3c99f21a9aa8da888b3eff9871779c1f65d152088f189872a",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PCEF?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-PCEF; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1266589800, \"instrumentType\": \"ETF\", \"longName\": \"Invesco CEF Income Composite ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-PCEF": {
+   "name": "daily-events-PCEF",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-PCEF.jsonl.gz",
+   "created_at": "2026-12-27T12:20:14.852533+00:00",
+   "rows": 201,
+   "bytes": 3679,
+   "sha256": "42c1428d40428e08761cdbe9daccc13fa6b5f3d1d2fe390b9fe45ecc359e6f46",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PCEF?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-PCEF); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1266589800, \"instrumentType\": \"ETF\", \"longName\": \"Invesco CEF Income Composite ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-BKLN": {
+   "name": "daily-history-BKLN",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-BKLN.jsonl.gz",
+   "created_at": "2026-12-27T12:20:31.037589+00:00",
+   "rows": 3978,
+   "bytes": 126820,
+   "sha256": "a8d572dd86252a94faccf3d86268a372401a7d3c4934ab5ea7dd40d63b35de56",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/BKLN?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-BKLN; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1299162600, \"instrumentType\": \"ETF\", \"longName\": \"Invesco Senior Loan ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-BKLN": {
+   "name": "daily-events-BKLN",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-BKLN.jsonl.gz",
+   "created_at": "2026-12-27T12:20:31.116734+00:00",
+   "rows": 189,
+   "bytes": 3529,
+   "sha256": "53f29492ac0a3c930d2999053c9df5dcfe8006aa458d072d04f6df2e3040eb64",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/BKLN?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-BKLN); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1299162600, \"instrumentType\": \"ETF\", \"longName\": \"Invesco Senior Loan ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
   }
  }
 }

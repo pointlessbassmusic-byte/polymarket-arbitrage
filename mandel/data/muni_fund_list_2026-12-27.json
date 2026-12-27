@@ -1,0 +1,361 @@
+{
+"source": "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
+"stamp": "File Creation Time: 1224202618:01",
+"funds": [
+{
+"symbol": "AFB",
+"name": "AllianceBernstein National Municipal Income Fund Inc",
+"exchange": "N"
+},
+{
+"symbol": "BHV",
+"name": "BlackRock Virginia Municipal Bond Trust",
+"exchange": "N"
+},
+{
+"symbol": "BMN",
+"name": "BlackRock 2037 Municipal Target Term Trust Common Shares of Beneficial Interest",
+"exchange": "N"
+},
+{
+"symbol": "BTT",
+"name": "BlackRock Municipal 2030 Target Term Trust",
+"exchange": "N"
+},
+{
+"symbol": "CEV",
+"name": "Eaton Vance California Municipal Income Trust Shares of Beneficial Interest",
+"exchange": "A"
+},
+{
+"symbol": "DMB",
+"name": "BNY Mellon Municipal Bond Infrastructure Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "DSM",
+"name": "BNY Mellon Strategic Municipal Bond Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "DTF",
+"name": "DTF Tax-Free Income 2028 Term Fund Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "EIM",
+"name": "Eaton Vance Municipal Bond Fund Common Shares of Beneficial Interest, $.01 par value",
+"exchange": "A"
+},
+{
+"symbol": "EOT",
+"name": "Eaton Vance Municipal Income Trust EATON VANCE NATIONAL MUNICIPAL OPPORTUNITIES TRUST",
+"exchange": "N"
+},
+{
+"symbol": "ETX",
+"name": "Eaton Vance Municipal Income 2028 Term Trust Common Shares of Beneficial Interest",
+"exchange": "N"
+},
+{
+"symbol": "EVN",
+"name": "Eaton Vance Municipal Income Trust Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "FMN",
+"name": "Federated Hermes Premier Municipal Income Fund",
+"exchange": "N"
+},
+{
+"symbol": "IIM",
+"name": "Invesco Value Municipal Income Trust Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "IQI",
+"name": "Invesco Quality Municipal Income Trust Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "LEO",
+"name": "BNY Mellon Strategic Municipals, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MFM",
+"name": "Aberdeen Municipal Income Fund Common Shares of Beneficial Interest",
+"exchange": "N"
+},
+{
+"symbol": "MHD",
+"name": "Blackrock MuniHoldings Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MHF",
+"name": "Western Asset Municipal High Income Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MIY",
+"name": "Blackrock MuniYield Michigan Quality Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MMD",
+"name": "NYLIM MacKay DefinedTerm Muni Opportunities Fund Common Shares",
+"exchange": "N"
+},
+{
+"symbol": "MMU",
+"name": "Western Asset Managed Municipals Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MPA",
+"name": "Blackrock MuniYield Pennsylvania Quality Fund Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MQY",
+"name": "Blackrock MuniYield Quality Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MUA",
+"name": "Blackrock MuniAssets Fund, Inc Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MUC",
+"name": "Blackrock MuniHoldings California Quality Fund, Inc.  Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MUJ",
+"name": "Blackrock MuniHoldings New Jersey Quality Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MYI",
+"name": "Blackrock MuniYield Quality Fund III, Inc Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "MYN",
+"name": "Blackrock MuniYield New York Quality Fund, Inc.Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NAC",
+"name": "Nuveen California Quality Municipal Income Fund",
+"exchange": "N"
+},
+{
+"symbol": "NAD",
+"name": "Nuveen Municipal Income Fund Shares of Beneficial Interest",
+"exchange": "N"
+},
+{
+"symbol": "NAN",
+"name": "Nuveen New York Quality Municipal Income Fund Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NAZ",
+"name": "Nuveen Arizona Quality Municipal Income Fund Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NBH",
+"name": "Neuberger Municipal Fund Inc. Common Stock",
+"exchange": "A"
+},
+{
+"symbol": "NCA",
+"name": "Nuveen California Municipal Income Fund Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NDMO",
+"name": "Nuveen Dynamic Municipal Opportunities Fund Common Shares of Beneficial Interest",
+"exchange": "N"
+},
+{
+"symbol": "NEA",
+"name": "Nuveen AMT-Free Municipal Income Fund Common Shares of Beneficial Interest",
+"exchange": "N"
+},
+{
+"symbol": "NIM",
+"name": "Nuveen Select Maturities Municipal Fund Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NKX",
+"name": "Nuveen California AMT-Free Quality Municipal Income Fund",
+"exchange": "N"
+},
+{
+"symbol": "NMCO",
+"name": "Nuveen Municipal Credit Opportunities Fund Common Shares",
+"exchange": "N"
+},
+{
+"symbol": "NMI",
+"name": "Nuveen Municipal High Income Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NMS",
+"name": "Nuveen Minnesota Quality Municipal Income Fund ",
+"exchange": "N"
+},
+{
+"symbol": "NMT",
+"name": "Nuveen Massachusetts Quality Municipal Income Fund Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NMZ",
+"name": "Nuveen Municipal High Income Opportunity Fund Common Stock, $0.01 par value, per share",
+"exchange": "N"
+},
+{
+"symbol": "NNY",
+"name": "Nuveen New York Municipal Income Fund Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NPV",
+"name": "Nuveen Virginia Quality Municipal Income Fund Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NRK",
+"name": "Nuveen New York AMT-Free Quality Municipal Income Fund ",
+"exchange": "N"
+},
+{
+"symbol": "NUV",
+"name": "Nuveen Municipal Value Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NUW",
+"name": "Nuveen AMT-Free Municipal Value Fund",
+"exchange": "N"
+},
+{
+"symbol": "NVG",
+"name": "Nuveen AMT-Free Municipal Credit Income Fund ",
+"exchange": "N"
+},
+{
+"symbol": "NXP",
+"name": "Nuveen Select Tax Free Income Portfolio Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "NZF",
+"name": "Nuveen Municipal Credit Income Fund ",
+"exchange": "N"
+},
+{
+"symbol": "OIA",
+"name": "Invesco Municipal Income Opportunities Trust Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "PCQ",
+"name": "PIMCO California Municipal Income Fund Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "PML",
+"name": "Pimco Municipal Income Fund II Common Shares of Beneficial Interest",
+"exchange": "N"
+},
+{
+"symbol": "PMM",
+"name": "Franklin Managed Municipal Income Trust Shares of Beneficial Interest",
+"exchange": "N"
+},
+{
+"symbol": "PMO",
+"name": "Franklin Municipal Opportunities Trust Shares of Beneficial Interest",
+"exchange": "N"
+},
+{
+"symbol": "PNI",
+"name": "Pimco New York Municipal Income Fund II Common Shares of Beneficial Interest",
+"exchange": "N"
+},
+{
+"symbol": "RFM",
+"name": "RiverNorth Flexible Municipal Income Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "RFMZ",
+"name": "RiverNorth Flexible Municipal Income Fund II, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "RMI",
+"name": "RiverNorth Opportunistic Municipal Income Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "RMM",
+"name": "RiverNorth Managed Duration Municipal Income Fund, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "RMMZ",
+"name": "RiverNorth Managed Duration Municipal Income Fund II, Inc. Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "SBI",
+"name": "Western Asset Intermediate Muni Fund Inc Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "VCV",
+"name": "Invesco California Value Municipal Income Trust Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "VGM",
+"name": "Invesco Trust for Investment Grade Municipals Common Stock (DE)",
+"exchange": "N"
+},
+{
+"symbol": "VKI",
+"name": "Invesco Advantage Municipal Income Trust II Common Shares of Beneficial Interest (DE)",
+"exchange": "A"
+},
+{
+"symbol": "VKQ",
+"name": "Invesco Municipal Trust Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "VMO",
+"name": "Invesco Municipal Opportunity Trust Common Stock",
+"exchange": "N"
+},
+{
+"symbol": "VPV",
+"name": "Invesco Pennsylvania Value Municipal Income Trust Common Stock (DE)",
+"exchange": "N"
+},
+{
+"symbol": "VTN",
+"name": "Invesco Trust for Investment Grade New York Municipals Common Stock",
+"exchange": "N"
+}
+]
+}
