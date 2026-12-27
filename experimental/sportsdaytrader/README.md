@@ -94,6 +94,12 @@ three months already read). The rating carries a little (z 1.7 with one set of w
 a share (n 582, t 0.1). The +4.1c and +2.0c first seen came from weights refitted per period. Matches of 2026-07-01 to 09-22 are listed (scores only,
 22,706 tennis singles, `data/hist5`); their prices are unread and kept for a stronger idea.
 
+Also dropped as a trade (2026-12-27): tennis layoffs (`harness/explore_layoff.py`, 18 rows, then `harness/explore_unseen.py`, prices 2026-09-23 to 12-21,
+matches listed from 07-01). A player back after 21 or more days shows nothing steady. An active player against one the venue has never listed did better
+than the middle price, +2.96c (n 1,092, t 2.69, picked from 18 rows, so not significant after deflation), but only +1.00c (t 0.91) at the ask with the
+fee. A resting buy 90 minutes before the start made +0.32c when touched (n 219) and missed +4.69c (n 731). Shorter lookbacks are weaker. Not registered:
+at +1c a test needs about 6,000 bets, and the unread months hold far fewer. Possible use: a small tilt inside another tennis rule.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
