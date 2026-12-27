@@ -75180,6 +75180,24 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "intl-updown5-sizes-2026-04-05": {
+   "name": "intl-updown5-sizes-2026-04-05",
+   "kind": "data",
+   "path": "mandel/archive/data/intl-updown5-sizes-2026-04-05.jsonl.gz",
+   "created_at": "2026-12-27T03:27:08.783181+00:00",
+   "rows": 89233,
+   "bytes": 30751245,
+   "sha256": "9c8dfc6d144cd800ffc2934a65a35a6fcfec4037f44e085856c0cfa6aa2ddc26",
+   "tags": [
+    "crypto",
+    "reference-only",
+    "updown5"
+   ],
+   "recipe": "python3 -m mandel.data.updown5_sizes <dir>: https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets at 42d917dc8e3205dde8ac909792af0cce2d715c9f, CC0",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {coin, t (window start), s (seconds), su, sau, sd, sad (hundredths of a contract)}"
   }
  }
 }
