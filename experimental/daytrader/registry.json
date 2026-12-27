@@ -814,5 +814,29 @@
   "cost": "6 bp round trip (assumed fund cost)",
   "survivorship": "coins with US spot funds today",
   "family": "12 candidates; cumulative daytrader N=1,235"
+ },
+ {
+  "id": "DT-41",
+  "registered": "2026-12-27",
+  "program": "PROGRAM-41.md",
+  "status": "supported_not_tradeable",
+  "claim": "US stocks around a split: long forward splits or short reverse splits over fixed windows at the effective date earn a positive mean net return over SPY.",
+  "statistic": "in-sample gate t>=2.5, then OOS (2024 on) per-day mean net; NW t",
+  "pass_bar": "net>0, Holm p<0.05, t>=2, median event>0, >0 at double cost",
+  "cost": "20 bp long, 60 bp short; no borrow availability",
+  "survivorship": "delisted names where Alpaca serves them",
+  "family": "5 candidates; cumulative daytrader N=1,348"
+ },
+ {
+  "id": "DT-42",
+  "registered": "2026-12-27",
+  "program": "PROGRAM-42.md",
+  "status": "not_supported",
+  "claim": "Shorting a forward split from the open of its first session to the close two sessions later, hedged with SPY, has a positive mean net return.",
+  "statistic": "OOS (2024 on) per-day mean net of 30 bp; NW t unrounded",
+  "pass_bar": "net>0, t>=2, median event>0, >0 at 60 bp, >0 without best 3, ADV>=$20M >0",
+  "cost": "30 bp round trip",
+  "survivorship": "delisted names where Alpaca serves them",
+  "family": "1 trial; cumulative daytrader N=1,349"
  }
 ]
