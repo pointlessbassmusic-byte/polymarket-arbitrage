@@ -26,3 +26,9 @@ A: 2021-2026 gross, t >= 2. B: 2016-2020 gross, t >= 1. C: all years net against
     month a year before. Control: all other regular payers. Equal weights. C: against SPY, net of 20 bp a round trip on what turns over.
 Reported: events, months, the share of months above zero, large names (volume above $20 million) alone, and the control's own gap to SPY.
 If one passes: fresh check on its own terms before a forward record, as in batches 4 and 7.
+
+## Amendment A1 (2026-12-27, before any price is fetched)
+- The $3 price floor is dropped. On split-adjusted prices it would remove stocks that later rose and split, using knowledge of the future. The dollar-volume floor
+  stays (volume and price are adjusted together, so splits do not distort it).
+- The size of a special dividend is its rate over the UNADJUSTED close before the ex-date, so raw closes are fetched for those names.
+- "Without a suffix" means one to four letters, or five letters not ending in P, Q, R, W, X, Y or Z (preferreds, bankruptcies, rights, warrants, funds, foreign lines).

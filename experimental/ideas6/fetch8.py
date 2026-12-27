@@ -55,6 +55,9 @@ def bars():
             f.writelines(buf)
         open(mark, "w").write(str(i + 40)); print(i + 40, "of", len(NEED), "calls", n, flush=True)
     os.replace(part, path); os.remove(mark); print("done", flush=True)
+    from batch08 import spec
+    from fetch6 import vwap
+    vwap(sorted({x[1] for x in spec}), "alpaca_special_raw.jsonl.gz")
 
 
 if __name__ == "__main__":
