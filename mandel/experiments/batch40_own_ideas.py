@@ -16,7 +16,8 @@ _IDX = json.loads((MANDEL_ROOT / "archive" / "INDEX.json").read_text())["bundles
 _NAMES = sorted(e["name"] for e in (_IDX.values() if isinstance(_IDX, dict) else _IDX))
 COINS = [n for n in _NAMES if n.startswith("coinbase-daily-") and n.endswith("-USD")]
 FJA, WIKI = "fja-sp500-components", "wikipedia-sp500-changes"
-STOCKS = [n for n in _NAMES if n.startswith("daily-history-")] + [FJA, WIKI]
+GONE = {f"daily-history-{s}" for s in ("PL-F", "PA-F", "HG-F", "MGC-F", "SIL-F", "BZ-F", "AES", "MKTX", "OGN", "TECH", "KVUE", "PSKY")}     # Yahoo no longer serves them
+STOCKS = [n for n in _NAMES if n.startswith("daily-history-") and n not in GONE] + [FJA, WIKI]
 
 
 # ------------------------------------------------------------------ statistics
@@ -56,6 +57,11 @@ def event_halves(rows) -> list:
         return [clustered([], []), clustered([], [])]
     m = ds[len(ds) // 2]
     return [clustered([v for _, v in p], [d[:7] for d, _ in p]) for p in ([r for r in rows if r[0] < m], [r for r in rows if r[0] >= m])]
+
+
+def late(ok: bool, mean, bar: float = 0.0) -> str:
+    """The amendment made before the first read: a pass must also hold from 2015 on, when most members have prices."""
+    return "not_supported" if not ok else "supported" if mean is not None and mean > 0 and mean >= bar else "inconclusive"
 
 
 def passes(all_: dict, hs: list, t: float = 2.5) -> bool:
@@ -306,9 +312,9 @@ def b40_january_losers(archive):
     r = january(stock_panel(archive))
     x = [v[1] for v in r]
     a, h, won = nw(x), halves(x), float(np.mean(np.array(x) > 0))
-    s = {"yearly": a, "halves": h, "won": won, "rows": r, "last_ten": nw(x[-10:])}
+    s = {"yearly": a, "halves": h, "won": won, "rows": r, "last_ten": nw(x[-10:]), "from_2015": nw([v[1] for v in r if v[0] >= 2016])}
     ok = passes(a, h, 2.0) and won >= 0.6
-    return _out(s, a["n"], "inconclusive" if a["n"] < 20 else "supported" if ok else "not_supported",
+    return _out(s, a["n"], "inconclusive" if a["n"] < 20 else late(ok, s["from_2015"]["mean"]),
                 f"last year's worst tenth of the S&P 500 beat the average member by {a['mean']:+.2%} net from the third-last December close to the tenth January close (t {a['t']:.1f}, {a['n']} years, won {won:.0%}); "
                 f"halves {h[0]['mean']:+.2%} and {h[1]['mean']:+.2%}; last ten years {s['last_ten']['mean']:+.2%}")
 
@@ -346,7 +352,7 @@ def shocks(P: dict, kind: str, start="2005-01-01", hold=5, cost=0.002) -> list:
 def _shock_out(rows, bar: float, what: str):
     e = [(d, v) for d, v, _ in rows]
     a, h = clustered([v for _, v in e], [d for d, _ in e]), event_halves(e)
-    s = {"events": a, "halves": h, "won": float(np.mean([v > 0 for _, v in e])) if e else None, "without_2008_2009_2020": clustered(*zip(*[(v, d) for d, v in e if d[:4] not in ("2008", "2009", "2020")])) if e else None}
+    s = {"events": a, "halves": h, "won": float(np.mean([v > 0 for _, v in e])) if e else None, "from_2015": clustered(*zip(*[(v, d) for d, v in e if d >= "2015"])) if any(d >= "2015" for d, _ in e) else {"mean": None}, "without_2008_2009_2020": clustered(*zip(*[(v, d) for d, v in e if d[:4] not in ("2008", "2009", "2020")])) if e else None}
     ok = passes(a, h) and a["mean"] >= bar
     return s, a, h, ok, f"{what}: {a['mean']:+.2%} net a trade over the average member (t {a['t']:.1f} by day, {a['n']} trades on {a['clusters']} days), median {a.get('median', 0):+.2%}; halves {h[0]['mean']:+.2%} and {h[1]['mean']:+.2%}"
 
@@ -355,7 +361,7 @@ def b40_quiet_drop(archive):
     r = shocks(stock_panel(archive), "down")
     s, a, h, ok, txt = _shock_out([x for x in r if x[2]], 0.005, "S&P 500 stocks down 8% against the market on ordinary volume, next open, five sessions")
     s["loud"] = clustered([v for _, v, q in r if not q], [d for d, _, q in r if not q])
-    return _out(s, a["n"], "inconclusive" if a["n"] < 200 else "supported" if ok else "not_supported", f"{txt}; on heavy volume {s['loud']['mean']:+.2%} (t {s['loud']['t']:.1f}, {s['loud']['n']})")
+    return _out(s, a["n"], "inconclusive" if a["n"] < 200 else late(ok, s["from_2015"]["mean"], 0.005), f"{txt}; on heavy volume {s['loud']['mean']:+.2%} (t {s['loud']['t']:.1f}, {s['loud']['n']})")
 
 
 def b40_loud_jump(archive):
@@ -363,7 +369,7 @@ def b40_loud_jump(archive):
     s, a, h, ok, txt = _shock_out(r, 0.005, "S&P 500 stocks up 8% against the market on triple volume and a strong close, next open, 40 sessions")
     s["events"]["t_by_month"] = clustered([v for _, v, _ in r], [d[:7] for d, _, _ in r])["t"]
     ok = ok and s["events"]["t_by_month"] >= 2.5
-    return _out(s, a["n"], "inconclusive" if a["n"] < 400 else "supported" if ok else "not_supported", f"{txt}; t by month {s['events']['t_by_month']:.1f}")
+    return _out(s, a["n"], "inconclusive" if a["n"] < 400 else late(ok, s["from_2015"]["mean"], 0.005), f"{txt}; t by month {s['events']['t_by_month']:.1f}")
 
 
 # ------------------------------------------------------------------ the balanced book

@@ -91,3 +91,6 @@ def test_balanced_weights_use_only_the_past_and_sum_to_one():
 def test_a_pass_needs_both_halves():
     good = {"mean": 1.0, "t": 3.0}
     assert B.passes(good, [good, good]) and not B.passes(good, [good, {"mean": -.1, "t": 0}]) and not B.passes({"mean": 1.0, "t": 2.4}, [good, good])
+
+def test_a_pass_that_fades_after_2015_is_not_supported():
+    assert [B.late(True, 0.01, 0.005), B.late(True, 0.001, 0.005), B.late(False, 1.0)] == ["supported", "inconclusive", "not_supported"]
