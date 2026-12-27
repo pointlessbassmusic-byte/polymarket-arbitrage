@@ -84,6 +84,10 @@ Also dropped (2026-12-27): a table-tennis player's next match being slow to pric
 18 rows, two months already read, 19,836 pairs). The lag is real: with the last result known, the price still drifts 0.4c towards it before the
 start (t 9.6 and 13.6). Fee and spread cost about 2.3c, so buying loses in both months in 12 of 18 rows; the 6 others, all surprises of 70c or more, flip sign.
 
+The same lag with a resting buy, which pays no fee, was dropped too (`harness/explore_nextrest.py`, 36 rows, same two months): no row makes money in
+both. Fills on the player the last result favours lose less than fills on the opponent when all prices are taken together, but
+not by enough to make a profit.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
