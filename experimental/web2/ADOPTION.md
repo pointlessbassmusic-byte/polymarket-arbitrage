@@ -308,3 +308,4 @@ it says nothing against T-170.
 
 ## 2026-12-27: program 7 closed (experimental/ideas7/SUMMARY.md)
 - 10 tests on analyst forecasts, rank and earnings surprises (DoltHub earnings tables). None passed; nothing for adoption, no forward record.
+- Batch 3 (same day): company financial statements, 7 tests, none passed. Program 7 total 17.
