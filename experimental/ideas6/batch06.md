@@ -22,3 +22,14 @@ side for the whole market. Bar: A t >= 2, B t >= 1, C t >= 1.
 6.5 Breadth. Hold the market while at least half of the industries are above their own 10-month averages; else T-bills.
 Reported for each: excess return over the market a year, Sharpe of rule and market, worst drawdown of both, trades a year, and halves of A.
 If one passes: check it on real sector funds before any forward record, since nobody can buy French's industries.
+
+Note before scoring (2026-12-27): months without a published unemployment rate (blank in the vintage file) are skipped.
+
+## After scoring (2026-12-27)
+All five fail part A. Two are near misses with support in the older half:
+- 6.1 Industry breakouts: +14.2 bp a month over the market's risk (t 1.77; 1927-89 +31.2, t 3.20; net 2005-26 t 1.13). Since 1990 it earned 7.4% a year
+  against the market's 10.9%, with a worst fall of 12% against 50%, and a Sharpe of 0.64 against 0.58.
+- 6.4 Unemployment and price: +22.4 bp (t 1.75; 1961-89 t 1.90; net 2005-26 t 1.16). 11.8% a year against 10.9%, worst fall 25% against 50%. It rests on a
+  handful of recessions, and the idea was published after most of them.
+- 6.2 fallen industries keep falling behind (-20 bp, t -0.70). 6.3 losers t 0.48. 6.5 breadth t 0.33 (nothing before 2008).
+Next: 6.1 unchanged on assets it has not seen (batch 7). 6.4 has no fresh data to try: other markets share the same recessions.

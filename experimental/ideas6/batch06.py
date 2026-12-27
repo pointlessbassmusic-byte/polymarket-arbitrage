@@ -93,7 +93,7 @@ for i in range(n - 1):
         t = np.abs(W3[i] - w).sum(); w = W3[i].copy(); started = True
     if started:
         r = np.where(np.isfinite(R[i + 1]), R[i + 1], 0.0); g3[i + 1] = (w * r).sum() + (1 - w.sum()) * rf[i + 1]; c3[i + 1] = g3[i + 1] - t * 1e-3; t3[i + 1] = t; w = w * (1 + r) / (1 + g3[i + 1])
-U = sorted((r["available_at"][:10], r["value"]["day"], r["value"]["value"]) for r in rd("alfred-UNRATE")); S4 = [None] * n; known = {}; p = 0
+U = sorted((r["available_at"][:10], r["value"]["day"], r["value"]["value"]) for r in rd("alfred-UNRATE") if r["value"]["value"] is not None); S4 = [None] * n; known = {}; p = 0
 last = {d[:7]: d for d in days}
 for i in range(n):
     while p < len(U) and U[p][0] <= last[M[i]]:
