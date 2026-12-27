@@ -48670,9 +48670,11 @@
     "b40_january_losers"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-30241331"
+   ],
    "parent": "",
    "notes": "prior 0.3; registered with its code before any result."
   },
@@ -48697,9 +48699,11 @@
     "b40_quiet_drop"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-cb01dcdc"
+   ],
    "parent": "",
    "notes": "prior 0.2; registered with its code before any result."
   },
@@ -48724,9 +48728,11 @@
     "b40_loud_jump"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-35cee0aa"
+   ],
    "parent": "",
    "notes": "prior 0.2; registered with its code before any result."
   },
@@ -48758,6 +48764,31 @@
    ],
    "parent": "",
    "notes": "prior 0.45; registered with its code before any result."
+  },
+  {
+   "id": "T-1128",
+   "slug": "own-quiet-volume-fall-outside-the-index",
+   "kind": "underlying-strategy",
+   "claim": "Outside the S&P 500, a US stock that falls 8% or more against the average stock on less than twice its usual volume beats the average stock by at least 0.5% net from the next open to the fifth close after the fall.",
+   "origin": [
+    "T-1125, near miss: +1.29% net, t 2.1, 1,185 trades"
+   ],
+   "trial": {
+    "statistic": "Mean net excess per event, clustered by day; the same for falls on at least twice usual volume beside it.",
+    "null": "Mean is zero or less.",
+    "procedure": "Rule of T-1125 frozen (batch40_own_ideas.shocks, kind 'down'): move against the equal-weight mean of eligible stocks that day; usual volume = median of the 60 sessions before; price $5 or more; no overlapping trades in a stock; next open to the close five sessions after the fall. Eligible: median daily dollar volume of the 60 sessions before at least $5 million, not an S&P 500 member that day. Cost 0.4% round trip.",
+    "data": "daytrader's daily bars for its US stock universe",
+    "min_n": 1000,
+    "pass": "Mean at least 0.5%, t >= 2.5 by day, both halves positive, and positive without 2020.",
+    "controls": "State whether delisted stocks are in the panel; a pass on survivors only is recorded as inconclusive. One read, no other threshold."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "daytrader runs it on its own daily bars",
+   "results": [],
+   "parent": "T-1125",
+   "notes": "prior 0.2; stocks not looked at by T-1125."
   }
  ]
 }

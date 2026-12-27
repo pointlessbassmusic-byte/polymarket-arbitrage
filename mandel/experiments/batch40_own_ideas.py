@@ -257,11 +257,24 @@ def b40_coin_trend(archive):
 
 # ------------------------------------------------------------------ stocks
 
+class _Kept:
+    """The archive without the files that can no longer be fetched, for the shared panel loader."""
+
+    def __init__(self, archive):
+        self.a = archive
+
+    def entries(self):
+        return [e for e in self.a.entries() if e.name not in GONE]
+
+    def __getattr__(self, k):
+        return getattr(self.a, k)
+
+
 def stock_panel(archive) -> dict:
     """S&P 500 members as of each day on SPY's sessions, with the share of members that have a price."""
     from mandel.experiments.batch6c_stockxs import _member_sets, ysym
     from mandel.experiments.panel_cache import daily_panel
-    p = daily_panel(archive)
+    p = daily_panel(_Kept(archive))
     keep = np.isfinite(p.col("SPY", "close"))
     D = [str(d) for d in p.days[keep]]
     snaps, _ = _member_sets(archive)

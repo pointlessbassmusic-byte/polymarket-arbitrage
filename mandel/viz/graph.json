@@ -2275,7 +2275,7 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"not_supported": 69,
+"not_supported": 70,
 "supported": 7,
 "inconclusive": 8,
 "blocked": 18,
@@ -2332,11 +2332,11 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"blocked": 32,
+"blocked": 33,
 "inconclusive": 3,
-"not_supported": 25,
+"not_supported": 31,
 "supported": 1,
-"untested": 11
+"untested": 12
 }
 }
 }
@@ -11952,12 +11952,12 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"not_supported": 42,
+"not_supported": 43,
 "parked": 2,
-"blocked": 21,
+"blocked": 22,
 "inconclusive": 5,
 "supported": 2,
-"untested": 4
+"untested": 5
 },
 "Children's research ledger": {
 "FAIL": 1
@@ -12192,7 +12192,7 @@
 "meta": {
 "status": "active",
 "report_count": 7,
-"guidance_count": 12
+"guidance_count": 13
 }
 },
 {
@@ -12220,7 +12220,7 @@
 "meta": {
 "status": "active",
 "report_count": 8,
-"guidance_count": 11
+"guidance_count": 12
 }
 },
 {
@@ -12350,7 +12350,7 @@
 "group": "streams",
 "detail": "pre-registered theories and their verdicts (theories/registry.json)",
 "meta": {
-"rows": 1054
+"rows": 1062
 }
 },
 {
@@ -48388,8 +48388,8 @@
 "t": "k:multifractal",
 "type": "evidence",
 "sign": 1,
-"w": 4.091042453358316,
-"label": "the child's reports mention it 21 times"
+"w": 4.13549421592915,
+"label": "the child's reports mention it 22 times"
 },
 {
 "s": "child:Hurst",
@@ -49100,8 +49100,8 @@
 "t": "k:kelly",
 "type": "evidence",
 "sign": 1,
-"w": 4.367295829986475,
-"label": "the child's reports mention it 28 times"
+"w": 4.401197381662156,
+"label": "the child's reports mention it 29 times"
 },
 {
 "s": "child:Kelly",
@@ -49140,8 +49140,8 @@
 "t": "k:prediction_market",
 "type": "evidence",
 "sign": 1,
-"w": 5.672828834461906,
-"label": "the child's reports mention it 106 times"
+"w": 5.68213122712422,
+"label": "the child's reports mention it 107 times"
 },
 {
 "s": "child:Kelly",
@@ -50732,8 +50732,8 @@
 "t": "k:bayes",
 "type": "evidence",
 "sign": -1,
-"w": 5.290459441148391,
-"label": "32 blocked, 25 not supported, 11 untested, 3 inconclusive, 1 supported (1 of 26 decided passed)"
+"w": 5.394449154672439,
+"label": "33 blocked, 31 not supported, 12 untested, 3 inconclusive, 1 supported (1 of 32 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -50772,8 +50772,8 @@
 "t": "k:backtest",
 "type": "evidence",
 "sign": -1,
-"w": 5.672828834461906,
-"label": "69 not supported, 18 blocked, 8 inconclusive, 7 supported, 2 parked, 2 untested (7 of 76 decided passed)"
+"w": 5.68213122712422,
+"label": "70 not supported, 18 blocked, 8 inconclusive, 7 supported, 2 parked, 2 untested (7 of 77 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -50836,8 +50836,8 @@
 "t": "k:volume",
 "type": "evidence",
 "sign": -1,
-"w": 5.343805421853684,
-"label": "42 not supported, 21 blocked, 5 inconclusive, 4 untested, 2 parked, 2 supported (2 of 44 decided passed)"
+"w": 5.382026634673881,
+"label": "43 not supported, 22 blocked, 5 inconclusive, 5 untested, 2 parked, 2 supported (2 of 45 decided passed)"
 },
 {
 "s": "stream:theories",

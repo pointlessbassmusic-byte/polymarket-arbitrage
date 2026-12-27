@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `79a088ab940b6fad`). 1061 theories. supported 85, not_supported 382, inconclusive 72, untested 151, blocked 346, parked 25.
+Rendered from `registry.json` (hash `056c5d567ddbf564`). 1062 theories. supported 85, not_supported 388, inconclusive 72, untested 145, blocked 347, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1342,7 +1342,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-6e45b117: supported — the reversal side opens +0.75c (t 3.7, n 9966) dearer after the third of runs with the largest moves than after the smallest, coin, run length and last minute held fixed; halves +0.89c and +0.66c; raw +0.66c (t 3.1, n 6650). Result less the opening mid by third, smallest first: +0.15c (t 0.2, n 3008), +2.20c (t 2.1, n 3022), +4.19c (t 3.4, n 3097). Reference venue only
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (382)
+## Not Supported (388)
 
 ### T-02 · longshot-bias
 
@@ -7255,6 +7255,96 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-57f5fd54: not_supported — The player with three or more matches at a higher level in 90 days against one with none, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -2.09c (se 2.36, t -0.88, n 271) a share; to 2026-11-11: +0.41c (se 3.96, t 0.10, n 96); after: -3.46c (se 3.10, t -1.12, n 175). Against the mid, no costs: -0.31c (se 2.35, t -0.13, n 271). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
+### T-1121 · own-long-bitcoin-short-seasoned-altcoins
+
+**Claim.** From 2019-01 to 2026-10, long bitcoin and short an equal-weight basket of the 30 busiest Coinbase coins listed at least 180 days (bitcoin, ether, stable and wrapped coins left out), reset monthly, earns a positive mean monthly return after 0.6% of trading and 0.4% of funding a month.
+
+- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
+- statistic: Mean monthly net return, Newey-West lag 2.
+- null: Mean is zero or less.
+- procedure: Members by 30-day dollar volume one day before the month's first close; trade at that close, untouched until the next. A dead coin stays at its last price.
+- data: coinbase-daily-<COIN>-USD (all archived dollar coins, dead ones included) · min n: 80
+- pass: t >= 2.5, both halves positive.
+- controls: Worst months, drawdown and years are printed; funding is assumed, not measured, and a short needs a US-legal perp for the coin. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
+- harness: b40_alt_bleed
+- result X-45b4fd91: not_supported — long BTC, short 30 seasoned coins: +0.83% a month net (t 0.5, 81 months), median +3.60%, won 58%; halves +0.81% and +0.84%; worst month -69% in 2024-11, worst drawdown -101% of the stake
+- note: prior 0.35; registered with its code before any result.
+
+### T-1122 · own-short-new-coinbase-listings-vs-bitcoin
+
+**Claim.** A coin newly listed on Coinbase from 2019-07 on trails bitcoin over the 60 days after its sixth daily close by more than 2%.
+
+- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
+- statistic: Mean per listing of bitcoin's return less the coin's, less 2%, clustered by month.
+- null: Mean is zero or less.
+- procedure: Entry at the sixth daily close, exit 60 days later; dead coins at last price; BTC, ETH, stable and wrapped coins left out.
+- data: coinbase-daily-<COIN>-USD (all archived dollar coins, dead ones included) · min n: 150
+- pass: t >= 2.5, both halves positive, median positive.
+- controls: Many new coins cannot be shorted: a pass is first a rule about what not to buy. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
+- harness: b40_listing_fade
+- result X-e41f3e90: not_supported — short a coin five days after its Coinbase listing against BTC, 60 days: -8.4% net a trade (t -0.6 by month, 462 listings), median +22.0%, won 74%; halves -6.8% and -10.5%; worst -5573%. A borrow or a perp must exist for the coin
+- note: prior 0.45; registered with its code before any result.
+
+### T-1123 · own-altcoin-breakout-ensemble-long-or-cash
+
+**Claim.** From 2019, holding the 20 busiest Coinbase coins only while five breakout rules (10, 20, 30, 60, 90 days) say so, sized to 25% yearly volatility and never above fully invested, earns a return that bitcoin and an equal-weight basket of the same coins do not explain, after 30 bp a side.
+
+- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
+- statistic: Intercept of daily net returns on bitcoin and the basket, Newey-West lag 10.
+- null: Intercept is zero or less.
+- procedure: Enter at a close at the n-day high; leave at a close at or under a stop that only rises, the middle of the n-day range of closes. Monthly membership. Decided at close t, traded at close t+1.
+- data: coinbase-daily-<COIN>-USD (all archived dollar coins, dead ones included) · min n: 1500
+- pass: t >= 2.5, both halves positive, Sharpe above bitcoin's.
+- controls: Taken from the published idea of trend ensembles on coins; the look-backs are the usual ones and were not searched here. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
+- harness: b40_coin_trend
+- result X-1c149fe1: not_supported — coin breakouts, long or cash: +7.4% a year, Sharpe 0.85, worst drawdown -15%, against BTC +38.3%, 0.84, -77%; left after BTC and the basket +5.0% a year (t 2.2); halves +6.4% and +3.7%; 8% invested on average
+- note: prior 0.35; registered with its code before any result.
+
+### T-1124 · own-january-bounce-of-last-years-losers
+
+**Claim.** From 2001 to 2026, the tenth of S&P 500 members with the worst return for the year to mid-December, bought at December's third-last close and sold at January's tenth close, beats the average member by more than its 0.2% cost.
+
+- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
+- statistic: Mean yearly excess, net.
+- null: Mean is zero or less.
+- procedure: Point-in-time members priced at $5 or more; equal weight; a stock that stops trading is kept at its last price.
+- data: daily-history-<SYM>, fja-sp500-components, wikipedia-sp500-changes · min n: 20
+- pass: t >= 2.0, both halves positive, at least 60% of years positive.
+- controls: One trade a year, so the bar on t is lower and the year count is added; removed members without prices are missing, which flatters the losers. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
+- harness: b40_january_losers
+- result X-30241331: not_supported — last year's worst tenth of the S&P 500 beat the average member by +0.96% net from the third-last December close to the tenth January close (t 1.1, 26 years, won 50%); halves +1.39% and +0.53%; last ten years +1.74%
+- note: prior 0.3; registered with its code before any result.
+
+### T-1125 · own-quiet-volume-crash-bounce
+
+**Claim.** An S&P 500 member that falls 8% or more against the average member on less than twice its usual volume beats the average member by at least 0.5% net from the next open to the fifth close after the fall, 2005 to 2026.
+
+- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
+- statistic: Mean net excess per event, clustered by day.
+- null: Mean is zero or less.
+- procedure: Usual volume = median of the 60 sessions before. No overlapping trades in one stock. Heavy-volume falls reported beside it. 0.2% cost.
+- data: daily-history-<SYM>, fja-sp500-components, wikipedia-sp500-changes · min n: 200
+- pass: Mean >= 0.5%, t >= 2.5, both halves positive.
+- controls: Reported without 2008, 2009 and 2020. Stocks removed after collapses may be missing. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
+- harness: b40_quiet_drop
+- result X-cb01dcdc: not_supported — S&P 500 stocks down 8% against the market on ordinary volume, next open, five sessions: +1.29% net a trade over the average member (t 2.1 by day, 1185 trades on 492 days), median +0.50%; halves +1.79% and +0.73%; on heavy volume -0.22% (t -1.0, 3498)
+- note: prior 0.2; registered with its code before any result.
+
+### T-1126 · own-loud-jump-drift-forty-sessions
+
+**Claim.** An S&P 500 member that rises 8% or more against the average member on at least three times its usual volume, closing in the top quarter of its range, beats the average member by at least 0.5% net from the next open over 40 sessions, 2005 to 2026.
+
+- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
+- statistic: Mean net excess per event, clustered by day and by month.
+- null: Mean is zero or less.
+- procedure: As the quiet-fall test, 40 sessions.
+- data: daily-history-<SYM>, fja-sp500-components, wikipedia-sp500-changes · min n: 400
+- pass: Mean >= 0.5%, t >= 2.5 by day and by month, both halves positive.
+- controls: Close to earnings drift, read from price alone. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
+- harness: b40_loud_jump
+- result X-35cee0aa: not_supported — S&P 500 stocks up 8% against the market on triple volume and a strong close, next open, 40 sessions: -0.26% net a trade over the average member (t -0.5 by day, 1211 trades on 908 days), median -0.85%; halves +0.12% and -0.58%; t by month -0.4
+- note: prior 0.2; registered with its code before any result.
+
 ### T-1127 · own-equal-risk-stocks-bonds-gold
 
 **Claim.** From 2004-11 to 2026-12, SPY, IEF and GLD held in inverse proportion to their 60-session volatility, reset monthly, has a higher Sharpe ratio than SPY.
@@ -8384,7 +8474,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (151)
+## Untested (145)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10272,91 +10362,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Same-second matching removes the age of the window. Three quiet seconds are asked of both groups, so that the group which has just narrowed is not compared at the moment a quote jumped. The share of wide windows that never narrowed is reported by coin. One Holm family with updown5-bid-result-by-width-at-placement.
 - note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1121 · own-long-bitcoin-short-seasoned-altcoins
-
-**Claim.** From 2019-01 to 2026-10, long bitcoin and short an equal-weight basket of the 30 busiest Coinbase coins listed at least 180 days (bitcoin, ether, stable and wrapped coins left out), reset monthly, earns a positive mean monthly return after 0.6% of trading and 0.4% of funding a month.
-
-- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
-- statistic: Mean monthly net return, Newey-West lag 2.
-- null: Mean is zero or less.
-- procedure: Members by 30-day dollar volume one day before the month's first close; trade at that close, untouched until the next. A dead coin stays at its last price.
-- data: coinbase-daily-<COIN>-USD (all archived dollar coins, dead ones included) · min n: 80
-- pass: t >= 2.5, both halves positive.
-- controls: Worst months, drawdown and years are printed; funding is assumed, not measured, and a short needs a US-legal perp for the coin. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
-- harness: b40_alt_bleed
-- note: prior 0.35; registered with its code before any result.
-
-### T-1122 · own-short-new-coinbase-listings-vs-bitcoin
-
-**Claim.** A coin newly listed on Coinbase from 2019-07 on trails bitcoin over the 60 days after its sixth daily close by more than 2%.
-
-- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
-- statistic: Mean per listing of bitcoin's return less the coin's, less 2%, clustered by month.
-- null: Mean is zero or less.
-- procedure: Entry at the sixth daily close, exit 60 days later; dead coins at last price; BTC, ETH, stable and wrapped coins left out.
-- data: coinbase-daily-<COIN>-USD (all archived dollar coins, dead ones included) · min n: 150
-- pass: t >= 2.5, both halves positive, median positive.
-- controls: Many new coins cannot be shorted: a pass is first a rule about what not to buy. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
-- harness: b40_listing_fade
-- note: prior 0.45; registered with its code before any result.
-
-### T-1123 · own-altcoin-breakout-ensemble-long-or-cash
-
-**Claim.** From 2019, holding the 20 busiest Coinbase coins only while five breakout rules (10, 20, 30, 60, 90 days) say so, sized to 25% yearly volatility and never above fully invested, earns a return that bitcoin and an equal-weight basket of the same coins do not explain, after 30 bp a side.
-
-- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
-- statistic: Intercept of daily net returns on bitcoin and the basket, Newey-West lag 10.
-- null: Intercept is zero or less.
-- procedure: Enter at a close at the n-day high; leave at a close at or under a stop that only rises, the middle of the n-day range of closes. Monthly membership. Decided at close t, traded at close t+1.
-- data: coinbase-daily-<COIN>-USD (all archived dollar coins, dead ones included) · min n: 1500
-- pass: t >= 2.5, both halves positive, Sharpe above bitcoin's.
-- controls: Taken from the published idea of trend ensembles on coins; the look-backs are the usual ones and were not searched here. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
-- harness: b40_coin_trend
-- note: prior 0.35; registered with its code before any result.
-
-### T-1124 · own-january-bounce-of-last-years-losers
-
-**Claim.** From 2001 to 2026, the tenth of S&P 500 members with the worst return for the year to mid-December, bought at December's third-last close and sold at January's tenth close, beats the average member by more than its 0.2% cost.
-
-- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
-- statistic: Mean yearly excess, net.
-- null: Mean is zero or less.
-- procedure: Point-in-time members priced at $5 or more; equal weight; a stock that stops trading is kept at its last price.
-- data: daily-history-<SYM>, fja-sp500-components, wikipedia-sp500-changes · min n: 20
-- pass: t >= 2.0, both halves positive, at least 60% of years positive.
-- controls: One trade a year, so the bar on t is lower and the year count is added; removed members without prices are missing, which flatters the losers. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
-- harness: b40_january_losers
-- note: prior 0.3; registered with its code before any result.
-
-### T-1125 · own-quiet-volume-crash-bounce
-
-**Claim.** An S&P 500 member that falls 8% or more against the average member on less than twice its usual volume beats the average member by at least 0.5% net from the next open to the fifth close after the fall, 2005 to 2026.
-
-- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
-- statistic: Mean net excess per event, clustered by day.
-- null: Mean is zero or less.
-- procedure: Usual volume = median of the 60 sessions before. No overlapping trades in one stock. Heavy-volume falls reported beside it. 0.2% cost.
-- data: daily-history-<SYM>, fja-sp500-components, wikipedia-sp500-changes · min n: 200
-- pass: Mean >= 0.5%, t >= 2.5, both halves positive.
-- controls: Reported without 2008, 2009 and 2020. Stocks removed after collapses may be missing. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
-- harness: b40_quiet_drop
-- note: prior 0.2; registered with its code before any result.
-
-### T-1126 · own-loud-jump-drift-forty-sessions
-
-**Claim.** An S&P 500 member that rises 8% or more against the average member on at least three times its usual volume, closing in the top quarter of its range, beats the average member by at least 0.5% net from the next open over 40 sessions, 2005 to 2026.
-
-- kind: underlying-strategy · origin: Mandel's own ideas, asked for by the user 2026-12-27
-- statistic: Mean net excess per event, clustered by day and by month.
-- null: Mean is zero or less.
-- procedure: As the quiet-fall test, 40 sessions.
-- data: daily-history-<SYM>, fja-sp500-components, wikipedia-sp500-changes · min n: 400
-- pass: Mean >= 0.5%, t >= 2.5 by day and by month, both halves positive.
-- controls: Close to earnings drift, read from price alone. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row.
-- harness: b40_loud_jump
-- note: prior 0.2; registered with its code before any result.
-
-## Blocked (346)
+## Blocked (347)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15182,6 +15188,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The reference stamp must be at or before the placement minute. Names and dates of 30 pairs checked by hand. Voided matches are listed apart at what they paid. The international book is a read-only price reference and is never traded. The final mark is the reference two minutes or more before the start, so a late start cannot leak play into it.
 - blocked on: Paired minute books with US prints and size.
 - note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1128 · own-quiet-volume-fall-outside-the-index
+
+**Claim.** Outside the S&P 500, a US stock that falls 8% or more against the average stock on less than twice its usual volume beats the average stock by at least 0.5% net from the next open to the fifth close after the fall.
+
+- kind: underlying-strategy · origin: T-1125, near miss: +1.29% net, t 2.1, 1,185 trades
+- statistic: Mean net excess per event, clustered by day; the same for falls on at least twice usual volume beside it.
+- null: Mean is zero or less.
+- procedure: Rule of T-1125 frozen (batch40_own_ideas.shocks, kind 'down'): move against the equal-weight mean of eligible stocks that day; usual volume = median of the 60 sessions before; price $5 or more; no overlapping trades in a stock; next open to the close five sessions after the fall. Eligible: median daily dollar volume of the 60 sessions before at least $5 million, not an S&P 500 member that day. Cost 0.4% round trip.
+- data: daytrader's daily bars for its US stock universe · min n: 1000
+- pass: Mean at least 0.5%, t >= 2.5 by day, both halves positive, and positive without 2020.
+- controls: State whether delisted stocks are in the panel; a pass on survivors only is recorded as inconclusive. One read, no other threshold.
+- blocked on: daytrader runs it on its own daily bars
+- note: prior 0.2; stocks not looked at by T-1125.
 
 ## Parked (25)
 
