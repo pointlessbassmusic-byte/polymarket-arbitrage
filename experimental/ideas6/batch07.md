@@ -13,3 +13,8 @@ A: against the equal-weight basket of the same listed funds, all months, gross, 
 B: against the US market (Mkt-RF), all months, gross, t >= 1.
 C: against the basket, 2010-01 on, net of 10 bp a side, t >= 1.
 Decision: 6.1 becomes a forward record only if 7.1 passes. 7.2 alone cannot carry it.
+
+## 7.2 scored (2026-12-27): fails
+Sector funds, 2000 to 2026: +15.0 bp a month over the basket (t 1.64, bar 2), +18.0 over the market (t 1.95), net since 2010 +6.6 (t 0.73, bar 1). 6.1% a
+year against 9.0%, worst fall 10% against 49%, 55% invested. The same picture as 6.1: less risk, less return, no proof of extra return.
+7.1 waits for Mandel's run.
