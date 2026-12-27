@@ -1,28 +1,28 @@
 {
  "test": "PS-022",
  "status": "complete",
- "kalshi_calls_total": 1225,
- "public_calls_total": 6688,
- "polls": 1583,
+ "kalshi_calls_total": 1250,
+ "public_calls_total": 6827,
+ "polls": 1608,
  "windows_skipped_on_error": 16,
  "failed_reads": 105,
  "last_error": "HttpError: 404 on public GET gateway.polymarket.us/v1/markets/cpc-btc-updown-15m-2026-12-25-1400z/book: not retried | window KXBTC15M-26DEC250915-15 / cpc-btc-updown-15m-2026-12-25-1400z",
- "windows": 64,
- "valid_polls": 1433,
+ "windows": 65,
+ "valid_polls": 1453,
  "dropped": {
-  "one-sided": 149,
+  "one-sided": 154,
   "copy older than 2.5 s at the Kalshi read": 1
  },
- "mid_diff_mean_c": -0.034,
- "mid_diff_sd_c": 1.524,
+ "mid_diff_mean_c": -0.035,
+ "mid_diff_sd_c": 1.519,
  "spread_kalshi_c": 0.81,
  "spread_pm_c": 1.04,
- "copy_age_median_s": 0.82,
+ "copy_age_median_s": 0.83,
  "f11": {
-  "share_gap_pos": 0.0237,
-  "share_gap_1c": 0.0077,
-  "share_gap_1c_size10": 0.0077,
-  "share_gap_1c_size100": 0.0042,
+  "share_gap_pos": 0.0234,
+  "share_gap_1c": 0.0076,
+  "share_gap_1c_size10": 0.0076,
+  "share_gap_1c_size100": 0.0041,
   "windows_with_gap": 10,
   "max_gap_c": 9.03,
   "gap_c_sorted_top": [
@@ -45,10 +45,10 @@
   }
  },
  "f0695": {
-  "share_gap_pos": 0.0412,
-  "share_gap_1c": 0.0154,
-  "share_gap_1c_size10": 0.0154,
-  "share_gap_1c_size100": 0.0112,
+  "share_gap_pos": 0.0413,
+  "share_gap_1c": 0.0151,
+  "share_gap_1c_size10": 0.0151,
+  "share_gap_1c_size100": 0.011,
   "windows_with_gap": 17,
   "max_gap_c": 10.0,
   "gap_c_sorted_top": [
@@ -80,11 +80,11 @@
   }
  },
  "f0695r": {
-  "share_gap_pos": 0.0823,
-  "share_gap_1c": 0.0272,
-  "share_gap_1c_size10": 0.0265,
-  "share_gap_1c_size100": 0.0195,
-  "windows_with_gap": 27,
+  "share_gap_pos": 0.0819,
+  "share_gap_1c": 0.0275,
+  "share_gap_1c_size10": 0.0268,
+  "share_gap_1c_size100": 0.02,
+  "windows_with_gap": 28,
   "max_gap_c": 11.15,
   "gap_c_sorted_top": [
    11.2,
@@ -108,12 +108,12 @@
    2.0,
    1.9
   ],
-  "size_at_gap_median": 264.86,
+  "size_at_gap_median": 278.38,
   "run_lengths": {
-   "1": 35,
+   "1": 36,
    "2": 2
   }
  },
  "first_half_share_gap_1c_size10_f11": 0.0098,
- "second_half_share_gap_1c_size10_f11": 0.0056
+ "second_half_share_gap_1c_size10_f11": 0.0054
 }
