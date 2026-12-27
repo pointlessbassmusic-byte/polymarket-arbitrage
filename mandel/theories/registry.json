@@ -48583,9 +48583,11 @@
     "b40_alt_bleed"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-45b4fd91"
+   ],
    "parent": "",
    "notes": "prior 0.35; registered with its code before any result."
   },
@@ -48610,9 +48612,11 @@
     "b40_listing_fade"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-e41f3e90"
+   ],
    "parent": "",
    "notes": "prior 0.45; registered with its code before any result."
   },
@@ -48637,9 +48641,11 @@
     "b40_coin_trend"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-1c149fe1"
+   ],
    "parent": "",
    "notes": "prior 0.35; registered with its code before any result."
   },
