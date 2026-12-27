@@ -46058,11 +46058,15 @@
     "pass": "Mean net > 0 with one-sided p < 0.05 clustered by night for QQQ, and mean net > 0 for SPY. If fewer than 1% of marks trigger, record 'priced from the future' and close the question.",
     "controls": "Stale quotes older than 60 s at the signal dropped and counted: a stale quote is the likeliest false gap. Leak check: the result must not depend on entering before t+60 s; the zero-delay number is reported as an upper bound only. One threshold, no grid. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows."
    },
-   "experiments": [],
+   "experiments": [
+    "b45_night_lag"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-86c306e5"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "nightstocks",

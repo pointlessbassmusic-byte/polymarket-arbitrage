@@ -75341,6 +75341,23 @@
    "parked_reason": "",
    "in_git": false,
    "schema": ""
+  },
+  "night-lag-2026-12-27": {
+   "name": "night-lag-2026-12-27",
+   "kind": "data",
+   "path": "mandel/archive/data/night-lag-2026-12-27.jsonl.gz",
+   "created_at": "2026-12-27T13:48:45.980050+00:00",
+   "rows": 4672,
+   "bytes": 93922,
+   "sha256": "8834cc98f7aa6d42197aff40248e3d147705b7eb928e92abffd26685ef84283b",
+   "tags": [
+    "alpaca",
+    "overnight"
+   ],
+   "recipe": "mandel.data.night_lag: derived basis-point rows, Alpaca feed=boats and sip quotes, Yahoo 60m futures and dividends; no prices kept",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": ""
   }
  }
 }

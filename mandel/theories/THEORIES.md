@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `023e3ebce88e3473`). 1067 theories. supported 90, not_supported 398, inconclusive 73, untested 134, blocked 347, parked 25.
+Rendered from `registry.json` (hash `fa5d685a1a911d5b`). 1067 theories. supported 90, not_supported 399, inconclusive 73, untested 133, blocked 347, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1417,7 +1417,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-6e45b117: supported — the reversal side opens +0.75c (t 3.7, n 9966) dearer after the third of runs with the largest moves than after the smallest, coin, run length and last minute held fixed; halves +0.89c and +0.66c; raw +0.66c (t 3.1, n 6650). Result less the opening mid by third, smallest first: +0.15c (t 0.2, n 3008), +2.20c (t 2.1, n 3022), +4.19c (t 3.4, n 3097). Reference venue only
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (398)
+## Not Supported (399)
 
 ### T-02 · longshot-bias
 
@@ -7238,6 +7238,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-2ac226c3: not_supported — QQQ and IWM, 2061 nights: pre-market legs +1.01 bp (t 0.9), 15% of the night's +6.70 bp (90% range -19 to 37%); 19:55 to 04:15 +4.48 bp (t 4.1); close to 19:55 +1.22, 04:15 to 08:00 +0.91, 08:00 to 09:25 -0.04, 09:25 to 09:31 +0.13. Label: dark-leg premium. Quote mids, no cost, no trade
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1065 · boats-qqq-vs-nq-implied-gap-night
+
+**Claim.** At hourly marks from 21:00 to 02:00 ET, when Blue Ocean's QQQ mid differs from the NQ-implied price by more than its own half-spread plus 2 bp, trading QQQ at the quote toward NQ earns a positive mean return one hour later at the opposite quote.
+
+- kind: flow · origin: web sweep 2026-12-25 (nightstocks): Blue Ocean QQQ against the Nasdaq future at night, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://bogousslavsky.github.io/files/ITAM_2026_discussion.pdf, https://arxiv.org/pdf/2611.41257
+- statistic: Mean net return per triggered trade in bp, clustered by night; share of marks that trigger.
+- null: Mean net <= 0.
+- procedure: Baseline: QQQ SIP mid at 19:00 ET over NQ at 19:00 (open of the bar stamped 19:00). Implied QQQ(t) = baseline x NQ(open of the bar stamped t), minus the dividend on ex-date nights. Signal from the last valid boats quote at or before t. Enter at the first valid boats ask or bid at or after t+60 s, exit at the opposite quote at t+60 min. NQ roll weeks dropped. SPY against ES is the replication.
+- data: Alpaca feed=boats and feed=sip historical quotes (key on the box); Yahoo 60m NQ=F and ES=F (keyless, archived). · min n: 300
+- pass: Mean net > 0 with one-sided p < 0.05 clustered by night for QQQ, and mean net > 0 for SPY. If fewer than 1% of marks trigger, record 'priced from the future' and close the question.
+- controls: Stale quotes older than 60 s at the signal dropped and counted: a stale quote is the likeliest false gap. Leak check: the result must not depend on entering before t+60 s; the zero-delay number is reported as an upper bound only. One threshold, no grid. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
+- harness: b45_night_lag
+- result X-86c306e5: not_supported — QQQ off the Nasdaq future by more than its half-spread plus 2 bp at 32.8% of 2196 marks; net after 60 s +0.33 bp (t +0.5, 720 trades, 258 nights), with no delay +0.86 bp (t +1.2, 720 trades, 258 nights), mid to mid +2.00 bp (t +2.9, 720 trades, 258 nights); SPY net -0.45 bp (t -0.8, 646 trades, 212 nights) at 29.7% of marks
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1066 · smoothed-overnight-return-forecasts-premium-qqq-iwm
 
 **Claim.** The exponentially weighted average (lambda 1/121 a month) of past overnight log returns forecasts the next quarter's excess return of QQQ and of IWM with a negative sign.
@@ -8712,7 +8727,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (134)
+## Untested (133)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10286,19 +10301,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Polymarket US price history, asset-price history and market records, keyless, 2026-10-27 to 2026-12-24; Coinbase one-minute candles for BTC and ETH · min n: 15000
 - pass: mean >= +0.5c with t >= 3 in both coins, and settled Up minus mid not above 0
 - controls: Stamp offset of 60 s checked on the index before any mean is read. Basis from the past only, since a wrong basis is the one error that does not cancel; also report the mean with the basis set by the strike itself. Bar fixed before the fetch. A maker return is not computed: the history has no size and no trades.
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1065 · boats-qqq-vs-nq-implied-gap-night
-
-**Claim.** At hourly marks from 21:00 to 02:00 ET, when Blue Ocean's QQQ mid differs from the NQ-implied price by more than its own half-spread plus 2 bp, trading QQQ at the quote toward NQ earns a positive mean return one hour later at the opposite quote.
-
-- kind: flow · origin: web sweep 2026-12-25 (nightstocks): Blue Ocean QQQ against the Nasdaq future at night, https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q, https://bogousslavsky.github.io/files/ITAM_2026_discussion.pdf, https://arxiv.org/pdf/2611.41257
-- statistic: Mean net return per triggered trade in bp, clustered by night; share of marks that trigger.
-- null: Mean net <= 0.
-- procedure: Baseline: QQQ SIP mid at 19:00 ET over NQ at 19:00 (open of the bar stamped 19:00). Implied QQQ(t) = baseline x NQ(open of the bar stamped t), minus the dividend on ex-date nights. Signal from the last valid boats quote at or before t. Enter at the first valid boats ask or bid at or after t+60 s, exit at the opposite quote at t+60 min. NQ roll weeks dropped. SPY against ES is the replication.
-- data: Alpaca feed=boats and feed=sip historical quotes (key on the box); Yahoo 60m NQ=F and ES=F (keyless, archived). · min n: 300
-- pass: Mean net > 0 with one-sided p < 0.05 clustered by night for QQQ, and mean net > 0 for SPY. If fewer than 1% of marks trigger, record 'priced from the future' and close the question.
-- controls: Stale quotes older than 60 s at the signal dropped and counted: a stale quote is the likeliest false gap. Leak check: the result must not depend on entering before t+60 s; the zero-delay number is reported as an upper bound only. One threshold, no grid. Overnight family: the 27 tests listed under T-918 plus the later metals-night rows and this lane; BH q 0.10 over the family for funding, Holm over this lane's kept rows.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1068 · pmus-updown5-streak-bid-paper
