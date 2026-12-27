@@ -29,7 +29,7 @@ def load(dirs=("hist2", "hist")):
                 continue
             a, b = (x.strip().lower() for x in m["title"].split(" vs. ", 1))
             h = P.get(m["slug"])
-            out.append({"t": m["start"], "fin": m["fin"], "p": (a, b), "w": m["long"], "g": games(m["score"]), "h": h, "q": at(h, m["start"] - 120) if h else None})
+            out.append({"t": m["start"], "fin": m["fin"], "p": (a, b), "w": m["long"], "g": games(m["score"]), "score": m["score"], "h": h, "q": at(h, m["start"] - 120) if h else None})
     return sorted(out, key=lambda r: r["t"])
 
 
