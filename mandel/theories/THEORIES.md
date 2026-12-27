@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `2235507bc5fc60ef`). 1033 theories. supported 82, not_supported 381, inconclusive 72, untested 140, blocked 333, parked 25.
+Rendered from `registry.json` (hash `4bb64c834f627a7d`). 1054 theories. supported 85, not_supported 381, inconclusive 72, untested 145, blocked 346, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (82)
+## Supported (85)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1296,6 +1296,51 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b33_night_opens
 - result X-43aeaf79: supported — 0 of 212 informative fund-sessions had the first night trade as Yahoo's open; opens more than 5 bp from the listing exchange's cross 18.9% of the time since 2026-12-07 against 15.6% before; highs and lows outside the regular session 0.0%. QQQM's Yahoo open was off by more than 5 bp on 8 of 14 sessions, a Yahoo fault older than the night prints. First read; Yahoo is refetched after five sessions
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1091 · open-size-imbalance-separates-good-fills
+
+**Claim.** On international 5-minute coin markets (read-only reference), bids joined at the best bid at the open while our side was the thinner one (lowest third of size imbalance) are worth at least 1c less 60 seconds later than bids joined while it was the thicker one (highest third), counting every accepted order.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Thin own side at the open: skip that bid, https://arxiv.org/pdf/2502.18625, https://arxiv.org/pdf/1512.03492, https://arxiv.org/pdf/1610.00261, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets
+- statistic: Mean of (mid 60 s after placement minus bid price) over all accepted orders, lowest third of I minus highest third, cents, clustered by window time. I = (size at our bid - size at our ask) / (their sum), read one second before placement.
+- null: Difference >= 0
+- procedure: 1. Mirror gate first, before any result is printed: Up bid size equals Down ask size, and Down bid size equals Up ask size, in at least 95% of seconds with both books two-sided. If it fails, stop and report. Prices already pass: Up bid plus Down ask is 100c in over 99.99% of 11.2 million two-sided seconds of the stored cut. 2. All windows, one side per coin and window picked by a fixed seed. 3. Order: the best bid at the first two-sided tick 6 to 15 s after the open, spread at most 3c; live one second later; accepted if the ask is still above our price. 4. Thirds of I cut on the fit part within coin, then frozen. 5. One read of the held-out part. 6. Sign check on strict fills: the ask comes to our price within 40 s; mark 60 s after the fill. 7. Reported only: ten groups of I with fill share, result per fill and result per order; reversal bids after runs of three or more.
+- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), all seven coins, 2026-04-05 to 2026-05-18; columns su, sd, sau, sad and the four prices. Fit part: windows that start before 2026-05-04 00:00 UTC. Held-out part: 2026-05-04 to 2026-05-18, read once. · min n: 12000
+- pass: Held-out difference <= -1.0c with t <= -2.5 after Holm, same sign on the fit part, on BTC, ETH and SOL pooled, and on strict fills
+- controls: The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. Placebo: I read from the same coin's window before. Holm correction across this lane's three tests that read the held-out days. A pass allows skipping bids and nothing else; the mean of the kept bids under strict fills is printed, and if it is below zero the record says that placing nothing beats it. Reference venue only.
+- harness: b39_thin_side
+- result X-22dbfb10: supported — bids joined on the thin side less those on the thick side, 60 s later, held-out days: -2.69c (t -7.2, n 10688) (thin -0.04c, thick +2.65c); fit days -1.28c (t -5.3, n 25455); BTC, ETH and SOL -1.38c (t -3.0, n 6530); strict fills -0.76c (t -1.6, n 7140); placebo -0.55c (t -1.4, n 10631). Bids kept by the skip, strict fills, per order: -3.07c (t -19.1, n 10532). Sizes mirror in 99.9% of seconds. Reference venue only
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1092 · open-queue-imbalance-next-mid-move
+
+**Claim.** In the first 60 seconds of international 5-minute BTC, ETH and SOL windows (read-only reference), size imbalance at the best quotes calls the direction of the next mid change with an area under the ROC curve of at least 0.55 for each coin on held-out days.
+
+- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Does size at the best quotes call the next price change?, https://arxiv.org/pdf/1512.03492, https://arxiv.org/pdf/1011.6402, https://arxiv.org/pdf/2602.00776, https://arxiv.org/pdf/2108.09750
+- statistic: ROC area of I for the sign of the first mid change after the look, within 10 s, by coin. Reported: mean move in cents by tenth of I; share of looks with no change.
+- null: Area <= 0.52 in at least one coin
+- procedure: 1. Mirror gate first, before any result is printed: Up bid size equals Down ask size, and Down bid size equals Up ask size, in at least 95% of seconds with both books two-sided. If it fails, stop and report. Prices already pass: Up bid plus Down ask is 100c in over 99.99% of 11.2 million two-sided seconds of the stored cut. 2. One look a window at a second drawn from 5 to 60 by a fixed seed; two-sided book, spread at most 3c. 3. I from that second; the first mid that differs in the ten seconds after. 4. Nothing is fitted. 5. Print the area of the last mid change before the look, and the area of I among looks where the last change was up and where it was down. 6. Print the mean move beside half the spread and beside 0.0695 p(1-p).
+- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), BTC, ETH and SOL. Fit part: windows that start before 2026-05-04 00:00 UTC. Held-out part: 2026-05-04 to 2026-05-18, read once. · min n: 9000
+- pass: Held-out area >= 0.55 in each of the three coins, lower 95% limit (days resampled) above 0.52, and above 0.52 within both groups of the last price change
+- controls: The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. At least 3,000 looks a coin. Looks with no change are dropped and counted. Placebo: I of the same second in the window before. Holm correction across this lane's three tests on the held-out days. A pass is a fact about the book and no trade.
+- harness: b39_next_move
+- result X-a724ab18: supported — area under the curve of size imbalance for the next price move, held-out days: BTC 0.739 (0.725 to 0.753, n 3834; after an up move 0.731, after a down move 0.738; placebo 0.490); ETH 0.690 (0.669 to 0.711, n 3827; after an up move 0.686, after a down move 0.678; placebo 0.506); SOL 0.598 (0.582 to 0.616, n 3112; after an up move 0.578, after a down move 0.615; placebo 0.489). Mean move -1.27c in the lowest tenth and +1.55c in the highest, beside half a spread of 0.64c and a taker fee of 1.59c. Sizes mirror in 99.9% of seconds. Reference venue only
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1094 · streak-open-lean-grows-with-run-size
+
+**Claim.** On international 5-minute coin markets (read-only reference), after three or more same-way windows the reversal side's opening mid is at least 0.5c higher in the third of runs with the largest move against recent volatility than in the third with the smallest.
+
+- kind: flow · origin: web sweep 2026-12-26 (streakbooks): Is the open lean a habit or a forecast?, https://www.stat.berkeley.edu/~aldous/157/Papers/croson.pdf, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets
+- statistic: Difference in mean opening mid, top third minus bottom third of size, cents, from a regression with coin, run length (3, 4, 5 or more) and the last minute's signed move held fixed; clustered by window time.
+- null: Difference <= 0
+- procedure: 1. T-1058's rows for BTC, ETH, SOL, XRP and DOGE. 2. Size = absolute log move over the run, divided by the root mean square of the previous 288 five-minute returns times the root of the run length (T-1054's measure), from one-minute candles that closed by the open. 3. Thirds within coin and run length over all days. 4. One read. 5. Reported only: the raw difference, and settled minus mid by third.
+- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), stored cut, 2026-03-24 (BTC) or 2026-04-05 to 2026-05-18; Coinbase one-minute candles on disk. · min n: 9000
+- pass: Difference >= 0.5c with t >= 2.5, and above zero in both halves by date
+- controls: The pooled lean was seen, this split was not. No third may be picked for a trade from this output. Read T-1054 on its own terms. Reference venue only.
+- harness: b39_run_size
+- result X-6e45b117: supported — the reversal side opens +0.75c (t 3.7, n 9966) dearer after the third of runs with the largest moves than after the smallest, coin, run length and last minute held fixed; halves +0.89c and +0.66c; raw +0.66c (t 3.1, n 6650). Result less the opening mid by third, smallest first: +0.15c (t 0.2, n 3008), +2.20c (t 2.1, n 3022), +4.19c (t 3.4, n 3097). Reference venue only
+- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Not Supported (381)
 
@@ -8324,7 +8369,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (140)
+## Untested (145)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10082,32 +10127,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Block trades out. Favourite set before the trade. The markouts count every print as our fill, so their level is an upper bound and is not judged here; that belongs to T-828.
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1091 · open-size-imbalance-separates-good-fills
-
-**Claim.** On international 5-minute coin markets (read-only reference), bids joined at the best bid at the open while our side was the thinner one (lowest third of size imbalance) are worth at least 1c less 60 seconds later than bids joined while it was the thicker one (highest third), counting every accepted order.
-
-- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Thin own side at the open: skip that bid, https://arxiv.org/pdf/2502.18625, https://arxiv.org/pdf/1512.03492, https://arxiv.org/pdf/1610.00261, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets
-- statistic: Mean of (mid 60 s after placement minus bid price) over all accepted orders, lowest third of I minus highest third, cents, clustered by window time. I = (size at our bid - size at our ask) / (their sum), read one second before placement.
-- null: Difference >= 0
-- procedure: 1. Mirror gate first, before any result is printed: Up bid size equals Down ask size, and Down bid size equals Up ask size, in at least 95% of seconds with both books two-sided. If it fails, stop and report. Prices already pass: Up bid plus Down ask is 100c in over 99.99% of 11.2 million two-sided seconds of the stored cut. 2. All windows, one side per coin and window picked by a fixed seed. 3. Order: the best bid at the first two-sided tick 6 to 15 s after the open, spread at most 3c; live one second later; accepted if the ask is still above our price. 4. Thirds of I cut on the fit part within coin, then frozen. 5. One read of the held-out part. 6. Sign check on strict fills: the ask comes to our price within 40 s; mark 60 s after the fill. 7. Reported only: ten groups of I with fill share, result per fill and result per order; reversal bids after runs of three or more.
-- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), all seven coins, 2026-04-05 to 2026-05-18; columns su, sd, sau, sad and the four prices. Fit part: windows that start before 2026-05-04 00:00 UTC. Held-out part: 2026-05-04 to 2026-05-18, read once. · min n: 12000
-- pass: Held-out difference <= -1.0c with t <= -2.5 after Holm, same sign on the fit part, on BTC, ETH and SOL pooled, and on strict fills
-- controls: The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. Placebo: I read from the same coin's window before. Holm correction across this lane's three tests that read the held-out days. A pass allows skipping bids and nothing else; the mean of the kept bids under strict fills is printed, and if it is below zero the record says that placing nothing beats it. Reference venue only.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1092 · open-queue-imbalance-next-mid-move
-
-**Claim.** In the first 60 seconds of international 5-minute BTC, ETH and SOL windows (read-only reference), size imbalance at the best quotes calls the direction of the next mid change with an area under the ROC curve of at least 0.55 for each coin on held-out days.
-
-- kind: market-structure · origin: web sweep 2026-12-26 (streakbooks): Does size at the best quotes call the next price change?, https://arxiv.org/pdf/1512.03492, https://arxiv.org/pdf/1011.6402, https://arxiv.org/pdf/2602.00776, https://arxiv.org/pdf/2108.09750
-- statistic: ROC area of I for the sign of the first mid change after the look, within 10 s, by coin. Reported: mean move in cents by tenth of I; share of looks with no change.
-- null: Area <= 0.52 in at least one coin
-- procedure: 1. Mirror gate first, before any result is printed: Up bid size equals Down ask size, and Down bid size equals Up ask size, in at least 95% of seconds with both books two-sided. If it fails, stop and report. Prices already pass: Up bid plus Down ask is 100c in over 99.99% of 11.2 million two-sided seconds of the stored cut. 2. One look a window at a second drawn from 5 to 60 by a fixed seed; two-sided book, spread at most 3c. 3. I from that second; the first mid that differs in the ten seconds after. 4. Nothing is fitted. 5. Print the area of the last mid change before the look, and the area of I among looks where the last change was up and where it was down. 6. Print the mean move beside half the spread and beside 0.0695 p(1-p).
-- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), BTC, ETH and SOL. Fit part: windows that start before 2026-05-04 00:00 UTC. Held-out part: 2026-05-04 to 2026-05-18, read once. · min n: 9000
-- pass: Held-out area >= 0.55 in each of the three coins, lower 95% limit (days resampled) above 0.52, and above 0.52 within both groups of the last price change
-- controls: The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. At least 3,000 looks a coin. Looks with no change are dropped and counted. Placebo: I of the same second in the window before. Holm correction across this lane's three tests on the held-out days. A pass is a fact about the book and no trade.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1093 · print-counted-queue-places-streak-bid-between-bounds
 
 **Claim.** For reversal bids joined at the open after three or more same-way windows on international BTC, ETH and SOL 5-minute markets (read-only reference), fills counted by working printed contracts off the size shown ahead of us have a 60-second result nearer the worst-case bound than the every-order-filled bound.
@@ -10119,19 +10138,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), BTC, ETH and SOL, sizes at the best bid; public prints of the same markets from the venue's keyless v2 trades route, by condition id. · min n: 1000
 - pass: At least 1,000 windows with a complete print walk; bounds at least 1c apart; position below 0.5 with its upper 90% limit below 0.8. Bounds under 1c apart, or a walk that fails in over 10% of windows: inconclusive
 - controls: Shifts of 0 and 5 s are printed. If the position with cancels credited is on the other side of 0.5, the record says inconclusive. Queue size check: the two tokens' mirrored sizes must agree in 95% of seconds. Settled results are printed and not judged, because both bounds' settled means have been read. No strategy verdict is drawn; the number tells which bound to use when other resting bids are read. Reference venue only.
-- note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1094 · streak-open-lean-grows-with-run-size
-
-**Claim.** On international 5-minute coin markets (read-only reference), after three or more same-way windows the reversal side's opening mid is at least 0.5c higher in the third of runs with the largest move against recent volatility than in the third with the smallest.
-
-- kind: flow · origin: web sweep 2026-12-26 (streakbooks): Is the open lean a habit or a forecast?, https://www.stat.berkeley.edu/~aldous/157/Papers/croson.pdf, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets
-- statistic: Difference in mean opening mid, top third minus bottom third of size, cents, from a regression with coin, run length (3, 4, 5 or more) and the last minute's signed move held fixed; clustered by window time.
-- null: Difference <= 0
-- procedure: 1. T-1058's rows for BTC, ETH, SOL, XRP and DOGE. 2. Size = absolute log move over the run, divided by the root mean square of the previous 288 five-minute returns times the root of the run length (T-1054's measure), from one-minute candles that closed by the open. 3. Thirds within coin and run length over all days. 4. One read. 5. Reported only: the raw difference, and settled minus mid by third.
-- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, revision 42d917dc (CC0), stored cut, 2026-03-24 (BTC) or 2026-04-05 to 2026-05-18; Coinbase one-minute candles on disk. · min n: 9000
-- pass: Difference >= 0.5c with t >= 2.5, and above zero in both halves by date
-- controls: The pooled lean was seen, this split was not. No third may be picked for a trade from this output. Read T-1054 on its own terms. Reference venue only.
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1095 · imbalance-flip-cancel-beats-random-cancel
@@ -10147,7 +10153,111 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The files carry no quote age. A window is left out when all prices and sizes stand still for the ten seconds before placement. Run only if the next-move test passes. Holm correction across this lane's three tests on the held-out days. The rule only cancels; it never re-enters. If the rule's own mean is still below zero, the record says that placing nothing beats it. Reference venue only.
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (333)
+### T-1100 · ig-corporate-turn-of-month-hedged-credit-leg
+
+**Claim.** From 2010-12 to 2026-11, VCIT hedged with its trailing IEF and SPY betas earns more from the T-4 close to the T+5 close around month end than over the same number of ordinary sessions, and the window alone earns at least 5 bp a month net.
+
+- kind: flow · origin: web sweep 2026-12-27 (monthendbonds): Corporate credit leg over the turn of the month, hedged for Treasuries and stocks, https://seanshin.com/papers/recurring-demand-corporate-bonds.pdf, https://paperswithbacktest.com/strategies/recurring-demand-for-corporate-bonds, https://www.dimensional.com/us-en/insights/the-hidden-costs-of-index-reconstitution-bond-edition, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf
+- statistic: (a) Mean over months of the nine-session hedged window return minus nine times that cycle's mean hedged daily return outside the window, bp. (b) Mean hedged window return net of 5 bp.
+- null: (a) is zero or less; (b) is below 5 bp.
+- procedure: Adjusted closes; T is the last NYSE session of the month. Two-regressor least squares on IEF and SPY over the 252 sessions ending at T-4, fixed for the window; for the other sessions use the beta set at the previous entry. Charge a flat 5 bp a month. Bootstrap in blocks of 3 months. Halves split at 2018-12. Report: IEF-only hedge; months from 2025-01 alone with a 90% interval; the window without the last session (since T-908 already read it); LQD 2003-2010, where the paper expects nothing; VCSH and VCLT if fetched.
+- data: daily-history-VCIT, LQD, IEF, SPY (archived). · min n: 180
+- pass: (a) above zero with one-sided p < 0.05 after Holm over this and the first-session test, positive in both halves, and (b) at least 5 bp on the point estimate.
+- controls: Label a pass 'replicates in the paper's own sample with a stock hedge', never as new evidence. No sleeve may use it before a forward record. No other window may be tried.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1101 · ig-corporate-first-session-credit-residual
+
+**Claim.** On the first NYSE session of the month, VCIT less its trailing IEF and SPY betas returns at least 3 bp more than on sessions outside the T-4 to T+5 window, 2010-12 to 2026-11, both halves positive.
+
+- kind: flow · origin: web sweep 2026-12-27 (monthendbonds): Corporate funds on the first session of the month, https://seanshin.com/papers/recurring-demand-corporate-bonds.pdf, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf, https://www.dimensional.com/us-en/insights/the-hidden-costs-of-index-reconstitution-bond-edition
+- statistic: Mean first-session hedged residual minus the mean residual of sessions outside the T-4 to T+5 window, bp.
+- null: Difference is zero or less.
+- procedure: Adjusted closes, close to close. Betas on IEF and SPY from the 252 sessions ending on the last session of the prior month. Circular block bootstrap, 21 sessions. Halves split at 2018-12. Report each session from T-4 to T+5, the run without January, LQD from 2003, and the figure net of 4 bp.
+- data: daily-history-VCIT, LQD, MBB, IEF, SPY (archived). · min n: 180
+- pass: Gross difference at least 3 bp, one-sided p < 0.05 after Holm with the window test, both halves positive.
+- controls: Payroll and ISM days cluster here, so report the run without days that carry them. The per-session table is descriptive and picks no new day. A gross pass at 3 bp does not pay its cost.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1102 · last-session-bond-day-leg-vs-overnight-leg
+
+**Claim.** On the last NYSE session of the month, the open-to-close excess return of IEF and TIP exceeds their close-to-open excess by at least 4 bp, 2003-12 to 2026-11.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (monthendbonds): Is the last-session bond return earned overnight or in the day?, https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://www.alphainacademia.com/p/recent-academic-research-de8
+- statistic: Mean over month ends of (day excess minus overnight excess), equal weight IEF and TIP, bp; each leg less its own mean on other sessions.
+- null: Difference is zero or less.
+- procedure: Overnight = adjusted close-to-close return minus the raw open-to-close return, so dividends fall in the night. Day = raw open to close. Pooled month-level series, bootstrap in blocks of 3 months. Halves split at 2015-01. Report without bars: TLT, LQD, AGG; before and after 2021-01-14; March, June and September against other months, December apart; SIFMA early closes apart; and the night after the last session.
+- data: daily-history-IEF, TIP, TLT, LQD, AGG (archived; dividends from the adjusted-to-raw ratio). · min n: 270
+- pass: Difference at least 4 bp, one-sided p < 0.05, positive in both halves.
+- controls: Rerun without sessions that open at the prior close and without 2003 to 2005. Scheduled 8:30 releases sit in the night; report month ends without one. The reported rows may not be promoted to findings.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1105 · agency-mortgage-etf-last-session-residual
+
+**Claim.** MBB less its trailing IEF beta returns at least 3 bp more on the last NYSE session of the month than on other sessions, 2008-03 to 2026-09, both halves positive.
+
+- kind: flow · origin: web sweep 2026-12-27 (monthendbonds): Agency mortgage funds on the last session, beyond Treasuries, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf, https://seanshin.com/papers/recurring-demand-corporate-bonds.pdf
+- statistic: Mean last-session residual minus the mean of other sessions, bp.
+- null: Difference is zero or less.
+- procedure: Adjusted closes. IEF beta from the 252 sessions ending the session before. Circular block bootstrap, 21 sessions. Halves split at 2017-06. Report a 63-session beta, an IEF plus SPY hedge, the run without quarter ends, and the run without 2008-09 to 2009-03 and 2020-03.
+- data: daily-history-MBB, IEF, SPY (archived). · min n: 215
+- pass: Difference at least 3 bp gross, one-sided p < 0.05, both halves positive, and the same sign with the 63-session beta.
+- controls: The bar about equals the hedged cost, so a pass maps the flow and funds nothing. The first session is not read as a flow. MUB is left out.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1110 · oddlot-forward-paper-record-2027
+
+**Claim.** Among US exchange-listed issuer cash tenders with odd-lot priority first filed on or after 2027-01-04 whose lowest price is at least 1% above the first close after filing, the logged 99-share paper trades have a positive mean net profit at a 30 dollar fee.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-27 (oddlot): Log each new offer when it is filed, before the outcome, https://www.sec.gov/Archives/edgar/data/0001726445/000119312526480850/d76776dex99a1e.htm, https://specialsitsdigest.com/odd-lot-tender-offers/, https://oddlotarbitrage.com/tender-offer-tracker/, https://www.law.cornell.edu/cfr/text/17/240.13e-4
+- statistic: Mean net dollars per logged offer
+- null: Mean net profit is zero or less
+- procedure: Each business day read new SC TO-I filings. Within one session write: issuer, filing time, type, range, odd-lot clause, record date, expiry, conditions that let the issuer end the offer, close, spread, floor gap and whether the rule fires. The row is then locked. Amendments and the outcome go in new columns. Offers that do not fire, and offers that remove the priority, are logged too. Split-off exchange offers go in a separate table with their own rule and are never pooled.
+- data: EDGAR filings; closing prices; final amendments for settlement · min n: 27
+- pass: No verdict before 27 fired offers with a final status. Then mean net > 0 with one-sided p < 0.05. Stop as not worth the work if after three years the yearly net total at a 30 dollar fee is under 100 dollars. That stop is not a verdict on the claim.
+- controls: Entry is the first close after the row is written. Offers open before 2027-01-04 are excluded. One position of fewer than 100 shares. A missed day is recorded as a gap and its offers are flagged, not backfilled. One writer.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1116 · same-payoff-coins-extra-width-realized-spread
+
+**Claim.** On the international venue's 5-minute markets (read-only reference), taker prints in HYPE, DOGE and BNB books at least 8c wide leave the resting side a mean 60-second realized half-spread at least 2c above that of BTC prints in the same window, and the extra is still above zero at settlement.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): Same payoff, different width: is the extra spread rent, https://cris.huji.ac.il/en/publications/information-effects-on-the-bidask-spread/, https://arxiv.org/pdf/physics/0603084, https://faculty.haas.berkeley.edu/hender/After_Hours_Costs.pdf, https://www.acsu.buffalo.edu/~keechung/MGF743/Readings/Estimation%20of%20the%20bid-ask%20spread%20and%20its%20component.pdf
+- statistic: Primary: taker sign times (print price minus mid 60 s later), in cents, one mean a coin-window, wide coin minus BTC in the same window, averaged by window, t clustered by hour. Second: the same with the settled value in place of the mid. Beside them: effective half-spread, the 10 s mark, prints a window, break-even noise share.
+- null: Primary difference at or below zero.
+- procedure: 1. Windows before 2026-05-04 set the clock offset between prints and quotes; windows from then to 2026-05-18 are the read. 2. Draw 1,500 held-out window starts by a fixed seed; pull all public taker prints of the first 60 s for BTC, HYPE, DOGE and BNB from the v2 trades route by condition id, walking pages back past the open. 3. Keep prints whose book, 3 s before the print, was two-sided, at least 8c wide (3c or less for BTC) and with a mid from 30c to 70c. 4. Turn Down-token prints into Up terms. 5. Mark at the quote 60 s after the print; a missing ask counts as 100c and a missing bid as 0. No order is modelled and no fee is charged: this is the front-of-queue upper bound.
+- data: Quotes and sizes: the public one-second dataset (CC0), prices and sizes already on disk to second 125. Prints: the venue's public v2 trades route, taker rows only. Condition ids from the dataset's market files. Outcome as inferred by the recorder; blanks counted. · min n: 1000
+- pass: At least 1,000 windows with a kept print in BTC and in at least one wide coin: mean difference at least 2c with t at least 2.5, above zero for each of the three coins, and the settled difference not below zero. A passing mark with a settled difference below zero is reported as 'the wide mid flatters the maker', not as a pass.
+- controls: The settled read is there because an idle wide quote may not move after the maker is picked off, which makes its own mid a kind judge. Shift the print clock by 3 s and 6 s and report both. The 30c to 70c band keeps the payoffs alike once prices have drifted. Report the share of wide windows with no print: that is the real price of waiting. Walks that fail in over 10% of windows void the read. The settled standard error is near 1c or more, so it can only veto.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1117 · updown5-bid-result-by-width-at-placement
+
+**Claim.** On international 5-minute ETH, SOL and XRP markets (read-only reference), one-contract bids joined at the best bid 5 s after the open in books 4c or wider earn at least 1c less per order placed over the next 60 s than bids joined in the same coin on the same day at 2c or less, with fills counted from public prints against the size ahead.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): Width at placement as a skip rule on old coin books, https://www.cis.upenn.edu/~mkearns/finread/hollifield-liquid2.pdf, https://arxiv.org/pdf/2502.18625, https://arxiv.org/pdf/2407.16527, https://www.edegan.com/pdfs/Glosten%20Milgrom%20(1985)%20-%20Bid%20Ask%20and%20Transaction%20Prices%20in%20a%20Specialist%20Market%20with%20Heterogeneously%20Informed%20Trades.pdf
+- statistic: Result per order placed (zero if unfilled, else mid 60 s after the fill minus price), wide minus narrow, within coin, day and 10c price band, clustered by quarter hour.
+- null: Difference at or above zero.
+- procedure: One order a coin-window, side by a fixed seed, live one second later, resting 40 s. Stage 1, on disk: all windows, filled only when the ask later stands at or under the bid. If the wide-minus-narrow difference is above zero with t over 2.5, stop: the skip is not supported. Stage 2: 1,500 wide and 1,500 narrow windows drawn from the held-out days by a fixed seed, filled when printed contracts reach the size shown ahead plus one, or at any print below the price, exactly as in T-1093. Stage 2 is judged. For the chart only: 1c, 2 to 3c, 4 to 5c, 6 to 10c, over 10c.
+- data: The archived one-second prices and sizes (seconds 0 to 125), and public v2 prints by condition id for stage 2. · min n: 3000
+- pass: Stage 2 difference at most -1c with t at most -2.5 and below zero in SOL and in XRP. ETH is reported and not judged alone (about 300 wide held-out windows).
+- controls: The bound that fills every order is reported as (mid later minus mid at placement), never as a gate: measured from the bid it contains the half-spread and favours wide books by construction. Day matching is needed because wide SOL and XRP books became far more common in the held-out days. A shuffle of widths within coin and day must show nothing. One Holm family with bid-after-wide-book-narrows-vs-never-wide.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1119 · bid-after-wide-book-narrows-vs-never-wide
+
+**Claim.** On international 5-minute SOL and XRP markets (read-only reference), a bid joined once a book that stood 5c or wider at second 5 has been 3c or narrower for three seconds does at least 0.5c worse per order placed over 60 s than a bid joined at the same second in windows of the same coin that had not been wide up to that second.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): Does the warning linger after a wide book closes up, https://www.nuff.ox.ac.uk/economics/papers/2004/W5/JLargeLimitOBFeb404.pdf, https://www.economics.utoronto.ca/public/workingPapers/tecipa-365.pdf, https://www.edegan.com/pdfs/Glosten%20Milgrom%20(1985)%20-%20Bid%20Ask%20and%20Transaction%20Prices%20in%20a%20Specialist%20Market%20with%20Heterogeneously%20Informed%20Trades.pdf, https://faculty.haas.berkeley.edu/hender/After_Hours_Costs.pdf
+- statistic: Matched difference in result per order placed (coin, second of joining, 10c price band, within 12 hours either side), clustered by quarter hour.
+- null: Difference at or above zero.
+- procedure: Join at the first second from 8 to 60 that ends three straight seconds at 3c or less. Controls: windows at 3c or less at second 5 that had shown no spread of 5c or more up to the joining second and are also at 3c or less for those three seconds; what they do later is not looked at. Average all controls of a match. Filled when the ask later stands at or under the bid. Rest 40 s; mark 60 s after the fill or at second 125, whichever is first, in both groups. The mid's drift from placement is shown beside it.
+- data: The archived one-second bundle. · min n: 3000
+- pass: Difference at most -0.5c with t at most -2.5, and both coins negative. If the 95% interval lies above -0.5c the read is 'waiting is safe', which is as useful.
+- controls: Same-second matching removes the age of the window. Three quiet seconds are asked of both groups, so that the group which has just narrowed is not compared at the moment a quote jumped. The share of wide windows that never narrowed is reported by coin. One Holm family with updown5-bid-result-by-width-at-placement.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (346)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -14791,6 +14901,188 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Reference venue only, no trade. The rule is frozen from T-1058. Days with a price-feed gap or a trading halt are listed and left out before any price is scored. At this sample the standard error is about 0.44c, so a true lean between 0.2c and 1c will most likely end inconclusive. A refutation still has to be seen on Polymarket US's own stream.
 - blocked on: The user's acceptance of the dataset's terms.
 - note: pre-registered from the 2026-12-26 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1103 · month-end-bond-hour-follows-index-snapshot
+
+**Claim.** On the last session of the month, IEF's 15:00 to 16:00 return less its 14:00 to 15:00 return, each net of other sessions, is at least 4 bp higher from 2021-01-14 on than in 2016 to 2020.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (monthendbonds): Does the month-end move follow the index clock from 3 p.m. to 4 p.m.?, https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf, https://www.alphainacademia.com/p/recent-academic-research-de8, https://docs.alpaca.markets/docs/about-market-data-api
+- statistic: Mean of D after the change minus mean of D before it, bp, with D = (15:00 to 15:59:59 excess) minus (14:00 to 15:00 excess).
+- null: Shift is zero or less.
+- procedure: Midpoint of the last consolidated quote at or before 14:00:00, 15:00:00 and 15:59:59 ET; if quotes are missing, the close of the minute bar ending at that time. Excess is over the same hour on the other sessions of the same month. Drop SIFMA early closes. Permute the era label over month ends, 10,000 draws. Report TLT, TIP, LQD, the run without 2020-02 to 2020-05, and one half-hour profile after the primary is scored.
+- data: Alpaca historical consolidated quotes or minute bars from 2016-01 (desk fetch, free plan, older than 15 minutes); SIFMA notices; NYSE calendar. · min n: 100
+- pass: Shift at least 4 bp, one-sided permutation p < 0.05, and the 15:00 to 16:00 excess above zero after the change.
+- controls: Placebo: the same statistic on the 10th session of each month must not pass. False change dates at 2018-07 and 2023-07 are reported. One pair of hours; no search.
+- blocked on: IEF (and TLT, TIP, LQD) minute quotes or bars from 2016-01; SIFMA early-close dates 2016 to 2025
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1104 · ief-last-session-afternoon-forward-paper
+
+**Claim.** From 2027-01-29, IEF bought at the 14:00 ET ask on the last NYSE session of the month and sold in the closing auction earns at least 2 bp a month net over 36 eligible month ends.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-27 (monthendbonds): Frozen forward rule: buy IEF at 14:00 on the last session, sell the close, https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf, https://assets.bbhub.io/professional/sites/10/Bloomberg-Index-Publications-Fixed-Income-Index-Methodology.pdf, https://www.sifma.org/resources/guides-playbooks/holiday-schedule
+- statistic: Mean net return per eligible month end, bp, with a one-sided t test.
+- null: Mean net return is zero or less.
+- procedure: Eligible: last NYSE session of the month with no SIFMA early close. Entry is the best consolidated ask at or before 14:00:00 ET, pulled from history after the close. Exit is the primary listing's closing auction print less 0.5 bp. No filter. Record beside it the 15:00 ask, the prior close and T-576's result. Look once at 24 eligible days for futility only; score at 36.
+- data: Alpaca consolidated quotes and auction prints (free once 15 minutes old); SIFMA schedule. · min n: 36
+- pass: At 36 eligible month ends: mean at least 2 bp net and one-sided p < 0.05. Stop at 24 if the mean is below zero.
+- controls: Nothing changes after 2027-01-29. Quarter ends are shown apart and never dropped. A journalled shadow is enough; do not place a second order that nets against T-576's position. Count this and T-576 as one family.
+- blocked on: Forward month ends from 2027-01-29
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1106 · oddlot-selftender-floor-gap-net-dollars
+
+**Claim.** For US exchange-listed issuer tender offers with odd-lot priority filed from 2001 to 2026 that are not in the public 239-row file, buying 99 shares at the first close after the Schedule TO-I filing when the lowest price the issuer can pay is at least 1% above that close, and tendering them, earns a positive mean net dollar profit per offer after a 30 dollar election fee, with ended offers sold in the market.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-27 (oddlot): Odd-lot self-tender where the lowest possible price is above the market, https://www.law.cornell.edu/cfr/text/17/240.13e-4, https://raw.githubusercontent.com/ArmaanF-dot/Trading-signals/main/reports/oddlot_study.md, https://raw.githubusercontent.com/ArmaanF-dot/Trading-signals/main/data/oddlot/offers.csv, https://ideas.repec.org/a/kap/rqfnac/v56y2021i4d10.1007_s11156-020-00935-4.html
+- statistic: Mean net dollars per offer on 99 shares, and the same as a percent of outlay
+- null: Mean net dollars per offer is zero or less at a 30 dollar fee
+- procedure: Take the frozen list from oddlot-tender-list-completeness-audit. Keep only shares trading on a US exchange on the entry day and offers with a final status. Read price terms, clause, record date, filing time and expiry from the original filing. Entry: official close of the first session after the filing is public. Qualify if floor / close - 1 >= 1%. Exit: final price in the last amendment, read by hand. If the offer ended without a purchase or the priority was removed, sell at the close of the session after that news. If the outcome cannot be read, sell at the close one session after expiry. Charge half the quoted spread, or 25 basis points without a quote, and fees of 0, 30 and 100 dollars in fixed columns; 30 decides. Report beside it: the pooled result with the public-file offers, and a column that enters four sessions before expiry when the gap is still 3% or more.
+- data: EDGAR SC TO-I and SC TO-I/A for terms and settlement; daily closes from Yahoo for live tickers and Alpaca historical bars where a dead symbol is served · min n: 30
+- pass: On the offers outside the public file: at least 30 offers, mean net profit at 30 dollars above zero with one-sided p < 0.05 by bootstrap clustered by filing quarter, and still positive after removing the two best. In addition the pooled 2016-2026 mean must be positive. Under 30 offers the verdict is inconclusive.
+- controls: Outcomes in the public file are already seen and cannot confirm. Offers open on the freeze date are excluded. Cluster by quarter because a market fall ends many offers at once, as in March 2020. Undo splits. One entry rule, one threshold. Offers with no price are counted and reported.
+- blocked on: Offers outside the public file, their outcomes, and prices for dead tickers
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1107 · splitoff-oddlot-99-share-net-dollars
+
+**Claim.** For US split-off exchange offers with odd-lot priority from 2012 to 2026, buying 99 parent shares shortly before expiry, tendering, and selling the subsidiary shares at the first close after actual delivery earns a positive mean return after a 100 dollar fee, both outright and over holding the parent.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-27 (oddlot): Split-off exchange offers: the discount for an odd-lot holder, https://www.sec.gov/Archives/edgar/data/0001613103/000162828026065823/mdt-amendedno4scheduleissu.htm, https://www.sec.gov/Archives/edgar/data/0001613103/000162828026065402/a425-finalexchangeratio108.htm, https://rodalzmann.substack.com/p/no-cap-currently-capped-by-three, https://investors.lennar.com/press-releases/2025/11-26-2025-130116812
+- statistic: Mean net return per offer outright (primary) and over the parent (secondary), with dollars per 99 shares
+- null: Mean net outright return is zero or less
+- procedure: List every SC TO-I in which a parent offers subsidiary shares for its own. Entry: the last close at which a purchase settles at least two sessions before the expiry then scheduled, under the settlement cycle in force that year. Exit: subsidiary close on the first session after the shares are delivered, and three sessions later as a robustness column. Use the final ratio, cash for fractions, half-spreads on both legs and 100 dollars. Also report the ratio x subsidiary close / parent close on the day the ratio is announced, apart for offers at the upper limit and not.
+- data: EDGAR SC TO-I, 425 and final-results releases; daily closes from Yahoo · min n: 15
+- pass: At least 15 offers; mean net outright return >= 3% with one-sided t >= 2.0; mean excess over the parent above zero; and the outright mean still positive without the best offer. With fewer than 15 offers the verdict is inconclusive.
+- controls: List frozen before prices are read. The five offers of 2022-2026 are seen and reported apart. An offer that is extended stays in at the old entry. Offers ended or changed stay in.
+- blocked on: Rule-made list since 2012 and delivery dates
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1108 · oddlot-dutch-clearing-price-complete-list
+
+**Claim.** Over all US exchange-listed issuer Dutch auctions with odd-lot priority from 2001 to 2026, ended ones included, buying 99 shares at the first close after filing and tendering at the lowest price earns a positive mean profit after a 30 dollar fee, with each offer's profit limited to the 5th and 95th percentiles.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-27 (oddlot): Dutch auctions: tender at the lowest price and take the clearing price, https://raw.githubusercontent.com/ArmaanF-dot/Trading-signals/main/data/oddlot/offers.csv, https://raw.githubusercontent.com/ArmaanF-dot/Trading-signals/main/reports/oddlot_study.md, https://ideas.repec.org/a/bla/jfinan/v49y1994i1p291-306.html, https://onlinelibrary.wiley.com/doi/10.1111/j.1475-6803.1993.tb00125.x
+- statistic: Mean net dollars per offer, winsorised at the 5th and 95th percentiles, clustered by issuer and quarter
+- null: Mean net dollars at a 30 dollar fee is zero or less
+- procedure: Same list and entry close as oddlot-selftender-floor-gap-net-dollars, all auctions, no price filter. Assumed instruction: tender at the minimum price. Final price from the last amendment, read by hand where the parser fails. An ended offer is sold at the close of the session after that news. Fees 0, 30 and 100 dollars; 30 decides.
+- data: EDGAR SC TO-I/A final results; Yahoo closes · min n: 150
+- pass: Winsorised mean net profit at 30 dollars > 0 with one-sided p < 0.05, and the unwinsorised mean above zero
+- controls: Winsorise both tails, since cutting only the best offers or only the worst would bias the result. Show the mean percent gap, and the March 2020 offers apart. Missing final prices are read by hand, not dropped.
+- blocked on: 37 final prices and offers of delisted issuers
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1109 · oddlot-tender-list-completeness-audit
+
+**Claim.** A list of all SC TO-I filings from 2015 to 2026 made by rule contains at least 25% more odd-lot-priority offers on exchange-listed common stock than the public file of issuers with a live ticker holds for the same years.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (oddlot): Build the full list first and measure what a survivors-only list hides, https://www.sec.gov/os/accessing-edgar-data, https://raw.githubusercontent.com/ArmaanF-dot/Trading-signals/main/data/oddlot/offers.csv, https://raw.githubusercontent.com/ArmaanF-dot/Trading-signals/main/reports/oddlot_study.md, https://specialsitsdigest.com/odd-lot-tender-offers/
+- statistic: Number of qualifying offers in the full list divided by the number in the public file for 2015-2026, minus one
+- null: The full list is less than 25% longer
+- procedure: Take the quarterly form index. Keep SC TO-I. Drop debt, options, warrants, interval funds and unlisted funds by a written rule. Read the odd-lot clause in the offer to purchase: does it exempt odd lots, is there a record date, are plan shares excluded. Follow every SC TO-I/A to a final status: bought, ended, extended or priority removed. Two readers on a random 50.
+- data: EDGAR form index and filings · min n: 150
+- pass: Ratio at least 1.25, with the lower 95% bound (resampling issuers) above 1.10. Completion rates of the shared and the added offers are reported with intervals and decide nothing.
+- controls: No price is read until the list is frozen and hashed. Offers in the public file that the rule rejects are listed with the reason. Search results, blogs and trackers may not add offers. Check that the JMP Group and GAMCO filings of 2020 are caught by the form rule (the odd-lot clause of GAMCO was not read).
+- blocked on: A person's decision on the declared SEC contact
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1111 · oddlot-election-fee-breakeven-gate
+
+**Claim.** On the complete list of odd-lot-priority issuer cash tenders from 2001 to 2026, the rule 'elect only when 99 shares times the floor gap exceeds twice a 100 dollar fee' fires less than once a year and nets under 150 dollars a year in total.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (oddlot): Does the broker leave anything, https://docs.alpaca.markets/us/docs/voluntary-corporate-actions.md, https://docs.alpaca.markets/us/docs/paper-trading.md, https://raw.githubusercontent.com/ArmaanF-dot/Trading-signals/main/data/oddlot/offers.csv, https://raw.githubusercontent.com/ArmaanF-dot/Trading-signals/main/reports/oddlot_study.md
+- statistic: Fired offers per calendar year, and total net dollars divided by calendar years
+- null: The rule fires at least once a year or nets at least 150 dollars a year
+- procedure: Apply the rule to the frozen list with the entry, exit and ended-offer rules of oddlot-selftender-floor-gap-net-dollars and a 100 dollar fee. Separately a person asks the broker in writing about odd-lot elections, cutoff times and paper accounts.
+- data: Complete list; the broker fee page · min n: 26
+- pass: Confirmed if both hold over the 26 calendar years and also over 2016-2026 alone. The unit is the calendar year.
+- controls: Public-list result shown apart as seen. If confirmed, no live use at a 100 dollar fee is proposed; a different broker fee needs its own row.
+- blocked on: Complete list; a broker's written answer on paper accounts and cutoffs
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1112 · listed-cef-tender-oddlot-priority-capture
+
+**Claim.** Of tender offers by exchange-listed US closed-end funds from 2015 to 2026 at 95% of net asset value or more, at least one third exempt holders of fewer than 100 shares from proration.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-27 (oddlot): Closed-end fund tenders near net asset value, only where odd lots are exempt, https://mpra.ub.uni-muenchen.de/8584/1/MPRA_paper_8584.pdf, https://ideas.repec.org/a/kap/rqfnac/v56y2021i4d10.1007_s11156-020-00935-4.html, https://www.sec.gov/Archives/edgar/data/0001554625/000155462526000036/a20261117-prisxscheduletoa.htm, https://seekingalpha.com/article/4955612-nfjs-tender-offer-results
+- statistic: Share of offers whose offer to purchase exempts odd lots from proration
+- null: The share is below one third
+- procedure: From the frozen SC TO-I list take exchange-listed closed-end funds. Read the proration section of each offer to purchase. Count exemptions. Only if the count passes, register a second test before any price is read: 99 shares bought ten sessions before expiry, paid at the stated percent of net asset value, less the net asset value return and 30 dollars.
+- data: EDGAR offers to purchase · min n: 25
+- pass: Point share at least one third and lower one-sided 90% bound above 20%
+- controls: Unlisted and interval funds are excluded by rule. Several offers by one fund count once in a robustness row. No price is read in this test.
+- blocked on: Reading of listed fund offers since 2015
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1113 · reverse-split-cashout-below-threshold-gap
+
+**Claim.** When a US exchange-listed company files to cash out holders below a share threshold through a reverse split at a stated price, buying at the first close after the price is public, if that close is at least 1% below it, earns a positive mean net return at completion, on a position of at most 5,000 dollars that stays under the lowest threshold the board may choose.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-27 (oddlot): Going-private reverse splits: a cash price for small holders with no election, https://www.sec.gov/Archives/edgar/data/1552800/000114036125046671/ef20061940_8k.htm, https://oddlotarbitrage.com/tender-offer-tracker/, https://docs.alpaca.markets/docs/mandatory-corporate-actions
+- statistic: Mean net return per case, with net dollars
+- null: Mean net return is zero or less
+- procedure: List Schedule 13E-3 filings from 2005 to 2026 with a reverse split and a stated cash price. Read whether shares held through brokers are cashed out by beneficial holding, whether the company may combine accounts, and the range of ratios. Entry at the first close after the price is public. Size: the smaller of 5,000 dollars and one share under the lowest threshold. Exit: the cash price on the payment date, or the close after the plan is dropped. Charge half the quoted spread, or 100 basis points a side where no quote exists. Report 99 shares as a second column.
+- data: EDGAR 13E-3, proxy and 8-K filings; Yahoo closes · min n: 20
+- pass: At least 20 cases, mean net return > 0 with one-sided p < 0.05 by bootstrap, and positive without the two best cases
+- controls: Dropped plans stay in the list. Cases where broker-held shares are not cashed out are listed and excluded before prices are read. One account, one holder. Completion rate reported with an interval.
+- blocked on: List of 13E-3 reverse splits; street-name treatment in each; spreads
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1114 · pmus15-wide-book-kalshi-twin-tight-bid-paper
+
+**Claim.** On Polymarket US 15-minute BTC, ETH and SOL markets, when its book is at least 5c wide while Kalshi's book on the same contract is at most 2c wide and Kalshi's mid is at least 3c above our bid, a one-contract paper bid at the best bid, pulled one second after Kalshi's mid falls to within 1c of it, has a positive mean 60-second mark against Kalshi's mid per filled order, and does better per order placed than the same bid left alone.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): Join a wide Polymarket US coin book only where Kalshi's twin quotes tightly, https://conference.nber.org/conf_papers/f243677.pdf, https://www.edegan.com/pdfs/Glosten%20Milgrom%20(1985)%20-%20Bid%20Ask%20and%20Transaction%20Prices%20in%20a%20Specialist%20Market%20with%20Heterogeneously%20Informed%20Trades.pdf, https://faculty.haas.berkeley.edu/hender/After_Hours_Costs.pdf, https://arxiv.org/html/2607.26245v1
+- statistic: Primary: mean of (Kalshi mid 60 s after the fill minus price paid) per filled order, t clustered by quarter hour. Second: paired difference in result per order placed, with the pull minus without it. Beside them: settled result, fill share, seconds after the open at entry.
+- null: Mean at or below zero, or no gain from the pull.
+- procedure: Paper only. Stage 0: record both live books for 14 days and count the coin-windows that meet the condition for two seconds running; under 20 a day the idea is parked as too rare, with no result read. Stage 1: in seconds 0 to 300, at the first such moment, place one bid at the Polymarket US best bid. Queue and fill rule as in the T-1069 paper file. Pull at the first Kalshi mid within 1c of the bid, applied one second late, or after 120 s. The twin order is identical but rests 120 s with no pull. Maker fee zero. Both books under 2 s old by the venue's own stamp.
+- data: Polymarket US authenticated markets stream (books and trades) and Kalshi order books through the approved host reader; settlement from each venue's own result. · min n: 300
+- pass: First 300 fills: mean above zero with t at least 2.5, positive in both halves, settled mean above zero, and the paired gain from the pull above zero with one-sided p under 0.05. Read once.
+- controls: Kalshi's mid at least 3c above the bid is nearly automatic in a book 5c or wider, so it is an entry rule and never a control group; the paired no-pull order is the control. Marking on Kalshi avoids marking on our own wide book; the Polymarket US mark is shown beside it. Orders already crossed one second after placement are dropped and counted. A pass is a paper result and sizes nothing.
+- blocked on: Paired live books at one second with trades on both venues.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1115 · pmus15-wide-mid-vs-kalshi-twin-mid-by-width
+
+**Claim.** At the same second on Polymarket US and Kalshi 15-minute coin markets, when the Polymarket US book is at least 5c wide and Kalshi's is at most 2c, the outcome lies on Kalshi's side of the gap: the slope of (outcome minus Polymarket US mid) on (Kalshi mid minus Polymarket US mid) is at least 0.5.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): Does the wide mid or the tight twin's mid know more, https://faculty.haas.berkeley.edu/hender/After_Hours_Costs.pdf, https://conference.nber.org/conf_papers/f243677.pdf, https://arxiv.org/pdf/2607.08199, repo:prediction-specialist PS-016_output.txt
+- statistic: That slope with no intercept in the wide class, clustered by quarter hour. Beside it: paired Brier difference, the same slope in the tight class, and the size of the gap by width.
+- null: Slope at or below zero.
+- procedure: One judged read a window and coin: the first second from 5 to 60 after the open at which both books are two-sided, under 2 s old and in the wide class. A read at 60 s and 180 s is shown and not judged. No trade and no cost.
+- data: The paired record of the first candidate; settlement from the venues. · min n: 1500
+- pass: Slope at least 0.5 with a one-sided 97.5% lower bound above zero, over at least 1,500 wide coin-windows. If the root mean square gap between the mids is under 2c, or the standard error is above 0.3, the read is inconclusive.
+- controls: Both quotes dated by the venue's stamp and within 2 s of each other. Coin-windows with no Kalshi twin are counted by width, since a venue may stop quoting at the same bad moments. The gap's size is checked for power before any outcome is opened.
+- blocked on: The paired record.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1118 · coin-bid-spread-cap-shadow-curve
+
+**Claim.** On Polymarket US 15-minute BTC, ETH and SOL markets, the paper streak bids that the 3c limit refuses would have lost money: their mean 60-second mark per order placed is below zero.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): The width curve that could replace the 3c limit, https://www.cis.upenn.edu/~mkearns/finread/hollifield-liquid2.pdf, https://arxiv.org/pdf/2502.18625, https://conference.nber.org/conf_papers/f243677.pdf, https://docs.polymarket.us/fees.md
+- statistic: Primary: mean result per refused order placed (zero if unfilled, else live mid 60 s after the fill minus price), clustered by quarter hour. Second: the same for accepted orders and the difference; per fill and at settlement beside it, by width 1c, 2 to 3c, 4 to 6c, 7 to 12c, over 12c.
+- null: Mean at or above zero.
+- procedure: Leave the registered paper file unchanged. Beside it, log a second paper order for every signal refused only for its spread, at the price and queue shown, with the same fill rule and cancel time. Never send it. Read once at 400 refused orders filled. A different limit may be named only from the first half of refused orders and judged on the second.
+- data: Polymarket US authenticated stream on the host; the same trade record the paper file uses. · min n: 400
+- pass: Mean below zero with t at most -2.5 and below zero in both halves: the limit stays with evidence. Mean above zero with t at least 2.5: the limit costs money and the user is told. Anything else: undecided, 3c stays.
+- controls: Planning from PS-016: marks spread 12.6c a fill, about 16.3c after clustering, so 400 fills see a mean of about -2.7c at 80% power. The gap between groups is shown and not judged; at 330 fills each it had under even odds to pass at a true 3c. An idle wide mid can flatter the mark, so the settled mean is printed. Refused orders never count in T-1068 or T-1069.
+- blocked on: The refused orders, logged from now on.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1120 · racket-wide-us-book-tight-reference-bid-paper
+
+**Claim.** On Polymarket US tennis, when the book is at least 5c wide between three hours and 30 minutes before the start and the international book on the same match is at most 2c wide, a one-contract paper bid 3c under the international mid, pulled when that mid falls to within 1c, has a positive mean mark against the last international mid before the start.
+
+- kind: market-structure · origin: web sweep 2026-12-27 (widebooks): Wide US tennis book with a tight book elsewhere, https://faculty.haas.berkeley.edu/hender/After_Hours_Costs.pdf, https://conference.nber.org/conf_papers/f243677.pdf, https://mpra.ub.uni-muenchen.de/126351/1/MPRA_paper_126351.pdf, https://docs.polymarket.us/fees.md
+- statistic: Mean (last international mid at least two minutes before the start minus price paid) per fill, clustered by day; beside it settlement and fill share.
+- null: Mean at or below zero.
+- procedure: Stage 0: with the paired minute record that T-1087 needs, count for two weeks the matches that meet both widths; under 40 a week the idea is parked. Stage 1: place on the first minute that qualifies, one order a match, on the side where the reference mid less 3c, rounded down, stands at or above the US best bid; if both sides qualify, the favourite. Fill only on a US print below the price, or at it after the size shown ahead has traded. Pull ten minutes before the listed start.
+- data: Polymarket US stream; the international venue's public book as a read-only reference; results from the US venue. · min n: 200
+- pass: First 200 fills: mean above zero with t at least 2.5 clustered by day, both halves positive, settled mean not below zero. Read once.
+- controls: The reference stamp must be at or before the placement minute. Names and dates of 30 pairs checked by hand. Voided matches are listed apart at what they paid. The international book is a read-only price reference and is never traded. The final mark is the reference two minutes or more before the start, so a late start cannot leak play into it.
+- blocked on: Paired minute books with US prints and size.
+- note: pre-registered from the 2026-12-27 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (25)
 

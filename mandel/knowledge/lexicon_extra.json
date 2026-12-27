@@ -2663,5 +2663,181 @@
   ],
   "added": "2026-12-26",
   "from": "web sweep 2026-12-26 (prematchrest)"
+ },
+ "index_pricing_snapshot": {
+  "label": "Index pricing snapshot",
+  "group": "sweep",
+  "patterns": [
+   "\\b(index )?pricing snapshot\\b",
+   "\\bindex clock\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (monthendbonds)"
+ },
+ "index_cash_convention": {
+  "label": "Index cash convention",
+  "group": "sweep",
+  "patterns": [
+   "\\bcash (rule|convention)\\b",
+   "\\breinvestment demand\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (monthendbonds)"
+ },
+ "forced_duration_demand": {
+  "label": "Forced duration demand",
+  "group": "sweep",
+  "patterns": [
+   "\\bforced duration demand\\b",
+   "\\bindex duration jumps?\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (monthendbonds)"
+ },
+ "membership_lockout": {
+  "label": "Index membership lockout",
+  "group": "sweep",
+  "patterns": [
+   "\\b(two-day|2025|membership|index) lockout\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (monthendbonds)"
+ },
+ "dealer_quarter_end": {
+  "label": "Dealer balance sheets at quarter end",
+  "group": "sweep",
+  "patterns": [
+   "\\bdealer balance sheets?\\b",
+   "\\bdealers shrink\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (monthendbonds)"
+ },
+ "credit_leg_hedge": {
+  "label": "Hedged credit leg",
+  "group": "sweep",
+  "patterns": [
+   "\\bcredit leg\\b",
+   "\\bhedged credit\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (monthendbonds)"
+ },
+ "odd_lot_priority": {
+  "label": "Odd-lot priority",
+  "group": "sweep",
+  "patterns": [
+   "\\bodd[- ]lots?\\b",
+   "\\bfewer than 100 shares\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (oddlot)"
+ },
+ "issuer_self_tender": {
+  "label": "Issuer self-tender",
+  "group": "sweep",
+  "patterns": [
+   "\\bself[- ]tenders?\\b",
+   "\\bissuer tenders?\\b",
+   "\\bdutch auctions?\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (oddlot)"
+ },
+ "proration_risk": {
+  "label": "Proration",
+  "group": "sweep",
+  "patterns": [
+   "\\bprorat(ed|ion)\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (oddlot)"
+ },
+ "split_off_exchange": {
+  "label": "Split-off exchange offer",
+  "group": "sweep",
+  "patterns": [
+   "\\bsplit-offs?\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (oddlot)"
+ },
+ "voluntary_election": {
+  "label": "Voluntary election and its fee",
+  "group": "sweep",
+  "patterns": [
+   "\\bvoluntary (corporate )?actions?\\b",
+   "\\belection fees?\\b",
+   "\\bbroker cutoffs?\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (oddlot)"
+ },
+ "capacity_cap": {
+  "label": "Capacity-capped edge",
+  "group": "sweep",
+  "patterns": [
+   "\\bcapacity[- ]capped\\b",
+   "\\bsize caps?\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (oddlot)"
+ },
+ "market_breakdown": {
+  "label": "Spread so wide the market shuts",
+  "group": "sweep",
+  "patterns": [
+   "\\bmarket breakdown\\b",
+   "\\bspread gets so wide\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (widebooks)"
+ },
+ "stub_quote": {
+  "label": "Stub quotes and dust size",
+  "group": "sweep",
+  "patterns": [
+   "\\bstub quotes?\\b",
+   "\\bdust (quotes?|size|book)\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (widebooks)"
+ },
+ "same_payoff_contrast": {
+  "label": "Same payoff, different width",
+  "group": "sweep",
+  "patterns": [
+   "\\bsame[- ]payoff\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (widebooks)"
+ },
+ "break_even_noise_share": {
+  "label": "Break-even share of harmless sellers",
+  "group": "sweep",
+  "patterns": [
+   "\\bbreak-even noise share\\b",
+   "\\bharmless (sellers?|flow)\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (widebooks)"
+ },
+ "spread_to_move_ratio": {
+  "label": "Spread against the expected move",
+  "group": "sweep",
+  "patterns": [
+   "\\bspread[- ]to[- ]move\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (widebooks)"
+ },
+ "thin_market_equilibrium": {
+  "label": "Thin-market equilibrium",
+  "group": "sweep",
+  "patterns": [
+   "\\bthin[- ]market equilibri(um|a)\\b"
+  ],
+  "added": "2026-12-27",
+  "from": "web sweep 2026-12-27 (widebooks)"
  }
 }
