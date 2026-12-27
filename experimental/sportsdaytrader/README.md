@@ -105,6 +105,10 @@ Table tennis, a player's day so far (`harness/explore_session.py`, 21 rows, `har
 played, rest between matches and results earlier that day give nothing that lasts through both periods after the fee. The one row that did, same-day
 rematches, became SDT-037 and did not repeat.
 
+Table tennis, regulars against newcomers (`harness/explore_tt_unseen.py`, 15 rows, 2026-09-23 to 12-21; dropped 2026-12-27). Against a player with 1 to 9
+listed matches the regular made +1.8c and +6.4c after the fee in the two periods (n 443 and 152, t 0.8 and 1.8), but against one never listed -9.3c
+(n 157, t -2.5) and then too few to read. The two should agree if new players were too dear; they do not. Not registered.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
