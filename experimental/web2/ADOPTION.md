@@ -305,3 +305,6 @@ it says nothing against T-170.
 ## 2026-12-27: program 6 closed (experimental/ideas6/SUMMARY.md)
 - 28 tests on closed-end funds, slow income funds, slow rules on a century of industries, and company events. Nothing for adoption, no new forward record.
 - 1.2 and 4.4 are flagged by the code and are not recommended. 7.1 was run by Mandel with a frozen script and failed.
+
+## 2026-12-27: program 7 closed (experimental/ideas7/SUMMARY.md)
+- 10 tests on analyst forecasts, rank and earnings surprises (DoltHub earnings tables). None passed; nothing for adoption, no forward record.
