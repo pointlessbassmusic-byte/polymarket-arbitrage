@@ -48579,7 +48579,9 @@
     "pass": "t >= 2.5, both halves positive.",
     "controls": "Worst months, drawdown and years are printed; funding is assumed, not measured, and a short needs a US-legal perp for the coin. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row."
    },
-   "experiments": [],
+   "experiments": [
+    "b40_alt_bleed"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -48604,7 +48606,9 @@
     "pass": "t >= 2.5, both halves positive, median positive.",
     "controls": "Many new coins cannot be shorted: a pass is first a rule about what not to buy. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row."
    },
-   "experiments": [],
+   "experiments": [
+    "b40_listing_fade"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -48629,7 +48633,9 @@
     "pass": "t >= 2.5, both halves positive, Sharpe above bitcoin's.",
     "controls": "Taken from the published idea of trend ensembles on coins; the look-backs are the usual ones and were not searched here. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row."
    },
-   "experiments": [],
+   "experiments": [
+    "b40_coin_trend"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -48654,7 +48660,9 @@
     "pass": "t >= 2.0, both halves positive, at least 60% of years positive.",
     "controls": "One trade a year, so the bar on t is lower and the year count is added; removed members without prices are missing, which flatters the losers. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row."
    },
-   "experiments": [],
+   "experiments": [
+    "b40_january_losers"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -48679,7 +48687,9 @@
     "pass": "Mean >= 0.5%, t >= 2.5, both halves positive.",
     "controls": "Reported without 2008, 2009 and 2020. Stocks removed after collapses may be missing. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row."
    },
-   "experiments": [],
+   "experiments": [
+    "b40_quiet_drop"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -48704,7 +48714,9 @@
     "pass": "Mean >= 0.5%, t >= 2.5 by day and by month, both halves positive.",
     "controls": "Close to earnings drift, read from price alone. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row."
    },
-   "experiments": [],
+   "experiments": [
+    "b40_loud_jump"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -48729,11 +48741,15 @@
     "pass": "One-sided p < 0.05, both halves positive.",
     "controls": "Long only and not a trading edge: a pass is a better way to hold money that would sit in SPY. One family of seven own ideas registered together on 2026-12-27; the bar is t >= 2.5 with both halves positive. No parameter may be changed after the read; a variant is a new row."
    },
-   "experiments": [],
+   "experiments": [
+    "b40_balanced"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-7db696a5"
+   ],
    "parent": "",
    "notes": "prior 0.45; registered with its code before any result."
   }
