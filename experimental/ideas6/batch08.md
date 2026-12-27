@@ -37,3 +37,12 @@ If one passes: fresh check on its own terms before a forward record, as in batch
 The filters leave 3,082 regular payers, too many for companies alone: exchange-traded notes and preferreds with plain tickers also pay a constant amount each
 quarter. A name is dropped from every list if the standard deviation of its daily returns over its whole life, days beyond +-20% left out, is under 0.8%. Listed
 companies are not that calm; notes and preferreds are. Counts are reported. Event counts: 418 splits, 1,869 special dividends.
+
+## After scoring (2026-12-27; check08.py for the diagnostics)
+All five fail. 701 calm or priceless names were dropped; 2,605 regular payers remain.
+- 8.1 Splits (237 events): the mean is carried by a few names (SEZL +345%); the median split stock trails SPY by 2.2% over 60 sessions and only 43% beat it.
+- 8.2 Special dividends (411): +21 bp against other payers since 2021 (t 0.17); median -2.6%. The feed flags few before 2021 (10 months), so part B is thin.
+- 8.3 The ex-day (420): -8 bp (t -0.38). The price falls by about the dividend.
+- 8.4 Dividend rises of 10% or more (3,938): +74 bp over unchanged payers since 2021 (t 2.20), +22 before (t 0.35), and -42 against SPY after costs (t -0.84). Near
+  miss in one half only. A holder would have done better in SPY.
+- 8.5 Expected dividend month (118 months, about 420 names held): -3.6 and +7.6 bp. Nothing, which agrees with T-374.

@@ -63,3 +63,5 @@ This branch never places an order, paper or live, and never holds a trading key.
 
 2026-12-23: both SPY put-spread records are record-only, with settlement at a model price. A pass does not clear them for orders: a
 closing and assignment rule, or a version on XSP, must be registered first (forward/PUTSPREAD_W.md, amendment A2).
+
+2026-12-27: program 6 added nothing to this ladder. The candidates are unchanged.

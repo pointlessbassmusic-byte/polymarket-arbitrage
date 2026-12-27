@@ -301,3 +301,7 @@ it says nothing against T-170.
 - P7 (a data-estimated cap on the prior's strength, asked for by Mandel): FORWARD, not adopted (ratio 0.953, 95th pct 1.013).
   Known weakness that remains: posterior_edge reacts very slowly when a rule turns bad. Mandel's ceiling (the smaller of it and the
   forward mean from 30 observations) covers sizing.
+
+## 2026-12-27: program 6 closed (experimental/ideas6/SUMMARY.md)
+- 28 tests on closed-end funds, slow income funds, slow rules on a century of industries, and company events. Nothing for adoption, no new forward record.
+- 1.2 and 4.4 are flagged by the code and are not recommended. 7.1 was run by Mandel with a frozen script and failed.
