@@ -1,0 +1,36 @@
+{
+ "tests": [
+  {
+   "id": "1.1",
+   "idea": "municipal laggard rule against bonds: monthly intercept over MUB and TLT, net, bp (A the fifth, all months; B 2016-20; C five funds, all months)",
+   "stat": "A +33.00 t +2.66 n 126 | B +12.06 t +0.58 n 56 | C +34.43 t +2.36 n 126",
+   "p": 0.003885275073971992,
+   "p_B": 0.2810938363002335,
+   "p_C": 0.009104485075924148,
+   "own_pass": false,
+   "reported": "weights on MUB and TLT [2.58, -0.11]; the fifth 2021 on +60.72 t +4.53 n 70",
+   "batch": 1,
+   "bh_survives": true,
+   "bh_joint_survives": true,
+   "recommend": false
+  },
+  {
+   "id": "1.2",
+   "idea": "the average municipal closed-end fund against bonds, bp a month (A all months, B 2016-20, C 2021-26)",
+   "stat": "A +9.67 t +0.85 n 126 | B -1.81 t -0.12 n 56 | C +25.96 t +1.58 n 70",
+   "p": 0.19684017685032656,
+   "p_B": 0.5465957960645224,
+   "p_C": 0.05753363648695195,
+   "own_pass": false,
+   "reported": "weights on MUB and TLT [2.27, -0.05]",
+   "batch": 1,
+   "bh_survives": false,
+   "bh_joint_survives": false,
+   "recommend": false
+  }
+ ],
+ "n_tests": 2,
+ "bh_cutoff_rank": 1,
+ "joint_n": 249,
+ "joint_cutoff_rank": 47
+}

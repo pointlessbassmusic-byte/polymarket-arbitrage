@@ -65,3 +65,9 @@ This branch never places an order, paper or live, and never holds a trading key.
 closing and assignment rule, or a version on XSP, must be registered first (forward/PUTSPREAD_W.md, amendment A2).
 
 2026-12-27: program 6 added nothing to this ladder. The candidates are unchanged.
+
+## Update, 2026-12-28 (municipal closed-end funds; Mandel's T-1077 and T-1132)
+- Stage S1: Mandel's forward record starts with the 2026-12-31 picks; read at 12 months.
+- What a holder kept with a price-only stand-in rule, 2016 to 2026 (ideas8/batch01.md): +4.7% a year net with a worst fall of 24%, against +1.8% for plain municipal bonds, +2.4% for T-bills and +14.8% for SPY. It fits a bond
+  holding, not a growth account.
+- Before any money: the 12-month read, compared with MUB and T-bills as well as with the average fund.
