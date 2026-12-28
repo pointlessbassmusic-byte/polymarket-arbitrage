@@ -18,10 +18,11 @@ COST, HOLD, NAV_UP, LAG, DOLLARS, BAD, BEFORE = 0.0030, 5, 0.01, 0.5, 250_000, 0
 
 def panel(rows_p, rows_n) -> dict:
     """Date by fund arrays: adjusted open and close, raw close, adjusted value, dollar volume."""
+    rows_n = [r for r in rows_n if "adjclose" in r["value"]]             # the bundles also hold dividend and split rows
     P = {}
     for r in rows_p:
         v = r["value"]
-        if v["close"] and v["open"] and v["adjclose"] and v["close"] > 0 and v["open"] > 0:
+        if v.get("close") and v["open"] and v["adjclose"] and v["close"] > 0 and v["open"] > 0:
             P[(r["observed_at"][:10], r["key"])] = v
     N = {(r["observed_at"][:10], r["key"][1:-1]): r["value"]["adjclose"] for r in rows_n if r["value"]["adjclose"] and r["value"]["adjclose"] > 0}
     funds = sorted({k for _, k in P} & {k for _, k in N})

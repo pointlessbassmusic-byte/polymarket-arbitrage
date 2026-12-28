@@ -25,7 +25,8 @@ def world(seed=1, funds=30, lag=False, div=False):
             raw[i:] *= 0.995
     rows = lambda key, a, w=None: [{"key": key(j), "observed_at": DAYS[i] + "T14:30:00+00:00",
                                     "value": {"open": (w if w is not None else a)[max(i - 1, 0), j], "close": (w if w is not None else a)[i, j], "adjclose": a[i, j], "volume": 1e6}} for j in range(funds) for i in range(400)]
-    return B.panel(rows(lambda j: f"F{j}", px, raw), rows(lambda j: f"XF{j}X", nav))
+    other = [{"key": "F0", "observed_at": DAYS[5] + "T14:30:00+00:00", "value": {"amount": 0.1, "type": "dividend"}}]
+    return B.panel(rows(lambda j: f"F{j}", px, raw) + other, rows(lambda j: f"XF{j}X", nav) + [{**other[0], "key": "XF0X"}])
 
 
 def test_a_price_that_follows_late_is_caught_and_a_prompt_one_is_not():

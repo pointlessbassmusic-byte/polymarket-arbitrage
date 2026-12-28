@@ -49055,11 +49055,15 @@
     "controls": "The value's day must match the price's same day better than the day before or after, or the read is inconclusive. Dead funds are missing. The return without the comparison is reported. Family of two; own ideas of 2026-12-28.",
     "prior": 0.15
    },
-   "experiments": [],
+   "experiments": [
+    "b47_nav_news"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-e40af832"
+   ],
    "parent": "",
    "notes": ""
   },
@@ -49081,11 +49085,15 @@
     "controls": "Ex-days are announced about ten days ahead, so the entry is knowable. Dead funds are missing. Family of two; own ideas of 2026-12-28.",
     "prior": 0.08
    },
-   "experiments": [],
+   "experiments": [
+    "b47_exdiv_runup"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-07e0eb42"
+   ],
    "parent": "",
    "notes": ""
   }
