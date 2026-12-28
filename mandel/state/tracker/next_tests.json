@@ -36,6 +36,18 @@
   "note": ""
  },
  {
+  "id": "T-615",
+  "status": "inconclusive",
+  "claim": "From 2019-01 to 2026-09, BTC outperforms after a stablecoin issuance spike that follows a drawdown. The event: a combined USDT+USDC daily SplyCur increase above 2 sigma of its trai",
+  "data_ready": 1.0,
+  "new_data": true,
+  "missing": "",
+  "min_n": 30,
+  "score": 0.73,
+  "unblocked": false,
+  "note": ""
+ },
+ {
   "id": "T-66",
   "status": "inconclusive",
   "claim": "The ATM straddle's implied move at about 30 days exceeds the realised move to expiry on average across SPY, QQQ, IWM, TLT, GLD, SLV, USO and IBIT.",
@@ -224,18 +236,6 @@
   "missing": "",
   "min_n": 300,
   "score": 0.618,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-102",
-  "status": "inconclusive",
-  "claim": "A 30-DTE SPY long strangle at +/-5% strikes, bought at the smile-scaled VIX model price and held to expiry, has negative mean P&L per unit premium over 1993-2026 (MODEL-PRICED prox",
-  "data_ready": 1.0,
-  "new_data": true,
-  "missing": "",
-  "min_n": 390,
-  "score": 0.607,
   "unblocked": false,
   "note": ""
  }

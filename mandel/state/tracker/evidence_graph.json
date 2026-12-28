@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-27",
+ "as_of": "2026-12-28",
  "nodes": [
   {
    "id": "T-559",
@@ -104,7 +104,7 @@
    "kind": "stream",
    "label": "options-chain-SPX",
    "state": "stale",
-   "age_days": 41,
+   "age_days": 42,
    "latest": "2026-11-16",
    "captures": 3
   },
@@ -132,7 +132,7 @@
    "kind": "stream",
    "label": "options-chain-VIX",
    "state": "stale",
-   "age_days": 41,
+   "age_days": 42,
    "latest": "2026-11-16",
    "captures": 3
   },
@@ -141,7 +141,7 @@
    "kind": "stream",
    "label": "cboe-VVIX-history",
    "state": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "latest": "2026-12-25",
    "captures": null
   },
@@ -163,7 +163,7 @@
    "kind": "stream",
    "label": "deribit-dvol-BTC-history",
    "state": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "latest": "2026-12-25",
    "captures": null
   },
@@ -172,7 +172,7 @@
    "kind": "stream",
    "label": "fomc-meetings",
    "state": "ok",
-   "age_days": 6,
+   "age_days": 7,
    "latest": "2026-12-21",
    "captures": null
   },
@@ -181,7 +181,7 @@
    "kind": "stream",
    "label": "macro-release-cpi",
    "state": "ok",
-   "age_days": 6,
+   "age_days": 7,
    "latest": "2026-12-21",
    "captures": null
   },
@@ -209,7 +209,7 @@
    "kind": "stream",
    "label": "cboe-PUT-history",
    "state": "ok",
-   "age_days": 7,
+   "age_days": 8,
    "latest": "2026-12-20",
    "captures": null
   },
@@ -368,7 +368,7 @@
    "kind": "stream",
    "label": "child:Hurst:kalshi-perp-books",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
@@ -406,7 +406,7 @@
    "kind": "stream",
    "label": "child:Hurst:alpaca-bars",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
@@ -466,7 +466,7 @@
    "kind": "stream",
    "label": "child:Hurst:kalshi-settled-binaries",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
@@ -493,7 +493,7 @@
    "kind": "stream",
    "label": "child:Hurst:hype-signals",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
@@ -514,7 +514,7 @@
    "kind": "stream",
    "label": "child:Hurst:perp-funding",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
@@ -522,7 +522,7 @@
    "kind": "stream",
    "label": "child:Hurst:ibit-surface",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
@@ -562,7 +562,7 @@
    "kind": "stream",
    "label": "child:Kelly:kalshi-books",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
@@ -591,7 +591,7 @@
    "kind": "stream",
    "label": "child:Brier:pmus-books",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
@@ -623,7 +623,7 @@
    "kind": "stream",
    "label": "child:Brier:polymarket-tape",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
@@ -650,7 +650,7 @@
    "kind": "stream",
    "label": "child:Shannon:cb-watch",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
@@ -682,7 +682,7 @@
    "kind": "stream",
    "label": "fred-DTB3",
    "state": "ok",
-   "age_days": 2,
+   "age_days": 3,
    "latest": "2026-12-25",
    "captures": null
   },
@@ -720,7 +720,7 @@
    "kind": "stream",
    "label": "child:Shannon:kalshi-crypto-recorder",
    "state": "stale",
-   "age_days": 11,
+   "age_days": 12,
    "latest": "2026-12-16"
   },
   {
