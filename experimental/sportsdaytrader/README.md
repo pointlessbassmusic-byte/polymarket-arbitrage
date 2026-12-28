@@ -46,6 +46,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-035 | table tennis before the start: buy the side with a far larger waiting order | 0.06 | recording | scored from the SDT-020 recorder by `harness/imbalance_score.py`; early stop at 400 bets, final at 1,000; development net +1.4c a share, t 0.5 |
 | SDT-036 | tennis: resting buy on the player whose previous match, the day before, was 4+ games shorter | 0.08 | **FAIL** | unread month 2026-09-23..10-22: -0.68c a share, n 548, t -0.37; the tired control +1.04c, so the development pattern (+2.7c against -2.3c, best of 36 rows) reversed (`harness/tired_score.py`) |
 | SDT-037 | table tennis: back the favourite who lost to the same opponent earlier the same day | 0.15 | **INCONCLUSIVE** | 2026-07-01..09-22, unread: -1.40c a share after the fee, n 112 (150 needed; fewer than half of the 718 rematches had a usable price), t -0.30, both halves below zero; development had +7.06c (n 204, t 2.15, best of 21 rows). Not confirmed, no paper book (`harness/rematch_score.py`) |
+| SDT-038 | table tennis: the SDT-034 rule on unread July to September matches | 0.10 | pulling prices | `harness/surge_summer.py`, read once when the pull is complete |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | **FAIL** | five-minute CLV -1.32c, t -1.12 (n 98 of 100, re-priced, fee 0.11); -0.55c at 0.0695; `reports/SDT-007_tennis_fade.md` |
 
 Looked at in development and dropped, not registered (2026-12-26): betting against the real-time table-tennis model
