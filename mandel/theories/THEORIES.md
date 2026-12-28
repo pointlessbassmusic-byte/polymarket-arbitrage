@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `915f0c246e5b094a`). 1069 theories. supported 92, not_supported 400, inconclusive 74, untested 132, blocked 346, parked 25.
+Rendered from `registry.json` (hash `707538f393b74e0c`). 1071 theories. supported 92, not_supported 400, inconclusive 74, untested 134, blocked 346, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -8782,7 +8782,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (132)
+## Untested (134)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10500,6 +10500,30 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: At least +1c with t >= 2, above zero in both halves of the sample, and above the small third's mean
 - controls: Beside it: the small and middle thirds, result less mid, each coin, and the same on 15-minute markets with cuts 0.8217 and 1.4425. The host skips books wider than 3c, so this says nothing about wide ones. Paper only: a pass earns a one-contract live proposal for the user, nothing more.
 - blocked on: 3,000 big runs from the paper host (pointless-repo PR 195)
+
+### T-1136 · own-fund-value-jump-price-lags
+
+**Claim.** When a US closed-end fund's net asset value rises 1% or more in a day and its price rises less than half as much, the price beats the other funds by more than its trading cost over the next five sessions.
+
+- kind: underlying-strategy · origin: Mandel's own idea, nightly step 5b of 2026-12-28; registered before any result
+- statistic: Mean five-session return less the mean of all liquid funds over the same sessions, after 30 bp a round trip
+- null: Net mean <= 0
+- procedure: Value published after the close of day t. Buy at the open of t+1, sell at the close of t+5, one open trade a fund. Funds with mean dollar volume of 250,000 or more over the prior 60 sessions; at least 20 such funds on the day. Standard errors clustered by month.
+- data: Archived Yahoo daily bars of 2026-12-27 for US closed-end funds listed today and their net asset values, municipal and other, to 2026-12-24. · min n: 1000
+- pass: Net mean above zero, t >= 2.5, both halves above zero
+- controls: The value's day must match the price's same day better than the day before or after, or the read is inconclusive. Dead funds are missing. The return without the comparison is reported. Family of two; own ideas of 2026-12-28.
+
+### T-1137 · own-fund-price-runup-before-ex-dividend
+
+**Claim.** Income buyers push US closed-end fund prices up against their value by more than 30 bp over the five sessions before an ex-dividend day.
+
+- kind: underlying-strategy · origin: Mandel's own idea, nightly step 5b of 2026-12-28; registered before any result
+- statistic: Mean of price return less value return over the five sessions ending the day before the ex-day, less 30 bp
+- null: Net mean <= 0
+- procedure: Ex-days read from the gap of 0.05 to 5 percent between the dividend-adjusted and raw price returns. Funds as in T-1136. Clustered by month. Reported: the five sessions from the ex-day.
+- data: Archived Yahoo daily bars of 2026-12-27 for US closed-end funds listed today and their net asset values, municipal and other, to 2026-12-24. · min n: 2000
+- pass: Net mean above zero, t >= 2.5, both halves above zero
+- controls: Ex-days are announced about ten days ahead, so the entry is knowable. Dead funds are missing. Family of two; own ideas of 2026-12-28.
 
 ## Blocked (346)
 

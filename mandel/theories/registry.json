@@ -49036,6 +49036,58 @@
    ],
    "parent": "T-1054",
    "notes": ""
+  },
+  {
+   "id": "T-1136",
+   "slug": "own-fund-value-jump-price-lags",
+   "kind": "underlying-strategy",
+   "claim": "When a US closed-end fund's net asset value rises 1% or more in a day and its price rises less than half as much, the price beats the other funds by more than its trading cost over the next five sessions.",
+   "origin": [
+    "Mandel's own idea, nightly step 5b of 2026-12-28; registered before any result"
+   ],
+   "trial": {
+    "statistic": "Mean five-session return less the mean of all liquid funds over the same sessions, after 30 bp a round trip",
+    "null": "Net mean <= 0",
+    "procedure": "Value published after the close of day t. Buy at the open of t+1, sell at the close of t+5, one open trade a fund. Funds with mean dollar volume of 250,000 or more over the prior 60 sessions; at least 20 such funds on the day. Standard errors clustered by month.",
+    "data": "Archived Yahoo daily bars of 2026-12-27 for US closed-end funds listed today and their net asset values, municipal and other, to 2026-12-24.",
+    "min_n": 1000,
+    "pass": "Net mean above zero, t >= 2.5, both halves above zero",
+    "controls": "The value's day must match the price's same day better than the day before or after, or the read is inconclusive. Dead funds are missing. The return without the comparison is reported. Family of two; own ideas of 2026-12-28.",
+    "prior": 0.15
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "notes": ""
+  },
+  {
+   "id": "T-1137",
+   "slug": "own-fund-price-runup-before-ex-dividend",
+   "kind": "underlying-strategy",
+   "claim": "Income buyers push US closed-end fund prices up against their value by more than 30 bp over the five sessions before an ex-dividend day.",
+   "origin": [
+    "Mandel's own idea, nightly step 5b of 2026-12-28; registered before any result"
+   ],
+   "trial": {
+    "statistic": "Mean of price return less value return over the five sessions ending the day before the ex-day, less 30 bp",
+    "null": "Net mean <= 0",
+    "procedure": "Ex-days read from the gap of 0.05 to 5 percent between the dividend-adjusted and raw price returns. Funds as in T-1136. Clustered by month. Reported: the five sessions from the ex-day.",
+    "data": "Archived Yahoo daily bars of 2026-12-27 for US closed-end funds listed today and their net asset values, municipal and other, to 2026-12-24.",
+    "min_n": 2000,
+    "pass": "Net mean above zero, t >= 2.5, both halves above zero",
+    "controls": "Ex-days are announced about ten days ahead, so the entry is knowable. Dead funds are missing. Family of two; own ideas of 2026-12-28.",
+    "prior": 0.08
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "notes": ""
   }
  ]
 }
