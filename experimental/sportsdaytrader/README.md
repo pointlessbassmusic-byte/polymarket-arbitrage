@@ -120,6 +120,7 @@ Strength of each player built from the market's own past prices (`harness/explor
 best row is -0.38c and +0.35c. The larger tennis gaps lean towards the price move being right (+1.5c and +2.2c before costs, t 1.4 and 1.9).
 
 Tennis match tie-breaks, underdog too cheap when one starts (`harness/explore_mtb.py`, 24 rows; `harness/mtb_live.py`; dropped 2026-12-28). Clocked
+- Exits for the surge bet (`harness/explore_surge_exit.py`, development, 10 rules on 790 bets of all months read): holding to the end is best, +4.16c a share. Every early sale or stop earned less (+0.8c to +3.7c), because each pays the spread and fee again. SDT-034 keeps holding.
 back from the finish, the underdog shows +10c to +24c: a leak, since only matches that later reached a decider are picked, and the full-set control
 shows it too. On recorded live scores at the real start of 24 tie-breaks the underdog made -8.9c (t -0.95). No row clocked from the finish is evidence.
 
