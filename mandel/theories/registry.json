@@ -49124,6 +49124,1150 @@
    "results": [],
    "parent": "T-1136",
    "notes": ""
+  },
+  {
+   "id": "T-1139",
+   "slug": "kxcoin15m-gap20-lean-unread-2026-jan-oct",
+   "kind": "market-structure",
+   "claim": "On Kalshi 15-minute BTC, ETH and SOL markets from 2026-01-01 to 2026-10-27, at the first look at minutes 2, 3 or 4 where a coin's mid stands 20c or more from the mean of the other two, the side it leans to settles at least 1.5c above its own mid.",
+   "origin": [
+    "web sweep 2026-12-28 (coingap): The live gap rule on ten months nobody has read",
+    "https://www.economics.ku.dk/research/publications/wp/dp_2009/0914.pdf",
+    "https://arxiv.org/pdf/1810.04383",
+    "https://arxiv.org/pdf/2602.19520",
+    "https://arxiv.org/pdf/2607.26245"
+   ],
+   "trial": {
+    "statistic": "Mean of (100 if the leaning side wins, else 0) less its mid at the look, cents, one row a signal, clustered by window; a day-block error beside it.",
+    "null": "Mean at or below zero.",
+    "procedure": "1. Every UTC day with all three books. 2. Looks at the close of the candles that end 2, 3 and 4 minutes after the open. 3. All three books two-sided and 3c wide or less. 4. First look with a gap of 20c or more and the leaning side's ask from 10c to 90c. 5. Leave out coins whose last three windows went the same way or are not all known, as the live bot does. 6. One judged number, three coins pooled. 7. Same-price twin: same coin, minute and month, no run, leaning side's mid within 2c, gap under 10c; signal mean less the mean of its twins. 8. Reported, not judged: a bid at the best bid for two minutes with no fee on strict fills, touch fills and every order; the ask with the taker fee 0.07 p (1-p); each coin; each quarter.",
+    "data": "Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result.",
+    "min_n": 3500,
+    "pass": "Mean at least +1.5c with t at least 2.0, above zero in both halves by date, AND the signal-less-twin difference above zero. If the twin difference is not above zero, the finding is a favourite effect and does not support the gap rule. Mean below +0.5c with an upper 95% bound under 1.5c is a refutation for these three coins. Anything else is inconclusive.",
+    "controls": "Rule frozen from the live code before the job. Windows from 2026-10-28 on are never pooled in. t is the smaller of the window-clustered and day-block values. The other six coins of the live arm are not judged; a verdict here speaks for BTC, ETH and SOL only. With an error near 0.75c, a true 1.5c passes about half the time and a true 2.5c about nine times in ten. A failure is reported to the user as evidence against the arm in these coins; a pass raises no size."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "One-minute candles for minutes 2 to 4 of January to October 2026 are not archived (PS-039 read the first minute only, only after runs). Needs one approved read-only host job.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "coingap",
+    "evidence_quality": "mixed",
+    "replication": "No paper tests this gap. The rule was picked from dozens of versions, so shrinkage is expected. PS-039, on the same venue, fell from +6.49c in the first half of 2026 to +1.32c in the second.",
+    "extends": "near-miss",
+    "venue": "Kalshi",
+    "prior": 0.17,
+    "consistency": "mixed",
+    "priority": 1,
+    "learnings": "T-1072 (failed abroad), T-1130/PS-039 (decay), T-969 divergence cell, the breakaway note; touch edge zero on strict fills (Results 15 and 24).",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: the repo note and registration (rule, figures, dozens of versions) and the live-rule code were read. Ottaviani and Sorensen confirm underreaction (theory only). Kalshi's end-of-minute stamp confirmed. Young 2026 confirmed: a null. The Kalshi crypto slope of 0.99 is right, but its paper marks the 0 to 1 hour bin unreliable.",
+     "replication_concerns": "The rule's own registered relative failed at the ask (+0.29c, t 0.35). T-1072 failed abroad (-0.13c, t -0.2). PS-039 on the same venue fell from +6.49c to +1.32c between halves of 2026.",
+     "data_notes": "About 86,000 candle reads by the lane's count; PS-039 made 13,905 calls, so the route works but this is a multi-day host job. About 5,000 signals if books were as tight as in November and December; not known for early 2026.",
+     "lookahead_risks": "Low. A look at minute m uses the candle whose END stamp is open + 60m seconds. Runs use only settled earlier windows.",
+     "reason": "The best test in the lane: the frozen rule on unread months of the same venue. Four repairs. (1) The live arm trades nine coins and only about 12 of its 110 daily bets are in BTC and SOL, so a three-coin result does not judge the whole arm; the scope is now stated. (2) The same-price twin and the fill comparison, proposed as two more tests on the same rows, are folded in here. (3) The window ends 2026-10-27, because stored quotes from 2026-10-28 on were used by earlier studies. (4) min_n 3,500: 4,000 leaves little room if early-2026 books were wider than 3c."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1140",
+   "slug": "kxcoin15m-own-vs-common-move-price-weight",
+   "kind": "underlying-strategy",
+   "claim": "On Kalshi 15-minute BTC, ETH and SOL markets at minute 3, outside runs of three, the coin's own part of the in-window move predicts the result beyond the coin's mid with a positive sign, and more strongly than the common part does.",
+   "origin": [
+    "web sweep 2026-12-28 (coingap): Split the move into a common part and an own part: which one does the price underweight?",
+    "https://arxiv.org/pdf/1609.02395",
+    "https://arxiv.org/pdf/1810.04383",
+    "https://ideas.repec.org/p/hal/journl/hal-00998274.html",
+    "https://arxiv.org/pdf/2112.13213"
+   ],
+   "trial": {
+    "statistic": "Regression of (result less mid) on z_own and z_common, one row a coin-window, clustered by window. Judged: the z_own slope, and z_own less z_common.",
+    "null": "z_own slope at or below zero, or not larger than the z_common slope.",
+    "procedure": "1. For each coin z = log(price at minute 3 over the start value), divided by the coin's volatility (root mean square of its last 96 quarter-hour returns before the window) times the square root of the share of the window left. 2. z_common = mean z of the other two coins. z_own = the coin's z less z_common. 3. The mid is that of the candle ending at minute 3, book 3c wide or less. 4. Fit nothing: two fixed regressors and a constant. 5. Reported: the weight the price itself gives the peers (regress the logit of the mid on both parts) beside the weight the results give them; minutes 2 and 4; gaps of 20c or more apart. 6. Leave out coin-windows after three or more same-way windows; print them apart.",
+    "data": "Coinbase Exchange one-minute candles for the moves (stored for 2026). Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. Start value: the Coinbase four-price mean of the minute stamped open-60.",
+    "min_n": 30000,
+    "pass": "z_own slope above zero with t at least 2.0 AND z_own less z_common above zero with t at least 2.0, both signs the same in both halves by date and in at least two of three coins. Holm with the gap test on the same rows.",
+    "controls": "Coinbase candle stamped open+120, Kalshi candle ending open+180. Placebo: the own part of the window before. Coinbase differs from the settlement index, which pushes both slopes toward zero, so a null does not prove the price right. A pass is a mechanism, no trade."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "One-minute candles for minutes 2 to 4 of January to October 2026 are not archived (PS-039 read the first minute only, only after runs). Needs one approved read-only host job.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "coingap",
+    "evidence_quality": "mixed",
+    "replication": "Cross-impact between linked stocks is well repeated. Its size in digitals has not been measured in any source opened.",
+    "extends": "near-miss",
+    "venue": "Kalshi",
+    "prior": 0.17,
+    "consistency": "mixed",
+    "priority": 2,
+    "learnings": "T-969, PS-032, T-1130, and the hourly ladder studies (book beats a lognormal on spot: a noisy z adds nothing to the price).",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: Benzaquen's 60-90% and 25-35% (its Figure 5) confirmed. Cont et al. say same-moment cross-impact adds nothing once deep flow is used, which weakens the shading story. Bergault is a theory of quotes, not evidence on contracts.",
+     "replication_concerns": "Cont et al. 2023 dispute the same-moment effect in stocks. No measurement in event contracts was found. PS-032 found the model worse than the mid at every minute.",
+     "data_notes": "Coinbase minutes for the three coins in 2026 are stored; the Kalshi candles are not. Same host pull as the first test.",
+     "lookahead_risks": "Moderate: Coinbase stamps by start, Kalshi by end. Use the Coinbase candle stamped open+120 with the Kalshi candle ending open+180. A quote fresher than the last Coinbase trade only pulls the slopes toward zero.",
+     "reason": "Kept as the one mechanism test: it uses every window, so it has far more power than the gap cells. Windows after runs had to come out, because T-1130 already found those mispriced and a run would load on the own part. The favourite effect lifts both slopes alike, so the difference now carries the verdict at an equal bar."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1141",
+   "slug": "coin-own-part-minute3-reverts-coinbase",
+   "kind": "underlying-strategy",
+   "claim": "On ETH, SOL, XRP and DOGE in 2025, from minute 4 of a 15-minute window the price goes against the coin's own part of the move at minute 3 at least 0.5 points more often than half. Direction only; no venue price is used.",
+   "origin": [
+    "web sweep 2026-12-28 (coingap): Does the own part of a coin's move carry on, on candles alone?",
+    "http://www.fernuni-hagen.de/igas/docs/cesa_wp_14.pdf",
+    "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr513.pdf",
+    "https://www.efmaefm.org/0EFMSYMPOSIUM/2012/papers/017_update.pdf",
+    "https://arxiv.org/pdf/1005.3535"
+   ],
+   "trial": {
+    "statistic": "Share of windows in which the move from the close of minute 4 to the settlement value has the sign opposite to the own part at minute 3, averaged over coins within a window, less 50 points, clustered by day.",
+    "null": "Share at or below 50%.",
+    "procedure": "1. Own part = the coin's z less the mean z of BTC and ETH (for ETH: of BTC alone), as in the split above. 2. Only the half of windows with the larger own part, cut fixed on 2024 and judged on 2025. 3. The move left runs from the close of minute 4 to the settlement value: one minute is skipped so bounce cannot decide it. 4. One judged number. 5. Reported: by tenth of own part; the same for the common part; no skip.",
+    "data": "Coinbase Exchange one-minute candles, keyless. BTC 2022 to 2026 is stored; ETH, SOL, XRP and DOGE are stored for 2026 only. Settlement value: (open+high+low+close)/4 of the Coinbase minute that ends at each boundary, i.e. the candle stamped 60 s before it; end at or above start is Up. This stand-in agreed with a real settlement index in 97.07% of BTC windows (T-983's check on Polymarket US).",
+    "min_n": 30000,
+    "pass": "2025 share against at least 50.5% with t at least 2.5 and above 50% in both halves of 2025. A share at or below 49.5% with t at most -2.5 is the opposite finding (own moves go on) and is reported as support for the live rule's story. Otherwise inconclusive.",
+    "controls": "2026 in-window paths were read by T-969 and are shown, not judged. Print the common part the same way: if it reverts as much, this is plain reversal and not a peer effect. Exact ties dropped. Half a point is smaller than any fee, and even a pass says nothing on whether the venue price already holds it."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Coinbase minutes for ETH, SOL, XRP and DOGE in 2024 and 2025. T-1056 waits on the same files.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "coingap",
+    "evidence_quality": "mixed",
+    "replication": "Stocks: own-part returns reverse at minutes, half hours and a month. Coins: one paper finds others predict with a minus sign and another with a plus, so the sign is open.",
+    "extends": "worked",
+    "venue": "none: direction only",
+    "prior": 0.2,
+    "consistency": "mixed",
+    "priority": 4,
+    "learnings": "T-969 cell 1 (+2.61 points, t 5.5, under its 3-point bar), T-964 to T-966.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: Baule et al. confirmed (-2.70% at 15 minutes; review of excess-return reversal from 1 to 30 minutes). Seesaw abstract confirmed. Kurihara: large and medium coins move at lag 0.",
+     "replication_concerns": "The seesaw paper and the Bristol paper disagree on sign; the latter was seen only as a snippet. Stock reversal is partly bid-ask bounce (Heston et al.).",
+     "data_notes": "ETH, SOL, XRP and DOGE for 2024-2025: free and keyless, about 14,000 requests (T-1056's estimate), not fetched.",
+     "lookahead_risks": "Low: the own part ends at the close of the candle stamped open+120 and the outcome starts one minute later.",
+     "reason": "The claim pointed against its own evidence: stock reversal from 1 to 30 minutes, the seesaw paper and T-969's divergence cell all say the odd coin comes back. Turned round, it becomes an unread-year repeat of T-969's cell, which had a positive mean but MISSED its own 3-point bar. The research text treated that cell as established; the markdown is corrected."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1142",
+   "slug": "coin-gap-left-behind-skip",
+   "kind": "market-structure",
+   "claim": "On Kalshi 15-minute BTC, ETH and SOL gaps of 20c or more, bets where the peers moved and the coin stayed (coin's own absolute z under half that of the peers) settle at least 3c worse against the mid than bets where the coin itself moved.",
+   "origin": [
+    "web sweep 2026-12-28 (coingap): Broke away or left behind: skip the gap when the peers did the moving",
+    "https://t2r2.star.titech.ac.jp/rrws/file/CTT100941776/ATD100000413/",
+    "https://ideas.repec.org/a/eee/empfin/v74y2023ics0927539823000956.html",
+    "https://research-information.bris.ac.uk/en/publications/cross-cryptocurrency-return-predictability/",
+    "https://eprints.soton.ac.uk/504578/"
+   ],
+   "trial": {
+    "statistic": "Mean of (result less mid) in left-behind gaps minus that in own-move gaps, cents, reweighted to the same 10c bands of the leaning side's mid, clustered by window.",
+    "null": "Difference at or above zero.",
+    "procedure": "1. Signals of the live rule. 2. z per coin at the look, as in the own and common split. 3. Left behind: absolute own z below half of the absolute mean peer z. Own move: the reverse, own above twice the peers. Others are counted and left out. 4. Frozen before any price is read. 5. Compare within 10c bands of the leaning side's mid, weighted by the left-behind count; print the raw difference too. 6. If it passes, a forward shadow on the live signals: the bot keeps placing, and the skip is scored on every order placed, filled or not.",
+    "data": "Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. Coinbase one-minute candles for z.",
+    "min_n": 1500,
+    "pass": "At least 500 signals in each group, difference at most -3c with t at most -2.0, same sign in both halves, and the left-behind mean below zero. Fewer than 500 in a group: inconclusive. Forward shadow before any change: at least 800 placed orders, removed orders' mean below zero.",
+    "controls": "Read only after the gap test. A rule for live orders may only skip, cancel or shrink; this one skips. Judged on every order placed, since strict fills start as losses and make any skip look good. With an error near 1.9c only a difference of 4 to 5c is found reliably."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "One-minute candles for minutes 2 to 4 of January to October 2026 are not archived (PS-039 read the first minute only, only after runs). Needs one approved read-only host job.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "coingap",
+    "evidence_quality": "mixed",
+    "replication": "Lag is seen in small thin coins, not in large ones, so for BTC, ETH and SOL the effect may be nil.",
+    "extends": "near-miss",
+    "venue": "Kalshi",
+    "prior": 0.1,
+    "consistency": "no evidence",
+    "priority": 4,
+    "learnings": "T-969 divergence cell; T-1072 did not split this way; spot-to-contract lag is unpaid in T-1070 and the hourly ladder studies.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: Kurihara confirmed, and it argues against the claim for large coins (all response at lag 0). The thesis and the Bristol paper are snippets only.",
+     "replication_concerns": "Young 2026: quotes answer large spot moves in a median 347 ms, so a coin still left behind after minutes is not slow; it has really diverged.",
+     "data_notes": "The split drops the middle cases, so perhaps half the signals remain. By our arithmetic, groups of 1,000 and 1,500 give an error near 1.9c.",
+     "lookahead_risks": "z at the look must use Coinbase candles closed by the look.",
+     "reason": "A clear skip rule, but thin. Two repairs: a minimum count in each group, and a price match, because a coin that stayed put is priced near 50c while one that ran is a favourite, so the raw contrast mixes in price level."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1143",
+   "slug": "coin-gap-day-blocks-and-count-to-settle",
+   "kind": "market-structure",
+   "claim": "On the stored 51 days of gap bets, the standard error with whole days as blocks is at most 1.2 times the one clustered by window, so the planned read at 1,500 bets has only about a one in five chance of confirming a true edge of 1.16c.",
+   "origin": [
+    "web sweep 2026-12-28 (coingap): How many days does the live record need?",
+    "https://arxiv.org/pdf/2110.09429",
+    "https://ideas.repec.org/a/cup/jfinqa/v50y2015i1-2p89-117_00.html",
+    "https://help.kalshi.com/en/articles/13823838"
+   ],
+   "trial": {
+    "statistic": "Ratio of the day-block bootstrap error to the window-clustered error of the mean result a contract, strict and touch fills.",
+    "null": "Ratio above 1.2.",
+    "procedure": "1. Stored November and December bets of the rule, no new search. 2. Error by window, by day, by block of three days. 3. Our arithmetic from the note's own figures: +1.16c at t 1.63 on 5,548 fills gives an error of 0.71c in 51 days. At 1,500 bets (about 14 days) the error is 1.37c, so the mean must reach 2.26c to pass t 1.65. A true 1.16c passes 21% of the time and a true 2.26c passes 50%. For 80% power: 12,900 bets or 119 days at 1.16c, 3,400 bets or 31 days at 2.26c. For BTC and SOL alone the error is 1.92c in 51 days, so 4c needs about 73 days and 2c about 290. 4. Shrink rule offered: hold the size multiplier of gap bets at one, with no step up, until 3,400 finished bets on at least 31 days have a mean above zero with day-block t at least 1.65.",
+    "data": "The rule's stored one-minute files for November and December 2026 in the children's repository workflow; live results from the bot's report. Settlement: Kalshi's recorded result.",
+    "min_n": 51,
+    "pass": "Ratio at most 1.2 with its upper 90% bound at most 1.4. Ratio above 1.2 with its lower 90% bound above 1.0 refutes. Otherwise inconclusive, and the larger error is used. If above 1.2, every count is multiplied by the ratio squared.",
+    "controls": "The 51 days were searched, so they serve for the error only, never for the mean. The offered rule (no step up in gap-bet size at 100 or 300 bets; wait for 3,400 bets on at least 31 days with day-block t at least 1.65) only holds size below what the live rule allows, never above it. It changes nothing without the user's word."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "The stored November and December quote files are on the children's side, not in this archive.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "coingap",
+    "evidence_quality": "mixed",
+    "replication": "Not a market claim. Day blocks are standard practice in this archive.",
+    "extends": "method",
+    "venue": "Kalshi",
+    "prior": 0.65,
+    "consistency": "consistent",
+    "priority": 2,
+    "learnings": "T-1036, T-1034 and T-1135 are related and distinct; PR 22's power note (thousands of bets for PnL).",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: Saef et al. confirm clustered jumps; Hameed and Mian was a snippet and does not bear on this. The note's figures were checked in the repo.",
+     "replication_concerns": "A design calculation, not a market claim.",
+     "data_notes": "Rebuilding the note's files needs its fetch script on the host; markets settled before the venue's cutoff (2026-11-14) use the historical route.",
+     "lookahead_risks": "None: error only, never the mean.",
+     "reason": "The arithmetic was recomputed and holds (0.71c, 1.37c, 21%, 50%, 12,900 and 3,400 bets). But 51 blocks measure an error only to about 10%, so a bare 1.2 cut-off has no inconclusive zone; one is added. The size rule is worded as tighten-only against the live step-ups at 100 and 300 bets."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1144",
+   "slug": "coin-plain-lean-no-gap-forward-skip",
+   "kind": "market-structure",
+   "claim": "On Kalshi 15-minute BTC and SOL markets from 2026-12-28 on, bids on the leaning side at minute 4, in windows with no run of three and no 20c gap at minutes 2 to 4, lose money on strict fills and make less than 0.5c on every order placed.",
+   "origin": [
+    "web sweep 2026-12-28 (coingap): The lean with no 20c gap: when to call it a loss",
+    "https://arxiv.org/pdf/2607.26245",
+    "https://arxiv.org/pdf/2602.19520",
+    "https://docs.kalshi.com/api-reference/market/get-market-candlesticks"
+   ],
+   "trial": {
+    "statistic": "Mean result a contract on every order placed, on touch fills and on strict fills, cents, clustered by window with day blocks beside.",
+    "null": "Mean on strict fills at or above zero.",
+    "procedure": "1. Paper copy of the rule on each window from public quotes, whether or not the live arm has stopped. 2. Read once at 3,400 bids, about 27 days at 125 a day; that count finds a 1.9c loss four times in five. A 0.6c loss would need about 34,000 bids, so it cannot be settled soon. 3. If it passes: the arm is skipped. If the strict mean is above zero with t at least 1.65: nothing is raised, a longer read is registered.",
+    "data": "Kalshi one-minute candles of KXBTC15M, KXETH15M and KXSOL15M from 2026-12-28, kept by the host. Settlement: Kalshi's recorded result.",
+    "min_n": 3400,
+    "pass": "Strict-fill mean below zero with t at most -1.65 AND mean on all orders placed below +0.5c.",
+    "controls": "Strict fills alone lean toward a loss, so the every-order figure must agree. Both numbers are read once at 3,400 bids. Only a skip can follow; the live arm's own stop stays as it is. No early stop for good news."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Forward days from 2026-12-28.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "coingap",
+    "evidence_quality": "mixed",
+    "replication": "Two samples point the same way. The first was searched for other rules, the second is very short.",
+    "extends": "near-miss",
+    "venue": "Kalshi",
+    "prior": 0.5,
+    "consistency": "consistent",
+    "priority": 3,
+    "learnings": "The breakaway note; T-1072's 10 to 20c band (+0.14c); T-967; strict-fill results 15 and 24.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: the note's figures (-0.6c t -1.1, -1.9c t -3.4, new days -2.6c and -3.6c) checked in the repo. The papers cited are general nulls.",
+     "replication_concerns": "The seen loss was searched, so some shrinkage toward zero is likely; the power count of 3,400 bids assumes the full 1.9c.",
+     "data_notes": "Needs the host to keep forward one-minute candles. 2026-12-23 to 12-27 has been read and stays out.",
+     "lookahead_risks": "Low if the paper copy is written at the look, not rebuilt later.",
+     "reason": "Sound and it can only end in a skip. The claim named a touch-fill loss that the pass bar never judged, so claim and bar now match. The arm runs on the operator's instruction with its own loss stop ($0.70 to $2.05 lost a day by the note), and that stop may end it before 27 days: the test is a paper record, useful mainly for whether the arm is restarted."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1145",
+   "slug": "intl-updown5-late-gap-lean",
+   "kind": "market-structure",
+   "claim": "On the international venue's 5-minute coin markets (read-only reference), XRP, DOGE, HYPE and BNB sides that stand 25c or more from the mean of BTC, ETH and SOL at 200, 220 or 240 seconds settle at least 1c above their mid.",
+   "origin": [
+    "web sweep 2026-12-28 (coingap): The late gap abroad, where Kalshi's own mid figure came from",
+    "https://www.economics.ku.dk/research/publications/wp/dp_2009/0914.pdf",
+    "https://arxiv.org/pdf/1810.04383",
+    "https://skbi.smu.edu.sg/sites/skbi.smu.edu.sg/files/Research/Settlement%20Manipulation%20in%20Prediction%20Markets.pdf",
+    "https://arxiv.org/pdf/2602.19520"
+   ],
+   "trial": {
+    "statistic": "Mean of (result less mid) at the first late look, cents, blanks filled from Coinbase, clustered by window.",
+    "null": "Mean at or below zero.",
+    "procedure": "1. Cut the public files again for seconds 195 to 245. 2. The registered Kalshi rule scaled by a third: minutes 10, 11 and 12 become 200, 220 and 240 seconds (first tick at or after, at most 3 s late), gap 25c against the mean of BTC, ETH and SOL, books 3c wide or less, ask from 10c to 90c. 3. One judged number, four coins pooled. 4. A blank outcome is filled from the Coinbase move over the window. 5. Printed beside it: blanks dropped, blanks at 50c, each coin, the ask after that venue's taker fee, and same-price sides with a gap under 10c.",
+    "data": "huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, CC0, 2026-04-05 to 2026-05-18, the revision used by T-1072; Coinbase candles for the same span (stored). Outcomes in the files are inferred from the last bid.",
+    "min_n": 1500,
+    "pass": "Mean at least 1c with t at least 2.5 and above zero in both halves by date, with blanks filled from Coinbase, and still above zero with blanks at 50c. An upper 95% bound under 1c is a refutation.",
+    "controls": "Check the file outcomes against Coinbase per coin-day first and drop days under 80% agreement, as T-1072 did. Pushes of the spot price at the close are known on five-minute contracts. Read-only price reference: no trade on that venue is proposed. The last 44 days are the same calendar days T-1072 read, at other seconds."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "coingap",
+    "evidence_quality": "mixed",
+    "replication": "T-1072 itself is the closest replication, and it failed at another point of the window.",
+    "extends": "near-miss",
+    "venue": "none: read-only price reference",
+    "prior": 0.13,
+    "consistency": "contradicted",
+    "priority": 3,
+    "learnings": "T-1072 (-0.13c; -1.45c with blanks at 50c), T-1058, the breakaway registration.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: the dataset card was opened (CC0, one-second top of book, 2026-04-05 to 05-18 for six coins, outcome inferred from the last bid). Dai et al. confirmed: settlement pushes on five-minute contracts, largely absent at fifteen.",
+     "replication_concerns": "T-1072 failed on the same files earlier in the window; at the ask the Kalshi version of this rule failed its own registration (+0.29c, t 0.35).",
+     "data_notes": "Free and keyless; the public files must be cut again for seconds 195 to 245. Coinbase candles for the span are stored for all seven coins.",
+     "lookahead_risks": "High if blanks are dropped; also refuse ticks later than 3 s after the look.",
+     "reason": "Not a duplicate of T-1072: it copies the late clock (minutes 10 to 12, 25c, smaller coins) where the Kalshi mid figure was found. One real flaw repaired: the dataset card says outcomes are INFERRED from the final second's bid and left blank when unclear. Late signals sit closest to that, so close windows would drop out by result. The verdict is now on Coinbase-filled labels."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1146",
+   "slug": "asia-funds-overnight-giveback-after-us-session",
+   "kind": "flow",
+   "claim": "From 2014-01 to 2026-12, the SPY-hedged return of EWA, EWH, EWJ, EWM, EWS, EWT and EWY from the New York close to the next open falls by at least 0.05 for each 1.00 of SPY's open-to-close return that day, and by more than it does in EWC and EWW, whose home markets trade in New York hours.",
+   "origin": [
+    "web sweep 2026-12-28 (countryfunds): Asia country funds give back the US session overnight, hedged, against an open-market placebo",
+    "https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf",
+    "https://ideas.repec.org/a/eee/finana/v18y2009i1-2p40-49.html",
+    "https://nisc.com/products/abstracts/36915/price-discovery-or-overreaction-a-study-on-the-reaction-of-asia-pacific-country-etfs-to-the-us-stock-market",
+    "https://ora.ox.ac.uk/objects/uuid:ff7cb246-7307-4650-88fb-cc40a229622a/files/sbk128d32q"
+   ],
+   "trial": {
+    "statistic": "Slope b of the equal-weight Asia basket's hedged close(t)-to-open(t+1) return on SPY's open-to-close return of day t; and b minus the same slope for the EWC and EWW basket.",
+    "null": "b >= 0, or b not below the Americas slope.",
+    "procedure": "One observation per date: the equal-weight basket. Hedge beta is each fund's close-to-open beta on SPY over the 250 sessions before t. Newey-West errors with 10 lags. Report beside it: unhedged slope, each fund, EWZ, 2010-2013 as a replication of Ma, the slope of the next home index close-to-close return on the same SPY session, and the net return of a rule that fades SPY moves above 0.75%. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all. Repeat that rule from 2016 with the signal read at 15:45 on SIP bars.",
+    "data": "Yahoo daily open, high, low, close and dividends for the ten funds and SPY (archived); SIP bars from 2016 for the 15:45 row.",
+    "min_n": 2500,
+    "pass": "b <= -0.05 with t <= -2.5, b minus the Americas slope below zero with one-sided p < 0.05, and b negative in both 2014-2019 and 2020-2026. The net rule does not decide existence; it decides whether the forward paper rule opens (needs the 15:45 version above zero with t >= 2).",
+    "controls": "Holm with the range-position test. Ex-dividend and split nights adjusted. Opens equal to the prior close are counted and the test repeated without them. Leave out one fund at a time. Nights from 2026-12-07 on reported apart because overnight trading widened. A slope near -0.4 is a leak until shown otherwise."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "countryfunds",
+    "evidence_quality": "mixed",
+    "replication": "Two papers (2009, 2013) find overreaction on data to 2010. One abstract (six funds, 2006-2020) reads the move as expectations. No hedged test after 2010 was found.",
+    "extends": "worked",
+    "venue": "NYSE Arca funds through Alpaca or IBKR",
+    "prior": 0.28,
+    "consistency": "no evidence",
+    "priority": 1,
+    "learnings": "T-428 (SPY close-to-open on its last half hour) and T-987 not supported on US funds; T-332 supported on SPY. T-319 failed on weekly country and sector reversal after costs. None uses a home clock.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (Levy-Lieberman opened in full: 0.89, 0.92 against 0.49, 0.58 correction, 0.20 against 0.81 in Europe all match its text and tables; Ma thesis chapter opened in full)",
+     "replication_concerns": "Ma's excess returns peak in 2008-2009 for most funds. It has no hedge and uses the full S&P day as regressor. Ou (abstract, 2006-2020) reads the moves as expectations and sees a daytime correction. The New York Fed finds closing imbalance dispersion fell from 6.5% to 2.9%. Zaremba-Andreu (snippet): costs kill most country fund anomalies.",
+     "data_notes": "All funds and SPY are in the repo archive as Yahoo daily bars. No key needed for the slope. The 15:45 rule needs SIP bars (existing read-only key).",
+     "lookahead_risks": "Regressor is SPY's session, so a bad fund close cannot create the result. The SPY hedge is the same night, not a forecast. The close-triggered rule has a small look-ahead, so it is only a reported upper bound.",
+     "reason": "Best idea of the lane, but its 'no test after 2010' was wrong. Ma (McMaster thesis 2015, journal version 2018) ran almost this test on 2005-2013: slopes -0.07 to -0.21 on seven Asian funds, +0.08 Canada and +0.01 Mexico, and a close-to-open rule that paid after 5 bp. So 2014-2026 becomes the only judged window. Existence and tradeability are split: the original net rule triggers on SPY's official close, which is not known when a closing order must be sent. EWZ leaves the placebo until its trading hours are checked. Markdown corrected (new sources, replication text, adopted list and order-time rules)."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1147",
+   "slug": "ibs-country-funds-spy-hedged-closed-vs-open-home",
+   "kind": "underlying-strategy",
+   "claim": "From 2020-01 to 2026-12, buying any of EWA, EWH, EWJ, EWM, EWS, EWT and EWY at a close in the bottom fifth of its day's range and holding to the next close, hedged with SPY, earns a positive mean after costs, and more than the same rule on EWC and EWW.",
+   "origin": [
+    "web sweep 2026-12-28 (countryfunds): Low close in Asia funds, SPY-hedged, closed market against open market",
+    "https://arxiv.org/pdf/2306.12434",
+    "https://quantpedia.com/buy-the-panic-skip-the-euphoria-the-internal-bar-strength-effect-thirteen-years-later-2013-2026/",
+    "https://quantpedia.com/the-internal-bar-strength-effect-revisited-ii-calendar-and-trend-robustness-of-the-ibs-after-2013",
+    "https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf"
+   ],
+   "trial": {
+    "statistic": "Mean over signal dates of the equal-weight hedged net return; difference from the EWC and EWW rule.",
+    "null": "Net mean <= 0, or no difference from the Americas funds.",
+    "procedure": "Signal: (close - low) / (high - low) < 0.20; skip days with high equal to low. Hold close to next close; close to next open reported. Hedge beta: close-to-close beta over the 250 sessions before t. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all. Split by SPY's own range position below or above 0.20. If it passes, repeat with the signal read at 15:45 on SIP bars, filled at the official close.",
+    "data": "Yahoo daily bars (archived); SIP bars for the confirmation.",
+    "min_n": 600,
+    "pass": "Net mean > 0 with date-level t >= 2, difference from the Americas rule positive with one-sided p < 0.05, net mean positive on dates when SPY's own range position is 0.20 or more, and the 15:45 version keeps at least half the mean. 2010-2019 is reported as already published.",
+    "controls": "Holm with the main test. Dates are the unit. Correlation with the T-332 trade reported. Ex-dividend days adjusted. Doubled costs reported."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "near T-332 (same signal, US index funds)",
+   "web_sweep": {
+    "cluster": "countryfunds",
+    "evidence_quality": "mixed",
+    "replication": "Quantpedia froze the 2013 rule. Its long leg fell from 18.19% to 5.05% a year and its short leg from 14.36% to 1.77%, before any costs and without a US hedge.",
+    "extends": "worked",
+    "venue": "NYSE Arca funds through Alpaca or IBKR",
+    "prior": 0.17,
+    "consistency": "mixed",
+    "priority": 2,
+    "learnings": "T-332 and T-570 supported on US funds, T-558 inconclusive, T-987 and T-985 not supported, T-319 not supported.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (Pandey-Joshi full text; Quantpedia numbers 18.19 to 5.05 and 14.36 to 1.77 confirmed, thresholds there are 0.10 and 0.90, not 0.20)",
+     "replication_concerns": "Quantpedia: long side fell from 18.19% to 5.05% a year after May 2013, no costs. Pandey-Joshi: open-to-open Sharpe near zero, which fits a bad closing print as well as a real reversal.",
+     "data_notes": "Yahoo daily bars, archived. 15:45 confirmation needs the existing SIP read access.",
+     "lookahead_risks": "The signal and the entry share one closing print: bounce fakes a gain. A pass is only provisional until the signal is read at 15:45 and the fill uses the quote midpoint or official close.",
+     "reason": "The unhedged closed-against-open pattern for 2009-2019 is already printed in Pandey and Joshi Table 2 (EWJ Sharpe 1.59, EWT 0.96, EWA 0.97 against EWW -0.19, EWC -0.45), so those years cannot judge it. Judged window moved to 2020-2026. The 5 bp net hurdle plus t >= 2 was double counting costs; it is now above zero net. A split on SPY's own range position is added so that a pass is not T-332 again."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1148",
+   "slug": "country-fund-giveback-done-by-new-york-open",
+   "kind": "market-structure",
+   "claim": "On days from 2014-01 to 2026-12 when SPY moved more than 0.75% open to close, the give-back in the seven Asia funds, hedged with SPY, is larger from the New York close to the next open than from that open to the next close.",
+   "origin": [
+    "web sweep 2026-12-28 (countryfunds): The give-back ends at the New York open",
+    "https://arxiv.org/pdf/2306.12434",
+    "https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf",
+    "https://nisc.com/products/abstracts/36915/price-discovery-or-overreaction-a-study-on-the-reaction-of-asia-pacific-country-etfs-to-the-us-stock-market"
+   ],
+   "trial": {
+    "statistic": "Paired mean of (hedged close-to-open minus hedged open-to-close), both signed against SPY's move of day t.",
+    "null": "Paired mean <= 0.",
+    "procedure": "Run once, only after asia-funds-overnight-giveback-after-us-session passes. Equal-weight basket per date, separate trailing betas for the night and the day. Report both legs with 90% intervals.",
+    "data": "Yahoo daily bars (archived); SIP 09:31 midpoints from 2016.",
+    "min_n": 700,
+    "pass": "Paired mean > 0 with t >= 2, and the 90% interval of the open-to-close leg inside -8 to +8 bp.",
+    "controls": "Repeat from 2016 with the 09:31 midpoint as the open; the sign must hold. No new threshold."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "near T-987 (same clock question, US funds)",
+   "web_sweep": {
+    "cluster": "countryfunds",
+    "evidence_quality": "mixed",
+    "replication": "In Pandey and Joshi the same baskets score Sharpe ratios of 2.7 to 3.7 close to close and -0.27 to 0.36 open to open. That is one sample with chosen baskets. Ou's abstract reports a correction in the daytime, which points the other way.",
+    "extends": "worked",
+    "venue": "NYSE Arca funds",
+    "prior": 0.3,
+    "consistency": "mixed",
+    "priority": 3,
+    "learnings": "T-987 not supported: the rebound was not concentrated overnight in SPY, QQQ and IWM. T-920: overnight gaps survived a midpoint open.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (Levy-Lieberman opened in full: 0.89, 0.92 against 0.49, 0.58 correction, 0.20 against 0.81 in Europe all match its text and tables, including almost no premium correction after the open)",
+     "replication_concerns": "Ou's abstract sees a correction in daytime trading, the opposite sign. T-987 found no such clock in US funds.",
+     "data_notes": "Yahoo daily bars, archived.",
+     "lookahead_risks": "A bad opening print moves return from the second leg to the first. The 09:31 quote midpoint from 2016 is the check.",
+     "reason": "The equivalence margin of 3 bp was unfair: hedged daytime noise over about 800 to 1,000 dates gives an interval nearly that wide on its own, so a true zero would often fail. Replaced by a paired difference plus a wider margin. Tied to the main test only."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1149",
+   "slug": "country-fund-giveback-needs-a-home-session",
+   "kind": "market-structure",
+   "claim": "In EWJ, EWH, EWY, EWT and EWS from 2010-01 to 2026-12, the overnight give-back after a US session is smaller on nights when the home exchange has no session than on nights when it has one.",
+   "origin": [
+    "web sweep 2026-12-28 (countryfunds): Home holiday test: no home session, no give-back",
+    "https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf",
+    "https://ora.ox.ac.uk/objects/uuid:ff7cb246-7307-4650-88fb-cc40a229622a/files/sbk128d32q",
+    "https://query1.finance.yahoo.com/v8/finance/chart/EWJ"
+   ],
+   "trial": {
+    "statistic": "Interaction of SPY's open-to-close return with a no-home-session flag, fund fixed effects, clustered by date.",
+    "null": "Interaction <= 0.",
+    "procedure": "Freeze the calendar first. Run only after the main test passes. Outcome: hedged close-to-open return as in the main test. Then follow holiday spells to the first New York open after the home exchange returns and report the delayed give-back.",
+    "data": "Yahoo daily bars (archived); exchange holiday pages.",
+    "min_n": 600,
+    "pass": "Interaction > 0 with one-sided p < 0.05. If its standard error exceeds 0.04 the verdict is inconclusive, not failed.",
+    "controls": "Block bootstrap by calendar week, since Lunar New Year nights cluster. US-holiday nights dropped. Note whether index futures traded on the home holiday. Delayed give-back is reported, not judged."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "countryfunds",
+    "evidence_quality": "none",
+    "replication": "No earlier test was found. Kansoy's closed-against-open contrast at FOMC (0.197 against 0.010) is the same idea on another event.",
+    "extends": "method",
+    "venue": "Diagnostic; the funds trade on NYSE Arca",
+    "prior": 0.15,
+    "consistency": "no evidence",
+    "priority": 3,
+    "learnings": "Holiday work so far covers US holidays only (T-349).",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (Levy-Lieberman and Kansoy opened; Kansoy 0.197 against 0.010 confirmed; neither tests holidays)",
+     "replication_concerns": "No earlier test found by either agent.",
+     "data_notes": "Needs a frozen holiday calendar for five exchanges from exchange pages. Index-bar gaps overcount holidays.",
+     "lookahead_risks": "The calendar is known in advance, so none if it comes from the exchanges and not from missing bars.",
+     "reason": "Good natural experiment, but it used pre-2010 opens that the same file calls unusable, demanded an interaction of 0.05 when the main slope may itself be 0.05, and could be run after a failed main test. Now from 2010, only after a pass, and judged on sign."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1150",
+   "slug": "country-fund-close-gap-to-trailing-home-pass-through",
+   "kind": "flow",
+   "claim": "From 2014-01 to 2026-12, the part of a fund's New York session return above what its home market has repeated after such US sessions reverses in the next hedged close-to-open return, in EWA, EWH, EWJ, EWS, EWT and EWY.",
+   "origin": [
+    "web sweep 2026-12-28 (countryfunds): Fund against its own fair value at the close",
+    "https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf",
+    "https://nisc.com/products/abstracts/36915/price-discovery-or-overreaction-a-study-on-the-reaction-of-asia-pacific-country-etfs-to-the-us-stock-market",
+    "https://web-static.stern.nyu.edu/rengle/jod.2006.635418.pdf",
+    "https://ideas.repec.org/a/eee/finana/v18y2009i1-2p40-49.html"
+   ],
+   "trial": {
+    "statistic": "Slope of the hedged close-to-open return on the excess move, with SPY's session return held fixed.",
+    "null": "Slope >= 0.",
+    "procedure": "Home pass-through: regress the home index close-to-close return in local currency on the previous SPY session and SPY's prior overnight return, last 500 pairs ending with the home close of local date t. Excess = fund session return minus the fitted share of SPY's session. Date and fund effects, clustered by date. Hedge beta is each fund's close-to-open beta on SPY over the 250 sessions before t. Net top-minus-bottom fifth by trailing rank reported. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all.",
+    "data": "Yahoo daily bars for funds, SPY and the six home indices.",
+    "min_n": 2500,
+    "pass": "Slope < 0 with t <= -2.5, negative in 2014-2019 and 2020-2026, and still negative with one-sided p < 0.05 when the session return ends at the 15:45 midpoint (2016 on).",
+    "controls": "EWJ and EWA repeated with FXY and FXA session returns removed. Home closes only, never opens. Net return must be positive before any use."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "near T-1078 (value gap and next session, municipal funds, inconclusive)",
+   "web_sweep": {
+    "cluster": "countryfunds",
+    "evidence_quality": "mixed",
+    "replication": "Levy and Lieberman compare a session beta of 0.92 for Asia funds with a home beta of 0.49. The second is measured on the full S&P day, part of which Asia had already seen, so the gap is overstated. Ou disputes overreaction.",
+    "extends": "worked",
+    "venue": "NYSE Arca funds through Alpaca or IBKR",
+    "prior": 0.13,
+    "consistency": "no evidence",
+    "priority": 4,
+    "learnings": "T-1078 inconclusive; T-1136 supported in closed-end funds, where no redemption disciplines the price.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (Levy-Lieberman opened in full: 0.89, 0.92 against 0.49, 0.58 correction, 0.20 against 0.81 in Europe all match its text and tables; Hughen-Mathew abstract confirms the 0.71% cost limit)",
+     "replication_concerns": "Ma's Table 5 shows a related control (overnight return on lagged S&P and the home move, 2005-2013) with slopes -0.26 to -0.70, but that home move is not known at the close. Kansoy and Filippou find fund moves carry home news, which argues for continuation of the residual.",
+     "data_notes": "Yahoo daily bars. ^HSI, ^N225, ^KS11, ^TWII, ^STI, ^AXJO closes only.",
+     "lookahead_risks": "The pass-through fit must end with the home close of local date t. The fund's session return and the outcome share the closing print: repeat with the 15:45 midpoint.",
+     "reason": "The currency step cannot be done as written: daily currency bars do not match the New York session and free hourly bars reach back about two years. Removed. EWM is dropped, since no Malaysian index is in the data list. Threshold cut from -0.10 to the sign, and SPY held fixed so the test adds something to the main one. Home index must lag so that nothing after the close is used."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1151",
+   "slug": "europe-funds-giveback-only-after-1130-move",
+   "kind": "market-structure",
+   "claim": "From 2016-01 to 2026-12, the hedged close-to-open return of EWG, EWU, EWL, EWP and EWI reverses SPY's move after the European close more than SPY's move before it.",
+   "origin": [
+    "web sweep 2026-12-28 (countryfunds): Europe funds: only the part after the European close reverses",
+    "https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf",
+    "https://open.uct.ac.za/server/api/core/bitstreams/760e6492-14d7-4b60-a3cb-f61df36845a5/content"
+   ],
+   "trial": {
+    "statistic": "b_after minus b_before in one regression of the basket's hedged close-to-open return on SPY's return before and after the European close.",
+    "null": "b_after minus b_before >= 0.",
+    "procedure": "Equal-weight basket per date. Split SPY's session at the end of the European closing auction, 11:35 New York time in normal weeks and an hour later or earlier when clocks differ, rounded to the next 30-minute bar edge. Hedge beta is each fund's close-to-open beta on SPY over the 250 sessions before t. Newey-West errors, 10 lags. A 4 bp cost row for fading the late move is reported.",
+    "data": "SIP 30-minute bars for SPY and Yahoo daily bars for the funds.",
+    "min_n": 2000,
+    "pass": "Difference < 0 with one-sided p < 0.025, b_after itself below zero, and the same sign in 2016-2020 and 2021-2026.",
+    "controls": "The Asia basket with the same split is the placebo: if it shows the same difference, the cause is the US afternoon and not the European close. FOMC days shown apart, since the statement falls after the split."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "countryfunds",
+    "evidence_quality": "mixed",
+    "replication": "Levy and Lieberman: the S&P effect is 0.20 while Europe is open and 0.81 after it closes, and Asia funds show no break at 11:30. They do not test the next-day return. No later replication was found.",
+    "extends": "worked",
+    "venue": "NYSE Arca funds",
+    "prior": 0.15,
+    "consistency": "no evidence",
+    "priority": 3,
+    "learnings": "T-864 (supported) shows a European clock exists on FOMC days. T-428 not supported for SPY's last half hour.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (Levy-Lieberman opened in full: 0.89, 0.92 against 0.49, 0.58 correction, 0.20 against 0.81 in Europe all match its text and tables; the paper does not test the next-day return)",
+     "replication_concerns": "No replication found. Kansoy's closed-open contrast is consistent.",
+     "data_notes": "Needs 30-minute SIP bars from 2016 through the existing read-only key. Yahoo hourly bars start on the half hour, so 11:30 is a clean edge, but they cover only about three years.",
+     "lookahead_risks": "Use the true Frankfurt, London, Zurich, Madrid and Milan closes in weeks when clocks differ. Bars are stamped at their start.",
+     "reason": "Sound design: the same fund and day is its own control. Fixed: the date basket is the unit, and the Asia placebo becomes part of the reading. The required 0.05 gap is replaced by the sign with a t bar."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1152",
+   "slug": "ewj-close-gap-to-cme-nikkei-reverts-by-open",
+   "kind": "market-structure",
+   "claim": "On sessions since 2024-08, when EWJ gains more than dollar Nikkei futures plus the yen between 10:00 and 16:00 New York time, EWJ gives back part of that gap by 10:00 the next session.",
+   "origin": [
+    "web sweep 2026-12-28 (countryfunds): EWJ against dollar Nikkei futures at the New York close",
+    "https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf",
+    "https://www.cmegroup.com/articles/2024/equity-trading-opportunities-in-nikkei-225-futures-at-cme-group.html",
+    "https://rpc.cfainstitute.org/research/financial-analysts-journal/2017/inefficiencies-in-the-pricing-of-exchange-traded-funds",
+    "https://query1.finance.yahoo.com/v8/finance/chart/EWJ"
+   ],
+   "trial": {
+    "statistic": "Slope of EWJ's own hedged return, 16:00 to next 10:00, on the gap; the slope of the EWJ-minus-futures return is reported.",
+    "null": "Slope >= 0.",
+    "procedure": "Gap = EWJ log return 10:00 to 16:00 (quote midpoints) minus NKD=F log return over the hourly bars covering the same hours minus the dollar change of the yen. NKD is a dollar contract on the yen index, so the yen is added on the fund side. EWJ's outcome is hedged with SPY by trailing beta. Trailing 60-session mean of the gap removed.",
+    "data": "SIP midpoints for EWJ and SPY; Yahoo 60-minute bars for NKD=F and JPY=X.",
+    "min_n": 500,
+    "pass": "Own-leg slope <= -0.20 with t <= -2, negative in both halves. If the standard error exceeds 0.12 the verdict is inconclusive. No arm without a positive net mean after 2 bp and one futures tick.",
+    "controls": "Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "countryfunds",
+    "evidence_quality": "none",
+    "replication": "No direct test was found. Levy and Lieberman find EWJ has the lowest session beta among the seven funds here except Malaysia (0.72), so its overshoot may be small.",
+    "extends": "new-market",
+    "venue": "NYSE Arca for the fund, CME for the futures",
+    "prior": 0.07,
+    "consistency": "mixed",
+    "priority": 5,
+    "learnings": "Fits the Fed property only in part: the reference is deep but the basket is not identical (Nikkei 225 against MSCI Japan). T-1065 (QQQ against NQ at night) not supported; Kalshi index ladders were a non-member.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly (Levy-Lieberman yes: EWJ session beta 0.72; CME hours page not opened by me; Yahoo bars checked for stamps and volume only)",
+     "replication_concerns": "No test of this pair found.",
+     "data_notes": "About 590 nights since 2024-08. Fund midpoints need the SIP key; futures and yen are keyless hourly last trades.",
+     "lookahead_risks": "Last-trade futures prints; hourly bars stamped at their start; the gap uses the bar ending 16:00.",
+     "reason": "The test could not be run as written. Yahoo's NKD=F hourly bars start on the hour and EWJ's on the half hour (checked in this run), so 09:30 does not exist for the futures. Clocks moved to 10:00 and 16:00 with SIP midpoints for the fund. NKD trades only about 70 to 170 contracts an hour in the bars seen, so a stale futures print would fake convergence; the fund's own leg must carry the reversal."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1153",
+   "slug": "asia-funds-us-session-fade-forward-paper",
+   "kind": "underlying-strategy",
+   "claim": "Once the main test has passed, on days when SPY has moved more than 0.75% from its open to 15:45 New York time, an equal-weight position against that move in EWJ, EWT, EWY, EWA, EWH and EWS, entered in the closing auction, hedged with SPY and closed in the next opening auction, earns a positive mean after costs.",
+   "origin": [
+    "web sweep 2026-12-28 (countryfunds): Frozen forward paper rule",
+    "https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf",
+    "https://ideas.repec.org/a/eee/finana/v18y2009i1-2p40-49.html",
+    "https://www.ishares.com/us/products/239665/ishares-msci-japan-etf",
+    "https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/"
+   ],
+   "trial": {
+    "statistic": "Mean net return per signal date in basis points, on official auction prints.",
+    "null": "Mean <= 0.",
+    "procedure": "Commit rule, list and start date after the main test passes and before the first signal. At 15:45 read SPY against its official open; above +0.75% sell the basket, below -0.75% buy it. Send closing-auction orders before 15:50 and opening-auction orders before 09:28. Hedge with SPY at the trailing 250-session close-to-open beta. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all. No change of size, stop or list.",
+    "data": "Alpaca paper orders; official closes and opens archived daily.",
+    "min_n": 250,
+    "pass": "At 250 dates: mean > 0 with t >= 2. One interim look at 120 dates: pass only if t >= 2.8, stop if the mean is below -15 bp. Otherwise continue.",
+    "controls": "Signals logged before each order. Up days and down days reported, not judged. Paper only; a pass leads to a measured-cost check, not to real money."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "A pass of the main test and its 15:45 row, then forward dates (about 63 a year).",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "countryfunds",
+    "evidence_quality": "none",
+    "replication": "None: it is the forward test. The 0.75% trigger is a round number fixed here before any return was read.",
+    "extends": "worked",
+    "venue": "Alpaca paper account",
+    "prior": 0.12,
+    "consistency": "no evidence",
+    "priority": 3,
+    "learnings": "T-559 is the model for auction arms. T-1062 and T-1063: overnight trading in US funds widened in December 2026, so the fund may correct before the opening auction; that does not change the close-to-open return but can shrink the overshoot.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes (Alpaca order page; iShares EWJ spread 0.01% on 24 December 2026; Hughen-Mathew abstract)",
+     "replication_concerns": "Ma's version paid after 5 bp in 2005-2013, mostly in 2008-2009.",
+     "data_notes": "Alpaca paper account; auction prints archived daily.",
+     "lookahead_risks": "None if the signal is logged before the order. Paper fills are not real auction fills; score on official prints.",
+     "reason": "A signal read at 15:50 misses the order deadline: Alpaca rejects closing-auction orders after 15:50 (page opened). Moved to 15:45, as T-559 does. The arm now opens only if the main test passes, since a rule with a failed history should not take two years of attention. 120 dates is too few for the expected size (about 5 to 14 bp before costs), so the final look is at 250 with one interim look."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1154",
+   "slug": "pref-etf-january-vs-trailing-mix",
+   "kind": "flow",
+   "claim": "An equal-weight mix of PGX and PSK beats its own trailing mix of IEF, LQD, SPY and XLF from the last December close to the last January close by at least 0.50 percentage points on average over the Januaries 2010 to 2026, net of 0.20%.",
+   "origin": [
+    "web sweep 2026-12-28 (preferreds): January in preferred-share funds beyond their bond and stock mix",
+    "https://econpapers.repec.org/RePEc:bla:finrev:v:31:y:1996:i:1:p:197-207",
+    "https://researchworks.creighton.edu/esploro/outputs/journalArticle/The-January-Effect-in-Preferred-Stock/991005972534202656",
+    "https://parametricportfolio.com/-/media/files/insights-and-research/preferred-securities-market-insight/preferreds-post-positive-performance-in-january.pdf",
+    "https://seekingalpha.com/article/4570064-preferreds-weekly-review-year-end-tax-losers-rally-hard"
+   ],
+   "trial": {
+    "statistic": "Mean over years of the mix's January total return minus the replica's minus 0.20%.",
+    "null": "Mean <= 0; exact draws of the month label inside each February-to-January year.",
+    "procedure": "Long-only weekly regression on IEF, LQD, SPY and XLF over up to 104 weeks to the last November close. A fund joins a year only with 52 weeks of returns before it, so 2010 is PGX alone and PSK starts in January 2011. Enter at the last December close, exit at the last January close. Charge 0.20% a round trip. Report PFF from January 2009 apart, the fit, December, the slope on the fund's own prior-year price loss, and the correlation of the yearly excess with that of T-1079.",
+    "data": "Yahoo daily bars and distributions for PGX, PSK, PFF, IEF, LQD, SPY, XLF. PSK value history from the sponsor file as a check.",
+    "min_n": 17,
+    "pass": "Mean net excess >= 0.50 points with p < 0.05 (Holm with the premium and ex-day tests of this lane), median > 0, mean without the best year > 0, and mean of 2020-2026 > 0. If the bar is missed but the 90% interval still holds 0.50 points, the verdict is inconclusive.",
+    "controls": "PFF is not primary: lines priced from 40 to 200 dollars, several of them mandatory convertibles, are now 30.6% of it. 2023 and 2019 were large Januaries, so the mean without each is shown. One window, one mix, no search. Funds owned the issues that died. The raw January value changes of PSK were seen by the verifier before registration. A pass is not independent of T-1079: same Januaries, same kind of seller."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "preferreds",
+    "evidence_quality": "mixed",
+    "replication": "Two 1996 papers find it, in all grades. No test after 1996 was opened. The nearest effect, T-1073, has mostly faded since 2020.",
+    "extends": "worked",
+    "venue": "NYSE Arca and Nasdaq listed funds through Alpaca or any US broker",
+    "prior": 0.3,
+    "consistency": "mixed",
+    "priority": 2,
+    "learnings": "T-1079 supported (+0.85, t 2.2, 12 of 16 years). T-1073 supported but faded. T-351, T-444, T-1124 not supported.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: both 1996 abstracts re-read (Chen: all grades; Vetter and Wingender: index and single issues). PSK sponsor file re-read (4,348 days from 2009-09-16). Papers not read in full.",
+     "replication_concerns": "No test after 1996 was found in a search of my own. Nearest modern effect T-1073 fell from +2.18 to +0.19 points. T-351, T-444 and T-1124 (January in small stocks and in last year's losers) are not supported.",
+     "data_notes": "XLF, IEF, LQD and SPY are archived; PGX, PSK and PFF must be fetched from Yahoo at the project's usual slow rate. PSK's value file checks the bars.",
+     "lookahead_risks": "Weights end in November, so none in the January itself. Contamination to disclose: while checking the sponsor file the verifier saw PSK's raw January value changes, among them +12.55% in 2023, +5.96% in 2019 and -3.83% in 2022. The mix-adjusted number has not been seen. The other months of a February to January year sit partly inside the regression window; this affects the null draws, not the January.",
+     "reason": "Bar moved from 0.75 to 0.50 points, the bar T-1079 used, so this is a true replication in a second market and not a harder, different question. Correlation with T-1079 must now be reported, since the same Januaries and the same buyers drive both. No registry duplicate."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1155",
+   "slug": "pref-yearend-forward-record-2026",
+   "kind": "flow",
+   "claim": "PGX and PSK in equal weight, bought on paper at the official close of 2026-12-31 and sold at the official close of 2027-01-29, beat the frozen trailing mix of IEF, LQD, SPY and XLF by more than 0.20%. The verdict is read only after ten Januaries of the same rule.",
+   "origin": [
+    "web sweep 2026-12-28 (preferreds): One committed paper record of January 2027 in preferreds",
+    "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-ice-preferred-securities-etf-psk",
+    "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-psk.xlsx",
+    "https://247wallst.com/investing/etf/2026/12/21/2-signals-that-will-determine-whether-pffs-income-holds-up-in-2027/",
+    "https://econpapers.repec.org/RePEc:bla:finrev:v:31:y:1996:i:1:p:197-207"
+   ],
+   "trial": {
+    "statistic": "Net excess of the year. Report-only: the ten worst less the ten best 25 dollar issues of 2026, midpoint to midpoint.",
+    "null": "Zero or less.",
+    "procedure": "Commit the rule, the mix weights to the last November close and the hashed PSK holdings file by 2026-12-30. Store official closes and the last ten minutes of quotes for the funds on both dates. Report-only leg: rank straight 25 dollar issues held by PSK by 2026 price change to 2026-12-30, only where a two-sided quote exists on both dates; charge the full spread once.",
+    "data": "PSK holdings file; closing quotes and bars from Alpaca (needs the free key already used elsewhere in the project) or Nasdaq pages.",
+    "min_n": 10,
+    "pass": "After ten Januaries: mean net excess > 0 with one-sided p < 0.05. Before that the record prints numbers and no verdict.",
+    "controls": "Commit before the first price. Quotes, never last prints, for single issues. An issue called or delisted inside the window is marked at its cash value."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Forward dates. First capture 2026-12-31.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "preferreds",
+    "evidence_quality": "anecdotal",
+    "replication": "A single January proves nothing.",
+    "extends": "worked",
+    "venue": "NYSE, Nasdaq, NYSE Arca (paper only)",
+    "prior": 0.25,
+    "consistency": "mixed",
+    "priority": 3,
+    "learnings": "Same design as T-1075 (municipal fund forward record, blocked until ten Januaries). Different funds, so not a duplicate.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: PSK page and holdings file re-read; PFF about -6% in 2026 confirmed; Chen abstract only.",
+     "replication_concerns": "One January is one observation.",
+     "data_notes": "SIP history is free on Alpaca when the query ends at least 15 minutes ago (FAQ page re-read). Coverage of preferred class symbols was not checked.",
+     "lookahead_risks": "None if committed before 2026-12-31. The entry uses the official close, which a rule committed the day before can take.",
+     "reason": "Fund leg kept as a dated forward record. The single-issue leg becomes report-only: ten names against ten in one January says nothing and needs quotes nobody has checked. Must be committed by 2026-12-30 or dropped."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1156",
+   "slug": "pref-etf-peer-premium-reversal",
+   "kind": "market-structure",
+   "claim": "When PSK closes at least 0.30 percentage points richer against its published value than its own 60-session norm, it returns at least 0.15% less than PGX over the next five sessions, and the mirror holds when it is cheap, net of 0.20% for the pair trade's round trip.",
+   "origin": [
+    "web sweep 2026-12-28 (preferreds): PSK rich or cheap to its value, against its peers",
+    "https://econpapers.repec.org/RePEc:taf:ufajxx:v:73:y:2017:i:1:p:24-54",
+    "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-psk.xlsx",
+    "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-ice-preferred-securities-etf-psk"
+   ],
+   "trial": {
+    "statistic": "Mean five-session PSK minus PGX total return, signed against the gap, net of 0.20%. Reported: the long-only side (PSK bought when cheap, less its trailing PGX beta).",
+    "null": "Net mean <= 0, errors clustered by month.",
+    "procedure": "Premium is ln(close / value) less its trailing 60-session median. Count events first and stop with 'inconclusive' if fewer than 60. Signal at the close of day t. Enter at the close of t+1, exit at the close of t+6. One open trade at a time.",
+    "data": "Yahoo daily bars of PSK, PGX, PFF; the sponsor's PSK value history.",
+    "min_n": 60,
+    "pass": "Net mean > 0 with t >= 2.5 (Holm in the lane), both halves > 0, and still > 0 when entry is one session later.",
+    "controls": "The peer leg removes stale value. Drop days when PSK traded under 20,000 shares and report entry at the next open. Leave out signals whose window holds an ex-day of either fund unless the distribution is added back from the event list. Short PGX borrow cost is not known and is said so. March 2020 apart."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "preferreds",
+    "evidence_quality": "mixed",
+    "replication": "Petajisto reports profits before costs only. Sample ends long ago. Expect decay.",
+    "extends": "worked",
+    "venue": "NYSE Arca listed funds",
+    "prior": 0.1,
+    "consistency": "mixed",
+    "priority": 4,
+    "learnings": "T-1077 and T-1136 supported in funds that cannot be redeemed; T-1133 not supported. A fund with creation and redemption should show less.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: Petajisto abstract re-read (band about 200 bp raw, about 100 bp after peers, profits before costs). PSK page: 0.11% median spread, 0.19% premium on 2026-12-23, 122 premium and 128 discount days in 2025.",
+     "replication_concerns": "Petajisto's profits are before costs. T-1133 (same idea in other closed-end funds), T-472 (bullion trust) are not supported; T-328 (a bitcoin fund's premium) is parked.",
+     "data_notes": "Value history is keyless. The value falls on the first session of the month (median -8 bp against +3 bp on other days), which fits a value stated after the distribution. Shares outstanding changed on 1,158 of 4,347 days, so arbitrage works on about one day in four.",
+     "lookahead_risks": "The value of day t is published that evening, so entry at the close of t+1 is right. A thin closing print fakes both the gap and its reversal; the later entry and the next-open line address it.",
+     "reason": "Kept because the gap is measured against a published value and a peer, not on price alone. Rewritten so a trade needs no short sale to be judged, and the number of events is counted before any return is read."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1157",
+   "slug": "pref-fixed-to-float-reset-vs-forward-curve",
+   "kind": "underlying-strategy",
+   "claim": "Among 25 dollar fixed-to-floating preferreds 9 to 12 months before their first floating date, those whose coming coupon (three-month forward rate on the signal date plus contract spread and adjustment) exceeds the present coupon by 1 point or more beat fixed-to-floating issues in the same window with a step below 1 point by at least 2 percentage points to the first quarter-end mark after the reset, net of each group's trailing IEF beta.",
+   "origin": [
+    "web sweep 2026-12-28 (preferreds): Floating-rate resets priced off a stale coupon",
+    "https://www.businesswire.com/news/home/20230623910427/en/Citizens-Financial-Group-Inc.-Announces-Transition-of-U.S.-LIBOR-linked-Preferred-Stock-to-Term-SOFR-Replacement-Rate",
+    "https://docs.google.com/spreadsheets/d/16V1kSIVmBxvpuD-VeLiHcRfajeZYcbfoCh1P2bemobY",
+    "https://seekingalpha.com/article/4828353-citigroup-capital-xiii-high-yield-comes-with-loss-if-called-still-rated-a-buy",
+    "https://seekingalpha.com/attachments/download/32572"
+   ],
+   "trial": {
+    "statistic": "Mean difference in duration-hedged total return between the large-step and small-step groups, clustered by reset quarter. Reported: the slope on the step in points, and the first version against straight fixed issues.",
+    "null": "Mean difference <= 0.",
+    "procedure": "Take terms from the prospectus supplement (coupon, spread, first floating date, call date, fallback). List issues from holdings filed by preferred funds, so that called ones stay in. Signal at the first quarter-end mark 9 to 12 months before the reset, forward rate from the Treasury curve of that date. Exit at the first quarter-end mark after the reset, or at 25 dollars plus accrued if called. Charge 0.40% a round trip.",
+    "data": "SEC N-PORT data sets for the issue list and quarter-end marks; EDGAR prospectus supplements for terms; Treasury constant-maturity yields from FRED for the forward rate.",
+    "min_n": 40,
+    "pass": "Mean difference >= 2 points with p < 0.05 over at least 40 large-step resets in at least 8 quarters, and > 0 without the best quarter. Fewer resets: inconclusive.",
+    "controls": "Forward rate of the signal date, never the realized one. Entry above 25.50 dollars excluded. Issues whose terms or issuer statement keep them fixed are shown apart. Most resets fall in one rate cycle, so a pass is capped at 'supported in one cycle' and needs a forward list."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "The issue panel with terms, dead issues included.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "preferreds",
+    "evidence_quality": "anecdotal",
+    "replication": "No paper was found. The claim is Mandel's own reading of the terms. The big wave of resets was 2023 to 2025, so most history may be one rate cycle.",
+    "extends": "worked",
+    "venue": "NYSE and Nasdaq",
+    "prior": 0.15,
+    "consistency": "consistent",
+    "priority": 3,
+    "learnings": "Shape of the one confirmed edge (Fed buckets against futures), but not an identical event: credit, call and fallback risk stand between. The Deribit and Cleveland Fed results show a formula alone is not an edge.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: the hobby table opened (13 issues, call dates, spreads, 0.26161% adjustment); PFF page and index rules re-read. The Citizens release refused again (403), so its spread rests on a search extract.",
+     "replication_concerns": "No study found in my own search. Commentary says holders overlook the reset; that is opinion. An opinion column title from 2023 says some floating rates will not float (page refused, not read), so terms decide case by case.",
+     "data_notes": "Today's directory has 43 living names with fixed-to-floating in them (34 and 9). Forty step-ups in eight quarters needs the dead issues as well. The futures history is not known to be free, so the forward rate comes from Treasury yields on FRED.",
+     "lookahead_risks": "Use the curve of the signal date. The spread and fallback must come from documents dated before the signal. A quarter-end mark can be a stale print.",
+     "reason": "The design confounded the reset with the rate cycle. A coupon steps up by 1 point only when short rates have risen, and then long fixed preferreds fall for their duration alone. The control is now fixed-to-floating issues with a small step, with a duration hedge. Free forward rates replace futures history."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1158",
+   "slug": "pref-issue-panel-from-nport-audit",
+   "kind": "market-structure",
+   "claim": "Holdings filed by PFF, PGX, PSK and PFFD in the SEC N-PORT data sets from October 2019 on hold at least 85% of an outside sample of 100 exchange-listed preferreds and baby bonds of 100 million dollars or more, called ones included, and at least 15% of the issues seen in 2019 or 2020 are gone from today's Nasdaq Trader directory.",
+   "origin": [
+    "web sweep 2026-12-28 (preferreds): Can a panel with the dead issues in it be built for free?",
+    "https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets",
+    "https://www.sec.gov/files/nport_readme.pdf",
+    "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-psk.xlsx",
+    "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
+   ],
+   "trial": {
+    "statistic": "Share of the outside sample found with a CUSIP and at least one price; share of its live quarters with a price; share of 2019-2020 issues missing today; median gap between two funds' marks for the same CUSIP and date.",
+    "null": "Outside coverage below 85%, or loss below 15%.",
+    "procedure": "Draw the sample first: 50 living issues at random from the Nasdaq Trader file, closed-end funds left out, and 50 called issues from issuer redemption releases dated 2020 to 2026. Then read SUBMISSION, FUND_REPORTED_INFO and FUND_REPORTED_HOLDING for the four funds. Key on CUSIP and report date, price = value / balance where the unit is shares. Mark each issue as live, called or delisted from one release.",
+    "data": "SEC N-PORT data sets (quarterly zips); Nasdaq Trader symbol directory; issuer redemption releases on EDGAR.",
+    "min_n": 100,
+    "pass": "Outside coverage >= 85%, prices in >= 90% of the quarters an issue was live and held, median gap between funds <= 0.25%, and an end reason for >= 80% of the dead issues.",
+    "controls": "Only quarter-end months are public. Funds leave out small issues, so no verdict may speak for those. Report the raw loss rate: it is the size of the bias a survivors-only test would carry."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "The zips; a few outside lists of called issues.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "preferreds",
+    "evidence_quality": "rigorous",
+    "replication": "Not a return claim. The file layout was read; no zip was downloaded.",
+    "extends": "method",
+    "venue": "none needed (data audit)",
+    "prior": 0.45,
+    "consistency": "consistent",
+    "priority": 1,
+    "learnings": "T-1082 and T-395 are blocked on survivorship. This is a way round it for one asset class.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: SEC page re-read (2019 Q4 to 2026 Q3, 229 to 691 MB); readme decoded and the holdings table has CUSIP, balance, unit and value; QuantumOnline says its called list is not complete and drops names after a year or more.",
+     "replication_concerns": "Not a return claim.",
+     "data_notes": "The page opened today. No zip was downloaded in this lane. An earlier sweep was refused by the SEC from this machine, so one small request comes first and a refusal ends it. The funds' fiscal quarter ends must be read from the filings; two funds can share few dates.",
+     "lookahead_risks": "Report date is not filing date. Any trade use must wait for the public date.",
+     "reason": "The first pass bar could not fail: every issue in a list built from filings has a price in those filings. Coverage is now judged against lists made elsewhere."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1159",
+   "slug": "pref-above-call-price-underperforms",
+   "kind": "underlying-strategy",
+   "claim": "From October 2019 to 2026, 25 dollar preferreds and baby bonds marked at least 0.50 dollars above call price plus accrued dividend, and callable now or within 12 months, return at least 2 percentage points a year less over the next two quarters than issues of the same coupon type marked from 24.00 to 25.00 dollars, each net of its trailing IEF beta.",
+   "origin": [
+    "web sweep 2026-12-28 (preferreds): Paying more than the call price for a callable preferred",
+    "https://ideas.repec.org/a/ucp/jnlbus/v65y1992i4p571-92.html",
+    "https://fraser.stlouisfed.org//docs/historical/frbatl/wp/frbatl_wp_1997-01.pdf",
+    "https://www.sec.gov/Archives/edgar/data/0000713676/000119312512287809/d374113dex991.htm",
+    "https://finviz.com/news/422771/keycorp-provides-notice-of-redemption-of-series-e-preferred-stock"
+   ],
+   "trial": {
+    "statistic": "Quarterly mean total return of the 24 to 25 dollar group minus that of the group above call price, both duration-hedged, annualized.",
+    "null": "Difference <= 0, block bootstrap by quarter.",
+    "procedure": "Each quarter end, price = value / shares from the fund filing. Subtract accrued dividend from the terms. Hold two quarters, overlapping holds bootstrapped in blocks. A called issue ends at 25 dollars plus accrued, on its date. Dividends from coupon and pay dates. No trading cost: the test is of a rule to avoid. A separate line charges 0.40%.",
+    "data": "N-PORT panel; terms from prospectus supplements or QuantumOnline read by hand.",
+    "min_n": 24,
+    "pass": "Difference >= 2 points a year with p < 0.05 over at least 24 quarters with 10 or more issues in each group, and same sign in both halves. Fewer quarters: inconclusive.",
+    "controls": "Form groups on one fund's mark and start returns from the next month another fund reports. IEF betas come from the group's own past quarters, not from the test window. Issuer sector matched. Floating trust preferreds apart. Report the share of the difference that comes from actual calls. 2022 shown apart."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "The issue panel with terms (see the audit).",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "preferreds",
+    "evidence_quality": "mixed",
+    "replication": "The Treasury evidence is old and contested: Bliss and Ronn find mispricing in both directions. For preferreds only trade commentary exists.",
+    "extends": "new-market",
+    "venue": "NYSE and Nasdaq",
+    "prior": 0.25,
+    "consistency": "no evidence",
+    "priority": 3,
+    "learnings": "T-1080 supported is a rule of the same kind (what not to hold). No measured result on call risk.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: Longstaff abstract re-read. Bliss and Ronn abstract decoded: mispricing varies with time, underpriced bonds exist too, and the text puts negative values down to errors well within the normal range of noncallable Treasuries. PNC and KeyCorp terms confirmed. The trade note refused earlier and was not opened.",
+     "replication_concerns": "Bliss and Ronn weaken the Treasury support more than the lane said. A search extract of a university note on 1,775 callable retail notes of 2005 to 2009 says callable ones returned less on average; the page refused, so it is not counted.",
+     "data_notes": "Few issues qualify today: 12 PFF lines from 25.50 to 30.00 dollars, 3.1% of the fund. The years 2019 to 2021 carry the sample.",
+     "lookahead_risks": "A high mark can be an ask that falls back. Entry from a later mark of another fund fixes it but cuts the sample. Call announcements before the filing date must be read from releases.",
+     "reason": "Duration was uncontrolled. Issues near 24 dollars carry lower coupons and fall more when rates rise, as in 2022, which hides or fakes the call effect. Groups are now matched on coupon type and hedged. The difference is given a sign."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1160",
+   "slug": "pref-fund-ex-day-abnormal-return",
+   "kind": "flow",
+   "claim": "PGX, less its trailing IEF, SPY and XLF betas, returns at least 5 bp more with the distribution added back on its ex-dividend session than on the first sessions of weeks with no ex-day, and buying the close before and selling the ex-day close is still positive after 9 bp.",
+   "origin": [
+    "web sweep 2026-12-28 (preferreds): Ex-dividend sessions of preferred funds",
+    "https://ideas.repec.org/a/cup/jfinqa/v26y1991i01p45-61_00.html",
+    "https://dash.harvard.edu/entities/publication/a7bf06b4-606d-4688-84c8-618f70de0b67",
+    "https://econpapers.repec.org/RePEc:eee:jfinec:v:109:y:2013:i:3:p:640-660",
+    "https://stockanalysis.com/etf/pgx/dividend"
+   ],
+   "trial": {
+    "statistic": "Mean ex-day residual minus mean residual of the control sessions, bp and cents.",
+    "null": "Difference <= 0, block bootstrap.",
+    "procedure": "Ex-dates and amounts from the event list. Controls are first sessions of other weeks in the same month. Report apart the Mondays after the third Friday in months when the ex-day fell elsewhere; if there are fewer than 40, say that expiry cannot be told apart. Betas from the 252 sessions before. PFF is shown apart: its ex-day falls at the month start (T-1101).",
+    "data": "Yahoo daily bars and dividend events; fund pages for the latest dates.",
+    "min_n": 200,
+    "pass": "Gross difference >= 5 bp with p < 0.05 (Holm in the lane), both halves > 0; net mean after 9 bp > 0. If the 90% interval still holds 5 bp the miss is inconclusive.",
+    "controls": "Never use adjusted closes. Drop months where the event amount and the fund page differ. 2008 and 2009 shown apart. Fed days flagged."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "preferreds",
+    "evidence_quality": "mixed",
+    "replication": "Stickel finds it in illiquid issues and near zero in liquid ones. A fund is liquid, so the prior is low.",
+    "extends": "new-market",
+    "venue": "NYSE Arca listed fund",
+    "prior": 0.07,
+    "consistency": "contradicted",
+    "priority": 4,
+    "learnings": "T-374 (stocks) and T-1137 (closed-end funds) not supported.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: Stickel abstract re-read (gain in illiquid issues, near zero in liquid ones); all 20 PGX dates re-read and lie between the 18th and 24th. The thesis was not found in my search.",
+     "replication_concerns": "Stickel is from 1991 and about single issues. A fund pays out income from many issues with other ex-days, so the paper does not transfer directly. T-374 and T-1137 found nothing after cost.",
+     "data_notes": "Only the last 20 dates are visible on the free page; older ones come from Yahoo's event list. PGX trades at a low price, so one cent may be near the 5 bp bar; report in cents as well.",
+     "lookahead_risks": "Adjusted closes carry the answer; raw closes plus the event amount are right.",
+     "reason": "The dates hide a weekday effect. Of the 20 ex-days listed, 19 are Mondays and one is the Tuesday after a holiday, and all 20 are the first session after the third Friday, which is option expiry. Comparing with all sessions tests Mondays after expiry. Controls are now other Mondays."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1161",
+   "slug": "pref-issue-ex-day-drop-on-midpoints",
+   "kind": "flow",
+   "claim": "On the ex-day of straight 25 dollar preferreds the closing midpoint has fallen by less than 85% of the dividend on average, still by less than 90% one session later, and by a smaller share in issues below the median dollar volume. Buying at the ask before and selling at the bid on the ex-day loses money.",
+   "origin": [
+    "web sweep 2026-12-28 (preferreds): Ex-dividend sessions of single issues, scored on quotes",
+    "https://ideas.repec.org/a/cup/jfinqa/v26y1991i01p45-61_00.html",
+    "https://dash.harvard.edu/entities/publication/a7bf06b4-606d-4688-84c8-618f70de0b67",
+    "https://econpapers.repec.org/RePEc:eee:jfinec:v:109:y:2013:i:3:p:640-660",
+    "https://www.finra.org/investors/insights/baby-bonds-know-before-investing"
+   ],
+   "trial": {
+    "statistic": "Mean of (midpoint before minus midpoint after) / dividend at the ex-day close and at the next close, market move removed with PGX (PGX's own distribution added back); and the mean net round trip.",
+    "null": "Ratio >= 1.",
+    "procedure": "Forward from the archive start, each ex-day of straight issues in the PSK holdings file. Backward, the same for living issues as far as quotes go, shown apart. Closing bid and ask on the last cum-dividend session, the ex-day and the session after. Cluster by ex-date.",
+    "data": "Closing quotes from Alpaca (key) archived daily; dividend events from Yahoo or issuer releases; PSK holdings file for the universe.",
+    "min_n": 400,
+    "pass": "Forward sample: mean ratio < 0.85 at the ex-day close and < 0.90 one session later, each with p < 0.05 over at least 400 ex-days and 40 ex-dates, the illiquid half lower than the liquid half, and mean net round trip < 0.",
+    "controls": "Midpoints on both days, since a print at the bid then at the ask makes 10 cents from nothing. Skip quotes wider than 2%. Universe frozen each month from the holdings file."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Closing quotes for single issues; a check of symbol coverage.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "preferreds",
+    "evidence_quality": "mixed",
+    "replication": "One 1991 journal paper and one thesis. Loomis (extract) says liquid issues are arbitraged.",
+    "extends": "new-market",
+    "venue": "NYSE and Nasdaq (paper only)",
+    "prior": 0.2,
+    "consistency": "mixed",
+    "priority": 4,
+    "learnings": "T-374 and T-1137 not supported after cost. This expects the same: an effect that nobody can take.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: Stickel abstract re-read. FINRA note not re-opened. Thesis not found.",
+     "replication_concerns": "One 1991 paper and an extract of a thesis. Stickel himself calls the wider evidence mixed.",
+     "data_notes": "Alpaca's FAQ says SIP history is free when the query ends at least 15 minutes ago. How far back quotes go and whether class symbols work was not found; try ten issues first. Needs the project's own key.",
+     "lookahead_risks": "Holdings of today must not pick a past universe. History from quotes covers living issues only and is reported as such.",
+     "reason": "The statistic could pass on stale quotes: a thin issue whose quote is not yet lowered shows a small drop that is finished the next day. The drop is now also measured one session later. The history can be read back from free SIP quotes, not only forward."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1162",
+   "slug": "pref-called-issue-yield-over-bills",
+   "kind": "underlying-strategy",
+   "claim": "After a full redemption notice, buying a called 25 dollar preferred at the closing ask one session later and holding to redemption earns on average less than 3 cents a share more than the same money in Treasury bills.",
+   "origin": [
+    "web sweep 2026-12-28 (preferreds): Buying a preferred after its redemption notice",
+    "https://finviz.com/news/422771/keycorp-provides-notice-of-redemption-of-series-e-preferred-stock",
+    "https://www.sec.gov/Archives/edgar/data/0000713676/000119312512287809/d374113dex991.htm",
+    "https://www.quantumonline.com/speciallists.cfm"
+   ],
+   "trial": {
+    "statistic": "Mean of (redemption sum plus any separate dividend minus ask minus bill interest), cents per share. Reported: sum of gains over sum of dollar-days, annualized.",
+    "null": "Mean excess >= 3 cents.",
+    "procedure": "Log each notice as it comes, with price and date. Redemption sum from the release. One line per issue.",
+    "data": "Issuer releases; closing ask from Alpaca; bill rates from FRED.",
+    "min_n": 40,
+    "pass": "Upper 95% bound of the mean excess below 3 cents: the idea is closed. Lower bound above 5 cents: open a trade design. Otherwise inconclusive.",
+    "controls": "The amount must include the dividend to the date. KeyCorp paid 25.3828 dollars, not 25. Skip notices that depend on a closing or a financing."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Quotes after notice; about 40 notices.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "preferreds",
+    "evidence_quality": "none",
+    "replication": "No study found.",
+    "extends": "new-market",
+    "venue": "NYSE and Nasdaq (paper only)",
+    "prior": 0.6,
+    "consistency": "consistent",
+    "priority": 5,
+    "learnings": "T-1106 (blocked) is the nearest: fixed sum on a dated event, real but tiny.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: KeyCorp paid 25.3828125 dollars on 15 December 2026, dividends included. PNC: release 28 June 2012, redemption 30 July 2012 at 25 dollars plus accrued.",
+     "replication_concerns": "No study found.",
+     "data_notes": "Closing asks from free SIP history, coverage of class symbols unchecked. Notices also on EDGAR, so past calls can be added where quotes exist. QuantumOnline's list by hand only.",
+     "lookahead_risks": "Entry is one session after the notice. Read the release time: a notice after the close moves the entry on by a day.",
+     "reason": "The bar was finer than one price step. One cent on 25.38 dollars over 30 days is 0.48 points a year, about the whole 0.50 point bar. Judged now in cents per share, with the yearly rate computed from sums."
+    }
+   },
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
   }
  ]
 }

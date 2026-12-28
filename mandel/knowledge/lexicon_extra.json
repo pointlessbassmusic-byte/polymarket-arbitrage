@@ -2839,5 +2839,152 @@
   ],
   "added": "2026-12-27",
   "from": "web sweep 2026-12-27 (widebooks)"
+ },
+ "stale_fund_value": {
+  "label": "Stale fund value",
+  "group": "sweep",
+  "patterns": [
+   "\\bstale (fund )?(value|nav|net asset value)s?\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (countryfunds)"
+ },
+ "session_giveback": {
+  "label": "Session give-back",
+  "group": "sweep",
+  "patterns": [
+   "\\b(overnight|session|fund)[- ]give-?back\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (countryfunds)"
+ },
+ "open_market_placebo": {
+  "label": "Open-market placebo",
+  "group": "sweep",
+  "patterns": [
+   "\\bopen-market placebo\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (countryfunds)"
+ },
+ "preferred_shares": {
+  "label": "Exchange-listed preferred shares",
+  "group": "sweep",
+  "patterns": [
+   "\\bpreferred (shares?|stocks?|funds?)\\b",
+   "\\bpreferreds\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (preferreds)"
+ },
+ "baby_bond": {
+  "label": "Baby bonds",
+  "group": "sweep",
+  "patterns": [
+   "\\bbaby bonds?\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (preferreds)"
+ },
+ "call_above_par": {
+  "label": "Call risk above par",
+  "group": "sweep",
+  "patterns": [
+   "\\byield to call\\b",
+   "\\bcall price\\b",
+   "\\bcall risk\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (preferreds)"
+ },
+ "coupon_reset": {
+  "label": "Fixed-to-floating coupon reset",
+  "group": "sweep",
+  "patterns": [
+   "\\bfixed-to-floating\\b",
+   "\\bcoupon resets?\\b",
+   "\\bfloating dates?\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (preferreds)"
+ },
+ "ex_dividend_session": {
+  "label": "Ex-dividend session",
+  "group": "sweep",
+  "patterns": [
+   "\\bex-days?\\b",
+   "\\bex-dividend\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (preferreds)"
+ },
+ "filed_holdings_panel": {
+  "label": "Panel built from filed fund holdings",
+  "group": "sweep",
+  "patterns": [
+   "\\bn-port\\b",
+   "\\bfiled (fund )?holdings\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (preferreds)"
+ },
+ "peer_shading": {
+  "label": "Price pulled toward its peers",
+  "group": "sweep",
+  "patterns": [
+   "\\bpeer shading\\b",
+   "\\bpull(s|ed)? (it |the price )?toward (the|its) peers\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (coingap)"
+ },
+ "own_common_split": {
+  "label": "Own part and common part of a move",
+  "group": "sweep",
+  "patterns": [
+   "\\bown part (of|and)\\b",
+   "\\bown-part\\b",
+   "\\bcommon part (of|is)\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (coingap)"
+ },
+ "cross_impact": {
+  "label": "Trades in one asset move another",
+  "group": "sweep",
+  "patterns": [
+   "\\bcross-impact\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (coingap)"
+ },
+ "left_behind_gap": {
+  "label": "Left behind rather than broke away",
+  "group": "sweep",
+  "patterns": [
+   "\\bleft[- ]behind (gap|skip|coin)s?\\b",
+   "\\bcoin is left behind\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (coingap)"
+ },
+ "same_price_twin": {
+  "label": "Same price, no signal",
+  "group": "sweep",
+  "patterns": [
+   "\\bsame-price twins?\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (coingap)"
+ },
+ "seesaw_effect": {
+  "label": "Large coins predict others with a minus sign",
+  "group": "sweep",
+  "patterns": [
+   "\\bseesaw effect\\b",
+   "\\bfinds a seesaw\\b"
+  ],
+  "added": "2026-12-28",
+  "from": "web sweep 2026-12-28 (coingap)"
  }
 }
