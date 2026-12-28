@@ -1,20 +1,348 @@
 {
  "test": "T-1036 T-1034 T-1033",
- "status": "stopped",
+ "status": "complete",
  "calls_this_run": 0,
  "rows": {
   "windows": 46935,
-  "coins": [
-   "bnb",
-   "btc",
-   "doge",
-   "eth",
-   "hype",
-   "near",
-   "sol",
-   "xrp",
-   "zec"
-  ],
-  "verdict": "not run: the stored responses are not all here"
+  "closes": 5215,
+  "days": 55,
+  "bids": 8653,
+  "bids_with_a_quote": 8650,
+  "filled": 7726,
+  "windows_by_coin": {
+   "btc": 5215,
+   "eth": 5215,
+   "sol": 5215,
+   "xrp": 5215,
+   "doge": 5215,
+   "near": 5215,
+   "hype": 5215,
+   "bnb": 5215,
+   "zec": 5215,
+   "ada": 0
+  },
+  "T-1036": {
+   "judged": {
+    "value": 0.5603,
+    "lo": 0.5219,
+    "hi": 0.5982,
+    "se": 0.0197,
+    "days": 55,
+    "windows": 2052,
+    "pair_rows": 11168,
+    "independent_bets_in_nine": 1.64
+   },
+   "first_half": {
+    "value": 0.564,
+    "lo": 0.5128,
+    "hi": 0.6148,
+    "se": 0.0261,
+    "days": 28,
+    "windows": 988,
+    "pair_rows": 5716,
+    "independent_bets_in_nine": 1.63
+   },
+   "second_half": {
+    "value": 0.5564,
+    "lo": 0.4957,
+    "hi": 0.6133,
+    "se": 0.0303,
+    "days": 28,
+    "windows": 1064,
+    "pair_rows": 5452,
+    "independent_bets_in_nine": 1.65
+   },
+   "all_windows": {
+    "value": 0.5081,
+    "lo": 0.4842,
+    "hi": 0.5305,
+    "se": 0.0118,
+    "days": 55,
+    "windows": 5215,
+    "pair_rows": 109515,
+    "independent_bets_in_nine": 1.78
+   },
+   "btc_eth_sol": {
+    "value": 0.6598,
+    "lo": 0.6149,
+    "hi": 0.7043,
+    "se": 0.0228,
+    "days": 55,
+    "windows": 1041,
+    "pair_rows": 1997,
+    "independent_bets_in_nine": 1.43
+   },
+   "ten_coins": {
+    "value": 0.5702,
+    "lo": 0.5356,
+    "hi": 0.6088,
+    "se": 0.0188,
+    "days": 55,
+    "windows": 2376,
+    "pair_rows": 19482,
+    "independent_bets_in_nine": 1.62
+   },
+   "verdict": "supported"
+  },
+  "T-1034": {
+   "judged": {
+    "value": 0.0013,
+    "lo": -0.0192,
+    "hi": 0.0213,
+    "se": 0.0104,
+    "days": 55,
+    "pairs_lag1": 2450,
+    "windows": 3300,
+    "windows_without_a_bid": 1976,
+    "t": 0.12
+   },
+   "first_half": {
+    "value": 0.0009,
+    "lo": -0.0296,
+    "hi": 0.0278,
+    "se": 0.0146,
+    "days": 28,
+    "pairs_lag1": 1170,
+    "windows": 1600,
+    "windows_without_a_bid": 1035,
+    "t": 0.06
+   },
+   "second_half": {
+    "value": 0.0017,
+    "lo": -0.0247,
+    "hi": 0.0288,
+    "se": 0.0137,
+    "days": 28,
+    "pairs_lag1": 1280,
+    "windows": 1700,
+    "windows_without_a_bid": 940,
+    "t": 0.12
+   },
+   "filled_only": {
+    "value": 0.0009,
+    "lo": -0.0197,
+    "hi": 0.0226,
+    "se": 0.0107,
+    "days": 55,
+    "pairs_lag1": 2234,
+    "windows": 3127,
+    "windows_without_a_bid": 2148,
+    "t": 0.08
+   },
+   "different_coins_only": {
+    "value": -0.0087,
+    "lo": -0.0303,
+    "hi": 0.0135,
+    "se": 0.0111,
+    "days": 55,
+    "pairs_lag1": 2191,
+    "windows": 3300,
+    "windows_without_a_bid": 1976,
+    "t": -0.78
+   },
+   "lags_5_to_8": {
+    "value": 0.0091,
+    "lo": -0.0106,
+    "hi": 0.0282,
+    "se": 0.01,
+    "days": 55,
+    "pairs_lag1": 2131,
+    "windows": 3300,
+    "windows_without_a_bid": 1976,
+    "t": 0.91
+   },
+   "verdict": "too few"
+  },
+  "T-1033": {
+   "filled_bets": 7726,
+   "days": 55,
+   "books": 20000,
+   "edge_-1c": {
+    "fixed": {
+     "mean_change": -39.377,
+     "below_restart": 0.6403,
+     "fifth_percentile": -61.89,
+     "stopped": 0.6019,
+     "contracts": 3882.6
+    },
+    "half_of_peak": {
+     "mean_change": -25.976,
+     "below_restart": 0.5927,
+     "fifth_percentile": -30.98,
+     "stopped": 0.8193,
+     "contracts": 2722.4
+    },
+    "trail_50": {
+     "mean_change": -13.5,
+     "below_restart": 0.1905,
+     "fifth_percentile": -13.68,
+     "stopped": 0.9992,
+     "contracts": 979.8
+    },
+    "checks": {
+     "statement": "cuts the mean loss by at least 15%",
+     "paired": 7.495,
+     "half": 0.592,
+     "holds": true
+    }
+   },
+   "edge_+0c": {
+    "fixed": {
+     "mean_change": -0.456,
+     "below_restart": 0.4883,
+     "fifth_percentile": -60.17,
+     "stopped": 0.4527,
+     "contracts": 4443.2
+    },
+    "half_of_peak": {
+     "mean_change": 1.528,
+     "below_restart": 0.4863,
+     "fifth_percentile": -28.99,
+     "stopped": 0.7115,
+     "contracts": 3223.1
+    },
+    "trail_50": {
+     "mean_change": -1.466,
+     "below_restart": 0.1736,
+     "fifth_percentile": -10.98,
+     "stopped": 0.9972,
+     "contracts": 1161.5
+    },
+    "checks": {
+     "statement": "moves the mean by under 1 dollar and does not lower the chance of ending below the restart",
+     "paired": 1.984,
+     "half": 0.821,
+     "below_restart_change": -0.0021,
+     "below_restart_half": 0.0062,
+     "holds": false
+    }
+   },
+   "edge_+1c": {
+    "fixed": {
+     "mean_change": 48.107,
+     "below_restart": 0.3425,
+     "fifth_percentile": -58.96,
+     "stopped": 0.3191,
+     "contracts": 4882.4
+    },
+    "half_of_peak": {
+     "mean_change": 38.106,
+     "below_restart": 0.3866,
+     "fifth_percentile": -32.89,
+     "stopped": 0.5882,
+     "contracts": 3700.7
+    },
+    "trail_50": {
+     "mean_change": 17.874,
+     "below_restart": 0.2029,
+     "fifth_percentile": -12.56,
+     "stopped": 0.9891,
+     "contracts": 1416.4
+    },
+    "checks": {
+     "statement": "costs at least 10% of the mean gain",
+     "paired": 5.191,
+     "half": 0.876,
+     "holds": true
+    }
+   },
+   "all_four_hold": false,
+   "live_bet_mix": {
+    "filled_bets": 7726,
+    "days": 55,
+    "books": 5000,
+    "edge_-1c": {
+     "fixed": {
+      "mean_change": -16.286,
+      "below_restart": 0.2202,
+      "fifth_percentile": -39.79,
+      "stopped": 0.0412,
+      "contracts": 1550.0
+     },
+     "half_of_peak": {
+      "mean_change": -15.605,
+      "below_restart": 0.2328,
+      "fifth_percentile": -26.56,
+      "stopped": 0.1602,
+      "contracts": 1494.0
+     },
+     "trail_50": {
+      "mean_change": -12.474,
+      "below_restart": 0.1516,
+      "fifth_percentile": -4.02,
+      "stopped": 0.4832,
+      "contracts": 1251.5
+     },
+     "checks": {
+      "statement": "cuts the mean loss by at least 15%",
+      "paired": -1.762,
+      "half": 0.222,
+      "holds": false
+     }
+    },
+    "edge_+0c": {
+     "fixed": {
+      "mean_change": -0.865,
+      "below_restart": 0.1292,
+      "fifth_percentile": -22.17,
+      "stopped": 0.0194,
+      "contracts": 1557.6
+     },
+     "half_of_peak": {
+      "mean_change": -0.661,
+      "below_restart": 0.1366,
+      "fifth_percentile": -23.55,
+      "stopped": 0.0834,
+      "contracts": 1527.6
+     },
+     "trail_50": {
+      "mean_change": -0.145,
+      "below_restart": 0.1032,
+      "fifth_percentile": -3.24,
+      "stopped": 0.365,
+      "contracts": 1340.5
+     },
+     "checks": {
+      "statement": "moves the mean by under 1 dollar and does not lower the chance of ending below the restart",
+      "paired": 0.203,
+      "half": 0.151,
+      "below_restart_change": 0.0074,
+      "below_restart_half": 0.0024,
+      "holds": true
+     }
+    },
+    "edge_+1c": {
+     "fixed": {
+      "mean_change": 14.736,
+      "below_restart": 0.0652,
+      "fifth_percentile": -5.82,
+      "stopped": 0.0072,
+      "contracts": 1561.7
+     },
+     "half_of_peak": {
+      "mean_change": 14.733,
+      "below_restart": 0.0694,
+      "fifth_percentile": -9.15,
+      "stopped": 0.04,
+      "contracts": 1546.9
+     },
+     "trail_50": {
+      "mean_change": 13.981,
+      "below_restart": 0.0616,
+      "fifth_percentile": -1.61,
+      "stopped": 0.2526,
+      "contracts": 1418.5
+     },
+     "checks": {
+      "statement": "costs at least 10% of the mean gain",
+      "paired": -1.47,
+      "half": 0.145,
+      "holds": false
+     }
+    },
+    "all_four_hold": false
+   },
+   "verdict": "not supported"
+  }
  }
 }
