@@ -114,6 +114,10 @@ opponent of a player who retired in the last 30 days changes sign between the tw
 player who won that way did better than the middle price within 3 days (+1.26c and +3.50c, n 1,094 and 447, t 0.95 and 1.72), but at the ask that is
 about +1.2c before a fee of about the same size. Not registered.
 
+Strength of each player built from the market's own past prices (`harness/explore_mktrate.py`, 32 rows, both sports, 2026-09-23 to 12-21; dropped
+2026-12-28). When today's price strays 3c to 15c from it, neither side pays after the fee: table tennis loses in all 16 rows in both periods, and tennis's
+best row is -0.38c and +0.35c. The larger tennis gaps lean towards the price move being right (+1.5c and +2.2c before costs, t 1.4 and 1.9).
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
