@@ -32,7 +32,7 @@ def entries():
             if i is None or i + 1 >= len(R) or R[i + 1][0] - R[i][0] > 180 or not .05 <= R[i + 1][o] <= .95:
                 continue
             q = R[i + 1][o]
-            yield d, q, a[o], [1 - r[3 - o] for r in R[i + 2:]], 1 - y
+            yield d, q, a[o], [1 - r[3 - o] for r in R[i + 2:]], 1 - y, [(r[0] - R[i + 1][0], r[o]) for r in R[i + 1:]]
 
 
 def result(q, pre, B, v, up, dn):
@@ -52,7 +52,7 @@ if __name__ == "__main__":
              "+20c or half": lambda q, pre: (min(q + .2, .97), q / 2)}
     for k, f in rules.items():
         X, g = [], defaultdict(list)
-        for d, q, pre, B, v in E:
+        for d, q, pre, B, v, _ in E:
             x = result(q, pre, B, v, *f(q, pre)); X.append(x); g[d].append(x)
         n, m, t, _ = stats(X)
         print(f"{k:30s} net {100*m:+6.2f}c t {t:+5.2f} worst {100*min(X):+.0f}c | " + "  ".join(f"{d} {100*sum(x)/len(x):+.1f} ({len(x)})" for d, x in g.items()))

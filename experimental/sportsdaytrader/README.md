@@ -125,6 +125,8 @@ shows it too. On recorded live scores at the real start of 24 tie-breaks the und
 
 Exits for the surge bet (`harness/explore_surge_exit.py`, development, 10 rules on 790 bets of all months read): holding to the end is best, +4.16c a share. Every early sale or stop earned less (+0.8c to +3.7c), because each pays the spread and fee again. SDT-034 keeps holding.
 
+Waiting orders for the surge bet (`harness/explore_surge_rest.py`, development, 8 orders on the same 790 bets): no order 1c to 10c below the ask helps. The filled ones lose (-0.3c to -5.2c) and the missed ones are the winners; buying at the ask when an order lapses makes -0.5c to +1.6c against +4.2c for buying at once. SDT-034 keeps buying at once.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
