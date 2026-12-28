@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `4838ce332c1d3c61`). 1096 theories. supported 93, not_supported 401, inconclusive 74, untested 143, blocked 360, parked 25.
+Rendered from `registry.json` (hash `1a2462514c064470`). 1096 theories. supported 93, not_supported 403, inconclusive 74, untested 139, blocked 359, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1459,7 +1459,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-e40af832: error — harness raised KeyError
 - result X-c67c9919: supported — fund value up 1% or more and price up less than half of it, bought next open, held five sessions: +9.6 bp a trade over the other funds after 30 bp of cost (t 2.5, 17899 trades, 337 months); halves +20.2 / +1.8; without the comparison +30.5 bp. Dead funds are missing
 
-## Not Supported (401)
+## Not Supported (403)
 
 ### T-02 · longshot-bias
 
@@ -7669,6 +7669,36 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-07e0eb42: error — harness raised KeyError
 - result X-ab551d46: not_supported — price against value over the five sessions before a fund goes ex-dividend: +14.2 bp (t 4.3), -15.8 bp after 30 bp of cost, 48054 events in 338 months; halves net -19.9 / -13.5; the five sessions from the ex day +7.1 bp. Dead funds are missing
 
+### T-1146 · asia-funds-overnight-giveback-after-us-session
+
+**Claim.** From 2014-01 to 2026-12, the SPY-hedged return of EWA, EWH, EWJ, EWM, EWS, EWT and EWY from the New York close to the next open falls by at least 0.05 for each 1.00 of SPY's open-to-close return that day, and by more than it does in EWC and EWW, whose home markets trade in New York hours.
+
+- kind: flow · origin: web sweep 2026-12-28 (countryfunds): Asia country funds give back the US session overnight, hedged, against an open-market placebo, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://ideas.repec.org/a/eee/finana/v18y2009i1-2p40-49.html, https://nisc.com/products/abstracts/36915/price-discovery-or-overreaction-a-study-on-the-reaction-of-asia-pacific-country-etfs-to-the-us-stock-market, https://ora.ox.ac.uk/objects/uuid:ff7cb246-7307-4650-88fb-cc40a229622a/files/sbk128d32q
+- statistic: Slope b of the equal-weight Asia basket's hedged close(t)-to-open(t+1) return on SPY's open-to-close return of day t; and b minus the same slope for the EWC and EWW basket.
+- null: b >= 0, or b not below the Americas slope.
+- procedure: One observation per date: the equal-weight basket. Hedge beta is each fund's close-to-open beta on SPY over the 250 sessions before t. Newey-West errors with 10 lags. Report beside it: unhedged slope, each fund, EWZ, 2010-2013 as a replication of Ma, the slope of the next home index close-to-close return on the same SPY session, and the net return of a rule that fades SPY moves above 0.75%. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all. Repeat that rule from 2016 with the signal read at 15:45 on SIP bars.
+- data: Yahoo daily open, high, low, close and dividends for the ten funds and SPY (archived); SIP bars from 2016 for the 15:45 row. · min n: 2500
+- pass: b <= -0.05 with t <= -2.5, b minus the Americas slope below zero with one-sided p < 0.05, and b negative in both 2014-2019 and 2020-2026. The net rule does not decide existence; it decides whether the forward paper rule opens (needs the 15:45 version above zero with t >= 2).
+- controls: Holm with the range-position test. Ex-dividend and split nights adjusted. Opens equal to the prior close are counted and the test repeated without them. Leave out one fund at a time. Nights from 2026-12-07 on reported apart because overnight trading widened. A slope near -0.4 is a leak until shown otherwise.
+- harness: b48_country_giveback
+- result X-6ba2db8e: not_supported — night after a US session, seven Asia funds hedged with SPY: -0.017 per 1.00 of SPY's day (t -1.2, 3261 nights, 2014 to 2026), Canada and Mexico +0.015, difference t -2.6; 2014 to 2019 -0.031, 2020 on -0.012; fading SPY days over 0.75% nets -0.8 bp a night (t -0.4, 808 nights); 2010 to 2013 -0.069
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1147 · ibs-country-funds-spy-hedged-closed-vs-open-home
+
+**Claim.** From 2020-01 to 2026-12, buying any of EWA, EWH, EWJ, EWM, EWS, EWT and EWY at a close in the bottom fifth of its day's range and holding to the next close, hedged with SPY, earns a positive mean after costs, and more than the same rule on EWC and EWW.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-28 (countryfunds): Low close in Asia funds, SPY-hedged, closed market against open market, https://arxiv.org/pdf/2306.12434, https://quantpedia.com/buy-the-panic-skip-the-euphoria-the-internal-bar-strength-effect-thirteen-years-later-2013-2026/, https://quantpedia.com/the-internal-bar-strength-effect-revisited-ii-calendar-and-trend-robustness-of-the-ibs-after-2013, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf
+- statistic: Mean over signal dates of the equal-weight hedged net return; difference from the EWC and EWW rule.
+- null: Net mean <= 0, or no difference from the Americas funds.
+- procedure: Signal: (close - low) / (high - low) < 0.20; skip days with high equal to low. Hold close to next close; close to next open reported. Hedge beta: close-to-close beta over the 250 sessions before t. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all. Split by SPY's own range position below or above 0.20. If it passes, repeat with the signal read at 15:45 on SIP bars, filled at the official close.
+- data: Yahoo daily bars (archived); SIP bars for the confirmation. · min n: 600
+- pass: Net mean > 0 with date-level t >= 2, difference from the Americas rule positive with one-sided p < 0.05, net mean positive on dates when SPY's own range position is 0.20 or more, and the 15:45 version keeps at least half the mean. 2010-2019 is reported as already published.
+- controls: Holm with the main test. Dates are the unit. Correlation with the T-332 trade reported. Ex-dividend days adjusted. Doubled costs reported.
+- harness: b48_country_low_close
+- result X-6fbb85b1: not_supported — Asia funds bought after a close in the bottom fifth of the day's range, held to the next close, hedged with SPY, 2020 to 2026: +1.4 bp a date after costs (t 0.4, 776 dates), Canada and Mexico -10.6, difference p 0.00; when SPY itself closed higher in its range -0.3; 2010 to 2019 +2.1
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ## Inconclusive (74)
 
 ### T-01 · market-prices-beat-the-coin
@@ -8812,7 +8842,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (143)
+## Untested (139)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10544,58 +10574,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Check the file outcomes against Coinbase per coin-day first and drop days under 80% agreement, as T-1072 did. Pushes of the spot price at the close are known on five-minute contracts. Read-only price reference: no trade on that venue is proposed. The last 44 days are the same calendar days T-1072 read, at other seconds.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1146 · asia-funds-overnight-giveback-after-us-session
-
-**Claim.** From 2014-01 to 2026-12, the SPY-hedged return of EWA, EWH, EWJ, EWM, EWS, EWT and EWY from the New York close to the next open falls by at least 0.05 for each 1.00 of SPY's open-to-close return that day, and by more than it does in EWC and EWW, whose home markets trade in New York hours.
-
-- kind: flow · origin: web sweep 2026-12-28 (countryfunds): Asia country funds give back the US session overnight, hedged, against an open-market placebo, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://ideas.repec.org/a/eee/finana/v18y2009i1-2p40-49.html, https://nisc.com/products/abstracts/36915/price-discovery-or-overreaction-a-study-on-the-reaction-of-asia-pacific-country-etfs-to-the-us-stock-market, https://ora.ox.ac.uk/objects/uuid:ff7cb246-7307-4650-88fb-cc40a229622a/files/sbk128d32q
-- statistic: Slope b of the equal-weight Asia basket's hedged close(t)-to-open(t+1) return on SPY's open-to-close return of day t; and b minus the same slope for the EWC and EWW basket.
-- null: b >= 0, or b not below the Americas slope.
-- procedure: One observation per date: the equal-weight basket. Hedge beta is each fund's close-to-open beta on SPY over the 250 sessions before t. Newey-West errors with 10 lags. Report beside it: unhedged slope, each fund, EWZ, 2010-2013 as a replication of Ma, the slope of the next home index close-to-close return on the same SPY session, and the net return of a rule that fades SPY moves above 0.75%. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all. Repeat that rule from 2016 with the signal read at 15:45 on SIP bars.
-- data: Yahoo daily open, high, low, close and dividends for the ten funds and SPY (archived); SIP bars from 2016 for the 15:45 row. · min n: 2500
-- pass: b <= -0.05 with t <= -2.5, b minus the Americas slope below zero with one-sided p < 0.05, and b negative in both 2014-2019 and 2020-2026. The net rule does not decide existence; it decides whether the forward paper rule opens (needs the 15:45 version above zero with t >= 2).
-- controls: Holm with the range-position test. Ex-dividend and split nights adjusted. Opens equal to the prior close are counted and the test repeated without them. Leave out one fund at a time. Nights from 2026-12-07 on reported apart because overnight trading widened. A slope near -0.4 is a leak until shown otherwise.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1147 · ibs-country-funds-spy-hedged-closed-vs-open-home
-
-**Claim.** From 2020-01 to 2026-12, buying any of EWA, EWH, EWJ, EWM, EWS, EWT and EWY at a close in the bottom fifth of its day's range and holding to the next close, hedged with SPY, earns a positive mean after costs, and more than the same rule on EWC and EWW.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-28 (countryfunds): Low close in Asia funds, SPY-hedged, closed market against open market, https://arxiv.org/pdf/2306.12434, https://quantpedia.com/buy-the-panic-skip-the-euphoria-the-internal-bar-strength-effect-thirteen-years-later-2013-2026/, https://quantpedia.com/the-internal-bar-strength-effect-revisited-ii-calendar-and-trend-robustness-of-the-ibs-after-2013, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf
-- statistic: Mean over signal dates of the equal-weight hedged net return; difference from the EWC and EWW rule.
-- null: Net mean <= 0, or no difference from the Americas funds.
-- procedure: Signal: (close - low) / (high - low) < 0.20; skip days with high equal to low. Hold close to next close; close to next open reported. Hedge beta: close-to-close beta over the 250 sessions before t. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all. Split by SPY's own range position below or above 0.20. If it passes, repeat with the signal read at 15:45 on SIP bars, filled at the official close.
-- data: Yahoo daily bars (archived); SIP bars for the confirmation. · min n: 600
-- pass: Net mean > 0 with date-level t >= 2, difference from the Americas rule positive with one-sided p < 0.05, net mean positive on dates when SPY's own range position is 0.20 or more, and the 15:45 version keeps at least half the mean. 2010-2019 is reported as already published.
-- controls: Holm with the main test. Dates are the unit. Correlation with the T-332 trade reported. Ex-dividend days adjusted. Doubled costs reported.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1148 · country-fund-giveback-done-by-new-york-open
-
-**Claim.** On days from 2014-01 to 2026-12 when SPY moved more than 0.75% open to close, the give-back in the seven Asia funds, hedged with SPY, is larger from the New York close to the next open than from that open to the next close.
-
-- kind: market-structure · origin: web sweep 2026-12-28 (countryfunds): The give-back ends at the New York open, https://arxiv.org/pdf/2306.12434, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://nisc.com/products/abstracts/36915/price-discovery-or-overreaction-a-study-on-the-reaction-of-asia-pacific-country-etfs-to-the-us-stock-market
-- statistic: Paired mean of (hedged close-to-open minus hedged open-to-close), both signed against SPY's move of day t.
-- null: Paired mean <= 0.
-- procedure: Run once, only after asia-funds-overnight-giveback-after-us-session passes. Equal-weight basket per date, separate trailing betas for the night and the day. Report both legs with 90% intervals.
-- data: Yahoo daily bars (archived); SIP 09:31 midpoints from 2016. · min n: 700
-- pass: Paired mean > 0 with t >= 2, and the 90% interval of the open-to-close leg inside -8 to +8 bp.
-- controls: Repeat from 2016 with the 09:31 midpoint as the open; the sign must hold. No new threshold.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1149 · country-fund-giveback-needs-a-home-session
-
-**Claim.** In EWJ, EWH, EWY, EWT and EWS from 2010-01 to 2026-12, the overnight give-back after a US session is smaller on nights when the home exchange has no session than on nights when it has one.
-
-- kind: market-structure · origin: web sweep 2026-12-28 (countryfunds): Home holiday test: no home session, no give-back, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://ora.ox.ac.uk/objects/uuid:ff7cb246-7307-4650-88fb-cc40a229622a/files/sbk128d32q, https://query1.finance.yahoo.com/v8/finance/chart/EWJ
-- statistic: Interaction of SPY's open-to-close return with a no-home-session flag, fund fixed effects, clustered by date.
-- null: Interaction <= 0.
-- procedure: Freeze the calendar first. Run only after the main test passes. Outcome: hedged close-to-open return as in the main test. Then follow holiday spells to the first New York open after the home exchange returns and report the delayed give-back.
-- data: Yahoo daily bars (archived); exchange holiday pages. · min n: 600
-- pass: Interaction > 0 with one-sided p < 0.05. If its standard error exceeds 0.04 the verdict is inconclusive, not failed.
-- controls: Block bootstrap by calendar week, since Lunar New Year nights cluster. US-holiday nights dropped. Note whether index futures traded on the home holiday. Delayed give-back is reported, not judged.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1150 · country-fund-close-gap-to-trailing-home-pass-through
 
 **Claim.** From 2014-01 to 2026-12, the part of a fund's New York session return above what its home market has repeated after such US sessions reverses in the next hedged close-to-open return, in EWA, EWH, EWJ, EWS, EWT and EWY.
@@ -10674,7 +10652,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Never use adjusted closes. Drop months where the event amount and the fund page differ. 2008 and 2009 shown apart. Fed days flagged.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (360)
+## Blocked (359)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15597,20 +15575,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: Forward days from 2026-12-28.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1153 · asia-funds-us-session-fade-forward-paper
-
-**Claim.** Once the main test has passed, on days when SPY has moved more than 0.75% from its open to 15:45 New York time, an equal-weight position against that move in EWJ, EWT, EWY, EWA, EWH and EWS, entered in the closing auction, hedged with SPY and closed in the next opening auction, earns a positive mean after costs.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-28 (countryfunds): Frozen forward paper rule, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://ideas.repec.org/a/eee/finana/v18y2009i1-2p40-49.html, https://www.ishares.com/us/products/239665/ishares-msci-japan-etf, https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/
-- statistic: Mean net return per signal date in basis points, on official auction prints.
-- null: Mean <= 0.
-- procedure: Commit rule, list and start date after the main test passes and before the first signal. At 15:45 read SPY against its official open; above +0.75% sell the basket, below -0.75% buy it. Send closing-auction orders before 15:50 and opening-auction orders before 09:28. Hedge with SPY at the trailing 250-session close-to-open beta. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all. No change of size, stop or list.
-- data: Alpaca paper orders; official closes and opens archived daily. · min n: 250
-- pass: At 250 dates: mean > 0 with t >= 2. One interim look at 120 dates: pass only if t >= 2.8, stop if the mean is below -15 bp. Otherwise continue.
-- controls: Signals logged before each order. Up days and down days reported, not judged. Paper only; a pass leads to a measured-cost check, not to real money.
-- blocked on: A pass of the main test and its 15:45 row, then forward dates (about 63 a year).
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1155 · pref-yearend-forward-record-2026
 
 **Claim.** PGX and PSK in equal weight, bought on paper at the official close of 2026-12-31 and sold at the official close of 2027-01-29, beat the frozen trailing mix of IEF, LQD, SPY and XLF by more than 0.20%. The verdict is read only after ten Januaries of the same rule.
@@ -15695,7 +15659,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: Quotes after notice; about 40 notices.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Parked (25)
+## Parked (28)
 
 ### T-03 · edge-sign-consistent-across-scales
 
@@ -16075,3 +16039,48 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Open-to-close only; DST-week mapping check; SIL near-placebo; Overnight family as in the research file (27 registered + this lane's kept rows); BH q 0.10 over the family for funding; Holm over this lane's kept rows.
 - parked (was untested): 2026-12-22: moot by its own text. It is conditional on T-934 giving outcome (b); T-934 (X-12b41e8f) gave outcome (a). Returns only if a later read of T-934's question comes out (b).
 - note: pre-registered from the 2026-12-21 web sweep before any run; the adversarial verifier's notes are in web_sweep. | 2026-12-22: parked as moot, T-934 gave outcome (a)
+
+### T-1148 · country-fund-giveback-done-by-new-york-open
+
+**Claim.** On days from 2014-01 to 2026-12 when SPY moved more than 0.75% open to close, the give-back in the seven Asia funds, hedged with SPY, is larger from the New York close to the next open than from that open to the next close.
+
+- kind: market-structure · origin: web sweep 2026-12-28 (countryfunds): The give-back ends at the New York open, https://arxiv.org/pdf/2306.12434, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://nisc.com/products/abstracts/36915/price-discovery-or-overreaction-a-study-on-the-reaction-of-asia-pacific-country-etfs-to-the-us-stock-market
+- statistic: Paired mean of (hedged close-to-open minus hedged open-to-close), both signed against SPY's move of day t.
+- null: Paired mean <= 0.
+- procedure: Run once, only after asia-funds-overnight-giveback-after-us-session passes. Equal-weight basket per date, separate trailing betas for the night and the day. Report both legs with 90% intervals.
+- data: Yahoo daily bars (archived); SIP 09:31 midpoints from 2016. · min n: 700
+- pass: Paired mean > 0 with t >= 2, and the 90% interval of the open-to-close leg inside -8 to +8 bp.
+- controls: Repeat from 2016 with the 09:31 midpoint as the open; the sign must hold. No new threshold.
+- blocked on: Runs only after T-1146 passes; T-1146 failed on 2026-12-28
+- parked (was ?): 
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1149 · country-fund-giveback-needs-a-home-session
+
+**Claim.** In EWJ, EWH, EWY, EWT and EWS from 2010-01 to 2026-12, the overnight give-back after a US session is smaller on nights when the home exchange has no session than on nights when it has one.
+
+- kind: market-structure · origin: web sweep 2026-12-28 (countryfunds): Home holiday test: no home session, no give-back, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://ora.ox.ac.uk/objects/uuid:ff7cb246-7307-4650-88fb-cc40a229622a/files/sbk128d32q, https://query1.finance.yahoo.com/v8/finance/chart/EWJ
+- statistic: Interaction of SPY's open-to-close return with a no-home-session flag, fund fixed effects, clustered by date.
+- null: Interaction <= 0.
+- procedure: Freeze the calendar first. Run only after the main test passes. Outcome: hedged close-to-open return as in the main test. Then follow holiday spells to the first New York open after the home exchange returns and report the delayed give-back.
+- data: Yahoo daily bars (archived); exchange holiday pages. · min n: 600
+- pass: Interaction > 0 with one-sided p < 0.05. If its standard error exceeds 0.04 the verdict is inconclusive, not failed.
+- controls: Block bootstrap by calendar week, since Lunar New Year nights cluster. US-holiday nights dropped. Note whether index futures traded on the home holiday. Delayed give-back is reported, not judged.
+- blocked on: Runs only after T-1146 passes; T-1146 failed on 2026-12-28
+- parked (was ?): 
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1153 · asia-funds-us-session-fade-forward-paper
+
+**Claim.** Once the main test has passed, on days when SPY has moved more than 0.75% from its open to 15:45 New York time, an equal-weight position against that move in EWJ, EWT, EWY, EWA, EWH and EWS, entered in the closing auction, hedged with SPY and closed in the next opening auction, earns a positive mean after costs.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-28 (countryfunds): Frozen forward paper rule, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://ideas.repec.org/a/eee/finana/v18y2009i1-2p40-49.html, https://www.ishares.com/us/products/239665/ishares-msci-japan-etf, https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/
+- statistic: Mean net return per signal date in basis points, on official auction prints.
+- null: Mean <= 0.
+- procedure: Commit rule, list and start date after the main test passes and before the first signal. At 15:45 read SPY against its official open; above +0.75% sell the basket, below -0.75% buy it. Send closing-auction orders before 15:50 and opening-auction orders before 09:28. Hedge with SPY at the trailing 250-session close-to-open beta. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all. No change of size, stop or list.
+- data: Alpaca paper orders; official closes and opens archived daily. · min n: 250
+- pass: At 250 dates: mean > 0 with t >= 2. One interim look at 120 dates: pass only if t >= 2.8, stop if the mean is below -15 bp. Otherwise continue.
+- controls: Signals logged before each order. Up days and down days reported, not judged. Paper only; a pass leads to a measured-cost check, not to real money.
+- blocked on: Runs only after T-1146 passes; T-1146 failed on 2026-12-28
+- parked (was ?): 
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.

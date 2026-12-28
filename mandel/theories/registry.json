@@ -49480,11 +49480,15 @@
     "pass": "b <= -0.05 with t <= -2.5, b minus the Americas slope below zero with one-sided p < 0.05, and b negative in both 2014-2019 and 2020-2026. The net rule does not decide existence; it decides whether the forward paper rule opens (needs the 15:45 version above zero with t >= 2).",
     "controls": "Holm with the range-position test. Ex-dividend and split nights adjusted. Opens equal to the prior close are counted and the test repeated without them. Leave out one fund at a time. Nights from 2026-12-07 on reported apart because overnight trading widened. A slope near -0.4 is a leak until shown otherwise."
    },
-   "experiments": [],
+   "experiments": [
+    "b48_country_giveback"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-6ba2db8e"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "countryfunds",
@@ -49528,11 +49532,15 @@
     "pass": "Net mean > 0 with date-level t >= 2, difference from the Americas rule positive with one-sided p < 0.05, net mean positive on dates when SPY's own range position is 0.20 or more, and the 15:45 version keeps at least half the mean. 2010-2019 is reported as already published.",
     "controls": "Holm with the main test. Dates are the unit. Correlation with the T-332 trade reported. Ex-dividend days adjusted. Doubled costs reported."
    },
-   "experiments": [],
+   "experiments": [
+    "b48_country_low_close"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-6fbb85b1"
+   ],
    "parent": "near T-332 (same signal, US index funds)",
    "web_sweep": {
     "cluster": "countryfunds",
@@ -49576,9 +49584,9 @@
     "controls": "Repeat from 2016 with the 09:31 midpoint as the open; the sign must hold. No new threshold."
    },
    "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
+   "testable_now": false,
+   "status": "parked",
+   "blocked_on": "Runs only after T-1146 passes; T-1146 failed on 2026-12-28",
    "results": [],
    "parent": "near T-987 (same clock question, US funds)",
    "web_sweep": {
@@ -49623,9 +49631,9 @@
     "controls": "Block bootstrap by calendar week, since Lunar New Year nights cluster. US-holiday nights dropped. Note whether index futures traded on the home holiday. Delayed give-back is reported, not judged."
    },
    "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
+   "testable_now": false,
+   "status": "parked",
+   "blocked_on": "Runs only after T-1146 passes; T-1146 failed on 2026-12-28",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -49814,8 +49822,8 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "A pass of the main test and its 15:45 row, then forward dates (about 63 a year).",
+   "status": "parked",
+   "blocked_on": "Runs only after T-1146 passes; T-1146 failed on 2026-12-28",
    "results": [],
    "parent": "",
    "web_sweep": {
