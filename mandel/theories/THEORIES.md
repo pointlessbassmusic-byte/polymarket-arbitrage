@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `9901f58b9f44d94f`). 1096 theories. supported 93, not_supported 403, inconclusive 74, untested 139, blocked 359, parked 28.
+Rendered from `registry.json` (hash `a6364418ae7add56`). 1098 theories. supported 94, not_supported 404, inconclusive 75, untested 136, blocked 361, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (93)
+## Supported (94)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1237,6 +1237,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a29c7977: supported — Bitcoin on 48 weekday NYSE holidays, 09:30 to 16:00 ET: variance 0.37 times its level on matched weekdays (t -7.7, 42 of 48 lower; ordinary days 1.00, 5th percentile 0.85); the first hour after the reopening 0.82 times. An input for bitcoin ladders on holidays, not a trade
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1036 · same-window-coins-effective-bets
+
+**Claim.** Across the nine live Kalshi 15-minute coins, in windows where at least two coins carry a streak bid on the same side, the average pairwise correlation of settled results is at least 0.35, so nine same-side bets count as at most 2.4 independent ones.
+
+- kind: flow · origin: web sweep 2026-12-24 (livejudge): Nine coins in one window are about two bets, repo:pointless-repo/telemetry/2026-12-24/sleeve_crypto15.txt (origin/telemetry), repo:pointless-repo/docs/COIN_WIN_RATE_SIZING_2026-12-23.md (origin/main), https://ideas.repec.org/a/inm/ordeca/v10y2013i3p189-199.html
+- statistic: Mean pairwise phi of settled results on those windows, day-block interval; effective bets n/(1+(n-1)phi). Reported: phi on all windows, and for BTC, ETH and SOL alone.
+- null: phi <= 0.35
+- procedure: 1. Settled results of nine coins on common closes. 2. Mark windows with a streak bid (run of three or more, no gap) on the same side in two or more coins. 3. For each coin pair, phi of the results on the pair's windows, centred on each coin's overall rate; average weighted by pair count. 4. Repeat on all windows and on each half. 5. Reported only: a replay with a per-window cost cap, per contract placed.
+- data: Kalshi public /markets results, keyless; /historical route before the cutoff. · min n: 1500
+- pass: At least 1,500 windows with two or more same-side bids and the lower 95% bound of phi above 0.35. If the upper bound is below 0.35, refuted. Otherwise inconclusive.
+- controls: One threshold. A cap could only refuse orders and, for T-967, must wait until after the 150-fill read.
+- result origin/kalshi/status f97edba, t1036.json
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1052 · updown60-streak-reversal-hourly
 
 **Claim.** After three or more same-way 60-minute windows of a coin, scored on the averaging minute, the next 60-minute window goes the other way at least 52% of the time.
@@ -1459,7 +1473,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-e40af832: error — harness raised KeyError
 - result X-c67c9919: supported — fund value up 1% or more and price up less than half of it, bought next open, held five sessions: +9.6 bp a trade over the other funds after 30 bp of cost (t 2.5, 17899 trades, 337 months); halves +20.2 / +1.8; without the comparison +30.5 bp. Dead funds are missing
 
-## Not Supported (403)
+## Not Supported (404)
 
 ### T-02 · longshot-bias
 
@@ -7235,6 +7249,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-fa0a8c0b: not_supported — IWM on 19 early closes: last-seconds spread 1.00 times its neighbours (limit 2), last mid 1.67 bp from the official close (limit 1.5); 83 pre-holiday sessions 1.00 times and 1.25 bp. Large-size cost is not measured
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1033 · ratcheted-floor-vs-fixed-stop-stored-windows
+
+**Claim.** On day-block resampled Kalshi 15-minute streak-bid windows, a floor that rises by half of any new peak cuts the mean loss by at least 15% at a -1c edge, costs at least 10% of the mean gain at +1c, moves the mean by under 1 dollar at zero, and does not lower the chance of ending below the restart point at zero.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (livejudge): A floor that rises with the gain against the fixed stop, https://ideas.repec.org/a/bla/mathfi/v3y1993i3p241-276.html, https://typeset.io/pdf/on-portfolio-optimization-under-drawdown-constraints-36ds75vqlb.pdf, https://arxiv.org/pdf/1311.2550, https://arxiv.org/pdf/1701.03960
+- statistic: Paired difference from the fixed stop in mean final result; 5th percentile; share of books ending below the restart; contracts placed; share stopped; at three edges.
+- null: Any of the four statements fails
+- procedure: 1. Day-block bootstrap of stored windows, coins of a window kept together. 2. Shift price paid to give edges -1c, 0 and +1c. 3. Six contracts a bet, 1,000 bets, starting 47 dollars above the restart. 4. Floors: (a) fixed 50 below the restart; (b) that plus half of the peak gain; (c) 50 below the peak. 5. Common random numbers, 20,000 books. 6. Repeat with the live bet mix. Maker fee read from /series/fee_changes for the bet's date.
+- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. · min n: 2500
+- pass: All four statements hold with paired 95% simulation intervals on the right side of each bound. Any adoption is one way: the operator may raise the floor, never lower it.
+- controls: A design aid; it says nothing about the true edge. The gain so far is not used to choose the edge. T-967's 50 dollar stop is registered: a higher floor on that arm before its read could end the test without a verdict, so that cost must be told to the operator.
+- result origin/kalshi/status f97edba, t1036.json
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1042 · updown5-streak-reversal
 
 **Claim.** After three or more 5-minute windows of a coin that settled the same way, the next 5-minute window settles the other way at least 52% of the time, scored on a one-minute average at each boundary as the venue does.
@@ -7699,7 +7727,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-6fbb85b1: not_supported — Asia funds bought after a close in the bottom fifth of the day's range, held to the next close, hedged with SPY, 2020 to 2026: +1.4 bp a date after costs (t 0.4, 776 dates), Canada and Mexico -10.6, difference p 0.00; when SPY itself closed higher in its range -0.3; 2010 to 2019 +2.1
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (74)
+## Inconclusive (75)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -8752,6 +8780,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-a9907e64: inconclusive — 239 pre-holiday sessions, 110 of them inside the turn-of-month window: IWM's pre-holiday coefficient is +12.3 bp (95% -2.8 to +27.7, one-sided p 0.054) with the window and weekday held fixed, against +12.6 without; halves +1.3 and +22.0; +17.4 on events outside the window and +6.3 inside; net of 2 bp +10.3; Russell 2000 from 1987 +16.2 (p 0.002). The events are T-349's own, so this is a decomposition and no new evidence
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1034 · streak-bid-window-results-serial-dependence
+
+**Claim.** On Kalshi 15-minute crypto windows, the mean result of all streak bids in a window has an average autocorrelation over lags 1 to 4 inside plus or minus 0.05.
+
+- kind: flow · origin: web sweep 2026-12-24 (livejudge): Do bad runs carry news? Persistence of window results, https://ideas.repec.org/a/eee/finmar/v18y2014icp234-254.html, repo:pointless-repo/docs/COIN_WIN_RATE_SIZING_2026-12-23.md (origin/main), https://web.stanford.edu/~glynn/papers/1995/GI95a.html
+- statistic: Average over lags 1 to 4 of the autocorrelation of window-mean result (result less price paid), pairs centred on the overall mean, 95% day-block interval. Reported only: lags 5 to 8, and mean result inside and outside a 20 dollar drawdown.
+- null: |average autocorrelation| >= 0.05
+- procedure: 1. Rows of mark60-unbiased, all bids counted, and again filled only. 2. Mean by window time on the 15-minute clock; pairs need bids in both windows; count empty windows. 3. Centre on the overall mean, never the mean of the pairs, because a coin bets twice in a row only after a loss. 4. Repeat leaving out same-coin pairs. 5. Repeat on each half. Maker fee read from /series/fee_changes for the bet's date.
+- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. · min n: 2500
+- pass: At least 2,500 window pairs at lag 1 and the interval inside (-0.05, +0.05). If the average is above +0.05 with t at least 3 in both halves, rerun the floor test with that dependence. Otherwise inconclusive.
+- controls: One primary number. No drawdown contrast decides anything. A failed equivalence is not evidence for a stop.
+- result origin/kalshi/status f97edba, t1036.json
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1061 · gld-slv-night-leg-split-quotes
 
 **Claim.** From 2018-01 to 2026-12 the equal-weight GLD+SLV dark leg (19:55 to 04:15 ET, Asian hours) has a positive mean.
@@ -8842,7 +8884,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (139)
+## Untested (136)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10249,32 +10291,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: One boundary, fixed first; no flag before 20 windows. The replay assumes this arm alone uses the 17 dollars. If mark60-unbiased is refuted the flag is not used live. Never applied to T-967 before its read (amendment 3a). It can only stop.
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1033 · ratcheted-floor-vs-fixed-stop-stored-windows
-
-**Claim.** On day-block resampled Kalshi 15-minute streak-bid windows, a floor that rises by half of any new peak cuts the mean loss by at least 15% at a -1c edge, costs at least 10% of the mean gain at +1c, moves the mean by under 1 dollar at zero, and does not lower the chance of ending below the restart point at zero.
-
-- kind: market-structure · origin: web sweep 2026-12-24 (livejudge): A floor that rises with the gain against the fixed stop, https://ideas.repec.org/a/bla/mathfi/v3y1993i3p241-276.html, https://typeset.io/pdf/on-portfolio-optimization-under-drawdown-constraints-36ds75vqlb.pdf, https://arxiv.org/pdf/1311.2550, https://arxiv.org/pdf/1701.03960
-- statistic: Paired difference from the fixed stop in mean final result; 5th percentile; share of books ending below the restart; contracts placed; share stopped; at three edges.
-- null: Any of the four statements fails
-- procedure: 1. Day-block bootstrap of stored windows, coins of a window kept together. 2. Shift price paid to give edges -1c, 0 and +1c. 3. Six contracts a bet, 1,000 bets, starting 47 dollars above the restart. 4. Floors: (a) fixed 50 below the restart; (b) that plus half of the peak gain; (c) 50 below the peak. 5. Common random numbers, 20,000 books. 6. Repeat with the live bet mix. Maker fee read from /series/fee_changes for the bet's date.
-- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. · min n: 2500
-- pass: All four statements hold with paired 95% simulation intervals on the right side of each bound. Any adoption is one way: the operator may raise the floor, never lower it.
-- controls: A design aid; it says nothing about the true edge. The gain so far is not used to choose the edge. T-967's 50 dollar stop is registered: a higher floor on that arm before its read could end the test without a verdict, so that cost must be told to the operator.
-- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1034 · streak-bid-window-results-serial-dependence
-
-**Claim.** On Kalshi 15-minute crypto windows, the mean result of all streak bids in a window has an average autocorrelation over lags 1 to 4 inside plus or minus 0.05.
-
-- kind: flow · origin: web sweep 2026-12-24 (livejudge): Do bad runs carry news? Persistence of window results, https://ideas.repec.org/a/eee/finmar/v18y2014icp234-254.html, repo:pointless-repo/docs/COIN_WIN_RATE_SIZING_2026-12-23.md (origin/main), https://web.stanford.edu/~glynn/papers/1995/GI95a.html
-- statistic: Average over lags 1 to 4 of the autocorrelation of window-mean result (result less price paid), pairs centred on the overall mean, 95% day-block interval. Reported only: lags 5 to 8, and mean result inside and outside a 20 dollar drawdown.
-- null: |average autocorrelation| >= 0.05
-- procedure: 1. Rows of mark60-unbiased, all bids counted, and again filled only. 2. Mean by window time on the 15-minute clock; pairs need bids in both windows; count empty windows. 3. Centre on the overall mean, never the mean of the pairs, because a coin bets twice in a row only after a loss. 4. Repeat leaving out same-coin pairs. 5. Repeat on each half. Maker fee read from /series/fee_changes for the bet's date.
-- data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. · min n: 2500
-- pass: At least 2,500 window pairs at lag 1 and the interval inside (-0.05, +0.05). If the average is above +0.05 with t at least 3 in both halves, rerun the floor test with that dependence. Otherwise inconclusive.
-- controls: One primary number. No drawdown contrast decides anything. A failed equivalence is not evidence for a stop.
-- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1035 · win-rate-sized-fills-four-line-score
 
 **Claim.** Applying the live rule (1.25 times over a 54% win rate, 2.5 times at 75%) in time order to stored Kalshi coin bets, the contracts it adds earn at most 4c more per contract than the base contracts.
@@ -10286,19 +10302,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi public /markets results, /markets/{t}/candlesticks at one minute and /markets/trades, keyless; /historical routes for markets settled before the cutoff (2026-11-05 when read). Stay inside the reader's call bound; stop on 429 and resume later. Live fills from the bot's table when exported. · min n: 5000
 - pass: At least 5,000 priced bets. Supported if the one-sided 95% upper bound of line 4 minus line 2 is below +4c. If line 4 minus line 2 is above zero with t >= 2.0 the rule has support and needs a forward test. Otherwise inconclusive. Live: a pass needs lines 1 and 2 on their own; line 3 alone passes nothing; line 4 can only argue for removing the multiplier.
 - controls: Same-window results are not known to each other. Larger orders queue differently, which the replay cannot see. No line may be used to raise a size.
-- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1036 · same-window-coins-effective-bets
-
-**Claim.** Across the nine live Kalshi 15-minute coins, in windows where at least two coins carry a streak bid on the same side, the average pairwise correlation of settled results is at least 0.35, so nine same-side bets count as at most 2.4 independent ones.
-
-- kind: flow · origin: web sweep 2026-12-24 (livejudge): Nine coins in one window are about two bets, repo:pointless-repo/telemetry/2026-12-24/sleeve_crypto15.txt (origin/telemetry), repo:pointless-repo/docs/COIN_WIN_RATE_SIZING_2026-12-23.md (origin/main), https://ideas.repec.org/a/inm/ordeca/v10y2013i3p189-199.html
-- statistic: Mean pairwise phi of settled results on those windows, day-block interval; effective bets n/(1+(n-1)phi). Reported: phi on all windows, and for BTC, ETH and SOL alone.
-- null: phi <= 0.35
-- procedure: 1. Settled results of nine coins on common closes. 2. Mark windows with a streak bid (run of three or more, no gap) on the same side in two or more coins. 3. For each coin pair, phi of the results on the pair's windows, centred on each coin's overall rate; average weighted by pair count. 4. Repeat on all windows and on each half. 5. Reported only: a replay with a per-window cost cap, per contract placed.
-- data: Kalshi public /markets results, keyless; /historical route before the cutoff. · min n: 1500
-- pass: At least 1,500 windows with two or more same-side bids and the lower 95% bound of phi above 0.35. If the upper bound is below 0.35, refuted. Otherwise inconclusive.
-- controls: One threshold. A cap could only refuse orders and, for T-967, must wait until after the 150-fill read.
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1043 · spot-cancel-two-second-delay-streak-bid-replay
@@ -10652,7 +10655,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Never use adjusted closes. Drop months where the event amount and the fund page differ. 2008 and 2009 shown apart. Fed days flagged.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (359)
+## Blocked (361)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15112,7 +15115,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi settled markets (strike, expiration value, result) and one-minute candles for the four KX*YRRATE15M series through the signed reader. · min n: 2000
 - pass: Stage 1: tie share at or above 5% with a day-clustered 95% lower bound above 4%. Stage 2: day-clustered 95% lower bound of mean net return above 0 on the later half, after Holm over four tenors.
 - controls: Windows with stale or missing feed values counted apart. Half hours with a scheduled release apart. No streak or late-price variable.
-- blocked on: Rule text and settled values for KX2YRRATE15M, KX5YRRATE15M, KX10YRRATE15M, KX30YRRATE15M.
+- blocked on: Stage 1 is in mandel/live/kalshi_jobs/t1163_fx_yields.py and awaits the server round deploy/round_2026_12_28b.sh.
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1047 · queue-ahead-over-opening-flow-skip
@@ -15658,6 +15661,34 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The amount must include the dividend to the date. KeyCorp paid 25.3828 dollars, not 25. Skip notices that depend on a closing or a financing.
 - blocked on: Quotes after notice; about 40 notices.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1163 · kalshi-15m-fx-run-reversal
+
+**Claim.** On Kalshi's 15-minute currency markets, after three or more windows in a row went one way, the reversal side wins at least 1.5 points more often than its mid price one minute into the next window.
+
+- kind: market-structure · origin: user question 2026-12-28, PS-027, PS-029, T-965, paper sleeve other15
+- statistic: mean of 100 x (won or not) less the reversal side's mid in cents, all four series pooled; t is the smaller of window and day clustering. Beside it: the return after paying the ask and the taker fee, a resting bid under three fill rules, each series, run length, and runs of one or two
+- null: mean below 1.5c, or t below 2.24
+- procedure: mandel/live/kalshi_jobs/t1163_fx_yields.py, sha256 4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6, on the server's read-only reader. Windows from 2026-01-01 or the first listed day to 2026-12-21; a window that is not listed ends a run; price is the candle that ends 60 s in, two-sided and 5c wide or less. Read once, when the status is complete.
+- data: Kalshi listings, results and one-minute candles of KXAUDUSD15M, KXUSDCAD15M, KXUSDJPY15M and KXUSDMXN15M. No past price of these series has been read in this project. · min n: 1000
+- pass: mean at least 1.5c with t at least 2.24 (two tests of this family, 5% together), both halves above zero, at least three of the four series above zero. Refuted when mean + 1.96 SE is below 1.5c; else inconclusive. It pays a buyer only if the return after the ask and the fee is above zero with t at least 2.24. A pass earns a forward paper test, not money.
+- controls: The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue.
+- blocked on: the server round deploy/round_2026_12_28b.sh
+- note: pre-registered 2026-12-28 before any price was read. Prior 0.12. Euro and pound were read in PS-027 (-1.0c for a buyer on the euro) and are not pooled in.
+
+### T-1164 · kalshi-15m-yield-run-reversal
+
+**Claim.** On Kalshi's 15-minute Treasury yield markets, after three or more windows in a row went one way, the reversal side wins at least 1.5 points more often than its mid price one minute into the next window.
+
+- kind: market-structure · origin: user question 2026-12-28, PS-027, PS-029, T-965, paper sleeve other15
+- statistic: mean of 100 x (won or not) less the reversal side's mid in cents, all four series pooled; t is the smaller of window and day clustering. Beside it: the return after paying the ask and the taker fee, a resting bid under three fill rules, each series, run length, and runs of one or two
+- null: mean below 1.5c, or t below 2.24
+- procedure: mandel/live/kalshi_jobs/t1163_fx_yields.py, sha256 4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6, on the server's read-only reader. Windows from 2026-01-01 or the first listed day to 2026-12-21; a window that is not listed ends a run; price is the candle that ends 60 s in, two-sided and 5c wide or less. Read once, when the status is complete.
+- data: Kalshi listings, results and one-minute candles of KX2YRRATE15M, KX5YRRATE15M, KX10YRRATE15M and KX30YRRATE15M. No past price of these series has been read in this project. · min n: 1000
+- pass: mean at least 1.5c with t at least 2.24 (two tests of this family, 5% together), both halves above zero, at least three of the four series above zero. Refuted when mean + 1.96 SE is below 1.5c; else inconclusive. It pays a buyer only if the return after the ask and the fee is above zero with t at least 2.24. A pass earns a forward paper test, not money.
+- controls: The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue.
+- blocked on: the server round deploy/round_2026_12_28b.sh
+- note: pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041.
 
 ## Parked (28)
 

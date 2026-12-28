@@ -44513,10 +44513,12 @@
     "controls": "A design aid; it says nothing about the true edge. The gain so far is not used to choose the edge. T-967's 50 dollar stop is registered: a higher floor on that arm before its read could end the test without a verdict, so that cost must be told to the operator."
    },
    "experiments": [],
-   "testable_now": true,
-   "status": "untested",
+   "testable_now": false,
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "origin/kalshi/status f97edba, t1036.json"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "livejudge",
@@ -44560,10 +44562,12 @@
     "controls": "One primary number. No drawdown contrast decides anything. A failed equivalence is not evidence for a stop."
    },
    "experiments": [],
-   "testable_now": true,
-   "status": "untested",
+   "testable_now": false,
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "origin/kalshi/status f97edba, t1036.json"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "livejudge",
@@ -44655,10 +44659,12 @@
     "controls": "One threshold. A cap could only refuse orders and, for T-967, must wait until after the 150-fill read."
    },
    "experiments": [],
-   "testable_now": true,
-   "status": "untested",
+   "testable_now": false,
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "origin/kalshi/status f97edba, t1036.json"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "livejudge",
@@ -44897,7 +44903,7 @@
    "experiments": [],
    "testable_now": false,
    "status": "blocked",
-   "blocked_on": "Rule text and settled values for KX2YRRATE15M, KX5YRRATE15M, KX10YRRATE15M, KX30YRRATE15M.",
+   "blocked_on": "Stage 1 is in mandel/live/kalshi_jobs/t1163_fx_yields.py and awaits the server round deploy/round_2026_12_28b.sh.",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -50282,6 +50288,64 @@
     }
    },
    "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1163",
+   "slug": "kalshi-15m-fx-run-reversal",
+   "kind": "market-structure",
+   "claim": "On Kalshi's 15-minute currency markets, after three or more windows in a row went one way, the reversal side wins at least 1.5 points more often than its mid price one minute into the next window.",
+   "origin": [
+    "user question 2026-12-28",
+    "PS-027",
+    "PS-029",
+    "T-965",
+    "paper sleeve other15"
+   ],
+   "trial": {
+    "statistic": "mean of 100 x (won or not) less the reversal side's mid in cents, all four series pooled; t is the smaller of window and day clustering. Beside it: the return after paying the ask and the taker fee, a resting bid under three fill rules, each series, run length, and runs of one or two",
+    "null": "mean below 1.5c, or t below 2.24",
+    "procedure": "mandel/live/kalshi_jobs/t1163_fx_yields.py, sha256 4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6, on the server's read-only reader. Windows from 2026-01-01 or the first listed day to 2026-12-21; a window that is not listed ends a run; price is the candle that ends 60 s in, two-sided and 5c wide or less. Read once, when the status is complete.",
+    "data": "Kalshi listings, results and one-minute candles of KXAUDUSD15M, KXUSDCAD15M, KXUSDJPY15M and KXUSDMXN15M. No past price of these series has been read in this project.",
+    "min_n": 1000,
+    "pass": "mean at least 1.5c with t at least 2.24 (two tests of this family, 5% together), both halves above zero, at least three of the four series above zero. Refuted when mean + 1.96 SE is below 1.5c; else inconclusive. It pays a buyer only if the return after the ask and the fee is above zero with t at least 2.24. A pass earns a forward paper test, not money.",
+    "controls": "The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "the server round deploy/round_2026_12_28b.sh",
+   "results": [],
+   "parent": "T-965",
+   "notes": "pre-registered 2026-12-28 before any price was read. Prior 0.12. Euro and pound were read in PS-027 (-1.0c for a buyer on the euro) and are not pooled in."
+  },
+  {
+   "id": "T-1164",
+   "slug": "kalshi-15m-yield-run-reversal",
+   "kind": "market-structure",
+   "claim": "On Kalshi's 15-minute Treasury yield markets, after three or more windows in a row went one way, the reversal side wins at least 1.5 points more often than its mid price one minute into the next window.",
+   "origin": [
+    "user question 2026-12-28",
+    "PS-027",
+    "PS-029",
+    "T-965",
+    "paper sleeve other15"
+   ],
+   "trial": {
+    "statistic": "mean of 100 x (won or not) less the reversal side's mid in cents, all four series pooled; t is the smaller of window and day clustering. Beside it: the return after paying the ask and the taker fee, a resting bid under three fill rules, each series, run length, and runs of one or two",
+    "null": "mean below 1.5c, or t below 2.24",
+    "procedure": "mandel/live/kalshi_jobs/t1163_fx_yields.py, sha256 4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6, on the server's read-only reader. Windows from 2026-01-01 or the first listed day to 2026-12-21; a window that is not listed ends a run; price is the candle that ends 60 s in, two-sided and 5c wide or less. Read once, when the status is complete.",
+    "data": "Kalshi listings, results and one-minute candles of KX2YRRATE15M, KX5YRRATE15M, KX10YRRATE15M and KX30YRRATE15M. No past price of these series has been read in this project.",
+    "min_n": 1000,
+    "pass": "mean at least 1.5c with t at least 2.24 (two tests of this family, 5% together), both halves above zero, at least three of the four series above zero. Refuted when mean + 1.96 SE is below 1.5c; else inconclusive. It pays a buyer only if the return after the ask and the fee is above zero with t at least 2.24. A pass earns a forward paper test, not money.",
+    "controls": "The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "the server round deploy/round_2026_12_28b.sh",
+   "results": [],
+   "parent": "T-965",
+   "notes": "pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041."
   }
  ]
 }
