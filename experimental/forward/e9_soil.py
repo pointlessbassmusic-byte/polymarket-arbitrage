@@ -33,7 +33,7 @@ def score():
     for l in show("mandel/state/ledger.jsonl").splitlines():
         d = json.loads(l)
         if d["kind"] == "theory.preregistered" and d["ts"] >= "2026-12-16":
-            pre.setdefault(d["payload"]["id"], d["ts"])
+            pre.setdefault(d["payload"].get("id") or d["payload"]["theory"], d["ts"])     # the field was renamed on 2026-12-27
     th = {t["id"]: t for t in json.loads(show("mandel/theories/registry.json"))["theories"]}
     seen = {json.loads(l)["id"] for l in open(OUT)} if os.path.exists(OUT) else set()
     c = FROZEN["coefficients"]; n = 0; miss = []
