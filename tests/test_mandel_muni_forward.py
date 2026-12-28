@@ -39,6 +39,7 @@ def test_the_record_scores_what_the_back_test_scores_and_skips_a_lost_month():
     b = B.monthly(p, "2004-01", "2006-01")
     assert len(s) == b["n"] == 25 and len(rows[0]["names"]) == 6 and len(rows[0]["panel"]) == 30
     assert abs(12 * np.mean([r["excess_pct"] for r in s]) - b["gross"]) < 0.02 and abs(12 * np.mean([r["net_pct"] for r in s]) - b["net"]) < 0.02
+    assert all(r["net_wide_pct"] <= r["net_pct"] <= r["excess_pct"] for r in s) and s[0]["net_wide_pct"] < s[0]["net_pct"]   # the reported, higher cost
     t = M.score(p, rows[:5] + rows[6:])
     assert len(t) == 23 and rows[4]["formed"] not in [r["formed"] for r in t]
 

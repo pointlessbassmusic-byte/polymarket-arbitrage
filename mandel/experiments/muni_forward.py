@@ -19,6 +19,7 @@ from mandel.data.muni_funds import download
 from mandel.experiments.batch43_muni_funds import panel, zscore
 
 KIND, THEORY, SIDE, NY = "forward.muni_z", "T-1132", 0.0010, ZoneInfo("America/New_York")
+WIDE = 0.0018                    # reported beside SIDE, never judged: half the 36.3 bp median spread the Guide measured on the smaller funds, 2026-12-28
 
 
 class Rows:
@@ -76,7 +77,7 @@ def score(p: dict, rows: list) -> list:
         r = np.expm1(np.nansum(p["tr"][i + 1:j + 1], axis=0))
         turn = len(now - had) / len(now) + (len(had - now) / len(had) if had else 0.0)
         x = r[[col[s] for s in a["names"]]].mean() - r[[col[s] for s in a["panel"]]].mean()
-        out.append({"formed": a["formed"], "excess_pct": round(100 * float(x), 3), "net_pct": round(100 * float(x - SIDE * turn), 3), "rule_pct": round(100 * float(r[[col[s] for s in a["names"]]].mean()), 3)})
+        out.append({"formed": a["formed"], "excess_pct": round(100 * float(x), 3), "net_pct": round(100 * float(x - SIDE * turn), 3), "net_wide_pct": round(100 * float(x - WIDE * turn), 3), "rule_pct": round(100 * float(r[[col[s] for s in a["names"]]].mean()), 3)})
         had = now
     return out
 
