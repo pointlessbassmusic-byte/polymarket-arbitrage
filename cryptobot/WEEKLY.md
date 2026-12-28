@@ -16,6 +16,22 @@ the server (`./desk.sh review`, sent through the webhook every Monday).
 Forward reads due: none (next: btc-leads-us500-intraday about 2026-11-05).
 
 
+## 2026-12-28 (scheduled Monday check)
+
+    shadow replay of the live bounce-short 2026-12-28 (public Hyperliquid daily candles; what the desk should have done)
+      DOGE  short from 2026-10-09: time_exit on 2026-10-23, net +7.7%
+      kSHIB short from 2026-10-09: time_exit on 2026-10-23, net +8.8%
+      DOGE  short from 2026-11-06: take_profit on 2026-11-14, net +19.8%
+      DOGE  short from 2026-11-15: time_exit on 2026-11-29, net +3.8%
+      kSHIB short from 2026-11-15: time_exit on 2026-11-29, net +9.0%
+      kSHIB short from 2026-12-05: stop_loss on 2026-12-07, net -10.2%
+      DOGE  short from 2026-12-06: time_exit on 2026-12-20, net +0.2%
+      closed: 7, mean +5.60% a trade, win rate 86% vs backtest +3.36% and 57%; chance the backtest does this badly or worse 68% -> within the backtest's range
+
+- New since the last check: the DOGE short closed on time at +0.2% (shadow, not real money). No new signal since 2026-12-06, so the real book, switched on by the operator, should have no bounce-short trade yet. Not verified: there is no desk/status branch (the repo is still public), so heartbeats, both books and preflight could not be read here.
+- Forward reads due: none. Next: tournament review 2026-12-29 (server), hype-mention-fade not before 2027-01-12.
+- Open for the operator: the Alpaca data key and `./desk.sh ibit`, the paper-trading key, making the repo private.
+
 ## 2026-12-21 (written by hand, from the operator's server output)
 
 - kalshi-book-imbalance READ on 48 recorded days (`python -m cryptobot.book_study --state /data`): KILLED. Registered cell imb25->5m +0.79 bp per unit imbalance at NW t +2.8 (bar 3.0); imbalance does move the next minute's mid (imb10->1m t +17.2) but every rule grosses +0.1 to +0.3 bp a trade, net -17.8 bp at taker and -3.8 bp at maker cost, both halves. Break-even round trip about 0.1-0.3 bp.
