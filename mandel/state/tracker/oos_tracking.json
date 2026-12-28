@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-21",
- "data_through": "2026-12-20",
+ "as_of": "2026-12-28",
+ "data_through": "2026-12-27",
  "what_this_is": "Descriptive tracking of supported rules after their registered windows. Not a verdict: nothing here changes a theory's status, and a forward window of 30 to 50 sessions cannot confirm or refute a rule.",
  "definitions": {
   "in_sample": "outcome day <= window_end",
@@ -36,29 +36,30 @@
    "window_end": "2026-09-30",
    "window_basis": "the claim's end date (to 2026-09)",
    "unit": "bp per night",
+   "unit_class": "return",
    "cost": "1 bp per side (2 bp a night), as the claim states",
    "expect": 1,
    "stat": "mean",
    "caveat": "Yahoo's daily open is the proxy for the opening auction (median gap to the first hourly bar 0.0-0.4 bp in the recorded run).",
    "same_series_as": null,
    "is_n": 6932,
-   "is_mean": 3.578674331925652,
-   "is_sd": 89.91392165291823,
+   "is_mean": 3.578676377014782,
+   "is_sd": 89.9139185315414,
    "is_n_irregular": 0,
    "is_first": "1999-03-11",
    "is_last": "2026-09-30",
-   "oos_n": 56,
-   "oos_mean": 2.833908629644401,
-   "oos_sum": 158.69888326008652,
+   "oos_n": 60,
+   "oos_mean": 1.5253059453545874,
+   "oos_sum": 91.5183567212753,
    "oos_sum_overlapping_entries": null,
-   "oos_hit_share": 0.5178571428571429,
+   "oos_hit_share": 0.5166666666666667,
    "oos_first": "2026-10-01",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-09-30",
-   "oos_last_decision": "2026-12-17",
-   "oos_distinct_holds": 56,
+   "oos_last_decision": "2026-12-23",
+   "oos_distinct_holds": 60,
    "n_straddling": 0,
-   "z": -0.06198501945257065,
+   "z": -0.17689518186497247,
    "z_entries": null,
    "oos_worst": {
     "decision": "2026-11-24",
@@ -72,17 +73,17 @@
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 55,
-    "distinct_holds": 55,
-    "mean": 2.2483723134824767,
-    "sum": 123.66047724153628,
+    "n": 59,
+    "distinct_holds": 59,
+    "mean": 0.9572873000461879,
+    "sum": 56.47995070272506,
     "first_decision": "2026-10-01",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
-   "note": "n = 56: describes the days since, cannot confirm or refute; without the observation decided on the window-end day n = 55, mean +2.25; on the first hourly bar's open n = 49, mean -3.26",
-   "note_n": "n = 56: describes the days since, cannot confirm or refute",
+   "note": "n = 60: describes the days since, cannot confirm or refute; without the observation decided on the window-end day n = 59, mean +0.96; on the first hourly bar's open n = 49, mean -3.26",
+   "note_n": "n = 60: describes the days since, cannot confirm or refute",
    "is_hit_share": 0.5447201384881708,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-3aee7d3f",
     "checks": {
@@ -92,7 +93,7 @@
       "match": true
      },
      "is_mean": {
-      "tracker": 3.578674331925652,
+      "tracker": 3.578676377014782,
       "recorded": 3.5787,
       "match": true
      }
@@ -108,7 +109,7 @@
      "sum": -159.7464153268843,
      "first_decision": "2026-09-30",
      "last_outcome": "2026-12-09",
-     "n_main_without_reading": 7,
+     "n_main_without_reading": 11,
      "largest_gap": {
       "day": "2026-11-05",
       "daily_open": 683.1199951171875,
@@ -119,14 +120,14 @@
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 56,
-    "distinct_holds": 56,
-    "mean": 2.833908629644401,
-    "sum": 158.69888326008652,
+    "n": 60,
+    "distinct_holds": 60,
+    "mean": 1.5253059453545874,
+    "sum": 91.5183567212753,
     "first_decision": "2026-09-30",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    }
   },
   {
@@ -138,29 +139,30 @@
    "window_end": "2026-09-30",
    "window_basis": "the claim's end date (to 2026-09)",
    "unit": "bp per night",
+   "unit_class": "return",
    "cost": "1 bp per side (2 bp a night), as the claim states",
    "expect": 1,
    "stat": "mean",
    "caveat": "Yahoo's daily open is the proxy for the opening auction (median gap to the first hourly bar 0.0-0.4 bp in the recorded run). The sleeve trades the QQQ leg only (as QQQM).",
    "same_series_as": null,
    "is_n": 6624,
-   "is_mean": 3.3565828442554837,
-   "is_sd": 83.36138714087198,
+   "is_mean": 3.3565844365527946,
+   "is_sd": 83.36138892004628,
    "is_n_irregular": 0,
    "is_first": "2000-05-30",
    "is_last": "2026-09-30",
-   "oos_n": 56,
-   "oos_mean": 6.606207566465711,
-   "oos_sum": 369.9476237220798,
+   "oos_n": 60,
+   "oos_mean": 6.690283901561808,
+   "oos_sum": 401.4170340937085,
    "oos_sum_overlapping_entries": null,
-   "oos_hit_share": 0.5535714285714286,
+   "oos_hit_share": 0.5666666666666667,
    "oos_first": "2026-10-01",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-09-30",
-   "oos_last_decision": "2026-12-17",
-   "oos_distinct_holds": 56,
+   "oos_last_decision": "2026-12-23",
+   "oos_distinct_holds": 60,
    "n_straddling": 0,
-   "z": 0.29171737091067623,
+   "z": 0.30976841140744554,
    "z_entries": null,
    "oos_worst": {
     "decision": "2026-11-24",
@@ -174,17 +176,17 @@
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 55,
-    "distinct_holds": 55,
-    "mean": 7.109472214020846,
-    "sum": 391.0209717711466,
+    "n": 59,
+    "distinct_holds": 59,
+    "mean": 7.16085393462331,
+    "sum": 422.4903821427753,
     "first_decision": "2026-10-01",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
-   "note": "n = 56: describes the days since, cannot confirm or refute; without the observation decided on the window-end day n = 55, mean +7.11; on the first hourly bar's open n = 49, mean +6.21",
-   "note_n": "n = 56: describes the days since, cannot confirm or refute",
+   "note": "n = 60: describes the days since, cannot confirm or refute; without the observation decided on the window-end day n = 59, mean +7.16; on the first hourly bar's open n = 49, mean +6.21",
+   "note_n": "n = 60: describes the days since, cannot confirm or refute",
    "is_hit_share": 0.5397041062801933,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-3aee7d3f",
     "checks": {
@@ -194,7 +196,7 @@
       "match": true
      },
      "is_mean": {
-      "tracker": 3.3565828442554837,
+      "tracker": 3.3565844365527946,
       "recorded": 3.3566,
       "match": true
      }
@@ -210,7 +212,7 @@
      "sum": 304.27118579515434,
      "first_decision": "2026-09-30",
      "last_outcome": "2026-12-09",
-     "n_main_without_reading": 7,
+     "n_main_without_reading": 11,
      "largest_gap": {
       "day": "2026-10-30",
       "daily_open": 281.9700012207031,
@@ -221,14 +223,14 @@
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 56,
-    "distinct_holds": 56,
-    "mean": 6.606207566465711,
-    "sum": 369.9476237220798,
+    "n": 60,
+    "distinct_holds": 60,
+    "mean": 6.690283901561808,
+    "sum": 401.4170340937085,
     "first_decision": "2026-09-30",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    }
   },
   {
@@ -240,14 +242,15 @@
    "window_end": "2026-09-30",
    "window_basis": "the claim's end date (2000-01 to 2026-09)",
    "unit": "bp per trade",
+   "unit_class": "return",
    "cost": "2 bp per round trip (the claim's one round-trip spread, 1 bp a side)",
    "expect": 1,
    "stat": "diff",
    "caveat": "IBS is read on the official close it trades at (the pass statistic's entry-close reading): a signal no order placed before the close can act on. The runner reads a 15:45 snapshot; alternatives.decision_time gives the trades the rule takes on the hourly bars completed by 15:30 ET. The registered statistic is the gross conditional-minus-unconditional difference (is_diff / oos_diff), whose bar is 2 bp.",
    "same_series_as": null,
    "is_n": 1310,
-   "is_mean": 13.926086313094574,
-   "is_sd": 143.75440672302958,
+   "is_mean": 13.925952931768196,
+   "is_sd": 143.75430856991937,
    "is_n_irregular": 0,
    "is_first": "2000-01-05",
    "is_last": "2026-09-09",
@@ -262,7 +265,7 @@
    "oos_last_decision": "2026-12-15",
    "oos_distinct_holds": 11,
    "n_straddling": 0,
-   "z": 0.39387672014668157,
+   "z": 0.3938800663840469,
    "z_entries": null,
    "oos_worst": {
     "decision": "2026-11-19",
@@ -276,14 +279,14 @@
    },
    "base": {
     "is_n": 6725,
-    "is_mean": 3.898333807780644,
-    "is_sd": 121.2409240907365,
-    "oos_n": 56,
-    "oos_mean": -6.80736939429024
+    "is_mean": 3.8983324936578096,
+    "is_sd": 121.2408748576306,
+    "oos_n": 60,
+    "oos_mean": -3.4230646272041345
    },
-   "is_diff": 12.02775250531393,
-   "oos_diff": 39.80548459390579,
-   "z_diff": 0.6003060770022379,
+   "is_diff": 12.027620438110386,
+   "oos_diff": 36.42117982681969,
+   "z_diff": 0.5293384074637764,
    "oos_irregular_skipped": [],
    "oos_strict": {
     "n": 10,
@@ -292,14 +295,14 @@
     "sum": 325.14610482045066,
     "first_decision": "2026-10-19",
     "last_outcome": "2026-12-16",
-    "base_n": 55,
-    "base_mean": -7.255379062828613,
-    "diff": 41.76998954487368
+    "base_n": 59,
+    "base_mean": -3.7833396611452303,
+    "diff": 38.29795014319029
    },
    "note": "too few to read (n = 11); without the observation decided on the window-end day n = 10, mean +32.51; read at decision time (15:30 ET bars) n = 10, mean -28.07",
    "note_n": "too few to read (n = 11)",
    "is_hit_share": 0.5625954198473282,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-87c1a610",
     "checks": {
@@ -309,12 +312,12 @@
       "match": true
      },
      "is_mean": {
-      "tracker": 13.926086313094574,
+      "tracker": 13.925952931768196,
       "recorded": 13.9258,
       "match": true
      },
      "is_diff": {
-      "tracker": 12.02775250531393,
+      "tracker": 12.027620438110386,
       "recorded": 12.0275,
       "match": true
      },
@@ -335,9 +338,9 @@
      "sum": -280.7107906707762,
      "first_decision": "2026-09-30",
      "last_outcome": "2026-12-10",
-     "base_n": 56,
-     "base_mean": -6.80736939429024,
-     "diff": -19.263709672787385,
+     "base_n": 60,
+     "base_mean": -3.4230646272041345,
+     "diff": -22.648014439873492,
      "kept": [
       "2026-09-30",
       "2026-11-02",
@@ -425,7 +428,7 @@
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
     "n": 11,
     "distinct_holds": 11,
@@ -433,9 +436,9 @@
     "sum": 340.979267195771,
     "first_decision": "2026-09-30",
     "last_outcome": "2026-12-16",
-    "base_n": 56,
-    "base_mean": -6.80736939429024,
-    "diff": 39.80548459390579
+    "base_n": 60,
+    "base_mean": -3.4230646272041345,
+    "diff": 36.42117982681969
    }
   },
   {
@@ -447,14 +450,15 @@
    "window_end": "2026-10-13",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-371f3448: 8,483 daily returns, the last on 2026-10-13)",
    "unit": "bp per turn-of-month day",
+   "unit_class": "return",
    "cost": "none (the claim tests a timing effect, gross)",
    "expect": 1,
    "stat": "diff",
    "caveat": "The recorded run counted bars inside each month of its data, so it flagged 2026-10-08..10-13 (the last four bars it had) as month-end days; the tracker flags by the NYSE rule calendar, and those four sessions are ordinary days here.",
    "same_series_as": null,
    "is_n": 2831,
-   "is_mean": 8.9924660334138,
-   "is_sd": 114.83109227436248,
+   "is_mean": 8.992434129056273,
+   "is_sd": 114.83101103857751,
    "is_n_irregular": 0,
    "is_first": "1993-02-01",
    "is_last": "2026-10-05",
@@ -469,7 +473,7 @@
    "oos_last_decision": "2026-12-02",
    "oos_distinct_holds": 14,
    "n_straddling": 0,
-   "z": 0.30127956607421613,
+   "z": 0.3012808187833559,
    "z_entries": null,
    "oos_worst": {
     "decision": "2026-10-29",
@@ -483,14 +487,14 @@
    },
    "base": {
     "is_n": 5652,
-    "is_mean": 2.669880828402072,
-    "is_sd": 117.53416404424172,
-    "oos_n": 33,
-    "oos_mean": -25.36918148844996
+    "is_mean": 2.6698948425193576,
+    "is_sd": 117.53409350999576,
+    "oos_n": 37,
+    "oos_mean": -17.874437315428203
    },
-   "is_diff": 6.322585205011729,
-   "oos_diff": 43.6078873765708,
-   "z_diff": 1.0108596582529248,
+   "is_diff": 6.322539286536915,
+   "oos_diff": 36.11314320354904,
+   "z_diff": 0.8214458328458825,
    "oos_irregular_skipped": [],
    "oos_strict": {
     "n": 14,
@@ -499,14 +503,14 @@
     "sum": 255.34188243369175,
     "first_decision": "2026-10-26",
     "last_outcome": "2026-12-03",
-    "base_n": 32,
-    "base_mean": -22.783950856609913,
-    "diff": 41.02265674473075
+    "base_n": 36,
+    "base_mean": -15.368267193430889,
+    "diff": 33.60697308155173
    },
    "note": "too few to read (n = 14)",
    "note_n": "too few to read (n = 14)",
    "is_hit_share": 0.5450370893677146,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-371f3448",
     "checks": {
@@ -516,12 +520,12 @@
       "match": false
      },
      "is_mean": {
-      "tracker": 8.9924660334138,
+      "tracker": 8.992434129056273,
       "recorded": 8.9835,
       "match": true
      },
      "is_diff": {
-      "tracker": 6.322585205011729,
+      "tracker": 6.322539286536915,
       "recorded": 6.3135,
       "match": true
      },
@@ -536,7 +540,7 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
     "n": 14,
     "distinct_holds": 14,
@@ -544,9 +548,9 @@
     "sum": 255.34188243369175,
     "first_decision": "2026-10-26",
     "last_outcome": "2026-12-03",
-    "base_n": 33,
-    "base_mean": -25.36918148844996,
-    "diff": 43.6078873765708
+    "base_n": 37,
+    "base_mean": -17.874437315428203,
+    "diff": 36.11314320354904
    }
   },
   {
@@ -558,14 +562,15 @@
    "window_end": "2026-09-30",
    "window_basis": "the last complete month of the recorded run (X-a500a4a7: 2002-08..2026-09); the claim's own window, 2002-2026, is still open",
    "unit": "bp per signal month (2-session return)",
+   "unit_class": "return",
    "cost": "2 bp per leg, 4 bp a signal month, charged against the claimed negative gap",
    "expect": -1,
    "stat": "diff",
    "caveat": "One observation a month. A negative value is the claim's side (skipping those two days helped).",
    "same_series_as": null,
    "is_n": 128,
-   "is_mean": -16.279907475085924,
-   "is_sd": 118.18273918533497,
+   "is_mean": -16.27965013026303,
+   "is_sd": 118.18237309358261,
    "is_n_irregular": 0,
    "is_first": "2002-10-31",
    "is_last": "2026-09-30",
@@ -586,12 +591,12 @@
    "oos_best": null,
    "base": {
     "is_n": 162,
-    "is_mean": 29.314695593854307,
-    "is_sd": 156.685681044564,
+    "is_mean": 29.314539980947767,
+    "is_sd": 156.6855841714791,
     "oos_n": 2,
     "oos_mean": 5.751796882554345
    },
-   "is_diff": -45.59460306894023,
+   "is_diff": -45.59419011121079,
    "oos_diff": null,
    "z_diff": null,
    "oos_irregular_skipped": [],
@@ -609,7 +614,7 @@
    "note": "the rule has not fired since (n = 0; 2 comparison observations)",
    "note_n": "the rule has not fired since (n = 0; 2 comparison observations)",
    "is_hit_share": 0.5546875,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-a500a4a7",
     "checks": {
@@ -619,12 +624,12 @@
       "match": true
      },
      "is_mean": {
-      "tracker": -16.279907475085924,
+      "tracker": -16.27965013026303,
       "recorded": -16.2795,
       "match": true
      },
      "is_diff": {
-      "tracker": -45.59460306894023,
+      "tracker": -45.59419011121079,
       "recorded": -45.5942,
       "match": true
      },
@@ -639,7 +644,7 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
     "n": 0,
     "distinct_holds": 0,
@@ -661,14 +666,15 @@
    "window_end": "2026-09-30",
    "window_basis": "the last complete month of the recorded run (X-a500a4a7: 2002-08..2026-09); the claim's own window, 2002-2026, is still open",
    "unit": "bp per signal month (2-session return)",
+   "unit_class": "return",
    "cost": "2 bp per leg, 4 bp a signal month, charged against the claimed negative gap",
    "expect": -1,
    "stat": "diff",
    "caveat": "One observation a month. A negative value is the claim's side (skipping those two days helped).",
    "same_series_as": null,
    "is_n": 128,
-   "is_mean": -17.491148242014557,
-   "is_sd": 112.2482601293672,
+   "is_mean": -17.490966892816516,
+   "is_sd": 112.24780668881374,
    "is_n_irregular": 0,
    "is_first": "2002-10-31",
    "is_last": "2026-09-30",
@@ -689,12 +695,12 @@
    "oos_best": null,
    "base": {
     "is_n": 162,
-    "is_mean": 30.271725335625078,
-    "is_sd": 159.78579315272987,
+    "is_mean": 30.27162976864435,
+    "is_sd": 159.78571875314148,
     "oos_n": 2,
     "oos_mean": 5.751796882554345
    },
-   "is_diff": -47.76287357763964,
+   "is_diff": -47.76259666146086,
    "oos_diff": null,
    "z_diff": null,
    "oos_irregular_skipped": [],
@@ -712,7 +718,7 @@
    "note": "the rule has not fired since (n = 0; 2 comparison observations)",
    "note_n": "the rule has not fired since (n = 0; 2 comparison observations)",
    "is_hit_share": 0.546875,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-a500a4a7",
     "checks": {
@@ -722,12 +728,12 @@
       "match": true
      },
      "is_mean": {
-      "tracker": -17.491148242014557,
+      "tracker": -17.490966892816516,
       "recorded": -17.4906,
       "match": true
      },
      "is_diff": {
-      "tracker": -47.76287357763964,
+      "tracker": -47.76259666146086,
       "recorded": -47.7623,
       "match": true
      },
@@ -742,7 +748,7 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
     "n": 0,
     "distinct_holds": 0,
@@ -764,34 +770,35 @@
    "window_end": "2026-10-13",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-f37df8d5: sessions 2000-05-30..2026-10-13); the claim's own window, 2000-2026, is still open",
    "unit": "bp per pre-holiday session",
+   "unit_class": "return",
    "cost": "none in the claim's statistic (the harness reports 2 bp a round trip beside it)",
    "expect": 1,
    "stat": "diff",
    "caveat": "Not a slot of the calendar sleeve (its own paper test is T-567). About ten observations a year.",
    "same_series_as": null,
    "is_n": 238,
-   "is_mean": 16.196051879862605,
-   "is_sd": 118.81819588683102,
+   "is_mean": 16.196046390379188,
+   "is_sd": 118.81791061679161,
    "is_n_irregular": 0,
    "is_first": "2000-07-03",
    "is_last": "2026-09-04",
-   "oos_n": 1,
-   "oos_mean": 64.75931097900789,
-   "oos_sum": 64.75931097900789,
+   "oos_n": 2,
+   "oos_mean": 56.745558028867826,
+   "oos_sum": 113.49111605773565,
    "oos_sum_overlapping_entries": null,
    "oos_hit_share": 1.0,
    "oos_first": "2026-11-25",
-   "oos_last": "2026-11-25",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-11-24",
-   "oos_last_decision": "2026-11-24",
-   "oos_distinct_holds": 1,
+   "oos_last_decision": "2026-12-23",
+   "oos_distinct_holds": 2,
    "n_straddling": 0,
-   "z": 0.40871904119298025,
+   "z": 0.4826348907254062,
    "z_entries": null,
    "oos_worst": {
-    "decision": "2026-11-24",
-    "outcome": "2026-11-25",
-    "value": 64.75931097900789
+    "decision": "2026-12-23",
+    "outcome": "2026-12-24",
+    "value": 48.73180507872776
    },
    "oos_best": {
     "decision": "2026-11-24",
@@ -800,30 +807,30 @@
    },
    "base": {
     "is_n": 6395,
-    "is_mean": 3.9161916439857234,
-    "is_sd": 150.9895111692683,
-    "oos_n": 46,
-    "oos_mean": -7.201087936609917
+    "is_mean": 3.9161911711778936,
+    "is_sd": 150.98950913502347,
+    "oos_n": 49,
+    "oos_mean": -6.7821101929583705
    },
-   "is_diff": 12.279860235876882,
-   "oos_diff": 71.96039891561782,
-   "z_diff": 0.4936936748543779,
+   "is_diff": 12.279855219201295,
+   "oos_diff": 63.5276682218262,
+   "z_diff": 0.5908099133562623,
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 1,
-    "distinct_holds": 1,
-    "mean": 64.75931097900789,
-    "sum": 64.75931097900789,
+    "n": 2,
+    "distinct_holds": 2,
+    "mean": 56.745558028867826,
+    "sum": 113.49111605773565,
     "first_decision": "2026-11-24",
-    "last_outcome": "2026-11-25",
-    "base_n": 45,
-    "base_mean": -3.0805016434131742,
-    "diff": 67.83981262242106
+    "last_outcome": "2026-12-24",
+    "base_n": 48,
+    "base_mean": -2.910331840093685,
+    "diff": 59.65588986896151
    },
-   "note": "too few to read (n = 1)",
-   "note_n": "too few to read (n = 1)",
+   "note": "too few to read (n = 2)",
+   "note_n": "too few to read (n = 2)",
    "is_hit_share": 0.592436974789916,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-f37df8d5",
     "checks": {
@@ -833,12 +840,12 @@
       "match": true
      },
      "is_mean": {
-      "tracker": 16.196051879862605,
+      "tracker": 16.196046390379188,
       "recorded": 16.1959,
       "match": true
      },
      "is_diff": {
-      "tracker": 12.279860235876882,
+      "tracker": 12.279855219201295,
       "recorded": 12.2797,
       "match": true
      },
@@ -853,17 +860,17 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 1,
-    "distinct_holds": 1,
-    "mean": 64.75931097900789,
-    "sum": 64.75931097900789,
+    "n": 2,
+    "distinct_holds": 2,
+    "mean": 56.745558028867826,
+    "sum": 113.49111605773565,
     "first_decision": "2026-11-24",
-    "last_outcome": "2026-11-25",
-    "base_n": 46,
-    "base_mean": -7.201087936609917,
-    "diff": 71.96039891561782
+    "last_outcome": "2026-12-24",
+    "base_n": 49,
+    "base_mean": -6.7821101929583705,
+    "diff": 63.5276682218262
    }
   },
   {
@@ -875,6 +882,7 @@
    "window_end": "2026-09-30",
    "window_basis": "the claim's end date (1990-01 to 2026-09)",
    "unit": "bp per month-end day",
+   "unit_class": "return",
    "cost": "none (a synthetic return; the claim ignores the futures/ETF bid-ask)",
    "expect": 1,
    "stat": "diff",
@@ -913,12 +921,12 @@
     "is_n": 8752,
     "is_mean": 1.3166120953995941,
     "is_sd": 47.02048648513815,
-    "oos_n": 47,
-    "oos_mean": 7.883990833755747
+    "oos_n": 54,
+    "oos_mean": 5.084827320776013
    },
    "is_diff": 10.73722339889741,
-   "oos_diff": 13.596518949137241,
-   "z_diff": 0.08890368356877233,
+   "oos_diff": 16.395682462116973,
+   "z_diff": 0.1764585923882949,
    "oos_irregular_skipped": [],
    "oos_strict": {
     "n": 2,
@@ -927,14 +935,14 @@
     "sum": 42.961019565785975,
     "first_decision": "2026-10-29",
     "last_outcome": "2026-11-30",
-    "base_n": 46,
-    "base_mean": 7.173999849147924,
-    "diff": 14.306509933745064
+    "base_n": 53,
+    "base_mean": 4.415794324456395,
+    "diff": 17.06471545843659
    },
    "note": "too few to read (n = 2)",
    "note_n": "too few to read (n = 2)",
    "is_hit_share": 0.6394557823129252,
-   "data_through": "2026-12-11",
+   "data_through": "2026-12-22",
    "reconcile": {
     "experiment": "X-ceefbf80",
     "checks": {
@@ -959,7 +967,7 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-11",
+    "data_through": "2026-12-22",
     "same_as_row": true,
     "n": 2,
     "distinct_holds": 2,
@@ -967,9 +975,9 @@
     "sum": 42.961019565785975,
     "first_decision": "2026-10-29",
     "last_outcome": "2026-11-30",
-    "base_n": 47,
-    "base_mean": 7.883990833755747,
-    "diff": 13.596518949137241
+    "base_n": 54,
+    "base_mean": 5.084827320776013,
+    "diff": 16.395682462116973
    }
   },
   {
@@ -981,20 +989,21 @@
    "window_end": "2026-09-30",
    "window_basis": "T-574's end date, applied to the ETF form its 2026-10-20 refutation note measured",
    "unit": "bp per month-end session",
+   "unit_class": "return",
    "cost": "none (gross; 1-2 bp a round trip in the note)",
    "expect": 1,
    "stat": "diff",
    "caveat": "NOT the registered statistic: the note's ETF reading (TLT +17.0, IEF +10.0 bp month-end minus other days), whose exact window is not recorded. T-576 trades the IEF form on paper.",
    "same_series_as": null,
    "is_n": 291,
-   "is_mean": 10.952687794880255,
-   "is_sd": 38.95684394921657,
+   "is_mean": 10.952990094462423,
+   "is_sd": 38.95689261162647,
    "is_n_irregular": 0,
    "is_first": "2002-07-31",
    "is_last": "2026-09-30",
    "oos_n": 2,
-   "oos_mean": 26.308830161056452,
-   "oos_sum": 52.617660322112904,
+   "oos_mean": 26.30840773724608,
+   "oos_sum": 52.61681547449216,
    "oos_sum_overlapping_entries": null,
    "oos_hit_share": 0.5,
    "oos_first": "2026-10-30",
@@ -1003,7 +1012,7 @@
    "oos_last_decision": "2026-11-27",
    "oos_distinct_holds": 2,
    "n_straddling": 0,
-   "z": 0.5574595526344013,
+   "z": 0.557432547375372,
    "z_entries": null,
    "oos_worst": {
     "decision": "2026-11-27",
@@ -1013,49 +1022,49 @@
    "oos_best": {
     "decision": "2026-10-29",
     "outcome": "2026-10-30",
-    "value": 55.89173919824386
+    "value": 55.890894350623114
    },
    "base": {
     "is_n": 5790,
-    "is_mean": 0.9269678339796913,
-    "is_sd": 42.90689261996349,
-    "oos_n": 54,
-    "oos_mean": 5.040007419016823
+    "is_mean": 0.9269524890054761,
+    "is_sd": 42.906810986301636,
+    "oos_n": 58,
+    "oos_mean": 4.2754622533036635
    },
-   "is_diff": 10.025719960900563,
-   "oos_diff": 21.268822742039628,
-   "z_diff": 0.3992768275049359,
+   "is_diff": 10.026037605456947,
+   "oos_diff": 22.032945483942413,
+   "z_diff": 0.4270350073713608,
    "oos_irregular_skipped": [],
    "oos_strict": {
     "n": 2,
     "distinct_holds": 2,
-    "mean": 26.308830161056452,
-    "sum": 52.617660322112904,
+    "mean": 26.30840773724608,
+    "sum": 52.61681547449216,
     "first_decision": "2026-10-29",
     "last_outcome": "2026-11-30",
-    "base_n": 53,
-    "base_mean": 4.505473018709458,
-    "diff": 21.803357142346993
+    "base_n": 57,
+    "base_mean": 3.7650411619857684,
+    "diff": 22.54336657526031
    },
    "note": "too few to read (n = 2)",
    "note_n": "too few to read (n = 2)",
    "is_hit_share": 0.6185567010309279,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": null,
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
     "n": 2,
     "distinct_holds": 2,
-    "mean": 26.308830161056452,
-    "sum": 52.617660322112904,
+    "mean": 26.30840773724608,
+    "sum": 52.61681547449216,
     "first_decision": "2026-10-29",
     "last_outcome": "2026-11-30",
-    "base_n": 54,
-    "base_mean": 5.040007419016823,
-    "diff": 21.268822742039628
+    "base_n": 58,
+    "base_mean": 4.2754622533036635,
+    "diff": 22.032945483942413
    }
   },
   {
@@ -1067,14 +1076,15 @@
    "window_end": "2026-09-30",
    "window_basis": "T-574's end date, applied to the ETF form its 2026-10-20 refutation note measured",
    "unit": "bp per month-end session",
+   "unit_class": "return",
    "cost": "none (gross; 1-2 bp a round trip in the note)",
    "expect": 1,
    "stat": "diff",
    "caveat": "NOT the registered statistic: the note's ETF reading (TLT +17.0, IEF +10.0 bp month-end minus other days), whose exact window is not recorded. T-576 trades the IEF form on paper.",
    "same_series_as": null,
    "is_n": 291,
-   "is_mean": 17.890694881053985,
-   "is_sd": 84.7542155892798,
+   "is_mean": 17.8903986453561,
+   "is_sd": 84.75460632195617,
    "is_n_irregular": 0,
    "is_first": "2002-07-31",
    "is_last": "2026-09-30",
@@ -1089,7 +1099,7 @@
    "oos_last_decision": "2026-11-27",
    "oos_distinct_holds": 2,
    "n_straddling": 0,
-   "z": 0.30618164107813023,
+   "z": 0.30618517251296923,
    "z_entries": null,
    "oos_worst": {
     "decision": "2026-11-27",
@@ -1103,14 +1113,14 @@
    },
    "base": {
     "is_n": 5790,
-    "is_mean": 0.876465468568291,
-    "is_sd": 90.01009111515961,
-    "oos_n": 54,
-    "oos_mean": 7.928696024457956
+    "is_mean": 0.8764813031420824,
+    "is_sd": 90.01003216194106,
+    "oos_n": 58,
+    "oos_mean": 5.940554215988549
    },
-   "is_diff": 17.014229412485694,
-   "oos_diff": 28.3115505140346,
-   "z_diff": 0.18468967029110064,
+   "is_diff": 17.013917342214018,
+   "oos_diff": 30.299692322504008,
+   "z_diff": 0.21749708253513622,
    "oos_irregular_skipped": [],
    "oos_strict": {
     "n": 2,
@@ -1119,19 +1129,19 @@
     "sum": 72.48049307698511,
     "first_decision": "2026-10-29",
     "last_outcome": "2026-11-30",
-    "base_n": 53,
-    "base_mean": 7.488908321971581,
-    "diff": 28.751338216520974
+    "base_n": 57,
+    "base_mean": 5.4967140910932155,
+    "diff": 30.74353244739934
    },
    "note": "too few to read (n = 2)",
    "note_n": "too few to read (n = 2)",
    "is_hit_share": 0.6048109965635738,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": null,
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
     "n": 2,
     "distinct_holds": 2,
@@ -1139,9 +1149,9 @@
     "sum": 72.48049307698511,
     "first_decision": "2026-10-29",
     "last_outcome": "2026-11-30",
-    "base_n": 54,
-    "base_mean": 7.928696024457956,
-    "diff": 28.3115505140346
+    "base_n": 58,
+    "base_mean": 5.940554215988549,
+    "diff": 30.299692322504008
    }
   },
   {
@@ -1153,6 +1163,7 @@
    "window_end": "2026-10-13",
    "window_basis": "the last window the recorded run of 2026-10-15 scored (X-08a0d9ca: 8460 entries to 2026-09-14, the last one's window ending 2026-10-13). That run's loader read bars without an availability filter and its loop stops one entry short, so its data ran one day further, to 2026-10-14, which no scored window used",
    "unit": "vol pts^2 (annualised variance x 1e4) per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (a model-free premium, not a trade)",
    "expect": 1,
    "stat": "mean",
@@ -1164,51 +1175,51 @@
    "is_n_irregular": 63,
    "is_first": "1993-03-02",
    "is_last": "2026-10-13",
-   "oos_n": 27,
-   "oos_mean": -351.44086322289195,
+   "oos_n": 31,
+   "oos_mean": -266.14431487197606,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": -9488.903307018081,
-   "oos_hit_share": 0.037037037037037035,
+   "oos_sum_overlapping_entries": -8250.473761031259,
+   "oos_hit_share": 0.12903225806451613,
    "oos_first": "2026-11-11",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-10-13",
-   "oos_last_decision": "2026-11-18",
+   "oos_last_decision": "2026-11-24",
    "oos_distinct_holds": 2,
    "n_straddling": 20,
-   "z": -1.1776345058144835,
-   "z_entries": -4.326905464110171,
+   "z": -0.9537844041394122,
+   "z_entries": -3.755052954151697,
    "oos_worst": {
     "decision": "2026-10-28",
     "outcome": "2026-11-27",
     "value": -685.7970893900207
    },
    "oos_best": {
-    "decision": "2026-11-05",
-    "outcome": "2026-12-07",
-    "value": 90.98478928547996
+    "decision": "2026-11-20",
+    "outcome": "2026-12-22",
+    "value": 641.2315100622404
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 26,
+    "n": 30,
     "distinct_holds": 2,
-    "mean": -355.5629752718297,
+    "mean": -266.87359370269166,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
    "oos_after_run_data": {
     "run_data_end": "2026-10-14",
-    "n": 25,
+    "n": 29,
     "distinct_holds": 2,
-    "mean": -362.57843755546253,
+    "mean": -269.86315147930134,
     "sum": null,
     "first_decision": "2026-10-15",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
-   "note": "too few to read (n = 27 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 26, mean -355.56; 1 of the 21 entries still open are already sure to end below zero",
-   "note_n": "too few to read (n = 27 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 31 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 30, mean -266.87; 2 of the 21 entries still open are already sure to end below zero",
+   "note_n": "too few to read (n = 31 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.8375886524822695,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-08a0d9ca",
     "checks": {
@@ -1228,23 +1239,23 @@
    "alternatives": {},
    "pending_windows": {
     "n": 21,
-    "first": "2026-11-19",
-    "last": "2026-12-18",
-    "n_already_negative": 1,
+    "first": "2026-11-25",
+    "last": "2026-12-24",
+    "n_already_negative": 2,
     "already_negative_first": "2026-12-02",
-    "already_negative_last": "2026-12-02",
+    "already_negative_last": "2026-12-03",
     "what": "entries whose forward window is incomplete; 'already negative' = the realised variance so far, annualised over the full window (a lower bound on the final figure), already exceeds the implied variance"
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 27,
+    "n": 31,
     "distinct_holds": 2,
-    "mean": -351.44086322289195,
+    "mean": -266.14431487197606,
     "sum": null,
     "first_decision": "2026-10-13",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    }
   },
   {
@@ -1256,6 +1267,7 @@
    "window_end": "2026-10-13",
    "window_basis": "the last window the recorded run of 2026-10-15 scored (X-8afc2b22: 4268 entries to 2026-09-14, the last one's window ending 2026-10-13). That run's loader read bars without an availability filter and its loop stops one entry short, so its data ran one day further, to 2026-10-14, which no scored window used",
    "unit": "vol pts^2 (annualised variance x 1e4) per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (a model-free premium, not a trade)",
    "expect": 1,
    "stat": "mean",
@@ -1267,51 +1279,51 @@
    "is_n_irregular": 84,
    "is_first": "2009-10-19",
    "is_last": "2026-10-13",
-   "oos_n": 27,
-   "oos_mean": -386.54868704142257,
+   "oos_n": 31,
+   "oos_mean": -296.1953829306099,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": -10436.814550118412,
-   "oos_hit_share": 0.0,
+   "oos_sum_overlapping_entries": -9182.05687084891,
+   "oos_hit_share": 0.0967741935483871,
    "oos_first": "2026-11-11",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-10-13",
-   "oos_last_decision": "2026-11-18",
+   "oos_last_decision": "2026-11-24",
    "oos_distinct_holds": 2,
    "n_straddling": 20,
-   "z": -2.367963020554292,
-   "z_entries": -8.700451695206416,
+   "z": -1.8912704690775035,
+   "z_entries": -7.4459392827011355,
    "oos_worst": {
     "decision": "2026-10-28",
     "outcome": "2026-11-27",
     "value": -675.3956465492794
    },
    "oos_best": {
-    "decision": "2026-11-18",
-    "outcome": "2026-12-18",
-    "value": -161.21051892855647
+    "decision": "2026-11-24",
+    "outcome": "2026-12-24",
+    "value": 553.4597207599468
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 26,
+    "n": 30,
     "distinct_holds": 2,
-    "mean": -392.84136083855293,
+    "mean": -298.63725675109583,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
    "oos_after_run_data": {
     "run_data_end": "2026-10-14",
-    "n": 25,
+    "n": 29,
     "distinct_holds": 2,
-    "mean": -398.04108552738927,
+    "mean": -299.87136065224934,
     "sum": null,
     "first_decision": "2026-10-15",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
-   "note": "too few to read (n = 27 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 26, mean -392.84; 1 of the 21 entries still open are already sure to end below zero",
-   "note_n": "too few to read (n = 27 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 31 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 30, mean -298.64",
+   "note_n": "too few to read (n = 31 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.7853795688847235,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-8afc2b22",
     "checks": {
@@ -1331,23 +1343,23 @@
    "alternatives": {},
    "pending_windows": {
     "n": 21,
-    "first": "2026-11-19",
-    "last": "2026-12-18",
-    "n_already_negative": 1,
-    "already_negative_first": "2026-11-19",
-    "already_negative_last": "2026-11-19",
+    "first": "2026-11-25",
+    "last": "2026-12-24",
+    "n_already_negative": 0,
+    "already_negative_first": null,
+    "already_negative_last": null,
     "what": "entries whose forward window is incomplete; 'already negative' = the realised variance so far, annualised over the full window (a lower bound on the final figure), already exceeds the implied variance"
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 27,
+    "n": 31,
     "distinct_holds": 2,
-    "mean": -386.54868704142257,
+    "mean": -296.1953829306099,
     "sum": null,
     "first_decision": "2026-10-13",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    }
   },
   {
@@ -1359,6 +1371,7 @@
    "window_end": "2026-10-13",
    "window_basis": "the last window the recorded run of 2026-10-15 scored (X-62ccd582: 4268 entries to 2026-09-14, the last one's window ending 2026-10-13). That run's loader read bars without an availability filter and its loop stops one entry short, so its data ran one day further, to 2026-10-14, which no scored window used",
    "unit": "vol pts^2 (annualised variance x 1e4) per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (a model-free premium, not a trade)",
    "expect": 1,
    "stat": "mean",
@@ -1370,19 +1383,19 @@
    "is_n_irregular": 84,
    "is_first": "2009-10-19",
    "is_last": "2026-10-13",
-   "oos_n": 27,
-   "oos_mean": 849.3523580670795,
+   "oos_n": 31,
+   "oos_mean": 854.9546351944846,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": 22932.513667811152,
-   "oos_hit_share": 0.9629629629629629,
+   "oos_sum_overlapping_entries": 26503.593691029022,
+   "oos_hit_share": 0.967741935483871,
    "oos_first": "2026-11-11",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-10-13",
-   "oos_last_decision": "2026-11-18",
+   "oos_last_decision": "2026-11-24",
    "oos_distinct_holds": 2,
    "n_straddling": 20,
-   "z": 0.23065567305307588,
-   "z_entries": 0.8474830578873895,
+   "z": 0.2335228344664805,
+   "z_entries": 0.919380318675312,
    "oos_worst": {
     "decision": "2026-10-14",
     "outcome": "2026-11-12",
@@ -1395,26 +1408,26 @@
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 26,
+    "n": 30,
     "distinct_holds": 2,
-    "mean": 878.2598342710141,
+    "mean": 880.1945238088081,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
    "oos_after_run_data": {
     "run_data_end": "2026-10-14",
-    "n": 25,
+    "n": 29,
     "distinct_holds": 2,
-    "mean": 914.9338285737302,
+    "mean": 911.8767495710734,
     "sum": null,
     "first_decision": "2026-10-15",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
-   "note": "too few to read (n = 27 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 26, mean +878.26",
-   "note_n": "too few to read (n = 27 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 31 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 30, mean +880.19",
+   "note_n": "too few to read (n = 31 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.7884254920337395,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-62ccd582",
     "checks": {
@@ -1434,8 +1447,8 @@
    "alternatives": {},
    "pending_windows": {
     "n": 21,
-    "first": "2026-11-19",
-    "last": "2026-12-18",
+    "first": "2026-11-25",
+    "last": "2026-12-24",
     "n_already_negative": 0,
     "already_negative_first": null,
     "already_negative_last": null,
@@ -1443,14 +1456,14 @@
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 27,
+    "n": 31,
     "distinct_holds": 2,
-    "mean": 849.3523580670795,
+    "mean": 854.9546351944846,
     "sum": null,
     "first_decision": "2026-10-13",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    }
   },
   {
@@ -1462,6 +1475,7 @@
    "window_end": "2026-10-13",
    "window_basis": "the last window the recorded run of 2026-10-15 scored (X-2a2420a3: 5698 entries to 2026-09-14, the last one's window ending 2026-10-13). That run's loader read bars without an availability filter and its loop stops one entry short, so its data ran one day further, to 2026-10-14, which no scored window used",
    "unit": "vol pts^2 (annualised variance x 1e4) per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (a model-free premium, not a trade)",
    "expect": 1,
    "stat": "mean",
@@ -1473,19 +1487,19 @@
    "is_n_irregular": 180,
    "is_first": "2004-02-03",
    "is_last": "2026-10-13",
-   "oos_n": 27,
-   "oos_mean": 61.369902480619025,
+   "oos_n": 31,
+   "oos_mean": 58.984812105480394,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": 1656.987366976714,
-   "oos_hit_share": 0.9629629629629629,
+   "oos_sum_overlapping_entries": 1828.5291752698922,
+   "oos_hit_share": 0.967741935483871,
    "oos_first": "2026-11-11",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-10-13",
-   "oos_last_decision": "2026-11-18",
+   "oos_last_decision": "2026-11-24",
    "oos_distinct_holds": 2,
    "n_straddling": 20,
-   "z": 0.20190042992940713,
-   "z_entries": 0.7418295482633948,
+   "z": 0.1857410500769546,
+   "z_entries": 0.7312632454165813,
    "oos_worst": {
     "decision": "2026-11-09",
     "outcome": "2026-12-09",
@@ -1498,26 +1512,26 @@
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 26,
+    "n": 30,
     "distinct_holds": 2,
-    "mean": 60.97174762179521,
+    "mean": 58.5602415486618,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
    "oos_after_run_data": {
     "run_data_end": "2026-10-14",
-    "n": 25,
+    "n": 29,
     "distinct_holds": 2,
-    "mean": 60.97932305768677,
+    "mean": 58.48361671501199,
     "sum": null,
     "first_decision": "2026-10-15",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
-   "note": "too few to read (n = 27 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 26, mean +60.97",
-   "note_n": "too few to read (n = 27 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 31 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 30, mean +58.56",
+   "note_n": "too few to read (n = 31 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.7213057213057213,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-2a2420a3",
     "checks": {
@@ -1537,8 +1551,8 @@
    "alternatives": {},
    "pending_windows": {
     "n": 21,
-    "first": "2026-11-19",
-    "last": "2026-12-18",
+    "first": "2026-11-25",
+    "last": "2026-12-24",
     "n_already_negative": 0,
     "already_negative_first": null,
     "already_negative_last": null,
@@ -1546,14 +1560,14 @@
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 27,
+    "n": 31,
     "distinct_holds": 2,
-    "mean": 61.369902480619025,
+    "mean": 58.984812105480394,
     "sum": null,
     "first_decision": "2026-10-13",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    }
   },
   {
@@ -1565,6 +1579,7 @@
    "window_end": "2026-10-14",
    "window_basis": "the last window the recorded run of 2026-10-15 scored (X-4bd10592: 2001 entries to 2026-09-14, the last one's window ending 2026-10-14). That run's loader read bars without an availability filter and its loop stops one entry short, so its data ran one day further, to 2026-10-15 (a bar still open at the run), which no scored window used",
    "unit": "vol pts^2 (annualised variance x 1e4) per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (a model-free premium, not a trade)",
    "expect": 1,
    "stat": "mean",
@@ -1576,19 +1591,19 @@
    "is_n_irregular": 0,
    "is_first": "2021-04-23",
    "is_last": "2026-10-14",
-   "oos_n": 38,
-   "oos_mean": -2989.4664050365286,
+   "oos_n": 45,
+   "oos_mean": -3306.598548964669,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": -113599.72339138808,
+   "oos_sum_overlapping_entries": -148796.9347034101,
    "oos_hit_share": 0.0,
    "oos_first": "2026-11-13",
-   "oos_last": "2026-12-20",
+   "oos_last": "2026-12-27",
    "oos_first_decision": "2026-10-14",
-   "oos_last_decision": "2026-11-20",
+   "oos_last_decision": "2026-11-27",
    "oos_distinct_holds": 2,
    "n_straddling": 29,
-   "z": -2.39607214324708,
-   "z_entries": -10.444236333846934,
+   "z": -2.589470129113573,
+   "z_entries": -12.282935311453773,
    "oos_worst": {
     "decision": "2026-11-11",
     "outcome": "2026-12-11",
@@ -1601,26 +1616,26 @@
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 37,
+    "n": 44,
     "distinct_holds": 2,
-    "mean": -3068.2562710945476,
+    "mean": -3380.061212330007,
     "sum": null,
     "first_decision": "2026-10-15",
-    "last_outcome": "2026-12-20"
+    "last_outcome": "2026-12-27"
    },
    "oos_after_run_data": {
     "run_data_end": "2026-10-15",
-    "n": 36,
+    "n": 43,
     "distinct_holds": 2,
-    "mean": -3137.6811447486652,
+    "mean": -3445.4356400691627,
     "sum": null,
     "first_decision": "2026-10-16",
-    "last_outcome": "2026-12-20"
+    "last_outcome": "2026-12-27"
    },
-   "note": "too few to read (n = 38 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 37, mean -3068.26; 13 of the 30 entries still open are already sure to end below zero",
-   "note_n": "too few to read (n = 38 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 45 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 44, mean -3380.06; 6 of the 30 entries still open are already sure to end below zero",
+   "note_n": "too few to read (n = 45 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.7091454272863568,
-   "data_through": "2026-12-20",
+   "data_through": "2026-12-27",
    "reconcile": {
     "experiment": "X-4bd10592",
     "checks": {
@@ -1640,23 +1655,23 @@
    "alternatives": {},
    "pending_windows": {
     "n": 30,
-    "first": "2026-11-21",
-    "last": "2026-12-20",
-    "n_already_negative": 13,
-    "already_negative_first": "2026-11-21",
+    "first": "2026-11-28",
+    "last": "2026-12-27",
+    "n_already_negative": 6,
+    "already_negative_first": "2026-11-28",
     "already_negative_last": "2026-12-03",
     "what": "entries whose forward window is incomplete; 'already negative' = the realised variance so far, annualised over the full window (a lower bound on the final figure), already exceeds the implied variance"
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-20",
+    "data_through": "2026-12-27",
     "same_as_row": true,
-    "n": 38,
+    "n": 45,
     "distinct_holds": 2,
-    "mean": -2989.4664050365286,
+    "mean": -3306.598548964669,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-20"
+    "last_outcome": "2026-12-27"
    }
   },
   {
@@ -1668,6 +1683,7 @@
    "window_end": "2026-10-14",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-a25e88fc: 2001 daily entries, the last one's window ending 2026-10-14)",
    "unit": "vol pts^2 (annualised variance x 1e4) per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (a model-free premium, not a trade)",
    "expect": 1,
    "stat": "mean",
@@ -1679,19 +1695,19 @@
    "is_n_irregular": 0,
    "is_first": "2021-04-23",
    "is_last": "2026-10-14",
-   "oos_n": 38,
-   "oos_mean": -2989.466405036528,
+   "oos_n": 45,
+   "oos_mean": -3306.598548964669,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": -113599.72339138808,
+   "oos_sum_overlapping_entries": -148796.93470341014,
    "oos_hit_share": 0.0,
    "oos_first": "2026-11-13",
-   "oos_last": "2026-12-20",
+   "oos_last": "2026-12-27",
    "oos_first_decision": "2026-10-14",
-   "oos_last_decision": "2026-11-20",
+   "oos_last_decision": "2026-11-27",
    "oos_distinct_holds": 2,
    "n_straddling": 29,
-   "z": -2.3960721432470797,
-   "z_entries": -10.444236333846932,
+   "z": -2.589470129113573,
+   "z_entries": -12.282935311453773,
    "oos_worst": {
     "decision": "2026-11-11",
     "outcome": "2026-12-11",
@@ -1704,17 +1720,17 @@
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 37,
+    "n": 44,
     "distinct_holds": 2,
-    "mean": -3068.2562710945476,
+    "mean": -3380.061212330007,
     "sum": null,
     "first_decision": "2026-10-15",
-    "last_outcome": "2026-12-20"
+    "last_outcome": "2026-12-27"
    },
-   "note": "too few to read (n = 38 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 37, mean -3068.26; 13 of the 30 entries still open are already sure to end below zero",
-   "note_n": "too few to read (n = 38 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 45 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 44, mean -3380.06; 6 of the 30 entries still open are already sure to end below zero",
+   "note_n": "too few to read (n = 45 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.7091454272863568,
-   "data_through": "2026-12-20",
+   "data_through": "2026-12-27",
    "reconcile": {
     "experiment": "X-a25e88fc",
     "checks": {
@@ -1734,23 +1750,23 @@
    "alternatives": {},
    "pending_windows": {
     "n": 30,
-    "first": "2026-11-21",
-    "last": "2026-12-20",
-    "n_already_negative": 13,
-    "already_negative_first": "2026-11-21",
+    "first": "2026-11-28",
+    "last": "2026-12-27",
+    "n_already_negative": 6,
+    "already_negative_first": "2026-11-28",
     "already_negative_last": "2026-12-03",
     "what": "entries whose forward window is incomplete; 'already negative' = the realised variance so far, annualised over the full window (a lower bound on the final figure), already exceeds the implied variance"
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-20",
+    "data_through": "2026-12-27",
     "same_as_row": true,
-    "n": 38,
+    "n": 45,
     "distinct_holds": 2,
-    "mean": -2989.466405036528,
+    "mean": -3306.598548964669,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-20"
+    "last_outcome": "2026-12-27"
    }
   },
   {
@@ -1762,6 +1778,7 @@
    "window_end": "2026-10-13",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-a7f44bf6: 8,460 daily entries 1993-01-29..2026-09-14, the last settling 2026-10-13); the claim's window, 1993-2026, is still open",
    "unit": "%^2 per month, per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (variance units, not a traded swap)",
    "expect": 1,
    "stat": "mean",
@@ -1773,42 +1790,42 @@
    "is_n_irregular": 0,
    "is_first": "1993-03-02",
    "is_last": "2026-10-13",
-   "oos_n": 27,
-   "oos_mean": -29.28673860190608,
+   "oos_n": 31,
+   "oos_mean": -22.178692905996126,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": -790.7419422514639,
-   "oos_hit_share": 0.037037037037037035,
+   "oos_sum_overlapping_entries": -687.5394800858796,
+   "oos_hit_share": 0.12903225806451613,
    "oos_first": "2026-11-11",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-10-13",
-   "oos_last_decision": "2026-11-18",
+   "oos_last_decision": "2026-11-24",
    "oos_distinct_holds": 2,
    "n_straddling": 20,
-   "z": -1.1781186596845408,
-   "z_entries": -4.328684359018123,
+   "z": -0.9542665120675876,
+   "z_entries": -3.7569510149629854,
    "oos_worst": {
     "decision": "2026-10-28",
     "outcome": "2026-11-27",
     "value": -57.14975744916895
    },
    "oos_best": {
-    "decision": "2026-11-05",
-    "outcome": "2026-12-07",
-    "value": 7.5820657737918395
+    "decision": "2026-11-20",
+    "outcome": "2026-12-22",
+    "value": 53.43595917185769
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 26,
+    "n": 30,
     "distinct_holds": 2,
-    "mean": -29.630247939317545,
+    "mean": -22.239466141889064,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
-   "note": "too few to read (n = 27 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 26, mean -29.63; 1 of the 21 entries still open are already sure to end below zero",
-   "note_n": "too few to read (n = 27 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 31 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 30, mean -22.24; 2 of the 21 entries still open are already sure to end below zero",
+   "note_n": "too few to read (n = 31 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.8377068557919621,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-a7f44bf6",
     "checks": {
@@ -1828,23 +1845,23 @@
    "alternatives": {},
    "pending_windows": {
     "n": 21,
-    "first": "2026-11-19",
-    "last": "2026-12-18",
-    "n_already_negative": 1,
+    "first": "2026-11-25",
+    "last": "2026-12-24",
+    "n_already_negative": 2,
     "already_negative_first": "2026-12-02",
-    "already_negative_last": "2026-12-02",
+    "already_negative_last": "2026-12-03",
     "what": "entries whose forward window is incomplete; 'already negative' = the realised variance so far, annualised over the full window (a lower bound on the final figure), already exceeds the implied variance"
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 27,
+    "n": 31,
     "distinct_holds": 2,
-    "mean": -29.28673860190608,
+    "mean": -22.178692905996126,
     "sum": null,
     "first_decision": "2026-10-13",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    }
   },
   {
@@ -1856,6 +1873,7 @@
    "window_end": "2026-10-14",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-1e2b6853: 4,273 entries, the last one's window ending 2026-10-14)",
    "unit": "VIX points over 21 sessions, per backwardation day",
+   "unit_class": "descriptive",
    "cost": "none (an index statistic)",
    "expect": -1,
    "stat": "diff",
@@ -1867,28 +1885,28 @@
    "is_n_irregular": 0,
    "is_first": "2009-11-27",
    "is_last": "2026-05-06",
-   "oos_n": 4,
-   "oos_mean": -5.245,
+   "oos_n": 8,
+   "oos_mean": -9.18,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": -20.98,
+   "oos_sum_overlapping_entries": -73.44,
    "oos_hit_share": 1.0,
    "oos_first": "2026-12-07",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-11-05",
-   "oos_last_decision": "2026-11-18",
+   "oos_last_decision": "2026-11-24",
    "oos_distinct_holds": 1,
    "n_straddling": 0,
-   "z": 0.083820695924935,
-   "z_entries": 0.16764139184987,
+   "z": -0.3071585528312816,
+   "z_entries": -0.8687755824257825,
    "oos_worst": {
     "decision": "2026-11-06",
     "outcome": "2026-12-08",
     "value": -3.8100000000000023
    },
    "oos_best": {
-    "decision": "2026-11-18",
-    "outcome": "2026-12-18",
-    "value": -7.169999999999998
+    "decision": "2026-11-20",
+    "outcome": "2026-12-22",
+    "value": -18.54
    },
    "base": {
     "is_n": 3949,
@@ -1898,24 +1916,24 @@
     "oos_mean": 5.159545454545455
    },
    "is_diff": -6.540512858388903,
-   "oos_diff": -10.404545454545456,
-   "z_diff": -0.3605031330433501,
+   "oos_diff": -14.339545454545455,
+   "z_diff": -0.7276273208508247,
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 4,
+    "n": 8,
     "distinct_holds": 1,
-    "mean": -5.245,
+    "mean": -9.18,
     "sum": null,
     "first_decision": "2026-11-05",
-    "last_outcome": "2026-12-18",
+    "last_outcome": "2026-12-24",
     "base_n": 21,
     "base_mean": 5.318095238095237,
-    "diff": -10.563095238095237
+    "diff": -14.498095238095237
    },
-   "note": "too few to read (n = 4 overlapping entries = 1 distinct hold)",
-   "note_n": "too few to read (n = 4 overlapping entries = 1 distinct hold)",
+   "note": "too few to read (n = 8 overlapping entries = 1 distinct hold)",
+   "note_n": "too few to read (n = 8 overlapping entries = 1 distinct hold)",
    "is_hit_share": 0.8117283950617284,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-1e2b6853",
     "checks": {
@@ -1945,17 +1963,17 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 4,
+    "n": 8,
     "distinct_holds": 1,
-    "mean": -5.245,
+    "mean": -9.18,
     "sum": null,
     "first_decision": "2026-11-05",
-    "last_outcome": "2026-12-18",
+    "last_outcome": "2026-12-24",
     "base_n": 22,
     "base_mean": 5.159545454545455,
-    "diff": -10.404545454545456
+    "diff": -14.339545454545455
    }
   },
   {
@@ -1967,6 +1985,7 @@
    "window_end": "2026-10-14",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-50f4ab3a: 2,728 contango days, the last windows ending 2026-10-14)",
    "unit": "VIX points per contango day",
+   "unit_class": "futures_pnl",
    "cost": "none (an index statistic; VIX futures are not in the free set)",
    "expect": 1,
    "stat": "mean",
@@ -2013,7 +2032,7 @@
    "note": "too few to read (n = 8 overlapping entries = 1 distinct hold); without the observation decided on the window-end day n = 7, mean -4.56",
    "note_n": "too few to read (n = 8 overlapping entries = 1 distinct hold)",
    "is_hit_share": 0.7873900293255132,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-50f4ab3a",
     "checks": {
@@ -2038,7 +2057,7 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
     "n": 8,
     "distinct_holds": 1,
@@ -2057,6 +2076,7 @@
    "window_end": "2026-10-14",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-28339e58: 23 events since 2009-09-18)",
    "unit": "VIX points per spike event",
+   "unit_class": "futures_pnl",
    "cost": "none (an index statistic)",
    "expect": 1,
    "stat": "mean",
@@ -2068,34 +2088,42 @@
    "is_n_irregular": 0,
    "is_first": "2009-12-01",
    "is_last": "2026-04-28",
-   "oos_n": 0,
-   "oos_mean": null,
-   "oos_sum": null,
+   "oos_n": 1,
+   "oos_mean": 8.77175980681469,
+   "oos_sum": 8.77175980681469,
    "oos_sum_overlapping_entries": null,
-   "oos_hit_share": null,
-   "oos_first": null,
-   "oos_last": null,
-   "oos_first_decision": null,
-   "oos_last_decision": null,
-   "oos_distinct_holds": 0,
+   "oos_hit_share": 1.0,
+   "oos_first": "2026-12-22",
+   "oos_last": "2026-12-22",
+   "oos_first_decision": "2026-11-20",
+   "oos_last_decision": "2026-11-20",
+   "oos_distinct_holds": 1,
    "n_straddling": 0,
-   "z": null,
+   "z": 0.6779719639627139,
    "z_entries": null,
-   "oos_worst": null,
-   "oos_best": null,
+   "oos_worst": {
+    "decision": "2026-11-20",
+    "outcome": "2026-12-22",
+    "value": 8.77175980681469
+   },
+   "oos_best": {
+    "decision": "2026-11-20",
+    "outcome": "2026-12-22",
+    "value": 8.77175980681469
+   },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 0,
-    "distinct_holds": 0,
-    "mean": null,
-    "sum": null,
-    "first_decision": null,
-    "last_outcome": null
+    "n": 1,
+    "distinct_holds": 1,
+    "mean": 8.77175980681469,
+    "sum": 8.77175980681469,
+    "first_decision": "2026-11-20",
+    "last_outcome": "2026-12-22"
    },
-   "note": "the rule has not fired since (n = 0)",
-   "note_n": "the rule has not fired since (n = 0)",
+   "note": "too few to read (n = 1)",
+   "note_n": "too few to read (n = 1)",
    "is_hit_share": 0.8260869565217391,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-28339e58",
     "checks": {
@@ -2115,14 +2143,14 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 0,
-    "distinct_holds": 0,
-    "mean": null,
-    "sum": null,
-    "first_decision": null,
-    "last_outcome": null
+    "n": 1,
+    "distinct_holds": 1,
+    "mean": 8.77175980681469,
+    "sum": 8.77175980681469,
+    "first_decision": "2026-11-20",
+    "last_outcome": "2026-12-22"
    }
   },
   {
@@ -2134,6 +2162,7 @@
    "window_end": "2026-10-14",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-51420fd9: 4,410 daily returns from 2014-09-18); the claim's window, 2014-2026, is still open",
    "unit": "bp per Monday",
+   "unit_class": "return",
    "cost": "none in the pass (a 0.4% round trip is reported beside it and was expected to fail)",
    "expect": 1,
    "stat": "diff",
@@ -2145,18 +2174,18 @@
    "is_n_irregular": 0,
    "is_first": "2014-09-22",
    "is_last": "2026-10-12",
-   "oos_n": 9,
-   "oos_mean": -50.16802003954749,
-   "oos_sum": -451.51218035592746,
+   "oos_n": 10,
+   "oos_mean": -75.79375904141594,
+   "oos_sum": -757.9375904141594,
    "oos_sum_overlapping_entries": null,
-   "oos_hit_share": 0.3333333333333333,
+   "oos_hit_share": 0.3,
    "oos_first": "2026-10-19",
-   "oos_last": "2026-12-14",
+   "oos_last": "2026-12-21",
    "oos_first_decision": "2026-10-18",
-   "oos_last_decision": "2026-12-13",
-   "oos_distinct_holds": 9,
+   "oos_last_decision": "2026-12-20",
+   "oos_distinct_holds": 10,
    "n_straddling": 0,
-   "z": -0.7980070216738796,
+   "z": -1.0583437915703018,
    "z_entries": null,
    "oos_worst": {
     "decision": "2026-12-13",
@@ -2172,28 +2201,28 @@
     "is_n": 3780,
     "is_mean": 12.55551548059477,
     "is_sd": 340.5246282173661,
-    "oos_n": 58,
-    "oos_mean": -82.59221721901531
+    "oos_n": 64,
+    "oos_mean": -60.18036839458919
    },
    "is_diff": 36.53342235402399,
-   "oos_diff": 32.42419717946782,
-   "z_diff": -0.03108956515698098,
+   "oos_diff": -15.613390646826751,
+   "z_diff": -0.4157083239654339,
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 9,
-    "distinct_holds": 9,
-    "mean": -50.16802003954749,
-    "sum": -451.51218035592746,
+    "n": 10,
+    "distinct_holds": 10,
+    "mean": -75.79375904141594,
+    "sum": -757.9375904141594,
     "first_decision": "2026-10-18",
-    "last_outcome": "2026-12-14",
-    "base_n": 57,
-    "base_mean": -85.28654876897699,
-    "diff": 35.11852872942949
+    "last_outcome": "2026-12-21",
+    "base_n": 63,
+    "base_mean": -62.26235330765886,
+    "diff": -13.531405733757076
    },
-   "note": "too few to read (n = 9)",
-   "note_n": "too few to read (n = 9)",
+   "note": "too few to read (n = 10)",
+   "note_n": "too few to read (n = 10)",
    "is_hit_share": 0.5444444444444444,
-   "data_through": "2026-12-20",
+   "data_through": "2026-12-27",
    "reconcile": {
     "experiment": "X-51420fd9",
     "checks": {
@@ -2218,17 +2247,17 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-20",
+    "data_through": "2026-12-27",
     "same_as_row": true,
-    "n": 9,
-    "distinct_holds": 9,
-    "mean": -50.16802003954749,
-    "sum": -451.51218035592746,
+    "n": 10,
+    "distinct_holds": 10,
+    "mean": -75.79375904141594,
+    "sum": -757.9375904141594,
     "first_decision": "2026-10-18",
-    "last_outcome": "2026-12-14",
-    "base_n": 58,
-    "base_mean": -82.59221721901531,
-    "diff": 32.42419717946782
+    "last_outcome": "2026-12-21",
+    "base_n": 64,
+    "base_mean": -60.18036839458919,
+    "diff": -15.613390646826751
    }
   },
   {
@@ -2240,6 +2269,7 @@
    "window_end": "2026-10-15",
    "window_basis": "the recorded run of 2026-10-15 18:26 UTC (X-633005f6: 3,575 returns from 2017-01-01, the last a bar still open that day); the claim's window, 2017-2026, is still open",
    "unit": "%^2 per weekend day (squared daily log return x 1e4)",
+   "unit_class": "descriptive",
    "cost": "none (a variance ratio)",
    "expect": -1,
    "stat": "ratio",
@@ -2251,18 +2281,18 @@
    "is_n_irregular": 0,
    "is_first": "2017-01-01",
    "is_last": "2026-10-11",
-   "oos_n": 20,
-   "oos_mean": 7.7540352938059085,
-   "oos_sum": 155.08070587611815,
+   "oos_n": 22,
+   "oos_mean": 7.107495275483163,
+   "oos_sum": 156.36489606062955,
    "oos_sum_overlapping_entries": null,
    "oos_hit_share": null,
    "oos_first": "2026-10-17",
-   "oos_last": "2026-12-20",
+   "oos_last": "2026-12-27",
    "oos_first_decision": "2026-10-16",
-   "oos_last_decision": "2026-12-19",
-   "oos_distinct_holds": 20,
+   "oos_last_decision": "2026-12-26",
+   "oos_distinct_holds": 22,
    "n_straddling": 0,
-   "z": 0.19459424611537188,
+   "z": 0.03767228787827125,
    "z_entries": null,
    "oos_worst": {
     "decision": "2026-12-05",
@@ -2278,27 +2308,27 @@
     "is_n": 2554,
     "is_mean": 14.82054359552303,
     "is_sd": 54.49619127177307,
-    "oos_n": 46,
-    "oos_mean": 14.280636503665585
+    "oos_n": 51,
+    "oos_mean": 14.413630428946933
    },
    "is_ratio": 0.4696952353128292,
-   "oos_ratio": 0.5429754683424359,
+   "oos_ratio": 0.49310930445456413,
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 20,
-    "distinct_holds": 20,
-    "mean": 7.7540352938059085,
-    "sum": 155.08070587611815,
+    "n": 22,
+    "distinct_holds": 22,
+    "mean": 7.107495275483163,
+    "sum": 156.36489606062955,
     "first_decision": "2026-10-16",
-    "last_outcome": "2026-12-20",
-    "base_n": 45,
-    "base_mean": 14.584359779260591,
-    "ratio": 0.5316678559200374
+    "last_outcome": "2026-12-27",
+    "base_n": 50,
+    "base_mean": 14.689641255488066,
+    "ratio": 0.4838440334836492
    },
-   "note": "n = 20: describes the days since, cannot confirm or refute",
-   "note_n": "n = 20: describes the days since, cannot confirm or refute",
+   "note": "n = 22: describes the days since, cannot confirm or refute",
+   "note_n": "n = 22: describes the days since, cannot confirm or refute",
    "is_hit_share": null,
-   "data_through": "2026-12-20",
+   "data_through": "2026-12-27",
    "reconcile": {
     "experiment": "X-633005f6",
     "checks": {
@@ -2318,17 +2348,17 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-20",
+    "data_through": "2026-12-27",
     "same_as_row": true,
-    "n": 20,
-    "distinct_holds": 20,
-    "mean": 7.7540352938059085,
-    "sum": 155.08070587611815,
+    "n": 22,
+    "distinct_holds": 22,
+    "mean": 7.107495275483163,
+    "sum": 156.36489606062955,
     "first_decision": "2026-10-16",
-    "last_outcome": "2026-12-20",
-    "base_n": 46,
-    "base_mean": 14.280636503665585,
-    "ratio": 0.5429754683424359
+    "last_outcome": "2026-12-27",
+    "base_n": 51,
+    "base_mean": 14.413630428946933,
+    "ratio": 0.49310930445456413
    }
   },
   {
@@ -2340,6 +2370,7 @@
    "window_end": "2026-10-14",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-251e752a: 492 signal days); the claim's window, 2015-2026, is still open",
    "unit": "bp per signal day, net of 60 bp",
+   "unit_class": "return",
    "cost": "0.6% per round trip (one Coinbase taker round trip, as the claim states)",
    "expect": -1,
    "stat": "diff",
@@ -2378,12 +2409,12 @@
     "is_n": 4304,
     "is_mean": 18.94733089548219,
     "is_sd": 345.7839982655552,
-    "oos_n": 67,
-    "oos_mean": -78.23672804565395
+    "oos_n": 74,
+    "oos_mean": -62.290286049565765
    },
    "is_diff": -51.13633637478342,
-   "oos_diff": -152.96277598930953,
-   "z_diff": -0.7827177572928522,
+   "oos_diff": -168.90921798539773,
+   "z_diff": -0.9098435817019108,
    "oos_irregular_skipped": [],
    "oos_strict": {
     "n": 12,
@@ -2392,14 +2423,14 @@
     "sum": -2774.394048419562,
     "first_decision": "2026-10-22",
     "last_outcome": "2026-12-11",
-    "base_n": 66,
-    "base_mean": -80.49765848769113,
-    "diff": -150.70184554727237
+    "base_n": 73,
+    "base_mean": -64.11597053146119,
+    "diff": -167.0835335035023
    },
    "note": "too few to read (n = 12)",
    "note_n": "too few to read (n = 12)",
    "is_hit_share": 0.5386178861788617,
-   "data_through": "2026-12-20",
+   "data_through": "2026-12-27",
    "reconcile": {
     "experiment": "X-251e752a",
     "checks": {
@@ -2419,7 +2450,7 @@
    "alternatives": {},
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-20",
+    "data_through": "2026-12-27",
     "same_as_row": true,
     "n": 12,
     "distinct_holds": 12,
@@ -2427,9 +2458,9 @@
     "sum": -2774.394048419562,
     "first_decision": "2026-10-22",
     "last_outcome": "2026-12-11",
-    "base_n": 67,
-    "base_mean": -78.23672804565395,
-    "diff": -152.96277598930953
+    "base_n": 74,
+    "base_mean": -62.290286049565765,
+    "diff": -168.90921798539773
    }
   },
   {
@@ -2441,6 +2472,7 @@
    "window_end": "2026-10-14",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-e0a01a1d: 2001 daily entries, the last one's window ending 2026-10-14)",
    "unit": "vol points per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (a model-free premium, not a trade)",
    "expect": 1,
    "stat": "mean",
@@ -2452,19 +2484,19 @@
    "is_n_irregular": 0,
    "is_first": "2021-04-23",
    "is_last": "2026-10-14",
-   "oos_n": 38,
-   "oos_mean": -25.03016161859299,
+   "oos_n": 45,
+   "oos_mean": -26.628593347337993,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": -951.1461415065337,
+   "oos_sum_overlapping_entries": -1198.28670063021,
    "oos_hit_share": 0.0,
    "oos_first": "2026-11-13",
-   "oos_last": "2026-12-20",
+   "oos_last": "2026-12-27",
    "oos_first_decision": "2026-10-14",
-   "oos_last_decision": "2026-11-20",
+   "oos_last_decision": "2026-11-27",
    "oos_distinct_holds": 2,
    "n_straddling": 29,
-   "z": -2.8012056539587142,
-   "z_entries": -12.210172365680801,
+   "z": -2.935138553822693,
+   "z_entries": -13.92258461737864,
    "oos_worst": {
     "decision": "2026-11-11",
     "outcome": "2026-12-11",
@@ -2477,17 +2509,17 @@
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 37,
+    "n": 44,
     "distinct_holds": 2,
-    "mean": -25.681310433711097,
+    "mean": -27.212478299340606,
     "sum": null,
     "first_decision": "2026-10-15",
-    "last_outcome": "2026-12-20"
+    "last_outcome": "2026-12-27"
    },
-   "note": "too few to read (n = 38 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 37, mean -25.68; 13 of the 30 entries still open are already sure to end below zero",
-   "note_n": "too few to read (n = 38 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 45 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 44, mean -27.21; 6 of the 30 entries still open are already sure to end below zero",
+   "note_n": "too few to read (n = 45 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.7091454272863568,
-   "data_through": "2026-12-20",
+   "data_through": "2026-12-27",
    "reconcile": {
     "experiment": "X-e0a01a1d",
     "checks": {
@@ -2507,23 +2539,23 @@
    "alternatives": {},
    "pending_windows": {
     "n": 30,
-    "first": "2026-11-21",
-    "last": "2026-12-20",
-    "n_already_negative": 13,
-    "already_negative_first": "2026-11-21",
+    "first": "2026-11-28",
+    "last": "2026-12-27",
+    "n_already_negative": 6,
+    "already_negative_first": "2026-11-28",
     "already_negative_last": "2026-12-03",
     "what": "entries whose forward window is incomplete; 'already negative' = the realised variance so far, annualised over the full window (a lower bound on the final figure), already exceeds the implied variance"
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-20",
+    "data_through": "2026-12-27",
     "same_as_row": true,
-    "n": 38,
+    "n": 45,
     "distinct_holds": 2,
-    "mean": -25.03016161859299,
+    "mean": -26.628593347337993,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-20"
+    "last_outcome": "2026-12-27"
    }
   },
   {
@@ -2535,6 +2567,7 @@
    "window_end": "2026-10-13",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-ab1091dd: 4268 daily entries, the last one's window ending 2026-10-13)",
    "unit": "vol pts^2 (annualised variance x 1e4) per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (a model-free premium, not a trade)",
    "expect": 1,
    "stat": "mean",
@@ -2546,42 +2579,42 @@
    "is_n_irregular": 84,
    "is_first": "2009-10-19",
    "is_last": "2026-10-13",
-   "oos_n": 27,
-   "oos_mean": -386.54868704142257,
+   "oos_n": 31,
+   "oos_mean": -296.1953829306099,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": -10436.814550118412,
-   "oos_hit_share": 0.0,
+   "oos_sum_overlapping_entries": -9182.05687084891,
+   "oos_hit_share": 0.0967741935483871,
    "oos_first": "2026-11-11",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-10-13",
-   "oos_last_decision": "2026-11-18",
+   "oos_last_decision": "2026-11-24",
    "oos_distinct_holds": 2,
    "n_straddling": 20,
-   "z": -2.367963020554292,
-   "z_entries": -8.700451695206416,
+   "z": -1.8912704690775035,
+   "z_entries": -7.4459392827011355,
    "oos_worst": {
     "decision": "2026-10-28",
     "outcome": "2026-11-27",
     "value": -675.3956465492794
    },
    "oos_best": {
-    "decision": "2026-11-18",
-    "outcome": "2026-12-18",
-    "value": -161.21051892855647
+    "decision": "2026-11-24",
+    "outcome": "2026-12-24",
+    "value": 553.4597207599468
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 26,
+    "n": 30,
     "distinct_holds": 2,
-    "mean": -392.84136083855293,
+    "mean": -298.63725675109583,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
-   "note": "too few to read (n = 27 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 26, mean -392.84; 1 of the 21 entries still open are already sure to end below zero",
-   "note_n": "too few to read (n = 27 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 31 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 30, mean -298.64",
+   "note_n": "too few to read (n = 31 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.7853795688847235,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-ab1091dd",
     "checks": {
@@ -2601,23 +2634,23 @@
    "alternatives": {},
    "pending_windows": {
     "n": 21,
-    "first": "2026-11-19",
-    "last": "2026-12-18",
-    "n_already_negative": 1,
-    "already_negative_first": "2026-11-19",
-    "already_negative_last": "2026-11-19",
+    "first": "2026-11-25",
+    "last": "2026-12-24",
+    "n_already_negative": 0,
+    "already_negative_first": null,
+    "already_negative_last": null,
     "what": "entries whose forward window is incomplete; 'already negative' = the realised variance so far, annualised over the full window (a lower bound on the final figure), already exceeds the implied variance"
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 27,
+    "n": 31,
     "distinct_holds": 2,
-    "mean": -386.54868704142257,
+    "mean": -296.1953829306099,
     "sum": null,
     "first_decision": "2026-10-13",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    }
   },
   {
@@ -2629,6 +2662,7 @@
    "window_end": "2026-10-13",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-b8cf2713: 4259 daily entries, the last one's window ending 2026-10-13)",
    "unit": "vol pts^2 (annualised variance x 1e4) per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (a model-free premium, not a trade)",
    "expect": 1,
    "stat": "mean",
@@ -2640,42 +2674,42 @@
    "is_n_irregular": 84,
    "is_first": "2009-10-30",
    "is_last": "2026-10-13",
-   "oos_n": 27,
-   "oos_mean": -386.54868704142257,
+   "oos_n": 31,
+   "oos_mean": -296.1953829306099,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": -10436.814550118412,
-   "oos_hit_share": 0.0,
+   "oos_sum_overlapping_entries": -9182.05687084891,
+   "oos_hit_share": 0.0967741935483871,
    "oos_first": "2026-11-11",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-10-13",
-   "oos_last_decision": "2026-11-18",
+   "oos_last_decision": "2026-11-24",
    "oos_distinct_holds": 2,
    "n_straddling": 20,
-   "z": -2.3647381971259174,
-   "z_entries": -8.68860293734128,
+   "z": -1.8882873030227696,
+   "z_entries": -7.434194546198906,
    "oos_worst": {
     "decision": "2026-10-28",
     "outcome": "2026-11-27",
     "value": -675.3956465492794
    },
    "oos_best": {
-    "decision": "2026-11-18",
-    "outcome": "2026-12-18",
-    "value": -161.21051892855647
+    "decision": "2026-11-24",
+    "outcome": "2026-12-24",
+    "value": 553.4597207599468
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 26,
+    "n": 30,
     "distinct_holds": 2,
-    "mean": -392.84136083855293,
+    "mean": -298.63725675109583,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
-   "note": "too few to read (n = 27 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 26, mean -392.84; 1 of the 21 entries still open are already sure to end below zero",
-   "note_n": "too few to read (n = 27 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 31 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 30, mean -298.64",
+   "note_n": "too few to read (n = 31 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.7849260389762855,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-b8cf2713",
     "checks": {
@@ -2695,23 +2729,23 @@
    "alternatives": {},
    "pending_windows": {
     "n": 21,
-    "first": "2026-11-19",
-    "last": "2026-12-18",
-    "n_already_negative": 1,
-    "already_negative_first": "2026-11-19",
-    "already_negative_last": "2026-11-19",
+    "first": "2026-11-25",
+    "last": "2026-12-24",
+    "n_already_negative": 0,
+    "already_negative_first": null,
+    "already_negative_last": null,
     "what": "entries whose forward window is incomplete; 'already negative' = the realised variance so far, annualised over the full window (a lower bound on the final figure), already exceeds the implied variance"
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 27,
+    "n": 31,
     "distinct_holds": 2,
-    "mean": -386.54868704142257,
+    "mean": -296.1953829306099,
     "sum": null,
     "first_decision": "2026-10-13",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    }
   },
   {
@@ -2723,6 +2757,7 @@
    "window_end": "2026-10-13",
    "window_basis": "the data's end at the recorded run of 2026-10-15 (X-3313ccaf: 4259 daily entries, the last one's window ending 2026-10-13)",
    "unit": "vol pts^2 (annualised variance x 1e4) per daily entry",
+   "unit_class": "variance_pnl",
    "cost": "none (a model-free premium, not a trade)",
    "expect": 1,
    "stat": "mean",
@@ -2734,19 +2769,19 @@
    "is_n_irregular": 84,
    "is_first": "2009-10-30",
    "is_last": "2026-10-13",
-   "oos_n": 27,
-   "oos_mean": 849.3523580670795,
+   "oos_n": 31,
+   "oos_mean": 854.9546351944846,
    "oos_sum": null,
-   "oos_sum_overlapping_entries": 22932.513667811152,
-   "oos_hit_share": 0.9629629629629629,
+   "oos_sum_overlapping_entries": 26503.593691029022,
+   "oos_hit_share": 0.967741935483871,
    "oos_first": "2026-11-11",
-   "oos_last": "2026-12-18",
+   "oos_last": "2026-12-24",
    "oos_first_decision": "2026-10-13",
-   "oos_last_decision": "2026-11-18",
+   "oos_last_decision": "2026-11-24",
    "oos_distinct_holds": 2,
    "n_straddling": 20,
-   "z": 0.23088409687592792,
-   "z_entries": 0.8483223406040147,
+   "z": 0.23374835437443148,
+   "z_entries": 0.9202681914407882,
    "oos_worst": {
     "decision": "2026-10-14",
     "outcome": "2026-11-12",
@@ -2759,17 +2794,17 @@
    },
    "oos_irregular_skipped": [],
    "oos_strict": {
-    "n": 26,
+    "n": 30,
     "distinct_holds": 2,
-    "mean": 878.2598342710141,
+    "mean": 880.1945238088081,
     "sum": null,
     "first_decision": "2026-10-14",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    },
-   "note": "too few to read (n = 27 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 26, mean +878.26",
-   "note_n": "too few to read (n = 27 overlapping entries = 2 distinct holds)",
+   "note": "too few to read (n = 31 overlapping entries = 2 distinct holds); without the observation decided on the window-end day n = 30, mean +880.19",
+   "note_n": "too few to read (n = 31 overlapping entries = 2 distinct holds)",
    "is_hit_share": 0.7879783986851373,
-   "data_through": "2026-12-18",
+   "data_through": "2026-12-24",
    "reconcile": {
     "experiment": "X-3313ccaf",
     "checks": {
@@ -2789,8 +2824,8 @@
    "alternatives": {},
    "pending_windows": {
     "n": 21,
-    "first": "2026-11-19",
-    "last": "2026-12-18",
+    "first": "2026-11-25",
+    "last": "2026-12-24",
     "n_already_negative": 0,
     "already_negative_first": null,
     "already_negative_last": null,
@@ -2798,14 +2833,14 @@
    },
    "harness_loader": {
     "what": "the harness loaders' convention: the capture's last session is not read",
-    "data_through": "2026-12-18",
+    "data_through": "2026-12-24",
     "same_as_row": true,
-    "n": 27,
+    "n": 31,
     "distinct_holds": 2,
-    "mean": 849.3523580670795,
+    "mean": 854.9546351944846,
     "sum": null,
     "first_decision": "2026-10-13",
-    "last_outcome": "2026-12-18"
+    "last_outcome": "2026-12-24"
    }
   }
  ],
@@ -2821,13 +2856,17 @@
    "2026-12-14",
    "2026-12-15",
    "2026-12-16",
-   "2026-12-17"
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23"
   ],
   "start": "2026-10-20",
   "recorded_through": "2026-11-16",
-  "data_through": "2026-12-18",
-  "n_days_total": 43,
-  "last_session_note": "no decision is taken at the 2026-12-18 close (its outcome is not in the data); every round trip shown is complete",
+  "data_through": "2026-12-24",
+  "n_days_total": 47,
+  "last_session_note": "no decision is taken at the 2026-12-24 close (its outcome is not in the data); every round trip shown is complete",
   "monthend_skip_effect_note": "the P&L T-345's skip added to (or took from) the SPY leg; already inside ibs + tom, not a fourth slot",
   "never_merged": "the two periods are reported separately and are not summed: neither is the forward record, which is the runner's own journal",
   "calendar_mismatch": [],
@@ -2861,9 +2900,9 @@
    },
    "outage_replay_only": {
     "label": "outage, replay only (after 2026-11-16): the runner placed no order on these sessions",
-    "n_days": 23,
+    "n_days": 27,
     "first": "2026-11-17",
-    "last": "2026-12-18",
+    "last": "2026-12-24",
     "largest_day": {
      "day": "2026-11-23",
      "total": 45.292218489812875,
@@ -2871,12 +2910,12 @@
      "ibs": 14.125629742570833,
      "tom": 0.0
     },
-    "overnight": 23.85905807280768,
+    "overnight": 21.17183701125523,
     "ibs": -10.366352237686536,
     "tom": 6.964688646469971,
-    "total": 20.457394481591116,
+    "total": 17.770173420038667,
     "monthend_skip_effect": 0.0,
-    "n_nights": 23,
+    "n_nights": 27,
     "n_ibs_holds": 6,
     "ibs_hold_days": [
      "2026-11-17",
@@ -2909,7 +2948,7 @@
      "ibs": "IBS 0.483: flat",
      "tom": "next session 2026-10-21 outside the turn-of-month window: flat"
     },
-    "spy_minus_tlt_mtd": -0.020665477996408388,
+    "spy_minus_tlt_mtd": -0.020665580258248495,
     "total": 0.0,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -2932,7 +2971,7 @@
      "ibs": "IBS 0.8: flat",
      "tom": "next session 2026-10-22 outside the turn-of-month window: flat"
     },
-    "spy_minus_tlt_mtd": -0.025944284655458727,
+    "spy_minus_tlt_mtd": -0.025944387779560873,
     "total": 2.4784024018405315,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -2955,7 +2994,7 @@
      "ibs": "IBS 0.3: flat",
      "tom": "next session 2026-10-23 outside the turn-of-month window: flat"
     },
-    "spy_minus_tlt_mtd": -0.02206666948465119,
+    "spy_minus_tlt_mtd": -0.02206677275031521,
     "total": -6.4727339549795895,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -2978,7 +3017,7 @@
      "ibs": "IBS 0.38: flat",
      "tom": "next session 2026-10-26 outside the turn-of-month window: flat"
     },
-    "spy_minus_tlt_mtd": -0.053401203078174087,
+    "spy_minus_tlt_mtd": -0.053401308274273696,
     "total": -1.3688887194598909,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -3001,7 +3040,7 @@
      "ibs": "IBS 0.618: flat",
      "tom": "next session 2026-10-27 is a turn-of-month return day: hold SPYM"
     },
-    "spy_minus_tlt_mtd": -0.05346975002688514,
+    "spy_minus_tlt_mtd": -0.053469854708205866,
     "total": 1.4304900921852681,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -3024,7 +3063,7 @@
      "ibs": "IBS 0.843: flat",
      "tom": "next session 2026-10-28 is a turn-of-month return day: hold SPYM"
     },
-    "spy_minus_tlt_mtd": -0.05077801140841132,
+    "spy_minus_tlt_mtd": -0.0507781165273089,
     "total": 3.2115201128765856,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -3047,7 +3086,7 @@
      "ibs": "IBS 0.376: flat",
      "tom": "next session 2026-10-29 is a turn-of-month return day: hold SPYM"
     },
-    "spy_minus_tlt_mtd": -0.044507190721997825,
+    "spy_minus_tlt_mtd": -0.04450739547475924,
     "total": 2.5446138549796293,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -3070,7 +3109,7 @@
      "ibs": "IBS 0.386: flat",
      "tom": "next session 2026-10-30 is a turn-of-month return day: hold SPYM"
     },
-    "spy_minus_tlt_mtd": -0.03277084113173556,
+    "spy_minus_tlt_mtd": -0.03277104506084072,
     "total": -6.225854483316726,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -3093,7 +3132,7 @@
      "ibs": "IBS 0.225: flat",
      "tom": "next session 2026-11-02 is a turn-of-month return day: hold SPYM"
     },
-    "spy_minus_tlt_mtd": -0.043093418231632485,
+    "spy_minus_tlt_mtd": -0.04309352310600256,
     "total": -15.536556777571029,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -3116,7 +3155,7 @@
      "ibs": "IBS 0.107 < 0.2 at the 15:45 snapshot: hold SPYM to the next close",
      "tom": "next session 2026-11-03 is a turn-of-month return day: hold SPYM"
     },
-    "spy_minus_tlt_mtd": -0.06549685614188694,
+    "spy_minus_tlt_mtd": -0.06549696146668604,
     "total": 1.2809909652384177,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -3254,7 +3293,7 @@
      "ibs": "IBS 0.624: flat",
      "tom": "next session 2026-11-11 outside the turn-of-month window: flat"
     },
-    "spy_minus_tlt_mtd": -0.009690707819587363,
+    "spy_minus_tlt_mtd": -0.009690613447370655,
     "total": -4.089713875514676,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -3323,7 +3362,7 @@
      "ibs": "IBS 0.517: flat",
      "tom": "next session 2026-11-16 outside the turn-of-month window: flat"
     },
-    "spy_minus_tlt_mtd": 0.023656937433595426,
+    "spy_minus_tlt_mtd": 0.023657031805812134,
     "total": 0.13506030566627034,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -3346,7 +3385,7 @@
      "ibs": "IBS 0.106 < 0.2 at the 15:45 snapshot: hold SPYM to the next close",
      "tom": "next session 2026-11-17 outside the turn-of-month window: flat"
     },
-    "spy_minus_tlt_mtd": 0.024190090786549878,
+    "spy_minus_tlt_mtd": 0.02418999641433317,
     "total": -5.286746050341682,
     "monthend_skip_effect": 0.0,
     "period": "runner_recorded"
@@ -3369,7 +3408,7 @@
      "ibs": "IBS 0.244: flat",
      "tom": "next session 2026-11-18 outside the turn-of-month window: flat"
     },
-    "spy_minus_tlt_mtd": 0.005108990377109546,
+    "spy_minus_tlt_mtd": 0.005108896004892838,
     "total": -2.399012743577604,
     "monthend_skip_effect": 0.0,
     "period": "outage_replay_only"
@@ -3415,7 +3454,7 @@
      "ibs": "IBS 0.047 < 0.2 at the 15:45 snapshot: hold SPYM to the next close",
      "tom": "next session 2026-11-20 outside the turn-of-month window: flat"
     },
-    "spy_minus_tlt_mtd": -0.01809976852501438,
+    "spy_minus_tlt_mtd": -0.01809986289723109,
     "total": 6.943406418931533,
     "monthend_skip_effect": 0.0,
     "period": "outage_replay_only"
@@ -3438,7 +3477,7 @@
      "ibs": "IBS 0.012 < 0.2 at the 15:45 snapshot: hold SPYM to the next close",
      "tom": "next session 2026-11-23 outside the turn-of-month window: flat"
     },
-    "spy_minus_tlt_mtd": -0.03865710739106487,
+    "spy_minus_tlt_mtd": -0.03865701301884816,
     "total": -14.875682071904995,
     "monthend_skip_effect": 0.0,
     "period": "outage_replay_only"
@@ -3866,13 +3905,105 @@
     "ibs_held": false,
     "tom_held": false,
     "ibs_at_decision": null,
+    "ibs_source": "no reading",
+    "ibs_on": false,
+    "tom_on": false,
+    "tom_skipped": false,
+    "decision": {
+     "overnight": "hold QQQM close -> next open (every session)",
+     "ibs": "IBS None: flat",
+     "tom": "next session 2026-12-21 outside the turn-of-month window: flat"
+    },
+    "spy_minus_tlt_mtd": -0.011349392164049288,
+    "total": -1.5843735809845414,
+    "monthend_skip_effect": 0.0,
+    "period": "outage_replay_only"
+   },
+   {
+    "day": "2026-12-21",
+    "overnight": 1.8028251092086747,
+    "ibs": 0.0,
+    "tom": 0.0,
+    "night_exit": true,
+    "ibs_held": false,
+    "tom_held": false,
+    "ibs_at_decision": null,
+    "ibs_source": "no reading",
+    "ibs_on": false,
+    "tom_on": false,
+    "tom_skipped": false,
+    "decision": {
+     "overnight": "hold QQQM close -> next open (every session)",
+     "ibs": "IBS None: flat",
+     "tom": "next session 2026-12-22 outside the turn-of-month window: flat"
+    },
+    "spy_minus_tlt_mtd": 0.0020791293616093665,
+    "total": 1.8028251092086747,
+    "monthend_skip_effect": 0.0,
+    "period": "outage_replay_only"
+   },
+   {
+    "day": "2026-12-22",
+    "overnight": -4.675925095974263,
+    "ibs": 0.0,
+    "tom": 0.0,
+    "night_exit": true,
+    "ibs_held": false,
+    "tom_held": false,
+    "ibs_at_decision": null,
+    "ibs_source": "no reading",
+    "ibs_on": false,
+    "tom_on": false,
+    "tom_skipped": false,
+    "decision": {
+     "overnight": "hold QQQM close -> next open (every session)",
+     "ibs": "IBS None: flat",
+     "tom": "next session 2026-12-23 outside the turn-of-month window: flat"
+    },
+    "spy_minus_tlt_mtd": 0.012129937144403247,
+    "total": -4.675925095974263,
+    "monthend_skip_effect": 0.0,
+    "period": "outage_replay_only"
+   },
+   {
+    "day": "2026-12-23",
+    "overnight": -0.7913091570793096,
+    "ibs": 0.0,
+    "tom": 0.0,
+    "night_exit": true,
+    "ibs_held": false,
+    "tom_held": false,
+    "ibs_at_decision": null,
+    "ibs_source": "no reading",
+    "ibs_on": false,
+    "tom_on": false,
+    "tom_skipped": false,
+    "decision": {
+     "overnight": "hold QQQM close -> next open (every session)",
+     "ibs": "IBS None: flat",
+     "tom": "next session 2026-12-24 outside the turn-of-month window: flat"
+    },
+    "spy_minus_tlt_mtd": 0.009561400671322273,
+    "total": -0.7913091570793096,
+    "monthend_skip_effect": 0.0,
+    "period": "outage_replay_only"
+   },
+   {
+    "day": "2026-12-24",
+    "overnight": 0.9771880822924484,
+    "ibs": 0.0,
+    "tom": 0.0,
+    "night_exit": true,
+    "ibs_held": false,
+    "tom_held": false,
+    "ibs_at_decision": null,
     "ibs_source": null,
     "ibs_on": false,
     "tom_on": false,
     "tom_skipped": false,
     "decision": null,
     "spy_minus_tlt_mtd": null,
-    "total": -1.5843735809845414,
+    "total": 0.9771880822924484,
     "monthend_skip_effect": 0.0,
     "period": "outage_replay_only"
    }
@@ -3911,9 +4042,9 @@
      },
      "outage_replay_only": {
       "label": "outage, replay only (after 2026-11-16): the runner placed no order on these sessions",
-      "n_days": 23,
+      "n_days": 27,
       "first": "2026-11-17",
-      "last": "2026-12-18",
+      "last": "2026-12-24",
       "largest_day": {
        "day": "2026-11-23",
        "total": 45.292218489812875,
@@ -3921,12 +4052,12 @@
        "ibs": 14.125629742570833,
        "tom": 0.0
       },
-      "overnight": 23.85905807280768,
+      "overnight": 21.17183701125523,
       "ibs": -10.366352237686536,
       "tom": 6.964688646469971,
-      "total": 20.457394481591116,
+      "total": 17.770173420038667,
       "monthend_skip_effect": 0.0,
-      "n_nights": 23,
+      "n_nights": 27,
       "n_ibs_holds": 6,
       "ibs_hold_days": [
        "2026-11-17",
@@ -3946,7 +4077,11 @@
      "2026-12-14",
      "2026-12-15",
      "2026-12-16",
-     "2026-12-17"
+     "2026-12-17",
+     "2026-12-18",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23"
     ],
     "decisions": {
      "2026-10-20": {
@@ -4158,6 +4293,26 @@
       "ibs": null,
       "ibs_on": false,
       "source": "no reading"
+     },
+     "2026-12-18": {
+      "ibs": null,
+      "ibs_on": false,
+      "source": "no reading"
+     },
+     "2026-12-21": {
+      "ibs": null,
+      "ibs_on": false,
+      "source": "no reading"
+     },
+     "2026-12-22": {
+      "ibs": null,
+      "ibs_on": false,
+      "source": "no reading"
+     },
+     "2026-12-23": {
+      "ibs": null,
+      "ibs_on": false,
+      "source": "no reading"
      }
     }
    },
@@ -4198,7 +4353,11 @@
      "2026-12-14",
      "2026-12-15",
      "2026-12-16",
-     "2026-12-17"
+     "2026-12-17",
+     "2026-12-18",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23"
     ],
     "decisions": {
      "2026-10-20": {
@@ -4335,9 +4494,9 @@
      },
      "outage_replay_only": {
       "label": "outage, replay only (after 2026-11-16): the runner placed no order on these sessions",
-      "n_days": 23,
+      "n_days": 27,
       "first": "2026-11-17",
-      "last": "2026-12-18",
+      "last": "2026-12-24",
       "largest_day": {
        "day": "2026-11-23",
        "total": 45.292218489812875,
@@ -4345,12 +4504,12 @@
        "ibs": 14.125629742570833,
        "tom": 0.0
       },
-      "overnight": 23.85905807280768,
+      "overnight": 21.17183701125523,
       "ibs": 0.20453602286141237,
       "tom": 6.964688646469971,
-      "total": 31.028282742139066,
+      "total": 28.341061680586616,
       "monthend_skip_effect": 0.0,
-      "n_nights": 23,
+      "n_nights": 27,
       "n_ibs_holds": 6,
       "ibs_hold_days": [
        "2026-11-17",
@@ -4575,6 +4734,26 @@
       "ibs": 0.9930475972190389,
       "ibs_on": false,
       "source": "official close"
+     },
+     "2026-12-18": {
+      "ibs": 0.9229653483791984,
+      "ibs_on": false,
+      "source": "official close"
+     },
+     "2026-12-21": {
+      "ibs": 0.6137220407137471,
+      "ibs_on": false,
+      "source": "official close"
+     },
+     "2026-12-22": {
+      "ibs": 0.9201808044172576,
+      "ibs_on": false,
+      "source": "official close"
+     },
+     "2026-12-23": {
+      "ibs": 0.9517760599817204,
+      "ibs_on": false,
+      "source": "official close"
      }
     }
    }
@@ -4583,10 +4762,10 @@
    "entry_close": {
     "journal": "mandel/state/linode/paper_journal/journal.jsonl",
     "reading": "entry_close",
-    "journal_decisions": 24,
+    "journal_decisions": 28,
     "first": "2026-10-20",
-    "last": "2026-12-18",
-    "compared": 23,
+    "last": "2026-12-24",
+    "compared": 27,
     "ibs_differs": [
      {
       "day": "2026-10-20",
@@ -4634,12 +4813,13 @@
      "2026-10-20",
      "2026-10-21"
     ],
-    "last_row_ts": "2026-12-18T21:20:06.233663+00:00",
+    "last_row_ts": "2026-12-24T21:20:06.718651+00:00",
     "last_close_decision": {
-     "day": "2026-12-18",
+     "day": "2026-12-24",
      "targets": {
-      "QQQM": 1200.0,
-      "SPYM": 0.0
+      "QQQM": 0.0,
+      "SPYM": 0.0,
+      "GLD": 1.0
      }
     },
     "exits_journalled_after_it": 0
@@ -4647,10 +4827,10 @@
    "decision_time": {
     "journal": "mandel/state/linode/paper_journal/journal.jsonl",
     "reading": "decision_time",
-    "journal_decisions": 24,
+    "journal_decisions": 28,
     "first": "2026-10-20",
-    "last": "2026-12-18",
-    "compared": 23,
+    "last": "2026-12-24",
+    "compared": 27,
     "ibs_differs": [
      {
       "day": "2026-10-20",
@@ -4698,12 +4878,13 @@
      "2026-10-20",
      "2026-10-21"
     ],
-    "last_row_ts": "2026-12-18T21:20:06.233663+00:00",
+    "last_row_ts": "2026-12-24T21:20:06.718651+00:00",
     "last_close_decision": {
-     "day": "2026-12-18",
+     "day": "2026-12-24",
      "targets": {
-      "QQQM": 1200.0,
-      "SPYM": 0.0
+      "QQQM": 0.0,
+      "SPYM": 0.0,
+      "GLD": 1.0
      }
     },
     "exits_journalled_after_it": 0
@@ -4712,10 +4893,10 @@
   "journal_check": {
    "journal": "mandel/state/linode/paper_journal/journal.jsonl",
    "reading": "decision_time",
-   "journal_decisions": 24,
+   "journal_decisions": 28,
    "first": "2026-10-20",
-   "last": "2026-12-18",
-   "compared": 23,
+   "last": "2026-12-24",
+   "compared": 27,
    "ibs_differs": [
     {
      "day": "2026-10-20",
@@ -4763,12 +4944,13 @@
     "2026-10-20",
     "2026-10-21"
    ],
-   "last_row_ts": "2026-12-18T21:20:06.233663+00:00",
+   "last_row_ts": "2026-12-24T21:20:06.718651+00:00",
    "last_close_decision": {
-    "day": "2026-12-18",
+    "day": "2026-12-24",
     "targets": {
-     "QQQM": 1200.0,
-     "SPYM": 0.0
+     "QQQM": 0.0,
+     "SPYM": 0.0,
+     "GLD": 1.0
     }
    },
    "exits_journalled_after_it": 0
@@ -4781,8 +4963,8 @@
      "daily_open_overnight": -12.003942204795225
     },
     "outage_replay_only": {
-     "overnight": 23.84332100184061,
-     "daily_open_overnight": 23.85905807280768
+     "overnight": 21.15609994028816,
+     "daily_open_overnight": 21.17183701125523
     }
    },
    "nights_without_hourly_open": [
@@ -4792,7 +4974,11 @@
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
    ],
    "largest_gap": {
     "day": "2026-11-05",
@@ -4994,8 +5180,18 @@
    "reason": "ML program meta-theory (feature IC scan)"
   },
   {
+   "theory_id": "T-864",
+   "slug": "europe-tech-utilities-fomc-timezone-split",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
    "theory_id": "T-891",
    "slug": "gold-miners-cef-overnight-post-2018",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-907",
+   "slug": "tip-month-end-extension-auction-dose",
    "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
   },
   {
@@ -5016,6 +5212,131 @@
   {
    "theory_id": "T-955",
    "slug": "gld-slv-overnight-quote-open",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-965",
+   "slug": "updown15-ten-window-patterns",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-966",
+   "slug": "updown15-multi-horizon-overlay",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-969",
+   "slug": "updown15-within-window-comebacks",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-979",
+   "slug": "pmus-index-candle-is-trailing-average",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-984",
+   "slug": "weak-close-nondown-day-letf-sign-flip",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1017",
+   "slug": "spy-put-spread-exit-14dte-convexity-bounds",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1022",
+   "slug": "preholiday-iwm-day-leg-vs-night-leg",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1023",
+   "slug": "preholiday-size-gradient-french-1991",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1026",
+   "slug": "vix-holiday-calendar-clock",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1027",
+   "slug": "btc-us-session-variance-on-nyse-holidays",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1052",
+   "slug": "updown60-streak-reversal-hourly",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1053",
+   "slug": "updown5-first-window-after-15m-streak",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1054",
+   "slug": "updown5-streak-move-size-tercile",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1058",
+   "slug": "intl-updown5-open-lean-after-streaks",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1062",
+   "slug": "night-prints-daily-bar-integrity-audit",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1073",
+   "slug": "muni-cef-january-discount-not-nav",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1077",
+   "slug": "muni-cef-long-only-discount-z-monthly",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1079",
+   "slug": "pcef-january-vs-lookthrough-etfs",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1080",
+   "slug": "muni-cef-distribution-cut-discount-drift",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1091",
+   "slug": "open-size-imbalance-separates-good-fills",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1092",
+   "slug": "open-queue-imbalance-next-mid-move",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1094",
+   "slug": "streak-open-lean-grows-with-run-size",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1130",
+   "slug": "kxcoin15m-run-size-vs-kalshi-price",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1135",
+   "slug": "updown15-streak-share-day-carry",
+   "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
+  },
+  {
+   "theory_id": "T-1136",
+   "slug": "own-fund-value-jump-price-lags",
    "reason": "not classified: supported in the registry but neither tracked nor listed as skipped"
   }
  ]

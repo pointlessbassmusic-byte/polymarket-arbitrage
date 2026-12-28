@@ -1,6 +1,6 @@
-# Out-of-sample tracking of the supported rules, as of 2026-12-21
+# Out-of-sample tracking of the supported rules, as of 2026-12-28
 
-Data through 2026-12-20. Built by `python -m mandel oos-track` (mandel/experiments/oos_tracking.py); the numbers are in `mandel/state/tracker/oos_tracking.json`.
+Data through 2026-12-27. Built by `python -m mandel oos-track` (mandel/experiments/oos_tracking.py); the numbers are in `mandel/state/tracker/oos_tracking.json`.
 
 **This is tracking, not a test.** Each row takes a rule the registry already holds as supported, keeps its registered window fixed, and describes what the rule's own statistic did on the observations since. No verdict moves, no row is a pass or a fail, and a forward window of 30 to 50 sessions cannot confirm or refute any of these rules. Every row carries its n.
 
@@ -10,31 +10,31 @@ How to read a row: *in-sample* is the registered window (the tracker reproduces 
 
 | rule | window end | unit | in-sample n | in-sample mean | since: n | since: mean | since: sum | hit | z | note |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| T-549/QQQ | 2026-09-30 | bp per night | 6932 | +3.58 | 56 | +2.83 | +158.7 | 52% | -0.1 | n = 56: describes the days since, cannot confirm or refute |
-| T-549/IWM | 2026-09-30 | bp per night | 6624 | +3.36 | 56 | +6.61 | +369.9 | 55% | +0.3 | n = 56: describes the days since, cannot confirm or refute |
+| T-549/QQQ | 2026-09-30 | bp per night | 6932 | +3.58 | 60 | +1.53 | +91.5 | 52% | -0.2 | n = 60: describes the days since, cannot confirm or refute |
+| T-549/IWM | 2026-09-30 | bp per night | 6624 | +3.36 | 60 | +6.69 | +401.4 | 57% | +0.3 | n = 60: describes the days since, cannot confirm or refute |
 | T-332 | 2026-09-30 | bp per trade | 1310 | +13.93 | 11 | +31.00 | +341.0 | 73% | +0.4 | too few to read (n = 11) |
 | T-59 | 2026-10-13 | bp per turn-of-month day | 2831 | +8.99 | 14 | +18.24 | +255.3 | 57% | +0.3 | too few to read (n = 14) |
 | T-345/entry-close | 2026-09-30 | bp per signal month (2-session return) | 128 | -16.28 | 0 | n/a | n/a | n/a | n/a | the rule has not fired since (n = 0; 2 comparison observations) |
 | T-345/prev-close | 2026-09-30 | bp per signal month (2-session return) | 128 | -17.49 | 0 | n/a | n/a | n/a | n/a | the rule has not fired since (n = 0; 2 comparison observations) |
-| T-349 | 2026-10-13 | bp per pre-holiday session | 238 | +16.20 | 1 | +64.76 | +64.8 | 100% | +0.4 | too few to read (n = 1) |
+| T-349 | 2026-10-13 | bp per pre-holiday session | 238 | +16.20 | 2 | +56.75 | +113.5 | 100% | +0.5 | too few to read (n = 2) |
 | T-574/FRED | 2026-09-30 | bp per month-end day | 441 | +12.05 | 2 | +21.48 | +43.0 | 100% | +0.3 | too few to read (n = 2) |
 | T-574/IEF (proxy) | 2026-09-30 | bp per month-end session | 291 | +10.95 | 2 | +26.31 | +52.6 | 50% | +0.6 | too few to read (n = 2) |
 | T-574/TLT (proxy) | 2026-09-30 | bp per month-end session | 291 | +17.89 | 2 | +36.24 | +72.5 | 100% | +0.3 | too few to read (n = 2) |
 
-- T-332: registered difference (rule minus comparison days) in sample +12.03, since +39.81 (11 rule vs 56 comparison observations; z of the difference +0.6). The comparison days averaged +3.90 in sample and -6.81 since.
-- T-59: registered difference (rule minus comparison days) in sample +6.32, since +43.61 (14 rule vs 33 comparison observations; z of the difference +1.0). The comparison days averaged +2.67 in sample and -25.37 since: most of the since-difference is the comparison days, not the rule's own days.
+- T-332: registered difference (rule minus comparison days) in sample +12.03, since +36.42 (11 rule vs 60 comparison observations; z of the difference +0.5). The comparison days averaged +3.90 in sample and -3.42 since.
+- T-59: registered difference (rule minus comparison days) in sample +6.32, since +36.11 (14 rule vs 37 comparison observations; z of the difference +0.8). The comparison days averaged +2.67 in sample and -17.87 since: most of the since-difference is the comparison days, not the rule's own days.
 - T-345/entry-close: registered difference (rule minus comparison days) in sample -45.59, since n/a (0 rule vs 2 comparison observations; z of the difference n/a). The comparison days averaged +29.31 in sample and +5.75 since.
 - T-345/prev-close: registered difference (rule minus comparison days) in sample -47.76, since n/a (0 rule vs 2 comparison observations; z of the difference n/a). The comparison days averaged +30.27 in sample and +5.75 since.
-- T-349: registered difference (rule minus comparison days) in sample +12.28, since +71.96 (1 rule vs 46 comparison observations; z of the difference +0.5). The comparison days averaged +3.92 in sample and -7.20 since.
-- T-574/FRED: registered difference (rule minus comparison days) in sample +10.74, since +13.60 (2 rule vs 47 comparison observations; z of the difference +0.1). The comparison days averaged +1.32 in sample and +7.88 since.
-- T-574/IEF: registered difference (rule minus comparison days) in sample +10.03, since +21.27 (2 rule vs 54 comparison observations; z of the difference +0.4). The comparison days averaged +0.93 in sample and +5.04 since.
-- T-574/TLT: registered difference (rule minus comparison days) in sample +17.01, since +28.31 (2 rule vs 54 comparison observations; z of the difference +0.2). The comparison days averaged +0.88 in sample and +7.93 since.
+- T-349: registered difference (rule minus comparison days) in sample +12.28, since +63.53 (2 rule vs 49 comparison observations; z of the difference +0.6). The comparison days averaged +3.92 in sample and -6.78 since.
+- T-574/FRED: registered difference (rule minus comparison days) in sample +10.74, since +16.40 (2 rule vs 54 comparison observations; z of the difference +0.2). The comparison days averaged +1.32 in sample and +5.08 since.
+- T-574/IEF: registered difference (rule minus comparison days) in sample +10.03, since +22.03 (2 rule vs 58 comparison observations; z of the difference +0.4). The comparison days averaged +0.93 in sample and +4.28 since.
+- T-574/TLT: registered difference (rule minus comparison days) in sample +17.01, since +30.30 (2 rule vs 58 comparison observations; z of the difference +0.2). The comparison days averaged +0.88 in sample and +5.94 since.
 
 Two rows read another way (sensitivities, not replacements):
 
-- T-549/QQQ on the first hourly bar's open instead of Yahoo's daily open: n 49, mean -3.26, sum -159.7 (the row: mean +2.83, sum +158.7). The two opens differ most on 2026-11-05: 683.12 daily against 681.26 hourly (+27.4 bp). The registered construction names the daily open; the row follows it.
-- T-549/IWM on the first hourly bar's open instead of Yahoo's daily open: n 49, mean +6.21, sum +304.3 (the row: mean +6.61, sum +369.9). The two opens differ most on 2026-10-30: 281.97 daily against 282.22 hourly (-8.9 bp). The registered construction names the daily open; the row follows it.
-- T-332 with IBS read at decision time (hourly bars completed by 15:30 ET, entry still at the official close): n 10, mean -28.07, sum -280.7, difference vs comparison days -19.26 (the row: n 11, mean +31.00, difference +39.81). It keeps 6 of the row's 11 trades, drops 2026-10-19 (+31.5 bp; IBS 0.49 at 15:30, 0.14 at the close), 2026-11-06 (+234.6 bp; IBS 0.44 at 15:30, 0.09 at the close) and adds 2026-10-12 (-3.2 bp; IBS 0.12 at 15:30, 0.45 at the close), 2026-12-04 (-97.3 bp; IBS 0.07 at 15:30, 0.23 at the close), 2026-12-07 (+42.7 bp; IBS 0.14 at 15:30, 0.33 at the close), 2026-12-09 (-295.2 bp; IBS 0.13 at 15:30, 0.78 at the close). The row is the registered entry-close reading, which reads the close it trades at: the dropped trades did not exist when an order had to be placed.
+- T-549/QQQ on the first hourly bar's open instead of Yahoo's daily open: n 49, mean -3.26, sum -159.7 (the row: mean +1.53, sum +91.5). The two opens differ most on 2026-11-05: 683.12 daily against 681.26 hourly (+27.4 bp). The registered construction names the daily open; the row follows it.
+- T-549/IWM on the first hourly bar's open instead of Yahoo's daily open: n 49, mean +6.21, sum +304.3 (the row: mean +6.69, sum +401.4). The two opens differ most on 2026-10-30: 281.97 daily against 282.22 hourly (-8.9 bp). The registered construction names the daily open; the row follows it.
+- T-332 with IBS read at decision time (hourly bars completed by 15:30 ET, entry still at the official close): n 10, mean -28.07, sum -280.7, difference vs comparison days -22.65 (the row: n 11, mean +31.00, difference +36.42). It keeps 6 of the row's 11 trades, drops 2026-10-19 (+31.5 bp; IBS 0.49 at 15:30, 0.14 at the close), 2026-11-06 (+234.6 bp; IBS 0.44 at 15:30, 0.09 at the close) and adds 2026-10-12 (-3.2 bp; IBS 0.12 at 15:30, 0.45 at the close), 2026-12-04 (-97.3 bp; IBS 0.07 at 15:30, 0.23 at the close), 2026-12-07 (+42.7 bp; IBS 0.14 at 15:30, 0.33 at the close), 2026-12-09 (-295.2 bp; IBS 0.13 at 15:30, 0.78 at the close). The row is the registered entry-close reading, which reads the close it trades at: the dropped trades did not exist when an order had to be placed.
 
 ### The sleeve as the paper runner trades it, replayed
 
@@ -47,37 +47,37 @@ The runner decides at 15:45 ET, so the IBS slot is replayed on every reading of 
 | runner recorded (2026-10-20..2026-11-16) | decision time (hourly bars to 15:30 ET) | 20 | -12.00 | +1.71 | +0.61 | -9.68 | +0.00 | 19 | 2 | 7 | 0 |
 | runner recorded (2026-10-20..2026-11-16) | the runner's journalled decisions | 20 | -12.00 | +0.09 | +0.61 | -11.31 | +0.00 | 19 | 3 | 7 | 0 |
 | runner recorded (2026-10-20..2026-11-16) | official close (registered T-332 reading; look-ahead for the runner) | 20 | -12.00 | +8.81 | +0.61 | -2.58 | +0.00 | 19 | 3 | 7 | 0 |
-| outage, replay only (after 2026-11-16) | decision time (hourly bars to 15:30 ET) | 23 | +23.86 | -10.37 | +6.96 | +20.46 | +0.00 | 23 | 6 | 7 | 0 |
-| outage, replay only (after 2026-11-16) | official close (registered T-332 reading; look-ahead for the runner) | 23 | +23.86 | +0.20 | +6.96 | +31.03 | +0.00 | 23 | 6 | 7 | 0 |
+| outage, replay only (after 2026-11-16) | decision time (hourly bars to 15:30 ET) | 27 | +21.17 | -10.37 | +6.96 | +17.77 | +0.00 | 27 | 6 | 7 | 0 |
+| outage, replay only (after 2026-11-16) | official close (registered T-332 reading; look-ahead for the runner) | 27 | +21.17 | +0.20 | +6.96 | +28.34 | +0.00 | 27 | 6 | 7 | 0 |
 
 The readings: *decision time (hourly bars to 15:30 ET)*: IBS read from the hourly SPY bars completed by 15:30 ET (12:30 on an early close): nothing the runner's 15:45 decision could not have seen; a session without those bars has no IBS reading and stays flat. *the runner's journalled decisions*: the runner's own journalled IBS decisions (15:45 snapshot of SPYM; a rejected order counts as no position), priced on official SPY closes: its decisions, not its fills. *official close (registered T-332 reading; look-ahead for the runner)*: IBS read from the official close the position is bought at (T-332's registered entry-close reading): a signal the runner cannot act on, shown for comparison.
 
 - runner recorded: reading IBS on the official close instead of at decision time changes the ibs slot by +7.10 (+8.81 against +1.71; holds on 2026-11-03, 2026-11-06, 2026-11-09 against 2026-11-03, 2026-11-06); on the runner's own decisions the slot is +0.09 (holds on 2026-10-23, 2026-11-03, 2026-11-06) and the period total -11.31, against -2.58 on the official-close reading.
 - outage: reading IBS on the official close instead of at decision time changes the ibs slot by +10.57 (+0.20 against -10.37; holds on 2026-11-17, 2026-11-20, 2026-11-23, 2026-12-11, 2026-12-15, 2026-12-16 against 2026-11-17, 2026-11-20, 2026-11-23, 2026-12-07, 2026-12-08, 2026-12-10).
 
-The two periods are not summed anywhere: neither is the forward record. The forward record is the runner's own journal, which ends on 2026-11-16; the second period is what the rules would have done on official prints while the box was silent. No decision is taken at the 2026-12-18 close (its outcome is not in the data); every round trip shown is complete. Each round trip is booked whole on the session of its outcome, so neither period carries a cost whose profit is in the other.
+The two periods are not summed anywhere: neither is the forward record. The forward record is the runner's own journal, which ends on 2026-11-16; the second period is what the rules would have done on official prints while the box was silent. No decision is taken at the 2026-12-24 close (its outcome is not in the data); every round trip shown is complete. Each round trip is booked whole on the session of its outcome, so neither period carries a cost whose profit is in the other.
 
 - runner recorded (decision time reading): the largest single session is 2026-10-30 at -15.54 (overnight -10.22, ibs +0.00, tom -5.32) against a period total of -9.68 over 20 sessions.
-- outage, replay only (decision time reading): the largest single session is 2026-11-23 at +45.29 (overnight +31.17, ibs +14.13, tom +0.00) against a period total of +20.46 over 23 sessions.
-- overnight slot on the first hourly QQQ bar's open instead of Yahoo's daily open: runner recorded -13.30 against -12.00; outage replay only +23.84 against +23.86. The opens differ most on 2026-11-05 (683.12 daily, 681.26 hourly, +27.4 bp). The registered construction names the daily open.
+- outage, replay only (decision time reading): the largest single session is 2026-11-23 at +45.29 (overnight +31.17, ibs +14.13, tom +0.00) against a period total of +17.77 over 27 sessions.
+- overnight slot on the first hourly QQQ bar's open instead of Yahoo's daily open: runner recorded -13.30 against -12.00; outage replay only +21.16 against +21.17. The opens differ most on 2026-11-05 (683.12 daily, 681.26 hourly, +27.4 bp). The registered construction names the daily open.
 
-Replay (decision time reading) against the journal on the 23 sessions both cover (2026-10-20..2026-12-18): the turn-of-month rule decided differently on 0 (none), the IBS rule on 4:
+Replay (decision time reading) against the journal on the 27 sessions both cover (2026-10-20..2026-12-24): the turn-of-month rule decided differently on 0 (none), the IBS rule on 4:
 - 2026-10-20: runner IBS 0.007 on SPLG (hold), replay IBS 0.483 (flat): the runner read a snapshot of SPLG and the broker rejected its SPLG order, so no position was opened: a stale-ticker read, not a difference in reading time.
 - 2026-10-21: runner IBS 0.007 on SPLG (hold), replay IBS 0.800 (flat): the runner read the same SPLG snapshot as the session before and the broker rejected its SPLG order, so no position was opened: a stale-ticker read, not a difference in reading time.
 - 2026-10-22: runner IBS 0.100 on SPYM (hold), replay IBS 0.300 (flat): the runner's 15:45 SPYM snapshot against the replay's hourly SPY bars to 15:30 ET.
 - 2026-12-15: runner IBS 0.118 on SPYM (hold), replay IBS n/a (flat): the runner's 15:45 SPYM snapshot against the replay's bar.
 
-Replay (official close reading) against the journal on the 23 sessions both cover (2026-10-20..2026-12-18): the turn-of-month rule decided differently on 0 (none), the IBS rule on 4:
+Replay (official close reading) against the journal on the 27 sessions both cover (2026-10-20..2026-12-24): the turn-of-month rule decided differently on 0 (none), the IBS rule on 4:
 - 2026-10-20: runner IBS 0.007 on SPLG (hold), replay IBS 0.597 (flat): the runner read a snapshot of SPLG and the broker rejected its SPLG order, so no position was opened: a stale-ticker read, not a difference in reading time.
 - 2026-10-21: runner IBS 0.007 on SPLG (hold), replay IBS 0.776 (flat): the runner read the same SPLG snapshot as the session before and the broker rejected its SPLG order, so no position was opened: a stale-ticker read, not a difference in reading time.
 - 2026-10-22: runner IBS 0.100 on SPYM (hold), replay IBS 0.427 (flat): the runner's 15:45 SPYM snapshot against the replay's official SPY close.
 - 2026-11-06: runner IBS 0.310 on SPYM (flat), replay IBS 0.093 (hold): the runner's 15:45 SPYM snapshot against the replay's official SPY close.
 
-The journal's last close decision (2026-12-18) set targets {'QQQM': 1200.0, 'SPYM': 0.0} and its last row is stamped 2026-12-18T21:20:06.233663+00:00: it holds no exit for those positions. The replay sells them at the next open and close; whatever the paper account did with them during the outage is not in any record here.
+The journal's last close decision (2026-12-24) set targets {'QQQM': 0.0, 'SPYM': 0.0, 'GLD': 1.0} and its last row is stamped 2026-12-24T21:20:06.718651+00:00: it holds no exit for those positions. The replay sells them at the next open and close; whatever the paper account did with them during the outage is not in any record here.
 
-Checks: rule calendar vs bars differ on []; decisions inconsistent with close_decision on []; sessions with no decision-time IBS reading (flat): ['2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17'].
+Checks: rule calendar vs bars differ on []; decisions inconsistent with close_decision on []; sessions with no decision-time IBS reading (flat): ['2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23'].
 
-Where each row's inputs end (the last completed bar or print its series reads): 2026-12-11: T-574/FRED; 2026-12-18: T-549/QQQ, T-549/IWM, T-332, T-59, T-345/entry-close, T-345/prev-close, T-349, T-574/IEF, T-574/TLT, T-48, T-50, T-63, T-64, T-540, T-53, T-534, T-535, T-244, T-271, T-512; 2026-12-20: T-49, T-246, T-436, T-515, T-320, T-175.
+Where each row's inputs end (the last completed bar or print its series reads): 2026-12-22: T-574/FRED; 2026-12-24: T-549/QQQ, T-549/IWM, T-332, T-59, T-345/entry-close, T-345/prev-close, T-349, T-574/IEF, T-574/TLT, T-48, T-50, T-63, T-64, T-540, T-53, T-534, T-535, T-244, T-271, T-512; 2026-12-27: T-49, T-246, T-436, T-515, T-320, T-175.
 
 ## 2. Variance-premium family
 
@@ -85,53 +85,53 @@ These rules enter every day and hold 21 sessions or 30 days, so the entries sinc
 
 | rule | window end | unit | in-sample n | in-sample mean | since: daily entries | since: distinct holds | since: mean | hit | z (distinct holds) | z if the entries were independent (they are not) | note |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| T-48 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 8460 | +97.29 | 27 | 2 | -351.44 | 4% | -1.2 | -4.3 | too few to read (n = 27 overlapping entries = 2 distinct holds) |
-| T-50 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 4268 | +62.28 | 27 | 2 | -386.55 | 0% | -2.4 | -8.7 | too few to read (n = 27 overlapping entries = 2 distinct holds) |
-| T-63 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 4268 | +398.66 | 27 | 2 | +849.35 | 96% | +0.2 | +0.8 | too few to read (n = 27 overlapping entries = 2 distinct holds) |
-| T-64 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 5698 | +31.57 | 27 | 2 | +61.37 | 96% | +0.2 | +0.7 | too few to read (n = 27 overlapping entries = 2 distinct holds) |
-| T-49 | 2026-10-14 | vol pts^2 (annualised variance x 1e4) per daily entry | 2001 | +939.59 | 38 | 2 | -2989.47 | 0% | -2.4 | -10.4 | too few to read (n = 38 overlapping entries = 2 distinct holds) |
-| T-246 | 2026-10-14 | vol pts^2 (annualised variance x 1e4) per daily entry | 2001 | +939.59 | 38 | 2 | -2989.47 | 0% | -2.4 | -10.4 | too few to read (n = 38 overlapping entries = 2 distinct holds) |
-| T-540 | 2026-10-13 | %^2 per month, per daily entry | 8460 | +8.12 | 27 | 2 | -29.29 | 4% | -1.2 | -4.3 | too few to read (n = 27 overlapping entries = 2 distinct holds) |
-| T-53 | 2026-10-14 | VIX points over 21 sessions, per backwardation day | 324 | -6.09 | 4 | 1 | -5.25 | 100% | +0.1 | +0.2 | too few to read (n = 4 overlapping entries = 1 distinct hold) |
+| T-48 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 8460 | +97.29 | 31 | 2 | -266.14 | 13% | -1.0 | -3.8 | too few to read (n = 31 overlapping entries = 2 distinct holds) |
+| T-50 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 4268 | +62.28 | 31 | 2 | -296.20 | 10% | -1.9 | -7.4 | too few to read (n = 31 overlapping entries = 2 distinct holds) |
+| T-63 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 4268 | +398.66 | 31 | 2 | +854.95 | 97% | +0.2 | +0.9 | too few to read (n = 31 overlapping entries = 2 distinct holds) |
+| T-64 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 5698 | +31.57 | 31 | 2 | +58.98 | 97% | +0.2 | +0.7 | too few to read (n = 31 overlapping entries = 2 distinct holds) |
+| T-49 | 2026-10-14 | vol pts^2 (annualised variance x 1e4) per daily entry | 2001 | +939.59 | 45 | 2 | -3306.60 | 0% | -2.6 | -12.3 | too few to read (n = 45 overlapping entries = 2 distinct holds) |
+| T-246 | 2026-10-14 | vol pts^2 (annualised variance x 1e4) per daily entry | 2001 | +939.59 | 45 | 2 | -3306.60 | 0% | -2.6 | -12.3 | too few to read (n = 45 overlapping entries = 2 distinct holds) |
+| T-540 | 2026-10-13 | %^2 per month, per daily entry | 8460 | +8.12 | 31 | 2 | -22.18 | 13% | -1.0 | -3.8 | too few to read (n = 31 overlapping entries = 2 distinct holds) |
+| T-53 | 2026-10-14 | VIX points over 21 sessions, per backwardation day | 324 | -6.09 | 8 | 1 | -9.18 | 100% | -0.3 | -0.9 | too few to read (n = 8 overlapping entries = 1 distinct hold) |
 | T-534 | 2026-10-14 | VIX points per contango day | 2728 | +1.89 | 8 | 1 | -3.96 | 12% | -1.3 | -3.7 | too few to read (n = 8 overlapping entries = 1 distinct hold) |
-| T-535 | 2026-10-14 | VIX points per spike event | 23 | +1.03 | 0 | 0 | n/a | n/a | n/a | n/a | the rule has not fired since (n = 0) |
+| T-535 | 2026-10-14 | VIX points per spike event | 23 | +1.03 | 1 | 1 | +8.77 | 100% | +0.7 | n/a | too few to read (n = 1) |
 
-- T-53: registered difference (rule minus comparison days) in sample -6.54, since -10.40 (4 rule vs 22 comparison observations; z of the difference -0.4). The comparison days averaged +0.45 in sample and +5.16 since: most of the since-difference is the comparison days, not the rule's own days.
-- T-48: the 27 entries (decided 2026-10-13..2026-11-18) range from -685.8 (decided 2026-10-28) to +91.0 (decided 2026-11-05). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 21 later entries (2026-11-19..2026-12-18) are not scored because their windows are still open; for 1 of them (2026-12-02..2026-12-02) the variance realised so far already exceeds the implied variance, so they will be negative when they complete and the row will move that way.
-- T-50: the 27 entries (decided 2026-10-13..2026-11-18) range from -675.4 (decided 2026-10-28) to -161.2 (decided 2026-11-18). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 21 later entries (2026-11-19..2026-12-18) are not scored because their windows are still open; for 1 of them (2026-11-19..2026-11-19) the variance realised so far already exceeds the implied variance, so they will be negative when they complete and the row will move that way.
-- T-63: the 27 entries (decided 2026-10-13..2026-11-18) range from -38.6 (decided 2026-10-14) to +2062.1 (decided 2026-11-05). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 21 later entries (2026-11-19..2026-12-18) are not scored because their windows are still open; for none of them does the variance realised so far exceed the implied variance yet.
-- T-64: the 27 entries (decided 2026-10-13..2026-11-18) range from -1.8 (decided 2026-11-09) to +134.4 (decided 2026-10-22). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 21 later entries (2026-11-19..2026-12-18) are not scored because their windows are still open; for none of them does the variance realised so far exceed the implied variance yet.
-- T-49: the 38 entries (decided 2026-10-14..2026-11-20) range from -6592.3 (decided 2026-11-11) to -74.2 (decided 2026-10-14). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 30 later entries (2026-11-21..2026-12-20) are not scored because their windows are still open; for 13 of them (2026-11-21..2026-12-03) the variance realised so far already exceeds the implied variance, so they will be negative when they complete and the row will move that way.
-- T-246: the same 38 entries as T-49 (one series under two theory ids, never a second observation).
-- T-540: the 27 entries (decided 2026-10-13..2026-11-18) range from -57.1 (decided 2026-10-28) to +7.6 (decided 2026-11-05). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 21 later entries (2026-11-19..2026-12-18) are not scored because their windows are still open; for 1 of them (2026-12-02..2026-12-02) the variance realised so far already exceeds the implied variance, so they will be negative when they complete and the row will move that way.
-- T-53: the 4 entries (decided 2026-11-05..2026-11-18) range from -7.2 (decided 2026-11-18) to -3.8 (decided 2026-11-06). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold.
+- T-53: registered difference (rule minus comparison days) in sample -6.54, since -14.34 (8 rule vs 22 comparison observations; z of the difference -0.7). The comparison days averaged +0.45 in sample and +5.16 since: most of the since-difference is the comparison days, not the rule's own days.
+- T-48: the 31 entries (decided 2026-10-13..2026-11-24) range from -685.8 (decided 2026-10-28) to +641.2 (decided 2026-11-20). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 21 later entries (2026-11-25..2026-12-24) are not scored because their windows are still open; for 2 of them (2026-12-02..2026-12-03) the variance realised so far already exceeds the implied variance, so they will be negative when they complete and the row will move that way.
+- T-50: the 31 entries (decided 2026-10-13..2026-11-24) range from -675.4 (decided 2026-10-28) to +553.5 (decided 2026-11-24). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 21 later entries (2026-11-25..2026-12-24) are not scored because their windows are still open; for none of them does the variance realised so far exceed the implied variance yet.
+- T-63: the 31 entries (decided 2026-10-13..2026-11-24) range from -38.6 (decided 2026-10-14) to +2062.1 (decided 2026-11-05). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 21 later entries (2026-11-25..2026-12-24) are not scored because their windows are still open; for none of them does the variance realised so far exceed the implied variance yet.
+- T-64: the 31 entries (decided 2026-10-13..2026-11-24) range from -1.8 (decided 2026-11-09) to +134.4 (decided 2026-10-22). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 21 later entries (2026-11-25..2026-12-24) are not scored because their windows are still open; for none of them does the variance realised so far exceed the implied variance yet.
+- T-49: the 45 entries (decided 2026-10-14..2026-11-27) range from -6592.3 (decided 2026-11-11) to -74.2 (decided 2026-10-14). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 30 later entries (2026-11-28..2026-12-27) are not scored because their windows are still open; for 6 of them (2026-11-28..2026-12-03) the variance realised so far already exceeds the implied variance, so they will be negative when they complete and the row will move that way.
+- T-246: the same 45 entries as T-49 (one series under two theory ids, never a second observation).
+- T-540: the 31 entries (decided 2026-10-13..2026-11-24) range from -57.1 (decided 2026-10-28) to +53.4 (decided 2026-11-20). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 21 later entries (2026-11-25..2026-12-24) are not scored because their windows are still open; for 2 of them (2026-12-02..2026-12-03) the variance realised so far already exceeds the implied variance, so they will be negative when they complete and the row will move that way.
+- T-53: the 8 entries (decided 2026-11-05..2026-11-24) range from -18.5 (decided 2026-11-20) to -3.8 (decided 2026-11-06). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold.
 - T-534: the 8 entries (decided 2026-10-14..2026-11-11) range from -9.5 (decided 2026-10-21) to +0.2 (decided 2026-10-14). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold.
 
 ## 3. Crypto calendar
 
 | rule | window end | unit | in-sample n | in-sample mean | since: n | since: mean | since: sum | hit | z | note |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| T-436 | 2026-10-14 | bp per Monday | 630 | +49.09 | 9 | -50.17 | -451.5 | 33% | -0.8 | too few to read (n = 9) |
-| T-515 | 2026-10-15 | %^2 per weekend day (squared daily log return x 1e4) | 1021 | +6.96 | 20 | +7.75 | +155.1 | n/a | +0.2 | n = 20: describes the days since, cannot confirm or refute |
+| T-436 | 2026-10-14 | bp per Monday | 630 | +49.09 | 10 | -75.79 | -757.9 | 30% | -1.1 | too few to read (n = 10) |
+| T-515 | 2026-10-15 | %^2 per weekend day (squared daily log return x 1e4) | 1021 | +6.96 | 22 | +7.11 | +156.4 | n/a | +0.0 | n = 22: describes the days since, cannot confirm or refute |
 | T-320 | 2026-10-14 | bp per signal day, net of 60 bp | 492 | -32.19 | 12 | -231.20 | -2774.4 | 75% | -1.6 | too few to read (n = 12) |
 
-- T-436: registered difference (rule minus comparison days) in sample +36.53, since +32.42 (9 rule vs 58 comparison observations; z of the difference -0.0). The comparison days averaged +12.56 in sample and -82.59 since.
-- T-515: registered ratio in sample 0.470, since 0.543 (20 weekend days over 46 weekdays).
-- T-320: registered difference (rule minus comparison days) in sample -51.14, since -152.96 (12 rule vs 67 comparison observations; z of the difference -0.8). The comparison days averaged +18.95 in sample and -78.24 since.
+- T-436: registered difference (rule minus comparison days) in sample +36.53, since -15.61 (10 rule vs 64 comparison observations; z of the difference -0.4). The comparison days averaged +12.56 in sample and -60.18 since.
+- T-515: registered ratio in sample 0.470, since 0.493 (22 weekend days over 51 weekdays).
+- T-320: registered difference (rule minus comparison days) in sample -51.14, since -168.91 (12 rule vs 74 comparison observations; z of the difference -0.9). The comparison days averaged +18.95 in sample and -62.29 since.
 
 ## 4. Other supported rules on the same inputs
 
 | rule | window end | unit | in-sample n | in-sample mean | since: daily entries | since: distinct holds | since: mean | hit | z (distinct holds) | z if the entries were independent (they are not) | note |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| T-175 | 2026-10-14 | vol points per daily entry | 2001 | +8.40 | 38 | 2 | -25.03 | 0% | -2.8 | -12.2 | too few to read (n = 38 overlapping entries = 2 distinct holds) |
-| T-244 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 4268 | +62.28 | 27 | 2 | -386.55 | 0% | -2.4 | -8.7 | too few to read (n = 27 overlapping entries = 2 distinct holds) |
-| T-271 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 4259 | +61.90 | 27 | 2 | -386.55 | 0% | -2.4 | -8.7 | too few to read (n = 27 overlapping entries = 2 distinct holds) |
-| T-512 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 4259 | +397.76 | 27 | 2 | +849.35 | 96% | +0.2 | +0.8 | too few to read (n = 27 overlapping entries = 2 distinct holds) |
+| T-175 | 2026-10-14 | vol points per daily entry | 2001 | +8.40 | 45 | 2 | -26.63 | 0% | -2.9 | -13.9 | too few to read (n = 45 overlapping entries = 2 distinct holds) |
+| T-244 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 4268 | +62.28 | 31 | 2 | -296.20 | 10% | -1.9 | -7.4 | too few to read (n = 31 overlapping entries = 2 distinct holds) |
+| T-271 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 4259 | +61.90 | 31 | 2 | -296.20 | 10% | -1.9 | -7.4 | too few to read (n = 31 overlapping entries = 2 distinct holds) |
+| T-512 | 2026-10-13 | vol pts^2 (annualised variance x 1e4) per daily entry | 4259 | +397.76 | 31 | 2 | +854.95 | 97% | +0.2 | +0.9 | too few to read (n = 31 overlapping entries = 2 distinct holds) |
 
-- T-175: the 38 entries (decided 2026-10-14..2026-11-20) range from -51.1 (decided 2026-11-11) to -0.9 (decided 2026-10-14). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 30 later entries (2026-11-21..2026-12-20) are not scored because their windows are still open; for 13 of them (2026-11-21..2026-12-03) the variance realised so far already exceeds the implied variance, so they will be negative when they complete and the row will move that way.
-- T-244: the same 27 entries as T-50 (one series under two theory ids, never a second observation).
-- T-271: the same 27 entries as T-50 (one series under two theory ids, never a second observation).
-- T-512: the same 27 entries as T-63 (one series under two theory ids, never a second observation).
+- T-175: the 45 entries (decided 2026-10-14..2026-11-27) range from -51.1 (decided 2026-11-11) to -0.9 (decided 2026-10-14). They share one stretch of returns, so the mean is one episode seen from each entry day and no single entry is 'the' hold. 30 later entries (2026-11-28..2026-12-27) are not scored because their windows are still open; for 6 of them (2026-11-28..2026-12-03) the variance realised so far already exceeds the implied variance, so they will be negative when they complete and the row will move that way.
+- T-244: the same 31 entries as T-50 (one series under two theory ids, never a second observation).
+- T-271: the same 31 entries as T-50 (one series under two theory ids, never a second observation).
+- T-512: the same 31 entries as T-63 (one series under two theory ids, never a second observation).
 
 ## 5. How much each row rests on two choices
 
@@ -139,32 +139,32 @@ Each row counts an observation decided at the window-end close as out of sample 
 
 | rule | as shown | without observations decided on the window-end day | without the capture's last session (harness loaders) |
 |---|---|---|---|
-| T-549/QQQ | n 56, mean +2.83 | n 55, mean +2.25 | same |
-| T-549/IWM | n 56, mean +6.61 | n 55, mean +7.11 | same |
-| T-332 | n 11, mean +31.00, diff +39.81 | n 10, mean +32.51, diff +41.77 | same |
-| T-59 | n 14, mean +18.24, diff +43.61 | n 14, mean +18.24, diff +41.02 | same |
-| T-349 | n 1, mean +64.76, diff +71.96 | n 1, mean +64.76, diff +67.84 | same |
-| T-574/FRED | n 2, mean +21.48, diff +13.60 | n 2, mean +21.48, diff +14.31 | same |
-| T-574/IEF (proxy) | n 2, mean +26.31, diff +21.27 | n 2, mean +26.31, diff +21.80 | same |
-| T-574/TLT (proxy) | n 2, mean +36.24, diff +28.31 | n 2, mean +36.24, diff +28.75 | same |
-| T-48 | n 27, mean -351.44 | n 26, mean -355.56 | same |
-| T-50 | n 27, mean -386.55 | n 26, mean -392.84 | same |
-| T-63 | n 27, mean +849.35 | n 26, mean +878.26 | same |
-| T-64 | n 27, mean +61.37 | n 26, mean +60.97 | same |
-| T-49 | n 38, mean -2989.47 | n 37, mean -3068.26 | same |
-| T-246 | n 38, mean -2989.47 | n 37, mean -3068.26 | same |
-| T-540 | n 27, mean -29.29 | n 26, mean -29.63 | same |
-| T-53 | n 4, mean -5.25, diff -10.40 | n 4, mean -5.25, diff -10.56 | same |
+| T-549/QQQ | n 60, mean +1.53 | n 59, mean +0.96 | same |
+| T-549/IWM | n 60, mean +6.69 | n 59, mean +7.16 | same |
+| T-332 | n 11, mean +31.00, diff +36.42 | n 10, mean +32.51, diff +38.30 | same |
+| T-59 | n 14, mean +18.24, diff +36.11 | n 14, mean +18.24, diff +33.61 | same |
+| T-349 | n 2, mean +56.75, diff +63.53 | n 2, mean +56.75, diff +59.66 | same |
+| T-574/FRED | n 2, mean +21.48, diff +16.40 | n 2, mean +21.48, diff +17.06 | same |
+| T-574/IEF (proxy) | n 2, mean +26.31, diff +22.03 | n 2, mean +26.31, diff +22.54 | same |
+| T-574/TLT (proxy) | n 2, mean +36.24, diff +30.30 | n 2, mean +36.24, diff +30.74 | same |
+| T-48 | n 31, mean -266.14 | n 30, mean -266.87 | same |
+| T-50 | n 31, mean -296.20 | n 30, mean -298.64 | same |
+| T-63 | n 31, mean +854.95 | n 30, mean +880.19 | same |
+| T-64 | n 31, mean +58.98 | n 30, mean +58.56 | same |
+| T-49 | n 45, mean -3306.60 | n 44, mean -3380.06 | same |
+| T-246 | n 45, mean -3306.60 | n 44, mean -3380.06 | same |
+| T-540 | n 31, mean -22.18 | n 30, mean -22.24 | same |
+| T-53 | n 8, mean -9.18, diff -14.34 | n 8, mean -9.18, diff -14.50 | same |
 | T-534 | n 8, mean -3.96 | n 7, mean -4.56 | same |
-| T-436 | n 9, mean -50.17, diff +32.42 | n 9, mean -50.17, diff +35.12 | same |
-| T-515 | n 20, mean +7.75, ratio 0.543 | n 20, mean +7.75, ratio 0.532 | same |
-| T-320 | n 12, mean -231.20, diff -152.96 | n 12, mean -231.20, diff -150.70 | same |
-| T-175 | n 38, mean -25.03 | n 37, mean -25.68 | same |
-| T-244 | n 27, mean -386.55 | n 26, mean -392.84 | same |
-| T-271 | n 27, mean -386.55 | n 26, mean -392.84 | same |
-| T-512 | n 27, mean +849.35 | n 26, mean +878.26 | same |
+| T-436 | n 10, mean -75.79, diff -15.61 | n 10, mean -75.79, diff -13.53 | same |
+| T-515 | n 22, mean +7.11, ratio 0.493 | n 22, mean +7.11, ratio 0.484 | same |
+| T-320 | n 12, mean -231.20, diff -168.91 | n 12, mean -231.20, diff -167.08 | same |
+| T-175 | n 45, mean -26.63 | n 44, mean -27.21 | same |
+| T-244 | n 31, mean -296.20 | n 30, mean -298.64 | same |
+| T-271 | n 31, mean -296.20 | n 30, mean -298.64 | same |
+| T-512 | n 31, mean +854.95 | n 30, mean +880.19 | same |
 
-For T-48, T-50, T-63, T-64, T-49 the recorded run's data ran one day past its last scored window. Entries decided strictly after that day: T-48 n 25, mean -362.58; T-50 n 25, mean -398.04; T-63 n 25, mean +914.93; T-64 n 25, mean +60.98; T-49 n 36, mean -3137.68.
+For T-48, T-50, T-63, T-64, T-49 the recorded run's data ran one day past its last scored window. Entries decided strictly after that day: T-48 n 29, mean -269.86; T-50 n 29, mean -299.87; T-63 n 29, mean +911.88; T-64 n 29, mean +58.48; T-49 n 43, mean -3445.44.
 
 No row's since-mean changes sign under any of these readings.
 
@@ -189,9 +189,9 @@ Where a tracker reads something its registered harness did not, or makes a choic
 
 ## 7. What these numbers can and cannot say
 
-- What the rows show, plainly: of the 23 rows with an observation since, the since-statistic (the registered difference where there is one, otherwise the mean) is on the side the claim expects in 14 and on the other side in 9 (T-48, T-50, T-49, T-246, T-540, T-534, T-175, T-244, T-271). That is a count of draws, most of them a single hold or a handful of days and several of them the same series, not a score. Only 3 rows have 20 or more distinct observations (T-549/QQQ, T-549/IWM, T-515), and there the largest |z| is 0.3.
-- They can say whether a rule's recent observations look like draws from its own history. They cannot say a rule still works or has stopped: for the one-day rules the standard error of the mean over these weeks is several times the effect (the QQQ overnight rule's in-sample mean is +3.6 bp a night against a nightly sd of 90 bp, so the standard error of a 56-night mean is about 12 bp).
-- 24 of 27 rows are marked 'too few to read' or have not fired: fewer than 20 observations, or fewer than 20 distinct holds. The 13 rows whose entries overlap hold 4 to 38 daily entries each, which is 1 to 2 distinct holds each: one episode each, whatever the entry count.
+- What the rows show, plainly: of the 24 rows with an observation since, the since-statistic (the registered difference where there is one, otherwise the mean) is on the side the claim expects in 14 and on the other side in 10 (T-48, T-50, T-49, T-246, T-540, T-534, T-436, T-175, T-244, T-271). That is a count of draws, most of them a single hold or a handful of days and several of them the same series, not a score. Only 3 rows have 20 or more distinct observations (T-549/QQQ, T-549/IWM, T-515), and there the largest |z| is 0.3.
+- They can say whether a rule's recent observations look like draws from its own history. They cannot say a rule still works or has stopped: for the one-day rules the standard error of the mean over these weeks is several times the effect (the QQQ overnight rule's in-sample mean is +3.6 bp a night against a nightly sd of 90 bp, so the standard error of a 60-night mean is about 12 bp).
+- 24 of 27 rows are marked 'too few to read' or have not fired: fewer than 20 observations, or fewer than 20 distinct holds. The 13 rows whose entries overlap hold 8 to 45 daily entries each, which is 1 to 2 distinct holds each: one episode each, whatever the entry count.
 - The out-of-sample observations of different rows are not independent of each other: the same October-December sessions sit behind every equity row, and one volatility episode moves every variance row together. Several rows are the same series under more than one theory id (T-49 / T-246 / T-175; T-50 / T-244 / T-271; T-63 / T-512; T-48 / T-540).
 - A mean far from its history over a handful of holds is what a fat-tailed premium looks like when a tail arrives; it is the risk the premium is paid for and not, by itself, evidence that the premium has gone.
 - The sleeve replay is a replay on official prints at an assumed 1 bp a side. It is not the paper account's P&L and not the forward test T-559, whose record is the journal.
@@ -220,7 +220,7 @@ Where a tracker reads something its registered harness did not, or makes a choic
 | T-570 | IBS reversal conditioned on a DFA Hurst regime (a model-dependent split); the unconditional rule is tracked as T-332; not built in this pass |
 | T-572 | engine meta-theory (HMM refit cadence) |
 | T-579 | ML program meta-theory (feature IC scan) |
-| T-891, T-918, T-920, T-934, T-955 | not classified: supported in the registry but neither tracked nor listed as skipped |
+| T-864, T-891, T-907, T-918, T-920, T-934, T-955, T-965, T-966, T-969, T-979, T-984, T-1017, T-1022, T-1023, T-1026, T-1027, T-1052, T-1053, T-1054, T-1058, T-1062, T-1073, T-1077, T-1079, T-1080, T-1091, T-1092, T-1094, T-1130, T-1135, T-1136 | not classified: supported in the registry but neither tracked nor listed as skipped |
 
 ## 9. The rules behind the rows
 

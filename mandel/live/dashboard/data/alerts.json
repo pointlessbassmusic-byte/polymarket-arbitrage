@@ -1,10 +1,20 @@
 [
  {
+  "id": "checkpoint:B-maker-pmus",
+  "severity": "action",
+  "kind": "checkpoint",
+  "node": "B-maker-pmus",
+  "message": "$1 touch-maker test, Polymarket US has reached its decision point (222/200 bets finished since the fresh start; read n/a)",
+  "affected": "B-maker-pmus",
+  "n_affected": 1,
+  "action": "run the pre-registered read; size only through checkpoint_size on its result"
+ },
+ {
   "id": "checkpoint:H-book-imbalance",
   "severity": "action",
   "kind": "checkpoint",
   "node": "H-book-imbalance",
-  "message": "Order-book imbalance, 8 Kalshi perps has reached its decision point (None/None days; read 2026-11-12)",
+  "message": "Order-book imbalance, 8 Kalshi perps has reached its decision point (48/None days; read 2026-11-12)",
   "affected": "H-book-imbalance",
   "n_affected": 1,
   "action": "run the pre-registered read; size only through checkpoint_size on its result"
@@ -20,23 +30,11 @@
   "action": "run the pre-registered read; size only through checkpoint_size on its result"
  },
  {
-  "id": "stream:stream:fred-DTB3",
-  "severity": "warning",
-  "kind": "stream",
-  "node": "stream:fred-DTB3",
-  "message": "fred-DTB3: no data since 2026-12-17 (4 days); it also holds back 28 blocked theories (T-111, T-112, T-117, T-553, T-565, T-591...)",
-  "affected": "H-gold-perp-carry",
-  "n_affected": 1,
-  "action": "restart the capture",
-  "latest": "2026-12-17",
-  "theories_held": 28
- },
- {
   "id": "stream:stream:finra-short-interest",
   "severity": "warning",
   "kind": "stream",
   "node": "stream:finra-short-interest",
-  "message": "finra-short-interest: no data since 2026-09-30 (82 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
+  "message": "finra-short-interest: no data since 2026-09-30 (89 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -58,11 +56,23 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:coinbase-products",
-  "message": "coinbase-products: no data since 2026-10-16 (66 days); it also holds back 1 blocked theory (T-609)",
+  "message": "coinbase-products: no data since 2026-10-16 (73 days); it also holds back 1 blocked theory (T-609)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
   "latest": "2026-10-16",
+  "theories_held": 1
+ },
+ {
+  "id": "stream:stream:pmus-tennis-results",
+  "severity": "warning",
+  "kind": "stream",
+  "node": "stream:pmus-tennis-results",
+  "message": "pmus-tennis-results: no data since 2026-12-22 (6 days); it also holds back 1 blocked theory (T-1089)",
+  "affected": "",
+  "n_affected": 0,
+  "action": "restart the capture",
+  "latest": "2026-12-22",
   "theories_held": 1
  },
  {
@@ -155,6 +165,19 @@
   "action": "within the cap; they move together"
  },
  {
+  "id": "closed:stream:options-chain-TLT",
+  "severity": "info",
+  "kind": "closed",
+  "node": "stream:options-chain-TLT",
+  "message": "options-chain-TLT: source closed, record ends 2026-11-16 (ledger seq 6994): Cboe's delayed-quote endpoint refuses this client (403) and its terms prohibit automated extraction; it also holds back 1 blocked theory (T-836)",
+  "affected": "",
+  "n_affected": 0,
+  "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
+  "latest": "2026-11-16",
+  "source_closed": "cboe-delayed-chains",
+  "theories_held": 1
+ },
+ {
   "id": "closed:stream:options-chain-VIX",
   "severity": "info",
   "kind": "closed",
@@ -165,5 +188,50 @@
   "action": "none: nothing to restart or fix; a replacement source is a new family under its own registration",
   "latest": "2026-11-16",
   "source_closed": "cboe-delayed-chains"
+ },
+ {
+  "id": "box-report:box:paths",
+  "severity": "info",
+  "kind": "box-report",
+  "node": "box:paths",
+  "message": "box branches as read 2026-12-28T14:59Z: paper/journal 2026-12-24T22:00Z; capture/status 2026-12-26T00:30Z; live/journal not yet seen; pairs/journal 2026-12-25T22:10Z; kalshi/status 2026-12-28T00:40Z; rec/pmus-pools 2026-12-28T03:43Z; sports/telemetry 2026-12-28T14:28Z (as of the sibling checkout's last fetch); control/desk last written 2026-12-22T07:47Z, 6.3 days before this read (written from here and only read by the box: its age is reported and it is never an alert)",
+  "affected": "",
+  "n_affected": 0,
+  "action": "none: this line reports and the box alerts above it, when there are any, say what to do",
+  "checked_at": "2026-12-28T14:59:26+00:00",
+  "paths": {
+   "paper/journal": {
+    "last_push": "2026-12-24T22:00:08+00:00",
+    "state": "on time"
+   },
+   "capture/status": {
+    "last_push": "2026-12-26T00:30:01+00:00",
+    "state": "on time"
+   },
+   "live/journal": {
+    "last_push": null,
+    "state": "not yet seen"
+   },
+   "pairs/journal": {
+    "last_push": "2026-12-25T22:10:02+00:00",
+    "state": "on time"
+   },
+   "kalshi/status": {
+    "last_push": "2026-12-28T00:40:01+00:00",
+    "state": "on time"
+   },
+   "rec/pmus-pools": {
+    "last_push": "2026-12-28T03:43:01+00:00",
+    "state": "on time"
+   },
+   "sports/telemetry": {
+    "last_push": "2026-12-28T14:28:40+00:00",
+    "state": "not watched"
+   },
+   "control/desk": {
+    "last_push": "2026-12-22T07:47:10+00:00",
+    "state": "written from here"
+   }
+  }
  }
 ]

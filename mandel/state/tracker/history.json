@@ -7923,8 +7923,8 @@
   "day": "2026-12-28",
   "id": "H-orb-qqq",
   "owner": "Hurst",
-  "n_now": 5,
-  "progress": 0.0833,
+  "n_now": 18,
+  "progress": 0.3,
   "pnl_usd": null
  },
  {
@@ -8003,17 +8003,17 @@
   "day": "2026-12-28",
   "id": "B-maker-pmus",
   "owner": "Brier",
-  "n_now": 0,
-  "progress": 0.0,
-  "pnl_usd": 0
+  "n_now": 222,
+  "progress": 1.0,
+  "pnl_usd": 7.2
  },
  {
   "day": "2026-12-28",
   "id": "B-paper-book",
   "owner": "Brier",
-  "n_now": 579,
+  "n_now": 716,
   "progress": null,
-  "pnl_usd": 6.76
+  "pnl_usd": 7.84
  },
  {
   "day": "2026-12-28",
@@ -8099,8 +8099,8 @@
   "day": "2026-12-28",
   "id": "B-book-lines",
   "owner": "Brier",
-  "n_now": 18,
-  "progress": 0.18,
+  "n_now": 20,
+  "progress": 0.2,
   "pnl_usd": null
  },
  {

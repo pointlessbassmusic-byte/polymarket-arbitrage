@@ -94,3 +94,10 @@ def test_build_writes_every_dataset(tmp_path):
     counts = X.build(tmp_path)
     assert set(counts) >= {"paper_sessions", "paper_round_trips", "registry_status", "capture_health", "alerts"}
     assert json.loads((tmp_path / "registry_status.json").read_text())
+
+
+def test_no_dashboard_file_carries_an_account_balance():
+    from pathlib import Path
+    for f in (Path(__file__).resolve().parents[1] / "mandel" / "live" / "dashboard" / "data").glob("*.json"):
+        text = f.read_text()
+        assert not any(f'"{k}"' in text for k in ("equity", "equity_usd", "cash", "buying_power", "portfolio_value", "account_number")), f.name

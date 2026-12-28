@@ -36,6 +36,18 @@
   "note": ""
  },
  {
+  "id": "T-615",
+  "status": "inconclusive",
+  "claim": "From 2019-01 to 2026-09, BTC outperforms after a stablecoin issuance spike that follows a drawdown. The event: a combined USDT+USDC daily SplyCur increase above 2 sigma of its trai",
+  "data_ready": 1.0,
+  "new_data": true,
+  "missing": "",
+  "min_n": 30,
+  "score": 0.73,
+  "unblocked": false,
+  "note": ""
+ },
+ {
   "id": "T-66",
   "status": "inconclusive",
   "claim": "The ATM straddle's implied move at about 30 days exceeds the realised move to expiry on average across SPY, QQQ, IWM, TLT, GLD, SLV, USO and IBIT.",
@@ -46,6 +58,18 @@
   "score": 0.73,
   "unblocked": false,
   "note": ""
+ },
+ {
+  "id": "T-1018",
+  "status": "blocked",
+  "claim": "Over monthly expiries from March 2024 to December 2026, the T-568 spread on GLD and USO, priced from same-hour option bars less a quoted-cost haircut and closed at 21 days to expir",
+  "data_ready": 1.0,
+  "new_data": null,
+  "missing": "",
+  "min_n": 50,
+  "score": 0.702,
+  "unblocked": true,
+  "note": "data present: check its coverage before running"
  },
  {
   "id": "T-550",
@@ -80,6 +104,18 @@
   "missing": "",
   "min_n": 80,
   "score": 0.678,
+  "unblocked": false,
+  "note": ""
+ },
+ {
+  "id": "T-911",
+  "status": "inconclusive",
+  "claim": "Pooled over IEF, TLT, TIP and LQD, the last-session excess return (last session minus other-session mean) after 2019-12-01 is less than half its 2003-01..2019-11 value.",
+  "data_ready": 1.0,
+  "new_data": true,
+  "missing": "",
+  "min_n": 84,
+  "score": 0.675,
   "unblocked": false,
   "note": ""
  },
@@ -180,6 +216,18 @@
   "note": ""
  },
  {
+  "id": "T-836",
+  "status": "blocked",
+  "claim": "Over 2004-2026, a model-priced 1-month TLT bear call credit spread (short strike at spot x (1 + 0.75 x sigma x sqrt(21/252)), long strike 5% of spot higher, both legs priced Black-",
+  "data_ready": 1.0,
+  "new_data": null,
+  "missing": "",
+  "min_n": 240,
+  "score": 0.627,
+  "unblocked": true,
+  "note": "data present: check its coverage before running"
+ },
+ {
   "id": "T-551",
   "status": "inconclusive",
   "claim": "Over the Cboe PUT index history to 2026-09, holding PUT only in months after SPY (^GSPC before 1993) closed above its 10-month simple moving average at the prior month-end, and T-b",
@@ -188,54 +236,6 @@
   "missing": "",
   "min_n": 300,
   "score": 0.618,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-102",
-  "status": "inconclusive",
-  "claim": "A 30-DTE SPY long strangle at +/-5% strikes, bought at the smile-scaled VIX model price and held to expiry, has negative mean P&L per unit premium over 1993-2026 (MODEL-PRICED prox",
-  "data_ready": 1.0,
-  "new_data": true,
-  "missing": "",
-  "min_n": 390,
-  "score": 0.607,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-592",
-  "status": "inconclusive",
-  "claim": "Over 2007-06-20..2026-10, using live PUT marks, the Cboe PUT index's mean residual return over Friday-close-to-Monday-close intervals exceeds 1.5 times its mean residual over singl",
-  "data_ready": 1.0,
-  "new_data": true,
-  "missing": "",
-  "min_n": 500,
-  "score": 0.597,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-367",
-  "status": "inconclusive",
-  "claim": "From February 2023 to September 2026, the TVL-weighted mean spread of the 7-day base APY of US-accessible Ethereum USDC lending pools (Aave v3, Spark, Maple) over DTB3 is below the",
-  "data_ready": 1.0,
-  "new_data": true,
-  "missing": "",
-  "min_n": 900,
-  "score": 0.575,
-  "unblocked": false,
-  "note": ""
- },
- {
-  "id": "T-558",
-  "status": "inconclusive",
-  "claim": "On QQQ, IWM and DIA from inception to 2026-09, the mean next-day close-to-close return after an internal bar strength below 0.2 exceeds the unconditional mean next-day return by mo",
-  "data_ready": 1.0,
-  "new_data": true,
-  "missing": "",
-  "min_n": 1000,
-  "score": 0.571,
   "unblocked": false,
   "note": ""
  }

@@ -142,7 +142,8 @@ def paper_sessions(journal: list[dict]) -> list[dict]:
             i += 1
         rule = [t for t in closed if not t["outage"]]
         cum += sum(t["pnl_usd"] for t in rule)
-        out.append({"day": day, "equity_usd": r.get("equity"), "realised_pnl_to_date_usd": round(cum, 2),
+        # no account balance here: these files are public
+        out.append({"day": day, "realised_pnl_to_date_usd": round(cum, 2),
                     "round_trips_closed": len(rule), "outage_trips_closed": len(closed) - len(rule),
                     "ibs_15_45": ibs,
                     "ibs_fired": "hold" in str(reasons.get("ibs", "")), "tom_window": "hold" in str(reasons.get("tom", "")),

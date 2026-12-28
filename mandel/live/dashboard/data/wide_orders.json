@@ -378,5 +378,45 @@
   "price": null,
   "status": "expired",
   "day": "2026-12-18"
+ },
+ {
+  "order": "w-USO-close-2026-12-21",
+  "underlying": "USO",
+  "kind": "spread",
+  "side": "close spread",
+  "qty": 1,
+  "price": null,
+  "status": "expired",
+  "day": "2026-12-21"
+ },
+ {
+  "order": "w-USO-close-2026-12-22",
+  "underlying": "USO",
+  "kind": "spread",
+  "side": "close spread",
+  "qty": 1,
+  "price": 0.15,
+  "status": "filled",
+  "day": "2026-12-22"
+ },
+ {
+  "order": "w-cls-IWM-2026-12-23-4841e6",
+  "underlying": "IWM",
+  "kind": "stock",
+  "side": "buy",
+  "qty": 7,
+  "price": 266.68,
+  "status": "filled",
+  "day": "2026-12-23"
+ },
+ {
+  "order": "w-cls-IWM-2026-12-24-66c954",
+  "underlying": "IWM",
+  "kind": "stock",
+  "side": "sell",
+  "qty": 7,
+  "price": 268.335715,
+  "status": "filled",
+  "day": "2026-12-24"
  }
 ]
