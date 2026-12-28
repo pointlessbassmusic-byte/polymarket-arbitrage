@@ -128,6 +128,9 @@ APPROVED = {
                              "bfb3a14b441c4687972a4e2b949185f5bd0561b7027f9b966c5dc772c2472a29"},
     "ps039_job.py": {"0efa7a2c7686967960e166465923b494bd8d569979aae8cca6c50c40b5e4cc94"},
     "ps039_sizes.json": {"a52cec833e96ce80a5def85a18813238866b7b0bfa9164c781929bf8ab27e222"},
+    "t1139_gap_rule.py": {"388efb05da5c794c6ba957f010e27c4e8a15a7fa4b98b823b99168cac87095e4"},
+    "t1140_own_move.py": {"3a55f588f4372513ae4b94858a53e9d481b93ca1640597feac0326e199b32752"},
+    "t1140_moves.json": {"acbc7327bef726ca24b7d0db59838eb69abc9cb66185a047cc642d9bb01cef34"},
 }
 
 

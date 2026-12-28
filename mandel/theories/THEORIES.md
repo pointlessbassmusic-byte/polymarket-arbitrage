@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `1a2462514c064470`). 1096 theories. supported 93, not_supported 403, inconclusive 74, untested 139, blocked 359, parked 28.
+Rendered from `registry.json` (hash `9901f58b9f44d94f`). 1096 theories. supported 93, not_supported 403, inconclusive 74, untested 139, blocked 359, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -15502,7 +15502,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. · min n: 3500
 - pass: Mean at least +1.5c with t at least 2.0, above zero in both halves by date, AND the signal-less-twin difference above zero. If the twin difference is not above zero, the finding is a favourite effect and does not support the gap rule. Mean below +0.5c with an upper 95% bound under 1.5c is a refutation for these three coins. Anything else is inconclusive.
 - controls: Rule frozen from the live code before the job. Windows from 2026-10-28 on are never pooled in. t is the smaller of the window-clustered and day-block values. The other six coins of the live arm are not judged; a verdict here speaks for BTC, ETH and SOL only. With an error near 0.75c, a true 1.5c passes about half the time and a true 2.5c about nine times in ten. A failure is reported to the user as evidence against the arm in these coins; a pass raises no size.
-- blocked on: One-minute candles for minutes 2 to 4 of January to October 2026 are not archived (PS-039 read the first minute only, only after runs). Needs one approved read-only host job.
+- blocked on: The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1140 · kxcoin15m-own-vs-common-move-price-weight
@@ -15516,7 +15516,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Coinbase Exchange one-minute candles for the moves (stored for 2026). Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. Start value: the Coinbase four-price mean of the minute stamped open-60. · min n: 30000
 - pass: z_own slope above zero with t at least 2.0 AND z_own less z_common above zero with t at least 2.0, both signs the same in both halves by date and in at least two of three coins. Holm with the gap test on the same rows.
 - controls: Coinbase candle stamped open+120, Kalshi candle ending open+180. Placebo: the own part of the window before. Coinbase differs from the settlement index, which pushes both slopes toward zero, so a null does not prove the price right. A pass is a mechanism, no trade.
-- blocked on: One-minute candles for minutes 2 to 4 of January to October 2026 are not archived (PS-039 read the first minute only, only after runs). Needs one approved read-only host job.
+- blocked on: The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1141 · coin-own-part-minute3-reverts-coinbase
@@ -15544,7 +15544,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. Coinbase one-minute candles for z. · min n: 1500
 - pass: At least 500 signals in each group, difference at most -3c with t at most -2.0, same sign in both halves, and the left-behind mean below zero. Fewer than 500 in a group: inconclusive. Forward shadow before any change: at least 800 placed orders, removed orders' mean below zero.
 - controls: Read only after the gap test. A rule for live orders may only skip, cancel or shrink; this one skips. Judged on every order placed, since strict fills start as losses and make any skip look good. With an error near 1.9c only a difference of 4 to 5c is found reliably.
-- blocked on: One-minute candles for minutes 2 to 4 of January to October 2026 are not archived (PS-039 read the first minute only, only after runs). Needs one approved read-only host job.
+- blocked on: The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1143 · coin-gap-day-blocks-and-count-to-settle
@@ -16052,7 +16052,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Paired mean > 0 with t >= 2, and the 90% interval of the open-to-close leg inside -8 to +8 bp.
 - controls: Repeat from 2016 with the 09:31 midpoint as the open; the sign must hold. No new threshold.
 - blocked on: Runs only after T-1146 passes; T-1146 failed on 2026-12-28
-- parked (was ?): 
+- parked (was blocked): It built on the overnight give-back in Asia funds (T-1146), which was not supported on data since 2014, so there is nothing left for it to improve.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1149 · country-fund-giveback-needs-a-home-session
@@ -16067,7 +16067,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Interaction > 0 with one-sided p < 0.05. If its standard error exceeds 0.04 the verdict is inconclusive, not failed.
 - controls: Block bootstrap by calendar week, since Lunar New Year nights cluster. US-holiday nights dropped. Note whether index futures traded on the home holiday. Delayed give-back is reported, not judged.
 - blocked on: Runs only after T-1146 passes; T-1146 failed on 2026-12-28
-- parked (was ?): 
+- parked (was blocked): It built on the overnight give-back in Asia funds (T-1146), which was not supported on data since 2014, so there is nothing left for it to improve.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1153 · asia-funds-us-session-fade-forward-paper
@@ -16082,5 +16082,5 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: At 250 dates: mean > 0 with t >= 2. One interim look at 120 dates: pass only if t >= 2.8, stop if the mean is below -15 bp. Otherwise continue.
 - controls: Signals logged before each order. Up days and down days reported, not judged. Paper only; a pass leads to a measured-cost check, not to real money.
 - blocked on: Runs only after T-1146 passes; T-1146 failed on 2026-12-28
-- parked (was ?): 
+- parked (was blocked): It built on the overnight give-back in Asia funds (T-1146), which was not supported on data since 2014, so there is nothing left for it to improve.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.

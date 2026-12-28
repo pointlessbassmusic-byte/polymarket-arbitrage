@@ -49149,7 +49149,7 @@
    "experiments": [],
    "testable_now": false,
    "status": "blocked",
-   "blocked_on": "One-minute candles for minutes 2 to 4 of January to October 2026 are not archived (PS-039 read the first minute only, only after runs). Needs one approved read-only host job.",
+   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -49197,7 +49197,7 @@
    "experiments": [],
    "testable_now": false,
    "status": "blocked",
-   "blocked_on": "One-minute candles for minutes 2 to 4 of January to October 2026 are not archived (PS-039 read the first minute only, only after runs). Needs one approved read-only host job.",
+   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -49293,7 +49293,7 @@
    "experiments": [],
    "testable_now": false,
    "status": "blocked",
-   "blocked_on": "One-minute candles for minutes 2 to 4 of January to October 2026 are not archived (PS-039 read the first minute only, only after runs). Needs one approved read-only host job.",
+   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -49608,7 +49608,9 @@
      "reason": "The equivalence margin of 3 bp was unfair: hedged daytime noise over about 800 to 1,000 dates gives an interval nearly that wide on its own, so a true zero would often fail. Replaced by a paired difference plus a wider margin. Tied to the main test only."
     }
    },
-   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.",
+   "status_before_park": "blocked",
+   "parked_reason": "It built on the overnight give-back in Asia funds (T-1146), which was not supported on data since 2014, so there is nothing left for it to improve."
   },
   {
    "id": "T-1149",
@@ -49655,7 +49657,9 @@
      "reason": "Good natural experiment, but it used pre-2010 opens that the same file calls unusable, demanded an interaction of 0.05 when the main slope may itself be 0.05, and could be run after a failed main test. Now from 2010, only after a pass, and judged on sign."
     }
    },
-   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.",
+   "status_before_park": "blocked",
+   "parked_reason": "It built on the overnight give-back in Asia funds (T-1146), which was not supported on data since 2014, so there is nothing left for it to improve."
   },
   {
    "id": "T-1150",
@@ -49845,7 +49849,9 @@
      "reason": "A signal read at 15:50 misses the order deadline: Alpaca rejects closing-auction orders after 15:50 (page opened). Moved to 15:45, as T-559 does. The arm now opens only if the main test passes, since a rule with a failed history should not take two years of attention. 120 dates is too few for the expected size (about 5 to 14 bp before costs), so the final look is at 250 with one interim look."
     }
    },
-   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+   "notes": "pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.",
+   "status_before_park": "blocked",
+   "parked_reason": "It built on the overnight give-back in Asia funds (T-1146), which was not supported on data since 2014, so there is nothing left for it to improve."
   },
   {
    "id": "T-1154",
