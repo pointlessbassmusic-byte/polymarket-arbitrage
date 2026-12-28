@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `707538f393b74e0c`). 1071 theories. supported 92, not_supported 400, inconclusive 74, untested 134, blocked 346, parked 25.
+Rendered from `registry.json` (hash `e9a8ae0f7910f905`). 1072 theories. supported 93, not_supported 401, inconclusive 74, untested 132, blocked 347, parked 25.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (92)
+## Supported (93)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1444,7 +1444,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b46_dry_carry
 - result X-8c40a6be: supported — bitcoin's share of streak windows, one day against the next: correlation +0.015 (-0.033 to +0.069) over 1797 days; mean 22.5%, driest fifth 15.6%, the day after those 22.3%
 
-## Not Supported (400)
+### T-1136 · own-fund-value-jump-price-lags
+
+**Claim.** When a US closed-end fund's net asset value rises 1% or more in a day and its price rises less than half as much, the price beats the other funds by more than its trading cost over the next five sessions.
+
+- kind: underlying-strategy · origin: Mandel's own idea, nightly step 5b of 2026-12-28; registered before any result
+- statistic: Mean five-session return less the mean of all liquid funds over the same sessions, after 30 bp a round trip
+- null: Net mean <= 0
+- procedure: Value published after the close of day t. Buy at the open of t+1, sell at the close of t+5, one open trade a fund. Funds with mean dollar volume of 250,000 or more over the prior 60 sessions; at least 20 such funds on the day. Standard errors clustered by month.
+- data: Archived Yahoo daily bars of 2026-12-27 for US closed-end funds listed today and their net asset values, municipal and other, to 2026-12-24. · min n: 1000
+- pass: Net mean above zero, t >= 2.5, both halves above zero
+- controls: The value's day must match the price's same day better than the day before or after, or the read is inconclusive. Dead funds are missing. The return without the comparison is reported. Family of two; own ideas of 2026-12-28.
+- harness: b47_nav_news
+- result X-e40af832: error — harness raised KeyError
+- result X-c67c9919: supported — fund value up 1% or more and price up less than half of it, bought next open, held five sessions: +9.6 bp a trade over the other funds after 30 bp of cost (t 2.5, 17899 trades, 337 months); halves +20.2 / +1.8; without the comparison +30.5 bp. Dead funds are missing
+
+## Not Supported (401)
 
 ### T-02 · longshot-bias
 
@@ -7639,6 +7654,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b46_dry_reversal
 - result X-85454f8d: not_supported — reversal share after a run of three or more, by the day before it, from many streaks to few: 54.0% / 54.6% / 54.5%; driest less richest +0.52 points (-0.52 to +1.53); BTC 2023 to 2025 55.2% / 55.5% / 54.9%, five coins in 2026 53.3% / 54.0% / 54.3%
 
+### T-1137 · own-fund-price-runup-before-ex-dividend
+
+**Claim.** Income buyers push US closed-end fund prices up against their value by more than 30 bp over the five sessions before an ex-dividend day.
+
+- kind: underlying-strategy · origin: Mandel's own idea, nightly step 5b of 2026-12-28; registered before any result
+- statistic: Mean of price return less value return over the five sessions ending the day before the ex-day, less 30 bp
+- null: Net mean <= 0
+- procedure: Ex-days read from the gap of 0.05 to 5 percent between the dividend-adjusted and raw price returns. Funds as in T-1136. Clustered by month. Reported: the five sessions from the ex-day.
+- data: Archived Yahoo daily bars of 2026-12-27 for US closed-end funds listed today and their net asset values, municipal and other, to 2026-12-24. · min n: 2000
+- pass: Net mean above zero, t >= 2.5, both halves above zero
+- controls: Ex-days are announced about ten days ahead, so the entry is knowable. Dead funds are missing. Family of two; own ideas of 2026-12-28.
+- harness: b47_exdiv_runup
+- result X-07e0eb42: error — harness raised KeyError
+- result X-ab551d46: not_supported — price against value over the five sessions before a fund goes ex-dividend: +14.2 bp (t 4.3), -15.8 bp after 30 bp of cost, 48054 events in 338 months; halves net -19.9 / -13.5; the five sessions from the ex day +7.1 bp. Dead funds are missing
+
 ## Inconclusive (74)
 
 ### T-01 · market-prices-beat-the-coin
@@ -8782,7 +8812,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (134)
+## Untested (132)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10501,31 +10531,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Beside it: the small and middle thirds, result less mid, each coin, and the same on 15-minute markets with cuts 0.8217 and 1.4425. The host skips books wider than 3c, so this says nothing about wide ones. Paper only: a pass earns a one-contract live proposal for the user, nothing more.
 - blocked on: 3,000 big runs from the paper host (pointless-repo PR 195)
 
-### T-1136 · own-fund-value-jump-price-lags
-
-**Claim.** When a US closed-end fund's net asset value rises 1% or more in a day and its price rises less than half as much, the price beats the other funds by more than its trading cost over the next five sessions.
-
-- kind: underlying-strategy · origin: Mandel's own idea, nightly step 5b of 2026-12-28; registered before any result
-- statistic: Mean five-session return less the mean of all liquid funds over the same sessions, after 30 bp a round trip
-- null: Net mean <= 0
-- procedure: Value published after the close of day t. Buy at the open of t+1, sell at the close of t+5, one open trade a fund. Funds with mean dollar volume of 250,000 or more over the prior 60 sessions; at least 20 such funds on the day. Standard errors clustered by month.
-- data: Archived Yahoo daily bars of 2026-12-27 for US closed-end funds listed today and their net asset values, municipal and other, to 2026-12-24. · min n: 1000
-- pass: Net mean above zero, t >= 2.5, both halves above zero
-- controls: The value's day must match the price's same day better than the day before or after, or the read is inconclusive. Dead funds are missing. The return without the comparison is reported. Family of two; own ideas of 2026-12-28.
-
-### T-1137 · own-fund-price-runup-before-ex-dividend
-
-**Claim.** Income buyers push US closed-end fund prices up against their value by more than 30 bp over the five sessions before an ex-dividend day.
-
-- kind: underlying-strategy · origin: Mandel's own idea, nightly step 5b of 2026-12-28; registered before any result
-- statistic: Mean of price return less value return over the five sessions ending the day before the ex-day, less 30 bp
-- null: Net mean <= 0
-- procedure: Ex-days read from the gap of 0.05 to 5 percent between the dividend-adjusted and raw price returns. Funds as in T-1136. Clustered by month. Reported: the five sessions from the ex-day.
-- data: Archived Yahoo daily bars of 2026-12-27 for US closed-end funds listed today and their net asset values, municipal and other, to 2026-12-24. · min n: 2000
-- pass: Net mean above zero, t >= 2.5, both halves above zero
-- controls: Ex-days are announced about ten days ahead, so the entry is knowable. Dead funds are missing. Family of two; own ideas of 2026-12-28.
-
-## Blocked (346)
+## Blocked (347)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15350,6 +15356,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Read at 12 months: mean net excess > 0 with t >= 1.8. If short of that and above zero, one last read at 24 months with the same bar. Mean <= 0 at either read fails.
 - controls: Also shown: the rule's own return and worst fall beside MUB's, since the excess is over funds that can all fall together; the cost at measured closing half-spreads; months with a fund that merged or ended, which stays in the panel to its last price. A pass earns a small one-account proposal for the user. The fund list ends the survivorship question from here on.
 - blocked on: twelve finished months from the 2026-12-31 formation
+
+### T-1138 · own-fund-value-jump-price-lags-forward
+
+**Claim.** Trades of T-1136's exact rule entered from 2026-12-28 on beat the other funds after 30 bp of cost.
+
+- kind: underlying-strategy · origin: forward record of T-1136, nightly step 5b of 2026-12-28
+- statistic: As T-1136, on entries from 2026-12-28
+- null: Net mean <= 0
+- procedure: T-1136's code unchanged on the same fund list, daily bars fetched again later; funds that die after today stay in to their last print. Read once.
+- data: Yahoo daily bars after 2026-12-24 for the frozen lists of 2026-12-27 · min n: 1500
+- pass: Net mean above zero, t >= 2.0
+- controls: The second half of the history earned +1.8 bp net (t 0.4), so a pass is unlikely. Scored from daily bars; no paper orders.
+- blocked on: 1,500 new trades, roughly two years
 
 ## Parked (25)
 

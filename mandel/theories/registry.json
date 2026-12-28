@@ -49059,10 +49059,11 @@
     "b47_nav_news"
    ],
    "testable_now": true,
-   "status": "inconclusive",
+   "status": "supported",
    "blocked_on": "",
    "results": [
-    "X-e40af832"
+    "X-e40af832",
+    "X-c67c9919"
    ],
    "parent": "",
    "notes": ""
@@ -49089,12 +49090,39 @@
     "b47_exdiv_runup"
    ],
    "testable_now": true,
-   "status": "inconclusive",
+   "status": "not_supported",
    "blocked_on": "",
    "results": [
-    "X-07e0eb42"
+    "X-07e0eb42",
+    "X-ab551d46"
    ],
    "parent": "",
+   "notes": ""
+  },
+  {
+   "id": "T-1138",
+   "slug": "own-fund-value-jump-price-lags-forward",
+   "kind": "underlying-strategy",
+   "claim": "Trades of T-1136's exact rule entered from 2026-12-28 on beat the other funds after 30 bp of cost.",
+   "origin": [
+    "forward record of T-1136, nightly step 5b of 2026-12-28"
+   ],
+   "trial": {
+    "statistic": "As T-1136, on entries from 2026-12-28",
+    "null": "Net mean <= 0",
+    "procedure": "T-1136's code unchanged on the same fund list, daily bars fetched again later; funds that die after today stay in to their last print. Read once.",
+    "data": "Yahoo daily bars after 2026-12-24 for the frozen lists of 2026-12-27",
+    "min_n": 1500,
+    "pass": "Net mean above zero, t >= 2.0",
+    "controls": "The second half of the history earned +1.8 bp net (t 0.4), so a pass is unlikely. Scored from daily bars; no paper orders.",
+    "prior": 0.1
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "1,500 new trades, roughly two years",
+   "results": [],
+   "parent": "T-1136",
    "notes": ""
   }
  ]
