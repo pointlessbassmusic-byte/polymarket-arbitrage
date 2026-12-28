@@ -73,3 +73,4 @@
 {"kind": "heartbeat", "ts": "2026-12-25T10:51:04.861646+00:00", "kalshi_open_buckets": 175, "poly_open_buckets": 110, "rows": 0}
 {"kind": "heartbeat", "ts": "2026-12-26T10:50:59.531981+00:00", "kalshi_open_buckets": 175, "poly_open_buckets": 110, "rows": 0}
 {"kind": "heartbeat", "ts": "2026-12-27T10:50:54.337905+00:00", "kalshi_open_buckets": 175, "poly_open_buckets": 110, "rows": 0}
+{"kind": "heartbeat", "ts": "2026-12-28T10:50:55.708873+00:00", "kalshi_open_buckets": 170, "poly_open_buckets": 110, "rows": 0}
