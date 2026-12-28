@@ -118,6 +118,10 @@ Strength of each player built from the market's own past prices (`harness/explor
 2026-12-28). When today's price strays 3c to 15c from it, neither side pays after the fee: table tennis loses in all 16 rows in both periods, and tennis's
 best row is -0.38c and +0.35c. The larger tennis gaps lean towards the price move being right (+1.5c and +2.2c before costs, t 1.4 and 1.9).
 
+Tennis match tie-breaks, underdog too cheap when one starts (`harness/explore_mtb.py`, 24 rows; `harness/mtb_live.py`; dropped 2026-12-28). Clocked
+back from the finish, the underdog shows +10c to +24c: a leak, since only matches that later reached a decider are picked, and the full-set control
+shows it too. On recorded live scores at the real start of 24 tie-breaks the underdog made -8.9c (t -0.95). No row clocked from the finish is evidence.
+
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
 - `harness/` public-read harnesses: `post_final.py`, `no_event.py`, `coherence_scan.py`, `coherence_us.py`,
