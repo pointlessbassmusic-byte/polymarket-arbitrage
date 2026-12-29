@@ -50952,11 +50952,15 @@
     "pass": "Average > 0 with a month-block 95% lower bound > 0, and at least 18 of the 23 clocks positive.",
     "controls": "One test, never 23 confirmations: the independent sample is still about 109 trades. If the average is less than half of the 00:00 mean, say that midnight was a lucky cut."
    },
-   "experiments": [],
+   "experiments": [
+    "b53_bounce_clocks"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-30f5b399"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "bounceshort",
@@ -51096,11 +51100,15 @@
     "pass": "A: mean at least +2.0 points with t >= 3 and above zero in each of the four years; refuted if the upper 95% bound is below 2.0. B: upper 95% bound below 1.0; refuted if the lower bound is above 1.0; else inconclusive",
     "controls": "Candles are stamped by their open time, so the minute before the open B is the one stamped B-60. The gross turn shares of these windows were read before (declared re-read); only the subtraction is new. The code must return A = 0 within 0.3 points on a simulated random walk before the real read. Constants are arithmetic, never fitted."
    },
-   "experiments": [],
+   "experiments": [
+    "b53_net_of_head_start"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-6eb0f651"
+   ],
    "parent": "T-1057 (5-minute version; its second bar already asks for the same sign on 2022-2025 candles)",
    "web_sweep": {
     "cluster": "openhead",
@@ -51286,11 +51294,15 @@
     "pass": "slope at most -0.10 with t <= -2.5 and below zero in each of the three years. Refuted if the lower 95% bound is above -0.10",
     "controls": "Candles are stamped by their open time. The slope's error is about 0.03 at 10,500 windows on a random walk, more with fat tails, so print it. Sigma does not enter the judged number. The code must return zero within its error on a simulated walk. A give-back of 10% is worth under 1c on an average large head start, so a pass corrects the formula and is not a trade."
    },
-   "experiments": [],
+   "experiments": [
+    "b53_give_back"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-88f9882e"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "openhead",

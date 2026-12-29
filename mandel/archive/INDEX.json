@@ -29783,10 +29783,10 @@
    "name": "coinbase-hourly-DOGE-USD",
    "kind": "data",
    "path": "mandel/archive/data/coinbase-hourly-DOGE-USD.jsonl.gz",
-   "created_at": "2026-10-15T23:39:33.854413+00:00",
-   "rows": 47032,
-   "bytes": 1295082,
-   "sha256": "192b35fbe1b5d957e8e0006d0e318db165a3ff504a221f755f90d9795a582f9b",
+   "created_at": "2026-12-29T03:44:47.280559+00:00",
+   "rows": 48817,
+   "bytes": 1342677,
+   "sha256": "72f9d8b0d1af5fb8c9c4dfededa9887b4513c48c5b1b7b5b9c062260e9b90005",
    "tags": [
     "coinbase",
     "complete",
@@ -29794,9 +29794,9 @@
     "history",
     "hourly",
     "prices",
-    "span:2019-01-01..2026-10-15"
+    "span:2019-01-01..2026-12-29"
    ],
-   "recipe": "GET https://api.exchange.coinbase.com/products/DOGE-USD/candles?granularity=3600&start=<ISO>&end=<ISO> in windows of 300 hours, 2021-06-03T00:00:00Z..2026-10-15T22:00:00Z; candidates = BTC-USD, ETH-USD, SOL-USD, DOGE-USD plus every USD product in the top 15 by trailing 30-day dollar volume (coinbase-daily-*, stablecoins excluded) on any day from 2019-01-01; via mandel.data.crypto_history.fetch_coinbase_hourly. Licence: Coinbase Exchange public market data: Coinbase's terms grant no redistribution right. The repo is public, so the bundle is local disk only (in_git=False); rebuild it from this recipe.",
+   "recipe": "GET https://api.exchange.coinbase.com/products/DOGE-USD/candles?granularity=3600&start=<ISO>&end=<ISO> in windows of 300 hours, 2019-01-01T00:00:00Z..2026-12-29T02:00:00Z; candidates = BTC-USD, ETH-USD, SOL-USD, DOGE-USD plus every USD product in the top 15 by trailing 30-day dollar volume (coinbase-daily-*, stablecoins excluded) on any day from 2019-01-01; via mandel.data.crypto_history.fetch_coinbase_hourly. Licence: Coinbase Exchange public market data: Coinbase's terms grant no redistribution right. The repo is public, so the bundle is local disk only (in_git=False); rebuild it from this recipe.",
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {symbol, t (bar start, unix s), open, high, low, close, volume (base currency)}; one row per UTC hour with trades (no-trade hours are absent: align to a UTC grid); observed_at = bar start; available_at = bar start + 1 h"
@@ -29913,10 +29913,10 @@
    "name": "coinbase-hourly-SHIB-USD",
    "kind": "data",
    "path": "mandel/archive/data/coinbase-hourly-SHIB-USD.jsonl.gz",
-   "created_at": "2026-10-15T23:40:13.228594+00:00",
-   "rows": 44680,
-   "bytes": 1141974,
-   "sha256": "1da6d642b72ce059d0304c1b55b4544d56ec87f0ad154eb69d27e28ecdaab5e5",
+   "created_at": "2026-12-29T03:45:46.705224+00:00",
+   "rows": 46464,
+   "bytes": 1181205,
+   "sha256": "2df41765a14c2b7a88720f113327c67f2463b14815ddcb9a3340d3ebf4172065",
    "tags": [
     "coinbase",
     "complete",
@@ -29924,9 +29924,9 @@
     "history",
     "hourly",
     "prices",
-    "span:2019-01-01..2026-10-15"
+    "span:2019-01-01..2026-12-29"
    ],
-   "recipe": "GET https://api.exchange.coinbase.com/products/SHIB-USD/candles?granularity=3600&start=<ISO>&end=<ISO> in windows of 300 hours, 2021-09-09T00:00:00Z..2026-10-15T22:00:00Z; candidates = BTC-USD, ETH-USD, SOL-USD, DOGE-USD plus every USD product in the top 15 by trailing 30-day dollar volume (coinbase-daily-*, stablecoins excluded) on any day from 2019-01-01; via mandel.data.crypto_history.fetch_coinbase_hourly. Licence: Coinbase Exchange public market data: Coinbase's terms grant no redistribution right. The repo is public, so the bundle is local disk only (in_git=False); rebuild it from this recipe.",
+   "recipe": "GET https://api.exchange.coinbase.com/products/SHIB-USD/candles?granularity=3600&start=<ISO>&end=<ISO> in windows of 300 hours, 2019-01-01T00:00:00Z..2026-12-29T02:00:00Z; candidates = BTC-USD, ETH-USD, SOL-USD, DOGE-USD plus every USD product in the top 15 by trailing 30-day dollar volume (coinbase-daily-*, stablecoins excluded) on any day from 2019-01-01; via mandel.data.crypto_history.fetch_coinbase_hourly. Licence: Coinbase Exchange public market data: Coinbase's terms grant no redistribution right. The repo is public, so the bundle is local disk only (in_git=False); rebuild it from this recipe.",
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {symbol, t (bar start, unix s), open, high, low, close, volume (base currency)}; one row per UTC hour with trades (no-trade hours are absent: align to a UTC grid); observed_at = bar start; available_at = bar start + 1 h"

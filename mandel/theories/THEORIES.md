@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `e33f47cc9dd52399`). 1124 theories. supported 98, not_supported 410, inconclusive 79, untested 145, blocked 364, parked 28.
+Rendered from `registry.json` (hash `d0688718ae4bdd93`). 1124 theories. supported 99, not_supported 410, inconclusive 81, untested 142, blocked 364, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (98)
+## Supported (99)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1530,6 +1530,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b51_which_streaks_turn
 - result X-29578005: supported — 15-minute windows after a run, five coins in 2026: the model's top third turned 57.6% of the time, the biggest third by size 55.5%, all 54.0%, the model's bottom third 50.5%; difference +2.13 points (+0.82 to +3.44), halves +2.41 and +1.85. Direction only
 - note: pre-registered 2026-12-29 before any share was read. Prior 0.25.
+
+### T-1182 · updown15-run-reversal-net-of-exact-head-start
+
+**Claim.** Once each window's own head-start chance is subtracted, (A) BTC 15-minute windows from 2022 to 2025 that open after three or more same-way windows still turn at least 2 points more often than that chance, and (B) T-1165's gain of the model third over the size third on five coins in 2026 falls below 1 point.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (openhead): Do runs still turn once the head start is taken out?, https://cowles.yale.edu/sites/default/files/2022-08/cowles-p159.pdf, https://mpra.ub.uni-muenchen.de/81583/1/MPRA_paper_81583.pdf, https://arxiv.org/pdf/2607.09426, https://help.kalshi.com/en/articles/13823838-crypto-markets
+- statistic: A: mean of (turned minus head-start chance of a turn), clustered by UTC day. B: the same mean in T-1165's model third less that in its size third, with its 2,000 draws of whole days
+- null: A: mean <= 0. B: difference >= 1.0 point
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary (T-1054's code). 2. Gap = close of that minute less this value, with no factor, because strike and settlement are the same four-price stand-in. 3. Chance of a turn = normal(gap against the run / (sigma x root of 860.5)); sigma = root mean square of the 96 quarter-hour returns before the run, over root 900. 4. Judge A and B with Holm. 5. Print A by year, by coin and with sigma halved and doubled; print the slope of the turn on the chance.
+- data: Stored Coinbase one-minute candles: BTC-USD 2022-01 to 2025-12 for A, five coins 2026 with T-1165's frozen scores for B. Settlement value used: four-price mean of the boundary minute, a stand-in. · min n: 25000
+- pass: A: mean at least +2.0 points with t >= 3 and above zero in each of the four years; refuted if the upper 95% bound is below 2.0. B: upper 95% bound below 1.0; refuted if the lower bound is above 1.0; else inconclusive
+- controls: Candles are stamped by their open time, so the minute before the open B is the one stamped B-60. The gross turn shares of these windows were read before (declared re-read); only the subtraction is new. The code must return A = 0 within 0.3 points on a simulated random walk before the real read. Constants are arithmetic, never fitted.
+- harness: b53_net_of_head_start
+- result X-6eb0f651: supported — BTC 2022 to 2025 after runs: turned 55.10%, head-start chance 49.64%, left +5.46 points (t 19.6), by year 2022 +5.1, 2023 +7.4, 2024 +5.0, 2025 +4.4 (pass); the model's gain over size in 2026 is +2.13 points before and -1.44 (-2.74 to -0.16) after (pass). Direction only
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Not Supported (410)
 
@@ -7873,7 +7888,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-90f8a505: not_supported — single-coin trusts bought 10% or more behind their coin, 20 sessions, against the coin after 2%: -3.93% a trade (median -2.78%, t -2.0, 299 trades in 95 months), halves -4.32% and -3.60%, without the best trust -5.21%; the trust alone -0.06%
 - note: pre-registered 2026-12-29 before any result. Prior 0.2. A pass earns a forward paper record, not money.
 
-## Inconclusive (79)
+## Inconclusive (81)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -9088,7 +9103,37 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result origin/kalshi/status e2ccc8d, t1163.json
 - note: pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041.
 
-## Untested (145)
+### T-1179 · bounceshort-twenty-four-candle-clocks
+
+**Claim.** Built from the 23 other UTC start hours, T-556's rule on DOGE and SHIB earns a positive mean net return averaged over the 23 clocks.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Same rule at every hour of the day, https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles.md, https://arxiv.org/pdf/2608.21888, https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf
+- statistic: Average over the 23 clocks other than 00:00 UTC of the mean net return per trade, with a month-block bootstrap that resamples all clocks together.
+- null: Average <= 0.
+- procedure: 1. Hourly candles for both coins from first listing. 2. For each start hour build bars from h to h, needing at least 20 of 24 hours. 3. T-556 with entry at the next bar's first open. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 4. Report the count of positive clocks, the rank of 00:00, and the New York midnight clock by name.
+- data: Coinbase Exchange hourly candles, DOGE-USD and SHIB-USD (keyless). · min n: 1500
+- pass: Average > 0 with a month-block 95% lower bound > 0, and at least 18 of the 23 clocks positive.
+- controls: One test, never 23 confirmations: the independent sample is still about 109 trades. If the average is less than half of the 00:00 mean, say that midnight was a lucky cut.
+- harness: b53_bounce_clocks
+- result X-30f5b399: inconclusive — bounce-short on DOGE and SHIB at 30 bp a round trip and funding paid, 23 other day starts: +1.06% a trade (-0.63 to +2.71), 21 of 23 above zero; midnight UTC +2.55%, rank 1 of 24; about 111 trades a clock
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1186 · updown15-large-head-start-worth-less
+
+**Claim.** For BTC 15-minute windows of 2023 to 2025 in the tenth with the largest head start, spot gives back at least 10% of the head start between the open and the settlement minute.
+
+- kind: volatility · origin: web sweep 2026-12-29 (openhead): A big head start is worth less than it looks, https://mpra.ub.uni-muenchen.de/81583/1/MPRA_paper_81583.pdf, https://arxiv.org/pdf/2607.09426, https://arxiv.org/pdf/2302.05421
+- statistic: Slope of the later spot return on the head start, top tenth of absolute head start in each calendar month, through an intercept
+- null: slope >= 0
+- procedure: 1. Head start = Coinbase close of the minute stamped B-60 less its four-price mean, in log terms, no factor. 2. Later return = log of Binance's close of the last minute of the window over Binance's close of the minute stamped B-60. 3. Top tenth of absolute head start by month. 4. One judged slope, errors by UTC day. 5. Reported: the slope to minutes 1, 5 and 15; the same with the return starting one minute later; the other nine tenths; windows after runs and not; the calibration slope with the plain gap over root 860.5.
+- data: Stored Coinbase one-minute candles and stored Binance BTCUSDT minutes, 2023 to 2025. No contract price. · min n: 10000
+- pass: slope at most -0.10 with t <= -2.5 and below zero in each of the three years. Refuted if the lower 95% bound is above -0.10
+- controls: Candles are stamped by their open time. The slope's error is about 0.03 at 10,500 windows on a random walk, more with fat tails, so print it. Sigma does not enter the judged number. The code must return zero within its error on a simulated walk. A give-back of 10% is worth under 1c on an average large head start, so a pass corrects the formula and is not a trade.
+- harness: b53_give_back
+- result X-88f9882e: inconclusive — BTC 2023 to 2025, the tenth of windows with the largest head start (6.4 bp on average): spot's later move is -0.169 of the head start (se 0.132, t -1.3); by year 2023 -0.48, 2024 -0.05, 2025 +0.01
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (142)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10859,19 +10904,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: A fail changes what the rule is worth after cost, not T-556's record at its own cost. Coinbase minutes stand in for a thinner perp book, so the slip is a floor. DOGE and SHIB perp fees are assumed equal to the BTC and SOL fills.
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1179 · bounceshort-twenty-four-candle-clocks
-
-**Claim.** Built from the 23 other UTC start hours, T-556's rule on DOGE and SHIB earns a positive mean net return averaged over the 23 clocks.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Same rule at every hour of the day, https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles.md, https://arxiv.org/pdf/2608.21888, https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf
-- statistic: Average over the 23 clocks other than 00:00 UTC of the mean net return per trade, with a month-block bootstrap that resamples all clocks together.
-- null: Average <= 0.
-- procedure: 1. Hourly candles for both coins from first listing. 2. For each start hour build bars from h to h, needing at least 20 of 24 hours. 3. T-556 with entry at the next bar's first open. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 4. Report the count of positive clocks, the rank of 00:00, and the New York midnight clock by name.
-- data: Coinbase Exchange hourly candles, DOGE-USD and SHIB-USD (keyless). · min n: 1500
-- pass: Average > 0 with a month-block 95% lower bound > 0, and at least 18 of the 23 clocks positive.
-- controls: One test, never 23 confirmations: the independent sample is still about 109 trades. If the average is less than half of the 00:00 mean, say that midnight was a lucky cut.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1180 · bounceshort-doge-before-2021-june-unseen-mania
 
 **Claim.** From 2018 to 2021-05, before either sample, T-556's rule on dogecoin alone earns a positive mean net return per trade.
@@ -10898,19 +10930,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Errors by UTC day. Missing seconds carry the last trade; windows with 5 or more missing in either averaging minute are dropped and counted. Formula, stamps, sigma and drops fixed before the read. A slope above 1.15 with a good Brier gain points to sigma (fat tails, bounce), not to a broken clock: say so rather than refit. One judged slope and one judged score.
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1182 · updown15-run-reversal-net-of-exact-head-start
-
-**Claim.** Once each window's own head-start chance is subtracted, (A) BTC 15-minute windows from 2022 to 2025 that open after three or more same-way windows still turn at least 2 points more often than that chance, and (B) T-1165's gain of the model third over the size third on five coins in 2026 falls below 1 point.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-29 (openhead): Do runs still turn once the head start is taken out?, https://cowles.yale.edu/sites/default/files/2022-08/cowles-p159.pdf, https://mpra.ub.uni-muenchen.de/81583/1/MPRA_paper_81583.pdf, https://arxiv.org/pdf/2607.09426, https://help.kalshi.com/en/articles/13823838-crypto-markets
-- statistic: A: mean of (turned minus head-start chance of a turn), clustered by UTC day. B: the same mean in T-1165's model third less that in its size third, with its 2,000 draws of whole days
-- null: A: mean <= 0. B: difference >= 1.0 point
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary (T-1054's code). 2. Gap = close of that minute less this value, with no factor, because strike and settlement are the same four-price stand-in. 3. Chance of a turn = normal(gap against the run / (sigma x root of 860.5)); sigma = root mean square of the 96 quarter-hour returns before the run, over root 900. 4. Judge A and B with Holm. 5. Print A by year, by coin and with sigma halved and doubled; print the slope of the turn on the chance.
-- data: Stored Coinbase one-minute candles: BTC-USD 2022-01 to 2025-12 for A, five coins 2026 with T-1165's frozen scores for B. Settlement value used: four-price mean of the boundary minute, a stand-in. · min n: 25000
-- pass: A: mean at least +2.0 points with t >= 3 and above zero in each of the four years; refuted if the upper 95% bound is below 2.0. B: upper 95% bound below 1.0; refuted if the lower bound is above 1.0; else inconclusive
-- controls: Candles are stamped by their open time, so the minute before the open B is the one stamped B-60. The gross turn shares of these windows were read before (declared re-read); only the subtraction is new. The code must return A = 0 within 0.3 points on a simulated random walk before the real read. Constants are arithmetic, never fitted.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1184 · intl-updown5-single-price-strike-pre-open-move-placebo
 
 **Claim.** On the international 5-minute BTC, ETH and SOL markets of 4 to 18 May 2026 (read-only reference), outside runs of three, when the strike was one price at the open, the last minute's move before the open had less than 10% of the weight in the mid at 60 seconds that the first minute's move had.
@@ -10935,19 +10954,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Stored intl-updown5-books-2026-04-05 and Binance one-second closes for the judged days, BTC, ETH and SOL. Settlement is not used. · min n: 9000
 - pass: difference at least 0.15 with the lower 95% bound above 0, in windows from 2026-05-04, and the same sign with spot shifted by 1 s. Refuted if the upper bound is below 0.15
 - controls: A fixed clock or cache error raises both shares alike and drops out of the difference. Earlier windows check the code. Holm with the placebo test. A pass describes a venue US persons may not use and is only a reason to read T-982.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1186 · updown15-large-head-start-worth-less
-
-**Claim.** For BTC 15-minute windows of 2023 to 2025 in the tenth with the largest head start, spot gives back at least 10% of the head start between the open and the settlement minute.
-
-- kind: volatility · origin: web sweep 2026-12-29 (openhead): A big head start is worth less than it looks, https://mpra.ub.uni-muenchen.de/81583/1/MPRA_paper_81583.pdf, https://arxiv.org/pdf/2607.09426, https://arxiv.org/pdf/2302.05421
-- statistic: Slope of the later spot return on the head start, top tenth of absolute head start in each calendar month, through an intercept
-- null: slope >= 0
-- procedure: 1. Head start = Coinbase close of the minute stamped B-60 less its four-price mean, in log terms, no factor. 2. Later return = log of Binance's close of the last minute of the window over Binance's close of the minute stamped B-60. 3. Top tenth of absolute head start by month. 4. One judged slope, errors by UTC day. 5. Reported: the slope to minutes 1, 5 and 15; the same with the return starting one minute later; the other nine tenths; windows after runs and not; the calibration slope with the plain gap over root 860.5.
-- data: Stored Coinbase one-minute candles and stored Binance BTCUSDT minutes, 2023 to 2025. No contract price. · min n: 10000
-- pass: slope at most -0.10 with t <= -2.5 and below zero in each of the three years. Refuted if the lower 95% bound is above -0.10
-- controls: Candles are stamped by their open time. The slope's error is about 0.03 at 10,500 windows on a random walk, more with fat tails, so print it. Sigma does not enter the judged number. The code must return zero within its error on a simulated walk. A give-back of 10% is worth under 1c on an average large head start, so a pass corrects the formula and is not a trade.
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1187 · pmus15-final-30s-exact-average-vs-shortcut-brier

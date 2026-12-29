@@ -63,7 +63,7 @@
       "crypto_perp_fee_bp_side": 10.0
     },
     "report_count": 8,
-    "guidance_count": 13
+    "guidance_count": 14
   },
   "Brier": {
     "name": "Brier",
@@ -205,7 +205,7 @@
       "sports_pmus_usd": 7.2
     },
     "report_count": 9,
-    "guidance_count": 13
+    "guidance_count": 14
   },
   "Shannon": {
     "name": "Shannon",

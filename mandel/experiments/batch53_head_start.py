@@ -9,7 +9,6 @@ returns in logs; a call needs all 96 quarter hours before the run; T-1186 cluste
 from __future__ import annotations
 
 import numpy as np
-from scipy.special import ndtr
 
 from mandel.data.binance_minutes import name
 from mandel.experiments import batch51_which_streaks_turn as S
@@ -35,6 +34,7 @@ def boundaries(a) -> tuple:
 
 def chances(t0: int, a, scale: float = 1.0) -> tuple:
     """(stamps, chance of a turn from the head start alone, 1 if it turned) after runs of three or more."""
+    from scipy.special import ndtr
     v, s = boundaries(a)
     d = np.diff(v)
     sq, bad = (np.concatenate([[0], np.cumsum(x)]) for x in (np.nan_to_num(d) ** 2, ~np.isfinite(d)))
