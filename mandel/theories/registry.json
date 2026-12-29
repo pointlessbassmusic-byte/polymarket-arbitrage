@@ -50424,6 +50424,60 @@
    "results": [],
    "parent": "T-1165",
    "notes": "pre-registered 2026-12-29 before any price was met with a score. Prior 0.10."
+  },
+  {
+   "id": "T-1167",
+   "slug": "weekend-bitcoin-move-monday-coin-shares",
+   "kind": "underlying-strategy",
+   "claim": "On the first session after a weekend in which bitcoin moved 2% or more, an equal basket of coin shares (COIN, MARA, RIOT, CLSK, HUT, MSTR) goes on in that direction from the open to the close by more than its 0.2% trading cost, 2022 to 2026.",
+   "origin": [
+    "own idea 2026-12-29",
+    "T-613",
+    "T-556"
+   ],
+   "trial": {
+    "statistic": "mean open-to-close return of the basket times the sign of the weekend move, less 0.2%; one count a weekend",
+    "null": "mean at or below zero, or t below 2.24",
+    "procedure": "mandel/experiments/batch52_own_ideas.py, sha256 b2fc502f801c1d10c389c9636eac09a554dd12f0bdea812e0cd505580df7bf55. Weekend: three nights or more without a session. Move: Coinbase BTC-USD from the last 16:00 to 09:29 New York. Entry at the open, exit at the close.",
+    "data": "Coinbase one-minute candles, Yahoo daily bars adjusted for splits.",
+    "min_n": 80,
+    "pass": "mean above zero with t at least 2.24 and both halves above zero.",
+    "controls": "Shares listed today only; a short needs a borrow, not charged. The opposite trade, ordinary nights and the return less SPY are printed and decide nothing."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-613",
+   "notes": "pre-registered 2026-12-29 before any result. Prior 0.1. A pass earns a forward paper record, not money."
+  },
+  {
+   "id": "T-1168",
+   "slug": "single-coin-trust-lags-its-coin",
+   "kind": "underlying-strategy",
+   "claim": "When a Grayscale single-coin trust quoted over the counter has fallen 10% or more behind its coin against the average of the past 126 sessions, buying it at the next open and holding 20 sessions beats the coin by more than a 2% trading cost.",
+   "origin": [
+    "own idea 2026-12-29",
+    "T-1077",
+    "T-1136"
+   ],
+   "trial": {
+    "statistic": "mean of the trust's return less the coin's return less 2%, clustered by month",
+    "null": "mean at or below zero, or t below 2.24",
+    "procedure": "mandel/experiments/batch52_own_ideas.py, sha256 b2fc502f801c1d10c389c9636eac09a554dd12f0bdea812e0cd505580df7bf55. 14 trusts, one position a trust at a time, median dollar volume of 20 sessions at least 25,000; days stop when a trust became an exchange-traded fund (dates of four from memory: GBTC, ETHE, GSOL, GLNK).",
+    "data": "Yahoo daily bars of the trusts, Coinbase daily candles of the coins.",
+    "min_n": 40,
+    "pass": "mean and median above zero, t at least 2.24, both halves above zero, and above zero without the best trust; at least 20 months.",
+    "controls": "Closed trusts are missing. The coin is a benchmark: a trade without a coin short carries the coin's risk, and the trust alone is printed. Closing prints in thin books can bounce, hence the entry at the next open and the 2% cost. The conversion to a fund, which closed the gaps, happens once."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-1077",
+   "notes": "pre-registered 2026-12-29 before any result. Prior 0.2. A pass earns a forward paper record, not money."
   }
  ]
 }

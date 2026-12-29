@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `3595f29118d1ad6a`). 1100 theories. supported 96, not_supported 406, inconclusive 77, untested 128, blocked 365, parked 28.
+Rendered from `registry.json` (hash `efbd61a48531f68e`). 1102 theories. supported 96, not_supported 406, inconclusive 77, untested 130, blocked 365, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -8974,7 +8974,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-f4959610: inconclusive — PGX on its ex-day with the distribution added, less its hedge, against other first sessions of weeks: +9.2 bp (p 0.013, Holm 0.026, 90% interval +2.3 to +16.8), halves +18.1 and +0.3; the trade alone after 9 bp -9.6 bp (t -2.2), 212 ex-days
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (128)
+## Untested (130)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10640,6 +10640,32 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Own-leg slope <= -0.20 with t <= -2, negative in both halves. If the standard error exceeds 0.12 the verdict is inconclusive. No arm without a positive net mean after 2 bp and one futures tick.
 - controls: Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1167 · weekend-bitcoin-move-monday-coin-shares
+
+**Claim.** On the first session after a weekend in which bitcoin moved 2% or more, an equal basket of coin shares (COIN, MARA, RIOT, CLSK, HUT, MSTR) goes on in that direction from the open to the close by more than its 0.2% trading cost, 2022 to 2026.
+
+- kind: underlying-strategy · origin: own idea 2026-12-29, T-613, T-556
+- statistic: mean open-to-close return of the basket times the sign of the weekend move, less 0.2%; one count a weekend
+- null: mean at or below zero, or t below 2.24
+- procedure: mandel/experiments/batch52_own_ideas.py, sha256 b2fc502f801c1d10c389c9636eac09a554dd12f0bdea812e0cd505580df7bf55. Weekend: three nights or more without a session. Move: Coinbase BTC-USD from the last 16:00 to 09:29 New York. Entry at the open, exit at the close.
+- data: Coinbase one-minute candles, Yahoo daily bars adjusted for splits. · min n: 80
+- pass: mean above zero with t at least 2.24 and both halves above zero.
+- controls: Shares listed today only; a short needs a borrow, not charged. The opposite trade, ordinary nights and the return less SPY are printed and decide nothing.
+- note: pre-registered 2026-12-29 before any result. Prior 0.1. A pass earns a forward paper record, not money.
+
+### T-1168 · single-coin-trust-lags-its-coin
+
+**Claim.** When a Grayscale single-coin trust quoted over the counter has fallen 10% or more behind its coin against the average of the past 126 sessions, buying it at the next open and holding 20 sessions beats the coin by more than a 2% trading cost.
+
+- kind: underlying-strategy · origin: own idea 2026-12-29, T-1077, T-1136
+- statistic: mean of the trust's return less the coin's return less 2%, clustered by month
+- null: mean at or below zero, or t below 2.24
+- procedure: mandel/experiments/batch52_own_ideas.py, sha256 b2fc502f801c1d10c389c9636eac09a554dd12f0bdea812e0cd505580df7bf55. 14 trusts, one position a trust at a time, median dollar volume of 20 sessions at least 25,000; days stop when a trust became an exchange-traded fund (dates of four from memory: GBTC, ETHE, GSOL, GLNK).
+- data: Yahoo daily bars of the trusts, Coinbase daily candles of the coins. · min n: 40
+- pass: mean and median above zero, t at least 2.24, both halves above zero, and above zero without the best trust; at least 20 months.
+- controls: Closed trusts are missing. The coin is a benchmark: a trade without a coin short carries the coin's risk, and the trust alone is printed. Closing prints in thin books can bounce, hence the entry at the next open and the 2% cost. The conversion to a fund, which closed the gaps, happens once.
+- note: pre-registered 2026-12-29 before any result. Prior 0.2. A pass earns a forward paper record, not money.
 
 ## Blocked (365)
 
