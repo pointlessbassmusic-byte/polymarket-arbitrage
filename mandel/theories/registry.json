@@ -41921,9 +41921,9 @@
     "controls": "signal print itself never scored as the fill (its taker may be the informed party); 0 s and 5 s information-lag rows, an edge only at 0 s is a leak; placebo with A(t) shifted by one minute; all-print return in the same 10c band; one primary cell, BTC and ETH rows reported"
    },
    "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_29.sh).",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -41945,7 +41945,7 @@
      "reason": "Sound idea and the only version that runs on history, but the draft bought the qualifying print itself on the taker's side. That selects prints where an informed taker agreed with the model at that instant, a price a reader two seconds behind cannot get. The next print is now the scored fill, opposite-side prints pay a tick, the 3c threshold is net of fee, and t is 2.5 because 1,500 close times with a per-window sd near 35c could not reach t 3 for any edge under about 2.7c."
     }
    },
-   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep. Amended 2026-12-29 before any trade was read (ledger: amendment before data)."
   },
   {
    "id": "T-977",
@@ -41969,9 +41969,9 @@
     "controls": "threshold fixed in local sd; equal-size jumps 5 to 10 minutes before the close as placebo, scored against the ordinary digital value; slope through the reverse regression reported because noise in the fair value pulls the slope below 1"
    },
    "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_29.sh).",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -41993,7 +41993,7 @@
      "reason": "Same data and same mispricing as the print test, but it asks a separate question, whether quotes treat the average as a spot price. As drafted it was priced from a fixed 5 bp jump, had no unselected before-price, and chose an opposite-side print to buy. Rewritten as a mechanism test with windows chosen from Coinbase alone, which cuts Kalshi calls from thousands to a few hundred. Run only after or with the print test."
     }
    },
-   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep. Amended 2026-12-29 before any trade was read (ledger: amendment before data)."
   },
   {
    "id": "T-978",
@@ -42215,9 +42215,9 @@
     "controls": "0, 2 and 5 s information-lag rows; prior streak length as a covariate, to see whether the opening lean of PS-014 follows the strike gap; price-on-fair slope reported with a reverse regression since noise in the fair value biases it below 1"
    },
    "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_29.sh).",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -42239,7 +42239,7 @@
      "reason": "Near-repeat of PS-012: Mandel's request for it listed a digital fair value from the 1-second index at the open, and every hold-out cell lost (the cell list is not in the repo, so whether that one ran is not confirmed). It survives for one reason: that index candle is a trailing average, so at the open it equals the strike almost exactly and the PS-012 fair value would have been about one half every time. The gap in this claim was invisible to it. Settlement PnL is replaced by markout: a 6c signal against a 50c outcome sd needs thousands of windows, while a 60 s markout needs hundreds. The sqrt(860.5) at the open and the 6c figure were re-derived and are right."
     }
    },
-   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+   "notes": "pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep. Amended 2026-12-29 before any trade was read (ledger: amendment before data)."
   },
   {
    "id": "T-983",
@@ -44903,7 +44903,7 @@
    "experiments": [],
    "testable_now": false,
    "status": "blocked",
-   "blocked_on": "Stage 1 is in mandel/live/kalshi_jobs/t1163_fx_yields.py and awaits the server round deploy/round_2026_12_28b.sh.",
+   "blocked_on": "Stage 1 is in mandel/live/kalshi_jobs/t1163_fx_yields.py and awaits the server round deploy/round_2026_12_29.sh.",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -50313,7 +50313,7 @@
    "experiments": [],
    "testable_now": false,
    "status": "blocked",
-   "blocked_on": "the server round deploy/round_2026_12_28b.sh",
+   "blocked_on": "the server round deploy/round_2026_12_29.sh",
    "results": [],
    "parent": "T-965",
    "notes": "pre-registered 2026-12-28 before any price was read. Prior 0.12. Euro and pound were read in PS-027 (-1.0c for a buyer on the euro) and are not pooled in."
@@ -50342,7 +50342,7 @@
    "experiments": [],
    "testable_now": false,
    "status": "blocked",
-   "blocked_on": "the server round deploy/round_2026_12_28b.sh",
+   "blocked_on": "the server round deploy/round_2026_12_29.sh",
    "results": [],
    "parent": "T-965",
    "notes": "pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041."

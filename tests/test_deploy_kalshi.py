@@ -131,6 +131,8 @@ APPROVED = {
     "t1139_gap_rule.py": {"388efb05da5c794c6ba957f010e27c4e8a15a7fa4b98b823b99168cac87095e4"},
     "t1140_own_move.py": {"3a55f588f4372513ae4b94858a53e9d481b93ca1640597feac0326e199b32752"},
     "t1140_moves.json": {"acbc7327bef726ca24b7d0db59838eb69abc9cb66185a047cc642d9bb01cef34"},
+    "speed_prints.py": {"42e7c6300f1fcdcfe558b517621e07a14f553e7d86a795fb09c6f527f6a87fea"},
+    "speed_fair.json": {"fe084f2e497aec47e2ddf9d7520bc317985d0d48970066c0f156b4fe2052f27f"},
     "t1163_fx_yields.py": {"4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6"},
 }
 

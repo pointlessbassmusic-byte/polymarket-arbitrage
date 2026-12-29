@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `a6364418ae7add56`). 1098 theories. supported 94, not_supported 404, inconclusive 75, untested 136, blocked 361, parked 28.
+Rendered from `registry.json` (hash `1a06ed9879dc64de`). 1098 theories. supported 94, not_supported 404, inconclusive 75, untested 133, blocked 364, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -8884,7 +8884,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (136)
+## Untested (133)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10056,32 +10056,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: min_n counts session dates; tick size read per market; the 2026-12-22 sample excluded; December 24 to January 1 reported apart as holiday books; shares by hour shown so an evening edge cannot pass as a daily one
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep. | recorder installed on the box 2026-12-22T05:17Z at commit cbee8c0 and writing; first summary push due 2026-12-23T03:43Z on branch rec/pmus-pools; 15 session dates into mid-January
 
-### T-976 · kxbtc15m-final-minute-print-vs-average-value
-
-**Claim.** On Kalshi KXBTC15M and KXETH15M, when the partial-average fair value of a side exceeds the last print's price for that side by at least 3c after the taker fee with 50 to 5 seconds left, buying that side at the next print at least 2 s later (plus one tick if that print hit the bid for that side) earns a positive mean net return per contract to settlement.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-22 (samepayoff): Final-minute Kalshi prints against the same partial-average value, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=settled&limit=24, https://docs.kalshi.com/api-reference/market/get-trades.md, https://docs.kalshi.com/websockets/cfbenchmarks-value.md, https://gateway.polymarket.us/v1/asset-prices/history
-- statistic: mean net cents per contract, one entry per coin-window (first signal), averaged within close time, clustered by close time; second statistic: slope of (outcome - price) on (fair - price) over one random print per coin-window
-- null: mean net return <= 0
-- procedure: Fair value: A(t) = published 1S index candle (already the trailing 60-tick mean); C(t) = last Coinbase trade at second t. With n ticks left after t = T-1-n, E[final] = A(t) + (n/60) x (C(t) - mean of C over seconds t-59..t-60+n). sd = sigma x sqrt(n(n+1)(2n+1)/6)/60 with sigma from 1 s Coinbase returns sampled every 5 s over the trailing 60 min (5 s sampling limits bid-ask bounce). Fair Up = Phi((E[final] - floor_strike + 0.005)/sd). Freeze a seed and draw 2,000 close times from 2026-10-28 on, BTC and ETH paired. One bounded trades call per market (min_ts T-60, max_ts T-1), more pages if needed. Drop block prints. Signal: first non-block print with created_time in [T-50, T-5], price 0.05-0.95 for the side, where fair (information stamped at least 2 s before created_time) minus price minus 0.07p(1-p) >= 0.03. Fill at the next print of either side at least 2 s after the signal print and before T-1; if its taker was on the opposite outcome, add one tick. No later print: no trade, counted. Hold to settlement, fee 0.07p(1-p).
-- data: Kalshi /markets/trades and settled /markets (keyless, about one call per two minutes); Polymarket US index history 1S (keyless, BTC from 2026-09-01 04:00Z, ETH from 2026-10-05 15:37Z); Coinbase Exchange trades (keyless) · min n: 600
-- pass: mean net > 0 with close-time-clustered t >= 2.5 on >= 600 filled signals over 2,000 drawn close times, both date halves positive, and the regression slope > 0 with lower 95% bound > 0. If fewer than 600 signals fill, the verdict is inconclusive, not supported.
-- controls: signal print itself never scored as the fill (its taker may be the informed party); 0 s and 5 s information-lag rows, an edge only at 0 s is a leak; placebo with A(t) shifted by one minute; all-print return in the same 10c band; one primary cell, BTC and ETH rows reported
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-977 · updown15-late-spot-jump-overshoot-fade
-
-**Claim.** On KXBTC15M and KXETH15M, after a large 5-second Coinbase move with 30 to 8 seconds left, the Kalshi print price moves by more than the change in the partial-average fair value.
-
-- kind: market-structure · origin: web sweep 2026-12-22 (samepayoff): Late spot jumps overshoot because the payoff is an average, https://arxiv.org/pdf/2606.31675, https://arxiv.org/pdf/2607.26245, https://www.cfbenchmarks.com/blog/who-signs-the-price-the-cme-cf-real-time-indices-through-cfb-oracle, https://gateway.polymarket.us/v1/asset-prices/history
-- statistic: slope of the print-price change on the fair-value change across jumps, both signed by the jump, clustered by close time; reported, not judged: net return of buying the side against the jump
-- null: slope <= 1
-- procedure: Fair value: A(t) = published 1S index candle (already the trailing 60-tick mean); C(t) = last Coinbase trade at second t. With n ticks left after t = T-1-n, E[final] = A(t) + (n/60) x (C(t) - mean of C over seconds t-59..t-60+n). sd = sigma x sqrt(n(n+1)(2n+1)/6)/60 with sigma from 1 s Coinbase returns sampled every 5 s over the trailing 60 min (5 s sampling limits bid-ask bounce). Fair Up = Phi((E[final] - floor_strike + 0.005)/sd). Jump: absolute 5 s Coinbase log return >= 3 times the trailing-60-minute sd of 5 s returns, first one per coin-window with 30 to 8 s left. Jumps are found from Coinbase alone, so Kalshi is called only for those windows. Price before = last print in the 3 s before the jump starts; price after = first print 2 to 4 s after it ends; both 0.10-0.90. Fair value is computed at the same two print times. Trade row: enter against the jump at the next print at least 1 s after the price-after print, tick added if the taker was opposite, hold to settlement, fee 0.07p(1-p).
-- data: Coinbase Exchange trades (keyless), Polymarket US 1S index history (keyless), Kalshi trades for jump windows only (keyless) · min n: 250
-- pass: slope > 1 with lower 95% clustered bound > 1 on >= 250 jumps, and the same sign of (slope - 1) in both coins. The trade row must also be > 0 before any trade rule is registered.
-- controls: threshold fixed in local sd; equal-size jumps 5 to 10 minutes before the close as placebo, scored against the ordinary digital value; slope through the reverse regression reported because noise in the fair value pulls the slope below 1
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-981 · kalshi-1m-candle-quote-clock-check
 
 **Claim.** Kalshi one-minute candle yes_bid and yes_ask closes are the quote within 5 seconds of end_period_ts, measured against Kalshi's own trade tape, so the 33 second offset in PS-006 does not come from the Kalshi candles.
@@ -10093,19 +10067,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi candlesticks and trades (keyless), about 360 to 700 calls · min n: 200
 - pass: best lag within 5 s of zero with a window-bootstrap 95% interval inside [-10, +10] s on >= 200 minutes, and price.close equals the last print in >= 98% of minutes
 - controls: lag grid fixed; minutes with a large move reported apart since only they identify the lag; no outcome used. A fail gives the measured offset, which is then applied to every candle-marked test.
-- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-982 · updown15-open-strike-lag-fair-value
-
-**Claim.** On KXBTC15M and KXETH15M, the first prints 2 to 30 seconds after the open underreact to the known gap between spot and the strike: buying the side whose fair value exceeds the print by at least 2c after the fee, at the next print, earns a positive mean 60-second markout net of the taker fee.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-22 (samepayoff): Strike lag at the open, https://docs.polymarket.us/faqs/crypto-faqs.md, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=settled&limit=24, https://gateway.polymarket.us/v1/asset-prices/history, https://docs.polymarket.us/api-reference/asset-prices/overview.md
-- statistic: mean net 60 s markout per contract, one entry per coin-window, clustered by open time; second statistic: slope of the next-60-s price change on (fair - price), and slope of price on fair
-- null: mean net markout <= 0
-- procedure: Strike = index candle at T0-1. Basis = mean of (Coinbase last trade) over seconds T0-60..T0-1 minus that candle. Fair Up = Phi((C(t) - basis - strike + 0.005)/(sigma x sqrt(T - t - 39.5))), sigma from 5 s sampled Coinbase returns over the trailing 60 min, information at least 2 s before the print. Signal: first print 2 to 30 s after T0 with fair minus price minus 0.07p(1-p) >= 0.02. Fill at the next print at least 2 s later, one tick added if its taker was opposite. Mark at the average of the last bid-side and last ask-side prints before fill + 60 s. Settlement return reported.
-- data: Kalshi trades T0..T0+100 s (keyless); Polymarket US 1S index history and Coinbase trades (keyless) · min n: 500
-- pass: mean net markout > 0 with clustered t >= 2.5 on >= 500 entries, both coins and both date halves positive
-- controls: 0, 2 and 5 s information-lag rows; prior streak length as a covariate, to see whether the opening lean of PS-014 follows the strike gap; price-on-fair slope reported with a reverse regression since noise in the fair value biases it below 1
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-989 · kalshi-leaderboard-top50-persistence-and-style
@@ -10655,7 +10616,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Never use adjusted closes. Drop months where the event amount and the fund page differ. 2008 and 2009 shown apart. Fed days flagged.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (361)
+## Blocked (364)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -14824,6 +14785,34 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: Second-level books through releases
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-976 · kxbtc15m-final-minute-print-vs-average-value
+
+**Claim.** On Kalshi KXBTC15M and KXETH15M, when the partial-average fair value of a side exceeds the last print's price for that side by at least 3c after the taker fee with 50 to 5 seconds left, buying that side at the next print at least 2 s later (plus one tick if that print hit the bid for that side) earns a positive mean net return per contract to settlement.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-22 (samepayoff): Final-minute Kalshi prints against the same partial-average value, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=settled&limit=24, https://docs.kalshi.com/api-reference/market/get-trades.md, https://docs.kalshi.com/websockets/cfbenchmarks-value.md, https://gateway.polymarket.us/v1/asset-prices/history
+- statistic: mean net cents per contract, one entry per coin-window (first signal), averaged within close time, clustered by close time; second statistic: slope of (outcome - price) on (fair - price) over one random print per coin-window
+- null: mean net return <= 0
+- procedure: Fair value: A(t) = published 1S index candle (already the trailing 60-tick mean); C(t) = last Coinbase trade at second t. With n ticks left after t = T-1-n, E[final] = A(t) + (n/60) x (C(t) - mean of C over seconds t-59..t-60+n). sd = sigma x sqrt(n(n+1)(2n+1)/6)/60 with sigma from 1 s Coinbase returns sampled every 5 s over the trailing 60 min (5 s sampling limits bid-ask bounce). Fair Up = Phi((E[final] - floor_strike + 0.005)/sd). Freeze a seed and draw 2,000 close times from 2026-10-28 on, BTC and ETH paired. One bounded trades call per market (min_ts T-60, max_ts T-1), more pages if needed. Drop block prints. Signal: first non-block print with created_time in [T-50, T-5], price 0.05-0.95 for the side, where fair (information stamped at least 2 s before created_time) minus price minus 0.07p(1-p) >= 0.03. Fill at the next print of either side at least 2 s after the signal print and before T-1; if its taker was on the opposite outcome, add one tick. No later print: no trade, counted. Hold to settlement, fee 0.07p(1-p).
+- data: Kalshi /markets/trades and settled /markets (keyless, about one call per two minutes); Polymarket US index history 1S (keyless, BTC from 2026-09-01 04:00Z, ETH from 2026-10-05 15:37Z); Coinbase Exchange trades (keyless) · min n: 600
+- pass: mean net > 0 with close-time-clustered t >= 2.5 on >= 600 filled signals over 2,000 drawn close times, both date halves positive, and the regression slope > 0 with lower 95% bound > 0. If fewer than 600 signals fill, the verdict is inconclusive, not supported.
+- controls: signal print itself never scored as the fill (its taker may be the informed party); 0 s and 5 s information-lag rows, an edge only at 0 s is a leak; placebo with A(t) shifted by one minute; all-print return in the same 10c band; one primary cell, BTC and ETH rows reported
+- blocked on: The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_29.sh).
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep. Amended 2026-12-29 before any trade was read (ledger: amendment before data).
+
+### T-977 · updown15-late-spot-jump-overshoot-fade
+
+**Claim.** On KXBTC15M and KXETH15M, after a large 5-second Coinbase move with 30 to 8 seconds left, the Kalshi print price moves by more than the change in the partial-average fair value.
+
+- kind: market-structure · origin: web sweep 2026-12-22 (samepayoff): Late spot jumps overshoot because the payoff is an average, https://arxiv.org/pdf/2606.31675, https://arxiv.org/pdf/2607.26245, https://www.cfbenchmarks.com/blog/who-signs-the-price-the-cme-cf-real-time-indices-through-cfb-oracle, https://gateway.polymarket.us/v1/asset-prices/history
+- statistic: slope of the print-price change on the fair-value change across jumps, both signed by the jump, clustered by close time; reported, not judged: net return of buying the side against the jump
+- null: slope <= 1
+- procedure: Fair value: A(t) = published 1S index candle (already the trailing 60-tick mean); C(t) = last Coinbase trade at second t. With n ticks left after t = T-1-n, E[final] = A(t) + (n/60) x (C(t) - mean of C over seconds t-59..t-60+n). sd = sigma x sqrt(n(n+1)(2n+1)/6)/60 with sigma from 1 s Coinbase returns sampled every 5 s over the trailing 60 min (5 s sampling limits bid-ask bounce). Fair Up = Phi((E[final] - floor_strike + 0.005)/sd). Jump: absolute 5 s Coinbase log return >= 3 times the trailing-60-minute sd of 5 s returns, first one per coin-window with 30 to 8 s left. Jumps are found from Coinbase alone, so Kalshi is called only for those windows. Price before = last print in the 3 s before the jump starts; price after = first print 2 to 4 s after it ends; both 0.10-0.90. Fair value is computed at the same two print times. Trade row: enter against the jump at the next print at least 1 s after the price-after print, tick added if the taker was opposite, hold to settlement, fee 0.07p(1-p).
+- data: Coinbase Exchange trades (keyless), Polymarket US 1S index history (keyless), Kalshi trades for jump windows only (keyless) · min n: 250
+- pass: slope > 1 with lower 95% clustered bound > 1 on >= 250 jumps, and the same sign of (slope - 1) in both coins. The trade row must also be > 0 before any trade rule is registered.
+- controls: threshold fixed in local sd; equal-size jumps 5 to 10 minutes before the close as placebo, scored against the ordinary digital value; slope through the reverse regression reported because noise in the fair value pulls the slope below 1
+- blocked on: The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_29.sh).
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep. Amended 2026-12-29 before any trade was read (ledger: amendment before data).
+
 ### T-978 · kalshi-pmus-15m-triggered-pair-poll-gap
 
 **Claim.** On the identical BTC 15-minute contract, buying Up on the cheaper venue and Down on the other costs at most $0.99 after both taker fees, for at least 100 contracts, in at least 3% of truly simultaneous reads taken 1 to 14 minutes into the window.
@@ -14837,6 +14826,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: valid-pair rule fixed; invalid pairs counted and never scored; the same share with the Kalshi book shifted one trigger, as the size a stale clock would fake; alts reported apart
 - blocked on: the forward paired record
 - note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-982 · updown15-open-strike-lag-fair-value
+
+**Claim.** On KXBTC15M and KXETH15M, the first prints 2 to 30 seconds after the open underreact to the known gap between spot and the strike: buying the side whose fair value exceeds the print by at least 2c after the fee, at the next print, earns a positive mean 60-second markout net of the taker fee.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-22 (samepayoff): Strike lag at the open, https://docs.polymarket.us/faqs/crypto-faqs.md, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=settled&limit=24, https://gateway.polymarket.us/v1/asset-prices/history, https://docs.polymarket.us/api-reference/asset-prices/overview.md
+- statistic: mean net 60 s markout per contract, one entry per coin-window, clustered by open time; second statistic: slope of the next-60-s price change on (fair - price), and slope of price on fair
+- null: mean net markout <= 0
+- procedure: Strike = index candle at T0-1. Basis = mean of (Coinbase last trade) over seconds T0-60..T0-1 minus that candle. Fair Up = Phi((C(t) - basis - strike + 0.005)/(sigma x sqrt(T - t - 39.5))), sigma from 5 s sampled Coinbase returns over the trailing 60 min, information at least 2 s before the print. Signal: first print 2 to 30 s after T0 with fair minus price minus 0.07p(1-p) >= 0.02. Fill at the next print at least 2 s later, one tick added if its taker was opposite. Mark at the average of the last bid-side and last ask-side prints before fill + 60 s. Settlement return reported.
+- data: Kalshi trades T0..T0+100 s (keyless); Polymarket US 1S index history and Coinbase trades (keyless) · min n: 500
+- pass: mean net markout > 0 with clustered t >= 2.5 on >= 500 entries, both coins and both date halves positive
+- controls: 0, 2 and 5 s information-lag rows; prior streak length as a covariate, to see whether the opening lean of PS-014 follows the strike gap; price-on-fair slope reported with a reverse regression since noise in the fair value biases it below 1
+- blocked on: The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_29.sh).
+- note: pre-registered from the 2026-12-22 web sweep before any run; the adversarial verifier's notes are in web_sweep. Amended 2026-12-29 before any trade was read (ledger: amendment before data).
 
 ### T-995 · sports-dual-venue-best-price-and-locked-pairs
 
@@ -15115,7 +15118,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi settled markets (strike, expiration value, result) and one-minute candles for the four KX*YRRATE15M series through the signed reader. · min n: 2000
 - pass: Stage 1: tie share at or above 5% with a day-clustered 95% lower bound above 4%. Stage 2: day-clustered 95% lower bound of mean net return above 0 on the later half, after Holm over four tenors.
 - controls: Windows with stale or missing feed values counted apart. Half hours with a scheduled release apart. No streak or late-price variable.
-- blocked on: Stage 1 is in mandel/live/kalshi_jobs/t1163_fx_yields.py and awaits the server round deploy/round_2026_12_28b.sh.
+- blocked on: Stage 1 is in mandel/live/kalshi_jobs/t1163_fx_yields.py and awaits the server round deploy/round_2026_12_29.sh.
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1047 · queue-ahead-over-opening-flow-skip
@@ -15673,7 +15676,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi listings, results and one-minute candles of KXAUDUSD15M, KXUSDCAD15M, KXUSDJPY15M and KXUSDMXN15M. No past price of these series has been read in this project. · min n: 1000
 - pass: mean at least 1.5c with t at least 2.24 (two tests of this family, 5% together), both halves above zero, at least three of the four series above zero. Refuted when mean + 1.96 SE is below 1.5c; else inconclusive. It pays a buyer only if the return after the ask and the fee is above zero with t at least 2.24. A pass earns a forward paper test, not money.
 - controls: The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue.
-- blocked on: the server round deploy/round_2026_12_28b.sh
+- blocked on: the server round deploy/round_2026_12_29.sh
 - note: pre-registered 2026-12-28 before any price was read. Prior 0.12. Euro and pound were read in PS-027 (-1.0c for a buyer on the euro) and are not pooled in.
 
 ### T-1164 · kalshi-15m-yield-run-reversal
@@ -15687,7 +15690,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi listings, results and one-minute candles of KX2YRRATE15M, KX5YRRATE15M, KX10YRRATE15M and KX30YRRATE15M. No past price of these series has been read in this project. · min n: 1000
 - pass: mean at least 1.5c with t at least 2.24 (two tests of this family, 5% together), both halves above zero, at least three of the four series above zero. Refuted when mean + 1.96 SE is below 1.5c; else inconclusive. It pays a buyer only if the return after the ask and the fee is above zero with t at least 2.24. A pass earns a forward paper test, not money.
 - controls: The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue.
-- blocked on: the server round deploy/round_2026_12_28b.sh
+- blocked on: the server round deploy/round_2026_12_29.sh
 - note: pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041.
 
 ## Parked (28)

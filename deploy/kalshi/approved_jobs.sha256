@@ -75,3 +75,7 @@ bfb3a14b441c4687972a4e2b949185f5bd0561b7027f9b966c5dc772c2472a29  t1036_streak_r
 acbc7327bef726ca24b7d0db59838eb69abc9cb66185a047cc642d9bb01cef34  t1140_moves.json
 # T-1163, T-1164 and T-1041 stage 1: currency and Treasury yield windows after a run. Ledger row 8711. Imports ps035_job, ps039_job and t1139_gap_rule.
 4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6  t1163_fx_yields.py
+# T-976, T-977 and T-982: Kalshi's trades against our chance of Up in the last minute and the first seconds. Ledger row 8724.
+# Imports ps035_job, ps039_job and t1139_gap_rule, and reads speed_fair.json (chances, no price).
+42e7c6300f1fcdcfe558b517621e07a14f553e7d86a795fb09c6f527f6a87fea  speed_prints.py
+fe084f2e497aec47e2ddf9d7520bc317985d0d48970066c0f156b4fe2052f27f  speed_fair.json
