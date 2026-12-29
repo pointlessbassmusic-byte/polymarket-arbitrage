@@ -2986,5 +2986,154 @@
   ],
   "added": "2026-12-28",
   "from": "web sweep 2026-12-28 (coingap)"
+ },
+ "equal_weight_test": {
+  "label": "Equal-weight test of a price",
+  "group": "sweep",
+  "patterns": [
+   "\\bequal[- ]weight tests?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (openhead)"
+ },
+ "settlement_rule_switch": {
+  "label": "Settlement-rule switch",
+  "group": "sweep",
+  "patterns": [
+   "\\bsettlement[- ]rule switch(es)?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (openhead)"
+ },
+ "pre_open_book": {
+  "label": "Pre-open book",
+  "group": "sweep",
+  "patterns": [
+   "\\bpre[- ]open books?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (openhead)"
+ },
+ "trimmed_mean_touch": {
+  "label": "Trimmed-mean touch",
+  "group": "sweep",
+  "patterns": [
+   "\\btrimmed[- ]mean touch(es)?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (openhead)"
+ },
+ "auction_concession": {
+  "label": "Auction concession",
+  "group": "sweep",
+  "patterns": [
+   "\\b(auction|supply) concessions?\\b",
+   "\\bpre-auction\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (auctioncycle)"
+ },
+ "auction_demand_surprise": {
+  "label": "Auction demand surprise",
+  "group": "sweep",
+  "patterns": [
+   "\\bbid-to-cover\\b",
+   "\\bindirect (share|bidders?)\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (auctioncycle)"
+ },
+ "when_issued_tail": {
+  "label": "When-issued yield and tail",
+  "group": "sweep",
+  "patterns": [
+   "\\bwhen-issued\\b",
+   "\\bauction tails?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (auctioncycle)"
+ },
+ "bid_dispersion": {
+  "label": "Bid dispersion",
+  "group": "sweep",
+  "patterns": [
+   "\\bbid dispersion\\b",
+   "\\binelastic demand\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (auctioncycle)"
+ },
+ "treasury_buyback": {
+  "label": "Treasury buyback operations",
+  "group": "sweep",
+  "patterns": [
+   "\\btreasury buybacks?\\b",
+   "\\bbuyback operations?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (auctioncycle)"
+ },
+ "relief_rally_fade": {
+  "label": "Relief rally fade",
+  "group": "sweep",
+  "patterns": [
+   "\\brelief rall(y|ies)\\b",
+   "\\bbounce[- ]short\\b",
+   "\\bfallen coins?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (bounceshort)"
+ },
+ "market_exposure_strip": {
+  "label": "Return net of the market",
+  "group": "sweep",
+  "patterns": [
+   "\\bnet of (a |the )?(long )?(bitcoin|market)\\b",
+   "\\bbear[- ]market bets?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (bounceshort)"
+ },
+ "independent_bets": {
+  "label": "How many independent bets",
+  "group": "sweep",
+  "patterns": [
+   "\\bindependent (bets?|days?|episodes?)\\b",
+   "\\bentry days?\\b",
+   "\\bseparate episodes?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (bounceshort)"
+ },
+ "stop_slippage_gap": {
+  "label": "Stops that slip",
+  "group": "sweep",
+  "patterns": [
+   "\\bstops? (that )?(can )?(slip|gap)s?\\b",
+   "\\bstop[- ]fills?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (bounceshort)"
+ },
+ "day_cut_choice": {
+  "label": "Where the day is cut",
+  "group": "sweep",
+  "patterns": [
+   "\\bday[- ]cut\\b",
+   "\\bcandle clocks?\\b",
+   "\\bday[- ]boundary\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (bounceshort)"
+ },
+ "shifted_date_null": {
+  "label": "Shifted-date null",
+  "group": "sweep",
+  "patterns": [
+   "\\bshifted[- ]dates?\\b",
+   "\\brandom[- ]date shorts?\\b"
+  ],
+  "added": "2026-12-29",
+  "from": "web sweep 2026-12-29 (bounceshort)"
  }
 }
