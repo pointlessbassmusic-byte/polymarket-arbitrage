@@ -27,7 +27,12 @@ def features(t):
     return f
 
 
+VERDICT = os.path.join(HERE, "E9_VERDICT.json")     # read once on 2026-12-29 at 62 decided; the record is closed
+
+
 def score():
+    if os.path.exists(VERDICT):
+        print("E9 is closed (read 2026-12-29: FAIL); nothing scored"); return
     subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", "claude/mandel-genesis"], check=True)
     pre = {}
     for l in show("mandel/state/ledger.jsonl").splitlines():
@@ -51,6 +56,8 @@ def score():
 
 
 def read():
+    if os.path.exists(VERDICT):
+        v = json.load(open(VERDICT)); print("E9 read once on", v["read_on"], "at", v["decided"], "decided:", v["verdict"], v["rates"]); return
     rows = [json.loads(l) for l in open(OUT)]
     th = {t["id"]: t for t in json.loads(show("mandel/theories/registry.json"))["theories"]}
     fwd = [r for r in rows if r["status_at_scoring"] not in ("supported", "not_supported")]   # decided before scoring: not forward

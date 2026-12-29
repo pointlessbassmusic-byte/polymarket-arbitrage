@@ -309,3 +309,8 @@ it says nothing against T-170.
 ## 2026-12-27: program 7 closed (experimental/ideas7/SUMMARY.md)
 - 10 tests on analyst forecasts, rank and earnings surprises (DoltHub earnings tables). None passed; nothing for adoption, no forward record.
 - Batch 3 (same day): company financial statements, 7 tests, none passed. Program 7 total 17.
+
+## 2026-12-29: E9, the soil screen, read once: FAIL
+- 62 forward theories decided of 383 scored. The lowest third by the frozen model was supported 5 times of 20 (25%), the rest 17 of 42 (40%). The registered claim was under half the rate. One-sided Fisher p 0.18, AUC 0.56; the middle
+  third did best (10 of 20), so the score does not rank ideas.
+- Consequence: the screen gives no weight and must not be used to skip or favour a theory. The record is closed (forward/E9_VERDICT.json); no further scoring.

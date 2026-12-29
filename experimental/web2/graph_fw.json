@@ -1,6 +1,6 @@
 {
- "day": "2026-12-28",
- "grades_at": "538cba5",
+ "day": "2026-12-29",
+ "grades_at": "1051430",
  "k": 0.4405952708586026,
  "links": [
   {
@@ -139,7 +139,7 @@
    "w_fw": 0.06847937907903226,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 28,
+   "n_fw": 29,
    "d_fw": -0.024399999999999998,
    "arms": [
     {
@@ -181,7 +181,7 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 28,
+     "n_now": 29,
      "grade": "B",
      "t_fw": -0.122,
      "n_fw_obs": 25,
@@ -197,7 +197,7 @@
    "w_fw": 0.06056673101711028,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 28,
+   "n_fw": 29,
    "d_fw": -0.024399999999999998,
    "arms": [
     {
@@ -239,7 +239,7 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 28,
+     "n_now": 29,
      "grade": "B",
      "t_fw": -0.122,
      "n_fw_obs": 25,
@@ -420,7 +420,7 @@
    "w_fw": 0.021316455753448878,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 28,
+   "n_fw": 29,
    "d_fw": -0.024399999999999998,
    "arms": [
     {
@@ -462,7 +462,7 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 28,
+     "n_now": 29,
      "grade": "B",
      "t_fw": -0.122,
      "n_fw_obs": 25,
@@ -490,7 +490,7 @@
    "w_fw": 0.01775121091385453,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 31,
+   "n_fw": 32,
    "d_fw": null,
    "arms": [
     {
@@ -532,7 +532,7 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 28,
+     "n_now": 29,
      "grade": "B",
      "t_fw": -0.122,
      "n_fw_obs": 25,
@@ -541,7 +541,7 @@
     {
      "id": "T-566",
      "mode": "forward",
-     "n_now": 31,
+     "n_now": 32,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -550,7 +550,7 @@
     {
      "id": "T-573",
      "mode": "forward",
-     "n_now": 31,
+     "n_now": 32,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -566,7 +566,7 @@
    "w_fw": 0.017520311977734605,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 31,
+   "n_fw": 32,
    "d_fw": null,
    "arms": [
     {
@@ -608,7 +608,7 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 28,
+     "n_now": 29,
      "grade": "B",
      "t_fw": -0.122,
      "n_fw_obs": 25,
@@ -617,7 +617,7 @@
     {
      "id": "T-566",
      "mode": "forward",
-     "n_now": 31,
+     "n_now": 32,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -626,7 +626,7 @@
     {
      "id": "T-573",
      "mode": "forward",
-     "n_now": 31,
+     "n_now": 32,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -642,7 +642,7 @@
    "w_fw": 0.01723749357939291,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 28,
+   "n_fw": 29,
    "d_fw": -0.024399999999999998,
    "arms": [
     {
@@ -684,7 +684,7 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 28,
+     "n_now": 29,
      "grade": "B",
      "t_fw": -0.122,
      "n_fw_obs": 25,
@@ -743,13 +743,13 @@
    "w_fw": 0.009740859664684706,
    "ready_v22": false,
    "ready_fw": false,
-   "n_fw": 18,
+   "n_fw": 20,
    "d_fw": null,
    "arms": [
     {
      "id": "B-book-lines",
      "mode": "forward",
-     "n_now": 18,
+     "n_now": 20,
      "grade": "B",
      "t_fw": null,
      "n_fw_obs": null,
@@ -903,23 +903,23 @@
    "w_fw": -0.03745059802298122,
    "ready_v22": false,
    "ready_fw": false,
-   "n_fw": 0,
+   "n_fw": 222,
    "d_fw": null,
    "arms": [
     {
-     "id": "K-maker-kalshi",
+     "id": "B-maker-pmus",
      "mode": "live",
-     "n_now": 0,
+     "n_now": 222,
      "grade": "D",
      "t_fw": null,
      "n_fw_obs": null,
      "mean_bp_fw": null
     },
     {
-     "id": "B-maker-pmus",
+     "id": "K-maker-kalshi",
      "mode": "live",
      "n_now": 0,
-     "grade": "C",
+     "grade": "D",
      "t_fw": null,
      "n_fw_obs": null,
      "mean_bp_fw": null

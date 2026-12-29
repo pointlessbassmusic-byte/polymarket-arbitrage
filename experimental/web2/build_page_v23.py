@@ -110,7 +110,7 @@ mo = [r for r in p2f if r["rule"] == "metals_overnight"]; fx = [r for r in p2f i
 first_ts = min(r["ts"] for r in rec if r.get("kind") == "forecast")[:10]
 data["fwd"] = {"cards": [
     {"t": "Central-bank recorder", "big": f"{sum(1 for r in rec if r.get('kind') == 'forecast')} rows, {len(settle)} settled", "note": f"daily since {first_ts}; Kalshi and Polymarket, keyless"},
-    {"t": "E9 soil screen", "big": f"{len(e9)} theories scored", "note": "frozen model from 2026-12-15; read when 60 are decided"},
+    {"t": "E9 soil screen", "big": "failed", "note": "read once on 2026-12-29 at 62 decided: low scorers held up 25% of the time, the rest 40%; the bar was under half"},
     {"t": "Gold + silver overnight", "big": f"{len(mo)} of 250 sessions", "note": "frozen 2026-12-17; daily bars from Alpaca market data"},
     {"t": "XLY minus XLP on FOMC days", "big": f"{len(fx)} of 16 meetings", "note": "first possible row 2027-01-27"},
     {"t": "SPY put spread at real quotes", "big": f"{sum(1 for r in ps if r['kind'] == 'settle')} of 24 months", "note": "one paper spread a month from January 2027; no orders"},

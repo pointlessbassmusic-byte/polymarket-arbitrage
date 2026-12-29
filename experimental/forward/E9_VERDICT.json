@@ -1,0 +1,39 @@
+{
+ "read_on": "2026-12-29",
+ "grades_from": "origin/claude/mandel-genesis",
+ "scored": 419,
+ "forward": 383,
+ "decided": 62,
+ "bottom_third": [
+  5,
+  20
+ ],
+ "rest": [
+  17,
+  42
+ ],
+ "rates": [
+  0.25,
+  0.405
+ ],
+ "claim": "bottom third flowers at under half the rate of the rest",
+ "verdict": "FAIL",
+ "also": {
+  "thirds_supported": [
+   [
+    5,
+    20
+   ],
+   [
+    10,
+    20
+   ],
+   [
+    7,
+    22
+   ]
+  ],
+  "one_sided_fisher_p": 0.183,
+  "auc": 0.56
+ }
+}
