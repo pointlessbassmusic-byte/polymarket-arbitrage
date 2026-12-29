@@ -1,0 +1,12 @@
+favourite: orders 1934, days 5: NOT SUPPORTED: even with every bid filled
+   strict fills                             n   1262 closes   715 mean -11.25c se 1.63 t -6.92
+   strict fills, not gone by the next copy  n    500 closes   370 mean -7.94c se 2.47 t -3.21
+   touch fills                              n   1314 closes   738 mean -10.68c se 1.60 t -6.67
+   every bid filled                         n   1934 closes   940 mean +1.25c se 1.31 t +0.96
+   taker at the ask                         n   1934 closes   940 mean -2.16c se 1.31 t -1.65
+underdog: orders 1922, days 5: NOT SUPPORTED: even with every bid filled
+   strict fills                             n   1478 closes   820 mean -8.91c se 1.33 t -6.71
+   strict fills, not gone by the next copy  n    543 closes   403 mean -5.78c se 2.10 t -2.76
+   touch fills                              n   1521 closes   835 mean -8.00c se 1.32 t -6.04
+   every bid filled                         n   1922 closes   937 mean +0.66c se 1.31 t +0.50
+   taker at the ask                         n   1922 closes   937 mean -2.79c se 1.31 t -2.13

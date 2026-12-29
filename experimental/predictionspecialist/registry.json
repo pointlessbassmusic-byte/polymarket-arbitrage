@@ -1149,7 +1149,7 @@
    "family": "three cells, one look each",
    "registered_at": "2026-12-25",
    "prior": 0.05,
-   "status": "recording",
+   "status": "favourite and underdog not_supported; streak reversal still recording",
    "claim": "Usable-edge claim: on Polymarket US 5-minute markets a bid resting from the first public view of the book, about 25 to 60 s into the window, for 120 s earns a positive settled return on one of three sides: the reversal of a streak of 3 or more, the favourite, or the underdog.",
    "trial": {
     "statistic": "BTC, ETH, SOL and XRP. One bid on a side at the best bid of the first copy read within 60 s of the open, spread at most 3c, bid 0.10 to 0.90, resting from the moment it was read for 120 s, no fee, held to settlement, clustered by close time. Rows: strict fills (a later copy shows the ask at or below the bid, or a last trade strictly below it), the same without orders already passed at the next copy (a live post-only order may have been refused), touch fills, every bid filled, and a taker at the ask.",
@@ -1161,7 +1161,13 @@
     "timing": "The recorder began at 2026-12-25 08:02Z, minutes before this row was committed; only row and window counts were looked at.",
     "data": "gateway.polymarket.us, keyless, /v1/markets/{slug}/book and /bbo, 8 reads every 10 s; a 401 or 403 ends it, a 429 pauses it 5 minutes. Neither view exists before about 22 s into a window (watched live on 2026-12-25: 404 until then)."
    },
-   "results": [],
+   "results": [
+    {
+     "at": "2026-12-29",
+     "verdict": "NOT SUPPORTED (favourite and underdog cells; streak reversal cell unread)",
+     "summary": "Scored once (reports/PS-037_fav_dog_output.txt), 5 UTC days. Favourite: 1,934 orders, every bid filled +1.25c (se 1.31, t 0.96), strict fills -11.25c (n 1,262, t -6.9), taker -2.16c (t -1.65). Underdog: 1,922 orders, every bid filled +0.66c (t 0.50), strict fills -8.91c (n 1,478, t -6.7), taker -2.79c (t -2.1). The strict rows lose about 8c by construction on a fair market, so they are no measure of the loss; the verdict rests on the upper bound, which does not reach t 2.6. The standard error of 1.3c means a true upper bound of 2c to 3c is not excluded. Streak reversal had 496 of 1,500 orders and is read at its own minimum or as too few on 2027-01-10."
+    }
+   ],
    "amendments": [
     {
      "at": "2026-12-29",
