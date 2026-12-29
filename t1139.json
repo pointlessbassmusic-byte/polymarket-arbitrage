@@ -1,0 +1,11 @@
+{
+ "test": "T-1139",
+ "status": "stopped at a call bound; rerun to resume",
+ "calls_total": 57000,
+ "prices_wanted": 75753,
+ "prices_read": 57000,
+ "without_a_candle": 158,
+ "no_such_market": 0,
+ "failed_reads": {},
+ "last_error": null
+}
