@@ -1,0 +1,560 @@
+{
+ "test": "T-1163 T-1164 T-1041",
+ "status": "complete",
+ "calls_total": 3781,
+ "cutoff": "2026-11-20",
+ "windows": {
+  "audusd": 4995,
+  "usdcad": 4995,
+  "usdjpy": 5934,
+  "usdmxn": 1859,
+  "2y": 2365,
+  "5y": 2365,
+  "10y": 2365,
+  "30y": 2365
+ },
+ "first_window": {
+  "audusd": "2026-10-07",
+  "usdcad": "2026-10-07",
+  "usdjpy": "2026-09-23",
+  "usdmxn": "2026-11-23",
+  "2y": "2026-10-19",
+  "5y": "2026-10-19",
+  "10y": "2026-10-19",
+  "30y": "2026-10-19"
+ },
+ "prices_wanted": 16002,
+ "prices_read": 16002,
+ "without_a_candle": 2,
+ "off_the_quarter_hour": 0,
+ "failed_reads": {},
+ "last_error": null,
+ "dropped": {
+  "not read (short run before the cutoff)": 10934,
+  "no candle at 60 s": 2,
+  "one-sided or wider than 5c": 4597
+ },
+ "t1163_currencies": {
+  "judged": {
+   "n": 3413,
+   "windows": 2569,
+   "days": 71,
+   "mean_c": 2.558,
+   "se_window": 0.87,
+   "se_day": 0.898,
+   "t": 2.85,
+   "won": 0.5245,
+   "mid": 0.4989,
+   "ask": 0.5109,
+   "buy_at_the_ask_after_fee": {
+    "n": 3413,
+    "windows": 2569,
+    "days": 71,
+    "mean_c": -0.314,
+    "se_window": 0.87,
+    "se_day": 0.896,
+    "t": -0.35
+   },
+   "bid_every_order": {
+    "n": 3413,
+    "windows": 2569,
+    "days": 71,
+    "mean_c": 3.762,
+    "se_window": 0.87,
+    "se_day": 0.904,
+    "t": 4.16
+   },
+   "bid_filled_on_touch": {
+    "n": 2779,
+    "windows": 2182,
+    "days": 69,
+    "mean_c": 0.16,
+    "se_window": 0.96,
+    "se_day": 0.989,
+    "t": 0.16
+   },
+   "bid_filled_through": {
+    "n": 2606,
+    "windows": 2069,
+    "days": 69,
+    "mean_c": -0.673,
+    "se_window": 0.991,
+    "se_day": 1.062,
+    "t": -0.63
+   }
+  },
+  "first_half": {
+   "n": 1706,
+   "windows": 1306,
+   "days": 42,
+   "mean_c": 1.921,
+   "se_window": 1.23,
+   "se_day": 1.189,
+   "t": 1.56,
+   "won": 0.5152,
+   "mid": 0.496,
+   "ask": 0.5064,
+   "buy_at_the_ask_after_fee": {
+    "n": 1706,
+    "windows": 1306,
+    "days": 42,
+    "mean_c": -0.784,
+    "se_window": 1.229,
+    "se_day": 1.188,
+    "t": -0.64
+   }
+  },
+  "second_half": {
+   "n": 1707,
+   "windows": 1263,
+   "days": 30,
+   "mean_c": 3.195,
+   "se_window": 1.231,
+   "se_day": 1.324,
+   "t": 2.41,
+   "won": 0.5337,
+   "mid": 0.5017,
+   "ask": 0.5154,
+   "buy_at_the_ask_after_fee": {
+    "n": 1707,
+    "windows": 1263,
+    "days": 30,
+    "mean_c": 0.157,
+    "se_window": 1.232,
+    "se_day": 1.322,
+    "t": 0.12
+   }
+  },
+  "split_at": "2026-11-13",
+  "by_series": {
+   "audusd": {
+    "n": 1068,
+    "windows": 1068,
+    "days": 59,
+    "mean_c": 2.853,
+    "se_window": 1.476,
+    "se_day": 1.567,
+    "t": 1.82,
+    "won": 0.529,
+    "mid": 0.5005,
+    "ask": 0.5119,
+    "buy_at_the_ask_after_fee": {
+     "n": 1068,
+     "windows": 1068,
+     "days": 59,
+     "mean_c": 0.058,
+     "se_window": 1.475,
+     "se_day": 1.561,
+     "t": 0.04
+    }
+   },
+   "usdcad": {
+    "n": 1041,
+    "windows": 1041,
+    "days": 57,
+    "mean_c": -0.362,
+    "se_window": 1.501,
+    "se_day": 1.468,
+    "t": -0.24,
+    "won": 0.4986,
+    "mid": 0.5022,
+    "ask": 0.5135,
+    "buy_at_the_ask_after_fee": {
+     "n": 1041,
+     "windows": 1041,
+     "days": 57,
+     "mean_c": -3.163,
+     "se_window": 1.501,
+     "se_day": 1.467,
+     "t": -2.11
+    }
+   },
+   "usdjpy": {
+    "n": 1115,
+    "windows": 1115,
+    "days": 69,
+    "mean_c": 5.416,
+    "se_window": 1.431,
+    "se_day": 1.531,
+    "t": 3.54,
+    "won": 0.5471,
+    "mid": 0.4929,
+    "ask": 0.5046,
+    "buy_at_the_ask_after_fee": {
+     "n": 1115,
+     "windows": 1115,
+     "days": 69,
+     "mean_c": 2.566,
+     "se_window": 1.431,
+     "se_day": 1.532,
+     "t": 1.68
+    }
+   },
+   "usdmxn": {
+    "n": 189,
+    "windows": 189,
+    "days": 12,
+    "mean_c": 0.122,
+    "se_window": 3.486,
+    "se_day": 3.754,
+    "t": 0.03,
+    "won": 0.5079,
+    "mid": 0.5067,
+    "ask": 0.5283,
+    "buy_at_the_ask_after_fee": {
+     "n": 189,
+     "windows": 189,
+     "days": 12,
+     "mean_c": -3.709,
+     "se_window": 3.486,
+     "se_day": 3.757,
+     "t": -0.99
+    }
+   }
+  },
+  "run_3": {
+   "n": 1781,
+   "windows": 1485,
+   "days": 71,
+   "mean_c": 3.915,
+   "se_window": 1.185,
+   "se_day": 1.192,
+   "t": 3.29,
+   "won": 0.5362,
+   "mid": 0.4971,
+   "ask": 0.5091,
+   "buy_at_the_ask_after_fee": {
+    "n": 1781,
+    "windows": 1485,
+    "days": 71,
+    "mean_c": 1.041,
+    "se_window": 1.186,
+    "se_day": 1.193,
+    "t": 0.87
+   }
+  },
+  "run_4_or_more": {
+   "n": 1632,
+   "windows": 1421,
+   "days": 64,
+   "mean_c": 1.078,
+   "se_window": 1.242,
+   "se_day": 1.274,
+   "t": 0.85,
+   "won": 0.5116,
+   "mid": 0.5009,
+   "ask": 0.5129,
+   "buy_at_the_ask_after_fee": {
+    "n": 1632,
+    "windows": 1421,
+    "days": 64,
+    "mean_c": -1.792,
+    "se_window": 1.242,
+    "se_day": 1.271,
+    "t": -1.41
+   }
+  },
+  "runs_of_one_or_two_after_the_cutoff": {
+   "n": 4684,
+   "windows": 1992,
+   "days": 27,
+   "mean_c": -0.229,
+   "se_window": 0.738,
+   "se_day": 0.866,
+   "t": -0.26,
+   "won": 0.5056,
+   "mid": 0.5078,
+   "ask": 0.5226,
+   "buy_at_the_ask_after_fee": {
+    "n": 4684,
+    "windows": 1992,
+    "days": 27,
+    "mean_c": -3.383,
+    "se_window": 0.739,
+    "se_day": 0.863,
+    "t": -3.92
+   }
+  },
+  "VERDICT": "PASS",
+  "pays_a_buyer_after_the_fee": false
+ },
+ "t1164_yields": {
+  "judged": {
+   "n": 1365,
+   "windows": 646,
+   "days": 42,
+   "mean_c": 2.995,
+   "se_window": 1.866,
+   "se_day": 1.921,
+   "t": 1.56,
+   "won": 0.5253,
+   "mid": 0.4953,
+   "ask": 0.5138,
+   "buy_at_the_ask_after_fee": {
+    "n": 1365,
+    "windows": 646,
+    "days": 42,
+    "mean_c": -0.547,
+    "se_window": 1.865,
+    "se_day": 1.923,
+    "t": -0.28
+   },
+   "bid_every_order": {
+    "n": 1365,
+    "windows": 646,
+    "days": 42,
+    "mean_c": 4.841,
+    "se_window": 1.866,
+    "se_day": 1.922,
+    "t": 2.52
+   },
+   "bid_filled_on_touch": {
+    "n": 1059,
+    "windows": 534,
+    "days": 41,
+    "mean_c": 0.649,
+    "se_window": 2.071,
+    "se_day": 2.202,
+    "t": 0.29
+   },
+   "bid_filled_through": {
+    "n": 1000,
+    "windows": 503,
+    "days": 41,
+    "mean_c": 0.201,
+    "se_window": 2.142,
+    "se_day": 2.358,
+    "t": 0.09
+   }
+  },
+  "first_half": {
+   "n": 681,
+   "windows": 313,
+   "days": 20,
+   "mean_c": -0.231,
+   "se_window": 2.602,
+   "se_day": 2.41,
+   "t": -0.09,
+   "won": 0.4919,
+   "mid": 0.4942,
+   "ask": 0.5121,
+   "buy_at_the_ask_after_fee": {
+    "n": 681,
+    "windows": 313,
+    "days": 20,
+    "mean_c": -3.726,
+    "se_window": 2.604,
+    "se_day": 2.426,
+    "t": -1.43
+   }
+  },
+  "second_half": {
+   "n": 684,
+   "windows": 333,
+   "days": 23,
+   "mean_c": 6.207,
+   "se_window": 2.67,
+   "se_day": 2.859,
+   "t": 2.17,
+   "won": 0.5585,
+   "mid": 0.4964,
+   "ask": 0.5154,
+   "buy_at_the_ask_after_fee": {
+    "n": 684,
+    "windows": 333,
+    "days": 23,
+    "mean_c": 2.618,
+    "se_window": 2.669,
+    "se_day": 2.857,
+    "t": 0.92
+   }
+  },
+  "split_at": "2026-11-18",
+  "by_series": {
+   "2y": {
+    "n": 347,
+    "windows": 347,
+    "days": 42,
+    "mean_c": 0.562,
+    "se_window": 2.585,
+    "se_day": 2.831,
+    "t": 0.2,
+    "won": 0.5014,
+    "mid": 0.4958,
+    "ask": 0.5145,
+    "buy_at_the_ask_after_fee": {
+     "n": 347,
+     "windows": 347,
+     "days": 42,
+     "mean_c": -3.002,
+     "se_window": 2.583,
+     "se_day": 2.832,
+     "t": -1.06
+    }
+   },
+   "5y": {
+    "n": 342,
+    "windows": 342,
+    "days": 42,
+    "mean_c": 4.692,
+    "se_window": 2.596,
+    "se_day": 2.21,
+    "t": 1.81,
+    "won": 0.5409,
+    "mid": 0.494,
+    "ask": 0.5128,
+    "buy_at_the_ask_after_fee": {
+     "n": 342,
+     "windows": 342,
+     "days": 42,
+     "mean_c": 1.129,
+     "se_window": 2.597,
+     "se_day": 2.213,
+     "t": 0.43
+    }
+   },
+   "10y": {
+    "n": 329,
+    "windows": 329,
+    "days": 39,
+    "mean_c": 2.392,
+    "se_window": 2.672,
+    "se_day": 2.539,
+    "t": 0.9,
+    "won": 0.5137,
+    "mid": 0.4898,
+    "ask": 0.5078,
+    "buy_at_the_ask_after_fee": {
+     "n": 329,
+     "windows": 329,
+     "days": 39,
+     "mean_c": -1.115,
+     "se_window": 2.673,
+     "se_day": 2.544,
+     "t": -0.42
+    }
+   },
+   "30y": {
+    "n": 347,
+    "windows": 347,
+    "days": 41,
+    "mean_c": 4.327,
+    "se_window": 2.547,
+    "se_day": 2.457,
+    "t": 1.7,
+    "won": 0.5447,
+    "mid": 0.5014,
+    "ask": 0.5198,
+    "buy_at_the_ask_after_fee": {
+     "n": 347,
+     "windows": 347,
+     "days": 41,
+     "mean_c": 0.793,
+     "se_window": 2.548,
+     "se_day": 2.453,
+     "t": 0.31
+    }
+   }
+  },
+  "run_3": {
+   "n": 736,
+   "windows": 386,
+   "days": 41,
+   "mean_c": 3.726,
+   "se_window": 2.469,
+   "se_day": 2.524,
+   "t": 1.48,
+   "won": 0.5312,
+   "mid": 0.494,
+   "ask": 0.5125,
+   "buy_at_the_ask_after_fee": {
+    "n": 736,
+    "windows": 386,
+    "days": 41,
+    "mean_c": 0.174,
+    "se_window": 2.468,
+    "se_day": 2.523,
+    "t": 0.07
+   }
+  },
+  "run_4_or_more": {
+   "n": 629,
+   "windows": 339,
+   "days": 41,
+   "mean_c": 2.139,
+   "se_window": 2.716,
+   "se_day": 2.454,
+   "t": 0.79,
+   "won": 0.5183,
+   "mid": 0.4969,
+   "ask": 0.5153,
+   "buy_at_the_ask_after_fee": {
+    "n": 629,
+    "windows": 339,
+    "days": 41,
+    "mean_c": -1.392,
+    "se_window": 2.717,
+    "se_day": 2.454,
+    "t": -0.51
+   }
+  },
+  "runs_of_one_or_two_after_the_cutoff": {
+   "n": 1941,
+   "windows": 758,
+   "days": 21,
+   "mean_c": -1.966,
+   "se_window": 1.629,
+   "se_day": 1.489,
+   "t": -1.21,
+   "won": 0.4915,
+   "mid": 0.5112,
+   "ask": 0.5299,
+   "buy_at_the_ask_after_fee": {
+    "n": 1941,
+    "windows": 758,
+    "days": 21,
+    "mean_c": -5.522,
+    "se_window": 1.629,
+    "se_day": 1.487,
+    "t": -3.39
+   }
+  },
+  "VERDICT": "INCONCLUSIVE",
+  "pays_a_buyer_after_the_fee": false
+ },
+ "t1041_ties": {
+  "windows": 9460,
+  "readable": 9460,
+  "decimals_of_the_settlement_value": {
+   "5": 9460
+  },
+  "tie_share_pct": 1.977,
+  "se_pct": 0.175,
+  "days": 44,
+  "by_tenor": {
+   "2y": {
+    "n": 2365,
+    "tie_share_pct": 4.609
+   },
+   "5y": {
+    "n": 2365,
+    "tie_share_pct": 1.691
+   },
+   "10y": {
+    "n": 2365,
+    "tie_share_pct": 0.634
+   },
+   "30y": {
+    "n": 2365,
+    "tie_share_pct": 0.973
+   }
+  },
+  "VERDICT": "FAIL: ties are too rare or the values are too fine"
+ },
+ "rules": {
+  "2y": "If the close yield (%) of the 1-minute Pyth candlestick for 2-year U.S. Treasury ending at 5:00 PM EST on Dec 21, 2026 is at least the opening target yield, then the market resolves to Yes.",
+  "5y": "If the close yield (%) of the 1-minute Pyth candlestick for 5-year U.S. Treasury ending at 5:00 PM EST on Dec 21, 2026 is at least the opening target yield, then the market resolves to Yes.",
+  "10y": "If the close yield (%) of the 1-minute Pyth candlestick for 10-year U.S. Treasury ending at 5:00 PM EST on Dec 21, 2026 is at least the opening target yield, then the market resolves to Yes.",
+  "30y": "If the close yield (%) of the 1-minute Pyth candlestick for 30-year U.S. Treasury ending at 5:00 PM EST on Dec 21, 2026 is at least the opening target yield, then the market resolves to Yes."
+ }
+}
