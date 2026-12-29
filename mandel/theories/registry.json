@@ -45364,11 +45364,15 @@
     "pass": "B >= 51.0% with t >= 3, and >= 50.5% in each of 2023, 2024 and 2025",
     "controls": "Candles are stamped by their start: the close at time X is the candle stamped X-60. Windows with an equal Kraken start and end, or with no trade on either exchange in a needed minute, are dropped and counted. Errors clustered by UTC day. Bar fixed before the run, read once. A fail with the Coinbase 4-minute cell still above 51% means the two exchanges differ; a fail in both means the 5-minute effect is mostly bounce, and the size, clock and coin tests at 5 minutes are not run."
    },
-   "experiments": [],
+   "experiments": [
+    "b50_streak_two_exchanges"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-80bc3a32"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "fiveminute",

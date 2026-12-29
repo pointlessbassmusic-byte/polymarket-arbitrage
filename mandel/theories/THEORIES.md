@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `e75e6b6e2ea35705`). 1098 theories. supported 94, not_supported 406, inconclusive 77, untested 129, blocked 364, parked 28.
+Rendered from `registry.json` (hash `91be91cdd814b560`). 1098 theories. supported 95, not_supported 406, inconclusive 77, untested 128, blocked 364, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (94)
+## Supported (95)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1250,6 +1250,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: One threshold. A cap could only refuse orders and, for T-967, must wait until after the 150-fill read.
 - result origin/kalshi/status f97edba, t1036.json
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1051 · updown5-reversal-skip-minute-second-exchange
+
+**Claim.** For BTC 5-minute windows after three or more same-way windows on Coinbase closes, the next window still reverses at least 51% of the time when it is measured on Kraken closes from one minute after the open to the end, 2023-2025.
+
+- kind: market-structure · origin: web sweep 2026-12-25 (fiveminute): Does the streak reversal survive a skipped minute and a second exchange, https://arxiv.org/pdf/2608.21888, https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232, https://mdpi-res.com/d_attachment/jrfm/jrfm-19-00143/article_deploy/jrfm-19-00143.pdf?version=1770974618, https://arxiv.org/abs/2003.13517
+- statistic: Reversal share in cell B; also the ratio of B's excess to A's excess
+- null: B's reversal share <= 50%
+- procedure: 1. Runs of three or more from Coinbase closes, BTC, 5-minute grid; an equal close or a missing boundary minute breaks the run. 2. Judged cell: sign of Kraken close at B+300 s minus Kraken close at B+60 s against the run. 3. Reported: Coinbase B to B+300 (bounce included), Coinbase B+60 to B+300 (the like-for-like 4-minute window), Kraken B to B+300, and all four at 15 minutes. One judged cell. No order is modelled and no cost charged.
+- data: Coinbase Exchange one-minute candles (keyless, archived): BTC-USD 2023-01 to 2025-12. Kraken XBTUSD one-minute bars built from public trades, 2023-01 to 2025-12, archived. No venue settlement is used. · min n: 40000
+- pass: B >= 51.0% with t >= 3, and >= 50.5% in each of 2023, 2024 and 2025
+- controls: Candles are stamped by their start: the close at time X is the candle stamped X-60. Windows with an equal Kraken start and end, or with no trade on either exchange in a needed minute, are dropped and counted. Errors clustered by UTC day. Bar fixed before the run, read once. A fail with the Coinbase 4-minute cell still above 51% means the two exchanges differ; a fail in both means the 5-minute effect is mostly bounce, and the size, clock and coin tests at 5 minutes are not run.
+- harness: b50_streak_two_exchanges
+- result X-80bc3a32: supported — after three or more same-way Coinbase windows, BTC 2023 to 2025, the next 5-minute window measured on Binance from one minute in goes the other way 51.58% of the time (t 8.2, n 73350, by year 51.66, 51.85, 51.24). Coinbase from the open / from one minute / Binance from the open / from one minute: 5 minutes 53.17% / 51.36% / 52.89% / 51.58%; 15 minutes 56.06% / 55.23% / 56.17% / 55.51% (n 22889). The judged cell keeps 50% of the lean seen on Coinbase from the open. No cost and no order
+- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep. Amended 2026-12-29 before data: Binance BTCUSDT stands in for Kraken (ledger: amendment before data).
 
 ### T-1052 · updown60-streak-reversal-hourly
 
@@ -8944,7 +8959,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-f4959610: inconclusive — PGX on its ex-day with the distribution added, less its hedge, against other first sessions of weeks: +9.2 bp (p 0.013, Holm 0.026, 90% interval +2.3 to +16.8), halves +18.1 and +0.3; the trade alone after 9 bp -9.6 bp (t -2.2), 212 ex-days
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (129)
+## Untested (128)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10401,19 +10416,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Kalshi public trades through the box reader; later the bot's own order record. · min n: 3000
 - pass: At least 3,000 fills and 800 late; late mean <= -1c with t <= -2.5, both date halves negative, same sign under strict fills. The live check can only weaken a pass.
 - controls: One cut; 15 s and 60 s printed, not judged. Holm correction with the other rules on these rows. Tighten-only: the rule may only cancel, skip or shrink; it never adds, enlarges or re-enters. T-967 keeps its rule, statistic and one read at 150 fills. Kalshi data through the box reader only.
-- note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1051 · updown5-reversal-skip-minute-second-exchange
-
-**Claim.** For BTC 5-minute windows after three or more same-way windows on Coinbase closes, the next window still reverses at least 51% of the time when it is measured on Kraken closes from one minute after the open to the end, 2023-2025.
-
-- kind: market-structure · origin: web sweep 2026-12-25 (fiveminute): Does the streak reversal survive a skipped minute and a second exchange, https://arxiv.org/pdf/2608.21888, https://ledger.pitt.edu/ojs/ledger/article/download/213/212/1232, https://mdpi-res.com/d_attachment/jrfm/jrfm-19-00143/article_deploy/jrfm-19-00143.pdf?version=1770974618, https://arxiv.org/abs/2003.13517
-- statistic: Reversal share in cell B; also the ratio of B's excess to A's excess
-- null: B's reversal share <= 50%
-- procedure: 1. Runs of three or more from Coinbase closes, BTC, 5-minute grid; an equal close or a missing boundary minute breaks the run. 2. Judged cell: sign of Kraken close at B+300 s minus Kraken close at B+60 s against the run. 3. Reported: Coinbase B to B+300 (bounce included), Coinbase B+60 to B+300 (the like-for-like 4-minute window), Kraken B to B+300, and all four at 15 minutes. One judged cell. No order is modelled and no cost charged.
-- data: Coinbase Exchange one-minute candles (keyless, archived): BTC-USD 2023-01 to 2025-12. Kraken XBTUSD one-minute bars built from public trades, 2023-01 to 2025-12, archived. No venue settlement is used. · min n: 40000
-- pass: B >= 51.0% with t >= 3, and >= 50.5% in each of 2023, 2024 and 2025
-- controls: Candles are stamped by their start: the close at time X is the candle stamped X-60. Windows with an equal Kraken start and end, or with no trade on either exchange in a needed minute, are dropped and counted. Errors clustered by UTC day. Bar fixed before the run, read once. A fail with the Coinbase 4-minute cell still above 51% means the two exchanges differ; a fail in both means the 5-minute effect is mostly bounce, and the size, clock and coin tests at 5 minutes are not run.
 - note: pre-registered from the 2026-12-25 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1057 · updown5-streak-tilt-net-of-open-gap
