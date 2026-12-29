@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `776926b17d05e8ce`). 1103 theories. supported 97, not_supported 409, inconclusive 78, untested 128, blocked 363, parked 28.
+Rendered from `registry.json` (hash `ed6d3078a7cc6061`). 1104 theories. supported 98, not_supported 410, inconclusive 79, untested 128, blocked 361, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (97)
+## Supported (98)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1502,6 +1502,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result origin/kalshi/status 17983da, t1140.json
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1163 · kalshi-15m-fx-run-reversal
+
+**Claim.** On Kalshi's 15-minute currency markets, after three or more windows in a row went one way, the reversal side wins at least 1.5 points more often than its mid price one minute into the next window.
+
+- kind: market-structure · origin: user question 2026-12-28, PS-027, PS-029, T-965, paper sleeve other15
+- statistic: mean of 100 x (won or not) less the reversal side's mid in cents, all four series pooled; t is the smaller of window and day clustering. Beside it: the return after paying the ask and the taker fee, a resting bid under three fill rules, each series, run length, and runs of one or two
+- null: mean below 1.5c, or t below 2.24
+- procedure: mandel/live/kalshi_jobs/t1163_fx_yields.py, sha256 4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6, on the server's read-only reader. Windows from 2026-01-01 or the first listed day to 2026-12-21; a window that is not listed ends a run; price is the candle that ends 60 s in, two-sided and 5c wide or less. Read once, when the status is complete.
+- data: Kalshi listings, results and one-minute candles of KXAUDUSD15M, KXUSDCAD15M, KXUSDJPY15M and KXUSDMXN15M. No past price of these series has been read in this project. · min n: 1000
+- pass: mean at least 1.5c with t at least 2.24 (two tests of this family, 5% together), both halves above zero, at least three of the four series above zero. Refuted when mean + 1.96 SE is below 1.5c; else inconclusive. It pays a buyer only if the return after the ask and the fee is above zero with t at least 2.24. A pass earns a forward paper test, not money.
+- controls: The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue.
+- result origin/kalshi/status e2ccc8d, t1163.json
+- note: pre-registered 2026-12-28 before any price was read. Prior 0.12. Euro and pound were read in PS-027 (-1.0c for a buyer on the euro) and are not pooled in.
+
 ### T-1165 · which-15m-runs-turn
 
 **Claim.** Among 15-minute windows of five coins in 2026 that open after three or more same-way windows, the third a model fitted on bitcoin in 2022 to 2025 ranks highest turns at least 1 point more often than the third with the largest runs.
@@ -1517,7 +1531,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-29578005: supported — 15-minute windows after a run, five coins in 2026: the model's top third turned 57.6% of the time, the biggest third by size 55.5%, all 54.0%, the model's bottom third 50.5%; difference +2.13 points (+0.82 to +3.44), halves +2.41 and +1.85. Direction only
 - note: pre-registered 2026-12-29 before any share was read. Prior 0.25.
 
-## Not Supported (409)
+## Not Supported (410)
 
 ### T-02 · longshot-bias
 
@@ -7307,6 +7321,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result origin/kalshi/status f97edba, t1036.json
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1041 · kalshi-15m-yield-flat-window-tie
+
+**Claim.** On Kalshi's 15-minute Treasury yield markets, settled values are rounded coarsely enough that at least 5% of windows end exactly at the strike, and the side that wins ties is offered in the first two minutes below its frequency by more than the fee.
+
+- kind: market-structure · origin: web sweep 2026-12-24 (treasuryladders): Flat windows in 15-minute yield markets, https://assets.kalshi.com/contract_terms/10YRYIELDPYTH15M.pdf, https://history.pyth-lazer.dourolabs.app/history/v1/symbols?query=US10Y, https://query1.finance.yahoo.com/v8/finance/chart/ZN=F?interval=5m&range=60d, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KX10YRRATE15M
+- statistic: Stage 1: share of settled windows whose expiration value equals the strike. Stage 2: mean net return per $1 of the tie-winning side at the ask in minutes 1 and 2.
+- null: Tie share < 5%; mean net return <= 0.
+- procedure: Stage 1: read the rules of one settled market per tenor for precision, strike source and comparison word. If values carry three or more decimals, record a FAIL and stop. Otherwise count ties over all settled windows. Stage 2 only on a pass: choose the side from the rule text, not from returns, and score the later half of windows. Kalshi taker fee 0.07 x p x (1-p) per contract, multiplier read per series; Polymarket US at the documented API rate 0.0695 x p x (1-p), with the gateway's feeCoefficient (0.095 on 2026-12-24) reported as the conservative case.
+- data: Kalshi settled markets (strike, expiration value, result) and one-minute candles for the four KX*YRRATE15M series through the signed reader. · min n: 2000
+- pass: Stage 1: tie share at or above 5% with a day-clustered 95% lower bound above 4%. Stage 2: day-clustered 95% lower bound of mean net return above 0 on the later half, after Holm over four tenors.
+- controls: Windows with stale or missing feed values counted apart. Half hours with a scheduled release apart. No streak or late-price variable.
+- result origin/kalshi/status e2ccc8d, t1163.json
+- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1042 · updown5-streak-reversal
 
 **Claim.** After three or more 5-minute windows of a coin that settled the same way, the next 5-minute window settles the other way at least 52% of the time, scored on a one-minute average at each boundary as the venue does.
@@ -7845,7 +7873,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-90f8a505: not_supported — single-coin trusts bought 10% or more behind their coin, 20 sessions, against the coin after 2%: -3.93% a trade (median -2.78%, t -2.0, 299 trades in 95 months), halves -4.32% and -3.60%, without the best trust -5.21%; the trust alone -0.06%
 - note: pre-registered 2026-12-29 before any result. Prior 0.2. A pass earns a forward paper record, not money.
 
-## Inconclusive (78)
+## Inconclusive (79)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -9045,6 +9073,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b49_preferred_exday
 - result X-f4959610: inconclusive — PGX on its ex-day with the distribution added, less its hedge, against other first sessions of weeks: +9.2 bp (p 0.013, Holm 0.026, 90% interval +2.3 to +16.8), halves +18.1 and +0.3; the trade alone after 9 bp -9.6 bp (t -2.2), 212 ex-days
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1164 · kalshi-15m-yield-run-reversal
+
+**Claim.** On Kalshi's 15-minute Treasury yield markets, after three or more windows in a row went one way, the reversal side wins at least 1.5 points more often than its mid price one minute into the next window.
+
+- kind: market-structure · origin: user question 2026-12-28, PS-027, PS-029, T-965, paper sleeve other15
+- statistic: mean of 100 x (won or not) less the reversal side's mid in cents, all four series pooled; t is the smaller of window and day clustering. Beside it: the return after paying the ask and the taker fee, a resting bid under three fill rules, each series, run length, and runs of one or two
+- null: mean below 1.5c, or t below 2.24
+- procedure: mandel/live/kalshi_jobs/t1163_fx_yields.py, sha256 4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6, on the server's read-only reader. Windows from 2026-01-01 or the first listed day to 2026-12-21; a window that is not listed ends a run; price is the candle that ends 60 s in, two-sided and 5c wide or less. Read once, when the status is complete.
+- data: Kalshi listings, results and one-minute candles of KX2YRRATE15M, KX5YRRATE15M, KX10YRRATE15M and KX30YRRATE15M. No past price of these series has been read in this project. · min n: 1000
+- pass: mean at least 1.5c with t at least 2.24 (two tests of this family, 5% together), both halves above zero, at least three of the four series above zero. Refuted when mean + 1.96 SE is below 1.5c; else inconclusive. It pays a buyer only if the return after the ask and the fee is above zero with t at least 2.24. A pass earns a forward paper test, not money.
+- controls: The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue.
+- result origin/kalshi/status e2ccc8d, t1163.json
+- note: pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041.
 
 ## Untested (128)
 
@@ -10713,7 +10755,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (363)
+## Blocked (361)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15204,20 +15246,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: Paired books, forward only.
 - note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1041 · kalshi-15m-yield-flat-window-tie
-
-**Claim.** On Kalshi's 15-minute Treasury yield markets, settled values are rounded coarsely enough that at least 5% of windows end exactly at the strike, and the side that wins ties is offered in the first two minutes below its frequency by more than the fee.
-
-- kind: market-structure · origin: web sweep 2026-12-24 (treasuryladders): Flat windows in 15-minute yield markets, https://assets.kalshi.com/contract_terms/10YRYIELDPYTH15M.pdf, https://history.pyth-lazer.dourolabs.app/history/v1/symbols?query=US10Y, https://query1.finance.yahoo.com/v8/finance/chart/ZN=F?interval=5m&range=60d, https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KX10YRRATE15M
-- statistic: Stage 1: share of settled windows whose expiration value equals the strike. Stage 2: mean net return per $1 of the tie-winning side at the ask in minutes 1 and 2.
-- null: Tie share < 5%; mean net return <= 0.
-- procedure: Stage 1: read the rules of one settled market per tenor for precision, strike source and comparison word. If values carry three or more decimals, record a FAIL and stop. Otherwise count ties over all settled windows. Stage 2 only on a pass: choose the side from the rule text, not from returns, and score the later half of windows. Kalshi taker fee 0.07 x p x (1-p) per contract, multiplier read per series; Polymarket US at the documented API rate 0.0695 x p x (1-p), with the gateway's feeCoefficient (0.095 on 2026-12-24) reported as the conservative case.
-- data: Kalshi settled markets (strike, expiration value, result) and one-minute candles for the four KX*YRRATE15M series through the signed reader. · min n: 2000
-- pass: Stage 1: tie share at or above 5% with a day-clustered 95% lower bound above 4%. Stage 2: day-clustered 95% lower bound of mean net return above 0 on the later half, after Holm over four tenors.
-- controls: Windows with stale or missing feed values counted apart. Half hours with a scheduled release apart. No streak or late-price variable.
-- blocked on: Stage 1 is in mandel/live/kalshi_jobs/t1163_fx_yields.py and awaits the server round deploy/round_2026_12_29.sh.
-- note: pre-registered from the 2026-12-24 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1047 · queue-ahead-over-opening-flow-skip
 
 **Claim.** On live Kalshi coin streak bids, fills whose queue ahead at placement exceeds the contracts takers sold into our side in the same coin's first two minutes of the previous window have a 60-second markout at least 3c below the other fills of the same coin.
@@ -15720,34 +15748,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - blocked on: Quotes after notice; about 40 notices.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1163 · kalshi-15m-fx-run-reversal
-
-**Claim.** On Kalshi's 15-minute currency markets, after three or more windows in a row went one way, the reversal side wins at least 1.5 points more often than its mid price one minute into the next window.
-
-- kind: market-structure · origin: user question 2026-12-28, PS-027, PS-029, T-965, paper sleeve other15
-- statistic: mean of 100 x (won or not) less the reversal side's mid in cents, all four series pooled; t is the smaller of window and day clustering. Beside it: the return after paying the ask and the taker fee, a resting bid under three fill rules, each series, run length, and runs of one or two
-- null: mean below 1.5c, or t below 2.24
-- procedure: mandel/live/kalshi_jobs/t1163_fx_yields.py, sha256 4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6, on the server's read-only reader. Windows from 2026-01-01 or the first listed day to 2026-12-21; a window that is not listed ends a run; price is the candle that ends 60 s in, two-sided and 5c wide or less. Read once, when the status is complete.
-- data: Kalshi listings, results and one-minute candles of KXAUDUSD15M, KXUSDCAD15M, KXUSDJPY15M and KXUSDMXN15M. No past price of these series has been read in this project. · min n: 1000
-- pass: mean at least 1.5c with t at least 2.24 (two tests of this family, 5% together), both halves above zero, at least three of the four series above zero. Refuted when mean + 1.96 SE is below 1.5c; else inconclusive. It pays a buyer only if the return after the ask and the fee is above zero with t at least 2.24. A pass earns a forward paper test, not money.
-- controls: The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue.
-- blocked on: the server round deploy/round_2026_12_29.sh
-- note: pre-registered 2026-12-28 before any price was read. Prior 0.12. Euro and pound were read in PS-027 (-1.0c for a buyer on the euro) and are not pooled in.
-
-### T-1164 · kalshi-15m-yield-run-reversal
-
-**Claim.** On Kalshi's 15-minute Treasury yield markets, after three or more windows in a row went one way, the reversal side wins at least 1.5 points more often than its mid price one minute into the next window.
-
-- kind: market-structure · origin: user question 2026-12-28, PS-027, PS-029, T-965, paper sleeve other15
-- statistic: mean of 100 x (won or not) less the reversal side's mid in cents, all four series pooled; t is the smaller of window and day clustering. Beside it: the return after paying the ask and the taker fee, a resting bid under three fill rules, each series, run length, and runs of one or two
-- null: mean below 1.5c, or t below 2.24
-- procedure: mandel/live/kalshi_jobs/t1163_fx_yields.py, sha256 4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6, on the server's read-only reader. Windows from 2026-01-01 or the first listed day to 2026-12-21; a window that is not listed ends a run; price is the candle that ends 60 s in, two-sided and 5c wide or less. Read once, when the status is complete.
-- data: Kalshi listings, results and one-minute candles of KX2YRRATE15M, KX5YRRATE15M, KX10YRRATE15M and KX30YRRATE15M. No past price of these series has been read in this project. · min n: 1000
-- pass: mean at least 1.5c with t at least 2.24 (two tests of this family, 5% together), both halves above zero, at least three of the four series above zero. Refuted when mean + 1.96 SE is below 1.5c; else inconclusive. It pays a buyer only if the return after the ask and the fee is above zero with t at least 2.24. A pass earns a forward paper test, not money.
-- controls: The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue.
-- blocked on: the server round deploy/round_2026_12_29.sh
-- note: pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041.
-
 ### T-1166 · turn-model-against-the-price
 
 **Claim.** On Kalshi 15-minute BTC, ETH and SOL markets in 2026, after three or more same-way windows, the reversal side settles at least 1.5c above its first-minute mid in the third of runs T-1165's model ranks highest, and by at least 1.5c more than in the lowest third.
@@ -15775,6 +15775,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Other tests priced some of these weeks after runs of three; windows outside runs were read only for gaps and leans. The ask is that of the candle's close at the moment of the look, so the ask one minute later is printed too. Coinbase is not the settlement index. The January to October row is printed and proves nothing: the slopes come from it.
 - blocked on: the next server round (the job is built, tested and approved)
 - note: pre-registered 2026-12-29 before any price of this rule was read. Prior 0.12: the spread and fee take about 2c and only moves of about a unit or more clear it.
+
+### T-1170 · yen-15m-run-reversal-at-the-ask-forward
+
+**Claim.** On Kalshi's 15-minute dollar-yen market from 2026-12-29 to 2027-03-31, after three or more windows in a row went one way, buying the reversal side at the ask one minute into the next window makes money after the taker fee.
+
+- kind: market-structure · origin: T-1163
+- statistic: mean of 100 x (won) less the ask less the taker fee, cents a contract; t the smaller of window and day clustering
+- null: mean at or below zero, or t below 2.0
+- procedure: T-1163's rule, prices and scoring unchanged (mandel/live/kalshi_jobs/t1163_fx_yields.py) for KXUSDJPY15M on the new dates, read once after 2027-03-31.
+- data: Kalshi listings, results and one-minute candles through the server's read-only reader. · min n: 900
+- pass: mean above zero with t at least 2.0 and both halves above zero. The other three currencies are printed and decide nothing. A pass earns a small live test only on the user's word.
+- controls: Yen was picked after the read as the best of four series (+2.57c at the ask, t 1.7), so the old months prove nothing and only the new ones count. No early look.
+- blocked on: forward days to 2027-03-31
+- note: pre-registered 2026-12-29. Prior 0.15: the best of four usually falls back, and with an error near 1.5c only an edge of 3c is found reliably.
 
 ## Parked (28)
 

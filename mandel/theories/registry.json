@@ -44902,9 +44902,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "Stage 1 is in mandel/live/kalshi_jobs/t1163_fx_yields.py and awaits the server round deploy/round_2026_12_29.sh.",
-   "results": [],
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "origin/kalshi/status e2ccc8d, t1163.json"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "treasuryladders",
@@ -50338,9 +50340,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "the server round deploy/round_2026_12_29.sh",
-   "results": [],
+   "status": "supported",
+   "blocked_on": "",
+   "results": [
+    "origin/kalshi/status e2ccc8d, t1163.json"
+   ],
    "parent": "T-965",
    "notes": "pre-registered 2026-12-28 before any price was read. Prior 0.12. Euro and pound were read in PS-027 (-1.0c for a buyer on the euro) and are not pooled in."
   },
@@ -50367,9 +50371,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "the server round deploy/round_2026_12_29.sh",
-   "results": [],
+   "status": "inconclusive",
+   "blocked_on": "",
+   "results": [
+    "origin/kalshi/status e2ccc8d, t1163.json"
+   ],
    "parent": "T-965",
    "notes": "pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041."
   },
@@ -50518,6 +50524,31 @@
    "results": [],
    "parent": "T-1140",
    "notes": "pre-registered 2026-12-29 before any price of this rule was read. Prior 0.12: the spread and fee take about 2c and only moves of about a unit or more clear it."
+  },
+  {
+   "id": "T-1170",
+   "slug": "yen-15m-run-reversal-at-the-ask-forward",
+   "kind": "market-structure",
+   "claim": "On Kalshi's 15-minute dollar-yen market from 2026-12-29 to 2027-03-31, after three or more windows in a row went one way, buying the reversal side at the ask one minute into the next window makes money after the taker fee.",
+   "origin": [
+    "T-1163"
+   ],
+   "trial": {
+    "statistic": "mean of 100 x (won) less the ask less the taker fee, cents a contract; t the smaller of window and day clustering",
+    "null": "mean at or below zero, or t below 2.0",
+    "procedure": "T-1163's rule, prices and scoring unchanged (mandel/live/kalshi_jobs/t1163_fx_yields.py) for KXUSDJPY15M on the new dates, read once after 2027-03-31.",
+    "data": "Kalshi listings, results and one-minute candles through the server's read-only reader.",
+    "min_n": 900,
+    "pass": "mean above zero with t at least 2.0 and both halves above zero. The other three currencies are printed and decide nothing. A pass earns a small live test only on the user's word.",
+    "controls": "Yen was picked after the read as the best of four series (+2.57c at the ask, t 1.7), so the old months prove nothing and only the new ones count. No early look."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "forward days to 2027-03-31",
+   "results": [],
+   "parent": "T-1163",
+   "notes": "pre-registered 2026-12-29. Prior 0.15: the best of four usually falls back, and with an error near 1.5c only an edge of 3c is found reliably."
   }
  ]
 }
