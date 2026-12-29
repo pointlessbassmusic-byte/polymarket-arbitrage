@@ -2150,3 +2150,10 @@ mandel/archive/data/daily-events-BKLN.jsonl.gz
 mandel/archive/data/other-cef-prices-2026-12-27.jsonl.gz
 mandel/archive/data/other-cef-navs-2026-12-27.jsonl.gz
 mandel/archive/data/night-lag-2026-12-27.jsonl.gz
+mandel/archive/data/daily-history-PGX.jsonl.gz
+mandel/archive/data/daily-history-PSK.jsonl.gz
+mandel/archive/data/daily-history-PFF.jsonl.gz
+mandel/archive/data/daily-events-PGX.jsonl.gz
+mandel/archive/data/daily-events-PSK.jsonl.gz
+mandel/archive/data/daily-events-PFF.jsonl.gz
+mandel/archive/data/ssga-psk-nav.jsonl.gz

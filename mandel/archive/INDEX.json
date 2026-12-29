@@ -75358,6 +75358,157 @@
    "parked_reason": "",
    "in_git": false,
    "schema": ""
+  },
+  "daily-history-PSK": {
+   "name": "daily-history-PSK",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-PSK.jsonl.gz",
+   "created_at": "2026-12-29T01:05:16.123407+00:00",
+   "rows": 4345,
+   "bytes": 155344,
+   "sha256": "3050c0ae033c07157b477007e301f47bf023e02a0f229a515fb3c1bcaadc58a4",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PSK?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-PSK; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1253194200, \"instrumentType\": \"ETF\", \"longName\": \"State Street SPDR ICE Preferred Securities ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-PSK": {
+   "name": "daily-events-PSK",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-PSK.jsonl.gz",
+   "created_at": "2026-12-29T01:05:16.264240+00:00",
+   "rows": 142,
+   "bytes": 2590,
+   "sha256": "8d47a86ec11d84aef894492f9b6489a0fdaa9f1890dafe3b88c99e50f24395df",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PSK?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-PSK); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1253194200, \"instrumentType\": \"ETF\", \"longName\": \"State Street SPDR ICE Preferred Securities ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-PFF": {
+   "name": "daily-history-PFF",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-PFF.jsonl.gz",
+   "created_at": "2026-12-29T01:05:17.885898+00:00",
+   "rows": 4967,
+   "bytes": 184343,
+   "sha256": "187f88bafc21d75072511c6456acacfe2af974130c974164d667e86d02bf1064",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PFF?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-PFF; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1175261400, \"instrumentType\": \"ETF\", \"longName\": \"iShares Preferred and Income Securities ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-PFF": {
+   "name": "daily-events-PFF",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-PFF.jsonl.gz",
+   "created_at": "2026-12-29T01:05:17.952780+00:00",
+   "rows": 236,
+   "bytes": 4217,
+   "sha256": "e4a0a54851d10b72dfb0ec9fe5610080bfd2703edf326ef11556cff0ae562d01",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PFF?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-PFF); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1175261400, \"instrumentType\": \"ETF\", \"longName\": \"iShares Preferred and Income Securities ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-PGX": {
+   "name": "daily-history-PGX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-PGX.jsonl.gz",
+   "created_at": "2026-12-29T01:05:42.300555+00:00",
+   "rows": 4756,
+   "bytes": 160481,
+   "sha256": "1e6534158e1670b47dc9392b0a8461bc33c46a90704216d8c17258179c2236fa",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PGX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-PGX; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1201789800, \"instrumentType\": \"ETF\", \"longName\": \"Invesco Preferred ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-PGX": {
+   "name": "daily-events-PGX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-PGX.jsonl.gz",
+   "created_at": "2026-12-29T01:05:42.440846+00:00",
+   "rows": 224,
+   "bytes": 3947,
+   "sha256": "2b38480a73a02ea15e01409cad8ee48490705d388624673401f4701272dd15e7",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PGX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-PGX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1201789800, \"instrumentType\": \"ETF\", \"longName\": \"Invesco Preferred ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "intl-updown5-books-late-2026-04-05": {
+   "name": "intl-updown5-books-late-2026-04-05",
+   "kind": "data",
+   "path": "mandel/archive/data/intl-updown5-books-late-2026-04-05.jsonl.gz",
+   "created_at": "2026-12-29T01:07:30.637219+00:00",
+   "rows": 89233,
+   "bytes": 10835124,
+   "sha256": "c46e31555d59ca8fe467a17fb4661dbebdba65ed66686035755a30ad462bd38d",
+   "tags": [
+    "crypto",
+    "reference-only",
+    "updown5"
+   ],
+   "recipe": "python3 -m mandel.data.updown5_books <dir> late: https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets at 42d917dc8e3205dde8ac909792af0cce2d715c9f, CC0, seconds 195 to 245",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "as intl-updown5-books-2026-04-05"
+  },
+  "ssga-psk-nav": {
+   "name": "ssga-psk-nav",
+   "kind": "data",
+   "path": "mandel/archive/data/ssga-psk-nav.jsonl.gz",
+   "created_at": "2026-12-29T01:07:30.772235+00:00",
+   "rows": 4349,
+   "bytes": 47268,
+   "sha256": "be0fb1dc81a1a1a2b6fcc52fd15648a75018539890b0893db7730f8c05fee297",
+   "tags": [
+    "T-1156",
+    "nav",
+    "preferred",
+    "ssga"
+   ],
+   "recipe": "mandel.data.ssga_nav.fetch_psk(): SSGA navhist-us-en-psk.xlsx (keyless)",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {day, nav (USD per share, published that evening)}"
   }
  }
 }

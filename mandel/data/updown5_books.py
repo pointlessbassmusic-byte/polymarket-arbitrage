@@ -6,7 +6,9 @@ One row a window: seconds 0 to 125 after the open, both tokens' best bid and ask
 Also Coinbase five-minute candles for HYPE and BNB, used only to check the recorded outcomes. Both bundles stay local
 (size; Coinbase's terms). Needs pyarrow, which nothing else in Mandel does:
 
-    python3 -m mandel.data.updown5_books <directory with the parquet files>
+    python3 -m mandel.data.updown5_books <directory with the parquet files> [late]
+
+"late" stores only seconds 195 to 245 of the same files (T-1145).
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ import numpy as np
 
 REPO, REV = "kachoio/polymarket-5-minute-crypto-up-down-markets", "42d917dc8e3205dde8ac909792af0cce2d715c9f"
 BOOKS, CANDLES, LAST_S = "intl-updown5-books-2026-04-05", "coinbase-5m-HYPE-BNB-2026-04-05", 125
+LATE, LATE_S = "intl-updown5-books-late-2026-04-05", (195, 245)      # T-1145: the same files, the last looks
 SHA = {"bnb_markets": "a92e99a096b70ddb", "bnb_ticks": "1958c9643a15add7", "btc_markets": "8e0ed78021bd98d3", "btc_ticks": "173760b951ac0a2c",
        "doge_markets": "4f88f876c9c8f3ae", "doge_ticks": "7fabd65d9af567ca", "eth_markets": "c933f18b7d3f712c", "eth_ticks": "381ab9177bbaaa6e",
        "hype_markets": "ec4d69203f581cc2", "hype_ticks": "f99e833ba91bde24", "sol_markets": "4cd0112dd1a9f12f", "sol_ticks": "adc6146a85821582",
@@ -29,11 +32,11 @@ COINS = ("btc", "eth", "sol", "xrp", "doge", "hype", "bnb")
 iso = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def rows_of(coin: str, starts: list, outcomes: list, ids: list, tick_ids: np.ndarray, t: np.ndarray, px: np.ndarray):
+def rows_of(coin: str, starts: list, outcomes: list, ids: list, tick_ids: np.ndarray, t: np.ndarray, px: np.ndarray, first: int = 0, last: int = LAST_S):
     """px: (n, 4) of bu, au, bd, ad. tick_ids index into ids. Windows with no tick in the span still give a row."""
     st = np.array([starts[i] for i in range(len(ids))], dtype=np.int64)
     sec = t - st[tick_ids]
-    keep = (sec >= 0) & (sec <= LAST_S)
+    keep = (sec >= first) & (sec <= last)
     k, s, p = tick_ids[keep], sec[keep], np.rint(np.nan_to_num(px[keep], nan=0.0) * 1000).astype(np.int64)
     o = np.lexsort((s, k))
     k, s, p = k[o], s[o], p[o]
@@ -45,7 +48,7 @@ def rows_of(coin: str, starts: list, outcomes: list, ids: list, tick_ids: np.nda
                "value": {"coin": coin, "t": w, "outcome": outcomes[i], "s": s[a:b].tolist(), "bu": q[:, 0].tolist(), "au": q[:, 1].tolist(), "bd": q[:, 2].tolist(), "ad": q[:, 3].tolist()}}
 
 
-def books(folder: Path):
+def books(folder: Path, first: int = 0, last: int = LAST_S):
     import pyarrow.compute as pc
     import pyarrow.parquet as pq
     for name, want in SHA.items():
@@ -59,7 +62,7 @@ def books(folder: Path):
         idx = pc.index_in(k["condition_id"], value_set=m["condition_id"].combine_chunks()).to_numpy()
         px = np.column_stack([k[x].to_numpy() for x in ("bu", "au", "bd", "ad")])
         ok = ~np.isnan(idx.astype(float))
-        yield from rows_of(c, starts, m["outcome"].to_pylist(), ids, idx[ok].astype(np.int64), k["t"].to_numpy()[ok], px[ok])
+        yield from rows_of(c, starts, m["outcome"].to_pylist(), ids, idx[ok].astype(np.int64), k["t"].to_numpy()[ok], px[ok], first, last)
 
 
 def candles(lo: int = 1775347200, hi: int = 1779148800):
@@ -78,6 +81,10 @@ def candles(lo: int = 1775347200, hi: int = 1779148800):
 if __name__ == "__main__":
     from mandel.archive import Archive
     A = Archive()
+    if sys.argv[2:] == ["late"]:
+        print(A.store(LATE, kind="data", rows=books(Path(sys.argv[1]), *LATE_S), in_git=False, tags=["crypto", "updown5", "reference-only"],
+                      recipe=f"python3 -m mandel.data.updown5_books <dir> late: https://huggingface.co/datasets/{REPO} at {REV}, CC0, seconds {LATE_S[0]} to {LATE_S[1]}", schema="as " + BOOKS))
+        raise SystemExit
     print(A.store(CANDLES, kind="data", rows=candles(), in_git=False, tags=["crypto", "coinbase"], recipe="python3 -m mandel.data.updown5_books: Coinbase Exchange public candles, granularity 300, 2026-04-05..05-18"))
     print(A.store(BOOKS, kind="data", rows=books(Path(sys.argv[1])), in_git=False, tags=["crypto", "updown5", "reference-only"],
                   recipe=f"python3 -m mandel.data.updown5_books <dir>: https://huggingface.co/datasets/{REPO} at {REV}, CC0", schema="value = {coin, t (window start), outcome (inferred by the recorder), s (seconds), bu, au, bd, ad (tenths of a cent)}"))
