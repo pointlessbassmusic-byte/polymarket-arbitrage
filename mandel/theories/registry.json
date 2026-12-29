@@ -50444,11 +50444,15 @@
     "pass": "mean above zero with t at least 2.24 and both halves above zero.",
     "controls": "Shares listed today only; a short needs a borrow, not charged. The opposite trade, ordinary nights and the return less SPY are printed and decide nothing."
    },
-   "experiments": [],
+   "experiments": [
+    "b52_weekend_coin_shares"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-ad95bb94"
+   ],
    "parent": "T-613",
    "notes": "pre-registered 2026-12-29 before any result. Prior 0.1. A pass earns a forward paper record, not money."
   },
@@ -50471,11 +50475,15 @@
     "pass": "mean and median above zero, t at least 2.24, both halves above zero, and above zero without the best trust; at least 20 months.",
     "controls": "Closed trusts are missing. The coin is a benchmark: a trade without a coin short carries the coin's risk, and the trust alone is printed. Closing prints in thin books can bounce, hence the entry at the next open and the 2% cost. The conversion to a fund, which closed the gaps, happens once."
    },
-   "experiments": [],
+   "experiments": [
+    "b52_trust_discount"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-90f8a505"
+   ],
    "parent": "T-1077",
    "notes": "pre-registered 2026-12-29 before any result. Prior 0.2. A pass earns a forward paper record, not money."
   }
