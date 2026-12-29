@@ -72,9 +72,8 @@ def test_the_premium_trade_starts_a_day_late_and_counts_events_first():
         for j in range(3):
             psk[ds[i + j]] = [40.4, 40.4, 1e6, 0.0]
     r = B.premium(psk, pgx, nav)
-    assert r["events"] == r["rich"] >= 55
-    if r["events"] >= 60:
-        assert r["net"]["mean"] == pytest.approx(0.4 / 40.4 - 0.002, abs=1e-6) and r["one_session_later"]["mean"] == pytest.approx(0.4 / 40.4 - 0.002, abs=1e-6)
+    assert r["events"] == r["rich_events"] >= 60
+    assert r["net"]["mean"] == pytest.approx(0.4 / 40.4 - 0.002, abs=1e-6) and r["one_session_later"]["mean"] == pytest.approx(0.4 / 40.4 - 0.002, abs=1e-6)
     few = B.premium({d: v for d, v in psk.items() if d < date(2016, 1, 1)}, pgx, nav)
     assert few["events"] < 60 and "net" not in few
     psk = {d: [v[0], v[1], 100, 0.0] for d, v in psk.items()}

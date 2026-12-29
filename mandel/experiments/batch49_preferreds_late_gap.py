@@ -191,7 +191,7 @@ def premium(psk: dict, pgx: dict, nav: dict) -> dict:
             i += 6                                                     # the next look is the close this trade ends on
         else:
             i += 1
-    res = {"events": len(sig), "rich": sum(g > 0 for _, g in sig), "thin_or_no_value_days": int(np.isnan(q).sum())}
+    res = {"events": len(sig), "rich_events": sum(g > 0 for _, g in sig), "thin_or_no_value_days": int(np.isnan(q).sum())}
     if len(sig) < 60:
         return res
     P, G = np.array([psk[d] for d in days], float), np.array([pgx[d] for d in days], float)
