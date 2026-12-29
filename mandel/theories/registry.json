@@ -41922,9 +41922,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_29.sh).",
-   "results": [],
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "origin/kalshi/status f63b149, speed.json"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "samepayoff",
@@ -41970,9 +41972,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_29.sh).",
-   "results": [],
+   "status": "inconclusive",
+   "blocked_on": "",
+   "results": [
+    "origin/kalshi/status f63b149, speed.json"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "samepayoff",
@@ -42216,9 +42220,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_29.sh).",
-   "results": [],
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "origin/kalshi/status f63b149, speed.json"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "samepayoff",
@@ -51346,11 +51352,15 @@
     "pass": "difference at most -0.004 with the upper 95% bound below 0, same sign in all four coins (a simulated random walk gives -0.0095 at 30 s)",
     "controls": "Every input is stamped at or before the look. Clustered by day. Coarse decimals make ties likelier in SOL and XRP, so ties are counted. A miss points to a clock or basis fault, to be fixed before T-976 is read; a pass says nothing about whether any price ignores the average."
    },
-   "experiments": [],
+   "experiments": [
+    "b54_partial_average"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-88674680"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "openhead",

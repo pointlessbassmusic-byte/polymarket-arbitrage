@@ -63,8 +63,8 @@ def main() -> None:
     from mandel.archive import Archive
     A, by = Archive(), defaultdict(set)
     for r in A.load(SETTLED):
-        v = r["value"]
-        if v["status"] == "settled":
+        v = r.get("value", r)
+        if v.get("status") == "settled":
             by[(v["asset"], (v["end"] - 1) // 86400)].add(v["end"])
     with ThreadPoolExecutor(4) as ex:
         got = [x for p in ex.map(part, [(c, d, sorted(e)) for (c, d), e in sorted(by.items())]) for x in p]

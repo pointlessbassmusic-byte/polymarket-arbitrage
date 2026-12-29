@@ -51,9 +51,9 @@ def windows(archive) -> tuple:
     S = {(r["value"]["coin"], r["value"]["end"]): r["value"]["close"] for r in archive.load(NAME)}
     out, ties = [], 0
     for r in archive.load(SETTLED):
-        v = r["value"]
-        k = (v["asset"], v["end"])
-        if v["status"] != "settled" or k not in S or not v.get("candles") or not v.get("settlement") or not v.get("price_to_beat"):
+        v = r.get("value", r)
+        k = (v.get("asset"), v.get("end"))
+        if v.get("status") != "settled" or k not in S or not v.get("candles") or not v.get("settlement") or not v.get("price_to_beat"):
             continue
         s, b = float(v["settlement"]), float(v["price_to_beat"])
         ties += s == b
