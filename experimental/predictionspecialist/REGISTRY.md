@@ -698,6 +698,8 @@ Registered 2026-12-25. Parent: PS-033 (open maker question); PS-036 (every taker
 - **timing**: The recorder began at 2026-12-25 08:02Z, minutes before this row was committed; only row and window counts were looked at.
 - **data**: gateway.polymarket.us, keyless, /v1/markets/{slug}/book and /bbo, 8 reads every 10 s; a 401 or 403 ends it, a 429 pauses it 5 minutes. Neither view exists before about 22 s into a window (watched live on 2026-12-25: 404 until then).
 
+*Amendment (before data)* {'at': '2026-12-29', 'number': 1, 'registered_before': 'any return was read; only counts per cell were looked at', 'text': "The minimum is per cell, and at 00:36Z on 2026-12-29 the favourite (1,934 orders, 1,262 strict fills) and the underdog (1,922, 1,478) had met it on the fifth UTC day, while the streak reversal had 496 orders and 336 strict fills. Each cell is scored once, when it reaches its own minimum: favourite and underdog now, with the streak cell's returns not printed; the streak reversal at 1,500 orders and 500 strict fills, or 'too few' on 2027-01-10. The scoring code, bars and rows are unchanged."}
+
 ## PS-038 kalshi-hourly-long-run-reversal-sol-xrp
 
 Registered 2026-12-25. Parent: T-1071 (twin: same judged cell, same bar, one read serves both); PS-035 / T-1070. Family: one judged cell; the rest is reported only.
