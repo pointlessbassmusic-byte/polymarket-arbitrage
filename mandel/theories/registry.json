@@ -49158,9 +49158,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.",
-   "results": [],
+   "status": "inconclusive",
+   "blocked_on": "",
+   "results": [
+    "origin/kalshi/status 17983da, t1139.json"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "coingap",
@@ -49206,9 +49208,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.",
-   "results": [],
+   "status": "supported",
+   "blocked_on": "",
+   "results": [
+    "origin/kalshi/status 17983da, t1140.json"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "coingap",
@@ -49302,9 +49306,11 @@
    },
    "experiments": [],
    "testable_now": false,
-   "status": "blocked",
-   "blocked_on": "The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.",
-   "results": [],
+   "status": "not_supported",
+   "blocked_on": "",
+   "results": [
+    "origin/kalshi/status 17983da, t1140.json"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "coingap",
@@ -50486,6 +50492,32 @@
    ],
    "parent": "T-1077",
    "notes": "pre-registered 2026-12-29 before any result. Prior 0.2. A pass earns a forward paper record, not money."
+  },
+  {
+   "id": "T-1169",
+   "slug": "own-move-at-the-ask-later-months",
+   "kind": "underlying-strategy",
+   "claim": "On Kalshi 15-minute BTC, ETH and SOL markets from 2026-10-28 to 12-26, at minute 3 and outside runs of three, buying at the ask the side that T-1140's frozen slopes say is worth more than the ask and the taker fee makes money after that fee.",
+   "origin": [
+    "T-1140",
+    "T-1139"
+   ],
+   "trial": {
+    "statistic": "mean of 100 x (won) less the ask less the taker fee, cents a contract, one row a purchase; t the smaller of window and day clustering",
+    "null": "mean at or below zero, or t below 2.0",
+    "procedure": "mandel/live/kalshi_jobs/t1169_own_price.py, sha256 e47ec920f090a9e59cef464d08951d83d2423b0ebb442654287745cfec3bb943; moves from t1169_moves.json, sha256 a12fef72d534e7659fe952d1146fdc38b1c2bf73f38181714fd162e54a4f7752. Slopes 0.03086 (own) and 0.01643 (peers) are T-1140's, fitted on January to October. Read once, when the status is complete.",
+    "data": "Kalshi results (PS-039's list) and one-minute candles through the server's read-only reader; Coinbase one-minute candles.",
+    "min_n": 400,
+    "pass": "mean above zero with t at least 2.0, 400 purchases, both halves above zero. Fewer than 400: inconclusive. A pass earns a paper copy on the live book, not money.",
+    "controls": "Other tests priced some of these weeks after runs of three; windows outside runs were read only for gaps and leans. The ask is that of the candle's close at the moment of the look, so the ask one minute later is printed too. Coinbase is not the settlement index. The January to October row is printed and proves nothing: the slopes come from it."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "the next server round (the job is built, tested and approved)",
+   "results": [],
+   "parent": "T-1140",
+   "notes": "pre-registered 2026-12-29 before any price of this rule was read. Prior 0.12: the spread and fee take about 2c and only moves of about a unit or more clear it."
   }
  ]
 }

@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `efbd61a48531f68e`). 1102 theories. supported 96, not_supported 406, inconclusive 77, untested 130, blocked 365, parked 28.
+Rendered from `registry.json` (hash `776926b17d05e8ce`). 1103 theories. supported 97, not_supported 409, inconclusive 78, untested 128, blocked 363, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (96)
+## Supported (97)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1488,6 +1488,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-e40af832: error — harness raised KeyError
 - result X-c67c9919: supported — fund value up 1% or more and price up less than half of it, bought next open, held five sessions: +9.6 bp a trade over the other funds after 30 bp of cost (t 2.5, 17899 trades, 337 months); halves +20.2 / +1.8; without the comparison +30.5 bp. Dead funds are missing
 
+### T-1140 · kxcoin15m-own-vs-common-move-price-weight
+
+**Claim.** On Kalshi 15-minute BTC, ETH and SOL markets at minute 3, outside runs of three, the coin's own part of the in-window move predicts the result beyond the coin's mid with a positive sign, and more strongly than the common part does.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-28 (coingap): Split the move into a common part and an own part: which one does the price underweight?, https://arxiv.org/pdf/1609.02395, https://arxiv.org/pdf/1810.04383, https://ideas.repec.org/p/hal/journl/hal-00998274.html, https://arxiv.org/pdf/2112.13213
+- statistic: Regression of (result less mid) on z_own and z_common, one row a coin-window, clustered by window. Judged: the z_own slope, and z_own less z_common.
+- null: z_own slope at or below zero, or not larger than the z_common slope.
+- procedure: 1. For each coin z = log(price at minute 3 over the start value), divided by the coin's volatility (root mean square of its last 96 quarter-hour returns before the window) times the square root of the share of the window left. 2. z_common = mean z of the other two coins. z_own = the coin's z less z_common. 3. The mid is that of the candle ending at minute 3, book 3c wide or less. 4. Fit nothing: two fixed regressors and a constant. 5. Reported: the weight the price itself gives the peers (regress the logit of the mid on both parts) beside the weight the results give them; minutes 2 and 4; gaps of 20c or more apart. 6. Leave out coin-windows after three or more same-way windows; print them apart.
+- data: Coinbase Exchange one-minute candles for the moves (stored for 2026). Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. Start value: the Coinbase four-price mean of the minute stamped open-60. · min n: 30000
+- pass: z_own slope above zero with t at least 2.0 AND z_own less z_common above zero with t at least 2.0, both signs the same in both halves by date and in at least two of three coins. Holm with the gap test on the same rows.
+- controls: Coinbase candle stamped open+120, Kalshi candle ending open+180. Placebo: the own part of the window before. Coinbase differs from the settlement index, which pushes both slopes toward zero, so a null does not prove the price right. A pass is a mechanism, no trade.
+- result origin/kalshi/status 17983da, t1140.json
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1165 · which-15m-runs-turn
 
 **Claim.** Among 15-minute windows of five coins in 2026 that open after three or more same-way windows, the third a model fitted on bitcoin in 2022 to 2025 ranks highest turns at least 1 point more often than the third with the largest runs.
@@ -1503,7 +1517,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-29578005: supported — 15-minute windows after a run, five coins in 2026: the model's top third turned 57.6% of the time, the biggest third by size 55.5%, all 54.0%, the model's bottom third 50.5%; difference +2.13 points (+0.82 to +3.44), halves +2.41 and +1.85. Direction only
 - note: pre-registered 2026-12-29 before any share was read. Prior 0.25.
 
-## Not Supported (406)
+## Not Supported (409)
 
 ### T-02 · longshot-bias
 
@@ -7727,6 +7741,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-07e0eb42: error — harness raised KeyError
 - result X-ab551d46: not_supported — price against value over the five sessions before a fund goes ex-dividend: +14.2 bp (t 4.3), -15.8 bp after 30 bp of cost, 48054 events in 338 months; halves net -19.9 / -13.5; the five sessions from the ex day +7.1 bp. Dead funds are missing
 
+### T-1142 · coin-gap-left-behind-skip
+
+**Claim.** On Kalshi 15-minute BTC, ETH and SOL gaps of 20c or more, bets where the peers moved and the coin stayed (coin's own absolute z under half that of the peers) settle at least 3c worse against the mid than bets where the coin itself moved.
+
+- kind: market-structure · origin: web sweep 2026-12-28 (coingap): Broke away or left behind: skip the gap when the peers did the moving, https://t2r2.star.titech.ac.jp/rrws/file/CTT100941776/ATD100000413/, https://ideas.repec.org/a/eee/empfin/v74y2023ics0927539823000956.html, https://research-information.bris.ac.uk/en/publications/cross-cryptocurrency-return-predictability/, https://eprints.soton.ac.uk/504578/
+- statistic: Mean of (result less mid) in left-behind gaps minus that in own-move gaps, cents, reweighted to the same 10c bands of the leaning side's mid, clustered by window.
+- null: Difference at or above zero.
+- procedure: 1. Signals of the live rule. 2. z per coin at the look, as in the own and common split. 3. Left behind: absolute own z below half of the absolute mean peer z. Own move: the reverse, own above twice the peers. Others are counted and left out. 4. Frozen before any price is read. 5. Compare within 10c bands of the leaning side's mid, weighted by the left-behind count; print the raw difference too. 6. If it passes, a forward shadow on the live signals: the bot keeps placing, and the skip is scored on every order placed, filled or not.
+- data: Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. Coinbase one-minute candles for z. · min n: 1500
+- pass: At least 500 signals in each group, difference at most -3c with t at most -2.0, same sign in both halves, and the left-behind mean below zero. Fewer than 500 in a group: inconclusive. Forward shadow before any change: at least 800 placed orders, removed orders' mean below zero.
+- controls: Read only after the gap test. A rule for live orders may only skip, cancel or shrink; this one skips. Judged on every order placed, since strict fills start as losses and make any skip look good. With an error near 1.9c only a difference of 4 to 5c is found reliably.
+- result origin/kalshi/status 17983da, t1140.json
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1145 · intl-updown5-late-gap-lean
 
 **Claim.** On the international venue's 5-minute coin markets (read-only reference), XRP, DOGE, HYPE and BNB sides that stand 25c or more from the mean of BTC, ETH and SOL at 200, 220 or 240 seconds settle at least 1c above their mid.
@@ -7787,7 +7815,37 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-4f916d73: not_supported — PSK against PGX over five sessions after a 0.30 point gap to its published value, net of 0.20%: -9.2 bp (t -2.1, 73 events), halves -10.0 and -8.4, one session later -12.7
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (77)
+### T-1167 · weekend-bitcoin-move-monday-coin-shares
+
+**Claim.** On the first session after a weekend in which bitcoin moved 2% or more, an equal basket of coin shares (COIN, MARA, RIOT, CLSK, HUT, MSTR) goes on in that direction from the open to the close by more than its 0.2% trading cost, 2022 to 2026.
+
+- kind: underlying-strategy · origin: own idea 2026-12-29, T-613, T-556
+- statistic: mean open-to-close return of the basket times the sign of the weekend move, less 0.2%; one count a weekend
+- null: mean at or below zero, or t below 2.24
+- procedure: mandel/experiments/batch52_own_ideas.py, sha256 b2fc502f801c1d10c389c9636eac09a554dd12f0bdea812e0cd505580df7bf55. Weekend: three nights or more without a session. Move: Coinbase BTC-USD from the last 16:00 to 09:29 New York. Entry at the open, exit at the close.
+- data: Coinbase one-minute candles, Yahoo daily bars adjusted for splits. · min n: 80
+- pass: mean above zero with t at least 2.24 and both halves above zero.
+- controls: Shares listed today only; a short needs a borrow, not charged. The opposite trade, ordinary nights and the return less SPY are printed and decide nothing.
+- harness: b52_weekend_coin_shares
+- result X-ad95bb94: not_supported — coin shares, open to close on the first session after a weekend with a bitcoin move of 2% or more, in its direction, after 0.2%: -0.20% (t -0.4, 118 weekends), halves +0.00% and -0.40%; less SPY -0.18%; ordinary nights -0.34% (n 272)
+- note: pre-registered 2026-12-29 before any result. Prior 0.1. A pass earns a forward paper record, not money.
+
+### T-1168 · single-coin-trust-lags-its-coin
+
+**Claim.** When a Grayscale single-coin trust quoted over the counter has fallen 10% or more behind its coin against the average of the past 126 sessions, buying it at the next open and holding 20 sessions beats the coin by more than a 2% trading cost.
+
+- kind: underlying-strategy · origin: own idea 2026-12-29, T-1077, T-1136
+- statistic: mean of the trust's return less the coin's return less 2%, clustered by month
+- null: mean at or below zero, or t below 2.24
+- procedure: mandel/experiments/batch52_own_ideas.py, sha256 b2fc502f801c1d10c389c9636eac09a554dd12f0bdea812e0cd505580df7bf55. 14 trusts, one position a trust at a time, median dollar volume of 20 sessions at least 25,000; days stop when a trust became an exchange-traded fund (dates of four from memory: GBTC, ETHE, GSOL, GLNK).
+- data: Yahoo daily bars of the trusts, Coinbase daily candles of the coins. · min n: 40
+- pass: mean and median above zero, t at least 2.24, both halves above zero, and above zero without the best trust; at least 20 months.
+- controls: Closed trusts are missing. The coin is a benchmark: a trade without a coin short carries the coin's risk, and the trust alone is printed. Closing prints in thin books can bounce, hence the entry at the next open and the 2% cost. The conversion to a fund, which closed the gaps, happens once.
+- harness: b52_trust_discount
+- result X-90f8a505: not_supported — single-coin trusts bought 10% or more behind their coin, 20 sessions, against the coin after 2%: -3.93% a trade (median -2.78%, t -2.0, 299 trades in 95 months), halves -4.32% and -3.60%, without the best trust -5.21%; the trust alone -0.06%
+- note: pre-registered 2026-12-29 before any result. Prior 0.2. A pass earns a forward paper record, not money.
+
+## Inconclusive (78)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -8944,6 +9002,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
+### T-1139 · kxcoin15m-gap20-lean-unread-2026-jan-oct
+
+**Claim.** On Kalshi 15-minute BTC, ETH and SOL markets from 2026-01-01 to 2026-10-27, at the first look at minutes 2, 3 or 4 where a coin's mid stands 20c or more from the mean of the other two, the side it leans to settles at least 1.5c above its own mid.
+
+- kind: market-structure · origin: web sweep 2026-12-28 (coingap): The live gap rule on ten months nobody has read, https://www.economics.ku.dk/research/publications/wp/dp_2009/0914.pdf, https://arxiv.org/pdf/1810.04383, https://arxiv.org/pdf/2602.19520, https://arxiv.org/pdf/2607.26245
+- statistic: Mean of (100 if the leaning side wins, else 0) less its mid at the look, cents, one row a signal, clustered by window; a day-block error beside it.
+- null: Mean at or below zero.
+- procedure: 1. Every UTC day with all three books. 2. Looks at the close of the candles that end 2, 3 and 4 minutes after the open. 3. All three books two-sided and 3c wide or less. 4. First look with a gap of 20c or more and the leaning side's ask from 10c to 90c. 5. Leave out coins whose last three windows went the same way or are not all known, as the live bot does. 6. One judged number, three coins pooled. 7. Same-price twin: same coin, minute and month, no run, leaning side's mid within 2c, gap under 10c; signal mean less the mean of its twins. 8. Reported, not judged: a bid at the best bid for two minutes with no fee on strict fills, touch fills and every order; the ask with the taker fee 0.07 p (1-p); each coin; each quarter.
+- data: Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. · min n: 3500
+- pass: Mean at least +1.5c with t at least 2.0, above zero in both halves by date, AND the signal-less-twin difference above zero. If the twin difference is not above zero, the finding is a favourite effect and does not support the gap rule. Mean below +0.5c with an upper 95% bound under 1.5c is a refutation for these three coins. Anything else is inconclusive.
+- controls: Rule frozen from the live code before the job. Windows from 2026-10-28 on are never pooled in. t is the smaller of the window-clustered and day-block values. The other six coins of the live arm are not judged; a verdict here speaks for BTC, ETH and SOL only. With an error near 0.75c, a true 1.5c passes about half the time and a true 2.5c about nine times in ten. A failure is reported to the user as evidence against the arm in these coins; a pass raises no size.
+- result origin/kalshi/status 17983da, t1139.json
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1154 · pref-etf-january-vs-trailing-mix
 
 **Claim.** An equal-weight mix of PGX and PSK beats its own trailing mix of IEF, LQD, SPY and XLF from the last December close to the last January close by at least 0.50 percentage points on average over the Januaries 2010 to 2026, net of 0.20%.
@@ -8974,7 +9046,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-f4959610: inconclusive — PGX on its ex-day with the distribution added, less its hedge, against other first sessions of weeks: +9.2 bp (p 0.013, Holm 0.026, 90% interval +2.3 to +16.8), halves +18.1 and +0.3; the trade alone after 9 bp -9.6 bp (t -2.2), 212 ex-days
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (130)
+## Untested (128)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10641,33 +10713,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1167 · weekend-bitcoin-move-monday-coin-shares
-
-**Claim.** On the first session after a weekend in which bitcoin moved 2% or more, an equal basket of coin shares (COIN, MARA, RIOT, CLSK, HUT, MSTR) goes on in that direction from the open to the close by more than its 0.2% trading cost, 2022 to 2026.
-
-- kind: underlying-strategy · origin: own idea 2026-12-29, T-613, T-556
-- statistic: mean open-to-close return of the basket times the sign of the weekend move, less 0.2%; one count a weekend
-- null: mean at or below zero, or t below 2.24
-- procedure: mandel/experiments/batch52_own_ideas.py, sha256 b2fc502f801c1d10c389c9636eac09a554dd12f0bdea812e0cd505580df7bf55. Weekend: three nights or more without a session. Move: Coinbase BTC-USD from the last 16:00 to 09:29 New York. Entry at the open, exit at the close.
-- data: Coinbase one-minute candles, Yahoo daily bars adjusted for splits. · min n: 80
-- pass: mean above zero with t at least 2.24 and both halves above zero.
-- controls: Shares listed today only; a short needs a borrow, not charged. The opposite trade, ordinary nights and the return less SPY are printed and decide nothing.
-- note: pre-registered 2026-12-29 before any result. Prior 0.1. A pass earns a forward paper record, not money.
-
-### T-1168 · single-coin-trust-lags-its-coin
-
-**Claim.** When a Grayscale single-coin trust quoted over the counter has fallen 10% or more behind its coin against the average of the past 126 sessions, buying it at the next open and holding 20 sessions beats the coin by more than a 2% trading cost.
-
-- kind: underlying-strategy · origin: own idea 2026-12-29, T-1077, T-1136
-- statistic: mean of the trust's return less the coin's return less 2%, clustered by month
-- null: mean at or below zero, or t below 2.24
-- procedure: mandel/experiments/batch52_own_ideas.py, sha256 b2fc502f801c1d10c389c9636eac09a554dd12f0bdea812e0cd505580df7bf55. 14 trusts, one position a trust at a time, median dollar volume of 20 sessions at least 25,000; days stop when a trust became an exchange-traded fund (dates of four from memory: GBTC, ETHE, GSOL, GLNK).
-- data: Yahoo daily bars of the trusts, Coinbase daily candles of the coins. · min n: 40
-- pass: mean and median above zero, t at least 2.24, both halves above zero, and above zero without the best trust; at least 20 months.
-- controls: Closed trusts are missing. The coin is a benchmark: a trade without a coin short carries the coin's risk, and the trust alone is printed. Closing prints in thin books can bounce, hence the entry at the next open and the 2% cost. The conversion to a fund, which closed the gaps, happens once.
-- note: pre-registered 2026-12-29 before any result. Prior 0.2. A pass earns a forward paper record, not money.
-
-## Blocked (365)
+## Blocked (363)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15548,34 +15594,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The second half of the history earned +1.8 bp net (t 0.4), so a pass is unlikely. Scored from daily bars; no paper orders.
 - blocked on: 1,500 new trades, roughly two years
 
-### T-1139 · kxcoin15m-gap20-lean-unread-2026-jan-oct
-
-**Claim.** On Kalshi 15-minute BTC, ETH and SOL markets from 2026-01-01 to 2026-10-27, at the first look at minutes 2, 3 or 4 where a coin's mid stands 20c or more from the mean of the other two, the side it leans to settles at least 1.5c above its own mid.
-
-- kind: market-structure · origin: web sweep 2026-12-28 (coingap): The live gap rule on ten months nobody has read, https://www.economics.ku.dk/research/publications/wp/dp_2009/0914.pdf, https://arxiv.org/pdf/1810.04383, https://arxiv.org/pdf/2602.19520, https://arxiv.org/pdf/2607.26245
-- statistic: Mean of (100 if the leaning side wins, else 0) less its mid at the look, cents, one row a signal, clustered by window; a day-block error beside it.
-- null: Mean at or below zero.
-- procedure: 1. Every UTC day with all three books. 2. Looks at the close of the candles that end 2, 3 and 4 minutes after the open. 3. All three books two-sided and 3c wide or less. 4. First look with a gap of 20c or more and the leaning side's ask from 10c to 90c. 5. Leave out coins whose last three windows went the same way or are not all known, as the live bot does. 6. One judged number, three coins pooled. 7. Same-price twin: same coin, minute and month, no run, leaning side's mid within 2c, gap under 10c; signal mean less the mean of its twins. 8. Reported, not judged: a bid at the best bid for two minutes with no fee on strict fills, touch fills and every order; the ask with the taker fee 0.07 p (1-p); each coin; each quarter.
-- data: Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. · min n: 3500
-- pass: Mean at least +1.5c with t at least 2.0, above zero in both halves by date, AND the signal-less-twin difference above zero. If the twin difference is not above zero, the finding is a favourite effect and does not support the gap rule. Mean below +0.5c with an upper 95% bound under 1.5c is a refutation for these three coins. Anything else is inconclusive.
-- controls: Rule frozen from the live code before the job. Windows from 2026-10-28 on are never pooled in. t is the smaller of the window-clustered and day-block values. The other six coins of the live arm are not judged; a verdict here speaks for BTC, ETH and SOL only. With an error near 0.75c, a true 1.5c passes about half the time and a true 2.5c about nine times in ten. A failure is reported to the user as evidence against the arm in these coins; a pass raises no size.
-- blocked on: The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1140 · kxcoin15m-own-vs-common-move-price-weight
-
-**Claim.** On Kalshi 15-minute BTC, ETH and SOL markets at minute 3, outside runs of three, the coin's own part of the in-window move predicts the result beyond the coin's mid with a positive sign, and more strongly than the common part does.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-28 (coingap): Split the move into a common part and an own part: which one does the price underweight?, https://arxiv.org/pdf/1609.02395, https://arxiv.org/pdf/1810.04383, https://ideas.repec.org/p/hal/journl/hal-00998274.html, https://arxiv.org/pdf/2112.13213
-- statistic: Regression of (result less mid) on z_own and z_common, one row a coin-window, clustered by window. Judged: the z_own slope, and z_own less z_common.
-- null: z_own slope at or below zero, or not larger than the z_common slope.
-- procedure: 1. For each coin z = log(price at minute 3 over the start value), divided by the coin's volatility (root mean square of its last 96 quarter-hour returns before the window) times the square root of the share of the window left. 2. z_common = mean z of the other two coins. z_own = the coin's z less z_common. 3. The mid is that of the candle ending at minute 3, book 3c wide or less. 4. Fit nothing: two fixed regressors and a constant. 5. Reported: the weight the price itself gives the peers (regress the logit of the mid on both parts) beside the weight the results give them; minutes 2 and 4; gaps of 20c or more apart. 6. Leave out coin-windows after three or more same-way windows; print them apart.
-- data: Coinbase Exchange one-minute candles for the moves (stored for 2026). Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. Start value: the Coinbase four-price mean of the minute stamped open-60. · min n: 30000
-- pass: z_own slope above zero with t at least 2.0 AND z_own less z_common above zero with t at least 2.0, both signs the same in both halves by date and in at least two of three coins. Holm with the gap test on the same rows.
-- controls: Coinbase candle stamped open+120, Kalshi candle ending open+180. Placebo: the own part of the window before. Coinbase differs from the settlement index, which pushes both slopes toward zero, so a null does not prove the price right. A pass is a mechanism, no trade.
-- blocked on: The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1141 · coin-own-part-minute3-reverts-coinbase
 
 **Claim.** On ETH, SOL, XRP and DOGE in 2025, from minute 4 of a 15-minute window the price goes against the coin's own part of the move at minute 3 at least 0.5 points more often than half. Direction only; no venue price is used.
@@ -15588,20 +15606,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: 2025 share against at least 50.5% with t at least 2.5 and above 50% in both halves of 2025. A share at or below 49.5% with t at most -2.5 is the opposite finding (own moves go on) and is reported as support for the live rule's story. Otherwise inconclusive.
 - controls: 2026 in-window paths were read by T-969 and are shown, not judged. Print the common part the same way: if it reverts as much, this is plain reversal and not a peer effect. Exact ties dropped. Half a point is smaller than any fee, and even a pass says nothing on whether the venue price already holds it.
 - blocked on: Coinbase minutes for ETH, SOL, XRP and DOGE in 2024 and 2025. T-1056 waits on the same files.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1142 · coin-gap-left-behind-skip
-
-**Claim.** On Kalshi 15-minute BTC, ETH and SOL gaps of 20c or more, bets where the peers moved and the coin stayed (coin's own absolute z under half that of the peers) settle at least 3c worse against the mid than bets where the coin itself moved.
-
-- kind: market-structure · origin: web sweep 2026-12-28 (coingap): Broke away or left behind: skip the gap when the peers did the moving, https://t2r2.star.titech.ac.jp/rrws/file/CTT100941776/ATD100000413/, https://ideas.repec.org/a/eee/empfin/v74y2023ics0927539823000956.html, https://research-information.bris.ac.uk/en/publications/cross-cryptocurrency-return-predictability/, https://eprints.soton.ac.uk/504578/
-- statistic: Mean of (result less mid) in left-behind gaps minus that in own-move gaps, cents, reweighted to the same 10c bands of the leaning side's mid, clustered by window.
-- null: Difference at or above zero.
-- procedure: 1. Signals of the live rule. 2. z per coin at the look, as in the own and common split. 3. Left behind: absolute own z below half of the absolute mean peer z. Own move: the reverse, own above twice the peers. Others are counted and left out. 4. Frozen before any price is read. 5. Compare within 10c bands of the leaning side's mid, weighted by the left-behind count; print the raw difference too. 6. If it passes, a forward shadow on the live signals: the bot keeps placing, and the skip is scored on every order placed, filled or not.
-- data: Kalshi settled markets KXBTC15M, KXETH15M and KXSOL15M and their one-minute bid and ask candles, 2026-01-01 (SOL 2026-01-09) to 2026-10-27, through the approved signed read-only reader on the host. Settlement: Kalshi's recorded result. Coinbase one-minute candles for z. · min n: 1500
-- pass: At least 500 signals in each group, difference at most -3c with t at most -2.0, same sign in both halves, and the left-behind mean below zero. Fewer than 500 in a group: inconclusive. Forward shadow before any change: at least 800 placed orders, removed orders' mean below zero.
-- controls: Read only after the gap test. A rule for live orders may only skip, cancel or shrink; this one skips. Judged on every order placed, since strict fills start as losses and make any skip look good. With an error near 1.9c only a difference of 4 to 5c is found reliably.
-- blocked on: The job is built, tested and approved for the read-only Kalshi reader (deploy/round_2026_12_28.sh). It waits for the user to start that round on the server.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1143 · coin-gap-day-blocks-and-count-to-settle
@@ -15757,6 +15761,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The prices were read before by size (T-1130: big runs 3.5c, small 0.9c), never by this score. After T-1165 was read, a descriptive cut showed that its whole gain is the move of the last minute before the open, which sets the strike's distance from spot and which anyone can see at the open; so the expected answer is that the price holds it.
 - blocked on: the next server round (the job is built, tested and approved; it makes no request)
 - note: pre-registered 2026-12-29 before any price was met with a score. Prior 0.10.
+
+### T-1169 · own-move-at-the-ask-later-months
+
+**Claim.** On Kalshi 15-minute BTC, ETH and SOL markets from 2026-10-28 to 12-26, at minute 3 and outside runs of three, buying at the ask the side that T-1140's frozen slopes say is worth more than the ask and the taker fee makes money after that fee.
+
+- kind: underlying-strategy · origin: T-1140, T-1139
+- statistic: mean of 100 x (won) less the ask less the taker fee, cents a contract, one row a purchase; t the smaller of window and day clustering
+- null: mean at or below zero, or t below 2.0
+- procedure: mandel/live/kalshi_jobs/t1169_own_price.py, sha256 e47ec920f090a9e59cef464d08951d83d2423b0ebb442654287745cfec3bb943; moves from t1169_moves.json, sha256 a12fef72d534e7659fe952d1146fdc38b1c2bf73f38181714fd162e54a4f7752. Slopes 0.03086 (own) and 0.01643 (peers) are T-1140's, fitted on January to October. Read once, when the status is complete.
+- data: Kalshi results (PS-039's list) and one-minute candles through the server's read-only reader; Coinbase one-minute candles. · min n: 400
+- pass: mean above zero with t at least 2.0, 400 purchases, both halves above zero. Fewer than 400: inconclusive. A pass earns a paper copy on the live book, not money.
+- controls: Other tests priced some of these weeks after runs of three; windows outside runs were read only for gaps and leans. The ask is that of the candle's close at the moment of the look, so the ask one minute later is printed too. Coinbase is not the settlement index. The January to October row is printed and proves nothing: the slopes come from it.
+- blocked on: the next server round (the job is built, tested and approved)
+- note: pre-registered 2026-12-29 before any price of this rule was read. Prior 0.12: the spread and fee take about 2c and only moves of about a unit or more clear it.
 
 ## Parked (28)
 

@@ -82,3 +82,6 @@ fe084f2e497aec47e2ddf9d7520bc317985d0d48970066c0f156b4fe2052f27f  speed_fair.jso
 # T-1166: is the head start already in the price? No request; reads PS-039's stored files. Ledger row 8750.
 cb9cc81da3b7fa2b79d4ace3e41dbef8654df8d374a3194637a4bc84211fccec  t1166_turn_price.py
 76fb6fddef950e232825b122413fcb623fa1759bfff3594a2850148a10f160c3  t1166_scores.json
+# T-1169: a coin's own move, bought at the ask on later months. GET only. Ledger row 8797.
+e47ec920f090a9e59cef464d08951d83d2423b0ebb442654287745cfec3bb943  t1169_own_price.py
+a12fef72d534e7659fe952d1146fdc38b1c2bf73f38181714fd162e54a4f7752  t1169_moves.json

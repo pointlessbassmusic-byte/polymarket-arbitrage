@@ -133,6 +133,8 @@ APPROVED = {
     "t1140_moves.json": {"acbc7327bef726ca24b7d0db59838eb69abc9cb66185a047cc642d9bb01cef34"},
     "t1166_turn_price.py": {"cb9cc81da3b7fa2b79d4ace3e41dbef8654df8d374a3194637a4bc84211fccec"},
     "t1166_scores.json": {"76fb6fddef950e232825b122413fcb623fa1759bfff3594a2850148a10f160c3"},
+    "t1169_own_price.py": {"e47ec920f090a9e59cef464d08951d83d2423b0ebb442654287745cfec3bb943"},
+    "t1169_moves.json": {"a12fef72d534e7659fe952d1146fdc38b1c2bf73f38181714fd162e54a4f7752"},
     "speed_prints.py": {"42e7c6300f1fcdcfe558b517621e07a14f553e7d86a795fb09c6f527f6a87fea"},
     "speed_fair.json": {"fe084f2e497aec47e2ddf9d7520bc317985d0d48970066c0f156b4fe2052f27f"},
     "t1163_fx_yields.py": {"4fef1bf259a37541e08aa56b2fa80c830a6d4cb1184cdd76c00195b706008ae6"},
