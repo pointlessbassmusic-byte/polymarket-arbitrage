@@ -1,0 +1,217 @@
+{
+ "test": "T-976 T-977 T-982",
+ "status": "complete",
+ "calls_total": 46717,
+ "wanted": 14432,
+ "read": 14432,
+ "more_than_fits": 446,
+ "failed_reads": {},
+ "last_error": null,
+ "t976_last_minute": {
+  "all": {
+   "n": 694,
+   "windows": 694,
+   "days": 38,
+   "mean_c": -3.332,
+   "se_window": 1.121,
+   "se_day": 1.543,
+   "t": -2.16,
+   "entries": 785
+  },
+  "by_coin": {
+   "btc": {
+    "n": 232,
+    "windows": 232,
+    "days": 38,
+    "mean_c": -6.927,
+    "se_window": 1.023,
+    "se_day": 1.0,
+    "t": -6.77,
+    "entries": 232
+   },
+   "eth": {
+    "n": 553,
+    "windows": 553,
+    "days": 38,
+    "mean_c": -2.445,
+    "se_window": 1.446,
+    "se_day": 1.917,
+    "t": -1.28,
+    "entries": 553
+   }
+  },
+  "first_half": {
+   "n": 371,
+   "windows": 371,
+   "days": 19,
+   "mean_c": -4.685,
+   "se_window": 1.51,
+   "se_day": 2.161,
+   "t": -2.17,
+   "entries": 424
+  },
+  "second_half": {
+   "n": 323,
+   "windows": 323,
+   "days": 19,
+   "mean_c": -1.778,
+   "se_window": 1.669,
+   "se_day": 2.185,
+   "t": -0.81,
+   "entries": 361
+  },
+  "mean_price": 0.2806,
+  "bar_met": false,
+  "slope_of_result_on_gap": {
+   "n": 838,
+   "slope": -0.2565,
+   "se": 0.048,
+   "lo": -0.3506,
+   "hi": -0.1624
+  },
+  "brier": {
+   "ours": 0.10522,
+   "price": 0.05446,
+   "n": 838
+  },
+  "other_lags": {
+   "0": {
+    "n": 697,
+    "windows": 697,
+    "days": 38,
+    "mean_c": -3.067,
+    "se_window": 1.114,
+    "se_day": 1.395,
+    "t": -2.2,
+    "entries": 787
+   },
+   "5": {
+    "n": 707,
+    "windows": 707,
+    "days": 38,
+    "mean_c": -3.405,
+    "se_window": 1.09,
+    "se_day": 1.443,
+    "t": -2.36,
+    "entries": 801
+   }
+  },
+  "VERDICT": "NOT SUPPORTED"
+ },
+ "t982_first_seconds": {
+  "all": {
+   "n": 3594,
+   "windows": 3594,
+   "days": 38,
+   "mean_c": -2.251,
+   "se_window": 0.169,
+   "se_day": 0.19,
+   "t": -11.82,
+   "entries": 6984
+  },
+  "by_coin": {
+   "btc": {
+    "n": 3493,
+    "windows": 3493,
+    "days": 38,
+    "mean_c": -1.995,
+    "se_window": 0.195,
+    "se_day": 0.233,
+    "t": -8.58,
+    "entries": 3493
+   },
+   "eth": {
+    "n": 3491,
+    "windows": 3491,
+    "days": 38,
+    "mean_c": -2.48,
+    "se_window": 0.201,
+    "se_day": 0.201,
+    "t": -12.31,
+    "entries": 3491
+   }
+  },
+  "first_half": {
+   "n": 1802,
+   "windows": 1802,
+   "days": 19,
+   "mean_c": -2.484,
+   "se_window": 0.244,
+   "se_day": 0.264,
+   "t": -9.42,
+   "entries": 3503
+  },
+  "second_half": {
+   "n": 1792,
+   "windows": 1792,
+   "days": 19,
+   "mean_c": -2.016,
+   "se_window": 0.234,
+   "se_day": 0.272,
+   "t": -7.42,
+   "entries": 3481
+  },
+  "mean_price": 0.4622,
+  "bar_met": false,
+  "slope_of_next_minute_on_gap": {
+   "n": 7166,
+   "slope": -0.0492,
+   "se": 0.0419,
+   "lo": -0.1314,
+   "hi": 0.033
+  },
+  "held_to_the_end": {
+   "n": 3594,
+   "windows": 3594,
+   "days": 38,
+   "mean_c": -2.357,
+   "se_window": 0.687,
+   "se_day": 0.878,
+   "t": -2.68,
+   "entries": 6984
+  },
+  "other_lags": {
+   "0": {
+    "n": 3507,
+    "windows": 3507,
+    "days": 38,
+    "mean_c": -2.322,
+    "se_window": 0.173,
+    "se_day": 0.179,
+    "t": -12.98,
+    "entries": 6315
+   },
+   "5": {
+    "n": 3598,
+    "windows": 3598,
+    "days": 38,
+    "mean_c": -2.333,
+    "se_window": 0.171,
+    "se_day": 0.178,
+    "t": -13.09,
+    "entries": 7042
+   }
+  },
+  "VERDICT": "NOT SUPPORTED"
+ },
+ "t977_jumps": {
+  "n": 1,
+  "by_coin": {
+   "btc": {
+    "n": 0
+   },
+   "eth": {
+    "n": 1
+   }
+  },
+  "VERDICT": "INCONCLUSIVE: too few"
+ },
+ "counts": {
+  "last: no trades or no result": 398,
+  "jump without trades at both times": 427,
+  "first: no trades or no result": 50,
+  "last: signal without a fill or a mark, lag 0": 3,
+  "last: signal without a fill or a mark, lag 2": 3,
+  "last: signal without a fill or a mark, lag 5": 3
+ }
+}
