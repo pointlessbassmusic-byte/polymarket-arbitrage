@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `ed6d3078a7cc6061`). 1104 theories. supported 98, not_supported 410, inconclusive 79, untested 128, blocked 361, parked 28.
+Rendered from `registry.json` (hash `e33f47cc9dd52399`). 1124 theories. supported 98, not_supported 410, inconclusive 79, untested 145, blocked 364, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -9088,7 +9088,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result origin/kalshi/status e2ccc8d, t1163.json
 - note: pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041.
 
-## Untested (128)
+## Untested (145)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10755,7 +10755,228 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (361)
+### T-1171 · late-month-auction-recovery-month-end-share
+
+**Claim.** Over 1991-01 to 2010-05, adding a flag for the last three sessions of the month removes more than half of the after-minus-before gap in the synthetic 5-year Treasury return around 5-year note auctions.
+
+- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): Late-month auction recovery is the month-end index bid, https://ohlcv.io/posts/treasury-auction-cycle/, https://ifr.hkust.edu.hk/uploads/upload/files/20250212/f5cba4b7e2aa3ada8477ad2fc38fab02.pdf, https://www.fmg.ac.uk/sites/default/files/publications/DP684.pdf
+- statistic: Daily synthetic 5-year return regressed on flags for sessions 1 to 5 before and 1 to 5 after a 5-year auction (the auction day has its own flag). G_raw = after minus before, summed over five sessions, in bp. G_adj = the same with the month-end flag added. Test statistic D = G_adj - 0.5 x G_raw.
+- null: D >= 0: the auction keeps at least half of its gap. Block bootstrap by calendar month.
+- procedure: Synthetic return from FRED DGS5 with T-574's method. Nominal 5-year auctions only. Judge 1991-01 to 2010-05. Report 2010-06 onward as an already published replication and not as evidence. Two-session and one-session month-end flags are reported beside the main one. Repeat with DGS5 changes on the auction day and the session after left out, since the benchmark note can switch then. No trade and no cost.
+- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first); fred-DGS5 (archive) · min n: 190
+- pass: Precondition: G_raw > 0 with one-sided p < 0.05; otherwise the result is inconclusive, since there is nothing to split. Pass: D < 0 with one-sided p < 0.05. If D > 0 with one-sided p < 0.05, record that the auction is a separate effect in those years. Anything else is inconclusive.
+- controls: The three-session month end was picked by the public study after seeing its chart. Quarter ends are shown apart. The standard error of D is near 4 bp before clustering, so a middling share cannot be settled.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1172 · tips-auction-concession-tip-vs-ief
+
+**Claim.** From the close of the day a TIPS auction is announced to the close of the session before it, TIP hedged with IEF returns at least 6 bp less than in same-weekday windows of equal length with no TIPS auction pending, over 2014-01 to 2026-12, CPI windows excluded.
+
+- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): TIPS auctions: concession in TIP against IEF, https://papers.ssrn.com/author=3575165, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1188.pdf, https://www.treasurydirect.gov/auctions/general-auction-timing/, https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query
+- statistic: Mean residual return (TIP minus b x IEF) over the window, minus the mean over control windows. b is the OLS beta of TIP on IEF over the 250 sessions ending at entry.
+- null: Excess >= 0. Both must reject: a block bootstrap by month, and a placement null that draws one control window per month with the same start weekday and length.
+- procedure: All 5, 10 and 30-year TIPS auctions, reopenings kept, one event per auction. Enter at the announcement-day close, exit at the close before the auction. Controls start on the same weekday, have the same length, hold no TIPS auction, no CPI release and none of the last three sessions of the month. 2003-12 to 2013-12 is reported, 2014 onward judged. Report events with and without a nominal coupon auction inside the window, CPI windows apart, and the three sessions after the auction as a second line. Charge 3 bp a round trip for both legs.
+- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first); daily-history-TIP and daily-history-IEF (archive, adjusted closes); macro-release-cpi · min n: 110
+- pass: Hold-out excess <= -6 bp gross with one-sided p < 0.05 under both nulls and both hold-out halves negative. A smaller negative excess is inconclusive, not a failure. Net of 3 bp is a separate line.
+- controls: TIPS auctions fall in the same part of nearly every month since 2010, so the test cannot fully separate the auction from that part of the month; the 2003-2009 months without an auction are the only direct check. About 118 events give a standard error near 3.5 bp, so an effect under about 9 bp will often be missed. TIP holds many maturities, which dilutes a move in one bond.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1173 · long-end-auction-concession-hedged-tlt-ief
+
+**Claim.** From the close of the day a 10-year note auction is announced to the close of the session before it, TLT hedged with IEF at a trailing beta returns at least 6 bp less than in control windows over 2014-01 to 2026-12, and the shortfall is not confined to the payroll session.
+
+- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): Long-end concession, hedged with IEF and entered only after the announcement, https://ifr.hkust.edu.hk/uploads/upload/files/20250212/f5cba4b7e2aa3ada8477ad2fc38fab02.pdf, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1188.pdf, https://ohlcv.io/posts/treasury-auction-cycle/, https://robeco.com/en-sg/insights/2025/03/quant-chart-us-treasuries-up-for-auction
+- statistic: Mean residual return (TLT minus b x IEF, adjusted closes) over the window minus the control mean, in bp. b is the OLS beta over the 250 sessions ending at entry. Second: the same with the payroll session removed from events and controls.
+- null: Excess >= 0. Both must reject: a block bootstrap by month, and a placement null that draws one control window per month with the same start weekday and length.
+- procedure: One event per nominal 10-year auction, reopenings kept. Enter at the official close of the announcement date, exit at the official close of the session before the auction, drop events with no session between. Controls hold no 10, 20 or 30-year auction from entry to exit plus two sessions, and none of the last three sessions of the month. 2003-08 to 2013-12 is reported, 2014 onward judged. Report 2022-2026, windows with FOMC days, and the fixed ratio of 1.78 beside the main result. Charge 3 bp a round trip for both legs and 30 bp a year of borrow on TLT.
+- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first); daily-history-TLT and daily-history-IEF (archive, adjusted closes); macro-release-employment-situation; macro-release-cpi; fomc-meetings · min n: 150
+- pass: Hold-out excess <= -6 bp gross with one-sided p < 0.05 under both nulls, both hold-out halves negative, and the version without the payroll session <= -3 bp with one-sided p < 0.10. Net of costs is a separate line that decides whether it can trade. A miss with a negative mean is inconclusive.
+- controls: Counted as one more variant of the T-442 and T-589 family and shown with that count. The standard error is near 4.4 bp, so a true 6 bp passes less than half the time. Payroll releases fall inside 124 of 155 windows and rarely outside them, so removing the session is the only clean split. A pass on seen data still needs a forward record before any paper size.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1174 · bid-to-cover-surprise-ief-next-two-sessions
+
+**Claim.** After 7, 10, 20 and 30-year auctions, IEF's return from the auction-day close to the close two sessions later rises by at least 5 bp for one standard deviation of bid-to-cover surprise over 2014-01 to 2026-12.
+
+- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): Follow the auction result: bid-to-cover surprise and the next two sessions, https://www.frbsf.org/wp-content/uploads/Somogyi-paper.pdf, https://www.bankofcanada.ca/wp-content/uploads/2025/11/swp2025-29.pdf, https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2056.en.pdf, https://researchonline.lse.ac.uk/id/eprint/120833/
+- statistic: OLS slope of the two-session IEF return on the surprise, in bp per standard deviation, clustered by ISO week.
+- null: Slope <= 0. Wild cluster bootstrap by ISO week, and a within-tenor shuffle of the surprises.
+- procedure: Surprise = residual of an AR(3) fitted on an expanding window of past auctions of the same tenor, at least 24 of them, divided by the past residual standard deviation. The 20-year joins once it has 24. When two auctions share a day, average them. Results are out in the early afternoon, so the auction-day close is a clean entry. Exit at the close of t+2. 2002-08 to 2013-12 is reported, 2014 onward judged. Second regression, reported only: add bid dispersion (high yield minus median yield, scored on the same past auctions), whose expected sign is positive if weak demand bounces. Trade line: IEF long above +0.5, short below -0.5, 2 bp a round trip.
+- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first) (bid_to_cover_ratio, high_yield, avg_med_yield); daily-history-IEF (archive, adjusted closes) · min n: 450
+- pass: Hold-out slope >= 5 bp per standard deviation with one-sided p < 0.05 under both nulls, both hold-out halves positive. The net trade line is separate and decides whether it can trade.
+- controls: Windows that overlap share a week cluster. FOMC days, CPI, payrolls and the last three sessions of the month are flagged and a version without them is shown. The free data have no when-issued yield, so nothing here is called a tail. With a standard error near 3 bp a true slope under about 7 bp will often be missed.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1175 · bounceshort-frozen-rule-unseen-coins-dead-included
+
+**Claim.** On Coinbase USD coins outside the desk's 18 meme coins and 14 Kalshi alts, 2021-01 to 2026-11, T-556's rule unchanged earns a positive mean net return per entry day and more than ordinary shorts in the same coins and months.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): The frozen rule on coins the desk never tried, dead coins included, https://www.cerge-ei.cz/pdf/wp/Wp730.pdf, https://ideas.repec.org/a/eee/finana/v78y2021ics1057521921002349.html, https://ideas.repec.org/a/eee/finana/v94y2024ics1057521924001509.html, https://alexandria.unisg.ch/handle/20.500.14171/108037
+- statistic: Mean over entry days of the equal-weight net return of that day's trades; and the same mean less the average of random-date shorts (same coin, same calendar month, same exits and costs). 14-day block bootstrap for both.
+- null: Either mean <= 0.
+- procedure: 1. Every archived Coinbase USD product except BTC, ETH, stable, wrapped, staked and gold coins, the 18 meme coins and the 14 alts. 2. Eligible if trailing 30-day median dollar volume is at least $1 million on bars before entry. 3. T-556 with each coin's own expanding terciles (120 days), next 00:00 UTC open, -20% target, +10% stop first, 14 days, one trade per coin. 4. A coin that stops trading exits at its last close, counted apart. 5. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 6. Yardstick: 200 random-date shorts per trade. 7. Report coins without a Hyperliquid perp apart (list read as a reference only), survivors against all coins, and above against below the day's median dollar volume.
+- data: Mandel archive coinbase-daily-<COIN>-USD (from the keyless Coinbase Exchange candles endpoint). · min n: 600
+- pass: Mean per entry day > 0 and excess over random dates > 0, each with a 95% lower bound > 0; both date halves positive; the group without an offshore perp has a positive mean.
+- controls: One floor judged; $100,000 and $5 million reported. A trade-level t is not allowed. The random dates use the month's later days, so they are a yardstick and not a trade. Reported lines decide nothing.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1176 · bounceshort-doge-shib-net-of-long-bitcoin
+
+**Claim.** T-556's DOGE and SHIB trades, each paired with a bitcoin long of half the dollar size opened and closed on the same bars, still earn a positive mean net return.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): The DOGE and SHIB short, net of a long bitcoin position, https://ideas.repec.org/a/eee/finana/v94y2024ics1057521924001509.html, https://cowles.yale.edu/sites/default/files/2022-10/LiuTsyvinskiWu2019%20COMMON%20RISK%20FACTORS.pdf, https://www.cerge-ei.cz/pdf/wp/Wp730.pdf
+- statistic: Mean net return per pair trade, month-clustered studentized bootstrap; also with two-month clusters.
+- null: Mean <= 0.
+- procedure: 1. T-556's 109 trades, frozen. 2. For each, long BTC-USD at half the short's dollars from the same UTC open to the short's exit bar. On a barrier exit use that day's BTC close and, as the other bound, its open. 3. Reported: hedges of 0 and 1, and the regression of trade return on bitcoin return with its intercept. 4. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours on the coin leg; 10 bp a side plus 1 bp on the bitcoin leg. 5. Split the total into the bitcoin part and the coin's own part.
+- data: coinbase-daily-DOGE-USD, coinbase-daily-SHIB-USD, coinbase-daily-BTC-USD (archive). · min n: 100
+- pass: Mean > 0 with the month-clustered 95% lower bound > 0 under both exit bounds, and both coins positive. If the two-month-clustered bound is not above 0 the verdict is inconclusive.
+- controls: Decomposition of seen data, not a new confirmation. One hedge size judged.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1177 · bounceshort-against-fallen-coin-without-a-bounce
+
+**Claim.** Shorting DOGE and SHIB after a bottom-third three-day return that includes a top-third last day earns more than shorting them after a bottom-third three-day return with no such bounce, and more than random-date shorts from the same month.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Does the bounce matter, or only the fall?, https://ideas.repec.org/a/eee/finana/v78y2021ics1057521921002349.html, https://centaur.reading.ac.uk/99101/1/MAX%20Momentum.R1.pdf, https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0022109024000747, https://ideas.repec.org/a/spr/fininn/v7y2021i1d10.1186_s40854-021-00291-9.html
+- statistic: Difference in mean net 14-day trade return, bounce days minus falling days without a bounce, by month-block bootstrap.
+- null: Difference <= 0.
+- procedure: 1. T-556's pooled expanding terciles. 2. Cell A: three-day bottom third and one-day top third. Cell B: three-day bottom third and one-day in the other two thirds. 3. Same entry, barriers, one trade per coin per 14 days inside each cell, costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 4. Null for A: move all signal dates of both coins by one common random offset of 60 to 1,500 days, wrapping round each coin's own history, 10,000 draws. 5. Reported: A minus B inside calendar quarters; the best studentized mean of all nine cells under the same shifts; the same contrast on the unseen coins.
+- data: coinbase-daily-DOGE-USD, coinbase-daily-SHIB-USD; the unseen-coin set. · min n: 100
+- pass: A minus B > 0 with a month-block 95% lower bound > 0, and A above the 95th percentile of the shifted-date draws.
+- controls: Power: with a 12.4% spread and about 113 against 199 trades the standard error is at least 1.5 points before clustering, so only a gap near 3 points or more can pass. A point gap at or below 0 is the informative result: the rule is then a trend short. Seen data for cell A.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1178 · bounceshort-full-cost-ten-bp-and-slipping-stop
+
+**Claim.** At 10 bp a side, 5 bp from mid a side, funding paid, and stops filled at the worst price of the minute after the touch, T-556's mean net return keeps a month-clustered 95% lower bound above zero.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Full cost: ten basis points a side and a stop that can slip, https://help.kalshi.com/en/articles/19008082, https://docs.kalshi.com/margin-rest/fees/get-fee-tier-rates.md, https://link.springer.com/article/10.1007/s11408-025-00474-9, https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf
+- statistic: Mean net per trade at full cost, month-clustered; plus mean and worst excess of the stop fill over +10%.
+- null: Lower bound <= 0.
+- procedure: 1. T-556's 109 trades and dates, frozen. 2. For each trade that hits a barrier, pull Coinbase one-minute candles for that day; also check days that touched both. 3. Stop fill = the highest price of the minute after the first touch; target fill = the target only if a later minute trades 5 bp through it, else the trade goes on. 4. Funding: 0.01% per 8 hours paid. 5. Bootstrap with 100,000 draws and a fixed seed. 6. Report the round-trip cost at which the mean and the lower bound reach zero, and the mean and worst stop slip.
+- data: Archive daily bars; Coinbase one-minute candles for 44 stop days and 26 target days (keyless; some DOGE months are already archived). · min n: 100
+- pass: Month-clustered 95% lower bound > 0.
+- controls: A fail changes what the rule is worth after cost, not T-556's record at its own cost. Coinbase minutes stand in for a thinner perp book, so the slip is a floor. DOGE and SHIB perp fees are assumed equal to the BTC and SOL fills.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1179 · bounceshort-twenty-four-candle-clocks
+
+**Claim.** Built from the 23 other UTC start hours, T-556's rule on DOGE and SHIB earns a positive mean net return averaged over the 23 clocks.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Same rule at every hour of the day, https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles.md, https://arxiv.org/pdf/2608.21888, https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf
+- statistic: Average over the 23 clocks other than 00:00 UTC of the mean net return per trade, with a month-block bootstrap that resamples all clocks together.
+- null: Average <= 0.
+- procedure: 1. Hourly candles for both coins from first listing. 2. For each start hour build bars from h to h, needing at least 20 of 24 hours. 3. T-556 with entry at the next bar's first open. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 4. Report the count of positive clocks, the rank of 00:00, and the New York midnight clock by name.
+- data: Coinbase Exchange hourly candles, DOGE-USD and SHIB-USD (keyless). · min n: 1500
+- pass: Average > 0 with a month-block 95% lower bound > 0, and at least 18 of the 23 clocks positive.
+- controls: One test, never 23 confirmations: the independent sample is still about 109 trades. If the average is less than half of the 00:00 mean, say that midnight was a lucky cut.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1180 · bounceshort-doge-before-2021-june-unseen-mania
+
+**Claim.** From 2018 to 2021-05, before either sample, T-556's rule on dogecoin alone earns a positive mean net return per trade.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Dogecoin before the search: 2019 to May 2021, https://link.springer.com/article/10.1007/s11408-025-00474-9, https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf, https://arxiv.org/pdf/2510.14435v4, https://centaur.reading.ac.uk/99101/1/MAX%20Momentum.R1.pdf
+- statistic: Mean net return per trade, month-clustered t.
+- null: Mean <= 0.
+- procedure: 1. Yahoo daily bars from 2017-11. 2. T-556 with dogecoin's own expanding terciles after 120 days; entries to 2021-05-31. 3. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 4. First rerun T-556's DOGE leg on Yahoo bars from 2021-06 and require the mean to be within 0.5 point of the Coinbase figure; if not, stop. 5. List every trade; mark 2021-01 to 2021-05. 6. Reported: the worst price reached before each exit.
+- data: Mandel archive daily-history-DOGE-USD and coinbase-daily-DOGE-USD. · min n: 25
+- pass: At least 25 trades and mean > 0 with one-sided t >= 1.65. Mean > 0 below that t: inconclusive. Mean <= 0: not supported.
+- controls: Power: 28 trades at a 12.4% spread give a standard error of about 2.3 points, so a true +2.4% passes about three times in ten. No US venue offered this short then. Do not pool with T-556 after seeing the sign.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1181 · updown15-exact-head-start-calibration-one-second
+
+**Claim.** On Binance BTC and ETH one-second prices in 2026, the exact chance at the open of a 15-minute window, computed only from spot, the mean of the 60 values before the open and past volatility, has a calibration slope between 0.85 and 1.15 and beats a flat 50% on Brier score.
+
+- kind: market-structure · origin: web sweep 2026-12-29 (openhead): Is the exact head start calibrated on one-second data?, https://docs.polymarket.us/faqs/crypto-faqs.md, https://help.kalshi.com/en/articles/13823838-crypto-markets, https://cowles.yale.edu/sites/default/files/2022-08/cowles-p159.pdf, https://www.econometricsociety.org/publications/econometrica/1960/10/01/note-correlation-first-differences-averages-random-chain
+- statistic: Slope of a probit of Up on z = (spot - strike) / (sigma x root of 859.5), with an intercept, all windows; and mean Brier score of the exact chance against 0.25
+- null: slope outside 0.85 to 1.15, or Brier gain at or below zero
+- procedure: 1. K = mean of the 60 one-second closes stamped B-61 to B-2 (values known at B-60 to B-1); settlement F = the same for T; Up if F >= K. 2. Spot = close stamped B-1, the last price before B. 3. sigma = root mean square of 5-second changes over the 60 minutes before B, per root second. 4. z uses 859.5 seconds: spot is read at B, one second after the last strike value, so 840 steps to the first settling value plus 19.5 for the averaging. 5. Printed beside it: the window shifted by one second with 860.5 (the difference must be small), the shortcut with 900 s, the candle version, the 5-minute version, the slope with sigma from the same quarter hour of the past seven days, and the intercept. 6. No contract price, no order, no cost.
+- data: data.binance.vision daily 1s klines, BTCUSDT and ETHUSDT, 2026-01-01 to 2026-12-27 (keyless). Settlement value used: Binance's own 60-second means, a stand-in for the index. State this in the result. · min n: 60000
+- pass: slope between 0.85 and 1.15 with its 95% interval inside 0.75 to 1.25, and Brier gain above 0.002 with the lower 95% bound above 0 (a random walk gives 0.0035)
+- controls: Errors by UTC day. Missing seconds carry the last trade; windows with 5 or more missing in either averaging minute are dropped and counted. Formula, stamps, sigma and drops fixed before the read. A slope above 1.15 with a good Brier gain points to sigma (fat tails, bounce), not to a broken clock: say so rather than refit. One judged slope and one judged score.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1182 · updown15-run-reversal-net-of-exact-head-start
+
+**Claim.** Once each window's own head-start chance is subtracted, (A) BTC 15-minute windows from 2022 to 2025 that open after three or more same-way windows still turn at least 2 points more often than that chance, and (B) T-1165's gain of the model third over the size third on five coins in 2026 falls below 1 point.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (openhead): Do runs still turn once the head start is taken out?, https://cowles.yale.edu/sites/default/files/2022-08/cowles-p159.pdf, https://mpra.ub.uni-muenchen.de/81583/1/MPRA_paper_81583.pdf, https://arxiv.org/pdf/2607.09426, https://help.kalshi.com/en/articles/13823838-crypto-markets
+- statistic: A: mean of (turned minus head-start chance of a turn), clustered by UTC day. B: the same mean in T-1165's model third less that in its size third, with its 2,000 draws of whole days
+- null: A: mean <= 0. B: difference >= 1.0 point
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary (T-1054's code). 2. Gap = close of that minute less this value, with no factor, because strike and settlement are the same four-price stand-in. 3. Chance of a turn = normal(gap against the run / (sigma x root of 860.5)); sigma = root mean square of the 96 quarter-hour returns before the run, over root 900. 4. Judge A and B with Holm. 5. Print A by year, by coin and with sigma halved and doubled; print the slope of the turn on the chance.
+- data: Stored Coinbase one-minute candles: BTC-USD 2022-01 to 2025-12 for A, five coins 2026 with T-1165's frozen scores for B. Settlement value used: four-price mean of the boundary minute, a stand-in. · min n: 25000
+- pass: A: mean at least +2.0 points with t >= 3 and above zero in each of the four years; refuted if the upper 95% bound is below 2.0. B: upper 95% bound below 1.0; refuted if the lower bound is above 1.0; else inconclusive
+- controls: Candles are stamped by their open time, so the minute before the open B is the one stamped B-60. The gross turn shares of these windows were read before (declared re-read); only the subtraction is new. The code must return A = 0 within 0.3 points on a simulated random walk before the real read. Constants are arithmetic, never fitted.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1184 · intl-updown5-single-price-strike-pre-open-move-placebo
+
+**Claim.** On the international 5-minute BTC, ETH and SOL markets of 4 to 18 May 2026 (read-only reference), outside runs of three, when the strike was one price at the open, the last minute's move before the open had less than 10% of the weight in the mid at 60 seconds that the first minute's move had.
+
+- kind: market-structure · origin: web sweep 2026-12-29 (openhead): Placebo: a venue whose strike was a single price, https://skbi.smu.edu.sg/sites/skbi.smu.edu.sg/files/Research/Settlement%20Manipulation%20in%20Prediction%20Markets.pdf, https://docs.polymarket.com/changelog.md, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets
+- statistic: Slope of the mid's normal quantile on the last pre-open minute's move, divided by its slope on the first minute's move
+- null: ratio >= 0.10 or ratio <= -0.10
+- procedure: 1. Mid at second 60 from the stored books, two-sided, spread 3c or less, mid 0.05 to 0.95. 2. Pre-open move = close of the Coinbase minute stamped B-60 less its open. Post-open move = close of the minute stamped B less close of B-60. 3. Same regression as the Kalshi job. 4. Judged: windows from 2026-05-04 that do not follow a run of three or more. Earlier windows check the code. 5. Reported: windows after runs, and mids at 5, 15 and 30 s.
+- data: Stored bundle intl-updown5-books-2026-04-05 and stored Coinbase one-minute candles for BTC, ETH and SOL. No settlement value is used. · min n: 7000
+- pass: 95% interval of the ratio inside -0.10 to +0.10 in the judged sample. If it sits wholly outside, refuted, and the sign is reported
+- controls: Candles are stamped by their open time. T-1094's last-minute coefficient is declared as already seen, on windows after runs only. The 10% margin allows for a strike print that trails spot. Reference venue only, no trade. Holm with the next candidate.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1185 · intl-updown5-price-response-by-second-after-open
+
+**Claim.** On the international 5-minute BTC, ETH and SOL markets (read-only reference), more of a spot move is still missing from the mid five seconds after the open than 65 seconds after it: the share that arrives in the following ten seconds is larger by at least 0.15.
+
+- kind: market-structure · origin: web sweep 2026-12-29 (openhead): How long after the open does the price take to catch up?, https://arxiv.org/pdf/2607.26245, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-04-15.zip, https://arxiv.org/abs/2607.14430
+- statistic: Catch-up share at look s = slope of the mid's change from s to s+10 on the spot move of the five seconds before s, divided by its slope on the spot move from s to s+10. Judged: share at s = 5 less share at s = 65, same windows
+- null: difference <= 0
+- procedure: 1. Mid from the stored books at 5, 15, 65 and 75 s, two-sided, spread 5c or less, mid 0.10 to 0.90 at the look. 2. Spot moves from Binance one-second closes, each multiplied by the digital's slope at the look: normal density at the fair quantile over (sigma x root of the seconds left). 3. One regression at each look with both moves, then the two shares. 4. One judged difference, bootstrap by day. 5. Reported: looks at 10, 20 and 40 s, spot shifted by 1 and 2 s, spread and size by second, and the missing part in cents beside a 1.75c fee.
+- data: Stored intl-updown5-books-2026-04-05 and Binance one-second closes for the judged days, BTC, ETH and SOL. Settlement is not used. · min n: 9000
+- pass: difference at least 0.15 with the lower 95% bound above 0, in windows from 2026-05-04, and the same sign with spot shifted by 1 s. Refuted if the upper bound is below 0.15
+- controls: A fixed clock or cache error raises both shares alike and drops out of the difference. Earlier windows check the code. Holm with the placebo test. A pass describes a venue US persons may not use and is only a reason to read T-982.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1186 · updown15-large-head-start-worth-less
+
+**Claim.** For BTC 15-minute windows of 2023 to 2025 in the tenth with the largest head start, spot gives back at least 10% of the head start between the open and the settlement minute.
+
+- kind: volatility · origin: web sweep 2026-12-29 (openhead): A big head start is worth less than it looks, https://mpra.ub.uni-muenchen.de/81583/1/MPRA_paper_81583.pdf, https://arxiv.org/pdf/2607.09426, https://arxiv.org/pdf/2302.05421
+- statistic: Slope of the later spot return on the head start, top tenth of absolute head start in each calendar month, through an intercept
+- null: slope >= 0
+- procedure: 1. Head start = Coinbase close of the minute stamped B-60 less its four-price mean, in log terms, no factor. 2. Later return = log of Binance's close of the last minute of the window over Binance's close of the minute stamped B-60. 3. Top tenth of absolute head start by month. 4. One judged slope, errors by UTC day. 5. Reported: the slope to minutes 1, 5 and 15; the same with the return starting one minute later; the other nine tenths; windows after runs and not; the calibration slope with the plain gap over root 860.5.
+- data: Stored Coinbase one-minute candles and stored Binance BTCUSDT minutes, 2023 to 2025. No contract price. · min n: 10000
+- pass: slope at most -0.10 with t <= -2.5 and below zero in each of the three years. Refuted if the lower 95% bound is above -0.10
+- controls: Candles are stamped by their open time. The slope's error is about 0.03 at 10,500 windows on a random walk, more with fat tails, so print it. Sigma does not enter the judged number. The code must return zero within its error on a simulated walk. A give-back of 10% is worth under 1c on an average large head start, so a pass corrects the formula and is not a trade.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1187 · pmus15-final-30s-exact-average-vs-shortcut-brier
+
+**Claim.** On stored Polymarket US 15-minute settlements for BTC, ETH, SOL and XRP, the chance computed from the part of the average already fixed has a Brier score at least 0.004 lower than the shortcut of spot against strike with 30 seconds left.
+
+- kind: market-structure · origin: web sweep 2026-12-29 (openhead): The last 30 seconds: does the exact average beat spot against strike on real settlements?, https://docs.polymarket.us/faqs/crypto-faqs.md, https://docs.kalshi.com/websockets/cfbenchmarks-value.md, https://bitsbytesandbets.substack.com/p/back-to-the-futures, https://arxiv.org/pdf/2302.05421
+- statistic: Paired difference in Brier score, exact less shortcut, at 30 s left; clustered by day. Reported at 60, 45, 20, 10 and 5 s
+- null: difference >= 0
+- procedure: 1. Look at t = T-31, so n = 30 values are left. A(t) = stored index candle stamped t, already a trailing 60-value mean. 2. Expected settlement = A(t) + (n/60) x (Binance spot at t less the mean of the 30 Binance values about to drop out). Binance's value at second s is the close stamped s-1. 3. Exact sd = sigma x root of n(n+1)(2n+1)/6 over 60; sigma from 5-second changes over the hour before. 4. Shortcut = normal((spot less basis less strike) / (sigma x root n)), basis = mean of the 60 Binance values less A(t). 5. Strike and settlement are the venue's own published values; a tie is Up. 6. Also print a fairer rival: the shortcut with the exact sd but no fixed part, and a one-second shift of Binance. No price, no cost.
+- data: Stored bundle pmus-15m-settlement-candles-2026-12-22 (500 settled windows a coin) and Binance one-second closes of the same minutes. Settlement value used: the venue's published settlementPrice. · min n: 1500
+- pass: difference at most -0.004 with the upper 95% bound below 0, same sign in all four coins (a simulated random walk gives -0.0095 at 30 s)
+- controls: Every input is stamped at or before the look. Clustered by day. Coarse decimals make ties likelier in SOL and XRP, so ties are counted. A miss points to a clock or basis fault, to be fixed before T-976 is read; a pass says nothing about whether any price ignores the average.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1190 · btc-one-touch-spot-touch-before-trimmed-mean
+
+**Claim.** When Binance BTC first touches a level that is a multiple of 2,500 dollars from the month's starting price, the rolling 60-second 20% trimmed mean of the same prices fails to reach that level within the next five minutes in at least 15% of cases.
+
+- kind: options-strategy · origin: web sweep 2026-12-29 (openhead): One-Touch: the chart touches, the trimmed mean does not, https://docs.polymarket.us/faqs/crypto-faqs.md, https://cftc.gov/filings/orgrules/rules1112248606.pdf, http://www.columbia.edu/~sk75/mfBGK.pdf, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-04-15.zip
+- statistic: Share of first spot touches with no trimmed-mean touch within 300 s, and within 900 s
+- null: share at 300 s <= 10%
+- procedure: 1. Levels on a 2,500 dollar grid from each month's first price, up and down. 2. First second at which the one-second close reaches the level. 3. Trimmed mean = mean of the middle 36 of the last 60 values. 4. One judged share. 5. Reported: the distance the maximum falls short, in dollars, by volatility third; share by coin if ETH is added. 6. No price is used; a price test would need the venue's books.
+- data: Binance one-second closes, BTCUSDT, 2023-01 to 2026-12. Settlement stand-in: trimmed mean of Binance values; the venue uses the BRTI index. · min n: 150
+- pass: share at 300 s at least 15% with the lower 95% bound above 10%. A random walk gives 20.5% at 300 s and 12.2% at 900 s. Refuted if the upper bound is below 15%
+- controls: Levels fixed by the grid. One touch per level and month. Bootstrap by day, since one move can cross several levels; the row with only the first level of each day is printed. A single exchange spikes more than an index, which flatters the share. A pass is a warning about reading a chart. It is not a price test: that needs the venue's books at the moment of the touch.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (364)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15789,6 +16010,48 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Yen was picked after the read as the best of four series (+2.57c at the ask, t 1.7), so the old months prove nothing and only the new ones count. No early look.
 - blocked on: forward days to 2027-03-31
 - note: pre-registered 2026-12-29. Prior 0.15: the best of four usually falls back, and with an error near 1.5c only an edge of 3c is found reliably.
+
+### T-1183 · kxcoin15m-mid-weight-head-start-vs-first-minute-move
+
+**Claim.** In Kalshi's stored first-minute mids for BTC, ETH and SOL 15-minute markets, a dollar of spot distance made before the open moves the mid at most 85% as much as a dollar made in the first minute after it.
+
+- kind: market-structure · origin: web sweep 2026-12-29 (openhead): Does Kalshi weigh the head start like any other move?, https://help.kalshi.com/en/articles/13823838-crypto-markets, https://docs.kalshi.com/websockets/cfbenchmarks-value.md, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr99.pdf, https://arxiv.org/pdf/2607.26245
+- statistic: Ratio of two slopes in a regression of the normal quantile of the mid on the head start and on the first-minute move, both over the same sigma and root 802.5 s left
+- null: ratio >= 1
+- procedure: Server job, no request. 1. Read PS-039's stored first-minute bid and ask, spread 5c or less, mid 0.05 to 0.95. 2. From Binance one-second closes: head start = close stamped B-1 less the mean of closes stamped B-61 to B-2; first-minute move = close stamped B+59 less close stamped B-1. Both over the same sigma (96 quarter hours before the run). 3. Regress the normal quantile of the mid on both, with coin dummies, the run's sign and the run's size, clustered by window start. 4. One judged ratio (head start slope over first-minute slope) with a day bootstrap. 5. Clock row, printed first: split the first minute into 0-30, 30-45, 45-55 and 55-60 s; a quote that is current weighs the last five seconds like the rest. 6. Reported: each coin, big and small runs, the same from Coinbase candles.
+- data: PS-039's stored prices on the server (16,112 windows, runs only, 2026-01 to 12-26) and a small file of moves built from Binance one-second closes. No settlement value enters. · min n: 12000
+- pass: ratio at most 0.85 with the upper 95% bound below 0.95. Refuted (the price holds the head start) if the lower bound is above 0.85 and the 55-60 s slope is at least 0.8 of the 0-30 s slope. If the clock row fails, a high ratio is inconclusive
+- controls: A stale quote lowers the first-minute slope and raises the ratio, so it cannot make a pass. It can hide a real shortfall, which is what the clock row is for. The index is not Binance, but its basis cancels in both differences. The sample holds runs only. A pass describes the mid; the taker fee of 1.75c and half the spread come after. Bar fixed before the job runs.
+- blocked on: A server round. The prices are stored there; the two move columns must be built from one-second files.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1188 · streak-bid-skip-head-start-against-shadow
+
+**Claim.** Among live Kalshi 15-minute streak fills outside T-967's sealed sample, fills whose head start stood against our side by at least half its usual size have a mean 60-second mark at least 2c lower than the other fills.
+
+- kind: flow · origin: web sweep 2026-12-29 (openhead): Skip a bid when the head start is against it (shadow only), https://help.kalshi.com/en/articles/13823838-crypto-markets, https://docs.kalshi.com/websockets/cfbenchmarks-value.md, https://arxiv.org/pdf/2607.26245
+- statistic: Difference in mean 60-second mark, cents, flagged less other fills, clustered by window start
+- null: difference >= 0
+- procedure: 1. Head start over its sd = gap over 4.42 one-second sds, from Coinbase minutes. 2. Flag = 0.5 or more against our side at B. 3. Shadow only: orders go out as now; this flag and T-1044's are written beside them. 4. Read once when both groups have the count, and only if the Kalshi weight test did not come out as refuted; otherwise retire it unread. 5. If it passes, the only change that may be proposed is to skip or halve flagged bids.
+- data: The live bot's fill log on the server and stored Coinbase candles. Settlement return is reported beside the mark, using Kalshi's recorded result. · min n: 800
+- pass: difference at most -2c with t <= -2.0 and at least 250 fills in the smaller group
+- controls: Frozen threshold. Print the share placed and filled for both groups. It must beat a random skip of the same share. Holm with T-1044 if both are read. The rule may only skip, cancel or shrink; it can never raise size or add an order.
+- blocked on: Live fills outside the sealed sample; the flag must be logged from now on.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1189 · pmus15-pre-open-book-ignores-fixed-part-of-strike
+
+**Claim.** In the last 10 seconds before a Polymarket US 15-minute BTC or ETH window starts, the pre-open book's mid holds less than half of the fair response to the part of the strike that is already fixed.
+
+- kind: market-structure · origin: web sweep 2026-12-29 (openhead): The head start can be seen before the window opens, https://docs.polymarket.us/faqs/crypto-faqs.md, https://docs.kalshi.com/websockets/cfbenchmarks-value.md
+- statistic: Slope of the mid's normal quantile on the fair quantile at 10 s before the start
+- null: slope >= 1
+- procedure: 1. Fair at s seconds before B: strike so far = (sum of fixed values + s x spot)/60; variance left counts the values that enter both strike and settlement. 2. Record the book each second from B-90 to B+30 from the host's keyed stream. 3. First report whether a two-sided book of 5c or less exists in at least 20% of windows; if not, stop. 4. One judged slope. 5. Reported: paper fill at the shown ask against the 5 s mark, after the fee.
+- data: Forward record on the server of Polymarket US books; index from the venue feed, whose crypto candles are already trailing averages. Settlement value: the venue's published value. · min n: 1500
+- pass: slope at most 0.5 with the upper 95% bound below 0.8, on at least 14 days
+- controls: Local receive times only. Stop rule first: if fewer than 20% of windows have a two-sided book of 5c or less, write 'no book' and close it. Same rows 10 s after the open as a check of the clock and of sigma: judge the slope before the open only if the slope after it is at least 0.7. Spread and size are printed. A maker's quote here also carries the risk that the strike moves, so a pass is not yet an order.
+- blocked on: Pre-open books; a recorder is needed and must first show that a two-sided book exists.
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (28)
 
