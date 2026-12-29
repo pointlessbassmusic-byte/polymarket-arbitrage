@@ -1676,8 +1676,8 @@
 "verdicts": {
 "Mandel's tested theories": {
 "not_supported": 2,
-"blocked": 15,
-"untested": 21,
+"blocked": 16,
+"untested": 20,
 "inconclusive": 1
 },
 "Children's research ledger": {
@@ -2220,7 +2220,7 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"untested": 2
+"blocked": 2
 }
 }
 }
@@ -2403,10 +2403,10 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"blocked": 32,
+"blocked": 35,
 "inconclusive": 3,
 "not_supported": 34,
-"supported": 1,
+"supported": 2,
 "untested": 10
 }
 }
@@ -2920,12 +2920,12 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"supported": 10,
+"supported": 11,
 "not_supported": 40,
 "blocked": 21,
 "inconclusive": 7,
 "parked": 1,
-"untested": 2
+"untested": 1
 }
 }
 }
@@ -4004,11 +4004,11 @@
 "verdicts": {
 "Mandel's tested theories": {
 "parked": 2,
-"not_supported": 6,
+"not_supported": 7,
 "blocked": 12,
 "supported": 4,
 "inconclusive": 4,
-"untested": 4
+"untested": 3
 },
 "Children's research ledger": {
 "FAIL": 4,
@@ -4268,10 +4268,9 @@
 "verdicts": {
 "Mandel's tested theories": {
 "blocked": 5,
-"inconclusive": 1,
+"inconclusive": 2,
 "supported": 2,
-"not_supported": 2,
-"untested": 1
+"not_supported": 2
 }
 }
 }
@@ -4712,10 +4711,10 @@
 "verdicts": {
 "Mandel's tested theories": {
 "not_supported": 30,
-"blocked": 57,
+"blocked": 59,
 "inconclusive": 9,
 "supported": 3,
-"untested": 33
+"untested": 31
 },
 "Children's research ledger": {
 "FAIL": 2,
@@ -7148,12 +7147,12 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"supported": 9,
-"not_supported": 64,
-"blocked": 27,
+"supported": 10,
+"not_supported": 65,
+"blocked": 30,
 "inconclusive": 9,
 "parked": 2,
-"untested": 10
+"untested": 8
 }
 }
 }
@@ -7205,12 +7204,12 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"not_supported": 71,
+"not_supported": 72,
 "inconclusive": 5,
 "supported": 5,
 "blocked": 9,
 "parked": 1,
-"untested": 2
+"untested": 1
 },
 "Children's research ledger": {
 "FAIL": 1
@@ -8727,12 +8726,12 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"inconclusive": 11,
-"not_supported": 30,
-"blocked": 111,
-"supported": 8,
+"inconclusive": 12,
+"not_supported": 31,
+"blocked": 116,
+"supported": 9,
 "parked": 2,
-"untested": 108
+"untested": 103
 },
 "Children's research ledger": {
 "FAIL": 12,
@@ -9010,10 +9009,10 @@
 "Mandel's tested theories": {
 "not_supported": 4,
 "parked": 1,
-"blocked": 5,
+"blocked": 8,
 "inconclusive": 1,
 "untested": 2,
-"supported": 1
+"supported": 2
 }
 }
 }
@@ -9527,12 +9526,11 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"not_supported": 10,
+"not_supported": 11,
 "parked": 3,
 "blocked": 7,
 "inconclusive": 2,
-"supported": 2,
-"untested": 1
+"supported": 2
 }
 }
 }
@@ -9712,12 +9710,12 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"blocked": 242,
-"not_supported": 146,
-"supported": 41,
+"blocked": 248,
+"not_supported": 149,
+"supported": 44,
 "parked": 6,
-"inconclusive": 29,
-"untested": 136
+"inconclusive": 32,
+"untested": 125
 },
 "Children's research ledger": {
 "FAIL": 1,
@@ -11471,7 +11469,7 @@
 ],
 "verdicts": {
 "Mandel's tested theories": {
-"untested": 1
+"blocked": 1
 }
 }
 }
@@ -12836,7 +12834,7 @@
 "group": "streams",
 "detail": "pre-registered theories and their verdicts (theories/registry.json)",
 "meta": {
-"rows": 1096
+"rows": 1100
 }
 },
 {
@@ -53035,7 +53033,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 6.0,
-"label": "242 blocked, 146 not supported, 136 untested, 41 supported, 29 inconclusive, 6 parked (41 of 187 decided passed)"
+"label": "248 blocked, 149 not supported, 125 untested, 44 supported, 32 inconclusive, 6 parked (44 of 193 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -53123,15 +53121,15 @@
 "type": "evidence",
 "sign": -1,
 "w": 5.543294782270004,
-"label": "71 not supported, 9 blocked, 5 inconclusive, 5 supported, 2 untested, 1 parked (5 of 76 decided passed)"
+"label": "72 not supported, 9 blocked, 5 inconclusive, 5 supported, 1 parked, 1 untested (5 of 77 decided passed)"
 },
 {
 "s": "stream:theories",
 "t": "k:bayes",
 "type": "evidence",
 "sign": -1,
-"w": 5.394449154672439,
-"label": "34 not supported, 32 blocked, 10 untested, 3 inconclusive, 1 supported (1 of 35 decided passed)"
+"w": 5.442651256490317,
+"label": "35 blocked, 34 not supported, 10 untested, 3 inconclusive, 2 supported (2 of 36 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -53163,7 +53161,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 4.49650756146648,
-"label": "12 blocked, 6 not supported, 4 supported, 4 inconclusive, 4 untested, 2 parked (4 of 10 decided passed)"
+"label": "12 blocked, 7 not supported, 4 supported, 4 inconclusive, 3 untested, 2 parked (4 of 11 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -53187,7 +53185,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 5.890349128221754,
-"label": "57 blocked, 33 untested, 30 not supported, 9 inconclusive, 3 supported (3 of 33 decided passed)"
+"label": "59 blocked, 31 untested, 30 not supported, 9 inconclusive, 3 supported (3 of 33 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -53195,7 +53193,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 6.0,
-"label": "111 blocked, 108 untested, 30 not supported, 11 inconclusive, 8 supported, 2 parked (8 of 38 decided passed)"
+"label": "116 blocked, 103 untested, 31 not supported, 12 inconclusive, 9 supported, 2 parked (9 of 40 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -53218,8 +53216,8 @@
 "t": "k:provenance",
 "type": "evidence",
 "sign": -1,
-"w": 3.70805020110221,
-"label": "5 blocked, 4 not supported, 2 untested, 1 parked, 1 inconclusive, 1 supported (1 of 5 decided passed)"
+"w": 3.9444389791664403,
+"label": "8 blocked, 4 not supported, 2 untested, 2 supported, 1 parked, 1 inconclusive (2 of 6 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -53314,8 +53312,8 @@
 "t": "k:momentum",
 "type": "evidence",
 "sign": -1,
-"w": 5.804021044733257,
-"label": "64 not supported, 27 blocked, 10 untested, 9 supported, 9 inconclusive, 2 parked (9 of 73 decided passed)"
+"w": 5.8283137373023015,
+"label": "65 not supported, 30 blocked, 10 supported, 9 inconclusive, 8 untested, 2 parked (10 of 75 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -53323,7 +53321,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 5.406719247264253,
-"label": "40 not supported, 21 blocked, 10 supported, 7 inconclusive, 2 untested, 1 parked (10 of 50 decided passed)"
+"label": "40 not supported, 21 blocked, 11 supported, 7 inconclusive, 1 parked, 1 untested (11 of 51 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -53363,7 +53361,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 4.688879454113936,
-"label": "21 untested, 15 blocked, 2 not supported, 1 inconclusive (0 of 2 decided passed)"
+"label": "20 untested, 16 blocked, 2 not supported, 1 inconclusive (0 of 2 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -53387,7 +53385,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 4.258096538021482,
-"label": "10 not supported, 7 blocked, 3 parked, 2 inconclusive, 2 supported, 1 untested (2 of 12 decided passed)"
+"label": "11 not supported, 7 blocked, 3 parked, 2 inconclusive, 2 supported (2 of 13 decided passed)"
 },
 {
 "s": "stream:theories",
@@ -54243,7 +54241,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 2.0986122886681096,
-"label": "2 untested"
+"label": "2 blocked"
 },
 {
 "s": "stream:theories",
@@ -54251,7 +54249,7 @@
 "type": "evidence",
 "sign": -1,
 "w": 1.6931471805599454,
-"label": "1 untested"
+"label": "1 blocked"
 },
 {
 "s": "stream:theories",
@@ -54531,7 +54529,7 @@
 "type": "evidence",
 "sign": 1,
 "w": 3.4849066497880004,
-"label": "5 blocked, 2 supported, 2 not supported, 1 inconclusive, 1 untested (2 of 4 decided passed)"
+"label": "5 blocked, 2 inconclusive, 2 supported, 2 not supported (2 of 4 decided passed)"
 },
 {
 "s": "stream:theories",

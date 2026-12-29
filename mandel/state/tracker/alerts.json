@@ -194,11 +194,11 @@
   "severity": "info",
   "kind": "box-report",
   "node": "box:paths",
-  "message": "box branches as read 2026-12-29T01:17Z: paper/journal 2026-12-28T22:00Z; capture/status 2026-12-29T00:30Z; live/journal not yet seen; pairs/journal 2026-12-28T22:10Z; kalshi/status 2026-12-29T01:00Z; rec/pmus-pools 2026-12-28T03:43Z; sports/telemetry 2026-12-28T23:33Z (as of the sibling checkout's last fetch); control/desk last written 2026-12-22T07:47Z, 6.7 days before this read (written from here and only read by the box: its age is reported and it is never an alert)",
+  "message": "box branches as read 2026-12-29T02:46Z: paper/journal 2026-12-28T22:00Z; capture/status 2026-12-29T00:30Z; live/journal not yet seen; pairs/journal 2026-12-28T22:10Z; kalshi/status 2026-12-29T01:00Z; rec/pmus-pools 2026-12-28T03:43Z; sports/telemetry 2026-12-28T23:33Z (as of the sibling checkout's last fetch); control/desk last written 2026-12-22T07:47Z, 6.8 days before this read (written from here and only read by the box: its age is reported and it is never an alert)",
   "affected": "",
   "n_affected": 0,
   "action": "none: this line reports and the box alerts above it, when there are any, say what to do",
-  "checked_at": "2026-12-29T01:17:37+00:00",
+  "checked_at": "2026-12-29T02:46:26+00:00",
   "paths": {
    "paper/journal": {
     "last_push": "2026-12-28T22:00:08+00:00",

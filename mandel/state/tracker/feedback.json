@@ -1,14 +1,14 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "grades": {
   "F": 2,
-  "D": 3,
-  "C": 16,
+  "D": 5,
+  "C": 14,
   "B": 9,
   "A": 7,
   "-": 7
  },
- "supported": 92,
+ "supported": 96,
  "converted": 28,
  "reaching_live": 6,
  "lineage": [
@@ -45,7 +45,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4667,
+     "progress": 0.4833,
      "mode": "paper"
     },
     {
@@ -179,7 +179,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4667,
+     "progress": 0.4833,
      "mode": "paper"
     },
     {
@@ -216,7 +216,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4667,
+     "progress": 0.4833,
      "mode": "paper"
     },
     {
@@ -298,19 +298,19 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.4667,
+     "progress": 0.4833,
      "mode": "paper"
     },
     {
      "id": "T-566",
      "grade": "A",
-     "progress": 0.155,
+     "progress": 0.16,
      "mode": "forward"
     },
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.155,
+     "progress": 0.16,
      "mode": "forward"
     },
     {
@@ -347,7 +347,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.155,
+     "progress": 0.16,
      "mode": "forward"
     }
    ],
@@ -360,7 +360,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.155,
+     "progress": 0.16,
      "mode": "forward"
     }
    ],
@@ -392,7 +392,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.05,
+     "progress": 0.0667,
      "mode": "paper"
     }
    ],
@@ -418,7 +418,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.05,
+     "progress": 0.0667,
      "mode": "paper"
     }
    ],
@@ -431,7 +431,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.05,
+     "progress": 0.0667,
      "mode": "paper"
     }
    ],
@@ -444,7 +444,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.05,
+     "progress": 0.0667,
      "mode": "paper"
     }
    ],
@@ -457,7 +457,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.05,
+     "progress": 0.0667,
      "mode": "paper"
     }
    ],
@@ -484,7 +484,7 @@
      "id": "H-bounce-short",
      "grade": "C",
      "progress": null,
-     "mode": "live"
+     "mode": "forward"
     }
    ],
    "weakest": "C"
@@ -510,10 +510,22 @@
    "why": "failed its registered read or is halted"
   },
   {
+   "id": "B-maker-pmus",
+   "owner": "Brier",
+   "grade": "D",
+   "why": "action due: $1 touch-maker test, Polymarket US has reached its decision point (222/200 bets finished since the fresh start; read n/a)"
+  },
+  {
    "id": "H-book-imbalance",
    "owner": "Hurst",
    "grade": "D",
    "why": "action due: Order-book imbalance, 8 Kalshi perps has reached its decision point (48/None days; read 2026-11-12)"
+  },
+  {
+   "id": "H-ibit-ladder",
+   "owner": "Hurst",
+   "grade": "D",
+   "why": "waits on a person before it can count"
   },
   {
    "id": "K-maker-kalshi",
@@ -537,9 +549,10 @@
   "T-1054",
   "T-1077",
   "T-1130",
-  "T-1135"
+  "T-1135",
+  "T-1136"
  ],
- "backlog_options": 28,
+ "backlog_options": 31,
  "findings": 27,
- "tradeable": 65
+ "tradeable": 69
 }
