@@ -1,14 +1,14 @@
 {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "account": "the first paper account, which the paper runner and the widened sleeve both trade",
  "reads": "each open.decision snapshot of the paper journal against the fills of both journals; symbols and sides only",
- "sessions_checked": 29,
+ "sessions_checked": 30,
  "first": "2026-10-20",
- "last": "2026-12-24",
+ "last": "2026-12-28",
  "snapshots_unread": 0,
  "journals": {
-  "paper": 333,
-  "wide": 213
+  "paper": 347,
+  "wide": 217
  },
  "rows": [
   {
@@ -76,11 +76,29 @@
    "symbol": "XLF",
    "side": "short",
    "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-12-28",
+   "symbol": "QQQ",
+   "side": "long",
+   "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-12-28",
+   "symbol": "XLF",
+   "side": "short",
+   "why": "no journal fill for this symbol"
   }
  ],
  "latest": [
   {
-   "day": "2026-12-24",
+   "day": "2026-12-28",
+   "symbol": "QQQ",
+   "side": "long",
+   "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-12-28",
    "symbol": "XLF",
    "side": "short",
    "why": "no journal fill for this symbol"
@@ -91,9 +109,9 @@
    "symbol": "QQQ",
    "side": "long",
    "first_seen": "2026-10-20",
-   "sessions": 1,
+   "sessions": 2,
    "why": "no journal fill for this symbol",
-   "last_seen": "2026-10-20"
+   "last_seen": "2026-12-28"
   },
   {
    "symbol": "XLF",
@@ -107,9 +125,9 @@
    "symbol": "XLF",
    "side": "short",
    "first_seen": "2026-12-21",
-   "sessions": 4,
+   "sessions": 5,
    "why": "no journal fill for this symbol",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-28"
   }
  ]
 }
