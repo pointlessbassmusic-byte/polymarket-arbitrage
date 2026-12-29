@@ -1238,6 +1238,28 @@
      "summary": "Run on the box, complete, scored once (reports/PS-039_summary.json; kalshi/status d743343). 13,905 calls, 14,262 big and small runs judged (bar 6,000). Big third: reversal side settles +3.51c above its mid (se 0.71, t 4.9, n 7,464 over 4,592 windows; bar 1.5c, t 2.5). Big less small +2.61c (t 2.7, bar 1.65). BTC +3.78c, ETH +2.56c, SOL +4.13c. Halves +6.49c (t 6.0) to 2026-06-30, then +1.32c (t 1.4): positive as registered, but the second half alone is under 1.5c, so the effect has faded. Small third +0.89c (t 1.35): not shown to lose against the mid. What it does not show: a profitable bet. Buying big runs at the ask after the fee is +1.00c (t 1.4) over the year and -0.93c in the second half; small runs -1.66c (t -2.5). A bid that always filled would make +4.33c on big and +1.75c on small, an upper bound, since PS-023 showed resting bids here fill mostly when about to lose. From 2026-10-28 big is +2.92c (t 1.7) and small +1.30c (t 0.8). Leak check: size uses only prices up to the window's open and the quote is taken 60 s after it; the labels match Mandel's sized_calls; none found. The direction by size on these same 2026 moves was already seen in T-1054, so only the price comparison is new evidence. One price was lost in two runs. Allows one proposal: skipping small runs. No bet is raised."
     }
    ]
+  },
+  {
+   "id": "PS-040",
+   "slug": "streak-recent-form",
+   "brief_item": "user's ask of 2026-12-29: do the last 1, 2, 3 or 24 hours change the odds of the current bet?",
+   "parent": "T-967 (streak rule); PS-030 (joint patterns); T-1135 (share of streaks does not carry over a day)",
+   "family": "eight cells: two measures of recent form at 1, 2, 3 and 24 hours",
+   "registered_at": "2026-12-29",
+   "prior": 0.08,
+   "status": "registered",
+   "claim": "On 15-minute BTC, ETH and SOL windows, the streak rule's own recent record, or how choppy the last hours were, predicts whether the next run of three or more will end, beyond the coin and the length of the run.",
+   "trial": {
+    "statistic": "Slope of the reversal outcome (0/1) on recent form inside coin-by-run-length strata (3, 4, 5+), standard error clustered by UTC day. Form 'record': share of all streak calls of the three coins in the last H hours that reversed (at least 1, 2, 3, 20 calls). Form 'choppy': share of all coin-windows in the last H hours that went against the window before, with the coin's current run left out. H = 1, 2, 3, 24. Only windows that closed before the bet are used. Two-sided: hot or cold form may help.",
+    "null": "slope zero",
+    "procedure": "ps040_score.py. Fit 2023-2025 stand-in outcomes (Alpaca last-minute averages, ps030). A cell is selected at |t| >= 2.73 (5% over eight cells). Selected cells only are read on 2026-01-01 to 2026-10-15.",
+    "min_n": "2,000 calls in the fit span and 500 in the hold-out",
+    "pass": "SUPPORTED as direction: selected in fit, same sign and t >= 2.0 in the hold-out. A direction is not an edge: the price read on Polymarket US quotes 2026-10-16 to 12-20 (result less mid, and bought at the ask after the fee) is shown for every cell and judged only for a supported one, t >= 2.0.",
+    "controls": "check mode: a made-up market with a constant reversal rate gives no form, one with two-day regimes does. These outcomes were read before for other questions (PS-030, PS-012 to 015); never for recent form. The table of thirds and the 'now' figures are description only.",
+    "data": "ps030 and ps012 files already stored; the 'now' figures use fresh Alpaca minutes."
+   },
+   "results": [],
+   "amendments": []
   }
  ]
 }
