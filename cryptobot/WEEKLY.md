@@ -16,6 +16,10 @@ the server (`./desk.sh review`, sent through the webhook every Monday).
 Forward reads due: none (next: btc-leads-us500-intraday about 2026-11-05).
 
 
+## 2026-12-29 (bounce-short day-start check)
+
+- The live bounce-short's backtest is flattered by its midnight UTC day cut: +3.3% a trade there, +1.1% on average over the other 23 cuts, whose 95% range includes zero (perp-bounce-short addendum). The review's benchmark (+3.36%, 57% winners) is midnight-only, so "within the backtest's range" is a check against an optimistic figure. No parameter changed; whether to keep it on real money is the operator's decision.
+
 ## 2026-12-28 (scheduled Monday check)
 
     shadow replay of the live bounce-short 2026-12-28 (public Hyperliquid daily candles; what the desk should have done)
