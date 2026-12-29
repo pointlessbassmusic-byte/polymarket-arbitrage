@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `602ffb3d087d0d3a`). 1099 theories. supported 95, not_supported 406, inconclusive 77, untested 129, blocked 364, parked 28.
+Rendered from `registry.json` (hash `3595f29118d1ad6a`). 1100 theories. supported 96, not_supported 406, inconclusive 77, untested 128, blocked 365, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (95)
+## Supported (96)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1487,6 +1487,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b47_nav_news
 - result X-e40af832: error — harness raised KeyError
 - result X-c67c9919: supported — fund value up 1% or more and price up less than half of it, bought next open, held five sessions: +9.6 bp a trade over the other funds after 30 bp of cost (t 2.5, 17899 trades, 337 months); halves +20.2 / +1.8; without the comparison +30.5 bp. Dead funds are missing
+
+### T-1165 · which-15m-runs-turn
+
+**Claim.** Among 15-minute windows of five coins in 2026 that open after three or more same-way windows, the third a model fitted on bitcoin in 2022 to 2025 ranks highest turns at least 1 point more often than the third with the largest runs.
+
+- kind: pattern · origin: own idea 2026-12-29, T-1054, T-1130
+- statistic: share of windows that go against the run in the model's top third of each calendar month, less the same share in the top third by size; 2,000 draws of whole days
+- null: difference at or below zero
+- procedure: mandel/experiments/batch51_which_streaks_turn.py, sha256 50132c84951107c58870850c16f992e082fbf3e9eb7179f9acdb7915597d40be. One logistic fit, fixed ridge, twelve inputs known at the open: size and length of the run, the last window, its last five and last one minute, volume against the day, the 4 hours and the day before the run, the day's volatility against the week's, hour and weekend. No tuning and no second model.
+- data: Coinbase one-minute candles, stored: BTC-USD 2022 to 2026, ETH, SOL, XRP and DOGE 2026. · min n: 20000
+- pass: difference at least 1.0 point with the 95% interval above zero, and above zero in both halves of 2026. Refuted when the interval ends below 1.0 point or the difference is not above zero; else inconclusive.
+- controls: 2026 shares by size, run length and coin were read before (T-1054, T-1130, T-1134), so the size row is not new; the model's ranking of 2026 is. Thirds by cuts frozen on the training years, each coin and the bottom third are printed. Direction only: a pass is followed by one read at Kalshi's stored prices and then by a forward paper row, never by a live change.
+- harness: b51_which_streaks_turn
+- result X-29578005: supported — 15-minute windows after a run, five coins in 2026: the model's top third turned 57.6% of the time, the biggest third by size 55.5%, all 54.0%, the model's bottom third 50.5%; difference +2.13 points (+0.82 to +3.44), halves +2.41 and +1.85. Direction only
+- note: pre-registered 2026-12-29 before any share was read. Prior 0.25.
 
 ## Not Supported (406)
 
@@ -8959,7 +8974,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-f4959610: inconclusive — PGX on its ex-day with the distribution added, less its hedge, against other first sessions of weeks: +9.2 bp (p 0.013, Holm 0.026, 90% interval +2.3 to +16.8), halves +18.1 and +0.3; the trade alone after 9 bp -9.6 bp (t -2.2), 212 ex-days
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (129)
+## Untested (128)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10626,20 +10641,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1165 · which-15m-runs-turn
-
-**Claim.** Among 15-minute windows of five coins in 2026 that open after three or more same-way windows, the third a model fitted on bitcoin in 2022 to 2025 ranks highest turns at least 1 point more often than the third with the largest runs.
-
-- kind: pattern · origin: own idea 2026-12-29, T-1054, T-1130
-- statistic: share of windows that go against the run in the model's top third of each calendar month, less the same share in the top third by size; 2,000 draws of whole days
-- null: difference at or below zero
-- procedure: mandel/experiments/batch51_which_streaks_turn.py, sha256 50132c84951107c58870850c16f992e082fbf3e9eb7179f9acdb7915597d40be. One logistic fit, fixed ridge, twelve inputs known at the open: size and length of the run, the last window, its last five and last one minute, volume against the day, the 4 hours and the day before the run, the day's volatility against the week's, hour and weekend. No tuning and no second model.
-- data: Coinbase one-minute candles, stored: BTC-USD 2022 to 2026, ETH, SOL, XRP and DOGE 2026. · min n: 20000
-- pass: difference at least 1.0 point with the 95% interval above zero, and above zero in both halves of 2026. Refuted when the interval ends below 1.0 point or the difference is not above zero; else inconclusive.
-- controls: 2026 shares by size, run length and coin were read before (T-1054, T-1130, T-1134), so the size row is not new; the model's ranking of 2026 is. Thirds by cuts frozen on the training years, each coin and the bottom third are printed. Direction only: a pass is followed by one read at Kalshi's stored prices and then by a forward paper row, never by a live change.
-- note: pre-registered 2026-12-29 before any share was read. Prior 0.25.
-
-## Blocked (364)
+## Blocked (365)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15715,6 +15717,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The paper bot has traded these series since about 2026-12-23: 2,912 paper fills were seen in total and by market before this was written, currencies ahead (+12.87) and yields behind (-8.36), so those weeks are left out. The same rule failed on 16 other series (PS-004, PS-005, PS-023, PS-027, PS-029). Filled-on-touch rows assume the front of the queue.
 - blocked on: the server round deploy/round_2026_12_29.sh
 - note: pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041.
+
+### T-1166 · turn-model-against-the-price
+
+**Claim.** On Kalshi 15-minute BTC, ETH and SOL markets in 2026, after three or more same-way windows, the reversal side settles at least 1.5c above its first-minute mid in the third of runs T-1165's model ranks highest, and by at least 1.5c more than in the lowest third.
+
+- kind: market-structure · origin: T-1165, T-1130, PS-039
+- statistic: mean of 100 x (won or not) less the reversal side's mid, cents, clustered by window start: the model's top third, and top less bottom
+- null: top less bottom at or below zero: the price already holds what the model knows
+- procedure: mandel/live/kalshi_jobs/t1166_turn_price.py, sha256 cb9cc81da3b7fa2b79d4ace3e41dbef8654df8d374a3194637a4bc84211fccec, on PS-039's stored prices; scores from t1166_scores.json, sha256 76fb6fddef950e232825b122413fcb623fa1759bfff3594a2850148a10f160c3, model and cuts frozen on bitcoin 2022 to 2025. No new request.
+- data: PS-039's stored results and first-minute prices, on the server: 16,112 windows, small and big runs by size, 2026-01 to 12-26. · min n: 2500
+- pass: top third at least 1.5c with t at least 2.24, top less bottom at least 1.5c with t at least 2.24, both halves of the top third above zero. Refuted when the difference plus 1.96 standard errors is below 1.5c. A buyer's row after the ask and the fee is printed and decides nothing.
+- controls: The prices were read before by size (T-1130: big runs 3.5c, small 0.9c), never by this score. After T-1165 was read, a descriptive cut showed that its whole gain is the move of the last minute before the open, which sets the strike's distance from spot and which anyone can see at the open; so the expected answer is that the price holds it.
+- blocked on: the next server round (the job is built, tested and approved; it makes no request)
+- note: pre-registered 2026-12-29 before any price was met with a score. Prior 0.10.
 
 ## Parked (28)
 

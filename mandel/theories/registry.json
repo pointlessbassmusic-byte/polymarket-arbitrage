@@ -50386,13 +50386,44 @@
     "pass": "difference at least 1.0 point with the 95% interval above zero, and above zero in both halves of 2026. Refuted when the interval ends below 1.0 point or the difference is not above zero; else inconclusive.",
     "controls": "2026 shares by size, run length and coin were read before (T-1054, T-1130, T-1134), so the size row is not new; the model's ranking of 2026 is. Thirds by cuts frozen on the training years, each coin and the bottom third are printed. Direction only: a pass is followed by one read at Kalshi's stored prices and then by a forward paper row, never by a live change."
    },
-   "experiments": [],
+   "experiments": [
+    "b51_which_streaks_turn"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-29578005"
+   ],
    "parent": "T-1054",
    "notes": "pre-registered 2026-12-29 before any share was read. Prior 0.25."
+  },
+  {
+   "id": "T-1166",
+   "slug": "turn-model-against-the-price",
+   "kind": "market-structure",
+   "claim": "On Kalshi 15-minute BTC, ETH and SOL markets in 2026, after three or more same-way windows, the reversal side settles at least 1.5c above its first-minute mid in the third of runs T-1165's model ranks highest, and by at least 1.5c more than in the lowest third.",
+   "origin": [
+    "T-1165",
+    "T-1130",
+    "PS-039"
+   ],
+   "trial": {
+    "statistic": "mean of 100 x (won or not) less the reversal side's mid, cents, clustered by window start: the model's top third, and top less bottom",
+    "null": "top less bottom at or below zero: the price already holds what the model knows",
+    "procedure": "mandel/live/kalshi_jobs/t1166_turn_price.py, sha256 cb9cc81da3b7fa2b79d4ace3e41dbef8654df8d374a3194637a4bc84211fccec, on PS-039's stored prices; scores from t1166_scores.json, sha256 76fb6fddef950e232825b122413fcb623fa1759bfff3594a2850148a10f160c3, model and cuts frozen on bitcoin 2022 to 2025. No new request.",
+    "data": "PS-039's stored results and first-minute prices, on the server: 16,112 windows, small and big runs by size, 2026-01 to 12-26.",
+    "min_n": 2500,
+    "pass": "top third at least 1.5c with t at least 2.24, top less bottom at least 1.5c with t at least 2.24, both halves of the top third above zero. Refuted when the difference plus 1.96 standard errors is below 1.5c. A buyer's row after the ask and the fee is printed and decides nothing.",
+    "controls": "The prices were read before by size (T-1130: big runs 3.5c, small 0.9c), never by this score. After T-1165 was read, a descriptive cut showed that its whole gain is the move of the last minute before the open, which sets the strike's distance from spot and which anyone can see at the open; so the expected answer is that the price holds it."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "the next server round (the job is built, tested and approved; it makes no request)",
+   "results": [],
+   "parent": "T-1165",
+   "notes": "pre-registered 2026-12-29 before any price was met with a score. Prior 0.10."
   }
  ]
 }
