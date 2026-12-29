@@ -75509,6 +75509,60 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {day, nav (USD per share, published that evening)}"
+  },
+  "binance-minutes-BTCUSDT-2023": {
+   "name": "binance-minutes-BTCUSDT-2023",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-minutes-BTCUSDT-2023.jsonl.gz",
+   "created_at": "2026-12-29T02:03:05.380546+00:00",
+   "rows": 365,
+   "bytes": 1484141,
+   "sha256": "0483dc63df26ca663007189ad6685e098ddd487952cbead321e84b0e7a3cc948",
+   "tags": [
+    "T-1051",
+    "binance",
+    "crypto"
+   ],
+   "recipe": "python3 -m mandel.data.binance_minutes 2023 2023",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {day (days since 1970), close: 1,440 one-minute closes, candle stamped by its start}"
+  },
+  "binance-minutes-BTCUSDT-2024": {
+   "name": "binance-minutes-BTCUSDT-2024",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-minutes-BTCUSDT-2024.jsonl.gz",
+   "created_at": "2026-12-29T02:03:11.850126+00:00",
+   "rows": 366,
+   "bytes": 1602304,
+   "sha256": "8cf108993df231b87da872f54180ca3fbae328099d7a789393cbd175e0f3a8d1",
+   "tags": [
+    "T-1051",
+    "binance",
+    "crypto"
+   ],
+   "recipe": "python3 -m mandel.data.binance_minutes 2024 2024",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {day (days since 1970), close: 1,440 one-minute closes, candle stamped by its start}"
+  },
+  "binance-minutes-BTCUSDT-2025": {
+   "name": "binance-minutes-BTCUSDT-2025",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-minutes-BTCUSDT-2025.jsonl.gz",
+   "created_at": "2026-12-29T02:03:17.850746+00:00",
+   "rows": 365,
+   "bytes": 1701631,
+   "sha256": "c06b176195c510a809a1d71c72db8e2993b9b1e842fce8335cca121c08096bb1",
+   "tags": [
+    "T-1051",
+    "binance",
+    "crypto"
+   ],
+   "recipe": "python3 -m mandel.data.binance_minutes 2025 2025",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {day (days since 1970), close: 1,440 one-minute closes, candle stamped by its start}"
   }
  }
 }
