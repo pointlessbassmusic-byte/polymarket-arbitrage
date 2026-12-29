@@ -49438,11 +49438,15 @@
     "pass": "Mean at least 1c with t at least 2.5 and above zero in both halves by date, with blanks filled from Coinbase, and still above zero with blanks at 50c. An upper 95% bound under 1c is a refutation.",
     "controls": "Check the file outcomes against Coinbase per coin-day first and drop days under 80% agreement, as T-1072 did. Pushes of the spot price at the close are known on five-minute contracts. Read-only price reference: no trade on that venue is proposed. The last 44 days are the same calendar days T-1072 read, at other seconds."
    },
-   "experiments": [],
+   "experiments": [
+    "b49_late_gap"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-58a6d4df"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "coingap",
@@ -49880,11 +49884,15 @@
     "pass": "Mean net excess >= 0.50 points with p < 0.05 (Holm with the premium and ex-day tests of this lane), median > 0, mean without the best year > 0, and mean of 2020-2026 > 0. If the bar is missed but the 90% interval still holds 0.50 points, the verdict is inconclusive.",
     "controls": "PFF is not primary: lines priced from 40 to 200 dollars, several of them mandatory convertibles, are now 30.6% of it. 2023 and 2019 were large Januaries, so the mean without each is shown. One window, one mix, no search. Funds owned the issues that died. The raw January value changes of PSK were seen by the verifier before registration. A pass is not independent of T-1079: same Januaries, same kind of seller."
    },
-   "experiments": [],
+   "experiments": [
+    "b49_preferred_january"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-5b7d568b"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "preferreds",
@@ -49931,7 +49939,7 @@
    "experiments": [],
    "testable_now": false,
    "status": "blocked",
-   "blocked_on": "Forward dates. First capture 2026-12-31.",
+   "blocked_on": "Forward record. Rule and weights frozen 2026-12-29 (ledger row 8739); year one is read after 2027-01-29.",
    "results": [],
    "parent": "",
    "web_sweep": {
@@ -49975,11 +49983,15 @@
     "pass": "Net mean > 0 with t >= 2.5 (Holm in the lane), both halves > 0, and still > 0 when entry is one session later.",
     "controls": "The peer leg removes stale value. Drop days when PSK traded under 20,000 shares and report entry at the next open. Leave out signals whose window holds an ex-day of either fund unless the distribution is added back from the event list. Short PGX borrow cost is not known and is said so. March 2020 apart."
    },
-   "experiments": [],
+   "experiments": [
+    "b49_preferred_premium"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-4f916d73"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "preferreds",
@@ -50167,11 +50179,15 @@
     "pass": "Gross difference >= 5 bp with p < 0.05 (Holm in the lane), both halves > 0; net mean after 9 bp > 0. If the 90% interval still holds 5 bp the miss is inconclusive.",
     "controls": "Never use adjusted closes. Drop months where the event amount and the fund page differ. 2008 and 2009 shown apart. Fed days flagged."
    },
-   "experiments": [],
+   "experiments": [
+    "b49_preferred_exday"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-f4959610"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "preferreds",

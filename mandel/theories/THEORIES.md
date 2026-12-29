@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `1a06ed9879dc64de`). 1098 theories. supported 94, not_supported 404, inconclusive 75, untested 133, blocked 364, parked 28.
+Rendered from `registry.json` (hash `e75e6b6e2ea35705`). 1098 theories. supported 94, not_supported 406, inconclusive 77, untested 129, blocked 364, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1473,7 +1473,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-e40af832: error — harness raised KeyError
 - result X-c67c9919: supported — fund value up 1% or more and price up less than half of it, bought next open, held five sessions: +9.6 bp a trade over the other funds after 30 bp of cost (t 2.5, 17899 trades, 337 months); halves +20.2 / +1.8; without the comparison +30.5 bp. Dead funds are missing
 
-## Not Supported (404)
+## Not Supported (406)
 
 ### T-02 · longshot-bias
 
@@ -7697,6 +7697,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-07e0eb42: error — harness raised KeyError
 - result X-ab551d46: not_supported — price against value over the five sessions before a fund goes ex-dividend: +14.2 bp (t 4.3), -15.8 bp after 30 bp of cost, 48054 events in 338 months; halves net -19.9 / -13.5; the five sessions from the ex day +7.1 bp. Dead funds are missing
 
+### T-1145 · intl-updown5-late-gap-lean
+
+**Claim.** On the international venue's 5-minute coin markets (read-only reference), XRP, DOGE, HYPE and BNB sides that stand 25c or more from the mean of BTC, ETH and SOL at 200, 220 or 240 seconds settle at least 1c above their mid.
+
+- kind: market-structure · origin: web sweep 2026-12-28 (coingap): The late gap abroad, where Kalshi's own mid figure came from, https://www.economics.ku.dk/research/publications/wp/dp_2009/0914.pdf, https://arxiv.org/pdf/1810.04383, https://skbi.smu.edu.sg/sites/skbi.smu.edu.sg/files/Research/Settlement%20Manipulation%20in%20Prediction%20Markets.pdf, https://arxiv.org/pdf/2602.19520
+- statistic: Mean of (result less mid) at the first late look, cents, blanks filled from Coinbase, clustered by window.
+- null: Mean at or below zero.
+- procedure: 1. Cut the public files again for seconds 195 to 245. 2. The registered Kalshi rule scaled by a third: minutes 10, 11 and 12 become 200, 220 and 240 seconds (first tick at or after, at most 3 s late), gap 25c against the mean of BTC, ETH and SOL, books 3c wide or less, ask from 10c to 90c. 3. One judged number, four coins pooled. 4. A blank outcome is filled from the Coinbase move over the window. 5. Printed beside it: blanks dropped, blanks at 50c, each coin, the ask after that venue's taker fee, and same-price sides with a gap under 10c.
+- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, CC0, 2026-04-05 to 2026-05-18, the revision used by T-1072; Coinbase candles for the same span (stored). Outcomes in the files are inferred from the last bid. · min n: 1500
+- pass: Mean at least 1c with t at least 2.5 and above zero in both halves by date, with blanks filled from Coinbase, and still above zero with blanks at 50c. An upper 95% bound under 1c is a refutation.
+- controls: Check the file outcomes against Coinbase per coin-day first and drop days under 80% agreement, as T-1072 did. Pushes of the spot price at the close are known on five-minute contracts. Read-only price reference: no trade on that venue is proposed. The last 44 days are the same calendar days T-1072 read, at other seconds.
+- harness: b49_late_gap
+- result X-58a6d4df: not_supported — XRP, DOGE, HYPE and BNB 25c or more from the big three at 200 to 240 s of a five-minute window: result less the side's mid +1.10c (t 1.6) on 4413, halves [1.5169059011164274, 0.08294209702660407], blanks at 50c +0.34c (t 0.6), blanks dropped +4.04c (t 5.8), at the ask after the fee -0.96c (t -1.4); same price with no gap -0.8842630705219784. Reference venue only, no trade there
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1146 · asia-funds-overnight-giveback-after-us-session
 
 **Claim.** From 2014-01 to 2026-12, the SPY-hedged return of EWA, EWH, EWJ, EWM, EWS, EWT and EWY from the New York close to the next open falls by at least 0.05 for each 1.00 of SPY's open-to-close return that day, and by more than it does in EWC and EWW, whose home markets trade in New York hours.
@@ -7727,7 +7742,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-6fbb85b1: not_supported — Asia funds bought after a close in the bottom fifth of the day's range, held to the next close, hedged with SPY, 2020 to 2026: +1.4 bp a date after costs (t 0.4, 776 dates), Canada and Mexico -10.6, difference p 0.00; when SPY itself closed higher in its range -0.3; 2010 to 2019 +2.1
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (75)
+### T-1156 · pref-etf-peer-premium-reversal
+
+**Claim.** When PSK closes at least 0.30 percentage points richer against its published value than its own 60-session norm, it returns at least 0.15% less than PGX over the next five sessions, and the mirror holds when it is cheap, net of 0.20% for the pair trade's round trip.
+
+- kind: market-structure · origin: web sweep 2026-12-28 (preferreds): PSK rich or cheap to its value, against its peers, https://econpapers.repec.org/RePEc:taf:ufajxx:v:73:y:2017:i:1:p:24-54, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-psk.xlsx, https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-ice-preferred-securities-etf-psk
+- statistic: Mean five-session PSK minus PGX total return, signed against the gap, net of 0.20%. Reported: the long-only side (PSK bought when cheap, less its trailing PGX beta).
+- null: Net mean <= 0, errors clustered by month.
+- procedure: Premium is ln(close / value) less its trailing 60-session median. Count events first and stop with 'inconclusive' if fewer than 60. Signal at the close of day t. Enter at the close of t+1, exit at the close of t+6. One open trade at a time.
+- data: Yahoo daily bars of PSK, PGX, PFF; the sponsor's PSK value history. · min n: 60
+- pass: Net mean > 0 with t >= 2.5 (Holm in the lane), both halves > 0, and still > 0 when entry is one session later.
+- controls: The peer leg removes stale value. Drop days when PSK traded under 20,000 shares and report entry at the next open. Leave out signals whose window holds an ex-day of either fund unless the distribution is added back from the event list. Short PGX borrow cost is not known and is said so. March 2020 apart.
+- harness: b49_preferred_premium
+- result X-4f916d73: not_supported — PSK against PGX over five sessions after a 0.30 point gap to its published value, net of 0.20%: -9.2 bp (t -2.1, 73 events), halves -10.0 and -8.4, one session later -12.7
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Inconclusive (77)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -8884,7 +8914,37 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-b01a992c: inconclusive — The active player (10 days or less) against one back from 28 days or more, bought at the ask two minutes or more before the start, fee 0.0695, held to the end: -0.86c (se 3.61, t -0.24, n 141) a share; to 2026-11-11: +2.61c (se 5.35, t 0.49, n 77); after: -5.03c (se 4.36, t -1.15, n 64). Against the mid, no costs: +0.94c (se 3.60, t 0.26, n 141). Not done: displayed size, real match length, tiredness from doubles or events off this venue
 - note: pre-registered 2026-12-26
 
-## Untested (133)
+### T-1154 · pref-etf-january-vs-trailing-mix
+
+**Claim.** An equal-weight mix of PGX and PSK beats its own trailing mix of IEF, LQD, SPY and XLF from the last December close to the last January close by at least 0.50 percentage points on average over the Januaries 2010 to 2026, net of 0.20%.
+
+- kind: flow · origin: web sweep 2026-12-28 (preferreds): January in preferred-share funds beyond their bond and stock mix, https://econpapers.repec.org/RePEc:bla:finrev:v:31:y:1996:i:1:p:197-207, https://researchworks.creighton.edu/esploro/outputs/journalArticle/The-January-Effect-in-Preferred-Stock/991005972534202656, https://parametricportfolio.com/-/media/files/insights-and-research/preferred-securities-market-insight/preferreds-post-positive-performance-in-january.pdf, https://seekingalpha.com/article/4570064-preferreds-weekly-review-year-end-tax-losers-rally-hard
+- statistic: Mean over years of the mix's January total return minus the replica's minus 0.20%.
+- null: Mean <= 0; exact draws of the month label inside each February-to-January year.
+- procedure: Long-only weekly regression on IEF, LQD, SPY and XLF over up to 104 weeks to the last November close. A fund joins a year only with 52 weeks of returns before it, so 2010 is PGX alone and PSK starts in January 2011. Enter at the last December close, exit at the last January close. Charge 0.20% a round trip. Report PFF from January 2009 apart, the fit, December, the slope on the fund's own prior-year price loss, and the correlation of the yearly excess with that of T-1079.
+- data: Yahoo daily bars and distributions for PGX, PSK, PFF, IEF, LQD, SPY, XLF. PSK value history from the sponsor file as a check. · min n: 17
+- pass: Mean net excess >= 0.50 points with p < 0.05 (Holm with the premium and ex-day tests of this lane), median > 0, mean without the best year > 0, and mean of 2020-2026 > 0. If the bar is missed but the 90% interval still holds 0.50 points, the verdict is inconclusive.
+- controls: PFF is not primary: lines priced from 40 to 200 dollars, several of them mandatory convertibles, are now 30.6% of it. 2023 and 2019 were large Januaries, so the mean without each is shown. One window, one mix, no search. Funds owned the issues that died. The raw January value changes of PSK were seen by the verifier before registration. A pass is not independent of T-1079: same Januaries, same kind of seller.
+- harness: b49_preferred_january
+- result X-5b7d568b: inconclusive — PGX and PSK less their own IEF, LQD, SPY and XLF mix in January, net of 0.20%: +0.91 points a year (t 1.4, p 0.007, Holm 0.021), 8 of 17 positive, median -0.15, without the best +0.52, 2020 to 2026 +1.07, other months -0.42, 90% interval -0.20 to +2.02; PFF +1.04
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1160 · pref-fund-ex-day-abnormal-return
+
+**Claim.** PGX, less its trailing IEF, SPY and XLF betas, returns at least 5 bp more with the distribution added back on its ex-dividend session than on the first sessions of weeks with no ex-day, and buying the close before and selling the ex-day close is still positive after 9 bp.
+
+- kind: flow · origin: web sweep 2026-12-28 (preferreds): Ex-dividend sessions of preferred funds, https://ideas.repec.org/a/cup/jfinqa/v26y1991i01p45-61_00.html, https://dash.harvard.edu/entities/publication/a7bf06b4-606d-4688-84c8-618f70de0b67, https://econpapers.repec.org/RePEc:eee:jfinec:v:109:y:2013:i:3:p:640-660, https://stockanalysis.com/etf/pgx/dividend
+- statistic: Mean ex-day residual minus mean residual of the control sessions, bp and cents.
+- null: Difference <= 0, block bootstrap.
+- procedure: Ex-dates and amounts from the event list. Controls are first sessions of other weeks in the same month. Report apart the Mondays after the third Friday in months when the ex-day fell elsewhere; if there are fewer than 40, say that expiry cannot be told apart. Betas from the 252 sessions before. PFF is shown apart: its ex-day falls at the month start (T-1101).
+- data: Yahoo daily bars and dividend events; fund pages for the latest dates. · min n: 200
+- pass: Gross difference >= 5 bp with p < 0.05 (Holm in the lane), both halves > 0; net mean after 9 bp > 0. If the 90% interval still holds 5 bp the miss is inconclusive.
+- controls: Never use adjusted closes. Drop months where the event amount and the fund page differ. 2008 and 2009 shown apart. Fed days flagged.
+- harness: b49_preferred_exday
+- result X-f4959610: inconclusive — PGX on its ex-day with the distribution added, less its hedge, against other first sessions of weeks: +9.2 bp (p 0.013, Holm 0.026, 90% interval +2.3 to +16.8), halves +18.1 and +0.3; the trade alone after 9 bp -9.6 bp (t -2.2), 212 ex-days
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (129)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10525,19 +10585,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Beside it: the small and middle thirds, result less mid, each coin, and the same on 15-minute markets with cuts 0.8217 and 1.4425. The host skips books wider than 3c, so this says nothing about wide ones. Paper only: a pass earns a one-contract live proposal for the user, nothing more.
 - blocked on: 3,000 big runs from the paper host (pointless-repo PR 195)
 
-### T-1145 · intl-updown5-late-gap-lean
-
-**Claim.** On the international venue's 5-minute coin markets (read-only reference), XRP, DOGE, HYPE and BNB sides that stand 25c or more from the mean of BTC, ETH and SOL at 200, 220 or 240 seconds settle at least 1c above their mid.
-
-- kind: market-structure · origin: web sweep 2026-12-28 (coingap): The late gap abroad, where Kalshi's own mid figure came from, https://www.economics.ku.dk/research/publications/wp/dp_2009/0914.pdf, https://arxiv.org/pdf/1810.04383, https://skbi.smu.edu.sg/sites/skbi.smu.edu.sg/files/Research/Settlement%20Manipulation%20in%20Prediction%20Markets.pdf, https://arxiv.org/pdf/2602.19520
-- statistic: Mean of (result less mid) at the first late look, cents, blanks filled from Coinbase, clustered by window.
-- null: Mean at or below zero.
-- procedure: 1. Cut the public files again for seconds 195 to 245. 2. The registered Kalshi rule scaled by a third: minutes 10, 11 and 12 become 200, 220 and 240 seconds (first tick at or after, at most 3 s late), gap 25c against the mean of BTC, ETH and SOL, books 3c wide or less, ask from 10c to 90c. 3. One judged number, four coins pooled. 4. A blank outcome is filled from the Coinbase move over the window. 5. Printed beside it: blanks dropped, blanks at 50c, each coin, the ask after that venue's taker fee, and same-price sides with a gap under 10c.
-- data: huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, CC0, 2026-04-05 to 2026-05-18, the revision used by T-1072; Coinbase candles for the same span (stored). Outcomes in the files are inferred from the last bid. · min n: 1500
-- pass: Mean at least 1c with t at least 2.5 and above zero in both halves by date, with blanks filled from Coinbase, and still above zero with blanks at 50c. An upper 95% bound under 1c is a refutation.
-- controls: Check the file outcomes against Coinbase per coin-day first and drop days under 80% agreement, as T-1072 did. Pushes of the spot price at the close are known on five-minute contracts. Read-only price reference: no trade on that venue is proposed. The last 44 days are the same calendar days T-1072 read, at other seconds.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1150 · country-fund-close-gap-to-trailing-home-pass-through
 
 **Claim.** From 2014-01 to 2026-12, the part of a fund's New York session return above what its home market has repeated after such US sessions reverses in the next hedged close-to-open return, in EWA, EWH, EWJ, EWS, EWT and EWY.
@@ -10575,45 +10622,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: SIP midpoints for EWJ and SPY; Yahoo 60-minute bars for NKD=F and JPY=X. · min n: 500
 - pass: Own-leg slope <= -0.20 with t <= -2, negative in both halves. If the standard error exceeds 0.12 the verdict is inconclusive. No arm without a positive net mean after 2 bp and one futures tick.
 - controls: Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1154 · pref-etf-january-vs-trailing-mix
-
-**Claim.** An equal-weight mix of PGX and PSK beats its own trailing mix of IEF, LQD, SPY and XLF from the last December close to the last January close by at least 0.50 percentage points on average over the Januaries 2010 to 2026, net of 0.20%.
-
-- kind: flow · origin: web sweep 2026-12-28 (preferreds): January in preferred-share funds beyond their bond and stock mix, https://econpapers.repec.org/RePEc:bla:finrev:v:31:y:1996:i:1:p:197-207, https://researchworks.creighton.edu/esploro/outputs/journalArticle/The-January-Effect-in-Preferred-Stock/991005972534202656, https://parametricportfolio.com/-/media/files/insights-and-research/preferred-securities-market-insight/preferreds-post-positive-performance-in-january.pdf, https://seekingalpha.com/article/4570064-preferreds-weekly-review-year-end-tax-losers-rally-hard
-- statistic: Mean over years of the mix's January total return minus the replica's minus 0.20%.
-- null: Mean <= 0; exact draws of the month label inside each February-to-January year.
-- procedure: Long-only weekly regression on IEF, LQD, SPY and XLF over up to 104 weeks to the last November close. A fund joins a year only with 52 weeks of returns before it, so 2010 is PGX alone and PSK starts in January 2011. Enter at the last December close, exit at the last January close. Charge 0.20% a round trip. Report PFF from January 2009 apart, the fit, December, the slope on the fund's own prior-year price loss, and the correlation of the yearly excess with that of T-1079.
-- data: Yahoo daily bars and distributions for PGX, PSK, PFF, IEF, LQD, SPY, XLF. PSK value history from the sponsor file as a check. · min n: 17
-- pass: Mean net excess >= 0.50 points with p < 0.05 (Holm with the premium and ex-day tests of this lane), median > 0, mean without the best year > 0, and mean of 2020-2026 > 0. If the bar is missed but the 90% interval still holds 0.50 points, the verdict is inconclusive.
-- controls: PFF is not primary: lines priced from 40 to 200 dollars, several of them mandatory convertibles, are now 30.6% of it. 2023 and 2019 were large Januaries, so the mean without each is shown. One window, one mix, no search. Funds owned the issues that died. The raw January value changes of PSK were seen by the verifier before registration. A pass is not independent of T-1079: same Januaries, same kind of seller.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1156 · pref-etf-peer-premium-reversal
-
-**Claim.** When PSK closes at least 0.30 percentage points richer against its published value than its own 60-session norm, it returns at least 0.15% less than PGX over the next five sessions, and the mirror holds when it is cheap, net of 0.20% for the pair trade's round trip.
-
-- kind: market-structure · origin: web sweep 2026-12-28 (preferreds): PSK rich or cheap to its value, against its peers, https://econpapers.repec.org/RePEc:taf:ufajxx:v:73:y:2017:i:1:p:24-54, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-psk.xlsx, https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-ice-preferred-securities-etf-psk
-- statistic: Mean five-session PSK minus PGX total return, signed against the gap, net of 0.20%. Reported: the long-only side (PSK bought when cheap, less its trailing PGX beta).
-- null: Net mean <= 0, errors clustered by month.
-- procedure: Premium is ln(close / value) less its trailing 60-session median. Count events first and stop with 'inconclusive' if fewer than 60. Signal at the close of day t. Enter at the close of t+1, exit at the close of t+6. One open trade at a time.
-- data: Yahoo daily bars of PSK, PGX, PFF; the sponsor's PSK value history. · min n: 60
-- pass: Net mean > 0 with t >= 2.5 (Holm in the lane), both halves > 0, and still > 0 when entry is one session later.
-- controls: The peer leg removes stale value. Drop days when PSK traded under 20,000 shares and report entry at the next open. Leave out signals whose window holds an ex-day of either fund unless the distribution is added back from the event list. Short PGX borrow cost is not known and is said so. March 2020 apart.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1160 · pref-fund-ex-day-abnormal-return
-
-**Claim.** PGX, less its trailing IEF, SPY and XLF betas, returns at least 5 bp more with the distribution added back on its ex-dividend session than on the first sessions of weeks with no ex-day, and buying the close before and selling the ex-day close is still positive after 9 bp.
-
-- kind: flow · origin: web sweep 2026-12-28 (preferreds): Ex-dividend sessions of preferred funds, https://ideas.repec.org/a/cup/jfinqa/v26y1991i01p45-61_00.html, https://dash.harvard.edu/entities/publication/a7bf06b4-606d-4688-84c8-618f70de0b67, https://econpapers.repec.org/RePEc:eee:jfinec:v:109:y:2013:i:3:p:640-660, https://stockanalysis.com/etf/pgx/dividend
-- statistic: Mean ex-day residual minus mean residual of the control sessions, bp and cents.
-- null: Difference <= 0, block bootstrap.
-- procedure: Ex-dates and amounts from the event list. Controls are first sessions of other weeks in the same month. Report apart the Mondays after the third Friday in months when the ex-day fell elsewhere; if there are fewer than 40, say that expiry cannot be told apart. Betas from the 252 sessions before. PFF is shown apart: its ex-day falls at the month start (T-1101).
-- data: Yahoo daily bars and dividend events; fund pages for the latest dates. · min n: 200
-- pass: Gross difference >= 5 bp with p < 0.05 (Holm in the lane), both halves > 0; net mean after 9 bp > 0. If the 90% interval still holds 5 bp the miss is inconclusive.
-- controls: Never use adjusted closes. Drop months where the event amount and the fund page differ. 2008 and 2009 shown apart. Fed days flagged.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Blocked (364)
@@ -15592,7 +15600,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: PSK holdings file; closing quotes and bars from Alpaca (needs the free key already used elsewhere in the project) or Nasdaq pages. · min n: 10
 - pass: After ten Januaries: mean net excess > 0 with one-sided p < 0.05. Before that the record prints numbers and no verdict.
 - controls: Commit before the first price. Quotes, never last prints, for single issues. An issue called or delisted inside the window is marked at its cash value.
-- blocked on: Forward dates. First capture 2026-12-31.
+- blocked on: Forward record. Rule and weights frozen 2026-12-29 (ledger row 8739); year one is read after 2027-01-29.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1157 · pref-fixed-to-float-reset-vs-forward-curve
