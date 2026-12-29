@@ -1,0 +1,175 @@
+{
+ "test": "T-1140 T-1142",
+ "status": "complete",
+ "t1140": {
+  "judged": {
+   "n": 52965,
+   "windows": 24115,
+   "own": 0.03086,
+   "own_t": 5.8,
+   "common": 0.01643,
+   "common_t": 4.54,
+   "own_less_common": 0.01443,
+   "own_less_common_t": 2.35
+  },
+  "first_half": {
+   "n": 21504,
+   "windows": 11220,
+   "own": 0.01995,
+   "own_t": 2.18,
+   "common": 0.01652,
+   "common_t": 3.01,
+   "own_less_common": 0.00343,
+   "own_less_common_t": 0.33
+  },
+  "second_half": {
+   "n": 31461,
+   "windows": 12895,
+   "own": 0.03698,
+   "own_t": 5.65,
+   "common": 0.01644,
+   "common_t": 3.42,
+   "own_less_common": 0.02055,
+   "own_less_common_t": 2.69
+  },
+  "by_coin": {
+   "btc": {
+    "n": 20730,
+    "windows": 20730,
+    "own": 0.02416,
+    "own_t": 2.21,
+    "common": 0.01639,
+    "common_t": 3.76,
+    "own_less_common": 0.00778,
+    "own_less_common_t": 0.67
+   },
+   "eth": {
+    "n": 17743,
+    "windows": 17743,
+    "own": 0.04625,
+    "own_t": 3.94,
+    "common": 0.01122,
+    "common_t": 2.54,
+    "own_less_common": 0.03503,
+    "own_less_common_t": 2.7
+   },
+   "sol": {
+    "n": 14492,
+    "windows": 14492,
+    "own": 0.02659,
+    "own_t": 2.41,
+    "common": 0.02211,
+    "common_t": 4.78,
+    "own_less_common": 0.00448,
+    "own_less_common_t": 0.39
+   }
+  },
+  "minute_2": {
+   "n": 53179,
+   "windows": 24086,
+   "own": 0.02443,
+   "own_t": 3.69,
+   "common": 0.01371,
+   "common_t": 2.84,
+   "own_less_common": 0.01073,
+   "own_less_common_t": 1.42
+  },
+  "minute_4": {
+   "n": 53163,
+   "windows": 24111,
+   "own": 0.02137,
+   "own_t": 4.87,
+   "common": 0.01026,
+   "common_t": 3.65,
+   "own_less_common": 0.01111,
+   "own_less_common_t": 2.17
+  },
+  "after_runs_of_three": {
+   "n": 9803,
+   "windows": 7487,
+   "own": 0.02314,
+   "own_t": 1.93,
+   "common": 0.01164,
+   "common_t": 1.81,
+   "own_less_common": 0.0115,
+   "own_less_common_t": 0.85
+  },
+  "gaps_of_20c": {
+   "n": 1569,
+   "windows": 1300,
+   "own": 0.02527,
+   "own_t": 1.44,
+   "common": 0.00922,
+   "common_t": 0.28,
+   "own_less_common": 0.01605,
+   "own_less_common_t": 0.55
+  },
+  "placebo_window_before": {
+   "n": 52965,
+   "windows": 24115,
+   "own": -0.00066,
+   "own_t": -0.11,
+   "common": -0.00943,
+   "common_t": -2.0,
+   "own_less_common": 0.00877,
+   "own_less_common_t": 1.38
+  },
+  "weight_of_the_peers_against_the_own_move": {
+   "in_the_price": 1.062,
+   "in_the_results": 1.002
+  },
+  "VERDICT": "PASS"
+ },
+ "t1142": {
+  "difference": {
+   "n": 621,
+   "no_match": 407,
+   "mean_c": 9.171,
+   "se_c": 18.028,
+   "t": 0.51
+  },
+  "first_half": {
+   "n": 158,
+   "no_match": 110,
+   "mean_c": 20.04,
+   "se_c": 23.507,
+   "t": 0.85
+  },
+  "second_half": {
+   "n": 463,
+   "no_match": 297,
+   "mean_c": -3.951,
+   "se_c": 24.588,
+   "t": -0.16
+  },
+  "left_behind": {
+   "n": 1028,
+   "windows": 1024,
+   "days": 254,
+   "mean_c": 0.478,
+   "se_window": 1.533,
+   "se_day": 1.481,
+   "t": 0.31
+  },
+  "own_move": {
+   "n": 1490,
+   "windows": 1445,
+   "days": 265,
+   "mean_c": -1.138,
+   "se_window": 1.122,
+   "se_day": 1.043,
+   "t": -1.01
+  },
+  "other": {
+   "n": 871,
+   "windows": 834,
+   "days": 242,
+   "mean_c": 2.031,
+   "se_window": 1.591,
+   "se_day": 1.574,
+   "t": 1.28
+  },
+  "unknown": 0,
+  "VERDICT": "NOT SUPPORTED"
+ }
+}
