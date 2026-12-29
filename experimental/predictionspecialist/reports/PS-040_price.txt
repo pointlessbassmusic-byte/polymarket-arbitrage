@@ -1,0 +1,19 @@
+calls with a price 4360
+result less the middle price
+record  last  1 h: n   3675  slope -0.13c per 10 points of form, t -0.34 | low/middle/high third 2.35 / 1.61 / 1.12  (n [1232, 1335, 1108])
+record  last  2 h: n   4010  slope -0.11c per 10 points of form, t -0.27 | low/middle/high third 1.44 / 2.30 / 1.12  (n [1450, 1309, 1251])
+record  last  3 h: n   4134  slope -0.45c per 10 points of form, t -0.95 | low/middle/high third 1.00 / 2.83 / 0.83  (n [1398, 1383, 1353])
+record  last 24 h: n   4340  slope +0.57c per 10 points of form, t +0.54 | low/middle/high third 0.94 / 3.38 / 0.45  (n [1560, 1351, 1429])
+choppy  last  1 h: n   4358  slope -0.80c per 10 points of form, t -1.65 | low/middle/high third 3.76 / 0.88 / -0.31  (n [1496, 1554, 1308])
+choppy  last  2 h: n   4356  slope -0.78c per 10 points of form, t -1.16 | low/middle/high third 2.49 / 2.18 / -0.39  (n [1542, 1438, 1376])
+choppy  last  3 h: n   4346  slope -1.20c per 10 points of form, t -1.39 | low/middle/high third 1.71 / 2.69 / 0.02  (n [1449, 1479, 1418])
+choppy  last 24 h: n   4348  slope +3.19c per 10 points of form, t +1.50 | low/middle/high third -0.03 / 1.48 / 3.08  (n [1451, 1503, 1394])
+bought at the ask, after the fee
+record  last  1 h: n   3675  slope -0.12c per 10 points of form, t -0.32 | low/middle/high third -0.17 / -0.83 / -1.33  (n [1232, 1335, 1108])
+record  last  2 h: n   4010  slope -0.11c per 10 points of form, t -0.25 | low/middle/high third -1.06 / -0.11 / -1.37  (n [1450, 1309, 1251])
+record  last  3 h: n   4134  slope -0.44c per 10 points of form, t -0.91 | low/middle/high third -1.50 / 0.40 / -1.64  (n [1398, 1383, 1353])
+record  last 24 h: n   4340  slope +0.52c per 10 points of form, t +0.49 | low/middle/high third -1.49 / 0.93 / -2.08  (n [1560, 1351, 1429])
+choppy  last  1 h: n   4358  slope -0.79c per 10 points of form, t -1.63 | low/middle/high third 1.25 / -1.56 / -2.75  (n [1496, 1554, 1308])
+choppy  last  2 h: n   4356  slope -0.77c per 10 points of form, t -1.15 | low/middle/high third 0.00 / -0.27 / -2.85  (n [1542, 1438, 1376])
+choppy  last  3 h: n   4346  slope -1.19c per 10 points of form, t -1.38 | low/middle/high third -0.77 / 0.21 / -2.41  (n [1449, 1479, 1418])
+choppy  last 24 h: n   4348  slope +3.15c per 10 points of form, t +1.49 | low/middle/high third -2.49 / -0.98 / 0.61  (n [1451, 1503, 1394])

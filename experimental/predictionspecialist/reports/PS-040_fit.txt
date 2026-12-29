@@ -1,0 +1,10 @@
+calls 29199, reversed 54.73%
+record  last  1 h: n  21601  slope +0.08c per 10 points of form, t +0.60 | low/middle/high third 54.94 / 55.24 / 55.18  (n [8255, 7308, 6038])
+record  last  2 h: n  21917  slope +0.11c per 10 points of form, t +0.64 | low/middle/high third 55.68 / 55.46 / 54.72  (n [8731, 6264, 6922])
+record  last  3 h: n  21829  slope +0.06c per 10 points of form, t +0.29 | low/middle/high third 55.54 / 55.25 / 54.58  (n [7667, 6921, 7241])
+record  last 24 h: n  23102  slope +0.15c per 10 points of form, t +0.38 | low/middle/high third 55.42 / 54.85 / 55.83  (n [8151, 7298, 7653])
+choppy  last  1 h: n  24155  slope -0.17c per 10 points of form, t -0.91 | low/middle/high third 55.73 / 55.40 / 53.67  (n [10133, 8061, 5961])
+choppy  last  2 h: n  24858  slope -0.22c per 10 points of form, t -0.88 | low/middle/high third 55.40 / 55.24 / 54.38  (n [8399, 8785, 7674])
+choppy  last  3 h: n  25151  slope -0.12c per 10 points of form, t -0.40 | low/middle/high third 55.42 / 54.90 / 54.76  (n [8415, 8505, 8231])
+choppy  last 24 h: n  25377  slope -0.81c per 10 points of form, t -0.97 | low/middle/high third 55.14 / 55.28 / 54.94  (n [8460, 8473, 8444])
+selected []

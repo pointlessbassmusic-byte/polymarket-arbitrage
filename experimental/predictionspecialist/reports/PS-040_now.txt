@@ -1,0 +1,9 @@
+to 2026-12-29 08:00Z
+last   1 h: 0 of 6 reversed (0%)
+last   2 h: 1 of 9 reversed (11%)
+last   3 h: 4 of 14 reversed (29%)
+last   6 h: 10 of 21 reversed (48%)
+last  12 h: 19 of 45 reversed (42%)
+last  24 h: 37 of 80 reversed (46%)
+last  48 h: 63 of 121 reversed (52%)
+last 168 h: 252 of 462 reversed (55%)

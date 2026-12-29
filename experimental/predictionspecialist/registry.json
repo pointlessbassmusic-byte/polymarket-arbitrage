@@ -1247,7 +1247,7 @@
    "family": "eight cells: two measures of recent form at 1, 2, 3 and 24 hours",
    "registered_at": "2026-12-29",
    "prior": 0.08,
-   "status": "registered",
+   "status": "not_supported (nothing selected on the fit years; hold-out unread)",
    "claim": "On 15-minute BTC, ETH and SOL windows, the streak rule's own recent record, or how choppy the last hours were, predicts whether the next run of three or more will end, beyond the coin and the length of the run.",
    "trial": {
     "statistic": "Slope of the reversal outcome (0/1) on recent form inside coin-by-run-length strata (3, 4, 5+), standard error clustered by UTC day. Form 'record': share of all streak calls of the three coins in the last H hours that reversed (at least 1, 2, 3, 20 calls). Form 'choppy': share of all coin-windows in the last H hours that went against the window before, with the coin's current run left out. H = 1, 2, 3, 24. Only windows that closed before the bet are used. Two-sided: hot or cold form may help.",
@@ -1258,7 +1258,13 @@
     "controls": "check mode: a made-up market with a constant reversal rate gives no form, one with two-day regimes does. These outcomes were read before for other questions (PS-030, PS-012 to 015); never for recent form. The table of thirds and the 'now' figures are description only.",
     "data": "ps030 and ps012 files already stored; the 'now' figures use fresh Alpaca minutes."
    },
-   "results": [],
+   "results": [
+    {
+     "at": "2026-12-29",
+     "verdict": "NOT SUPPORTED (nothing selected; hold-out unread)",
+     "summary": "Scored once (reports/PS-040_fit.txt): 29,199 streak calls on BTC, ETH and SOL, 2023-2025, 54.73% reversed. No cell of eight reached |t| 1 (bar 2.73). By third of the streak rule's own last-hour record: 54.9 / 55.2 / 55.2%; last 24 hours 55.4 / 54.9 / 55.8%. Choppiness: no use either. The price read on Polymarket US quotes (reports/PS-040_price.txt) is description only, as nothing was selected. The latest days (reports/PS-040_now.txt, stand-in outcomes) are description: at 08:00Z on 2026-12-29 0 of 6 in the last hour, 37 of 80 in 24 hours, 252 of 462 (55%) in seven days. The gap rule's recent form was not tested: its prices are only on the box."
+    }
+   ],
    "amendments": []
   }
  ]
