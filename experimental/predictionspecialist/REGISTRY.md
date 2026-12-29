@@ -44,6 +44,7 @@ Pre-registrations of the 15 min - 1 hour prediction specialist (a research child
 | PS-038 | Mandel's T-1071 (request of 2026-12-25) | too few (264 of 300 entries); no support | 0.12 | After five or more hours in a row that settled the same way, buying the other side of Kalshi's hourly SOL or XRP price ladder at the ask one minute into the next hour, at the strike nearest the last settlement, earns more than the fee and the spread. |
 | PS-039 | Mandel T-1130 (brief of 2026-12-27 11:43Z) | passed against the mid; not a profitable bet by itself; with Mandel | 0.25 | On KXBTC15M, KXETH15M and KXSOL15M, after three or more windows that settled the same way, the reversal side settles at least 1.5c above its mid one minute in when the run was a big move (top third by frozen cuts), and by more than after a small one. |
 | PS-040 | user's ask of 2026-12-29: do the last 1, 2, 3 or 24 hours change the odds of the current bet? | not_supported (nothing selected on the fit years; hold-out unread) | 0.08 | On 15-minute BTC, ETH and SOL windows, the streak rule's own recent record, or how choppy the last hours were, predicts whether the next run of three or more will end, beyond the coin and the length of the run. |
+| PS-041 | user's ask of 2026-12-29: how patterns shift through the day given that day's results, and whether that should change which way to bet | registered; job written, awaiting review | 0.06 | On Kalshi 15-minute BTC, ETH and SOL markets, the results of the same UTC day so far, or the time of day, say something about the next streak or gap bet that Kalshi's price does not already hold. |
 
 ## PS-001 t947-maker-markout-random-draw
 
@@ -750,3 +751,15 @@ Registered 2026-12-29. Parent: T-967 (streak rule); PS-030 (joint patterns); T-1
 - **data**: ps030 and ps012 files already stored; the 'now' figures use fresh Alpaca minutes.
 
 **Result 2026-12-29: NOT SUPPORTED (nothing selected; hold-out unread).** Scored once (reports/PS-040_fit.txt): 29,199 streak calls on BTC, ETH and SOL, 2023-2025, 54.73% reversed. No cell of eight reached |t| 1 (bar 2.73). By third of the streak rule's own last-hour record: 54.9 / 55.2 / 55.2%; last 24 hours 55.4 / 54.9 / 55.8%. Choppiness: no use either. The price read on Polymarket US quotes (reports/PS-040_price.txt) is description only, as nothing was selected. The latest days (reports/PS-040_now.txt, stand-in outcomes) are description: at 08:00Z on 2026-12-29 0 of 6 in the last hour, 37 of 80 in 24 hours, 252 of 462 (55%) in seven days. The gap rule's recent form was not tested: its prices are only on the box.
+
+## PS-041 kalshi-day-so-far
+
+Registered 2026-12-29. Parent: PS-040 (recent form of the streak rule); PS-039 / T-1130 and T-1139 (the stored prices). Family: eight cells: two rules by four things known at the time of the bet.
+
+- **statistic**: Slope of (win less mid price) on the thing, inside coin and run-length strata, clustered by UTC day. Streak: the other side after three or more same-way windows, priced one minute in, 2026-01-01 to 12-26. Gap: T-1139's 20c signals, minutes 2 to 4, 2026-01-01 to 10-27. Things: record (the rule's own calls today, at least 5 or 2), choppy (share of today's coin-windows against the window before, at least 12), trend (how far today's windows lean to the side of the bet, at least 12), us_hours (opens 13:00 to 21:00 UTC).
+- **null**: slope zero
+- **procedure**: ps041_job.py on the box's reader; sends no request, reads what PS-039 and T-1139 left. Even UTC days are the fit half, odd days the hold-out. Selected at |t| >= 2.73. Read once, status complete.
+- **min_n**: 2,000 streak bets and 800 gap bets on the even days, per cell
+- **pass**: SUPPORTED: selected on even days; on odd days same sign with t >= 2.0; same sign in both halves of the year. Then the money read, for a passing cell only: each third gets the best of bet, bet the other side, or no bet, at the ask after the fee, chosen on even days; odd days must pay above zero with t >= 2.0. A pass goes to Mandel for a paper copy, not to money.
+- **controls**: test_ps041_job.py: a planted good-day/bad-day market is found and paid, fair markets give no slope, later results and the day before never enter, both sides' costs checked. The middle third of run size has prices only after Kalshi's historical cutoff, so streak bets lean to big and small runs. The gap rule has about 1,700 bets a half: only a difference of roughly 9c or more between its best and worst third is likely to be seen. The overall means of both samples are known (T-1130, T-1139); no split by day or hour was read.
+- **data**: out_dir/raw/ps039 and raw/t1139 on the box
