@@ -85,3 +85,5 @@ cb9cc81da3b7fa2b79d4ace3e41dbef8654df8d374a3194637a4bc84211fccec  t1166_turn_pri
 # T-1169: a coin's own move, bought at the ask on later months. GET only. Ledger row 8797.
 e47ec920f090a9e59cef464d08951d83d2423b0ebb442654287745cfec3bb943  t1169_own_price.py
 a12fef72d534e7659fe952d1146fdc38b1c2bf73f38181714fd162e54a4f7752  t1169_moves.json
+# PS-041: does the day so far say how to bet the next window? No request; reads PS-039's and T-1139's stored files. Ledger row 8850.
+f64468d90b8a1d20957bae880901e7698d268dae04275b060cf52761f94601aa  ps041_job.py
