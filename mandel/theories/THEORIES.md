@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `91be91cdd814b560`). 1098 theories. supported 95, not_supported 406, inconclusive 77, untested 128, blocked 364, parked 28.
+Rendered from `registry.json` (hash `602ffb3d087d0d3a`). 1099 theories. supported 95, not_supported 406, inconclusive 77, untested 129, blocked 364, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -8959,7 +8959,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-f4959610: inconclusive — PGX on its ex-day with the distribution added, less its hedge, against other first sessions of weeks: +9.2 bp (p 0.013, Holm 0.026, 90% interval +2.3 to +16.8), halves +18.1 and +0.3; the trade alone after 9 bp -9.6 bp (t -2.2), 212 ex-days
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (128)
+## Untested (129)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10625,6 +10625,19 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Own-leg slope <= -0.20 with t <= -2, negative in both halves. If the standard error exceeds 0.12 the verdict is inconclusive. No arm without a positive net mean after 2 bp and one futures tick.
 - controls: Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1165 · which-15m-runs-turn
+
+**Claim.** Among 15-minute windows of five coins in 2026 that open after three or more same-way windows, the third a model fitted on bitcoin in 2022 to 2025 ranks highest turns at least 1 point more often than the third with the largest runs.
+
+- kind: pattern · origin: own idea 2026-12-29, T-1054, T-1130
+- statistic: share of windows that go against the run in the model's top third of each calendar month, less the same share in the top third by size; 2,000 draws of whole days
+- null: difference at or below zero
+- procedure: mandel/experiments/batch51_which_streaks_turn.py, sha256 50132c84951107c58870850c16f992e082fbf3e9eb7179f9acdb7915597d40be. One logistic fit, fixed ridge, twelve inputs known at the open: size and length of the run, the last window, its last five and last one minute, volume against the day, the 4 hours and the day before the run, the day's volatility against the week's, hour and weekend. No tuning and no second model.
+- data: Coinbase one-minute candles, stored: BTC-USD 2022 to 2026, ETH, SOL, XRP and DOGE 2026. · min n: 20000
+- pass: difference at least 1.0 point with the 95% interval above zero, and above zero in both halves of 2026. Refuted when the interval ends below 1.0 point or the difference is not above zero; else inconclusive.
+- controls: 2026 shares by size, run length and coin were read before (T-1054, T-1130, T-1134), so the size row is not new; the model's ranking of 2026 is. Thirds by cuts frozen on the training years, each coin and the bottom third are printed. Direction only: a pass is followed by one read at Kalshi's stored prices and then by a forward paper row, never by a live change.
+- note: pre-registered 2026-12-29 before any share was read. Prior 0.25.
 
 ## Blocked (364)
 

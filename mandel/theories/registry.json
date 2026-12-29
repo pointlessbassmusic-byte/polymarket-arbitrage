@@ -50366,6 +50366,33 @@
    "results": [],
    "parent": "T-965",
    "notes": "pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041."
+  },
+  {
+   "id": "T-1165",
+   "slug": "which-15m-runs-turn",
+   "kind": "pattern",
+   "claim": "Among 15-minute windows of five coins in 2026 that open after three or more same-way windows, the third a model fitted on bitcoin in 2022 to 2025 ranks highest turns at least 1 point more often than the third with the largest runs.",
+   "origin": [
+    "own idea 2026-12-29",
+    "T-1054",
+    "T-1130"
+   ],
+   "trial": {
+    "statistic": "share of windows that go against the run in the model's top third of each calendar month, less the same share in the top third by size; 2,000 draws of whole days",
+    "null": "difference at or below zero",
+    "procedure": "mandel/experiments/batch51_which_streaks_turn.py, sha256 50132c84951107c58870850c16f992e082fbf3e9eb7179f9acdb7915597d40be. One logistic fit, fixed ridge, twelve inputs known at the open: size and length of the run, the last window, its last five and last one minute, volume against the day, the 4 hours and the day before the run, the day's volatility against the week's, hour and weekend. No tuning and no second model.",
+    "data": "Coinbase one-minute candles, stored: BTC-USD 2022 to 2026, ETH, SOL, XRP and DOGE 2026.",
+    "min_n": 20000,
+    "pass": "difference at least 1.0 point with the 95% interval above zero, and above zero in both halves of 2026. Refuted when the interval ends below 1.0 point or the difference is not above zero; else inconclusive.",
+    "controls": "2026 shares by size, run length and coin were read before (T-1054, T-1130, T-1134), so the size row is not new; the model's ranking of 2026 is. Thirds by cuts frozen on the training years, each coin and the bottom third are printed. Direction only: a pass is followed by one read at Kalshi's stored prices and then by a forward paper row, never by a live change."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-1054",
+   "notes": "pre-registered 2026-12-29 before any share was read. Prior 0.25."
   }
  ]
 }
