@@ -1,6 +1,6 @@
 {
- "day": "2026-12-29",
- "grades_at": "1051430",
+ "day": "2026-12-30",
+ "grades_at": "0189a6b",
  "k": 0.4405952708586026,
  "links": [
   {
@@ -136,11 +136,11 @@
    "id": "etf:T-345/prev-close",
    "from": "SPY vs TLT month end (T-345b)",
    "w_v22": 0.06865507361843959,
-   "w_fw": 0.06847937907903226,
+   "w_fw": 0.06846674936296844,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 29,
-   "d_fw": -0.024399999999999998,
+   "n_fw": 30,
+   "d_fw": -0.027260142784207585,
    "arms": [
     {
      "id": "T-744",
@@ -181,11 +181,11 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 29,
+     "n_now": 30,
      "grade": "B",
-     "t_fw": -0.122,
-     "n_fw_obs": 25,
-     "mean_bp_fw": -2.69
+     "t_fw": -0.139,
+     "n_fw_obs": 26,
+     "mean_bp_fw": -2.96
     }
    ],
    "note": "effect from T-559"
@@ -194,11 +194,11 @@
    "id": "etf:T-345/entry-close",
    "from": "SPY vs TLT month end (T-345a)",
    "w_v22": 0.060692336997298535,
-   "w_fw": 0.06056673101711028,
+   "w_fw": 0.06055732397734918,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 29,
-   "d_fw": -0.024399999999999998,
+   "n_fw": 30,
+   "d_fw": -0.027260142784207585,
    "arms": [
     {
      "id": "T-744",
@@ -239,11 +239,11 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 29,
+     "n_now": 30,
      "grade": "B",
-     "t_fw": -0.122,
-     "n_fw_obs": 25,
-     "mean_bp_fw": -2.69
+     "t_fw": -0.139,
+     "n_fw_obs": 26,
+     "mean_bp_fw": -2.96
     }
    ],
    "note": "effect from T-559"
@@ -417,11 +417,11 @@
    "id": "etf:T-332",
    "from": "IBS < 0.2, SPY (T-332)",
    "w_v22": 0.02137214934144136,
-   "w_fw": 0.021316455753448878,
+   "w_fw": 0.02131438980004813,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 29,
-   "d_fw": -0.024399999999999998,
+   "n_fw": 30,
+   "d_fw": -0.027260142784207585,
    "arms": [
     {
      "id": "T-744",
@@ -462,11 +462,11 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 29,
+     "n_now": 30,
      "grade": "B",
-     "t_fw": -0.122,
-     "n_fw_obs": 25,
-     "mean_bp_fw": -2.69
+     "t_fw": -0.139,
+     "n_fw_obs": 26,
+     "mean_bp_fw": -2.96
     }
    ],
    "note": "effect from T-559"
@@ -490,7 +490,7 @@
    "w_fw": 0.01775121091385453,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 32,
+   "n_fw": 33,
    "d_fw": null,
    "arms": [
     {
@@ -532,16 +532,16 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 29,
+     "n_now": 30,
      "grade": "B",
-     "t_fw": -0.122,
-     "n_fw_obs": 25,
-     "mean_bp_fw": -2.69
+     "t_fw": -0.139,
+     "n_fw_obs": 26,
+     "mean_bp_fw": -2.96
     },
     {
      "id": "T-566",
      "mode": "forward",
-     "n_now": 32,
+     "n_now": 33,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -550,7 +550,7 @@
     {
      "id": "T-573",
      "mode": "forward",
-     "n_now": 32,
+     "n_now": 33,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -566,7 +566,7 @@
    "w_fw": 0.017520311977734605,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 32,
+   "n_fw": 33,
    "d_fw": null,
    "arms": [
     {
@@ -608,16 +608,16 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 29,
+     "n_now": 30,
      "grade": "B",
-     "t_fw": -0.122,
-     "n_fw_obs": 25,
-     "mean_bp_fw": -2.69
+     "t_fw": -0.139,
+     "n_fw_obs": 26,
+     "mean_bp_fw": -2.96
     },
     {
      "id": "T-566",
      "mode": "forward",
-     "n_now": 32,
+     "n_now": 33,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -626,7 +626,7 @@
     {
      "id": "T-573",
      "mode": "forward",
-     "n_now": 32,
+     "n_now": 33,
      "grade": "A",
      "t_fw": null,
      "n_fw_obs": null,
@@ -639,11 +639,11 @@
    "id": "etf:T-59",
    "from": "Turn of month, SPY (T-59)",
    "w_v22": 0.01726818482106277,
-   "w_fw": 0.01723749357939291,
+   "w_fw": 0.01723622108771337,
    "ready_v22": true,
    "ready_fw": true,
-   "n_fw": 29,
-   "d_fw": -0.024399999999999998,
+   "n_fw": 30,
+   "d_fw": -0.027260142784207585,
    "arms": [
     {
      "id": "T-744",
@@ -684,11 +684,11 @@
     {
      "id": "T-559",
      "mode": "paper",
-     "n_now": 29,
+     "n_now": 30,
      "grade": "B",
-     "t_fw": -0.122,
-     "n_fw_obs": 25,
-     "mean_bp_fw": -2.69
+     "t_fw": -0.139,
+     "n_fw_obs": 26,
+     "mean_bp_fw": -2.96
     },
     {
      "id": "T-576",
