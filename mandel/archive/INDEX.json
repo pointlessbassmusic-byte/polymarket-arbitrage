@@ -10490,10 +10490,10 @@
    "name": "treasury-auctions",
    "kind": "data",
    "path": "mandel/archive/data/treasury-auctions.jsonl.gz",
-   "created_at": "2026-10-15T23:06:46.920623+00:00",
+   "created_at": "2026-12-30T03:28:09.948923+00:00",
    "rows": 5584,
-   "bytes": 683318,
-   "sha256": "01d9df9b5694856fa652c567adb6819c492eb5d4d6ec7427fb40d14958a68a3e",
+   "bytes": 680729,
+   "sha256": "8c3b801eeaba629b325e32dc76ecb6139e089283b37efefe648c8a7f2fa00632",
    "tags": [
     "T-442",
     "auctions",

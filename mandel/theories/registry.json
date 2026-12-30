@@ -51543,11 +51543,15 @@
     "pass": "mean above zero with t at least 2.24 and both halves above zero.",
     "controls": "The opposite trade, up and down days apart and the years from 2015 are printed and decide nothing. The basket was chosen for its link to long rates, not for its past returns."
    },
-   "experiments": [],
+   "experiments": [
+    "b55_bond_move_rate_shares"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-db2f93a7"
+   ],
    "parent": "T-602",
    "notes": "pre-registered 2026-12-30 before any result. Prior 0.07. A pass earns a forward paper record, not money."
   },
@@ -51570,7 +51574,9 @@
     "pass": "mean and median above zero, t at least 2.24, both halves above zero and above zero from 2015.",
     "controls": "Members that Yahoo no longer serves are missing. Companies split after a run-up, so momentum may explain a pass; the 20 sessions up to the split are printed."
    },
-   "experiments": [],
+   "experiments": [
+    "b55_after_forward_split"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
