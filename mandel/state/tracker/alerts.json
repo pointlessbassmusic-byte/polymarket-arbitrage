@@ -34,7 +34,7 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:finra-short-interest",
-  "message": "finra-short-interest: no data since 2026-09-30 (90 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
+  "message": "finra-short-interest: no data since 2026-09-30 (91 days); it also holds back 11 blocked theories (T-636, T-637, T-641, T-643, T-644, T-645...)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -56,7 +56,7 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:coinbase-products",
-  "message": "coinbase-products: no data since 2026-10-16 (74 days); it also holds back 1 blocked theory (T-609)",
+  "message": "coinbase-products: no data since 2026-10-16 (75 days); it also holds back 1 blocked theory (T-609)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -68,7 +68,7 @@
   "severity": "warning",
   "kind": "stream",
   "node": "stream:pmus-tennis-results",
-  "message": "pmus-tennis-results: no data since 2026-12-22 (7 days); it also holds back 1 blocked theory (T-1089)",
+  "message": "pmus-tennis-results: no data since 2026-12-22 (8 days); it also holds back 1 blocked theory (T-1089)",
   "affected": "",
   "n_affected": 0,
   "action": "restart the capture",
@@ -194,18 +194,18 @@
   "severity": "info",
   "kind": "box-report",
   "node": "box:paths",
-  "message": "box branches as read 2026-12-29T02:46Z: paper/journal 2026-12-28T22:00Z; capture/status 2026-12-29T00:30Z; live/journal not yet seen; pairs/journal 2026-12-28T22:10Z; kalshi/status 2026-12-29T01:00Z; rec/pmus-pools 2026-12-28T03:43Z; sports/telemetry 2026-12-28T23:33Z (as of the sibling checkout's last fetch); control/desk last written 2026-12-22T07:47Z, 6.8 days before this read (written from here and only read by the box: its age is reported and it is never an alert)",
+  "message": "box branches as read 2026-12-30T01:10Z: paper/journal 2026-12-29T22:00Z; capture/status 2026-12-30T00:30Z; live/journal not yet seen; pairs/journal 2026-12-29T22:10Z; kalshi/status 2026-12-30T00:40Z; rec/pmus-pools 2026-12-29T03:43Z; sports/telemetry 2026-12-29T21:16Z (as of the sibling checkout's last fetch); control/desk last written 2026-12-22T07:47Z, 7.7 days before this read (written from here and only read by the box: its age is reported and it is never an alert)",
   "affected": "",
   "n_affected": 0,
   "action": "none: this line reports and the box alerts above it, when there are any, say what to do",
-  "checked_at": "2026-12-29T02:46:26+00:00",
+  "checked_at": "2026-12-30T01:10:46+00:00",
   "paths": {
    "paper/journal": {
-    "last_push": "2026-12-28T22:00:08+00:00",
+    "last_push": "2026-12-29T22:00:07+00:00",
     "state": "on time"
    },
    "capture/status": {
-    "last_push": "2026-12-29T00:30:01+00:00",
+    "last_push": "2026-12-30T00:30:01+00:00",
     "state": "on time"
    },
    "live/journal": {
@@ -213,19 +213,19 @@
     "state": "not yet seen"
    },
    "pairs/journal": {
-    "last_push": "2026-12-28T22:10:02+00:00",
+    "last_push": "2026-12-29T22:10:02+00:00",
     "state": "on time"
    },
    "kalshi/status": {
-    "last_push": "2026-12-29T01:00:34+00:00",
+    "last_push": "2026-12-30T00:40:01+00:00",
     "state": "on time"
    },
    "rec/pmus-pools": {
-    "last_push": "2026-12-28T03:43:01+00:00",
+    "last_push": "2026-12-29T03:43:02+00:00",
     "state": "on time"
    },
    "sports/telemetry": {
-    "last_push": "2026-12-28T23:33:34+00:00",
+    "last_push": "2026-12-29T21:16:26+00:00",
     "state": "not watched"
    },
    "control/desk": {

@@ -11,17 +11,17 @@
   "decision": "fill gap <= 1.5 bp/side at 60 sessions; return at 250",
   "started": "2026-10-20",
   "read_date": null,
-  "pnl_usd": 0.85,
-  "fills": 64,
+  "pnl_usd": -0.53,
+  "fills": 67,
   "verified": "Mandel records",
   "source": "paper journal",
-  "n_now": 29,
+  "n_now": 30,
   "capital_usd": null,
   "outage_trips": 1,
   "outage_pnl_usd": -46.89,
   "sessions_undecided": 19,
   "lots_retired": 1,
-  "account_unexplained": 2,
+  "account_unexplained": 1,
   "phase_missed": 0,
   "phase_failed": 0,
   "fills_without_print": 0,
@@ -29,9 +29,9 @@
   "next_step": "reconcile fills daily",
   "state": "running",
   "group": "Paper",
-  "progress": 0.4833,
+  "progress": 0.5,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-560",
@@ -190,7 +190,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-542",
@@ -215,7 +215,7 @@
   "group": "Forward record",
   "progress": 0.1,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-541",
@@ -240,7 +240,7 @@
   "group": "Forward record",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-543",
@@ -265,7 +265,7 @@
   "group": "Forward record",
   "progress": 0.1333,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-565",
@@ -283,14 +283,14 @@
   "fills": null,
   "verified": "Mandel records",
   "source": "capture box shadow.jsonl",
-  "n_now": 32,
-  "status": "recording: 32 shadow day(s), first 2026-10-20",
+  "n_now": 33,
+  "status": "recording: 33 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.8889,
+  "progress": 0.9167,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-566",
@@ -308,14 +308,14 @@
   "fills": null,
   "verified": "Mandel records",
   "source": "capture box shadow.jsonl",
-  "n_now": 32,
-  "status": "recording: 32 shadow day(s), first 2026-10-20",
+  "n_now": 33,
+  "status": "recording: 33 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.16,
+  "progress": 0.165,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-573",
@@ -333,14 +333,14 @@
   "fills": null,
   "verified": "Mandel records",
   "source": "capture box shadow.jsonl",
-  "n_now": 32,
-  "status": "recording: 32 shadow day(s), first 2026-10-20",
+  "n_now": 33,
+  "status": "recording: 33 shadow day(s), first 2026-10-20",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Forward record",
-  "progress": 0.16,
+  "progress": 0.165,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-576",
@@ -359,13 +359,13 @@
   "verified": "Mandel records",
   "source": "capture box wide-journal.jsonl",
   "n_now": 1,
-  "status": "running: 29 session(s) decided, 1 signal day(s) so far",
+  "status": "running: 30 session(s) decided, 1 signal day(s) so far",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Paper",
   "progress": 0.0417,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-567",
@@ -384,13 +384,13 @@
   "verified": "Mandel records",
   "source": "capture box wide-journal.jsonl",
   "n_now": 1,
-  "status": "running: 29 session(s) decided, 1 signal day(s) so far",
+  "status": "running: 30 session(s) decided, 1 signal day(s) so far",
   "next_step": "none: runs on its timers",
   "state": "running",
   "group": "Paper",
   "progress": 0.037,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-568",
@@ -636,7 +636,7 @@
   "group": "Paper",
   "progress": 0.0556,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-957",
@@ -651,19 +651,19 @@
   "started": "2026-12-21",
   "read_date": null,
   "pnl_usd": 0.0,
-  "fills": 9,
+  "fills": 11,
   "verified": "Mandel records",
   "source": "paper journal",
-  "n_now": 4,
-  "fill_gap_bp_mean": 5.45,
-  "fill_gap_bp_upper95": 7.96,
-  "status": "running; 19 session(s) without a close decision, 4 outage trip(s) booked apart (-5.49 USD, not in the P&L)",
+  "n_now": 5,
+  "fill_gap_bp_mean": 5.81,
+  "fill_gap_bp_upper95": 8.11,
+  "status": "running; 19 session(s) without a close decision, 5 outage trip(s) booked apart (-5.83 USD, not in the P&L)",
   "next_step": "reconcile fills daily",
   "state": "running",
   "group": "Paper",
-  "progress": 0.0667,
+  "progress": 0.0833,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-959",
@@ -700,7 +700,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-963",
@@ -753,7 +753,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-958",
@@ -780,7 +780,7 @@
   "group": "Paper",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-744",
@@ -824,7 +824,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-931",
@@ -856,7 +856,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-bounce-short",
@@ -882,7 +882,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-orb-qqq",
@@ -908,7 +908,7 @@
   "group": "Paper",
   "progress": 0.3,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-2s10s-xlf",
@@ -934,7 +934,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-btc-us500-lead",
@@ -959,8 +959,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 1.0,
-  "days_to_read": -54,
-  "as_of": "2026-12-29"
+  "days_to_read": -55,
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-book-imbalance",
@@ -985,8 +985,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": -47,
-  "as_of": "2026-12-29"
+  "days_to_read": -48,
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-btc-favourite",
@@ -1011,8 +1011,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.8833,
-  "days_to_read": 44,
-  "as_of": "2026-12-29"
+  "days_to_read": 43,
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-hype-fade",
@@ -1037,8 +1037,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": 14,
-  "as_of": "2026-12-29"
+  "days_to_read": 13,
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-ibit-carry",
@@ -1063,8 +1063,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.4667,
-  "days_to_read": 45,
-  "as_of": "2026-12-29"
+  "days_to_read": 44,
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-ibit-ladder",
@@ -1089,8 +1089,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": null,
-  "days_to_read": 276,
-  "as_of": "2026-12-29"
+  "days_to_read": 275,
+  "as_of": "2026-12-30"
  },
  {
   "id": "K-maker-kalshi",
@@ -1116,7 +1116,7 @@
   "group": "Live money",
   "progress": 0.0,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "K-tennis-longshot-no",
@@ -1142,7 +1142,7 @@
   "group": "Forward record",
   "progress": 0.7267,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "B-maker-pmus",
@@ -1168,7 +1168,7 @@
   "group": "Live money",
   "progress": 1.0,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "B-paper-book",
@@ -1194,7 +1194,7 @@
   "group": "Paper",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "S-fed-g10",
@@ -1220,7 +1220,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-btc-tom",
@@ -1246,7 +1246,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-us500-overnight",
@@ -1272,7 +1272,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-gold-perp-carry",
@@ -1298,7 +1298,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "B-longshot-calibration",
@@ -1324,7 +1324,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "K-thin-queue-maker",
@@ -1350,7 +1350,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "S-kalshi-crypto-short",
@@ -1376,7 +1376,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "S-macro-buckets",
@@ -1402,7 +1402,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "K-queue-markov-fill",
@@ -1428,7 +1428,7 @@
   "group": "Forward record",
   "progress": null,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "H-meme-judge",
@@ -1453,8 +1453,8 @@
   "state": "running",
   "group": "Paper",
   "progress": null,
-  "days_to_read": 15,
-  "as_of": "2026-12-29"
+  "days_to_read": 14,
+  "as_of": "2026-12-30"
  },
  {
   "id": "B-book-lines",
@@ -1480,7 +1480,7 @@
   "group": "Forward record",
   "progress": 0.2,
   "days_to_read": null,
-  "as_of": "2026-12-29"
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-858",
@@ -1505,8 +1505,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1098,
-  "as_of": "2026-12-29"
+  "days_to_read": 1097,
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-859",
@@ -1531,8 +1531,8 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1098,
-  "as_of": "2026-12-29"
+  "days_to_read": 1097,
+  "as_of": "2026-12-30"
  },
  {
   "id": "T-860",
@@ -1557,7 +1557,7 @@
   "state": "running",
   "group": "Forward record",
   "progress": 0.0,
-  "days_to_read": 1098,
-  "as_of": "2026-12-29"
+  "days_to_read": 1097,
+  "as_of": "2026-12-30"
  }
 ]
