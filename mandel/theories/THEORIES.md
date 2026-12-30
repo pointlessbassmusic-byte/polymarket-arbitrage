@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `28ee8a9fa402d5b7`). 1124 theories. supported 100, not_supported 412, inconclusive 82, untested 141, blocked 361, parked 28.
+Rendered from `registry.json` (hash `321d2243bc1f376a`). 1126 theories. supported 100, not_supported 412, inconclusive 82, untested 143, blocked 361, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -9190,7 +9190,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-88f9882e: inconclusive — BTC 2023 to 2025, the tenth of windows with the largest head start (6.4 bp on average): spot's later move is -0.169 of the head start (se 0.132, t -1.3); by year 2023 -0.48, 2024 -0.05, 2025 +0.01
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (141)
+## Untested (143)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -11025,6 +11025,32 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: share at 300 s at least 15% with the lower 95% bound above 10%. A random walk gives 20.5% at 300 s and 12.2% at 900 s. Refuted if the upper bound is below 15%
 - controls: Levels fixed by the grid. One touch per level and month. Bootstrap by day, since one move can cross several levels; the row with only the first level of each day is printed. A single exchange spikes more than an index, which flatters the share. A pass is a warning about reading a chart. It is not a price test: that needs the venue's books at the moment of the touch.
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1191 · large-bond-day-then-rate-sensitive-shares
+
+**Claim.** After a day on which TLT moves 1.5 standard deviations or more, an equal basket of property, utility and homebuilder funds (VNQ, XLU, ITB), less its SPY beta, goes on in the direction of the bond move over the next three sessions by more than a 0.1% trading cost, 2007 to 2026.
+
+- kind: underlying-strategy · origin: own idea 2026-12-30, T-602, T-596
+- statistic: mean signed return of the basket less beta times SPY from the next open to the third close, less 0.1%, clustered by month
+- null: mean at or below zero, or t below 2.24
+- procedure: mandel/experiments/batch55_own_ideas.py, sha256 54bbddfdfb497bb63bb561cca65dd644dd98773e51ae87a67e3dd7191b166898. Standard deviation of the 60 sessions before; beta of the 250 sessions up to the signal; one position at a time.
+- data: Yahoo daily bars adjusted for splits and dividends. · min n: 150
+- pass: mean above zero with t at least 2.24 and both halves above zero.
+- controls: The opposite trade, up and down days apart and the years from 2015 are printed and decide nothing. The basket was chosen for its link to long rates, not for its past returns.
+- note: pre-registered 2026-12-30 before any result. Prior 0.07. A pass earns a forward paper record, not money.
+
+### T-1192 · after-forward-split-twenty-sessions
+
+**Claim.** S&P 500 members that split 3-for-2 or more beat the average member by more than a 0.2% trading cost over the 20 sessions from the open after the first day at the new price, 2005 to 2026.
+
+- kind: underlying-strategy · origin: own idea 2026-12-30, T-309, T-691
+- statistic: mean return less the average member's less 0.2%, clustered by month
+- null: mean at or below zero, or t below 2.24
+- procedure: mandel/experiments/batch55_own_ideas.py, sha256 54bbddfdfb497bb63bb561cca65dd644dd98773e51ae87a67e3dd7191b166898. Entry at the open one session after the split date, exit 20 closes on. Members as of the split date.
+- data: Yahoo daily bars and split events; membership lists on disk. · min n: 150
+- pass: mean and median above zero, t at least 2.24, both halves above zero and above zero from 2015.
+- controls: Members that Yahoo no longer serves are missing. Companies split after a run-up, so momentum may explain a pass; the 20 sessions up to the split are printed.
+- note: pre-registered 2026-12-30 before any result. Prior 0.08. A pass earns a forward paper record, not money.
 
 ## Blocked (361)
 

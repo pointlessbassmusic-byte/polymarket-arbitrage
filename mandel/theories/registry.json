@@ -51523,6 +51523,60 @@
     }
    },
    "notes": "pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1191",
+   "slug": "large-bond-day-then-rate-sensitive-shares",
+   "kind": "underlying-strategy",
+   "claim": "After a day on which TLT moves 1.5 standard deviations or more, an equal basket of property, utility and homebuilder funds (VNQ, XLU, ITB), less its SPY beta, goes on in the direction of the bond move over the next three sessions by more than a 0.1% trading cost, 2007 to 2026.",
+   "origin": [
+    "own idea 2026-12-30",
+    "T-602",
+    "T-596"
+   ],
+   "trial": {
+    "statistic": "mean signed return of the basket less beta times SPY from the next open to the third close, less 0.1%, clustered by month",
+    "null": "mean at or below zero, or t below 2.24",
+    "procedure": "mandel/experiments/batch55_own_ideas.py, sha256 54bbddfdfb497bb63bb561cca65dd644dd98773e51ae87a67e3dd7191b166898. Standard deviation of the 60 sessions before; beta of the 250 sessions up to the signal; one position at a time.",
+    "data": "Yahoo daily bars adjusted for splits and dividends.",
+    "min_n": 150,
+    "pass": "mean above zero with t at least 2.24 and both halves above zero.",
+    "controls": "The opposite trade, up and down days apart and the years from 2015 are printed and decide nothing. The basket was chosen for its link to long rates, not for its past returns."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-602",
+   "notes": "pre-registered 2026-12-30 before any result. Prior 0.07. A pass earns a forward paper record, not money."
+  },
+  {
+   "id": "T-1192",
+   "slug": "after-forward-split-twenty-sessions",
+   "kind": "underlying-strategy",
+   "claim": "S&P 500 members that split 3-for-2 or more beat the average member by more than a 0.2% trading cost over the 20 sessions from the open after the first day at the new price, 2005 to 2026.",
+   "origin": [
+    "own idea 2026-12-30",
+    "T-309",
+    "T-691"
+   ],
+   "trial": {
+    "statistic": "mean return less the average member's less 0.2%, clustered by month",
+    "null": "mean at or below zero, or t below 2.24",
+    "procedure": "mandel/experiments/batch55_own_ideas.py, sha256 54bbddfdfb497bb63bb561cca65dd644dd98773e51ae87a67e3dd7191b166898. Entry at the open one session after the split date, exit 20 closes on. Members as of the split date.",
+    "data": "Yahoo daily bars and split events; membership lists on disk.",
+    "min_n": 150,
+    "pass": "mean and median above zero, t at least 2.24, both halves above zero and above zero from 2015.",
+    "controls": "Members that Yahoo no longer serves are missing. Companies split after a run-up, so momentum may explain a pass; the 20 sessions up to the split are printed."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-309",
+   "notes": "pre-registered 2026-12-30 before any result. Prior 0.08. A pass earns a forward paper record, not money."
   }
  ]
 }
