@@ -50628,10 +50628,11 @@
     "b56_tips_concession"
    ],
    "testable_now": true,
-   "status": "inconclusive",
+   "status": "not_supported",
    "blocked_on": "",
    "results": [
-    "X-1de49250"
+    "X-1de49250",
+    "X-e018d6c1"
    ],
    "parent": "",
    "web_sweep": {
@@ -50680,10 +50681,11 @@
     "b56_ten_year_concession"
    ],
    "testable_now": true,
-   "status": "inconclusive",
+   "status": "not_supported",
    "blocked_on": "",
    "results": [
-    "X-35ae74cb"
+    "X-35ae74cb",
+    "X-012dcd98"
    ],
    "parent": "",
    "web_sweep": {

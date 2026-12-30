@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `321d2243bc1f376a`). 1126 theories. supported 100, not_supported 412, inconclusive 82, untested 143, blocked 361, parked 28.
+Rendered from `registry.json` (hash `9e5603edf9b97f05`). 1126 theories. supported 100, not_supported 416, inconclusive 82, untested 139, blocked 361, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1561,7 +1561,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-88674680: supported — with 30 s left the exact chance scores 0.0107 and spot against strike 0.0233 on 1998 real settlements: -0.0125 (upper end -0.0103); by coin btc -0.0107, eth -0.0169, sol -0.0110, xrp -0.0115; 3 ties. Checks the formula only, no price
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (412)
+## Not Supported (416)
 
 ### T-02 · longshot-bias
 
@@ -7931,6 +7931,68 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-90f8a505: not_supported — single-coin trusts bought 10% or more behind their coin, 20 sessions, against the coin after 2%: -3.93% a trade (median -2.78%, t -2.0, 299 trades in 95 months), halves -4.32% and -3.60%, without the best trust -5.21%; the trust alone -0.06%
 - note: pre-registered 2026-12-29 before any result. Prior 0.2. A pass earns a forward paper record, not money.
 
+### T-1172 · tips-auction-concession-tip-vs-ief
+
+**Claim.** From the close of the day a TIPS auction is announced to the close of the session before it, TIP hedged with IEF returns at least 6 bp less than in same-weekday windows of equal length with no TIPS auction pending, over 2014-01 to 2026-12, CPI windows excluded.
+
+- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): TIPS auctions: concession in TIP against IEF, https://papers.ssrn.com/author=3575165, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1188.pdf, https://www.treasurydirect.gov/auctions/general-auction-timing/, https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query
+- statistic: Mean residual return (TIP minus b x IEF) over the window, minus the mean over control windows. b is the OLS beta of TIP on IEF over the 250 sessions ending at entry.
+- null: Excess >= 0. Both must reject: a block bootstrap by month, and a placement null that draws one control window per month with the same start weekday and length.
+- procedure: All 5, 10 and 30-year TIPS auctions, reopenings kept, one event per auction. Enter at the announcement-day close, exit at the close before the auction. Controls start on the same weekday, have the same length, hold no TIPS auction, no CPI release and none of the last three sessions of the month. 2003-12 to 2013-12 is reported, 2014 onward judged. Report events with and without a nominal coupon auction inside the window, CPI windows apart, and the three sessions after the auction as a second line. Charge 3 bp a round trip for both legs.
+- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first); daily-history-TIP and daily-history-IEF (archive, adjusted closes); macro-release-cpi · min n: 110
+- pass: Hold-out excess <= -6 bp gross with one-sided p < 0.05 under both nulls and both hold-out halves negative. A smaller negative excess is inconclusive, not a failure. Net of 3 bp is a separate line.
+- controls: TIPS auctions fall in the same part of nearly every month since 2010, so the test cannot fully separate the auction from that part of the month; the 2003-2009 months without an auction are the only direct check. About 118 events give a standard error near 3.5 bp, so an effect under about 9 bp will often be missed. TIP holds many maturities, which dilutes a move in one bond.
+- harness: b56_tips_concession
+- result X-1de49250: inconclusive — TIP less its IEF beta from a TIPS announcement to the eve of the auction, against like windows, 2014 to 2026-10: too few; halves +0.0 and +0.0; 2003 to 2013 too few
+- result X-e018d6c1: not_supported — TIP less its IEF beta from a TIPS announcement to the eve of the auction, against like windows, 2014 to 2026-10: +1.0 bp (SE 5.9, p 0.54 and 0.48, 118 auctions); halves -4.4 and +6.2; 2003 to 2013 -12.7 bp (SE 7.2, p 0.05 and 0.06, 47 auctions)
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1173 · long-end-auction-concession-hedged-tlt-ief
+
+**Claim.** From the close of the day a 10-year note auction is announced to the close of the session before it, TLT hedged with IEF at a trailing beta returns at least 6 bp less than in control windows over 2014-01 to 2026-12, and the shortfall is not confined to the payroll session.
+
+- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): Long-end concession, hedged with IEF and entered only after the announcement, https://ifr.hkust.edu.hk/uploads/upload/files/20250212/f5cba4b7e2aa3ada8477ad2fc38fab02.pdf, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1188.pdf, https://ohlcv.io/posts/treasury-auction-cycle/, https://robeco.com/en-sg/insights/2025/03/quant-chart-us-treasuries-up-for-auction
+- statistic: Mean residual return (TLT minus b x IEF, adjusted closes) over the window minus the control mean, in bp. b is the OLS beta over the 250 sessions ending at entry. Second: the same with the payroll session removed from events and controls.
+- null: Excess >= 0. Both must reject: a block bootstrap by month, and a placement null that draws one control window per month with the same start weekday and length.
+- procedure: One event per nominal 10-year auction, reopenings kept. Enter at the official close of the announcement date, exit at the official close of the session before the auction, drop events with no session between. Controls hold no 10, 20 or 30-year auction from entry to exit plus two sessions, and none of the last three sessions of the month. 2003-08 to 2013-12 is reported, 2014 onward judged. Report 2022-2026, windows with FOMC days, and the fixed ratio of 1.78 beside the main result. Charge 3 bp a round trip for both legs and 30 bp a year of borrow on TLT.
+- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first); daily-history-TLT and daily-history-IEF (archive, adjusted closes); macro-release-employment-situation; macro-release-cpi; fomc-meetings · min n: 150
+- pass: Hold-out excess <= -6 bp gross with one-sided p < 0.05 under both nulls, both hold-out halves negative, and the version without the payroll session <= -3 bp with one-sided p < 0.10. Net of costs is a separate line that decides whether it can trade. A miss with a negative mean is inconclusive.
+- controls: Counted as one more variant of the T-442 and T-589 family and shown with that count. The standard error is near 4.4 bp, so a true 6 bp passes less than half the time. Payroll releases fall inside 124 of 155 windows and rarely outside them, so removing the session is the only clean split. A pass on seen data still needs a forward record before any paper size.
+- harness: b56_ten_year_concession
+- result X-35ae74cb: inconclusive — TLT less its IEF beta from a 10-year announcement to the eve of the auction, against like windows, 2014 to 2026-10: too few; without the payroll session too few; halves +0.0 and +0.0; 2003 to 2013 too few
+- result X-012dcd98: not_supported — TLT less its IEF beta from a 10-year announcement to the eve of the auction, against like windows, 2014 to 2026-10: +0.0 bp (SE 5.3, p 0.49 and 1.00, 155 auctions); without the payroll session -1.9 bp (SE 5.0, p 0.34 and 1.00, 155 auctions); halves +3.8 and +1.5; 2003 to 2013 -13.8 bp (SE 6.4, p 0.02 and 0.00, 104 auctions)
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1174 · bid-to-cover-surprise-ief-next-two-sessions
+
+**Claim.** After 7, 10, 20 and 30-year auctions, IEF's return from the auction-day close to the close two sessions later rises by at least 5 bp for one standard deviation of bid-to-cover surprise over 2014-01 to 2026-12.
+
+- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): Follow the auction result: bid-to-cover surprise and the next two sessions, https://www.frbsf.org/wp-content/uploads/Somogyi-paper.pdf, https://www.bankofcanada.ca/wp-content/uploads/2025/11/swp2025-29.pdf, https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2056.en.pdf, https://researchonline.lse.ac.uk/id/eprint/120833/
+- statistic: OLS slope of the two-session IEF return on the surprise, in bp per standard deviation, clustered by ISO week.
+- null: Slope <= 0. Wild cluster bootstrap by ISO week, and a within-tenor shuffle of the surprises.
+- procedure: Surprise = residual of an AR(3) fitted on an expanding window of past auctions of the same tenor, at least 24 of them, divided by the past residual standard deviation. The 20-year joins once it has 24. When two auctions share a day, average them. Results are out in the early afternoon, so the auction-day close is a clean entry. Exit at the close of t+2. 2002-08 to 2013-12 is reported, 2014 onward judged. Second regression, reported only: add bid dispersion (high yield minus median yield, scored on the same past auctions), whose expected sign is positive if weak demand bounces. Trade line: IEF long above +0.5, short below -0.5, 2 bp a round trip.
+- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first) (bid_to_cover_ratio, high_yield, avg_med_yield); daily-history-IEF (archive, adjusted closes) · min n: 450
+- pass: Hold-out slope >= 5 bp per standard deviation with one-sided p < 0.05 under both nulls, both hold-out halves positive. The net trade line is separate and decides whether it can trade.
+- controls: Windows that overlap share a week cluster. FOMC days, CPI, payrolls and the last three sessions of the month are flagged and a version without them is shown. The free data have no when-issued yield, so nothing here is called a tail. With a standard error near 3 bp a true slope under about 7 bp will often be missed.
+- harness: b56_bid_cover_surprise
+- result X-77b3300a: not_supported — IEF over the two sessions after 7 to 30-year auctions per SD of bid-to-cover surprise, 2014 to 2026-10: -2.5 bp (SE 3.4, p 0.77 and 0.69, 526 days); halves +5.7 and -8.5; trade line net -6.0 bp (n 223)
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1191 · large-bond-day-then-rate-sensitive-shares
+
+**Claim.** After a day on which TLT moves 1.5 standard deviations or more, an equal basket of property, utility and homebuilder funds (VNQ, XLU, ITB), less its SPY beta, goes on in the direction of the bond move over the next three sessions by more than a 0.1% trading cost, 2007 to 2026.
+
+- kind: underlying-strategy · origin: own idea 2026-12-30, T-602, T-596
+- statistic: mean signed return of the basket less beta times SPY from the next open to the third close, less 0.1%, clustered by month
+- null: mean at or below zero, or t below 2.24
+- procedure: mandel/experiments/batch55_own_ideas.py, sha256 54bbddfdfb497bb63bb561cca65dd644dd98773e51ae87a67e3dd7191b166898. Standard deviation of the 60 sessions before; beta of the 250 sessions up to the signal; one position at a time.
+- data: Yahoo daily bars adjusted for splits and dividends. · min n: 150
+- pass: mean above zero with t at least 2.24 and both halves above zero.
+- controls: The opposite trade, up and down days apart and the years from 2015 are printed and decide nothing. The basket was chosen for its link to long rates, not for its past returns.
+- harness: b55_bond_move_rate_shares
+- result X-db2f93a7: not_supported — property, utility and homebuilder funds less their SPY beta, 3 sessions in the direction of a large day in TLT, after 0.1%: +0.08% a trade (t 0.9, 492 trades), halves -0.00% and +0.16%; after bonds up +0.06%, down +0.09%
+- note: pre-registered 2026-12-30 before any result. Prior 0.07. A pass earns a forward paper record, not money.
+
 ## Inconclusive (82)
 
 ### T-01 · market-prices-beat-the-coin
@@ -9190,7 +9252,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-88f9882e: inconclusive — BTC 2023 to 2025, the tenth of windows with the largest head start (6.4 bp on average): spot's later move is -0.169 of the head start (se 0.132, t -1.3); by year 2023 -0.48, 2024 -0.05, 2025 +0.01
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (143)
+## Untested (139)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10870,45 +10932,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The three-session month end was picked by the public study after seeing its chart. Quarter ends are shown apart. The standard error of D is near 4 bp before clustering, so a middling share cannot be settled.
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1172 · tips-auction-concession-tip-vs-ief
-
-**Claim.** From the close of the day a TIPS auction is announced to the close of the session before it, TIP hedged with IEF returns at least 6 bp less than in same-weekday windows of equal length with no TIPS auction pending, over 2014-01 to 2026-12, CPI windows excluded.
-
-- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): TIPS auctions: concession in TIP against IEF, https://papers.ssrn.com/author=3575165, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1188.pdf, https://www.treasurydirect.gov/auctions/general-auction-timing/, https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query
-- statistic: Mean residual return (TIP minus b x IEF) over the window, minus the mean over control windows. b is the OLS beta of TIP on IEF over the 250 sessions ending at entry.
-- null: Excess >= 0. Both must reject: a block bootstrap by month, and a placement null that draws one control window per month with the same start weekday and length.
-- procedure: All 5, 10 and 30-year TIPS auctions, reopenings kept, one event per auction. Enter at the announcement-day close, exit at the close before the auction. Controls start on the same weekday, have the same length, hold no TIPS auction, no CPI release and none of the last three sessions of the month. 2003-12 to 2013-12 is reported, 2014 onward judged. Report events with and without a nominal coupon auction inside the window, CPI windows apart, and the three sessions after the auction as a second line. Charge 3 bp a round trip for both legs.
-- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first); daily-history-TIP and daily-history-IEF (archive, adjusted closes); macro-release-cpi · min n: 110
-- pass: Hold-out excess <= -6 bp gross with one-sided p < 0.05 under both nulls and both hold-out halves negative. A smaller negative excess is inconclusive, not a failure. Net of 3 bp is a separate line.
-- controls: TIPS auctions fall in the same part of nearly every month since 2010, so the test cannot fully separate the auction from that part of the month; the 2003-2009 months without an auction are the only direct check. About 118 events give a standard error near 3.5 bp, so an effect under about 9 bp will often be missed. TIP holds many maturities, which dilutes a move in one bond.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1173 · long-end-auction-concession-hedged-tlt-ief
-
-**Claim.** From the close of the day a 10-year note auction is announced to the close of the session before it, TLT hedged with IEF at a trailing beta returns at least 6 bp less than in control windows over 2014-01 to 2026-12, and the shortfall is not confined to the payroll session.
-
-- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): Long-end concession, hedged with IEF and entered only after the announcement, https://ifr.hkust.edu.hk/uploads/upload/files/20250212/f5cba4b7e2aa3ada8477ad2fc38fab02.pdf, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1188.pdf, https://ohlcv.io/posts/treasury-auction-cycle/, https://robeco.com/en-sg/insights/2025/03/quant-chart-us-treasuries-up-for-auction
-- statistic: Mean residual return (TLT minus b x IEF, adjusted closes) over the window minus the control mean, in bp. b is the OLS beta over the 250 sessions ending at entry. Second: the same with the payroll session removed from events and controls.
-- null: Excess >= 0. Both must reject: a block bootstrap by month, and a placement null that draws one control window per month with the same start weekday and length.
-- procedure: One event per nominal 10-year auction, reopenings kept. Enter at the official close of the announcement date, exit at the official close of the session before the auction, drop events with no session between. Controls hold no 10, 20 or 30-year auction from entry to exit plus two sessions, and none of the last three sessions of the month. 2003-08 to 2013-12 is reported, 2014 onward judged. Report 2022-2026, windows with FOMC days, and the fixed ratio of 1.78 beside the main result. Charge 3 bp a round trip for both legs and 30 bp a year of borrow on TLT.
-- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first); daily-history-TLT and daily-history-IEF (archive, adjusted closes); macro-release-employment-situation; macro-release-cpi; fomc-meetings · min n: 150
-- pass: Hold-out excess <= -6 bp gross with one-sided p < 0.05 under both nulls, both hold-out halves negative, and the version without the payroll session <= -3 bp with one-sided p < 0.10. Net of costs is a separate line that decides whether it can trade. A miss with a negative mean is inconclusive.
-- controls: Counted as one more variant of the T-442 and T-589 family and shown with that count. The standard error is near 4.4 bp, so a true 6 bp passes less than half the time. Payroll releases fall inside 124 of 155 windows and rarely outside them, so removing the session is the only clean split. A pass on seen data still needs a forward record before any paper size.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1174 · bid-to-cover-surprise-ief-next-two-sessions
-
-**Claim.** After 7, 10, 20 and 30-year auctions, IEF's return from the auction-day close to the close two sessions later rises by at least 5 bp for one standard deviation of bid-to-cover surprise over 2014-01 to 2026-12.
-
-- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): Follow the auction result: bid-to-cover surprise and the next two sessions, https://www.frbsf.org/wp-content/uploads/Somogyi-paper.pdf, https://www.bankofcanada.ca/wp-content/uploads/2025/11/swp2025-29.pdf, https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2056.en.pdf, https://researchonline.lse.ac.uk/id/eprint/120833/
-- statistic: OLS slope of the two-session IEF return on the surprise, in bp per standard deviation, clustered by ISO week.
-- null: Slope <= 0. Wild cluster bootstrap by ISO week, and a within-tenor shuffle of the surprises.
-- procedure: Surprise = residual of an AR(3) fitted on an expanding window of past auctions of the same tenor, at least 24 of them, divided by the past residual standard deviation. The 20-year joins once it has 24. When two auctions share a day, average them. Results are out in the early afternoon, so the auction-day close is a clean entry. Exit at the close of t+2. 2002-08 to 2013-12 is reported, 2014 onward judged. Second regression, reported only: add bid dispersion (high yield minus median yield, scored on the same past auctions), whose expected sign is positive if weak demand bounces. Trade line: IEF long above +0.5, short below -0.5, 2 bp a round trip.
-- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first) (bid_to_cover_ratio, high_yield, avg_med_yield); daily-history-IEF (archive, adjusted closes) · min n: 450
-- pass: Hold-out slope >= 5 bp per standard deviation with one-sided p < 0.05 under both nulls, both hold-out halves positive. The net trade line is separate and decides whether it can trade.
-- controls: Windows that overlap share a week cluster. FOMC days, CPI, payrolls and the last three sessions of the month are flagged and a version without them is shown. The free data have no when-issued yield, so nothing here is called a tail. With a standard error near 3 bp a true slope under about 7 bp will often be missed.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1175 · bounceshort-frozen-rule-unseen-coins-dead-included
 
 **Claim.** On Coinbase USD coins outside the desk's 18 meme coins and 14 Kalshi alts, 2021-01 to 2026-11, T-556's rule unchanged earns a positive mean net return per entry day and more than ordinary shorts in the same coins and months.
@@ -11026,19 +11049,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Levels fixed by the grid. One touch per level and month. Bootstrap by day, since one move can cross several levels; the row with only the first level of each day is printed. A single exchange spikes more than an index, which flatters the share. A pass is a warning about reading a chart. It is not a price test: that needs the venue's books at the moment of the touch.
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1191 · large-bond-day-then-rate-sensitive-shares
-
-**Claim.** After a day on which TLT moves 1.5 standard deviations or more, an equal basket of property, utility and homebuilder funds (VNQ, XLU, ITB), less its SPY beta, goes on in the direction of the bond move over the next three sessions by more than a 0.1% trading cost, 2007 to 2026.
-
-- kind: underlying-strategy · origin: own idea 2026-12-30, T-602, T-596
-- statistic: mean signed return of the basket less beta times SPY from the next open to the third close, less 0.1%, clustered by month
-- null: mean at or below zero, or t below 2.24
-- procedure: mandel/experiments/batch55_own_ideas.py, sha256 54bbddfdfb497bb63bb561cca65dd644dd98773e51ae87a67e3dd7191b166898. Standard deviation of the 60 sessions before; beta of the 250 sessions up to the signal; one position at a time.
-- data: Yahoo daily bars adjusted for splits and dividends. · min n: 150
-- pass: mean above zero with t at least 2.24 and both halves above zero.
-- controls: The opposite trade, up and down days apart and the years from 2015 are printed and decide nothing. The basket was chosen for its link to long rates, not for its past returns.
-- note: pre-registered 2026-12-30 before any result. Prior 0.07. A pass earns a forward paper record, not money.
-
 ### T-1192 · after-forward-split-twenty-sessions
 
 **Claim.** S&P 500 members that split 3-for-2 or more beat the average member by more than a 0.2% trading cost over the 20 sessions from the open after the first day at the new price, 2005 to 2026.
@@ -11050,6 +11060,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Yahoo daily bars and split events; membership lists on disk. · min n: 150
 - pass: mean and median above zero, t at least 2.24, both halves above zero and above zero from 2015.
 - controls: Members that Yahoo no longer serves are missing. Companies split after a run-up, so momentum may explain a pass; the 20 sessions up to the split are printed.
+- harness: b55_after_forward_split
 - note: pre-registered 2026-12-30 before any result. Prior 0.08. A pass earns a forward paper record, not money.
 
 ## Blocked (361)
