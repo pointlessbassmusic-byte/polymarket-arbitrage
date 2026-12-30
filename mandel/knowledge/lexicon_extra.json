@@ -3135,5 +3135,172 @@
   ],
   "added": "2026-12-29",
   "from": "web sweep 2026-12-29 (bounceshort)"
+ },
+ "settlement_print_noise": {
+  "label": "Settlement print noise",
+  "group": "sweep",
+  "patterns": [
+   "\\bprint noise\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (fxstreak)"
+ },
+ "second_feed_check": {
+  "label": "Second-feed outcome",
+  "group": "sweep",
+  "patterns": [
+   "\\bsecond feed\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (fxstreak)"
+ },
+ "currency_benchmark_fix": {
+  "label": "Currency benchmark fix",
+  "group": "sweep",
+  "patterns": [
+   "\\b(london|tokyo|ecb) fix(es)?\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (fxstreak)"
+ },
+ "oracle_settled_contract": {
+  "label": "Oracle-settled contract",
+  "group": "sweep",
+  "patterns": [
+   "\\boracle prices?\\b",
+   "\\bpyth\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (fxstreak)"
+ },
+ "break_even_turn_share": {
+  "label": "Break-even turn share",
+  "group": "sweep",
+  "patterns": [
+   "\\bbreak-even turn share\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (fxstreak)"
+ },
+ "indicative_quotes": {
+  "label": "Indicative quotes",
+  "group": "sweep",
+  "patterns": [
+   "\\bindicative quotes?\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (fxstreak)"
+ },
+ "open_end_fund_dealing": {
+  "label": "Dealing in open-end funds at the daily value",
+  "group": "sweep",
+  "patterns": [
+   "\\bopen[- ]end funds?\\b",
+   "\\bmutual funds?\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (stalenav)"
+ },
+ "wildcard_option": {
+  "label": "Wildcard option",
+  "group": "sweep",
+  "patterns": [
+   "\\bwild ?card (option|trade)s?\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (stalenav)"
+ },
+ "frequent_trading_limit": {
+  "label": "Frequent-trading limits",
+  "group": "sweep",
+  "patterns": [
+   "\\bfrequent[- ]trading\\b",
+   "\\bredemption fees?\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (stalenav)"
+ },
+ "fund_dilution": {
+  "label": "Dilution of fund holders",
+  "group": "sweep",
+  "patterns": [
+   "\\bdilut(ion|es?|ed)\\b",
+   "\\bswing pricing\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (stalenav)"
+ },
+ "dividend_accrual_distortion": {
+  "label": "Daily accrual booked on one day",
+  "group": "sweep",
+  "patterns": [
+   "\\baccru(e|es|ed|al|ing)\\b[^.]{0,40}\\bdaily\\b",
+   "\\bfalse (month-end )?jump\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (stalenav)"
+ },
+ "leveraged_loans": {
+  "label": "Leveraged loans",
+  "group": "sweep",
+  "patterns": [
+   "\\bleveraged loans?\\b",
+   "\\bloan (index|funds?|marks|class)\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (stalenav)"
+ },
+ "effective_bets": {
+  "label": "Effective number of bets",
+  "group": "sweep",
+  "patterns": [
+   "\\beffective (number of )?(independent )?bets?\\b",
+   "\\bindependent bets\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (jointloss)"
+ },
+ "joint_loss_model": {
+  "label": "Joint loss model",
+  "group": "sweep",
+  "patterns": [
+   "\\bbeta-binomial\\b",
+   "\\bjoint (loss|default)(es|s)?\\b",
+   "\\bdefault correlation\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (jointloss)"
+ },
+ "common_vs_own_move": {
+  "label": "Common against own part of a move",
+  "group": "sweep",
+  "patterns": [
+   "\\bown part\\b",
+   "\\bcommon (factor|part|move)\\b",
+   "\\bresidual reversal\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (jointloss)"
+ },
+ "cluster_error": {
+  "label": "Clustered error bars",
+  "group": "sweep",
+  "patterns": [
+   "\\bclustered by window\\b",
+   "\\bdesign effect\\b",
+   "\\bcluster-robust\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (jointloss)"
+ },
+ "window_loss_cap": {
+  "label": "Loss cap per window",
+  "group": "sweep",
+  "patterns": [
+   "\\bwindow cap\\b",
+   "\\bcap (of|on) \\w+ stakes? (per|a) window\\b"
+  ],
+  "added": "2026-12-30",
+  "from": "web sweep 2026-12-30 (jointloss)"
  }
 }

@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `9e5603edf9b97f05`). 1126 theories. supported 100, not_supported 416, inconclusive 82, untested 139, blocked 361, parked 28.
+Rendered from `registry.json` (hash `2847c2cb275b09ed`). 1147 theories. supported 100, not_supported 416, inconclusive 82, untested 157, blocked 364, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -9252,7 +9252,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-88f9882e: inconclusive — BTC 2023 to 2025, the tenth of windows with the largest head start (6.4 bp on average): spot's later move is -0.169 of the head start (se 0.132, t -1.3); by year 2023 -0.48, 2024 -0.05, 2025 +0.01
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (139)
+## Untested (157)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -11063,7 +11063,241 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - harness: b55_after_forward_split
 - note: pre-registered 2026-12-30 before any result. Prior 0.08. A pass earns a forward paper record, not money.
 
-## Blocked (361)
+### T-1193 · fx15-mid-run-turn-share-fourteen-years
+
+**Claim.** From 2012-03 to 2026-11, after three or more same-way 15-minute windows on FXCM quote midpoints, the next window of USD/JPY, AUD/USD, EUR/USD, GBP/USD and USD/CAD (pooled) goes against the run at least 50.5 percent of the time.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (fxstreak): Do 15-minute currency runs turn at all, on quote midpoints over fourteen years, https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/1999-016.pdf, https://arxiv.org/pdf/2501.16772, https://www.federalreserve.gov/pubs/ifdp/2007/905/ifdp905.pdf, https://econpapers.repec.org/RePEc:taf:quantf:v:12:y:2012:i:6:p:893-905
+- statistic: Share of windows that go against the run, five pairs pooled, standard error clustered by UTC day
+- null: share <= 50.0 percent
+- procedure: 1. Midpoint = (bid close + ask close)/2 at each quarter hour. 2. Up if end > start, Down if end < start; a flat window or a missing boundary minute ends the run and is not scored; runs do not cross the weekend. 3. Judge all windows after runs of three or more. 4. Print, without judging: the same share for the return from one minute after the boundary; each pair; each period; run lengths 3, 4 and 5+; the share on bid prices only. No trade, no cost.
+- data: FXCM one-minute candles with bid and ask (keyless, UTC, one gzip file a pair and week; the maker's page documents 2017-2020 and personal use, other years from 2012 to 2026 answered for sample weeks). No settlement source is used. · min n: 250000
+- pass: Share at least 50.5 percent with t >= 3, and above 50.0 in each of the three periods and in at least four of five pairs. Refuted if the upper 95 percent bound is below 50.5; else inconclusive.
+- controls: A bar is stamped by its open (each open equals the last close, checked on seven files), so the price at boundary B is the close of the bar stamped B-60 s. Windows touching 16:45 to 18:15 New York and the first two hours after the weekend are dropped, because the ask alone jumps there and moves the midpoint. Exactly flat windows are dropped and break a run. Errors clustered by UTC day over all pairs. One judged number. If flat windows exceed 2 percent in a pair and year, print that cell apart. A shuffled-sign copy must return 50.0 within its error. Code frozen on 2012-2018 before the 2019-2026 files are fetched.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1197 · fx15-turns-more-in-wide-spread-hours
+
+**Claim.** From 2013 to 2026, 15-minute runs of three or more in the five pairs turn at least 1.0 point more often, measured from one minute after the boundary, in the third of quarter hours with the widest usual spread than in the third with the narrowest.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (fxstreak): Runs turn more in hours when spreads are wide, https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/1999-016.pdf, https://ideas.repec.org/p/bis/biswps/1073.html, https://www.bankofcanada.ca/wp-content/uploads/2021/10/swp2021-48.pdf, https://arxiv.org/pdf/2501.16772
+- statistic: Turn share from B+60 s to B+900 s in the wide third less that in the narrow third, clustered by UTC day
+- null: difference <= 0
+- procedure: 1. For each pair and year, rank the quarter hours of the New York day by the median FXCM spread of the year before. 2. Cut into thirds; no hour is chosen by its turn share. 3. Runs as in the first test. 4. Judge the late difference, 2013-2026, once. 5. Print the difference with no delay, each pair, and a table by hour as a report only.
+- data: FXCM one-minute candles with bid and ask (keyless, UTC, one gzip file a pair and week; the maker's page documents 2017-2020 and personal use, other years from 2012 to 2026 answered for sample weeks). · min n: 150000
+- pass: Difference at least 1.0 point with t >= 3 and above zero in 2013-2019 and 2020-2026. Refuted if the upper bound is below 1.0.
+- controls: A bar is stamped by its open (each open equals the last close, checked on seven files), so the price at boundary B is the close of the bar stamped B-60 s. Windows touching 16:45 to 18:15 New York and the first two hours after the weekend are dropped, because the ask alone jumps there and moves the midpoint. Exactly flat windows are dropped and break a run. Errors clustered by UTC day over all pairs. Holm over the three follow-up spot tests of this file (hours, run size, own part).
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1198 · fx15-big-runs-turn-more-than-small
+
+**Claim.** From 2013 to 2026, among 15-minute currency runs of three or more, the third with the largest move against recent volatility turns at least 1.0 point more often than the third with the smallest.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (fxstreak): Bigger runs turn more, https://econpapers.repec.org/RePEc:taf:quantf:v:12:y:2012:i:6:p:893-905, https://ideas.repec.org/a/wly/jfutmk/v26y2006i11p1089-1130.html, https://www.bankofcanada.ca/wp-content/uploads/2021/10/swp2021-48.pdf, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr150.pdf
+- statistic: Turn share, big third less small third, clustered by UTC day
+- null: difference <= 0
+- procedure: 1. Size = absolute log move over the run, divided by the root mean square of the 96 quarter-hour returns before the run and by the root of the run length (T-1130's measure). 2. Tercile and top-tenth cuts from 2012, per pair, then fixed. 3. One read of 2013-2026. 4. Print the same one minute late, by run length, and the mean give-back in basis points by third and for the top tenth, EUR/USD beside 1.3 bp (one tick and two exchange fees on a micro euro future, to be re-read from the exchange first).
+- data: FXCM one-minute candles with bid and ask (keyless, UTC, one gzip file a pair and week; the maker's page documents 2017-2020 and personal use, other years from 2012 to 2026 answered for sample weeks). · min n: 150000
+- pass: Difference at least 1.0 point with t >= 3, above zero in both halves. Refuted if the upper bound is below 1.0.
+- controls: A bar is stamped by its open (each open equals the last close, checked on seven files), so the price at boundary B is the close of the bar stamped B-60 s. Windows touching 16:45 to 18:15 New York and the first two hours after the weekend are dropped, because the ask alone jumps there and moves the midpoint. Exactly flat windows are dropped and break a run. Errors clustered by UTC day over all pairs. Bounce makes small runs look as if they turn more, so it works against a pass. Volatility uses only windows before the run. Holm over the three follow-up spot tests of this file.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1199 · fx15-own-part-turns-dollar-part-stays
+
+**Claim.** From 2013 to 2026, the next 15-minute return of a pair, taken from one minute after the boundary, gives back more of its own part of a run than of the dollar move common to the other four pairs, by at least 0.005 per unit.
+
+- kind: flow · origin: web sweep 2026-12-30 (fxstreak): The pair's own move turns, the common dollar move does not, https://www.bankofcanada.ca/wp-content/uploads/2021/10/swp2021-48.pdf, https://ideas.repec.org/p/bis/biswps/1073.html, https://imf.org/external/pubs/ft/wp/2003/wp03115.pdf
+- statistic: Difference of two slopes in one regression of the next window's return on the own part and the common part of the run's move, clustered by UTC day
+- null: own slope less common slope >= 0 (no extra give-back)
+- procedure: 1. Sign every pair so that up means dollar up. 2. Divide each move by the pair's root mean square quarter-hour return over the 96 windows before the run. 3. Common part = mean scaled move of the other four pairs over the run, times a slope fitted on the year before. Own part = the rest. 4. Regress the scaled return from B+60 s to B+900 s on both parts and a constant, all windows after runs of three or more. 5. One judged difference; print it with no delay and by pair.
+- data: FXCM one-minute candles with bid and ask (keyless, UTC, one gzip file a pair and week; the maker's page documents 2017-2020 and personal use, other years from 2012 to 2026 answered for sample weeks). · min n: 150000
+- pass: Own slope below common slope by at least 0.005 with t >= 3, same sign in 2013-2019 and 2020-2026. Refuted if the 95 percent interval excludes a gap of 0.005; else inconclusive.
+- controls: A bar is stamped by its open (each open equals the last close, checked on seven files), so the price at boundary B is the close of the bar stamped B-60 s. Windows touching 16:45 to 18:15 New York and the first two hours after the weekend are dropped, because the ask alone jumps there and moves the midpoint. Exactly flat windows are dropped and break a run. Errors clustered by UTC day over all pairs. Noise in one pair's midpoint sits in its own part and gives false give-back, hence the late start. Holm over the three follow-up spot tests of this file.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1200 · coin-own-part-run-turns-fifteen-minute
+
+**Claim.** On five coins in 2025, after three or more 15-minute windows in which a coin beat (or trailed) the mean of the other four, the coin's own part of the next window goes the other way at least 51.5% of the time.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (jointloss): Does the coin's own part of a run turn, https://arxiv.org/pdf/2608.21888, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr513.pdf, https://www.efmaefm.org/0EFMSYMPOSIUM/2012/papers/017_update.pdf, https://ideas.repec.org/a/cup/jfinqa/v50y2015i1-2p89-117_00.html
+- statistic: Share of own-part windows against the own-part run, coins averaged within a window time, clustered by UTC day
+- null: share <= 50%
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. Own part of a coin = its log move less the mean log move of the other four, no beta; all five coins needed. 3. Runs of its sign, three or more. 4. Judged: next window's own-part sign on 2025. 5. Noise check on 2026: the same share with the next window's start value taken from the four-price mean of the minute stamped B, so run and outcome share no price. 6. First run the code on a walk with linked coins and 2 bp of boundary noise. 7. Reported: 2026 as judged, the common part's own runs, each coin, the whole-move turn share beside it.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). Full one-minute candles for 2026 for step 5. · min n: 20000
+- pass: 2025 share >= 51.5% with t >= 3 and above 50% in both halves, and the 2026 fresh-start share has its 95% lower bound above 50%. Refuted if the 2025 upper bound is below 51.5%; else inconclusive. One Holm family with the coin-count and common-run tests.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. No venue lists the own part; a pass only says what kind of move turns and changes no bet.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1201 · run-turn-share-alone-vs-shared-coin-count
+
+**Claim.** On five coins in 2025 and 2026, a run of three or more turns at least 1 point more often, net of the head start, when exactly one coin is on a run than when four or five are on a run the same way.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (jointloss): One coin running alone against all running together, https://arxiv.org/pdf/2608.21888, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr513.pdf, https://econpapers.repec.org/RePEc:eee:jfinec:v:88:y:2008:i:2:p:406-423
+- statistic: Mean of (turned minus head-start chance), coins averaged within a window, in lone windows less the same in shared windows
+- null: difference <= 0
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. Lone: exactly one of five coins on any run. Shared: four or five on a run the same way. 3. Take off each bet's head-start chance with T-1182's formula and constants. 4. One judged contrast. 5. Reported: the raw contrast without step 3, two and three coins, the contrast inside equal thirds of run size, without bitcoin, 2025 and 2026 apart.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 18000
+- pass: difference >= 1.0 point with its 95% day-block lower bound above 0 and the same sign in 2025 and in 2026. If the upper bound is below 0 the reverse is recorded; else inconclusive.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Error near 0.7 points, so only a gap near 1.9 points is found with 80% power; print that before the result. A pass that vanishes inside equal thirds of run size is reported as a size effect.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1202 · window-cap-gain-over-plain-shrink
+
+**Claim.** In a flat-stake replay on five coins in 2025 and 2026, a cap of two stakes per window, split over the coins on a run, raises the ratio of mean daily result to its spread by less than 15% over no cap, so nearly all of the cut in risk comes from betting less.
+
+- kind: flow · origin: web sweep 2026-12-30 (jointloss): A window cap is mostly smaller betting, https://arxiv.org/pdf/0805.3397, https://arxiv.org/pdf/physics/0601166, https://ideas.repec.org/a/bla/jorssc/v56y2007i5p607-623.html
+- statistic: Ratio of daily mean to daily standard deviation with the cap over the same without it, minus one
+- null: increase >= 15%
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. One stake a run, plus one if the window turns, minus one if not. 3. Cap: at most two stakes a window over both sides, split evenly. 4. Daily totals, whole-day draws, paired. 5. Reported: caps of one and three; one bet on the coin with the largest run; worst window and worst day; stakes kept; five coins at half and quarter Kelly each against one window total, as arithmetic only.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 700
+- pass: 95% upper bound of the increase below 15%. If the lower bound is above 15% the cap is worth more than its size cut and is recorded so; else inconclusive.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. The cap may only shrink or skip a bet. If the daily mean without the cap is not above zero with t >= 2 the ratio has no meaning and the read is inconclusive.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1203 · all-coins-lose-share-beta-binomial-holdout
+
+**Claim.** The turn share and the average pair correlation measured in 2025, put into a beta-binomial, give the share of 2026 windows in which every same-side bet loses within 4 points for three, for four and for five coins.
+
+- kind: flow · origin: web sweep 2026-12-30 (jointloss): One number describes how the coins lose together, https://www.wu.ac.at/fileadmin/wu/d/i/statmath/Publications/Publications_Frey/Journal_Papers/frey-mcneil-JoR.pdf, https://arxiv.org/pdf/2401.11346, https://arxiv.org/pdf/2606.16840
+- statistic: Observed less predicted share of windows with every bet lost, for three, four and five coins
+- null: any of the three errors larger than 4 points
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. From 2025 take two numbers only: the loss share of same-side runs and the average pair correlation of their results. 3. Predict the all-lose share for three, four and five coins. 4. Score on 2026. 5. Reported: all-win shares, a probit-normal in place of the beta, the independent-bets figure, the 2025 raw share as a rival, up-runs and down-runs apart, and the prediction for seven and nine coins at 0.56.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 5000
+- pass: All three absolute errors at most 4 points and each 95% day-block interval inside plus or minus 6 points. Refuted if any error is above 4 points with its interval clear of 4; else inconclusive.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. At a loss share of 46% and a correlation of 0.59 the prediction is 31%, 28% and 26%; independent bets say 10%, 4% and 2%.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1204 · night-loss-spread-vs-reshuffled-windows
+
+**Claim.** The results of 12-hour blocks under the 15-minute streak rule are no more spread out than results with no link between windows: the variance ratio lies between 0.85 and 1.15, for bitcoin 2022 to 2024 and for five coins in 2025 and 2026.
+
+- kind: flow · origin: web sweep 2026-12-30 (jointloss): Are bad nights worse than reshuffled windows, https://ideas.repec.org/a/rsk/journ4/2435335.html, https://arxiv.org/pdf/2610.25613
+- statistic: Variance of 12-hour block totals (turned minus the sample's turn share, one stake a bet) over its mean across reshuffles of whole windows inside the same calendar month and half of the day
+- null: ratio outside 0.85 to 1.15
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. Window total = sum over its bets of (1 if turned else 0) less the sample's turn share. 3. Blocks 00:00 to 12:00 and 12:00 to 24:00 UTC. 4. 5,000 reshuffles, coins of one window kept together. 5. Healthy walk: five coins with the measured correlation and turn share and no other link, runs rebuilt from the made-up prices, same number of days, 1,000 copies; its ratio must be 1.00 within 0.03 or the read stops. 6. Reported: 24-hour blocks; share of real blocks below the healthy walk's 5% and 1% lines; the ten worst blocks with their market move.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). Full one-minute candles for BTC 2022 to 2024. · min n: 1400
+- pass: Both 95% block-bootstrap intervals inside 0.85 to 1.15. If either lower bound is above 1.15, bad nights are more than luck. Else inconclusive.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Single nights are placed only against the healthy walk, never against reshuffled blocks with as many bets. No bot reads the output; it may lead to a pause or a smaller size, never a larger one.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1205 · broken-rule-alarm-bets-vs-windows
+
+**Claim.** On whole-day resamples of 500 streak bets from five coins with nothing wrong, a 5% one-sided test that counts each bet as separate says the rule is broken at least 10% of the time, while the same test clustered by window says so at most 7% of the time.
+
+- kind: flow · origin: web sweep 2026-12-30 (jointloss): An alarm that counts bets cries wolf, https://arxiv.org/pdf/2610.25613, https://ideas.repec.org/a/rsk/journ4/2435335.html, https://arxiv.org/pdf/physics/0601166
+- statistic: Share of clean resamples in which each alarm fires; share caught when the true turn share is 50%
+- null: naive alarm below 10%, or clustered alarm above 7%
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. The sample's own turn share is the clean level. 3. Draw whole days until 500 bets, 10,000 books. 4. Naive alarm: normal test on bets at one-sided 5%. 5. Window alarm: the same mean with an error clustered by window. 6. Turn whole windows over at random until the share is 50% and count catches at 500, 1,000 and 2,000 bets. 7. Reported: clustered by day, and Lindon's always-valid version.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 30000
+- pass: Naive share >= 10% and clustered share <= 7%, each with its 95% simulation bound and its spread over ten disjoint blocks of days on the right side.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Design arithmetic: 13% for the naive alarm; a dead rule (54.3% falling to 50%) is caught about 36% of the time at 500 bets and 80% needs about 1,800. An alarm may only pause or shrink.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1206 · streak-loss-link-by-common-run-size
+
+**Claim.** On five coins in 2026, the pair correlation of streak-bet results is at least 0.05 higher in the third of windows whose shared run was largest against recent volatility than in the smallest third.
+
+- kind: volatility · origin: web sweep 2026-12-30 (jointloss): Coins are more alike after a big common run, https://arxiv.org/pdf/2606.16840, https://arxiv.org/pdf/2608.21888, https://arxiv.org/pdf/2306.17095
+- statistic: Average over the ten coin pairs of the pair correlation in the top third less that in the bottom third
+- null: difference <= 0
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. For each coin pair, windows in which both are on a run the same way. 3. Size = mean of the two coins' T-1054 sizes, with 96 quarter hours before the run as the volatility base. 4. Cut in thirds for each pair on 2025 and freeze. 5. Correlation of results centred on each coin's own turn share within the third; average over pairs by count. 6. Judged on 2026. 7. Reported: 2025 as a check on sign, up-runs and down-runs apart, windows whose outcome move is above its median (where boundary noise cannot flip a sign), by volatility of the last four hours.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 6000
+- pass: difference >= 0.05 with the 95% day-block lower bound above 0 on 2026 and the same sign on 2025. Refuted if the upper bound is below 0.05; else inconclusive. One Holm family with the own-part and coin-count tests.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Print the smallest difference the test can find before the result. A pass can only tighten a window limit.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1207 · late-credit-value-does-not-lead-own-etf
+
+**Claim.** The last day's change in the official value of SRLN, JNK, SJNK and HYMB, less what the ETF price did that day, does not predict the ETF price from the next open to the fifth close by enough to pay for a trade: the absolute slope is below 0.25. The ETF price does predict the value.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): Loan and junk values say nothing about the ETF's own next days, https://www.federalreserve.gov/econres/feds/files/2020097pap.pdf, https://papers.ssrn.com/author=3570309, https://www.brookings.edu/wp-content/uploads/2026/07/Stress_Tested__Municipal_Bond_ETFs_During_Market_Turmoil__Paper_.pdf, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-srln.xlsx
+- statistic: Two slopes in a pooled daily panel, clustered by day with a five-session Newey-West correction: SPY- and IEF-hedged price return from the open of t+1 to the close of t+5 on (value change minus price change) at t; and value change over t+1 to t+5 on (price change minus value change) at t.
+- null: First slope at or beyond +-0.25 (two one-sided tests at 5%).
+- procedure: Four funds, 2013-04 to 2026-12, ex-dates of either series within the window skipped. Hedge betas from the prior 104 weeks. Own price returns at t and t-1 as controls. Equivalence test on the first slope, ordinary test on the second. Report the first slope also from the close of t, to show how much a shared closing print fakes. Reported line, no verdict: hedged five-session return after days when the discount is wider than on 95% of the prior 252 sessions, and the share of that gap closed by price and by value.
+- data: State Street navhist files; Yahoo daily bars. · min n: 2500
+- pass: 90% interval of the first slope inside +-0.25 and second slope > 0 with t >= 3. If the interval crosses +-0.25 without excluding zero, the read is inconclusive. If the interval lies wholly beyond +-0.25 the claim is refuted and a trade test may be registered.
+- controls: March to June 2020 in and out. One open five-session window at a time as a check on overlap. The value files stay private.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1208 · late-value-fund-trend-31-day-hold
+
+**Claim.** From 2016-01 to 2026-11, holding an equal-weight set of open-end funds only while its month-end total return index is above its three-month average, with every stay in or out at least 31 calendar days, earns a positive alpha to the same funds held always, IEF and SPY, in the pool of loan, junk and high-yield municipal classes.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (stalenav): Junk, loan and municipal funds held only in an uptrend, inside the prospectus limits, https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2017-Athens/papers/EFMA2017_0289_fullpaper.pdf, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://www.cxoadvisory.com/momentum-investing/momentum-timing-of-junk-bond-fund, https://systematicinvestor.github.io/High-Yield-Bond-Timing
+- statistic: Intercept of the pooled monthly rule return over T-bills on the always-held set, IEF and SPY (Newey-West, 3 lags). Classes equally weighted, funds equally weighted inside a class.
+- null: Intercept <= 0.
+- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Daily total return is the change of the raw value plus the month's dividend spread evenly over its sessions, never Yahoo's adjusted daily change. Signal at the last session of month m from values published that evening, with the month's dividend estimated by the month before. Order before 4 pm on the first session of m+1, filled at that day's value. If the last trade is under 31 calendar days old, trade on the first session that is at least 31 days after it, provided the latest month-end signal still asks for the change. Out of the fund the money earns DTB3 less 0.10% a year. Years 2001-2015 are shown as replication and decide nothing.
+- data: Yahoo daily fund values; FRED DTB3; Yahoo SPY and IEF; SEC series and class files. · min n: 130
+- pass: Supported (survivors only) if the pooled intercept is >= 1.5% a year with t >= 1.65, survives Holm in the family of three (this test, the ETF twin difference, the junk-to-loan lead), and stays above zero without March to June 2020. Not supported if the upper 90% bound is below 1.5% a year. Otherwise inconclusive.
+- controls: Each class reported alone, without a verdict. 91-day minimum stay as a second line. 131 months give a standard error near 1% a year, so a true 1% cannot be seen. Skip-one-session fill (second session of the month) shows how much rests on the first day after the signal. One signal length, no search. Tax on sales is reported, not charged. The rule's text and hash are stored at registration, so months from 2027-01 on count as its forward record with no second theory.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1209 · fund-trend-minus-etf-trend-same-rule
+
+**Claim.** From 2016-01 to 2026-11 the rule of the test before earns at least 1% a year more alpha on open-end funds than on their ETF twins (BKLN for loans, HYG for junk, HYD for high-yield municipal) after 5 bp a side on the ETFs.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): Does the late value help, or is it plain trend? The same rule on the ETF twin, https://faculty.wharton.upenn.edu/wp-content/uploads/2014/03/Stale-or-Sticky-Stock-Prices_6Oct2006.pdf, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2014/04/0106.pdf, https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2017-Athens/papers/EFMA2017_0289_fullpaper.pdf, https://query1.finance.yahoo.com/v8/finance/chart/FFRHX
+- statistic: Difference of the two pooled intercepts, paired by month, block bootstrap with blocks of six months.
+- null: Difference <= 0. Read only in the family of three with Holm.
+- procedure: Run the frozen rule of the trend test, with its corrected 31-day wait, on the fund set and on the ETFs (BKLN for loans, HYG for junk, HYD for high-yield municipal), each with its own signal. ETF trades at the first session's official close, 5 bp a side. Reported lines: fund signal applied to the ETF, and ETF signal applied to the fund.
+- data: As the trend test, plus Yahoo daily bars of BKLN, HYG and HYD. · min n: 130
+- pass: Supported if the difference is >= 1% a year with one-sided p < 0.05 after Holm. 'Trend, not lateness' only if the upper 90% bound of the difference is below 1% a year while the ETF arm's own intercept has t >= 1.65. Otherwise 'cannot tell'.
+- controls: Same months, same minimum stay. Fund cost sits in the value; ETF cost is charged. Run in the same family as the trend test.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1210 · etf-day-move-completed-in-fund-value
+
+**Claim.** For loan, junk and high-yield municipal open-end funds, 2016-01 to 2026-12, the ETF twin's return on day t predicts the fund's value change over t+2 to t+5 with a positive slope, and for loan funds the part after day t is at least a third of the total response.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): ETF day moves are finished in the fund value over the next week, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://anderson-review.ucla.edu/wp-content/uploads/2024/05/Zhang-Bond-Fund-Outflow.pdf, https://www.ku.de/fileadmin/160115/Paper/Negative_externalities_of_mutual_fund_instability_Evidence_from_leveraged_loan_funds, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2014/04/0106.pdf
+- statistic: Slopes at lags 0 to 5 of the class-mean daily value change on the ETF twin's return, by class; sum of lags 2 to 5; and the sum of lags 1 to 5 over the sum of lags 0 to 5. Standard errors Newey-West, 10 lags.
+- null: Sum of lags 2 to 5 <= 0.
+- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Daily total return is the change of the raw value plus the month's dividend spread evenly over its sessions, never Yahoo's adjusted daily change. Regress the class mean on the twin's return at lags 0 to 5, with IEF and SPY at lags 0 and 1. Report 2016-2019, 2020, 2021 to 2022-08 and from 2022-09 on, and lag 1 by itself.
+- data: Yahoo daily fund values and ETF bars; SEC series and class file of 2015. · min n: 2500
+- pass: Sum of lags 2 to 5 > 0 with t >= 3 in at least two of three classes over the whole sample, above zero in the same classes from 2022-09 on, and a loan share after day t >= 1/3.
+- controls: Cent rounding is 11 bp on FFRHX and 19 bp on VWEHX, so own autocorrelation is not used. Placebo: an S&P 500 index fund on SPY must show nothing at lags 2 to 5. An unchanged-value share by fund may be shown as a description. This is a measurement and no instruction to trade: a next-day trade needs a sale within days, which fund policies count as a round trip.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1211 · junk-fund-month-leads-loan-fund-month
+
+**Claim.** From 2016-01 to 2026-11 the junk class's return over T-bills in month m predicts the loan class's return in m+1 beyond the loan class's own return in m. Holding the loan funds only after a month in which junk funds beat bills earns a positive alpha to loan funds held always.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (stalenav): Junk funds this month, loan funds next month, https://www.ku.de/fileadmin/160115/Paper/Negative_externalities_of_mutual_fund_instability_Evidence_from_leveraged_loan_funds, https://archive.nyu.edu/bitstream/2451/26524/2/FIN-04-017.pdf, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://query1.finance.yahoo.com/v8/finance/chart/FFRHX
+- statistic: Slope of the loan class's return in m+1, from the value of its second session on, on the junk class's return in m with the loan class's own return in m; and the intercept of the rule on loan funds always held.
+- null: Slope <= 0.
+- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Monthly returns from month-end values plus dividends. Signal in the evening of the last session of m: junk class return over T-bills above zero. Order before 4 pm on the first session of m+1. A change waits until 31 calendar days after the last trade, as in the trend test. 2001-2015 is shown as replication of the sign.
+- data: Yahoo monthly returns from daily fund values; FRED DTB3. · min n: 130
+- pass: Slope > 0 with t >= 2.0 with and without March to June 2020, and rule intercept >= 1% a year with t >= 1.65, both after Holm in the family of three.
+- controls: The full-month slope is reported beside the skip version. BKLN as follower on the same signal shows if it survives in a live price.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1212 · planned-fund-purchase-day-by-etf-move
+
+**Claim.** A buyer who must buy a loan, junk or high-yield municipal fund, and waits up to five sessions while the ETF twin's return over the two sessions to the day before is below zero, pays at least 3 bp less on average than one who buys at once, 2016 to 2026, dividends and T-bill income counted, and saves more than the same rule saves on the ETF itself.
+
+- kind: flow · origin: web sweep 2026-12-30 (stalenav): Pick the day of a purchase you would make anyway, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://anderson-review.ucla.edu/wp-content/uploads/2024/05/Zhang-Bond-Fund-Outflow.pdf, https://www.sec.gov/Archives/edgar/data/754915/000174177324003347/c497.htm, https://www.sec.gov/Archives/edgar/data/751199/000075119923000224/filing6983.htm
+- statistic: Mean saving in bp over all start days, and the mean saving in the fund less that in the ETF twin.
+- null: Either mean <= 0, block bootstrap in blocks of one quarter.
+- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Daily total return is the change of the raw value plus the month's dividend spread evenly over its sessions, never Yahoo's adjusted daily change. Start one buyer on every session. If the twin's return from the close of t-3 to the close of t-1 is >= 0, buy at day t's value. If not, look again next session, and buy on the fifth session at the latest. Compare with buying on the start day. Waiting money earns bills. Also shown: the version with the ETF return to the close of t (stand-in for 3:50 pm, slight leak), and starts on the first session of the month only.
+- data: Yahoo daily fund values and ETF bars; FRED DTB3. · min n: 2500
+- pass: Pooled saving >= 3 bp with p < 0.05, fund less ETF saving > 0 with p < 0.05, and the saving above zero without 2020.
+- controls: Placebo: the same rule on an S&P 500 index fund with SPY as the twin must save nothing beyond drift. Classes shown apart.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1213 · free-open-end-fund-value-audit
+
+**Claim.** Yahoo's daily values of loan, junk and high-yield municipal open-end funds carry the right date and a correct raw value, while the adjusted change books a whole month of income on one session.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): Audit of free fund values: dates, monthly dividends and missing dead funds, https://query1.finance.yahoo.com/v8/finance/chart/FFRHX, https://www.sec.gov/open/datasets-investment_company, https://www.sec.gov/Archives/edgar/data/0001520245/000199937126016159/fri-497k_080126.htm, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-srln.xlsx
+- statistic: By fund, correlation of the raw value change with the ETF twin's return at leads and lags -2 to +2; median adjusted less raw change on dividend days and the raw change on the same days; number of fund-period-ends matching the shareholder report to the cent; share of names on the fund list without data.
+- null: At least one class has its values stamped a session early, or the false jump is absent.
+- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Part A (now): the correlation of value change on t with the twin's return on t+1 (a value that knows tomorrow) must be under half of that at lag 0 or lag 1, in every class and in every calendar year. A class whose peak is at lag 1 is late or stamped late: check it on the ten largest ETF days a year and against an S&P 500 index fund with SPY from the same feed. Part B (another host): 100 fund-period-ends drawn by a fixed seed from shareholder reports.
+- data: Yahoo chart data; SEC N-CSR reports; SEC series and class files. · min n: 2500
+- pass: Part A: no class or year with a lead signal, S&P 500 fund peak at lag 0, and adjusted less raw change of at least 20 bp on dividend days with a raw median within one cent of zero. Part A opens the fund tests; a failure blocks them. Part B: at least 98 of 100 match to the cent; until then every verdict says 'values not checked against reports'.
+- controls: Capital gain days are true falls in value and are handled apart. A symbol with under 95% of the sessions of its own span is left out by rule. The missing share is reported by class and year and does not decide.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (364)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -16097,6 +16331,48 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Local receive times only. Stop rule first: if fewer than 20% of windows have a two-sided book of 5c or less, write 'no book' and close it. Same rows 10 s after the open as a check of the clock and of sigma: judge the slope before the open only if the slope after it is at least 0.7. Spread and size are printed. A maker's quote here also carries the risk that the strike moves, so a pass is not yet an order.
 - blocked on: Pre-open books; a recorder is needed and must first show that a two-sided book exists.
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1194 · fx15-turn-share-second-feed-one-minute-late
+
+**Claim.** When the run is read from FXCM midpoints and the next window from HistData prices starting one minute after the boundary, the share of windows against the run in 2021 to 2025 is still at least 50.5 percent.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (fxstreak): Turn measured on a second feed, one minute late, https://www.federalreserve.gov/pubs/ifdp/2007/905/ifdp905.pdf, https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/1999-016.pdf, https://arxiv.org/pdf/2501.16772, https://www.histdata.com/f-a-q/data-files-detailed-specification/
+- statistic: Share against the run on the second feed, boundary + 60 s to boundary + 900 s; beside it the same-feed share with no delay
+- null: share <= 50.0 percent
+- procedure: 0. Run only if the first test is not refuted. 1. Runs of three or more from FXCM midpoints, flat windows dropped. 2. Outcome = sign of the HistData bid at B+900 s less the HistData bid at B+60 s; equal prices dropped and counted. 3. Shift HistData by plus five hours to UTC. On 2020 only, pick the stamp (open or close) with the higher correlation of one-minute changes to FXCM's bid, then fix it. 4. Read 2021-2025 once. 5. Print the four cells: FXCM and HistData, each from B and from B+60 s.
+- data: FXCM one-minute candles with bid and ask (keyless, UTC, one gzip file a pair and week; the maker's page documents 2017-2020 and personal use, other years from 2012 to 2026 answered for sample weeks). HistData one-minute bid bars 2020-2025, downloaded by hand. · min n: 100000
+- pass: Share at least 50.5 percent with t >= 3 and at least three of five pairs above 50. Refuted if the upper 95 percent bound is below 50.5, which would say most of the turn is one feed's noise or is gone in the first minute; else inconclusive.
+- controls: A bar is stamped by its open (each open equals the last close, checked on seven files), so the price at boundary B is the close of the bar stamped B-60 s. Windows touching 16:45 to 18:15 New York and the first two hours after the weekend are dropped, because the ask alone jumps there and moves the midpoint. Exactly flat windows are dropped and break a run. Errors clustered by UTC day over all pairs. Same runs in all four cells. Only the HistData late cell is judged.
+- blocked on: HistData files for 2020-2025, five pairs, downloaded by hand by the user; no licence stated.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1195 · kx-fx15-strike-print-noise-turn-excess
+
+**Claim.** On the settled Kalshi 15-minute windows of USD/JPY, AUD/USD and USD/CAD in 2026, a window goes against the window before it at least 1.5 points more often when both are scored on the contract's own prints than when both are scored on FXCM midpoints at the same boundaries.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (fxstreak): How much of the reversal is noise in the settlement print, https://public.com/prediction-markets/usdjpy-15-minutes-26dec231215-6u7ljkg, https://public.com/prediction-markets/eurusd-15-minutes-26dec231315-kd6t8qt, https://help.kalshi.com/en/articles/19008075-currencies, https://docs.pyth.network/price-feeds/core/how-pyth-works/oracle-program
+- statistic: Paired difference in the turn indicator (prints less midpoints) over all consecutive window pairs, clustered by UTC day
+- null: difference <= 0
+- procedure: 1. Take strikes, settlement values and results already stored by T-1163's job. No new venue call. 2. Check that a window's settlement value equals the next one's strike; if under 95 percent do, stop and report. 3. Score each pair of consecutive windows as a turn or not, once by results and once by FXCM midpoints at the same three boundaries. 4. Judge all pairs. 5. Print the same after runs of three or more (runs from the venue's results in both arms), each currency, and the sd of print less midpoint after taking out a rolling median, as a share of the window sd.
+- data: Stored server rows of the T-1163 job; FXCM one-minute bid and ask. USD/MXN is left out: too few rows. · min n: 12000
+- pass: Difference at least 1.5 points with t >= 2.5. Refuted if the upper 95 percent bound is below 1.5, which clears print noise as the main cause of T-1163. A pass says T-1163's gain is partly an artefact of the print.
+- controls: Clock: the lag -60, 0 or +60 s with the highest agreement of window directions on October is fixed and October's agreement is printed. Placebo: the same difference between a window and the one two before it, which share no print, must be within two errors of zero. Flat midpoints are dropped and counted; venue ties are taken by the venue's result.
+- blocked on: A copy of the server's stored listing rows, or a server job that reads FXCM files.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1196 · kx-fx15-reversal-gap-closes-by-minute-three
+
+**Claim.** On Kalshi's 15-minute currency markets after three or more same-way windows, the reversal side's own mid rises by at least 1.3c from minute 1 to minute 3, which is half of T-1163's 2.56c gap.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (fxstreak): Does the reversal gap close early in the window, https://mpra.ub.uni-muenchen.de/81583/1/MPRA_paper_81583.pdf, https://www.federalreserve.gov/pubs/ifdp/2007/905/ifdp905.pdf, https://arxiv.org/pdf/2501.16772, https://public.com/prediction-markets/usdjpy-15-minutes-26dec231215-6u7ljkg
+- statistic: Mean change in the reversal side's mid from the candle ending at 60 s to the one ending at 180 s, cents; t the smaller of window and day clustering
+- null: change <= 0
+- procedure: Server job on stored rows only. 1. Same windows, sides and minute-1 book filter as T-1163. 2. Minute-3 mid; no spread filter there. A missing bid counts as 0 and a missing ask as 1; a missing candle keeps the minute-2 quote, else the minute-1 mid. 3. For each row filled this way use the end of the possible range that is worst for the claim. 4. One judged mean. 5. Print the count of filled rows, the mean without them, minutes 1 to 2, each pair, and the best-case filling.
+- data: The T-1163 stored one-minute bids and asks for minutes 1, 2 and 3 (KXAUDUSD15M, KXUSDCAD15M, KXUSDJPY15M, KXUSDMXN15M). · min n: 2500
+- pass: Mean at least +1.3c with t >= 3. Refuted if the upper 95 percent bound is below 1.3c. Expected error near 0.3c (two-minute sd about 15c on a random walk, computed here).
+- controls: Placebo: the same change after runs of one or two, stored from 2026-11-20 on, must be within two errors of zero. If filled rows exceed 5 percent, a pass needs both fillings to clear the bar. New read of stored prices, though the total gap over the window is already known. A pass is not a trade.
+- blocked on: Runs on the server's stored rows only.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (28)
 
