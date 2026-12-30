@@ -50624,11 +50624,15 @@
     "pass": "Hold-out excess <= -6 bp gross with one-sided p < 0.05 under both nulls and both hold-out halves negative. A smaller negative excess is inconclusive, not a failure. Net of 3 bp is a separate line.",
     "controls": "TIPS auctions fall in the same part of nearly every month since 2010, so the test cannot fully separate the auction from that part of the month; the 2003-2009 months without an auction are the only direct check. About 118 events give a standard error near 3.5 bp, so an effect under about 9 bp will often be missed. TIP holds many maturities, which dilutes a move in one bond."
    },
-   "experiments": [],
+   "experiments": [
+    "b56_tips_concession"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-1de49250"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "auctioncycle",
@@ -50672,11 +50676,15 @@
     "pass": "Hold-out excess <= -6 bp gross with one-sided p < 0.05 under both nulls, both hold-out halves negative, and the version without the payroll session <= -3 bp with one-sided p < 0.10. Net of costs is a separate line that decides whether it can trade. A miss with a negative mean is inconclusive.",
     "controls": "Counted as one more variant of the T-442 and T-589 family and shown with that count. The standard error is near 4.4 bp, so a true 6 bp passes less than half the time. Payroll releases fall inside 124 of 155 windows and rarely outside them, so removing the session is the only clean split. A pass on seen data still needs a forward record before any paper size."
    },
-   "experiments": [],
+   "experiments": [
+    "b56_ten_year_concession"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-35ae74cb"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "auctioncycle",
@@ -50720,11 +50728,15 @@
     "pass": "Hold-out slope >= 5 bp per standard deviation with one-sided p < 0.05 under both nulls, both hold-out halves positive. The net trade line is separate and decides whether it can trade.",
     "controls": "Windows that overlap share a week cluster. FOMC days, CPI, payrolls and the last three sessions of the month are flagged and a version without them is shown. The free data have no when-issued yield, so nothing here is called a tail. With a standard error near 3 bp a true slope under about 7 bp will often be missed."
    },
-   "experiments": [],
+   "experiments": [
+    "b56_bid_cover_surprise"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-77b3300a"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "auctioncycle",

@@ -30,7 +30,8 @@ def fake(drop, n=2600, seed=3):
 
 def test_windows_run_from_the_announcement_to_the_eve_and_controls_stay_clear():
     S, A = fake(0)
-    ev, con = B.windows(S, A, [B.month_ends(S["D"])])
+    old = [("1999-01-04", "1999-01-12", "10-Year")]                     # before the funds traded: must not block anything
+    ev, con = B.windows(S, old + A, [B.month_ends(S["D"])])
     assert ev[0] == (260, 265) and all(x - e == 5 for e, x in ev) and con
     held = {k for a in range(260, 2570, 21) for k in range(a + 1, a + 7)} | B.month_ends(S["D"])
     assert not any(k in held for e, x in con for k in range(e + 1, x + 1))

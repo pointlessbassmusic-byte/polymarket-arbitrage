@@ -57,8 +57,10 @@ def windows(S: dict, A: list, hold_free: list, tail: int = 0) -> tuple:
     ev, busy = set(), set()
     for ann, auc, _ in A:
         e, q = at(ann), at(auc)
-        if q >= len(D) or D[q] != auc:
-            busy |= set(range(e + 1, len(D)))                           # a date outside the sessions: nothing there may be a control
+        if auc < D[0]:
+            continue
+        if q >= len(D) or D[q] != auc:                                  # after the last session, or a day the funds did not trade
+            busy |= set(range(e + 1, min(q + 1, len(D))))
             continue
         busy |= {q} if tail else set(range(e + 1, q + 1))
         if q - 1 > e:
