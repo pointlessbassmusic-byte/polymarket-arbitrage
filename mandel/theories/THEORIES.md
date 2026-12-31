@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `f29540c3eb50e0dc`). 1167 theories. supported 105, not_supported 422, inconclusive 87, untested 143, blocked 382, parked 28.
+Rendered from `registry.json` (hash `7d77cd1ded42f810`). 1167 theories. supported 109, not_supported 425, inconclusive 89, untested 133, blocked 383, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (105)
+## Supported (109)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1531,6 +1531,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-29578005: supported — 15-minute windows after a run, five coins in 2026: the model's top third turned 57.6% of the time, the biggest third by size 55.5%, all 54.0%, the model's bottom third 50.5%; difference +2.13 points (+0.82 to +3.44), halves +2.41 and +1.85. Direction only
 - note: pre-registered 2026-12-29 before any share was read. Prior 0.25.
 
+### T-1181 · updown15-exact-head-start-calibration-one-second
+
+**Claim.** On Binance BTC and ETH one-second prices in 2026, the exact chance at the open of a 15-minute window, computed only from spot, the mean of the 60 values before the open and past volatility, has a calibration slope between 0.85 and 1.15 and beats a flat 50% on Brier score.
+
+- kind: market-structure · origin: web sweep 2026-12-29 (openhead): Is the exact head start calibrated on one-second data?, https://docs.polymarket.us/faqs/crypto-faqs.md, https://help.kalshi.com/en/articles/13823838-crypto-markets, https://cowles.yale.edu/sites/default/files/2022-08/cowles-p159.pdf, https://www.econometricsociety.org/publications/econometrica/1960/10/01/note-correlation-first-differences-averages-random-chain
+- statistic: Slope of a probit of Up on z = (spot - strike) / (sigma x root of 859.5), with an intercept, all windows; and mean Brier score of the exact chance against 0.25
+- null: slope outside 0.85 to 1.15, or Brier gain at or below zero
+- procedure: 1. K = mean of the 60 one-second closes stamped B-61 to B-2 (values known at B-60 to B-1); settlement F = the same for T; Up if F >= K. 2. Spot = close stamped B-1, the last price before B. 3. sigma = root mean square of 5-second changes over the 60 minutes before B, per root second. 4. z uses 859.5 seconds: spot is read at B, one second after the last strike value, so 840 steps to the first settling value plus 19.5 for the averaging. 5. Printed beside it: the window shifted by one second with 860.5 (the difference must be small), the shortcut with 900 s, the candle version, the 5-minute version, the slope with sigma from the same quarter hour of the past seven days, and the intercept. 6. No contract price, no order, no cost.
+- data: data.binance.vision daily 1s klines, BTCUSDT and ETHUSDT, 2026-01-01 to 2026-12-27 (keyless). Settlement value used: Binance's own 60-second means, a stand-in for the index. State this in the result. · min n: 60000
+- pass: slope between 0.85 and 1.15 with its 95% interval inside 0.75 to 1.25, and Brier gain above 0.002 with the lower 95% bound above 0 (a random walk gives 0.0035)
+- controls: Errors by UTC day. Missing seconds carry the last trade; windows with 5 or more missing in either averaging minute are dropped and counted. Formula, stamps, sigma and drops fixed before the read. A slope above 1.15 with a good Brier gain points to sigma (fat tails, bounce), not to a broken clock: say so rather than refit. One judged slope and one judged score.
+- harness: b60_chance_at_open
+- result X-608b2b0b: supported — the chance at the open from spot, the averaged start value and past volatility: slope 0.93 (0.86 to 1.00), Brier +0.0047 better than a coin (+0.0041 to +0.0053; a random walk gives +0.0035); five-minute windows slope 0.90, gain +0.0117; volatility from the same quarter hour of seven days 0.73. Settled on Binance's own means, no price
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1182 · updown15-run-reversal-net-of-exact-head-start
 
 **Claim.** Once each window's own head-start chance is subtracted, (A) BTC 15-minute windows from 2022 to 2025 that open after three or more same-way windows still turn at least 2 points more often than that chance, and (B) T-1165's gain of the model third over the size third on five coins in 2026 falls below 1 point.
@@ -1544,6 +1559,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Candles are stamped by their open time, so the minute before the open B is the one stamped B-60. The gross turn shares of these windows were read before (declared re-read); only the subtraction is new. The code must return A = 0 within 0.3 points on a simulated random walk before the real read. Constants are arithmetic, never fitted.
 - harness: b53_net_of_head_start
 - result X-6eb0f651: supported — BTC 2022 to 2025 after runs: turned 55.10%, head-start chance 49.64%, left +5.46 points (t 19.6), by year 2022 +5.1, 2023 +7.4, 2024 +5.0, 2025 +4.4 (pass); the model's gain over size in 2026 is +2.13 points before and -1.44 (-2.74 to -0.16) after (pass). Direction only
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1184 · intl-updown5-single-price-strike-pre-open-move-placebo
+
+**Claim.** On the international 5-minute BTC, ETH and SOL markets of 4 to 18 May 2026 (read-only reference), outside runs of three, when the strike was one price at the open, the last minute's move before the open had less than 10% of the weight in the mid at 60 seconds that the first minute's move had.
+
+- kind: market-structure · origin: web sweep 2026-12-29 (openhead): Placebo: a venue whose strike was a single price, https://skbi.smu.edu.sg/sites/skbi.smu.edu.sg/files/Research/Settlement%20Manipulation%20in%20Prediction%20Markets.pdf, https://docs.polymarket.com/changelog.md, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets
+- statistic: Slope of the mid's normal quantile on the last pre-open minute's move, divided by its slope on the first minute's move
+- null: ratio >= 0.10 or ratio <= -0.10
+- procedure: 1. Mid at second 60 from the stored books, two-sided, spread 3c or less, mid 0.05 to 0.95. 2. Pre-open move = close of the Coinbase minute stamped B-60 less its open. Post-open move = close of the minute stamped B less close of B-60. 3. Same regression as the Kalshi job. 4. Judged: windows from 2026-05-04 that do not follow a run of three or more. Earlier windows check the code. 5. Reported: windows after runs, and mids at 5, 15 and 30 s.
+- data: Stored bundle intl-updown5-books-2026-04-05 and stored Coinbase one-minute candles for BTC, ETH and SOL. No settlement value is used. · min n: 7000
+- pass: 95% interval of the ratio inside -0.10 to +0.10 in the judged sample. If it sits wholly outside, refuted, and the sign is reported
+- controls: Candles are stamped by their open time. T-1094's last-minute coefficient is declared as already seen, on windows after runs only. The 10% margin allows for a strike print that trails spot. Reference venue only, no trade. Holm with the next candidate.
+- harness: b61_strike_is_one_price
+- result X-63a478a1: supported — weight in the 60-second mid of the last minute before the open over that of the first minute: -0.006 (-0.032 to +0.021) on 7268 windows outside runs; earlier weeks +0.010, after runs -0.024. Reference venue only
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1187 · pmus15-final-30s-exact-average-vs-shortcut-brier
@@ -1636,7 +1666,37 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-4ebfcda0: supported — pair correlation of streak-bet results in 2026 by the size of the shared run, small, middle, large: 0.58, 0.63, 0.63; large less small +0.055 (+0.020 to +0.089); 2025 +0.047; gaps under 0.05 cannot be seen reliably; 8509 windows
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (422)
+### T-1214 · pmus15-public-feed-chance-vs-index-chance-brier
+
+**Claim.** On the stored Polymarket US 15-minute settlements for BTC, ETH, SOL and XRP, with 20 seconds left the chance built from Binance prices alone (T-976's formula) has a Brier score at least 0.003 worse than the chance built from the venue's own index average.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (lateaverage): How much of the final-minute formula's edge survives without the venue's own index?, https://docs.polymarket.us/faqs/crypto-faqs.md, https://docs.kalshi.com/websockets/cfbenchmarks-value.md, https://help.kalshi.com/en/articles/13823838-crypto-markets.md, https://arxiv.org/pdf/1911.12944v2.pdf
+- statistic: Paired difference in Brier score, Binance-only less index-based, at 20 s left, clustered by day. Reported: 45, 30, 15, 10 and 5 s, each coin, and both chances read 2 and 5 seconds late.
+- null: difference <= 0
+- procedure: 1. Take T-1187's 1,998 scored windows and its index-based chance unchanged (its code already reads Binance for the moves still to come and the index candle for the known part). 2. Binance-only chance: speed_fair.py's formula: strike and known part from Binance's own 60 closes, log prices, 1 basis point added to the spread. 3. Same look, T-1-n, for both chances; Binance second s is the close stamped s-1; a tie is Up. 4. Score once at n = 20. 5. Reported, not judged: 45, 30, 15, 10 and 5 s; each coin; the index candle read 2 and 5 s late against Binance read on time, which is the choice a trader has; the calibration slope of the Binance-only chance; and the median absolute difference between the two feeds' settlement less strike, in basis points. 6. No price, no cost, no trade.
+- data: On disk: pmus-15m-settlement-candles-2026-12-22 (settlement, strike, index candles) and binance-seconds-pmus-15m · min n: 1500
+- pass: difference >= +0.003 with a day-clustered lower 95% bound above 0, and positive in all four coins
+- controls: Index candle stamped t only. T-1187's one-second shift rows repeated. One judged look (20 s). T-1187 used these settlements once, so this compares two formulas and is not a fresh sample. Reading fixed now: a pass says a public feed is the worse input. It does not say the feed caused T-976's loss, because T-976's chance already carried the 1 basis point in its spread; a buyer who trades only where he differs from a better price loses in any case. If the pooled difference passes but one coin does not, the verdict is not supported and the coin is named.
+- harness: b60_public_feed
+- result X-a6bd2da3: supported — with 20 s left the chance from Binance alone scores 0.0112, from the venue's index 0.0066: +0.0046 worse (+0.0025 to +0.0068); btc +0.0037, eth +0.0058, sol +0.0047, xrp +0.0043; with the index read 2 s late +0.0051, 5 s late +0.0044; the feeds' moves differ by 0.6 bp at the median. No price
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1230 · spac-fund-floor-in-equity-falls
+
+**Claim.** From February 2023 to December 2026 the SPAC fund SPAQ moves with US shares by less than 0.10 per unit, one week of lag included, and loses less than 0.25% on average against bills over the week of a 2% fall in SPY and the week after.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-31 (spactrust): Does the floor hold when shares fall, https://query1.finance.yahoo.com/v8/finance/chart/SPAQ, https://site.warrington.ufl.edu/ritter/files/SPACs.pdf, https://law.stanford.edu/wp-content/uploads/2022/07/2022-01-24-A-Sober-Look-At-SPACs-Yale-Journal-on-Regulation.pdf
+- statistic: Sum of the coefficients of weekly SPAQ-BIL on the same week's and the previous week's SPY-BIL, Newey-West errors with four lags; mean two-week SPAQ-BIL over fall windows
+- null: Summed coefficient >= 0.10, or mean fall-window loss >= 0.25%
+- procedure: Friday-to-Friday total returns, 2023-02-03 to 2026-12-25. Fall window = a week with SPY at -2% or worse and the next week; windows that overlap are merged. Report 2023-2024 and 2025-2026 apart. Repeat without weeks whose last session had no SPAQ volume. SPCK is shown as a contrast without a bar.
+- data: Daily adjusted closes and volume of SPAQ, SPCK, BIL, SPY from the broker history or Yahoo, pulled once and hashed. · min n: 180
+- pass: Summed coefficient's one-sided 95% upper bound below 0.10 over all weeks, point estimate below 0.10 in both halves, and mean fall-window loss under 0.25% over all windows (at least 15).
+- controls: Two-week returns as a second check for staleness. Placebo: BIL-like fund SGOV should give about zero. No claim about profit. One surviving fund; say so in the verdict.
+- harness: b60_spac_fund
+- result X-75119598: supported — the SPAC fund SPAQ, 202 weeks: moves +0.007 per unit of SPY with a week of lag (upper end 0.036), +0.002 in 2023 and 2024, +0.012 since; in 21 spells of falling shares it made +0.11% against bills while SPY made -1.4%. One surviving fund, no claim about profit
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Not Supported (425)
 
 ### T-02 · longshot-bias
 
@@ -7961,6 +8021,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-6fbb85b1: not_supported — Asia funds bought after a close in the bottom fifth of the day's range, held to the next close, hedged with SPY, 2020 to 2026: +1.4 bp a date after costs (t 0.4, 776 dates), Canada and Mexico -10.6, difference p 0.00; when SPY itself closed higher in its range -0.3; 2010 to 2019 +2.1
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1151 · europe-funds-giveback-only-after-1130-move
+
+**Claim.** From 2016-01 to 2026-12, the hedged close-to-open return of EWG, EWU, EWL, EWP and EWI reverses SPY's move after the European close more than SPY's move before it.
+
+- kind: market-structure · origin: web sweep 2026-12-28 (countryfunds): Europe funds: only the part after the European close reverses, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://open.uct.ac.za/server/api/core/bitstreams/760e6492-14d7-4b60-a3cb-f61df36845a5/content
+- statistic: b_after minus b_before in one regression of the basket's hedged close-to-open return on SPY's return before and after the European close.
+- null: b_after minus b_before >= 0.
+- procedure: Equal-weight basket per date. Split SPY's session at the end of the European closing auction, 11:35 New York time in normal weeks and an hour later or earlier when clocks differ, rounded to the next 30-minute bar edge. Hedge beta is each fund's close-to-open beta on SPY over the 250 sessions before t. Newey-West errors, 10 lags. A 4 bp cost row for fading the late move is reported.
+- data: SIP 30-minute bars for SPY and Yahoo daily bars for the funds. · min n: 2000
+- pass: Difference < 0 with one-sided p < 0.025, b_after itself below zero, and the same sign in 2016-2020 and 2021-2026.
+- controls: The Asia basket with the same split is the placebo: if it shows the same difference, the cause is the US afternoon and not the European close. FOMC days shown apart, since the statement falls after the split.
+- harness: b62_after_europe_closes
+- result X-23970f3d: not_supported — Europe funds' hedged night on SPY's move after Europe's close -0.008 (t -0.3) and before it -0.014: difference +0.007 (t 0.2); 2016 to 2020 -0.092, since +0.094; Asia funds with the same split +0.062 (t 1.9); fading the late move nets -3.8 bp a night
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1156 · pref-etf-peer-premium-reversal
 
 **Claim.** When PSK closes at least 0.30 percentage points richer against its published value than its own 60-session norm, it returns at least 0.15% less than PGX over the next five sessions, and the mirror holds when it is cheap, net of 0.20% for the pair trade's round trip.
@@ -8159,7 +8234,37 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-0f50e318: not_supported — part A fails: value change against the ETF of the day after, the same day and the day before, 2016 to 2026: loan 0.14, 0.75, 0.39; junk 0.05, 0.77, 0.37; muni 0.06, 0.44, 0.38; S&P 500 fund -0.14, 1.00, -0.13; class years with a lead signal: loan 2017, loan 2018, loan 2019. Part B, 100 period ends against shareholder reports, needs the SEC's files and has not been done
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (87)
+### T-1216 · averaging-minute-volatility-vs-trailing-hour
+
+**Claim.** On Binance BTC and ETH in 2026, squared 5-second returns in the last 60 seconds before a quarter hour are within 10% of the average of the hour before.
+
+- kind: volatility · origin: web sweep 2026-12-31 (lateaverage): Is the averaging minute itself calmer or wilder than the hour before it?, https://arxiv.org/pdf/2607.09426, https://ideas.repec.org/a/wly/jfutmk/v29y2009i5p430-450.html, https://arxiv.org/pdf/2606.31675, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-12-28.zip
+- statistic: Ratio A: mean squared 5-second log return in [T-60, T) over that in [T-3660, T-60). Ratio B: the same for [T, T+10). Judged on ratios of sums with a day-block bootstrap; beside each, the median over days of the daily ratio.
+- null: A outside 0.90 to 1.10
+- procedure: 1. Same files as the tail test, 2026-01-01 to 2026-12-28. 2. 5-second returns on a fixed grid from T-3660, the first return after the mark starting at the close stamped T-1. 3. A and B over all quarter hours, BTC and ETH with equal weight. 4. Report by hour of day, top of the hour against other marks, by 10-second slice of the last minute, and for the days without the five largest.
+- data: data.binance.vision daily 1s klines (keyless) · min n: 30000
+- pass: 90% interval of A inside 0.90 to 1.10. B is a gate, not a claim: its lower 95% bound must be above 1.10, or A is not read
+- controls: B is the clock check. Placebo marks 7 minutes off the quarter hour, run the same way: their A must also lie inside the band, or the hour before is the problem and not the averaging minute. If the ratio of sums and the median of days disagree on the band, the result is inconclusive.
+- harness: b60_averaging_minute
+- result X-e9b30f10: not_supported — price movement in the last minute before a quarter hour over the hour before: 0.72 (0.70 to 0.76), median day 0.69; in the ten seconds after it 1.78 (from 1.63); seven minutes off the mark 1.07; top of the hour 0.60, other marks 0.77
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1223 · fill-correction-transport-coin-and-month
+
+**Claim.** On stored international 5-minute coin books (read-only reference), the strict-fill correction K fitted before 2026-05-04 predicts the same coin's later K within 0.75c in at least three of BTC, ETH, SOL and XRP, while Bitcoin's early K misses at least two of ETH, SOL and XRP by more than 0.5c.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (papergap): Does a correction fitted on one coin and month hold on the next, https://web.mit.edu/Alo/www/Papers/limit10.html, https://arxiv.org/html/2510.04354v1, https://hftbacktest.readthedocs.io/en/py-v2.4.2/order_fill.html
+- statistic: K = mean mark 60 s after placement of bids counted as filled only after the ask reaches them, minus the mean of the same mark over all accepted bids, in cents. Error = later K in the target minus early K from the source, 95% and 90% intervals by day blocks.
+- null: Fewer than three of four same-coin errors have a 90% interval inside plus or minus 0.75c, or fewer than two of three cross-coin errors exceed 0.5c
+- procedure: One bid per window at the first two-sided second from 5 to 15 s after the open, side by fixed seed, spread at most 3c, live one second later if the ask is still above it, resting 40 s. Both marks are the mid 60 s after the order went live. K by coin before 2026-05-04 and from then on. Same-coin: early to later. Cross-coin: early Bitcoin to later ETH, SOL, XRP. Second version, reported: K divided by the mean spread at placement. BNB, DOGE and HYPE are printed, not judged.
+- data: The archived one-second books intl-updown5-books: 89,233 windows, seven coins, 2026-03-24 to 2026-05-18, with 4,159 late windows a coin. On this machine. · min n: 12000
+- pass: At least three of four same-coin errors with a 90% interval inside plus or minus 0.75c, and at least two of three cross-coin errors above 0.5c in size with a 95% interval that excludes zero
+- controls: Later weeks were read before for other questions, never for K. Noise and counts, no means, were looked at to set these bars. Windows with a book frozen for ten seconds are dropped. Placebo: K between two random halves of the same coin and period must agree within two standard errors in at least three of four coins, else inconclusive. A pass says corrections are fitted per market, for these two simulated rules only.
+- harness: b61_correction_carries
+- result X-2dac422b: not_supported — what strict fills cost against every bid, cents, before and after 2026-05-04: btc -4.54 and -5.49, eth -4.98 and -5.04, sol -5.78 and -6.77, xrp -7.75 and -7.08; 0 of 4 coins repeat within 0.75c, bitcoin's number misses 2 of 3 others by over 0.5c; the halves check holds in 4 of 4. Reference venue only
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Inconclusive (89)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -9344,6 +9449,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result origin/kalshi/status 17983da, t1139.json
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1150 · country-fund-close-gap-to-trailing-home-pass-through
+
+**Claim.** From 2014-01 to 2026-12, the part of a fund's New York session return above what its home market has repeated after such US sessions reverses in the next hedged close-to-open return, in EWA, EWH, EWJ, EWS, EWT and EWY.
+
+- kind: flow · origin: web sweep 2026-12-28 (countryfunds): Fund against its own fair value at the close, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://nisc.com/products/abstracts/36915/price-discovery-or-overreaction-a-study-on-the-reaction-of-asia-pacific-country-etfs-to-the-us-stock-market, https://web-static.stern.nyu.edu/rengle/jod.2006.635418.pdf, https://ideas.repec.org/a/eee/finana/v18y2009i1-2p40-49.html
+- statistic: Slope of the hedged close-to-open return on the excess move, with SPY's session return held fixed.
+- null: Slope >= 0.
+- procedure: Home pass-through: regress the home index close-to-close return in local currency on the previous SPY session and SPY's prior overnight return, last 500 pairs ending with the home close of local date t. Excess = fund session return minus the fitted share of SPY's session. Date and fund effects, clustered by date. Hedge beta is each fund's close-to-open beta on SPY over the 250 sessions before t. Net top-minus-bottom fifth by trailing rank reported. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all.
+- data: Yahoo daily bars for funds, SPY and the six home indices. · min n: 2500
+- pass: Slope < 0 with t <= -2.5, negative in 2014-2019 and 2020-2026, and still negative with one-sided p < 0.05 when the session return ends at the 15:45 midpoint (2016 on).
+- controls: EWJ and EWA repeated with FXY and FXA session returns removed. Home closes only, never opens. Net return must be positive before any use.
+- harness: b62_overshoot
+- result X-65e712db: inconclusive — the part of a fund's New York session beyond what home usually repeats, on the next hedged night: slope -0.173 (t -6.5), 2014 to 2019 -0.155, since -0.179; fading the top and bottom fifths makes +3.6 bp a night before and -1.3 after costs; the daily part passes, the 15:45 version is still to be read
+- blocked on: daily part passed (X-65e712db); needs 15:45 New York quotes of six funds since 2016. Net of costs the daily version loses 1.3 bp a night, so no use follows either way
+- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1154 · pref-etf-january-vs-trailing-mix
 
 **Claim.** An equal-weight mix of PGX and PSK beats its own trailing mix of IEF, LQD, SPY and XLF from the last December close to the last January close by at least 0.50 percentage points on average over the Januaries 2010 to 2026, net of 0.20%.
@@ -9493,7 +9614,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-291ba66b: inconclusive — value change the price did not make, on the ETF's hedged return from the next open to the fifth close: slope -0.10 (-0.48 to +0.29); price change the value did not make, on the value's next five sessions: -0.22 (t -1.1); from the same close the first reads +0.34; after wide discounts -0.08% in five sessions (t -0.3). Four State Street ETFs, days near an ex-date left out
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (143)
+### T-1224 · spy-1544-fill-vs-official-close-equivalence
+
+**Claim.** Over 2016 to 2026 an overnight SPY trade priced as Alpaca paper prices it (bought at 15:44, sold at 09:33) differs from the official close-to-open trade by less than 1.5 bp on average, and on weak-close days the 15:44 entry is within 4 bp of the official close.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (papergap): A 15:44 paper fill is noise and not bias, https://docs.alpaca.markets/us/docs/paper-trading, https://forum.alpaca.markets/t/opening-and-closing-market-prices-in-paper-trading/11664, https://docs.alpaca.markets/us/docs/orders-at-alpaca, http://www.aeaweb.org/conference/2021/preliminary/paper/H9T4hef7
+- statistic: D1 = paper-timed night return minus official night return in bp, mean and 90% interval, Newey-West 5 lags. D2 = 15:44 price over official close minus one, in bp, on days whose range position at 15:44 is below 0.2. Reported: standard deviation of D1 over that of the official night.
+- null: The 90% interval of D1 reaches beyond plus or minus 1.5 bp, or that of D2 beyond plus or minus 4 bp
+- procedure: Entry = open of the 15:44 one-minute bar. Exit = open of the 09:33 bar of the next session. Official prices = raw daily open and close. Range position from the opens and closes of bars before 15:44 (the file has no highs or lows). Skip nights between sessions that are not neighbours in the calendar, and days whose last minute is more than 50 bp from the daily close (three such days). Dividends fall out, since both versions hold the same night. No cost is charged.
+- data: alpaca-1m-sessions-spy (2,730 full sessions, 2016-01-04 to 2026-12-22) and daily-history-SPY. Both on this machine. The minute file is licensed for local use only. · min n: 2500
+- pass: Both 90% intervals inside their bands. If only D2 fails, weak-close paper entries are corrected by D2 and other entries are not
+- controls: Standard deviations and counts, no means, were seen before the bands were set. Print 2016 to 2020 and 2021 to 2026 apart; a bias is only named if both have the same sign. The paper journal is spent, since it was read while this was written. An interval that merely spills over the band is 'not shown equal', not 'biased'.
+- harness: b60_paper_clock
+- result X-7b4cced0: inconclusive — SPY held overnight as the paper account trades it (15:44 to 09:33) less close to open: +0.05 bp a night (-0.74 to +0.85), 2016 to 2020 -0.39, since +0.42; on weak days the 15:44 price is +2.5 bp from the close (+0.6 to +4.5, 472 days); the difference swings 0.38 times as much as the night itself
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (133)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10639,19 +10775,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: registered 2026-12-21 before any shadow row; forward only; record only; the sleeve's rule and T-959 are untouched; the daytrader child's backtest (DT-17 family: n 684, +18.3 bp, t 2.79, DSR 0.2-0.3 at N=1,112, picked as the top of 60 variants) is the prior, not part of this read; the threshold 0.30 and the 0.5 exit are the child's confirmed variant and are not tuned here
 - note: pre-registered 2026-12-21 before any shadow row exists: daytrader P15: a conditional exit lifted the weak-close trade to +18.3 bp at 1.8 sessions out of sample, but it was the best of 60 variants after 1,112 trials. Only unread forward signals can count.
 
-### T-968 · tennis-head-to-head-underdog-value
-
-**Claim.** A tennis underdog priced at 35% or less wins more often than the price implies when the two players' own past meetings are level or favour the underdog, so the head-to-head record carries information the closing price lacks.
-
-- kind: underlying-strategy · origin: user-2026-12-21-risk-reward
-- statistic: per cell: the underdog's win rate minus its mean de-vigged closing probability, with a one-sided t-test on the per-match difference (won minus implied); and the return per unit staked on the underdog at the closing decimal odds
-- null: win rate minus implied probability <= 0
-- procedure: tennis-data.co.uk ATP and WTA match files, 2010 to 2026, completed matches only. Closing price: Pinnacle (PSW, PSL) when both are present, else Bet365 (B365W, B365L); the two odds are de-vigged by simple normalisation. The underdog is the player with the lower de-vigged probability; matches where it is above 0.35 are out. Head-to-head is counted from earlier completed matches in the same files (same tour, back to 2005 so the record has history), strictly before the match date. One Holm family of three cells: (1) at least 2 prior meetings and the underdog won at least half of them; (2) at least 3 prior meetings and the underdog won more than half; (3) at least 2 prior meetings on the same surface and the underdog won at least half of those. Reported as controls, not judged: the same price band with no prior meeting, and with the underdog having won under half; each cell split by price band 0.05-0.20 and 0.20-0.35; and the calibration slope of outcome on price with a head-to-head share term added.
-- data: tennis-data.co.uk public yearly match files with bookmaker closing odds (local-only bundle) · min n: 300
-- pass: a cell passes with win rate minus implied >= 0.03, Holm-adjusted one-sided p < 0.05, a positive difference in each half of the sample by date, and a positive return at the closing odds. Supported if any cell passes. A pass is about a sportsbook close; a prediction-market version needs its own forward record
-- controls: registered 2026-12-21 before any file was fetched; rules fixed, nothing fitted; closing prices only, so no stale-print or look-ahead; walkovers and retirements excluded by the Comment field; prior evidence leans against the claim (liquid sports prices are calibrated and longshots lose more, EDGE_VERDICT), which is why the bar is three points
-- note: pre-registered 2026-12-21: the user asked on 2026-12-21 whether a price far from a simple history-based rate, such as a 30% price on a player who is 1-1 against the opponent, is an exploitable risk-reward gap, in tennis or elsewhere
-
 ### T-973 · pmus-daily-pool-marginal-share-census
 
 **Claim.** Averaged over full trading windows, the pool share of a marginal 100-contract two-sided touch quote is at least 1% in each of the Polymarket US gold, silver, WTI and natural gas daily programs, and at least 5% in each of the ETH, SOL and XRP daily markets.
@@ -11121,32 +11244,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Beside it: the small and middle thirds, result less mid, each coin, and the same on 15-minute markets with cuts 0.8217 and 1.4425. The host skips books wider than 3c, so this says nothing about wide ones. Paper only: a pass earns a one-contract live proposal for the user, nothing more.
 - blocked on: 3,000 big runs from the paper host (pointless-repo PR 195)
 
-### T-1150 · country-fund-close-gap-to-trailing-home-pass-through
-
-**Claim.** From 2014-01 to 2026-12, the part of a fund's New York session return above what its home market has repeated after such US sessions reverses in the next hedged close-to-open return, in EWA, EWH, EWJ, EWS, EWT and EWY.
-
-- kind: flow · origin: web sweep 2026-12-28 (countryfunds): Fund against its own fair value at the close, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://nisc.com/products/abstracts/36915/price-discovery-or-overreaction-a-study-on-the-reaction-of-asia-pacific-country-etfs-to-the-us-stock-market, https://web-static.stern.nyu.edu/rengle/jod.2006.635418.pdf, https://ideas.repec.org/a/eee/finana/v18y2009i1-2p40-49.html
-- statistic: Slope of the hedged close-to-open return on the excess move, with SPY's session return held fixed.
-- null: Slope >= 0.
-- procedure: Home pass-through: regress the home index close-to-close return in local currency on the previous SPY session and SPY's prior overnight return, last 500 pairs ending with the home close of local date t. Excess = fund session return minus the fitted share of SPY's session. Date and fund effects, clustered by date. Hedge beta is each fund's close-to-open beta on SPY over the 250 sessions before t. Net top-minus-bottom fifth by trailing rank reported. Costs: 2 bp round trip for EWJ, EWT and EWY; 6 bp for EWA, EWH, EWS and EWM; 1 bp on the SPY leg; a stress row doubles all.
-- data: Yahoo daily bars for funds, SPY and the six home indices. · min n: 2500
-- pass: Slope < 0 with t <= -2.5, negative in 2014-2019 and 2020-2026, and still negative with one-sided p < 0.05 when the session return ends at the 15:45 midpoint (2016 on).
-- controls: EWJ and EWA repeated with FXY and FXA session returns removed. Home closes only, never opens. Net return must be positive before any use.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1151 · europe-funds-giveback-only-after-1130-move
-
-**Claim.** From 2016-01 to 2026-12, the hedged close-to-open return of EWG, EWU, EWL, EWP and EWI reverses SPY's move after the European close more than SPY's move before it.
-
-- kind: market-structure · origin: web sweep 2026-12-28 (countryfunds): Europe funds: only the part after the European close reverses, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf, https://open.uct.ac.za/server/api/core/bitstreams/760e6492-14d7-4b60-a3cb-f61df36845a5/content
-- statistic: b_after minus b_before in one regression of the basket's hedged close-to-open return on SPY's return before and after the European close.
-- null: b_after minus b_before >= 0.
-- procedure: Equal-weight basket per date. Split SPY's session at the end of the European closing auction, 11:35 New York time in normal weeks and an hour later or earlier when clocks differ, rounded to the next 30-minute bar edge. Hedge beta is each fund's close-to-open beta on SPY over the 250 sessions before t. Newey-West errors, 10 lags. A 4 bp cost row for fading the late move is reported.
-- data: SIP 30-minute bars for SPY and Yahoo daily bars for the funds. · min n: 2000
-- pass: Difference < 0 with one-sided p < 0.025, b_after itself below zero, and the same sign in 2016-2020 and 2021-2026.
-- controls: The Asia basket with the same split is the placebo: if it shows the same difference, the cause is the US afternoon and not the European close. FOMC days shown apart, since the statement falls after the split.
-- note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1152 · ewj-close-gap-to-cme-nikkei-reverts-by-open
 
 **Claim.** On sessions since 2024-08, when EWJ gains more than dollar Nikkei futures plus the yen between 10:00 and 16:00 New York time, EWJ gives back part of that gap by 10:00 the next session.
@@ -11160,32 +11257,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1181 · updown15-exact-head-start-calibration-one-second
-
-**Claim.** On Binance BTC and ETH one-second prices in 2026, the exact chance at the open of a 15-minute window, computed only from spot, the mean of the 60 values before the open and past volatility, has a calibration slope between 0.85 and 1.15 and beats a flat 50% on Brier score.
-
-- kind: market-structure · origin: web sweep 2026-12-29 (openhead): Is the exact head start calibrated on one-second data?, https://docs.polymarket.us/faqs/crypto-faqs.md, https://help.kalshi.com/en/articles/13823838-crypto-markets, https://cowles.yale.edu/sites/default/files/2022-08/cowles-p159.pdf, https://www.econometricsociety.org/publications/econometrica/1960/10/01/note-correlation-first-differences-averages-random-chain
-- statistic: Slope of a probit of Up on z = (spot - strike) / (sigma x root of 859.5), with an intercept, all windows; and mean Brier score of the exact chance against 0.25
-- null: slope outside 0.85 to 1.15, or Brier gain at or below zero
-- procedure: 1. K = mean of the 60 one-second closes stamped B-61 to B-2 (values known at B-60 to B-1); settlement F = the same for T; Up if F >= K. 2. Spot = close stamped B-1, the last price before B. 3. sigma = root mean square of 5-second changes over the 60 minutes before B, per root second. 4. z uses 859.5 seconds: spot is read at B, one second after the last strike value, so 840 steps to the first settling value plus 19.5 for the averaging. 5. Printed beside it: the window shifted by one second with 860.5 (the difference must be small), the shortcut with 900 s, the candle version, the 5-minute version, the slope with sigma from the same quarter hour of the past seven days, and the intercept. 6. No contract price, no order, no cost.
-- data: data.binance.vision daily 1s klines, BTCUSDT and ETHUSDT, 2026-01-01 to 2026-12-27 (keyless). Settlement value used: Binance's own 60-second means, a stand-in for the index. State this in the result. · min n: 60000
-- pass: slope between 0.85 and 1.15 with its 95% interval inside 0.75 to 1.25, and Brier gain above 0.002 with the lower 95% bound above 0 (a random walk gives 0.0035)
-- controls: Errors by UTC day. Missing seconds carry the last trade; windows with 5 or more missing in either averaging minute are dropped and counted. Formula, stamps, sigma and drops fixed before the read. A slope above 1.15 with a good Brier gain points to sigma (fat tails, bounce), not to a broken clock: say so rather than refit. One judged slope and one judged score.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1184 · intl-updown5-single-price-strike-pre-open-move-placebo
-
-**Claim.** On the international 5-minute BTC, ETH and SOL markets of 4 to 18 May 2026 (read-only reference), outside runs of three, when the strike was one price at the open, the last minute's move before the open had less than 10% of the weight in the mid at 60 seconds that the first minute's move had.
-
-- kind: market-structure · origin: web sweep 2026-12-29 (openhead): Placebo: a venue whose strike was a single price, https://skbi.smu.edu.sg/sites/skbi.smu.edu.sg/files/Research/Settlement%20Manipulation%20in%20Prediction%20Markets.pdf, https://docs.polymarket.com/changelog.md, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets
-- statistic: Slope of the mid's normal quantile on the last pre-open minute's move, divided by its slope on the first minute's move
-- null: ratio >= 0.10 or ratio <= -0.10
-- procedure: 1. Mid at second 60 from the stored books, two-sided, spread 3c or less, mid 0.05 to 0.95. 2. Pre-open move = close of the Coinbase minute stamped B-60 less its open. Post-open move = close of the minute stamped B less close of B-60. 3. Same regression as the Kalshi job. 4. Judged: windows from 2026-05-04 that do not follow a run of three or more. Earlier windows check the code. 5. Reported: windows after runs, and mids at 5, 15 and 30 s.
-- data: Stored bundle intl-updown5-books-2026-04-05 and stored Coinbase one-minute candles for BTC, ETH and SOL. No settlement value is used. · min n: 7000
-- pass: 95% interval of the ratio inside -0.10 to +0.10 in the judged sample. If it sits wholly outside, refuted, and the sign is reported
-- controls: Candles are stamped by their open time. T-1094's last-minute coefficient is declared as already seen, on windows after runs only. The 10% margin allows for a strike print that trails spot. Reference venue only, no trade. Holm with the next candidate.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1185 · intl-updown5-price-response-by-second-after-open
 
 **Claim.** On the international 5-minute BTC, ETH and SOL markets (read-only reference), more of a spot move is still missing from the mid five seconds after the open than 65 seconds after it: the share that arrives in the following ten seconds is larger by at least 0.15.
@@ -11197,6 +11268,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Stored intl-updown5-books-2026-04-05 and Binance one-second closes for the judged days, BTC, ETH and SOL. Settlement is not used. · min n: 9000
 - pass: difference at least 0.15 with the lower 95% bound above 0, in windows from 2026-05-04, and the same sign with spot shifted by 1 s. Refuted if the upper bound is below 0.15
 - controls: A fixed clock or cache error raises both shares alike and drops out of the difference. Earlier windows check the code. Holm with the placebo test. A pass describes a venue US persons may not use and is only a reason to read T-982.
+- harness: b61_quotes_catch_up
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1190 · btc-one-touch-spot-touch-before-trimmed-mean
@@ -11210,6 +11282,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: Binance one-second closes, BTCUSDT, 2023-01 to 2026-12. Settlement stand-in: trimmed mean of Binance values; the venue uses the BRTI index. · min n: 150
 - pass: share at 300 s at least 15% with the lower 95% bound above 10%. A random walk gives 20.5% at 300 s and 12.2% at 900 s. Refuted if the upper bound is below 15%
 - controls: Levels fixed by the grid. One touch per level and month. Bootstrap by day, since one move can cross several levels; the row with only the first level of each day is printed. A single exchange spikes more than an index, which flatters the share. A pass is a warning about reading a chart. It is not a price test: that needs the venue's books at the moment of the touch.
+- harness: b60_touch_without_average
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1193 · fx15-mid-run-turn-share-fourteen-years
@@ -11264,19 +11337,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: A bar is stamped by its open (each open equals the last close, checked on seven files), so the price at boundary B is the close of the bar stamped B-60 s. Windows touching 16:45 to 18:15 New York and the first two hours after the weekend are dropped, because the ask alone jumps there and moves the midpoint. Exactly flat windows are dropped and break a run. Errors clustered by UTC day over all pairs. Noise in one pair's midpoint sits in its own part and gives false give-back, hence the late start. Holm over the three follow-up spot tests of this file.
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1214 · pmus15-public-feed-chance-vs-index-chance-brier
-
-**Claim.** On the stored Polymarket US 15-minute settlements for BTC, ETH, SOL and XRP, with 20 seconds left the chance built from Binance prices alone (T-976's formula) has a Brier score at least 0.003 worse than the chance built from the venue's own index average.
-
-- kind: market-structure · origin: web sweep 2026-12-31 (lateaverage): How much of the final-minute formula's edge survives without the venue's own index?, https://docs.polymarket.us/faqs/crypto-faqs.md, https://docs.kalshi.com/websockets/cfbenchmarks-value.md, https://help.kalshi.com/en/articles/13823838-crypto-markets.md, https://arxiv.org/pdf/1911.12944v2.pdf
-- statistic: Paired difference in Brier score, Binance-only less index-based, at 20 s left, clustered by day. Reported: 45, 30, 15, 10 and 5 s, each coin, and both chances read 2 and 5 seconds late.
-- null: difference <= 0
-- procedure: 1. Take T-1187's 1,998 scored windows and its index-based chance unchanged (its code already reads Binance for the moves still to come and the index candle for the known part). 2. Binance-only chance: speed_fair.py's formula: strike and known part from Binance's own 60 closes, log prices, 1 basis point added to the spread. 3. Same look, T-1-n, for both chances; Binance second s is the close stamped s-1; a tie is Up. 4. Score once at n = 20. 5. Reported, not judged: 45, 30, 15, 10 and 5 s; each coin; the index candle read 2 and 5 s late against Binance read on time, which is the choice a trader has; the calibration slope of the Binance-only chance; and the median absolute difference between the two feeds' settlement less strike, in basis points. 6. No price, no cost, no trade.
-- data: On disk: pmus-15m-settlement-candles-2026-12-22 (settlement, strike, index candles) and binance-seconds-pmus-15m · min n: 1500
-- pass: difference >= +0.003 with a day-clustered lower 95% bound above 0, and positive in all four coins
-- controls: Index candle stamped t only. T-1187's one-second shift rows repeated. One judged look (20 s). T-1187 used these settlements once, so this compares two formulas and is not a fresh sample. Reading fixed now: a pass says a public feed is the worse input. It does not say the feed caused T-976's loss, because T-976's chance already carried the 1 basis point in its spread; a buyer who trades only where he differs from a better price loses in any case. If the pooled difference passes but one coin does not, the verdict is not supported and the coin is named.
-- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1215 · exact-late-chance-tail-calibration-one-second
 
 **Claim.** In 2025 and 2026 on Binance BTC, ETH, SOL and XRP one-second prices, windows whose exact average-based chance puts one side at 0.99 to 0.998 with 30 seconds left lose at least 1.5 times as often as that chance says.
@@ -11288,58 +11348,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: data.binance.vision daily 1s klines with checksums (keyless); settlement built from the same prices · min n: 5000
 - pass: ratio >= 1.5 with a day-block lower 95% bound above 1.0, on at least 5,000 windows and at least 25 expected losses, and above 1 in both years
 - controls: No venue price or result. Windows with 5 or more missing seconds in either minute are dropped and counted; a missing second carries the last trade. A second row with sigma from the last 5 minutes separates a slow volatility estimate from fat tails. A simulated random walk through the same code must give a ratio of 1 first. The bootstrap draws whole days, since the four coins jump together.
-- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1216 · averaging-minute-volatility-vs-trailing-hour
-
-**Claim.** On Binance BTC and ETH in 2026, squared 5-second returns in the last 60 seconds before a quarter hour are within 10% of the average of the hour before.
-
-- kind: volatility · origin: web sweep 2026-12-31 (lateaverage): Is the averaging minute itself calmer or wilder than the hour before it?, https://arxiv.org/pdf/2607.09426, https://ideas.repec.org/a/wly/jfutmk/v29y2009i5p430-450.html, https://arxiv.org/pdf/2606.31675, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-12-28.zip
-- statistic: Ratio A: mean squared 5-second log return in [T-60, T) over that in [T-3660, T-60). Ratio B: the same for [T, T+10). Judged on ratios of sums with a day-block bootstrap; beside each, the median over days of the daily ratio.
-- null: A outside 0.90 to 1.10
-- procedure: 1. Same files as the tail test, 2026-01-01 to 2026-12-28. 2. 5-second returns on a fixed grid from T-3660, the first return after the mark starting at the close stamped T-1. 3. A and B over all quarter hours, BTC and ETH with equal weight. 4. Report by hour of day, top of the hour against other marks, by 10-second slice of the last minute, and for the days without the five largest.
-- data: data.binance.vision daily 1s klines (keyless) · min n: 30000
-- pass: 90% interval of A inside 0.90 to 1.10. B is a gate, not a claim: its lower 95% bound must be above 1.10, or A is not read
-- controls: B is the clock check. Placebo marks 7 minutes off the quarter hour, run the same way: their A must also lie inside the band, or the hour before is the problem and not the averaging minute. If the ratio of sums and the median of days disagree on the band, the result is inconclusive.
-- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1223 · fill-correction-transport-coin-and-month
-
-**Claim.** On stored international 5-minute coin books (read-only reference), the strict-fill correction K fitted before 2026-05-04 predicts the same coin's later K within 0.75c in at least three of BTC, ETH, SOL and XRP, while Bitcoin's early K misses at least two of ETH, SOL and XRP by more than 0.5c.
-
-- kind: market-structure · origin: web sweep 2026-12-31 (papergap): Does a correction fitted on one coin and month hold on the next, https://web.mit.edu/Alo/www/Papers/limit10.html, https://arxiv.org/html/2510.04354v1, https://hftbacktest.readthedocs.io/en/py-v2.4.2/order_fill.html
-- statistic: K = mean mark 60 s after placement of bids counted as filled only after the ask reaches them, minus the mean of the same mark over all accepted bids, in cents. Error = later K in the target minus early K from the source, 95% and 90% intervals by day blocks.
-- null: Fewer than three of four same-coin errors have a 90% interval inside plus or minus 0.75c, or fewer than two of three cross-coin errors exceed 0.5c
-- procedure: One bid per window at the first two-sided second from 5 to 15 s after the open, side by fixed seed, spread at most 3c, live one second later if the ask is still above it, resting 40 s. Both marks are the mid 60 s after the order went live. K by coin before 2026-05-04 and from then on. Same-coin: early to later. Cross-coin: early Bitcoin to later ETH, SOL, XRP. Second version, reported: K divided by the mean spread at placement. BNB, DOGE and HYPE are printed, not judged.
-- data: The archived one-second books intl-updown5-books: 89,233 windows, seven coins, 2026-03-24 to 2026-05-18, with 4,159 late windows a coin. On this machine. · min n: 12000
-- pass: At least three of four same-coin errors with a 90% interval inside plus or minus 0.75c, and at least two of three cross-coin errors above 0.5c in size with a 95% interval that excludes zero
-- controls: Later weeks were read before for other questions, never for K. Noise and counts, no means, were looked at to set these bars. Windows with a book frozen for ten seconds are dropped. Placebo: K between two random halves of the same coin and period must agree within two standard errors in at least three of four coins, else inconclusive. A pass says corrections are fitted per market, for these two simulated rules only.
-- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1224 · spy-1544-fill-vs-official-close-equivalence
-
-**Claim.** Over 2016 to 2026 an overnight SPY trade priced as Alpaca paper prices it (bought at 15:44, sold at 09:33) differs from the official close-to-open trade by less than 1.5 bp on average, and on weak-close days the 15:44 entry is within 4 bp of the official close.
-
-- kind: market-structure · origin: web sweep 2026-12-31 (papergap): A 15:44 paper fill is noise and not bias, https://docs.alpaca.markets/us/docs/paper-trading, https://forum.alpaca.markets/t/opening-and-closing-market-prices-in-paper-trading/11664, https://docs.alpaca.markets/us/docs/orders-at-alpaca, http://www.aeaweb.org/conference/2021/preliminary/paper/H9T4hef7
-- statistic: D1 = paper-timed night return minus official night return in bp, mean and 90% interval, Newey-West 5 lags. D2 = 15:44 price over official close minus one, in bp, on days whose range position at 15:44 is below 0.2. Reported: standard deviation of D1 over that of the official night.
-- null: The 90% interval of D1 reaches beyond plus or minus 1.5 bp, or that of D2 beyond plus or minus 4 bp
-- procedure: Entry = open of the 15:44 one-minute bar. Exit = open of the 09:33 bar of the next session. Official prices = raw daily open and close. Range position from the opens and closes of bars before 15:44 (the file has no highs or lows). Skip nights between sessions that are not neighbours in the calendar, and days whose last minute is more than 50 bp from the daily close (three such days). Dividends fall out, since both versions hold the same night. No cost is charged.
-- data: alpaca-1m-sessions-spy (2,730 full sessions, 2016-01-04 to 2026-12-22) and daily-history-SPY. Both on this machine. The minute file is licensed for local use only. · min n: 2500
-- pass: Both 90% intervals inside their bands. If only D2 fails, weak-close paper entries are corrected by D2 and other entries are not
-- controls: Standard deviations and counts, no means, were seen before the bands were set. Print 2016 to 2020 and 2021 to 2026 apart; a bias is only named if both have the same sign. The paper journal is spent, since it was read while this was written. An interval that merely spills over the band is 'not shown equal', not 'biased'.
-- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1230 · spac-fund-floor-in-equity-falls
-
-**Claim.** From February 2023 to December 2026 the SPAC fund SPAQ moves with US shares by less than 0.10 per unit, one week of lag included, and loses less than 0.25% on average against bills over the week of a 2% fall in SPY and the week after.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-31 (spactrust): Does the floor hold when shares fall, https://query1.finance.yahoo.com/v8/finance/chart/SPAQ, https://site.warrington.ufl.edu/ritter/files/SPACs.pdf, https://law.stanford.edu/wp-content/uploads/2022/07/2022-01-24-A-Sober-Look-At-SPACs-Yale-Journal-on-Regulation.pdf
-- statistic: Sum of the coefficients of weekly SPAQ-BIL on the same week's and the previous week's SPY-BIL, Newey-West errors with four lags; mean two-week SPAQ-BIL over fall windows
-- null: Summed coefficient >= 0.10, or mean fall-window loss >= 0.25%
-- procedure: Friday-to-Friday total returns, 2023-02-03 to 2026-12-25. Fall window = a week with SPY at -2% or worse and the next week; windows that overlap are merged. Report 2023-2024 and 2025-2026 apart. Repeat without weeks whose last session had no SPAQ volume. SPCK is shown as a contrast without a bar.
-- data: Daily adjusted closes and volume of SPAQ, SPCK, BIL, SPY from the broker history or Yahoo, pulled once and hashed. · min n: 180
-- pass: Summed coefficient's one-sided 95% upper bound below 0.10 over all weeks, point estimate below 0.10 in both halves, and mean fall-window loss under 0.25% over all windows (at least 15).
-- controls: Two-week returns as a second check for staleness. Placebo: BIL-like fund SGOV should give about zero. No claim about profit. One surviving fund; say so in the verdict.
+- harness: b60_sure_windows
 - note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1233 · spac-directory-archive-and-ticker-reuse
@@ -11355,7 +11364,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Report the reason each issuer left. Report merged names with history under a new ticker apart. One request per ticker, stop on the first refusal. Ask the broker history the same question by date, to learn whether it can replace the archive.
 - note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (382)
+## Blocked (383)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -15481,6 +15490,20 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: registered 2026-12-21 before the live switch was ever armed (no live fill exists); steps, counts, halts and the step-down rule fixed here; the user's own edit is the only way size changes; never borrows at any step (a buy is skipped and journalled when cash is short); KILL and HALT files work as in T-744; loss response only reduces size
 - blocked on: T-744 passing at 60 sessions with a fill (the user has not armed the live switch yet), then the user's own edit of MANDEL_LIVE_SHARES for each step
 - note: pre-registered 2026-12-21 before the live switch was armed: the research-to-live plan committed to fixing the ramp before T-744's 60-session read, so that a good or bad first read cannot shape the next size.
+
+### T-968 · tennis-head-to-head-underdog-value
+
+**Claim.** A tennis underdog priced at 35% or less wins more often than the price implies when the two players' own past meetings are level or favour the underdog, so the head-to-head record carries information the closing price lacks.
+
+- kind: underlying-strategy · origin: user-2026-12-21-risk-reward
+- statistic: per cell: the underdog's win rate minus its mean de-vigged closing probability, with a one-sided t-test on the per-match difference (won minus implied); and the return per unit staked on the underdog at the closing decimal odds
+- null: win rate minus implied probability <= 0
+- procedure: tennis-data.co.uk ATP and WTA match files, 2010 to 2026, completed matches only. Closing price: Pinnacle (PSW, PSL) when both are present, else Bet365 (B365W, B365L); the two odds are de-vigged by simple normalisation. The underdog is the player with the lower de-vigged probability; matches where it is above 0.35 are out. Head-to-head is counted from earlier completed matches in the same files (same tour, back to 2005 so the record has history), strictly before the match date. One Holm family of three cells: (1) at least 2 prior meetings and the underdog won at least half of them; (2) at least 3 prior meetings and the underdog won more than half; (3) at least 2 prior meetings on the same surface and the underdog won at least half of those. Reported as controls, not judged: the same price band with no prior meeting, and with the underdog having won under half; each cell split by price band 0.05-0.20 and 0.20-0.35; and the calibration slope of outcome on price with a head-to-head share term added.
+- data: tennis-data.co.uk public yearly match files with bookmaker closing odds (local-only bundle) · min n: 300
+- pass: a cell passes with win rate minus implied >= 0.03, Holm-adjusted one-sided p < 0.05, a positive difference in each half of the sample by date, and a positive return at the closing odds. Supported if any cell passes. A pass is about a sportsbook close; a prediction-market version needs its own forward record
+- controls: registered 2026-12-21 before any file was fetched; rules fixed, nothing fitted; closing prices only, so no stale-print or look-ahead; walkovers and retirements excluded by the Comment field; prior evidence leans against the claim (liquid sports prices are calibrated and longshots lose more, EDGE_VERDICT), which is why the bar is three points
+- blocked on: tennis-data.co.uk refuses this machine (403 on 2026-12-21 and again on 2026-12-31). No further request. Needs the user to hand over the yearly files, or another licensed source.
+- note: pre-registered 2026-12-21: the user asked on 2026-12-21 whether a price far from a simple history-based rate, such as a 30% price on a player who is 1-1 against the opponent, is an exploitable risk-reward gap, in tennis or elsewhere
 
 ### T-970 · pmus-fomc-pool-futures-filtered-quote
 

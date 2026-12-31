@@ -78378,6 +78378,78 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-SOLUSDT-2025-05": {
+   "name": "binance-1s-SOLUSDT-2025-05",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-SOLUSDT-2025-05.jsonl.gz",
+   "created_at": "2026-12-31T07:02:37.170604+00:00",
+   "rows": 31,
+   "bytes": 1177835,
+   "sha256": "3eea6d40003cb2596b39e0b9190e114907753e787ae361f1b9c6cf40d02f4a6b",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days SOLUSDT 2025-05 2025-05 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-SOLUSDT-2025-06": {
+   "name": "binance-1s-SOLUSDT-2025-06",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-SOLUSDT-2025-06.jsonl.gz",
+   "created_at": "2026-12-31T07:02:50.698018+00:00",
+   "rows": 30,
+   "bytes": 1043241,
+   "sha256": "87517c30b8c3051abeeb30f36cc22c8b94e4b39bff4830e0668b7c13ab9fde29",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days SOLUSDT 2025-06 2025-06 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-SOLUSDT-2025-07": {
+   "name": "binance-1s-SOLUSDT-2025-07",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-SOLUSDT-2025-07.jsonl.gz",
+   "created_at": "2026-12-31T07:03:04.478029+00:00",
+   "rows": 31,
+   "bytes": 1158656,
+   "sha256": "3ea9e69d3691eefdcce542a2ab201889788f2904ca58756e47c3dd9349f06a12",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days SOLUSDT 2025-07 2025-07 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-SOLUSDT-2025-08": {
+   "name": "binance-1s-SOLUSDT-2025-08",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-SOLUSDT-2025-08.jsonl.gz",
+   "created_at": "2026-12-31T07:03:19.431098+00:00",
+   "rows": 31,
+   "bytes": 1304256,
+   "sha256": "259873f1cd94a56e9952d9b775d4bb65119908b1ff5984d3dc7c02920bfd0945",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days SOLUSDT 2025-08 2025-08 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
   }
  }
 }
