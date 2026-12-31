@@ -63,7 +63,7 @@
       "crypto_perp_fee_bp_side": 10.0
     },
     "report_count": 8,
-    "guidance_count": 14
+    "guidance_count": 15
   },
   "Brier": {
     "name": "Brier",

@@ -76344,6 +76344,800 @@
    "schema": {
     "value": "delisted"
    }
+  },
+  "daily-history-FFRHX": {
+   "name": "daily-history-FFRHX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-FFRHX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:07.457307+00:00",
+   "rows": 6620,
+   "bytes": 114105,
+   "sha256": "87869f9f886083133c19d9b4e18876d534aa97c03b88c36d0d0f8b318398ec00",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/FFRHX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-FFRHX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 967728600, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Fidelity Floating Rate High Income\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-FFRHX": {
+   "name": "daily-events-FFRHX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-FFRHX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:07.551194+00:00",
+   "rows": 299,
+   "bytes": 5187,
+   "sha256": "47bd0512fd04da4cabfb5f89d1926d8065073163307d9b753f41235499b5004f",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/FFRHX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-FFRHX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 967728600, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Fidelity Floating Rate High Income\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-PRFRX": {
+   "name": "daily-history-PRFRX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-PRFRX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:09.223614+00:00",
+   "rows": 3876,
+   "bytes": 66153,
+   "sha256": "c3d94b3649d8717a18468d4d4ea7c61fb6d33815f027a58969a1533e842ddebe",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PRFRX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-PRFRX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1312205400, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"T. Rowe Price Floating Rate\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-PRFRX": {
+   "name": "daily-events-PRFRX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-PRFRX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:09.283695+00:00",
+   "rows": 181,
+   "bytes": 3219,
+   "sha256": "2cef07328532ebfb4c688869b26f016ee8ff14c15f1cdcb4344be580f1493c57",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PRFRX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-PRFRX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1312205400, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"T. Rowe Price Floating Rate\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-EIBLX": {
+   "name": "daily-history-EIBLX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-EIBLX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:11.290167+00:00",
+   "rows": 6517,
+   "bytes": 112140,
+   "sha256": "7caae15bde509e05c4d543199a161c403e59b50fd9458280e4b692e9ff6dda15",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/EIBLX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-EIBLX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 980865000, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Eaton Vance Floating Rate I\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-EIBLX": {
+   "name": "daily-events-EIBLX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-EIBLX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:11.349997+00:00",
+   "rows": 312,
+   "bytes": 5328,
+   "sha256": "2303ec48c14a72b40dbe17d14fed5494fb25d283acc1cb08cb50dd2a8009095f",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/EIBLX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-EIBLX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 980865000, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Eaton Vance Floating Rate I\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-LFRAX": {
+   "name": "daily-history-LFRAX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-LFRAX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:13.252421+00:00",
+   "rows": 4787,
+   "bytes": 87055,
+   "sha256": "1bdd545d6be19bc56d3d07a67c486e16c119319a3c0f84cfdfef18e9e5d53bc0",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/LFRAX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-LFRAX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1197988200, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Lord Abbett Floating Rate A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-LFRAX": {
+   "name": "daily-events-LFRAX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-LFRAX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:13.310899+00:00",
+   "rows": 231,
+   "bytes": 4016,
+   "sha256": "1956f73566d9ad29480fdaa9069230113b28172b6b026582432fccaeacdd6cdb",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/LFRAX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-LFRAX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1197988200, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Lord Abbett Floating Rate A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-BFRAX": {
+   "name": "daily-history-BFRAX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-BFRAX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:15.390090+00:00",
+   "rows": 9355,
+   "bytes": 153337,
+   "sha256": "e708bf46e9a7d671c60844741100531422f5ee45129082b461a57518c46cd845",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/BFRAX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-BFRAX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 626106600, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"BlackRock Floating Rate Income Inv A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-BFRAX": {
+   "name": "daily-events-BFRAX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-BFRAX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:15.450746+00:00",
+   "rows": 447,
+   "bytes": 7942,
+   "sha256": "3c7e75e039d98d094f6b41f2f1ddc90c9d3dd5b439c64fd6578e66f9f2007820",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/BFRAX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-BFRAX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 626106600, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"BlackRock Floating Rate Income Inv A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-PRHYX": {
+   "name": "daily-history-PRHYX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-PRHYX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:17.473663+00:00",
+   "rows": 10580,
+   "bytes": 212716,
+   "sha256": "8e394a997ef5cbc217b01ed14ff56fe3bb1a8bdf4fb4b108496c2b49e0bebf54",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PRHYX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-PRHYX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 473351400, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"T. Rowe Price High Yield\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-PRHYX": {
+   "name": "daily-events-PRHYX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-PRHYX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:17.550764+00:00",
+   "rows": 508,
+   "bytes": 8487,
+   "sha256": "332d0fab701c89b88e472fd5a862a58f719305748de2f01f96a0f259b8234388",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PRHYX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-PRHYX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 473351400, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"T. Rowe Price High Yield\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-VWEHX": {
+   "name": "daily-history-VWEHX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-VWEHX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:19.483479+00:00",
+   "rows": 11844,
+   "bytes": 220892,
+   "sha256": "890fb8748861e54e1d320c8c124741b220ace1babc42df51915477558aec7d85",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/VWEHX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-VWEHX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 315671400, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Vanguard High-Yield Corporate Inv\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-VWEHX": {
+   "name": "daily-events-VWEHX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-VWEHX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:19.548861+00:00",
+   "rows": 561,
+   "bytes": 9117,
+   "sha256": "5bf6bd171048b0bfa50894876f24defd3bb83ac95b2456dd60cf14dcbc769837",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/VWEHX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-VWEHX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 315671400, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Vanguard High-Yield Corporate Inv\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-SPHIX": {
+   "name": "daily-history-SPHIX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-SPHIX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:21.389589+00:00",
+   "rows": 9149,
+   "bytes": 202280,
+   "sha256": "174356c964746f0c159cd02553aaa14d1fa71326dc3f64634b9542b4fa467126",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SPHIX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-SPHIX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 651936600, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Fidelity High Income\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-SPHIX": {
+   "name": "daily-events-SPHIX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-SPHIX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:21.457496+00:00",
+   "rows": 455,
+   "bytes": 7759,
+   "sha256": "bc572d7d447c6144dddb3963bf1a5be9ec298c259cee08567f00b47c1c4cff74",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SPHIX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-SPHIX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 651936600, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Fidelity High Income\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-FHIIX": {
+   "name": "daily-history-FHIIX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-FHIIX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:23.537525+00:00",
+   "rows": 11843,
+   "bytes": 248145,
+   "sha256": "41d866b6cc6c65c6b651fd01e87febcdc2c56b203f22b05fad720a256ef09dfb",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/FHIIX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-FHIIX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 315671400, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Federated Hermes Sust High Yield Bond A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-FHIIX": {
+   "name": "daily-events-FHIIX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-FHIIX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:23.607388+00:00",
+   "rows": 568,
+   "bytes": 8928,
+   "sha256": "b7dc51e48ab36a799fdc12f7078736c2811a5e91f482a8a271adf2b01987158d",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/FHIIX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-FHIIX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 315671400, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Federated Hermes Sust High Yield Bond A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-NHMAX": {
+   "name": "daily-history-NHMAX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-NHMAX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:25.329375+00:00",
+   "rows": 6934,
+   "bytes": 169995,
+   "sha256": "64f11e18cea5a9cabda9cb6938ac4712026ffef0cc3581885675c70cb0ba5f7b",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/NHMAX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-NHMAX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 928762200, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Nuveen High Yield Municipal Bond A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-NHMAX": {
+   "name": "daily-events-NHMAX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-NHMAX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:25.393280+00:00",
+   "rows": 342,
+   "bytes": 5486,
+   "sha256": "127877b7fc25bdc19913e8783c61e4b8d335274f667e327cb0cbbd0540d9c364",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/NHMAX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-NHMAX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 928762200, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Nuveen High Yield Municipal Bond A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-PRFHX": {
+   "name": "daily-history-PRFHX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-PRFHX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:27.431720+00:00",
+   "rows": 10539,
+   "bytes": 221163,
+   "sha256": "832726a8e8d0b5f10c7835174d312b29c83100e5b3aff27cf57eac49e8cbf62e",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PRFHX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-PRFHX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 478449000, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"T. Rowe Price High Yield Muncpl Bd\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-PRFHX": {
+   "name": "daily-events-PRFHX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-PRFHX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:27.494627+00:00",
+   "rows": 521,
+   "bytes": 8725,
+   "sha256": "16f92327b23d97e558e1ba9df915941a2469a08d72a54f197f79071a3c8ed945",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/PRFHX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-PRFHX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 478449000, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"T. Rowe Price High Yield Muncpl Bd\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-ABHYX": {
+   "name": "daily-history-ABHYX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-ABHYX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:29.344847+00:00",
+   "rows": 7232,
+   "bytes": 144861,
+   "sha256": "55dee58b2dcff8eb5f8d30b0b600283345de93b7fe0b2a0bb21fb04167cff913",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/ABHYX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-ABHYX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 891354600, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"American Century High-Yield Muni Inv\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-ABHYX": {
+   "name": "daily-events-ABHYX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-ABHYX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:29.406297+00:00",
+   "rows": 343,
+   "bytes": 5757,
+   "sha256": "a762faca43445d01b1dcfdac407d9a69497eab8e728ab42c181444731339f001",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/ABHYX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-ABHYX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 891354600, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"American Century High-Yield Muni Inv\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-ORNAX": {
+   "name": "daily-history-ORNAX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-ORNAX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:31.361857+00:00",
+   "rows": 8368,
+   "bytes": 179485,
+   "sha256": "eaac76000757461a80f2e9f29a424849078917b79c2df89f7fb7cce26263c84d",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/ORNAX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-ORNAX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 749395800, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Invesco Rochester Municipal Opps A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-ORNAX": {
+   "name": "daily-events-ORNAX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-ORNAX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:31.427199+00:00",
+   "rows": 390,
+   "bytes": 6518,
+   "sha256": "f88f1d815faeecb3d51f9b29eaa770095def2602de33052f7defca70702ba182",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/ORNAX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-ORNAX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 749395800, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Invesco Rochester Municipal Opps A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-MMHYX": {
+   "name": "daily-history-MMHYX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-MMHYX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:33.455000+00:00",
+   "rows": 10796,
+   "bytes": 208398,
+   "sha256": "5a1163f020f9cc59dde3c2e25a4acce67d87e8fbc9e146a0d45030db6ae16632",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/MMHYX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-MMHYX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 446394600, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"MFS Municipal High Income A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-MMHYX": {
+   "name": "daily-events-MMHYX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-MMHYX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:33.520404+00:00",
+   "rows": 511,
+   "bytes": 8226,
+   "sha256": "34fa747ed49ebd5a8e661f8187101c8cd8bc93d1139952293500f28558fdf5b5",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/MMHYX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-MMHYX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 446394600, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"MFS Municipal High Income A\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-VFINX": {
+   "name": "daily-history-VFINX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-VFINX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:35.460399+00:00",
+   "rows": 11844,
+   "bytes": 393553,
+   "sha256": "fcfc18a3ad8157cc48450597b723d83088cf6eb4e406ab8db5b44a107e3f78a2",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/VFINX?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-VFINX; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 315671400, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Vanguard 500 Index Investor\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-VFINX": {
+   "name": "daily-events-VFINX",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-VFINX.jsonl.gz",
+   "created_at": "2026-12-31T06:42:35.525991+00:00",
+   "rows": 188,
+   "bytes": 3711,
+   "sha256": "43711fc65aeccfca84626b3ceea68f30954f05bf8ff51afa0d39705a72e1812c",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/VFINX?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-VFINX); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NAS\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 315671400, \"instrumentType\": \"MUTUALFUND\", \"longName\": \"Vanguard 500 Index Investor\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-SRLN": {
+   "name": "daily-history-SRLN",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-SRLN.jsonl.gz",
+   "created_at": "2026-12-31T06:42:37.228616+00:00",
+   "rows": 3456,
+   "bytes": 115945,
+   "sha256": "3f6253b67304bafd7debae11bbb77ac3c821a9a8f79cd1d08486fc53a3e56951",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SRLN?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-SRLN; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1365082200, \"instrumentType\": \"ETF\", \"longName\": \"State Street Blackstone Senior Loan ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-SRLN": {
+   "name": "daily-events-SRLN",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-SRLN.jsonl.gz",
+   "created_at": "2026-12-31T06:42:37.289463+00:00",
+   "rows": 166,
+   "bytes": 2958,
+   "sha256": "003af3f030611c4b0f5cc626054b70072c839db2fd759dd811e62c64d3049b35",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SRLN?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-SRLN); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1365082200, \"instrumentType\": \"ETF\", \"longName\": \"State Street Blackstone Senior Loan ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-JNK": {
+   "name": "daily-history-JNK",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-JNK.jsonl.gz",
+   "created_at": "2026-12-31T06:42:39.318051+00:00",
+   "rows": 4797,
+   "bytes": 180395,
+   "sha256": "836542c6ff700877fac4e90cbec37360843a781c6f00debbfe2a74734c84314f",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/JNK?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-JNK; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1196778600, \"instrumentType\": \"ETF\", \"longName\": \"State Street SPDR Bloomberg High Yield Bond ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-JNK": {
+   "name": "daily-events-JNK",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-JNK.jsonl.gz",
+   "created_at": "2026-12-31T06:42:39.381116+00:00",
+   "rows": 230,
+   "bytes": 4225,
+   "sha256": "069d2db29312564f4aaebb9cf078b816e171170f5880299e57c3942353151fe1",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/JNK?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-JNK); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1196778600, \"instrumentType\": \"ETF\", \"longName\": \"State Street SPDR Bloomberg High Yield Bond ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-SJNK": {
+   "name": "daily-history-SJNK",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-SJNK.jsonl.gz",
+   "created_at": "2026-12-31T06:42:41.237586+00:00",
+   "rows": 3703,
+   "bytes": 125489,
+   "sha256": "270f3b2b177cc4e3965c1bf97e2adfef6dcc3c5735c9392515f051871cf987dd",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SJNK?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-SJNK; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1333978200, \"instrumentType\": \"ETF\", \"longName\": \"State Street SPDR Bloomberg Short Term High Yield Bond ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-SJNK": {
+   "name": "daily-events-SJNK",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-SJNK.jsonl.gz",
+   "created_at": "2026-12-31T06:42:41.298605+00:00",
+   "rows": 177,
+   "bytes": 3192,
+   "sha256": "8822964b1249d2583372e7b4e8981170cbeff1ff2b542f9a4ab868ca382d2676",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SJNK?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-SJNK); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1333978200, \"instrumentType\": \"ETF\", \"longName\": \"State Street SPDR Bloomberg Short Term High Yield Bond ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-HYMB": {
+   "name": "daily-history-HYMB",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-HYMB.jsonl.gz",
+   "created_at": "2026-12-31T06:42:43.239396+00:00",
+   "rows": 3950,
+   "bytes": 142184,
+   "sha256": "9191c2d133ee59e36ef5e2de18f811102acf7add881543ef02854195f6724f81",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/HYMB?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-HYMB; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1302787800, \"instrumentType\": \"ETF\", \"longName\": \"State Street SPDR Nuveen ICE High Yield Municipal Bond ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-HYMB": {
+   "name": "daily-events-HYMB",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-HYMB.jsonl.gz",
+   "created_at": "2026-12-31T06:42:43.299618+00:00",
+   "rows": 190,
+   "bytes": 3432,
+   "sha256": "2ebd4eeba23c57abad397df496faff9ca430245b658cf021661d3aab04a72459",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/HYMB?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-HYMB); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1302787800, \"instrumentType\": \"ETF\", \"longName\": \"State Street SPDR Nuveen ICE High Yield Municipal Bond ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "ssga-nav-history-SRLN": {
+   "name": "ssga-nav-history-SRLN",
+   "kind": "data",
+   "path": "mandel/archive/data/ssga-nav-history-SRLN.jsonl.gz",
+   "created_at": "2026-12-31T06:43:51.914428+00:00",
+   "rows": 3458,
+   "bytes": 46451,
+   "sha256": "8651b9188cd01ec08dc7595bb13f53b813b6d2c252dc57bcf9be2a684c6fce10",
+   "tags": [
+    "local-only",
+    "nav",
+    "ssga"
+   ],
+   "recipe": "mandel.data.ssga_nav_history SRLN",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind nav: value = {symbol, day, nav}"
+  },
+  "ssga-nav-history-JNK": {
+   "name": "ssga-nav-history-JNK",
+   "kind": "data",
+   "path": "mandel/archive/data/ssga-nav-history-JNK.jsonl.gz",
+   "created_at": "2026-12-31T06:43:54.915988+00:00",
+   "rows": 4802,
+   "bytes": 66599,
+   "sha256": "ff562572f81b2b3bb24a50e6051e7e656c1a1fd7a7d86c49f1ff7744c23e25be",
+   "tags": [
+    "local-only",
+    "nav",
+    "ssga"
+   ],
+   "recipe": "mandel.data.ssga_nav_history JNK",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind nav: value = {symbol, day, nav}"
+  },
+  "ssga-nav-history-SJNK": {
+   "name": "ssga-nav-history-SJNK",
+   "kind": "data",
+   "path": "mandel/archive/data/ssga-nav-history-SJNK.jsonl.gz",
+   "created_at": "2026-12-31T06:43:57.856477+00:00",
+   "rows": 3723,
+   "bytes": 50000,
+   "sha256": "0f84d8802bf5a5ce17803705398aaf442c106104676751e7b7310a00bbd3cde1",
+   "tags": [
+    "local-only",
+    "nav",
+    "ssga"
+   ],
+   "recipe": "mandel.data.ssga_nav_history SJNK",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind nav: value = {symbol, day, nav}"
+  },
+  "ssga-nav-history-HYMB": {
+   "name": "ssga-nav-history-HYMB",
+   "kind": "data",
+   "path": "mandel/archive/data/ssga-nav-history-HYMB.jsonl.gz",
+   "created_at": "2026-12-31T06:44:00.765932+00:00",
+   "rows": 3955,
+   "bytes": 54249,
+   "sha256": "12d98e9c4866d71533a2351a79518b52466e03f59be892bf61c6db7b37e8a315",
+   "tags": [
+    "local-only",
+    "nav",
+    "ssga"
+   ],
+   "recipe": "mandel.data.ssga_nav_history HYMB",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind nav: value = {symbol, day, nav}"
   }
  }
 }
