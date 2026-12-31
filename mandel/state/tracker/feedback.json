@@ -1,5 +1,5 @@
 {
- "day": "2026-12-30",
+ "day": "2026-12-31",
  "grades": {
   "F": 2,
   "D": 5,
@@ -45,13 +45,13 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.5,
+     "progress": 0.5167,
      "mode": "paper"
     },
     {
      "id": "T-576",
      "grade": "A",
-     "progress": 0.0417,
+     "progress": 0.0833,
      "mode": "paper"
     },
     {
@@ -179,7 +179,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.5,
+     "progress": 0.5167,
      "mode": "paper"
     },
     {
@@ -216,7 +216,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.5,
+     "progress": 0.5167,
      "mode": "paper"
     },
     {
@@ -253,7 +253,7 @@
     {
      "id": "T-567",
      "grade": "A",
-     "progress": 0.037,
+     "progress": 0.0741,
      "mode": "paper"
     },
     {
@@ -298,19 +298,19 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.5,
+     "progress": 0.5167,
      "mode": "paper"
     },
     {
      "id": "T-566",
      "grade": "A",
-     "progress": 0.165,
+     "progress": 0.17,
      "mode": "forward"
     },
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.165,
+     "progress": 0.17,
      "mode": "forward"
     },
     {
@@ -347,7 +347,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.165,
+     "progress": 0.17,
      "mode": "forward"
     }
    ],
@@ -360,7 +360,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.165,
+     "progress": 0.17,
      "mode": "forward"
     }
    ],
@@ -373,7 +373,7 @@
     {
      "id": "T-576",
      "grade": "A",
-     "progress": 0.0417,
+     "progress": 0.0833,
      "mode": "paper"
     },
     {
@@ -392,7 +392,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.0833,
+     "progress": 0.1,
      "mode": "paper"
     }
    ],
@@ -405,7 +405,7 @@
     {
      "id": "T-576",
      "grade": "A",
-     "progress": 0.0417,
+     "progress": 0.0833,
      "mode": "paper"
     }
    ],
@@ -418,7 +418,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.0833,
+     "progress": 0.1,
      "mode": "paper"
     }
    ],
@@ -431,7 +431,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.0833,
+     "progress": 0.1,
      "mode": "paper"
     }
    ],
@@ -444,7 +444,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.0833,
+     "progress": 0.1,
      "mode": "paper"
     }
    ],
@@ -457,7 +457,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.0833,
+     "progress": 0.1,
      "mode": "paper"
     }
    ],
