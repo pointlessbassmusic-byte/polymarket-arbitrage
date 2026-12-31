@@ -47,6 +47,7 @@ under `prereg/` is pinned by sha256) and pushed before its data is read; verdict
 | SDT-036 | tennis: resting buy on the player whose previous match, the day before, was 4+ games shorter | 0.08 | **FAIL** | unread month 2026-09-23..10-22: -0.68c a share, n 548, t -0.37; the tired control +1.04c, so the development pattern (+2.7c against -2.3c, best of 36 rows) reversed (`harness/tired_score.py`) |
 | SDT-037 | table tennis: back the favourite who lost to the same opponent earlier the same day | 0.15 | **INCONCLUSIVE** | 2026-07-01..09-22, unread: -1.40c a share after the fee, n 112 (150 needed; fewer than half of the 718 rematches had a usable price), t -0.30, both halves below zero; development had +7.06c (n 204, t 2.15, best of 21 rows). Not confirmed, no paper book (`harness/rematch_score.py`) |
 | SDT-038 | table tennis: the SDT-034 rule on unread July to September matches | 0.10 | **PASS** 28 Dec, history only | +6.36c a share, t 2.69, n 295, halves +9.04c and +3.71c. No leak found (`harness/surge_leak.py`), but the edge is gone at the worst ask of the next 3 minutes (+0.16c) and at longshots of 20c to 30c (-4.27c). Real money still waits for SDT-034 arm 2 |
+| SDT-039 | table tennis: SDT-034's bet on the second and later surges in a match | 0.07 | recording | development only: +5.69c a share, n 179, t 1.97, best of 15 rows (`harness/explore_surge_when.py`); forward book `harness/surge2_paper.py`, read at 100 (early stop) and 200 |
 | SDT-007 | 7 tennis Markov fade, forward paper record on Polymarket US | 0.05 | **FAIL** | five-minute CLV -1.32c, t -1.12 (n 98 of 100, re-priced, fee 0.11); -0.55c at 0.0695; `reports/SDT-007_tennis_fade.md` |
 
 Looked at in development and dropped, not registered (2026-12-26): betting against the real-time table-tennis model
@@ -126,6 +127,8 @@ shows it too. On recorded live scores at the real start of 24 tie-breaks the und
 Exits for the surge bet (`harness/explore_surge_exit.py`, development, 10 rules on 790 bets of all months read): holding to the end is best, +4.16c a share. Every early sale or stop earned less (+0.8c to +3.7c), because each pays the spread and fee again. SDT-034 keeps holding.
 
 Waiting orders for the surge bet (`harness/explore_surge_rest.py`, development, 8 orders on the same 790 bets): no order 1c to 10c below the ask helps. The filled ones lose (-0.3c to -5.2c) and the missed ones are the winners; buying at the ask when an order lapses makes -0.5c to +1.6c against +4.2c for buying at once. SDT-034 keeps buying at once.
+
+Timing and speed of the surge (`harness/explore_surge_when.py`, development, same 790 bets): how late it comes makes no steady difference (+2.2c to +5.3c). Rises of 20c or more in 3 minutes made +8.0c (n 125) and rises under 10c lost, but both swing between months. Not used; second surges went to SDT-039.
 
 ## Layout
 - `prereg/` registered test documents (never edited after registration; `verify` checks).
