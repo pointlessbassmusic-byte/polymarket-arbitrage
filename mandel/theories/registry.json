@@ -51981,11 +51981,15 @@
     "pass": "2025 share >= 51.5% with t >= 3 and above 50% in both halves, and the 2026 fresh-start share has its 95% lower bound above 50%. Refuted if the 2025 upper bound is below 51.5%; else inconclusive. One Holm family with the coin-count and common-run tests.",
     "controls": "Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. No venue lists the own part; a pass only says what kind of move turns and changes no bet."
    },
-   "experiments": [],
+   "experiments": [
+    "b58_own_part_turns"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-1d5214a4"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "jointloss",
@@ -52028,11 +52032,15 @@
     "pass": "difference >= 1.0 point with its 95% day-block lower bound above 0 and the same sign in 2025 and in 2026. If the upper bound is below 0 the reverse is recorded; else inconclusive.",
     "controls": "Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Error near 0.7 points, so only a gap near 1.9 points is found with 80% power; print that before the result. A pass that vanishes inside equal thirds of run size is reported as a size effect."
    },
-   "experiments": [],
+   "experiments": [
+    "b58_alone_or_together"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-66e39098"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "jointloss",
@@ -52075,11 +52083,15 @@
     "pass": "95% upper bound of the increase below 15%. If the lower bound is above 15% the cap is worth more than its size cut and is recorded so; else inconclusive.",
     "controls": "Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. The cap may only shrink or skip a bet. If the daily mean without the cap is not above zero with t >= 2 the ratio has no meaning and the read is inconclusive."
    },
-   "experiments": [],
+   "experiments": [
+    "b58_window_cap"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-9c5bbf13"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "jointloss",
@@ -52122,11 +52134,15 @@
     "pass": "All three absolute errors at most 4 points and each 95% day-block interval inside plus or minus 6 points. Refuted if any error is above 4 points with its interval clear of 4; else inconclusive.",
     "controls": "Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. At a loss share of 46% and a correlation of 0.59 the prediction is 31%, 28% and 26%; independent bets say 10%, 4% and 2%."
    },
-   "experiments": [],
+   "experiments": [
+    "b58_all_lose_share"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-fad9a726"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "jointloss",
@@ -52168,11 +52184,15 @@
     "pass": "Both 95% block-bootstrap intervals inside 0.85 to 1.15. If either lower bound is above 1.15, bad nights are more than luck. Else inconclusive.",
     "controls": "Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Single nights are placed only against the healthy walk, never against reshuffled blocks with as many bets. No bot reads the output; it may lead to a pause or a smaller size, never a larger one."
    },
-   "experiments": [],
+   "experiments": [
+    "b58_bad_nights"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-8b462e73"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "jointloss",
@@ -52215,11 +52235,15 @@
     "pass": "Naive share >= 10% and clustered share <= 7%, each with its 95% simulation bound and its spread over ten disjoint blocks of days on the right side.",
     "controls": "Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Design arithmetic: 13% for the naive alarm; a dead rule (54.3% falling to 50%) is caught about 36% of the time at 500 bets and 80% needs about 1,800. An alarm may only pause or shrink."
    },
-   "experiments": [],
+   "experiments": [
+    "b58_alarm"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-b8bc6f74"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "jointloss",
@@ -52262,11 +52286,15 @@
     "pass": "difference >= 0.05 with the 95% day-block lower bound above 0 on 2026 and the same sign on 2025. Refuted if the upper bound is below 0.05; else inconclusive. One Holm family with the own-part and coin-count tests.",
     "controls": "Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Print the smallest difference the test can find before the result. A pass can only tighten a window limit."
    },
-   "experiments": [],
+   "experiments": [
+    "b58_big_runs_together"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-4ebfcda0"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "jointloss",

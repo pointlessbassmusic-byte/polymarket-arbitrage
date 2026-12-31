@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `8465c1a6a560ac15`). 1167 theories. supported 100, not_supported 420, inconclusive 85, untested 157, blocked 377, parked 28.
+Rendered from `registry.json` (hash `33500fe9c16a93c4`). 1167 theories. supported 105, not_supported 421, inconclusive 86, untested 150, blocked 377, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (100)
+## Supported (105)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1561,7 +1561,82 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-88674680: supported — with 30 s left the exact chance scores 0.0107 and spot against strike 0.0233 on 1998 real settlements: -0.0125 (upper end -0.0103); by coin btc -0.0107, eth -0.0169, sol -0.0110, xrp -0.0115; 3 ties. Checks the formula only, no price
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (420)
+### T-1200 · coin-own-part-run-turns-fifteen-minute
+
+**Claim.** On five coins in 2025, after three or more 15-minute windows in which a coin beat (or trailed) the mean of the other four, the coin's own part of the next window goes the other way at least 51.5% of the time.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (jointloss): Does the coin's own part of a run turn, https://arxiv.org/pdf/2608.21888, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr513.pdf, https://www.efmaefm.org/0EFMSYMPOSIUM/2012/papers/017_update.pdf, https://ideas.repec.org/a/cup/jfinqa/v50y2015i1-2p89-117_00.html
+- statistic: Share of own-part windows against the own-part run, coins averaged within a window time, clustered by UTC day
+- null: share <= 50%
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. Own part of a coin = its log move less the mean log move of the other four, no beta; all five coins needed. 3. Runs of its sign, three or more. 4. Judged: next window's own-part sign on 2025. 5. Noise check on 2026: the same share with the next window's start value taken from the four-price mean of the minute stamped B, so run and outcome share no price. 6. First run the code on a walk with linked coins and 2 bp of boundary noise. 7. Reported: 2026 as judged, the common part's own runs, each coin, the whole-move turn share beside it.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). Full one-minute candles for 2026 for step 5. · min n: 20000
+- pass: 2025 share >= 51.5% with t >= 3 and above 50% in both halves, and the 2026 fresh-start share has its 95% lower bound above 50%. Refuted if the 2025 upper bound is below 51.5%; else inconclusive. One Holm family with the coin-count and common-run tests.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. No venue lists the own part; a pass only says what kind of move turns and changes no bet.
+- harness: b58_own_part_turns
+- result X-1d5214a4: supported — a coin's own part after three windows its own way, 2025: turns 52.00% (51.46 to 52.56, t 7.2); 2026 51.81%, with a fresh start value 52.16% (from 51.57); the part all coins share turns 54.91% in 2025 and 53.49% in 2026; 2 bp of noise alone gives 50.62%. Direction only
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1202 · window-cap-gain-over-plain-shrink
+
+**Claim.** In a flat-stake replay on five coins in 2025 and 2026, a cap of two stakes per window, split over the coins on a run, raises the ratio of mean daily result to its spread by less than 15% over no cap, so nearly all of the cut in risk comes from betting less.
+
+- kind: flow · origin: web sweep 2026-12-30 (jointloss): A window cap is mostly smaller betting, https://arxiv.org/pdf/0805.3397, https://arxiv.org/pdf/physics/0601166, https://ideas.repec.org/a/bla/jorssc/v56y2007i5p607-623.html
+- statistic: Ratio of daily mean to daily standard deviation with the cap over the same without it, minus one
+- null: increase >= 15%
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. One stake a run, plus one if the window turns, minus one if not. 3. Cap: at most two stakes a window over both sides, split evenly. 4. Daily totals, whole-day draws, paired. 5. Reported: caps of one and three; one bet on the coin with the largest run; worst window and worst day; stakes kept; five coins at half and quarter Kelly each against one window total, as arithmetic only.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 700
+- pass: 95% upper bound of the increase below 15%. If the lower bound is above 15% the cap is worth more than its size cut and is recorded so; else inconclusive.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. The cap may only shrink or skip a bet. If the daily mean without the cap is not above zero with t >= 2 the ratio has no meaning and the read is inconclusive.
+- harness: b58_window_cap
+- result X-9c5bbf13: supported — flat stakes on five coins, 720 days: a cap of two stakes a window changes daily result over spread by -2.3% (-7.5 to +2.9) and keeps 72% of the stakes; worst day -48 stakes without and -27 with; one stake a window -11.8%; daily t without a cap 18.1. Direction only, even odds, no price
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1204 · night-loss-spread-vs-reshuffled-windows
+
+**Claim.** The results of 12-hour blocks under the 15-minute streak rule are no more spread out than results with no link between windows: the variance ratio lies between 0.85 and 1.15, for bitcoin 2022 to 2024 and for five coins in 2025 and 2026.
+
+- kind: flow · origin: web sweep 2026-12-30 (jointloss): Are bad nights worse than reshuffled windows, https://ideas.repec.org/a/rsk/journ4/2435335.html, https://arxiv.org/pdf/2610.25613
+- statistic: Variance of 12-hour block totals (turned minus the sample's turn share, one stake a bet) over its mean across reshuffles of whole windows inside the same calendar month and half of the day
+- null: ratio outside 0.85 to 1.15
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. Window total = sum over its bets of (1 if turned else 0) less the sample's turn share. 3. Blocks 00:00 to 12:00 and 12:00 to 24:00 UTC. 4. 5,000 reshuffles, coins of one window kept together. 5. Healthy walk: five coins with the measured correlation and turn share and no other link, runs rebuilt from the made-up prices, same number of days, 1,000 copies; its ratio must be 1.00 within 0.03 or the read stops. 6. Reported: 24-hour blocks; share of real blocks below the healthy walk's 5% and 1% lines; the ten worst blocks with their market move.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). Full one-minute candles for BTC 2022 to 2024. · min n: 1400
+- pass: Both 95% block-bootstrap intervals inside 0.85 to 1.15. If either lower bound is above 1.15, bad nights are more than luck. Else inconclusive.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Single nights are placed only against the healthy walk, never against reshuffled blocks with as many bets. No bot reads the output; it may lead to a pause or a smaller size, never a larger one.
+- harness: b58_bad_nights
+- result X-8b462e73: supported — spread of 12-hour results over what chance alone gives: bitcoin 2022 to 2024 0.93 (0.86 to 0.99), five coins 2025 and 2026 0.97 (0.88 to 1.06); blocks worse than a healthy rule's worst 5%: 3.6% and 4.4%, worst 1%: 1.0% and 1.0%. Direction only
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1205 · broken-rule-alarm-bets-vs-windows
+
+**Claim.** On whole-day resamples of 500 streak bets from five coins with nothing wrong, a 5% one-sided test that counts each bet as separate says the rule is broken at least 10% of the time, while the same test clustered by window says so at most 7% of the time.
+
+- kind: flow · origin: web sweep 2026-12-30 (jointloss): An alarm that counts bets cries wolf, https://arxiv.org/pdf/2610.25613, https://ideas.repec.org/a/rsk/journ4/2435335.html, https://arxiv.org/pdf/physics/0601166
+- statistic: Share of clean resamples in which each alarm fires; share caught when the true turn share is 50%
+- null: naive alarm below 10%, or clustered alarm above 7%
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. The sample's own turn share is the clean level. 3. Draw whole days until 500 bets, 10,000 books. 4. Naive alarm: normal test on bets at one-sided 5%. 5. Window alarm: the same mean with an error clustered by window. 6. Turn whole windows over at random until the share is 50% and count catches at 500, 1,000 and 2,000 bets. 7. Reported: clustered by day, and Lindon's always-valid version.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 30000
+- pass: Naive share >= 10% and clustered share <= 7%, each with its 95% simulation bound and its spread over ten disjoint blocks of days on the right side.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Design arithmetic: 13% for the naive alarm; a dead rule (54.3% falling to 50%) is caught about 36% of the time at 500 bets and 80% needs about 1,800. An alarm may only pause or shrink.
+- harness: b58_alarm
+- result X-b8bc6f74: supported — 500 streak bets with nothing wrong: an alarm that counts every bet as separate goes off 11.5% of the time (ten blocks 10.6 to 12.9), one that counts windows 4.0% (3.4 to 4.8); 5% is meant. A rule that has died (turns 50% in place of 54.4%) is caught by the window alarm 39% of the time after 500 bets, 60% after 1,000 and 83% after 2,000
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1206 · streak-loss-link-by-common-run-size
+
+**Claim.** On five coins in 2026, the pair correlation of streak-bet results is at least 0.05 higher in the third of windows whose shared run was largest against recent volatility than in the smallest third.
+
+- kind: volatility · origin: web sweep 2026-12-30 (jointloss): Coins are more alike after a big common run, https://arxiv.org/pdf/2606.16840, https://arxiv.org/pdf/2608.21888, https://arxiv.org/pdf/2306.17095
+- statistic: Average over the ten coin pairs of the pair correlation in the top third less that in the bottom third
+- null: difference <= 0
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. For each coin pair, windows in which both are on a run the same way. 3. Size = mean of the two coins' T-1054 sizes, with 96 quarter hours before the run as the volatility base. 4. Cut in thirds for each pair on 2025 and freeze. 5. Correlation of results centred on each coin's own turn share within the third; average over pairs by count. 6. Judged on 2026. 7. Reported: 2025 as a check on sign, up-runs and down-runs apart, windows whose outcome move is above its median (where boundary noise cannot flip a sign), by volatility of the last four hours.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 6000
+- pass: difference >= 0.05 with the 95% day-block lower bound above 0 on 2026 and the same sign on 2025. Refuted if the upper bound is below 0.05; else inconclusive. One Holm family with the own-part and coin-count tests.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Print the smallest difference the test can find before the result. A pass can only tighten a window limit.
+- harness: b58_big_runs_together
+- result X-4ebfcda0: supported — pair correlation of streak-bet results in 2026 by the size of the shared run, small, middle, large: 0.58, 0.63, 0.63; large less small +0.055 (+0.020 to +0.089); 2025 +0.047; gaps under 0.05 cannot be seen reliably; 8509 windows
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Not Supported (421)
 
 ### T-02 · longshot-bias
 
@@ -8054,7 +8129,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-e5fc3b9a: not_supported — S&P 500 members after a forward split of 3-for-2 or more, 20 sessions from the next open, over the average member after 0.2%: -0.99% (median -0.45%, t -1.8, 185 splits), halves -1.34% and -0.65%, from 2015 -0.60%; the 20 sessions up to the split +1.12%
 - note: pre-registered 2026-12-30 before any result. Prior 0.08. A pass earns a forward paper record, not money.
 
-## Inconclusive (85)
+### T-1201 · run-turn-share-alone-vs-shared-coin-count
+
+**Claim.** On five coins in 2025 and 2026, a run of three or more turns at least 1 point more often, net of the head start, when exactly one coin is on a run than when four or five are on a run the same way.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (jointloss): One coin running alone against all running together, https://arxiv.org/pdf/2608.21888, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr513.pdf, https://econpapers.repec.org/RePEc:eee:jfinec:v:88:y:2008:i:2:p:406-423
+- statistic: Mean of (turned minus head-start chance), coins averaged within a window, in lone windows less the same in shared windows
+- null: difference <= 0
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. Lone: exactly one of five coins on any run. Shared: four or five on a run the same way. 3. Take off each bet's head-start chance with T-1182's formula and constants. 4. One judged contrast. 5. Reported: the raw contrast without step 3, two and three coins, the contrast inside equal thirds of run size, without bitcoin, 2025 and 2026 apart.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 18000
+- pass: difference >= 1.0 point with its 95% day-block lower bound above 0 and the same sign in 2025 and in 2026. If the upper bound is below 0 the reverse is recorded; else inconclusive.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Error near 0.7 points, so only a gap near 1.9 points is found with 80% power; print that before the result. A pass that vanishes inside equal thirds of run size is reported as a size effect.
+- harness: b58_alone_or_together
+- result X-66e39098: not_supported — turns beyond the head start, one coin on a run +2.57 points, four or five together +5.75: difference -3.18 (-4.56 to -1.78); 2025 -3.53, 2026 -2.78; gaps under 2.0 points cannot be seen reliably; 12055 and 6132 windows. Direction only; the reverse holds
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Inconclusive (86)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -9358,7 +9448,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-88f9882e: inconclusive — BTC 2023 to 2025, the tenth of windows with the largest head start (6.4 bp on average): spot's later move is -0.169 of the head start (se 0.132, t -1.3); by year 2023 -0.48, 2024 -0.05, 2025 +0.01
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (157)
+### T-1203 · all-coins-lose-share-beta-binomial-holdout
+
+**Claim.** The turn share and the average pair correlation measured in 2025, put into a beta-binomial, give the share of 2026 windows in which every same-side bet loses within 4 points for three, for four and for five coins.
+
+- kind: flow · origin: web sweep 2026-12-30 (jointloss): One number describes how the coins lose together, https://www.wu.ac.at/fileadmin/wu/d/i/statmath/Publications/Publications_Frey/Journal_Papers/frey-mcneil-JoR.pdf, https://arxiv.org/pdf/2401.11346, https://arxiv.org/pdf/2606.16840
+- statistic: Observed less predicted share of windows with every bet lost, for three, four and five coins
+- null: any of the three errors larger than 4 points
+- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. From 2025 take two numbers only: the loss share of same-side runs and the average pair correlation of their results. 3. Predict the all-lose share for three, four and five coins. 4. Score on 2026. 5. Reported: all-win shares, a probit-normal in place of the beta, the independent-bets figure, the 2025 raw share as a rival, up-runs and down-runs apart, and the prediction for seven and nine coins at 0.56.
+- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 5000
+- pass: All three absolute errors at most 4 points and each 95% day-block interval inside plus or minus 6 points. Refuted if any error is above 4 points with its interval clear of 4; else inconclusive.
+- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. At a loss share of 46% and a correlation of 0.59 the prediction is 31%, 28% and 26%; independent bets say 10%, 4% and 2%.
+- harness: b58_all_lose_share
+- result X-fad9a726: inconclusive — 2025 gives a loss share of 44.8% and a pair correlation of 0.61; every bet lost in 2026, seen against predicted: 3 coins 29.3% against 30.4% (separate bets 9.0%); 4 coins 28.5% against 27.5% (separate bets 4.0%); 5 coins 26.6% against 25.4% (separate bets 1.8%); 4865 windows
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (150)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -11127,97 +11232,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: FXCM one-minute candles with bid and ask (keyless, UTC, one gzip file a pair and week; the maker's page documents 2017-2020 and personal use, other years from 2012 to 2026 answered for sample weeks). · min n: 150000
 - pass: Own slope below common slope by at least 0.005 with t >= 3, same sign in 2013-2019 and 2020-2026. Refuted if the 95 percent interval excludes a gap of 0.005; else inconclusive.
 - controls: A bar is stamped by its open (each open equals the last close, checked on seven files), so the price at boundary B is the close of the bar stamped B-60 s. Windows touching 16:45 to 18:15 New York and the first two hours after the weekend are dropped, because the ask alone jumps there and moves the midpoint. Exactly flat windows are dropped and break a run. Errors clustered by UTC day over all pairs. Noise in one pair's midpoint sits in its own part and gives false give-back, hence the late start. Holm over the three follow-up spot tests of this file.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1200 · coin-own-part-run-turns-fifteen-minute
-
-**Claim.** On five coins in 2025, after three or more 15-minute windows in which a coin beat (or trailed) the mean of the other four, the coin's own part of the next window goes the other way at least 51.5% of the time.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-30 (jointloss): Does the coin's own part of a run turn, https://arxiv.org/pdf/2608.21888, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr513.pdf, https://www.efmaefm.org/0EFMSYMPOSIUM/2012/papers/017_update.pdf, https://ideas.repec.org/a/cup/jfinqa/v50y2015i1-2p89-117_00.html
-- statistic: Share of own-part windows against the own-part run, coins averaged within a window time, clustered by UTC day
-- null: share <= 50%
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. Own part of a coin = its log move less the mean log move of the other four, no beta; all five coins needed. 3. Runs of its sign, three or more. 4. Judged: next window's own-part sign on 2025. 5. Noise check on 2026: the same share with the next window's start value taken from the four-price mean of the minute stamped B, so run and outcome share no price. 6. First run the code on a walk with linked coins and 2 bp of boundary noise. 7. Reported: 2026 as judged, the common part's own runs, each coin, the whole-move turn share beside it.
-- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). Full one-minute candles for 2026 for step 5. · min n: 20000
-- pass: 2025 share >= 51.5% with t >= 3 and above 50% in both halves, and the 2026 fresh-start share has its 95% lower bound above 50%. Refuted if the 2025 upper bound is below 51.5%; else inconclusive. One Holm family with the coin-count and common-run tests.
-- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. No venue lists the own part; a pass only says what kind of move turns and changes no bet.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1201 · run-turn-share-alone-vs-shared-coin-count
-
-**Claim.** On five coins in 2025 and 2026, a run of three or more turns at least 1 point more often, net of the head start, when exactly one coin is on a run than when four or five are on a run the same way.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-30 (jointloss): One coin running alone against all running together, https://arxiv.org/pdf/2608.21888, https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr513.pdf, https://econpapers.repec.org/RePEc:eee:jfinec:v:88:y:2008:i:2:p:406-423
-- statistic: Mean of (turned minus head-start chance), coins averaged within a window, in lone windows less the same in shared windows
-- null: difference <= 0
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. Lone: exactly one of five coins on any run. Shared: four or five on a run the same way. 3. Take off each bet's head-start chance with T-1182's formula and constants. 4. One judged contrast. 5. Reported: the raw contrast without step 3, two and three coins, the contrast inside equal thirds of run size, without bitcoin, 2025 and 2026 apart.
-- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 18000
-- pass: difference >= 1.0 point with its 95% day-block lower bound above 0 and the same sign in 2025 and in 2026. If the upper bound is below 0 the reverse is recorded; else inconclusive.
-- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Error near 0.7 points, so only a gap near 1.9 points is found with 80% power; print that before the result. A pass that vanishes inside equal thirds of run size is reported as a size effect.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1202 · window-cap-gain-over-plain-shrink
-
-**Claim.** In a flat-stake replay on five coins in 2025 and 2026, a cap of two stakes per window, split over the coins on a run, raises the ratio of mean daily result to its spread by less than 15% over no cap, so nearly all of the cut in risk comes from betting less.
-
-- kind: flow · origin: web sweep 2026-12-30 (jointloss): A window cap is mostly smaller betting, https://arxiv.org/pdf/0805.3397, https://arxiv.org/pdf/physics/0601166, https://ideas.repec.org/a/bla/jorssc/v56y2007i5p607-623.html
-- statistic: Ratio of daily mean to daily standard deviation with the cap over the same without it, minus one
-- null: increase >= 15%
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. One stake a run, plus one if the window turns, minus one if not. 3. Cap: at most two stakes a window over both sides, split evenly. 4. Daily totals, whole-day draws, paired. 5. Reported: caps of one and three; one bet on the coin with the largest run; worst window and worst day; stakes kept; five coins at half and quarter Kelly each against one window total, as arithmetic only.
-- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 700
-- pass: 95% upper bound of the increase below 15%. If the lower bound is above 15% the cap is worth more than its size cut and is recorded so; else inconclusive.
-- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. The cap may only shrink or skip a bet. If the daily mean without the cap is not above zero with t >= 2 the ratio has no meaning and the read is inconclusive.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1203 · all-coins-lose-share-beta-binomial-holdout
-
-**Claim.** The turn share and the average pair correlation measured in 2025, put into a beta-binomial, give the share of 2026 windows in which every same-side bet loses within 4 points for three, for four and for five coins.
-
-- kind: flow · origin: web sweep 2026-12-30 (jointloss): One number describes how the coins lose together, https://www.wu.ac.at/fileadmin/wu/d/i/statmath/Publications/Publications_Frey/Journal_Papers/frey-mcneil-JoR.pdf, https://arxiv.org/pdf/2401.11346, https://arxiv.org/pdf/2606.16840
-- statistic: Observed less predicted share of windows with every bet lost, for three, four and five coins
-- null: any of the three errors larger than 4 points
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. From 2025 take two numbers only: the loss share of same-side runs and the average pair correlation of their results. 3. Predict the all-lose share for three, four and five coins. 4. Score on 2026. 5. Reported: all-win shares, a probit-normal in place of the beta, the independent-bets figure, the 2025 raw share as a rival, up-runs and down-runs apart, and the prediction for seven and nine coins at 0.56.
-- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 5000
-- pass: All three absolute errors at most 4 points and each 95% day-block interval inside plus or minus 6 points. Refuted if any error is above 4 points with its interval clear of 4; else inconclusive.
-- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. At a loss share of 46% and a correlation of 0.59 the prediction is 31%, 28% and 26%; independent bets say 10%, 4% and 2%.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1204 · night-loss-spread-vs-reshuffled-windows
-
-**Claim.** The results of 12-hour blocks under the 15-minute streak rule are no more spread out than results with no link between windows: the variance ratio lies between 0.85 and 1.15, for bitcoin 2022 to 2024 and for five coins in 2025 and 2026.
-
-- kind: flow · origin: web sweep 2026-12-30 (jointloss): Are bad nights worse than reshuffled windows, https://ideas.repec.org/a/rsk/journ4/2435335.html, https://arxiv.org/pdf/2610.25613
-- statistic: Variance of 12-hour block totals (turned minus the sample's turn share, one stake a bet) over its mean across reshuffles of whole windows inside the same calendar month and half of the day
-- null: ratio outside 0.85 to 1.15
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. Window total = sum over its bets of (1 if turned else 0) less the sample's turn share. 3. Blocks 00:00 to 12:00 and 12:00 to 24:00 UTC. 4. 5,000 reshuffles, coins of one window kept together. 5. Healthy walk: five coins with the measured correlation and turn share and no other link, runs rebuilt from the made-up prices, same number of days, 1,000 copies; its ratio must be 1.00 within 0.03 or the read stops. 6. Reported: 24-hour blocks; share of real blocks below the healthy walk's 5% and 1% lines; the ten worst blocks with their market move.
-- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). Full one-minute candles for BTC 2022 to 2024. · min n: 1400
-- pass: Both 95% block-bootstrap intervals inside 0.85 to 1.15. If either lower bound is above 1.15, bad nights are more than luck. Else inconclusive.
-- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Single nights are placed only against the healthy walk, never against reshuffled blocks with as many bets. No bot reads the output; it may lead to a pause or a smaller size, never a larger one.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1205 · broken-rule-alarm-bets-vs-windows
-
-**Claim.** On whole-day resamples of 500 streak bets from five coins with nothing wrong, a 5% one-sided test that counts each bet as separate says the rule is broken at least 10% of the time, while the same test clustered by window says so at most 7% of the time.
-
-- kind: flow · origin: web sweep 2026-12-30 (jointloss): An alarm that counts bets cries wolf, https://arxiv.org/pdf/2610.25613, https://ideas.repec.org/a/rsk/journ4/2435335.html, https://arxiv.org/pdf/physics/0601166
-- statistic: Share of clean resamples in which each alarm fires; share caught when the true turn share is 50%
-- null: naive alarm below 10%, or clustered alarm above 7%
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. The sample's own turn share is the clean level. 3. Draw whole days until 500 bets, 10,000 books. 4. Naive alarm: normal test on bets at one-sided 5%. 5. Window alarm: the same mean with an error clustered by window. 6. Turn whole windows over at random until the share is 50% and count catches at 500, 1,000 and 2,000 bets. 7. Reported: clustered by day, and Lindon's always-valid version.
-- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 30000
-- pass: Naive share >= 10% and clustered share <= 7%, each with its 95% simulation bound and its spread over ten disjoint blocks of days on the right side.
-- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Design arithmetic: 13% for the naive alarm; a dead rule (54.3% falling to 50%) is caught about 36% of the time at 500 bets and 80% needs about 1,800. An alarm may only pause or shrink.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1206 · streak-loss-link-by-common-run-size
-
-**Claim.** On five coins in 2026, the pair correlation of streak-bet results is at least 0.05 higher in the third of windows whose shared run was largest against recent volatility than in the smallest third.
-
-- kind: volatility · origin: web sweep 2026-12-30 (jointloss): Coins are more alike after a big common run, https://arxiv.org/pdf/2606.16840, https://arxiv.org/pdf/2608.21888, https://arxiv.org/pdf/2306.17095
-- statistic: Average over the ten coin pairs of the pair correlation in the top third less that in the bottom third
-- null: difference <= 0
-- procedure: 1. Boundary value = (open+high+low+close)/4 of the minute that ends at the boundary, stamped B-60 (T-1054's code). A run is three or more windows one way; a missing minute breaks it. 2. For each coin pair, windows in which both are on a run the same way. 3. Size = mean of the two coins' T-1054 sizes, with 96 quarter hours before the run as the volatility base. 4. Cut in thirds for each pair on 2025 and freeze. 5. Correlation of results centred on each coin's own turn share within the third; average over pairs by count. 6. Judged on 2026. 7. Reported: 2025 as a check on sign, up-runs and down-runs apart, windows whose outcome move is above its median (where boundary noise cannot flip a sign), by volatility of the last four hours.
-- data: Stored Coinbase candles, local only: the boundary-minute bundle for BTC, ETH, SOL, XRP and DOGE, 2025-01 to 2026-12-21. The four-price mean stands in for the venues' 60-second index mean (97% agreement on bitcoin, T-983). · min n: 6000
-- pass: difference >= 0.05 with the 95% day-block lower bound above 0 on 2026 and the same sign on 2025. Refuted if the upper bound is below 0.05; else inconclusive. One Holm family with the own-part and coin-count tests.
-- controls: Candles are stamped by open time; every input ends at or before the boundary. Direction only: no price, fill or profit. Whole UTC days are resampled, fixed seed. 2026 turn shares by size, length and coin were read before (T-965, T-1054, T-1130, T-1165, T-1182), and bitcoin 2025 in T-1054 and T-1182. For ETH, SOL, XRP and DOGE 2025 is unread. Print the smallest difference the test can find before the result. A pass can only tighten a window limit.
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1207 · late-credit-value-does-not-lead-own-etf
