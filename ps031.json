@@ -1,19 +1,19 @@
 {
  "test": "PS-031",
- "status": "stopped at a bound; rerun to continue",
- "calls_total": 12815,
+ "status": "running",
+ "calls_total": 12838,
  "windows": 367,
  "orders": 3980,
  "drops": {
-  "price outside 0.10-0.90": 396
+  "price outside 0.10-0.90": 400
  },
- "busy_spans": 210,
+ "busy_spans": 211,
  "version": 3,
  "failed_reads": {},
  "last_error": null,
  "prints": {
-  "read": 7782352,
-  "with_block_flag": 7782352,
+  "read": 7792223,
+  "with_block_flag": 7792223,
   "block_left_out": 0
  }
 }
