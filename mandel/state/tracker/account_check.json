@@ -1,14 +1,14 @@
 {
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "account": "the first paper account, which the paper runner and the widened sleeve both trade",
  "reads": "each open.decision snapshot of the paper journal against the fills of both journals; symbols and sides only",
- "sessions_checked": 31,
+ "sessions_checked": 32,
  "first": "2026-10-20",
- "last": "2026-12-29",
+ "last": "2026-12-30",
  "snapshots_unread": 0,
  "journals": {
-  "paper": 363,
-  "wide": 221
+  "paper": 377,
+  "wide": 229
  },
  "rows": [
   {
@@ -94,11 +94,17 @@
    "symbol": "XLF",
    "side": "short",
    "why": "no journal fill for this symbol"
+  },
+  {
+   "day": "2026-12-30",
+   "symbol": "XLF",
+   "side": "short",
+   "why": "no journal fill for this symbol"
   }
  ],
  "latest": [
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "symbol": "XLF",
    "side": "short",
    "why": "no journal fill for this symbol"
@@ -125,9 +131,9 @@
    "symbol": "XLF",
    "side": "short",
    "first_seen": "2026-12-21",
-   "sessions": 6,
+   "sessions": 7,
    "why": "no journal fill for this symbol",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   }
  ]
 }
