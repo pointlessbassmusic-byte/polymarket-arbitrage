@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `33500fe9c16a93c4`). 1167 theories. supported 105, not_supported 421, inconclusive 86, untested 150, blocked 377, parked 28.
+Rendered from `registry.json` (hash `f29540c3eb50e0dc`). 1167 theories. supported 105, not_supported 422, inconclusive 87, untested 143, blocked 382, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1636,7 +1636,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-4ebfcda0: supported — pair correlation of streak-bet results in 2026 by the size of the shared run, small, middle, large: 0.58, 0.63, 0.63; large less small +0.055 (+0.020 to +0.089); 2025 +0.047; gaps under 0.05 cannot be seen reliably; 8509 windows
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (421)
+## Not Supported (422)
 
 ### T-02 · longshot-bias
 
@@ -8144,7 +8144,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-66e39098: not_supported — turns beyond the head start, one coin on a run +2.57 points, four or five together +5.75: difference -3.18 (-4.56 to -1.78); 2025 -3.53, 2026 -2.78; gaps under 2.0 points cannot be seen reliably; 12055 and 6132 windows. Direction only; the reverse holds
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Inconclusive (86)
+### T-1213 · free-open-end-fund-value-audit
+
+**Claim.** Yahoo's daily values of loan, junk and high-yield municipal open-end funds carry the right date and a correct raw value, while the adjusted change books a whole month of income on one session.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): Audit of free fund values: dates, monthly dividends and missing dead funds, https://query1.finance.yahoo.com/v8/finance/chart/FFRHX, https://www.sec.gov/open/datasets-investment_company, https://www.sec.gov/Archives/edgar/data/0001520245/000199937126016159/fri-497k_080126.htm, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-srln.xlsx
+- statistic: By fund, correlation of the raw value change with the ETF twin's return at leads and lags -2 to +2; median adjusted less raw change on dividend days and the raw change on the same days; number of fund-period-ends matching the shareholder report to the cent; share of names on the fund list without data.
+- null: At least one class has its values stamped a session early, or the false jump is absent.
+- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Part A (now): the correlation of value change on t with the twin's return on t+1 (a value that knows tomorrow) must be under half of that at lag 0 or lag 1, in every class and in every calendar year. A class whose peak is at lag 1 is late or stamped late: check it on the ten largest ETF days a year and against an S&P 500 index fund with SPY from the same feed. Part B (another host): 100 fund-period-ends drawn by a fixed seed from shareholder reports.
+- data: Yahoo chart data; SEC N-CSR reports; SEC series and class files. · min n: 2500
+- pass: Part A: no class or year with a lead signal, S&P 500 fund peak at lag 0, and adjusted less raw change of at least 20 bp on dividend days with a raw median within one cent of zero. Part A opens the fund tests; a failure blocks them. Part B: at least 98 of 100 match to the cent; until then every verdict says 'values not checked against reports'.
+- controls: Capital gain days are true falls in value and are handled apart. A symbol with under 95% of the sessions of its own span is left out by rule. The missing share is reported by class and year and does not decide.
+- harness: b59_value_audit
+- result X-0f50e318: not_supported — part A fails: value change against the ETF of the day after, the same day and the day before, 2016 to 2026: loan 0.14, 0.75, 0.39; junk 0.05, 0.77, 0.37; muni 0.06, 0.44, 0.38; S&P 500 fund -0.14, 1.00, -0.13; class years with a lead signal: loan 2017, loan 2018, loan 2019. Part B, 100 period ends against shareholder reports, needs the SEC's files and has not been done
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Inconclusive (87)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -9463,7 +9478,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-fad9a726: inconclusive — 2025 gives a loss share of 44.8% and a pair correlation of 0.61; every bet lost in 2026, seen against predicted: 3 coins 29.3% against 30.4% (separate bets 9.0%); 4 coins 28.5% against 27.5% (separate bets 4.0%); 5 coins 26.6% against 25.4% (separate bets 1.8%); 4865 windows
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (150)
+### T-1207 · late-credit-value-does-not-lead-own-etf
+
+**Claim.** The last day's change in the official value of SRLN, JNK, SJNK and HYMB, less what the ETF price did that day, does not predict the ETF price from the next open to the fifth close by enough to pay for a trade: the absolute slope is below 0.25. The ETF price does predict the value.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): Loan and junk values say nothing about the ETF's own next days, https://www.federalreserve.gov/econres/feds/files/2020097pap.pdf, https://papers.ssrn.com/author=3570309, https://www.brookings.edu/wp-content/uploads/2026/07/Stress_Tested__Municipal_Bond_ETFs_During_Market_Turmoil__Paper_.pdf, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-srln.xlsx
+- statistic: Two slopes in a pooled daily panel, clustered by day with a five-session Newey-West correction: SPY- and IEF-hedged price return from the open of t+1 to the close of t+5 on (value change minus price change) at t; and value change over t+1 to t+5 on (price change minus value change) at t.
+- null: First slope at or beyond +-0.25 (two one-sided tests at 5%).
+- procedure: Four funds, 2013-04 to 2026-12, ex-dates of either series within the window skipped. Hedge betas from the prior 104 weeks. Own price returns at t and t-1 as controls. Equivalence test on the first slope, ordinary test on the second. Report the first slope also from the close of t, to show how much a shared closing print fakes. Reported line, no verdict: hedged five-session return after days when the discount is wider than on 95% of the prior 252 sessions, and the share of that gap closed by price and by value.
+- data: State Street navhist files; Yahoo daily bars. · min n: 2500
+- pass: 90% interval of the first slope inside +-0.25 and second slope > 0 with t >= 3. If the interval crosses +-0.25 without excluding zero, the read is inconclusive. If the interval lies wholly beyond +-0.25 the claim is refuted and a trade test may be registered.
+- controls: March to June 2020 in and out. One open five-session window at a time as a check on overlap. The value files stay private.
+- harness: b59_value_leads_own_etf
+- result X-291ba66b: inconclusive — value change the price did not make, on the ETF's hedged return from the next open to the fifth close: slope -0.10 (-0.48 to +0.29); price change the value did not make, on the value's next five sessions: -0.22 (t -1.1); from the same close the first reads +0.34; after wide discounts -0.08% in five sessions (t -0.3). Four State Street ETFs, days near an ex-date left out
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Untested (143)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -11234,97 +11264,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: A bar is stamped by its open (each open equals the last close, checked on seven files), so the price at boundary B is the close of the bar stamped B-60 s. Windows touching 16:45 to 18:15 New York and the first two hours after the weekend are dropped, because the ask alone jumps there and moves the midpoint. Exactly flat windows are dropped and break a run. Errors clustered by UTC day over all pairs. Noise in one pair's midpoint sits in its own part and gives false give-back, hence the late start. Holm over the three follow-up spot tests of this file.
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1207 · late-credit-value-does-not-lead-own-etf
-
-**Claim.** The last day's change in the official value of SRLN, JNK, SJNK and HYMB, less what the ETF price did that day, does not predict the ETF price from the next open to the fifth close by enough to pay for a trade: the absolute slope is below 0.25. The ETF price does predict the value.
-
-- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): Loan and junk values say nothing about the ETF's own next days, https://www.federalreserve.gov/econres/feds/files/2020097pap.pdf, https://papers.ssrn.com/author=3570309, https://www.brookings.edu/wp-content/uploads/2026/07/Stress_Tested__Municipal_Bond_ETFs_During_Market_Turmoil__Paper_.pdf, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-srln.xlsx
-- statistic: Two slopes in a pooled daily panel, clustered by day with a five-session Newey-West correction: SPY- and IEF-hedged price return from the open of t+1 to the close of t+5 on (value change minus price change) at t; and value change over t+1 to t+5 on (price change minus value change) at t.
-- null: First slope at or beyond +-0.25 (two one-sided tests at 5%).
-- procedure: Four funds, 2013-04 to 2026-12, ex-dates of either series within the window skipped. Hedge betas from the prior 104 weeks. Own price returns at t and t-1 as controls. Equivalence test on the first slope, ordinary test on the second. Report the first slope also from the close of t, to show how much a shared closing print fakes. Reported line, no verdict: hedged five-session return after days when the discount is wider than on 95% of the prior 252 sessions, and the share of that gap closed by price and by value.
-- data: State Street navhist files; Yahoo daily bars. · min n: 2500
-- pass: 90% interval of the first slope inside +-0.25 and second slope > 0 with t >= 3. If the interval crosses +-0.25 without excluding zero, the read is inconclusive. If the interval lies wholly beyond +-0.25 the claim is refuted and a trade test may be registered.
-- controls: March to June 2020 in and out. One open five-session window at a time as a check on overlap. The value files stay private.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1208 · late-value-fund-trend-31-day-hold
-
-**Claim.** From 2016-01 to 2026-11, holding an equal-weight set of open-end funds only while its month-end total return index is above its three-month average, with every stay in or out at least 31 calendar days, earns a positive alpha to the same funds held always, IEF and SPY, in the pool of loan, junk and high-yield municipal classes.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-30 (stalenav): Junk, loan and municipal funds held only in an uptrend, inside the prospectus limits, https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2017-Athens/papers/EFMA2017_0289_fullpaper.pdf, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://www.cxoadvisory.com/momentum-investing/momentum-timing-of-junk-bond-fund, https://systematicinvestor.github.io/High-Yield-Bond-Timing
-- statistic: Intercept of the pooled monthly rule return over T-bills on the always-held set, IEF and SPY (Newey-West, 3 lags). Classes equally weighted, funds equally weighted inside a class.
-- null: Intercept <= 0.
-- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Daily total return is the change of the raw value plus the month's dividend spread evenly over its sessions, never Yahoo's adjusted daily change. Signal at the last session of month m from values published that evening, with the month's dividend estimated by the month before. Order before 4 pm on the first session of m+1, filled at that day's value. If the last trade is under 31 calendar days old, trade on the first session that is at least 31 days after it, provided the latest month-end signal still asks for the change. Out of the fund the money earns DTB3 less 0.10% a year. Years 2001-2015 are shown as replication and decide nothing.
-- data: Yahoo daily fund values; FRED DTB3; Yahoo SPY and IEF; SEC series and class files. · min n: 130
-- pass: Supported (survivors only) if the pooled intercept is >= 1.5% a year with t >= 1.65, survives Holm in the family of three (this test, the ETF twin difference, the junk-to-loan lead), and stays above zero without March to June 2020. Not supported if the upper 90% bound is below 1.5% a year. Otherwise inconclusive.
-- controls: Each class reported alone, without a verdict. 91-day minimum stay as a second line. 131 months give a standard error near 1% a year, so a true 1% cannot be seen. Skip-one-session fill (second session of the month) shows how much rests on the first day after the signal. One signal length, no search. Tax on sales is reported, not charged. The rule's text and hash are stored at registration, so months from 2027-01 on count as its forward record with no second theory.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1209 · fund-trend-minus-etf-trend-same-rule
-
-**Claim.** From 2016-01 to 2026-11 the rule of the test before earns at least 1% a year more alpha on open-end funds than on their ETF twins (BKLN for loans, HYG for junk, HYD for high-yield municipal) after 5 bp a side on the ETFs.
-
-- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): Does the late value help, or is it plain trend? The same rule on the ETF twin, https://faculty.wharton.upenn.edu/wp-content/uploads/2014/03/Stale-or-Sticky-Stock-Prices_6Oct2006.pdf, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2014/04/0106.pdf, https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2017-Athens/papers/EFMA2017_0289_fullpaper.pdf, https://query1.finance.yahoo.com/v8/finance/chart/FFRHX
-- statistic: Difference of the two pooled intercepts, paired by month, block bootstrap with blocks of six months.
-- null: Difference <= 0. Read only in the family of three with Holm.
-- procedure: Run the frozen rule of the trend test, with its corrected 31-day wait, on the fund set and on the ETFs (BKLN for loans, HYG for junk, HYD for high-yield municipal), each with its own signal. ETF trades at the first session's official close, 5 bp a side. Reported lines: fund signal applied to the ETF, and ETF signal applied to the fund.
-- data: As the trend test, plus Yahoo daily bars of BKLN, HYG and HYD. · min n: 130
-- pass: Supported if the difference is >= 1% a year with one-sided p < 0.05 after Holm. 'Trend, not lateness' only if the upper 90% bound of the difference is below 1% a year while the ETF arm's own intercept has t >= 1.65. Otherwise 'cannot tell'.
-- controls: Same months, same minimum stay. Fund cost sits in the value; ETF cost is charged. Run in the same family as the trend test.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1210 · etf-day-move-completed-in-fund-value
-
-**Claim.** For loan, junk and high-yield municipal open-end funds, 2016-01 to 2026-12, the ETF twin's return on day t predicts the fund's value change over t+2 to t+5 with a positive slope, and for loan funds the part after day t is at least a third of the total response.
-
-- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): ETF day moves are finished in the fund value over the next week, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://anderson-review.ucla.edu/wp-content/uploads/2024/05/Zhang-Bond-Fund-Outflow.pdf, https://www.ku.de/fileadmin/160115/Paper/Negative_externalities_of_mutual_fund_instability_Evidence_from_leveraged_loan_funds, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2014/04/0106.pdf
-- statistic: Slopes at lags 0 to 5 of the class-mean daily value change on the ETF twin's return, by class; sum of lags 2 to 5; and the sum of lags 1 to 5 over the sum of lags 0 to 5. Standard errors Newey-West, 10 lags.
-- null: Sum of lags 2 to 5 <= 0.
-- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Daily total return is the change of the raw value plus the month's dividend spread evenly over its sessions, never Yahoo's adjusted daily change. Regress the class mean on the twin's return at lags 0 to 5, with IEF and SPY at lags 0 and 1. Report 2016-2019, 2020, 2021 to 2022-08 and from 2022-09 on, and lag 1 by itself.
-- data: Yahoo daily fund values and ETF bars; SEC series and class file of 2015. · min n: 2500
-- pass: Sum of lags 2 to 5 > 0 with t >= 3 in at least two of three classes over the whole sample, above zero in the same classes from 2022-09 on, and a loan share after day t >= 1/3.
-- controls: Cent rounding is 11 bp on FFRHX and 19 bp on VWEHX, so own autocorrelation is not used. Placebo: an S&P 500 index fund on SPY must show nothing at lags 2 to 5. An unchanged-value share by fund may be shown as a description. This is a measurement and no instruction to trade: a next-day trade needs a sale within days, which fund policies count as a round trip.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1211 · junk-fund-month-leads-loan-fund-month
-
-**Claim.** From 2016-01 to 2026-11 the junk class's return over T-bills in month m predicts the loan class's return in m+1 beyond the loan class's own return in m. Holding the loan funds only after a month in which junk funds beat bills earns a positive alpha to loan funds held always.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-30 (stalenav): Junk funds this month, loan funds next month, https://www.ku.de/fileadmin/160115/Paper/Negative_externalities_of_mutual_fund_instability_Evidence_from_leveraged_loan_funds, https://archive.nyu.edu/bitstream/2451/26524/2/FIN-04-017.pdf, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://query1.finance.yahoo.com/v8/finance/chart/FFRHX
-- statistic: Slope of the loan class's return in m+1, from the value of its second session on, on the junk class's return in m with the loan class's own return in m; and the intercept of the rule on loan funds always held.
-- null: Slope <= 0.
-- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Monthly returns from month-end values plus dividends. Signal in the evening of the last session of m: junk class return over T-bills above zero. Order before 4 pm on the first session of m+1. A change waits until 31 calendar days after the last trade, as in the trend test. 2001-2015 is shown as replication of the sign.
-- data: Yahoo monthly returns from daily fund values; FRED DTB3. · min n: 130
-- pass: Slope > 0 with t >= 2.0 with and without March to June 2020, and rule intercept >= 1% a year with t >= 1.65, both after Holm in the family of three.
-- controls: The full-month slope is reported beside the skip version. BKLN as follower on the same signal shows if it survives in a live price.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1212 · planned-fund-purchase-day-by-etf-move
-
-**Claim.** A buyer who must buy a loan, junk or high-yield municipal fund, and waits up to five sessions while the ETF twin's return over the two sessions to the day before is below zero, pays at least 3 bp less on average than one who buys at once, 2016 to 2026, dividends and T-bill income counted, and saves more than the same rule saves on the ETF itself.
-
-- kind: flow · origin: web sweep 2026-12-30 (stalenav): Pick the day of a purchase you would make anyway, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://anderson-review.ucla.edu/wp-content/uploads/2024/05/Zhang-Bond-Fund-Outflow.pdf, https://www.sec.gov/Archives/edgar/data/754915/000174177324003347/c497.htm, https://www.sec.gov/Archives/edgar/data/751199/000075119923000224/filing6983.htm
-- statistic: Mean saving in bp over all start days, and the mean saving in the fund less that in the ETF twin.
-- null: Either mean <= 0, block bootstrap in blocks of one quarter.
-- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Daily total return is the change of the raw value plus the month's dividend spread evenly over its sessions, never Yahoo's adjusted daily change. Start one buyer on every session. If the twin's return from the close of t-3 to the close of t-1 is >= 0, buy at day t's value. If not, look again next session, and buy on the fifth session at the latest. Compare with buying on the start day. Waiting money earns bills. Also shown: the version with the ETF return to the close of t (stand-in for 3:50 pm, slight leak), and starts on the first session of the month only.
-- data: Yahoo daily fund values and ETF bars; FRED DTB3. · min n: 2500
-- pass: Pooled saving >= 3 bp with p < 0.05, fund less ETF saving > 0 with p < 0.05, and the saving above zero without 2020.
-- controls: Placebo: the same rule on an S&P 500 index fund with SPY as the twin must save nothing beyond drift. Classes shown apart.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1213 · free-open-end-fund-value-audit
-
-**Claim.** Yahoo's daily values of loan, junk and high-yield municipal open-end funds carry the right date and a correct raw value, while the adjusted change books a whole month of income on one session.
-
-- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): Audit of free fund values: dates, monthly dividends and missing dead funds, https://query1.finance.yahoo.com/v8/finance/chart/FFRHX, https://www.sec.gov/open/datasets-investment_company, https://www.sec.gov/Archives/edgar/data/0001520245/000199937126016159/fri-497k_080126.htm, https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-srln.xlsx
-- statistic: By fund, correlation of the raw value change with the ETF twin's return at leads and lags -2 to +2; median adjusted less raw change on dividend days and the raw change on the same days; number of fund-period-ends matching the shareholder report to the cent; share of names on the fund list without data.
-- null: At least one class has its values stamped a session early, or the false jump is absent.
-- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Part A (now): the correlation of value change on t with the twin's return on t+1 (a value that knows tomorrow) must be under half of that at lag 0 or lag 1, in every class and in every calendar year. A class whose peak is at lag 1 is late or stamped late: check it on the ten largest ETF days a year and against an S&P 500 index fund with SPY from the same feed. Part B (another host): 100 fund-period-ends drawn by a fixed seed from shareholder reports.
-- data: Yahoo chart data; SEC N-CSR reports; SEC series and class files. · min n: 2500
-- pass: Part A: no class or year with a lead signal, S&P 500 fund peak at lag 0, and adjusted less raw change of at least 20 bp on dividend days with a raw median within one cent of zero. Part A opens the fund tests; a failure blocks them. Part B: at least 98 of 100 match to the cent; until then every verdict says 'values not checked against reports'.
-- controls: Capital gain days are true falls in value and are handled apart. A symbol with under 95% of the sessions of its own span is left out by rule. The missing share is reported by class and year and does not decide.
-- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1214 · pmus15-public-feed-chance-vs-index-chance-brier
 
 **Claim.** On the stored Polymarket US 15-minute settlements for BTC, ETH, SOL and XRP, with 20 seconds left the chance built from Binance prices alone (T-976's formula) has a Brier score at least 0.003 worse than the chance built from the venue's own index average.
@@ -11416,7 +11355,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Report the reason each issuer left. Report merged names with history under a new ticker apart. One request per ticker, stop on the first refusal. Ask the broker history the same question by date, to learn whether it can replace the archive.
 - note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (377)
+## Blocked (382)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -16491,6 +16430,86 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Mean at least +1.3c with t >= 3. Refuted if the upper 95 percent bound is below 1.3c. Expected error near 0.3c (two-minute sd about 15c on a random walk, computed here).
 - controls: Placebo: the same change after runs of one or two, stored from 2026-11-20 on, must be within two errors of zero. If filled rows exceed 5 percent, a pass needs both fillings to clear the bar. New read of stored prices, though the total gap over the window is already known. A pass is not a trade.
 - blocked on: Runs on the server's stored rows only.
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1208 · late-value-fund-trend-31-day-hold
+
+**Claim.** From 2016-01 to 2026-11, holding an equal-weight set of open-end funds only while its month-end total return index is above its three-month average, with every stay in or out at least 31 calendar days, earns a positive alpha to the same funds held always, IEF and SPY, in the pool of loan, junk and high-yield municipal classes.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (stalenav): Junk, loan and municipal funds held only in an uptrend, inside the prospectus limits, https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2017-Athens/papers/EFMA2017_0289_fullpaper.pdf, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://www.cxoadvisory.com/momentum-investing/momentum-timing-of-junk-bond-fund, https://systematicinvestor.github.io/High-Yield-Bond-Timing
+- statistic: Intercept of the pooled monthly rule return over T-bills on the always-held set, IEF and SPY (Newey-West, 3 lags). Classes equally weighted, funds equally weighted inside a class.
+- null: Intercept <= 0.
+- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Daily total return is the change of the raw value plus the month's dividend spread evenly over its sessions, never Yahoo's adjusted daily change. Signal at the last session of month m from values published that evening, with the month's dividend estimated by the month before. Order before 4 pm on the first session of m+1, filled at that day's value. If the last trade is under 31 calendar days old, trade on the first session that is at least 31 days after it, provided the latest month-end signal still asks for the change. Out of the fund the money earns DTB3 less 0.10% a year. Years 2001-2015 are shown as replication and decide nothing.
+- data: Yahoo daily fund values; FRED DTB3; Yahoo SPY and IEF; SEC series and class files. · min n: 130
+- pass: Supported (survivors only) if the pooled intercept is >= 1.5% a year with t >= 1.65, survives Holm in the family of three (this test, the ETF twin difference, the junk-to-loan lead), and stays above zero without March to June 2020. Not supported if the upper 90% bound is below 1.5% a year. Otherwise inconclusive.
+- controls: Each class reported alone, without a verdict. 91-day minimum stay as a second line. 131 months give a standard error near 1% a year, so a true 1% cannot be seen. Skip-one-session fill (second session of the month) shows how much rests on the first day after the signal. One signal length, no search. Tax on sales is reported, not charged. The rule's text and hash are stored at registration, so months from 2027-01 on count as its forward record with no second theory.
+- harness: b59_trend_31_days
+- result X-d8ea2cc7: inconclusive — the check of the fund values (T-1213, part A) did not pass, so nothing was read
+- blocked on: T-1213 part A failed on loan funds in 2017, 2018 and 2019 (a lead signal), and its trial says a failure blocks the fund tests. Nothing was read here. Opens if 100 period-end values match shareholder reports (part B, needs a host the SEC answers).
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1209 · fund-trend-minus-etf-trend-same-rule
+
+**Claim.** From 2016-01 to 2026-11 the rule of the test before earns at least 1% a year more alpha on open-end funds than on their ETF twins (BKLN for loans, HYG for junk, HYD for high-yield municipal) after 5 bp a side on the ETFs.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): Does the late value help, or is it plain trend? The same rule on the ETF twin, https://faculty.wharton.upenn.edu/wp-content/uploads/2014/03/Stale-or-Sticky-Stock-Prices_6Oct2006.pdf, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2014/04/0106.pdf, https://efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2017-Athens/papers/EFMA2017_0289_fullpaper.pdf, https://query1.finance.yahoo.com/v8/finance/chart/FFRHX
+- statistic: Difference of the two pooled intercepts, paired by month, block bootstrap with blocks of six months.
+- null: Difference <= 0. Read only in the family of three with Holm.
+- procedure: Run the frozen rule of the trend test, with its corrected 31-day wait, on the fund set and on the ETFs (BKLN for loans, HYG for junk, HYD for high-yield municipal), each with its own signal. ETF trades at the first session's official close, 5 bp a side. Reported lines: fund signal applied to the ETF, and ETF signal applied to the fund.
+- data: As the trend test, plus Yahoo daily bars of BKLN, HYG and HYD. · min n: 130
+- pass: Supported if the difference is >= 1% a year with one-sided p < 0.05 after Holm. 'Trend, not lateness' only if the upper 90% bound of the difference is below 1% a year while the ETF arm's own intercept has t >= 1.65. Otherwise 'cannot tell'.
+- controls: Same months, same minimum stay. Fund cost sits in the value; ETF cost is charged. Run in the same family as the trend test.
+- harness: b59_fund_less_twin
+- result X-dc23a4ad: inconclusive — the check of the fund values (T-1213, part A) did not pass, so nothing was read
+- blocked on: T-1213 part A failed on loan funds in 2017, 2018 and 2019 (a lead signal), and its trial says a failure blocks the fund tests. Nothing was read here. Opens if 100 period-end values match shareholder reports (part B, needs a host the SEC answers).
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1210 · etf-day-move-completed-in-fund-value
+
+**Claim.** For loan, junk and high-yield municipal open-end funds, 2016-01 to 2026-12, the ETF twin's return on day t predicts the fund's value change over t+2 to t+5 with a positive slope, and for loan funds the part after day t is at least a third of the total response.
+
+- kind: market-structure · origin: web sweep 2026-12-30 (stalenav): ETF day moves are finished in the fund value over the next week, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://anderson-review.ucla.edu/wp-content/uploads/2024/05/Zhang-Bond-Fund-Outflow.pdf, https://www.ku.de/fileadmin/160115/Paper/Negative_externalities_of_mutual_fund_instability_Evidence_from_leveraged_loan_funds, https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2014/04/0106.pdf
+- statistic: Slopes at lags 0 to 5 of the class-mean daily value change on the ETF twin's return, by class; sum of lags 2 to 5; and the sum of lags 1 to 5 over the sum of lags 0 to 5. Standard errors Newey-West, 10 lags.
+- null: Sum of lags 2 to 5 <= 0.
+- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Daily total return is the change of the raw value plus the month's dividend spread evenly over its sessions, never Yahoo's adjusted daily change. Regress the class mean on the twin's return at lags 0 to 5, with IEF and SPY at lags 0 and 1. Report 2016-2019, 2020, 2021 to 2022-08 and from 2022-09 on, and lag 1 by itself.
+- data: Yahoo daily fund values and ETF bars; SEC series and class file of 2015. · min n: 2500
+- pass: Sum of lags 2 to 5 > 0 with t >= 3 in at least two of three classes over the whole sample, above zero in the same classes from 2022-09 on, and a loan share after day t >= 1/3.
+- controls: Cent rounding is 11 bp on FFRHX and 19 bp on VWEHX, so own autocorrelation is not used. Placebo: an S&P 500 index fund on SPY must show nothing at lags 2 to 5. An unchanged-value share by fund may be shown as a description. This is a measurement and no instruction to trade: a next-day trade needs a sale within days, which fund policies count as a round trip.
+- harness: b59_day_finished_later
+- result X-e7912f9e: inconclusive — the check of the fund values (T-1213, part A) did not pass, so nothing was read
+- blocked on: T-1213 part A failed on loan funds in 2017, 2018 and 2019 (a lead signal), and its trial says a failure blocks the fund tests. Nothing was read here. Opens if 100 period-end values match shareholder reports (part B, needs a host the SEC answers).
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1211 · junk-fund-month-leads-loan-fund-month
+
+**Claim.** From 2016-01 to 2026-11 the junk class's return over T-bills in month m predicts the loan class's return in m+1 beyond the loan class's own return in m. Holding the loan funds only after a month in which junk funds beat bills earns a positive alpha to loan funds held always.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-30 (stalenav): Junk funds this month, loan funds next month, https://www.ku.de/fileadmin/160115/Paper/Negative_externalities_of_mutual_fund_instability_Evidence_from_leveraged_loan_funds, https://archive.nyu.edu/bitstream/2451/26524/2/FIN-04-017.pdf, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://query1.finance.yahoo.com/v8/finance/chart/FFRHX
+- statistic: Slope of the loan class's return in m+1, from the value of its second session on, on the junk class's return in m with the loan class's own return in m; and the intercept of the rule on loan funds always held.
+- null: Slope <= 0.
+- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Monthly returns from month-end values plus dividends. Signal in the evening of the last session of m: junk class return over T-bills above zero. Order before 4 pm on the first session of m+1. A change waits until 31 calendar days after the last trade, as in the trend test. 2001-2015 is shown as replication of the sign.
+- data: Yahoo monthly returns from daily fund values; FRED DTB3. · min n: 130
+- pass: Slope > 0 with t >= 2.0 with and without March to June 2020, and rule intercept >= 1% a year with t >= 1.65, both after Holm in the family of three.
+- controls: The full-month slope is reported beside the skip version. BKLN as follower on the same signal shows if it survives in a live price.
+- harness: b59_junk_leads_loans
+- result X-0623077c: inconclusive — the check of the fund values (T-1213, part A) did not pass, so nothing was read
+- blocked on: T-1213 part A failed on loan funds in 2017, 2018 and 2019 (a lead signal), and its trial says a failure blocks the fund tests. Nothing was read here. Opens if 100 period-end values match shareholder reports (part B, needs a host the SEC answers).
+- note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1212 · planned-fund-purchase-day-by-etf-move
+
+**Claim.** A buyer who must buy a loan, junk or high-yield municipal fund, and waits up to five sessions while the ETF twin's return over the two sessions to the day before is below zero, pays at least 3 bp less on average than one who buys at once, 2016 to 2026, dividends and T-bill income counted, and saves more than the same rule saves on the ETF itself.
+
+- kind: flow · origin: web sweep 2026-12-30 (stalenav): Pick the day of a purchase you would make anyway, https://ideas.repec.org/a/eee/jfinec/v145y2022i2p296-317.html, https://anderson-review.ucla.edu/wp-content/uploads/2024/05/Zhang-Bond-Fund-Outflow.pdf, https://www.sec.gov/Archives/edgar/data/754915/000174177324003347/c497.htm, https://www.sec.gov/Archives/edgar/data/751199/000075119923000224/filing6983.htm
+- statistic: Mean saving in bp over all start days, and the mean saving in the fund less that in the ETF twin.
+- null: Either mean <= 0, block bootstrap in blocks of one quarter.
+- procedure: Fund list by rule: SEC series and class file of 2015. Series name must match one fixed pattern per class: loan ('floating rate', 'senior loan', 'bank loan', 'leveraged loan'); junk ('high yield', 'high income', 'junk') without municipal, tax or short-term words; high-yield municipal ('high yield' or 'high income' with 'muni' or 'tax'). Exchange-traded, closed-end, leveraged and inverse names out. One share class a series, the one with the longest Yahoo history. If the SEC file cannot be fetched by the runner, use this fallback list, fixed 2026-12-30 before any conditional return was read: loan FFRHX, PRFRX, EIBLX, LFRAX, BFRAX; junk PRHYX, VWEHX, SPHIX, FHIIX; high-yield municipal NHMAX, PRFHX, ABHYX, ORNAX, MMHYX. It is a list of known survivors, so the verdict then says 'hand list, survivors only'. Save the list and its hash before any return is read; report names without data. Daily total return is the change of the raw value plus the month's dividend spread evenly over its sessions, never Yahoo's adjusted daily change. Start one buyer on every session. If the twin's return from the close of t-3 to the close of t-1 is >= 0, buy at day t's value. If not, look again next session, and buy on the fifth session at the latest. Compare with buying on the start day. Waiting money earns bills. Also shown: the version with the ETF return to the close of t (stand-in for 3:50 pm, slight leak), and starts on the first session of the month only.
+- data: Yahoo daily fund values and ETF bars; FRED DTB3. · min n: 2500
+- pass: Pooled saving >= 3 bp with p < 0.05, fund less ETF saving > 0 with p < 0.05, and the saving above zero without 2020.
+- controls: Placebo: the same rule on an S&P 500 index fund with SPY as the twin must save nothing beyond drift. Classes shown apart.
+- harness: b59_wait_to_buy
+- result X-aa442b09: inconclusive — the check of the fund values (T-1213, part A) did not pass, so nothing was read
+- blocked on: T-1213 part A failed on loan funds in 2017, 2018 and 2019 (a lead signal), and its trial says a failure blocks the fund tests. Nothing was read here. Opens if 100 period-end values match shareholder reports (part B, needs a host the SEC answers).
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1217 · kxcoin15m-final-minute-late-longshot-resting-side

@@ -52338,11 +52338,15 @@
     "pass": "90% interval of the first slope inside +-0.25 and second slope > 0 with t >= 3. If the interval crosses +-0.25 without excluding zero, the read is inconclusive. If the interval lies wholly beyond +-0.25 the claim is refuted and a trade test may be registered.",
     "controls": "March to June 2020 in and out. One open five-session window at a time as a check on overlap. The value files stay private."
    },
-   "experiments": [],
+   "experiments": [
+    "b59_value_leads_own_etf"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-291ba66b"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "stalenav",
@@ -52386,11 +52390,15 @@
     "pass": "Supported (survivors only) if the pooled intercept is >= 1.5% a year with t >= 1.65, survives Holm in the family of three (this test, the ETF twin difference, the junk-to-loan lead), and stays above zero without March to June 2020. Not supported if the upper 90% bound is below 1.5% a year. Otherwise inconclusive.",
     "controls": "Each class reported alone, without a verdict. 91-day minimum stay as a second line. 131 months give a standard error near 1% a year, so a true 1% cannot be seen. Skip-one-session fill (second session of the month) shows how much rests on the first day after the signal. One signal length, no search. Tax on sales is reported, not charged. The rule's text and hash are stored at registration, so months from 2027-01 on count as its forward record with no second theory."
    },
-   "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
-   "results": [],
+   "experiments": [
+    "b59_trend_31_days"
+   ],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "T-1213 part A failed on loan funds in 2017, 2018 and 2019 (a lead signal), and its trial says a failure blocks the fund tests. Nothing was read here. Opens if 100 period-end values match shareholder reports (part B, needs a host the SEC answers).",
+   "results": [
+    "X-d8ea2cc7"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "stalenav",
@@ -52434,11 +52442,15 @@
     "pass": "Supported if the difference is >= 1% a year with one-sided p < 0.05 after Holm. 'Trend, not lateness' only if the upper 90% bound of the difference is below 1% a year while the ETF arm's own intercept has t >= 1.65. Otherwise 'cannot tell'.",
     "controls": "Same months, same minimum stay. Fund cost sits in the value; ETF cost is charged. Run in the same family as the trend test."
    },
-   "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
-   "results": [],
+   "experiments": [
+    "b59_fund_less_twin"
+   ],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "T-1213 part A failed on loan funds in 2017, 2018 and 2019 (a lead signal), and its trial says a failure blocks the fund tests. Nothing was read here. Opens if 100 period-end values match shareholder reports (part B, needs a host the SEC answers).",
+   "results": [
+    "X-dc23a4ad"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "stalenav",
@@ -52482,11 +52494,15 @@
     "pass": "Sum of lags 2 to 5 > 0 with t >= 3 in at least two of three classes over the whole sample, above zero in the same classes from 2022-09 on, and a loan share after day t >= 1/3.",
     "controls": "Cent rounding is 11 bp on FFRHX and 19 bp on VWEHX, so own autocorrelation is not used. Placebo: an S&P 500 index fund on SPY must show nothing at lags 2 to 5. An unchanged-value share by fund may be shown as a description. This is a measurement and no instruction to trade: a next-day trade needs a sale within days, which fund policies count as a round trip."
    },
-   "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
-   "results": [],
+   "experiments": [
+    "b59_day_finished_later"
+   ],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "T-1213 part A failed on loan funds in 2017, 2018 and 2019 (a lead signal), and its trial says a failure blocks the fund tests. Nothing was read here. Opens if 100 period-end values match shareholder reports (part B, needs a host the SEC answers).",
+   "results": [
+    "X-e7912f9e"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "stalenav",
@@ -52530,11 +52546,15 @@
     "pass": "Slope > 0 with t >= 2.0 with and without March to June 2020, and rule intercept >= 1% a year with t >= 1.65, both after Holm in the family of three.",
     "controls": "The full-month slope is reported beside the skip version. BKLN as follower on the same signal shows if it survives in a live price."
    },
-   "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
-   "results": [],
+   "experiments": [
+    "b59_junk_leads_loans"
+   ],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "T-1213 part A failed on loan funds in 2017, 2018 and 2019 (a lead signal), and its trial says a failure blocks the fund tests. Nothing was read here. Opens if 100 period-end values match shareholder reports (part B, needs a host the SEC answers).",
+   "results": [
+    "X-0623077c"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "stalenav",
@@ -52578,11 +52598,15 @@
     "pass": "Pooled saving >= 3 bp with p < 0.05, fund less ETF saving > 0 with p < 0.05, and the saving above zero without 2020.",
     "controls": "Placebo: the same rule on an S&P 500 index fund with SPY as the twin must save nothing beyond drift. Classes shown apart."
    },
-   "experiments": [],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
-   "results": [],
+   "experiments": [
+    "b59_wait_to_buy"
+   ],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "T-1213 part A failed on loan funds in 2017, 2018 and 2019 (a lead signal), and its trial says a failure blocks the fund tests. Nothing was read here. Opens if 100 period-end values match shareholder reports (part B, needs a host the SEC answers).",
+   "results": [
+    "X-aa442b09"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "stalenav",
@@ -52626,11 +52650,15 @@
     "pass": "Part A: no class or year with a lead signal, S&P 500 fund peak at lag 0, and adjusted less raw change of at least 20 bp on dividend days with a raw median within one cent of zero. Part A opens the fund tests; a failure blocks them. Part B: at least 98 of 100 match to the cent; until then every verdict says 'values not checked against reports'.",
     "controls": "Capital gain days are true falls in value and are handled apart. A symbol with under 95% of the sessions of its own span is left out by rule. The missing share is reported by class and year and does not decide."
    },
-   "experiments": [],
+   "experiments": [
+    "b59_value_audit"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-0f50e318"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "stalenav",
