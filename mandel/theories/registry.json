@@ -51097,7 +51097,9 @@
     "pass": "slope between 0.85 and 1.15 with its 95% interval inside 0.75 to 1.25, and Brier gain above 0.002 with the lower 95% bound above 0 (a random walk gives 0.0035)",
     "controls": "Errors by UTC day. Missing seconds carry the last trade; windows with 5 or more missing in either averaging minute are dropped and counted. Formula, stamps, sigma and drops fixed before the read. A slope above 1.15 with a good Brier gain points to sigma (fat tails, bounce), not to a broken clock: say so rather than refit. One judged slope and one judged score."
    },
-   "experiments": [],
+   "experiments": [
+    "b60_chance_at_open"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -51244,11 +51246,15 @@
     "pass": "95% interval of the ratio inside -0.10 to +0.10 in the judged sample. If it sits wholly outside, refuted, and the sign is reported",
     "controls": "Candles are stamped by their open time. T-1094's last-minute coefficient is declared as already seen, on windows after runs only. The 10% margin allows for a strike print that trails spot. Reference venue only, no trade. Holm with the next candidate."
    },
-   "experiments": [],
+   "experiments": [
+    "b61_strike_is_one_price"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-63a478a1"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "openhead",
@@ -51292,7 +51298,9 @@
     "pass": "difference at least 0.15 with the lower 95% bound above 0, in windows from 2026-05-04, and the same sign with spot shifted by 1 s. Refuted if the upper bound is below 0.15",
     "controls": "A fixed clock or cache error raises both shares alike and drops out of the difference. Earlier windows check the code. Holm with the placebo test. A pass describes a venue US persons may not use and is only a reason to read T-982."
    },
-   "experiments": [],
+   "experiments": [
+    "b61_quotes_catch_up"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -51536,7 +51544,9 @@
     "pass": "share at 300 s at least 15% with the lower 95% bound above 10%. A random walk gives 20.5% at 300 s and 12.2% at 900 s. Refuted if the upper bound is below 15%",
     "controls": "Levels fixed by the grid. One touch per level and month. Bootstrap by day, since one move can cross several levels; the row with only the first level of each day is printed. A single exchange spikes more than an index, which flatters the share. A pass is a warning about reading a chart. It is not a price test: that needs the venue's books at the moment of the touch."
    },
-   "experiments": [],
+   "experiments": [
+    "b60_touch_without_average"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -52702,11 +52712,15 @@
     "pass": "difference >= +0.003 with a day-clustered lower 95% bound above 0, and positive in all four coins",
     "controls": "Index candle stamped t only. T-1187's one-second shift rows repeated. One judged look (20 s). T-1187 used these settlements once, so this compares two formulas and is not a fresh sample. Reading fixed now: a pass says a public feed is the worse input. It does not say the feed caused T-976's loss, because T-976's chance already carried the 1 basis point in its spread; a buyer who trades only where he differs from a better price loses in any case. If the pooled difference passes but one coin does not, the verdict is not supported and the coin is named."
    },
-   "experiments": [],
+   "experiments": [
+    "b60_public_feed"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-a6bd2da3"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "lateaverage",
@@ -52750,7 +52764,9 @@
     "pass": "ratio >= 1.5 with a day-block lower 95% bound above 1.0, on at least 5,000 windows and at least 25 expected losses, and above 1 in both years",
     "controls": "No venue price or result. Windows with 5 or more missing seconds in either minute are dropped and counted; a missing second carries the last trade. A second row with sigma from the last 5 minutes separates a slow volatility estimate from fat tails. A simulated random walk through the same code must give a ratio of 1 first. The bootstrap draws whole days, since the four coins jump together."
    },
-   "experiments": [],
+   "experiments": [
+    "b60_sure_windows"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -52798,7 +52814,9 @@
     "pass": "90% interval of A inside 0.90 to 1.10. B is a gate, not a claim: its lower 95% bound must be above 1.10, or A is not read",
     "controls": "B is the clock check. Placebo marks 7 minutes off the quarter hour, run the same way: their A must also lie inside the band, or the hour before is the problem and not the averaging minute. If the ratio of sums and the median of days disagree on the band, the result is inconclusive."
    },
-   "experiments": [],
+   "experiments": [
+    "b60_averaging_minute"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -53132,11 +53150,15 @@
     "pass": "At least three of four same-coin errors with a 90% interval inside plus or minus 0.75c, and at least two of three cross-coin errors above 0.5c in size with a 95% interval that excludes zero",
     "controls": "Later weeks were read before for other questions, never for K. Noise and counts, no means, were looked at to set these bars. Windows with a book frozen for ten seconds are dropped. Placebo: K between two random halves of the same coin and period must agree within two standard errors in at least three of four coins, else inconclusive. A pass says corrections are fitted per market, for these two simulated rules only."
    },
-   "experiments": [],
+   "experiments": [
+    "b61_correction_carries"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-2dac422b"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "papergap",
@@ -53180,11 +53202,15 @@
     "pass": "Both 90% intervals inside their bands. If only D2 fails, weak-close paper entries are corrected by D2 and other entries are not",
     "controls": "Standard deviations and counts, no means, were seen before the bands were set. Print 2016 to 2020 and 2021 to 2026 apart; a bias is only named if both have the same sign. The paper journal is spent, since it was read while this was written. An interval that merely spills over the band is 'not shown equal', not 'biased'."
    },
-   "experiments": [],
+   "experiments": [
+    "b60_paper_clock"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-7b4cced0"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "papergap",
@@ -53465,11 +53491,15 @@
     "pass": "Summed coefficient's one-sided 95% upper bound below 0.10 over all weeks, point estimate below 0.10 in both halves, and mean fall-window loss under 0.25% over all windows (at least 15).",
     "controls": "Two-week returns as a second check for staleness. Placebo: BIL-like fund SGOV should give about zero. No claim about profit. One surviving fund; say so in the verdict."
    },
-   "experiments": [],
+   "experiments": [
+    "b60_spac_fund"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-75119598"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "spactrust",

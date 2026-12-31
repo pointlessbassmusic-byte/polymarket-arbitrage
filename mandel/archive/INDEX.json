@@ -78028,6 +78028,356 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history--N225": {
+   "name": "daily-history--N225",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history--N225.jsonl.gz",
+   "created_at": "2026-12-31T06:59:53.797146+00:00",
+   "rows": 15238,
+   "bytes": 529178,
+   "sha256": "e16fa876d2b1baa98789e411c4ae88b3a11da7ed97d867166994e74578b3720e",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/^N225?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events--N225; meta {\"currency\": \"JPY\", \"exchangeName\": \"OSA\", \"exchangeTimezoneName\": \"Asia/Tokyo\", \"firstTradeDate\": -157420800, \"instrumentType\": \"INDEX\", \"longName\": \"Nikkei 225\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events--N225": {
+   "name": "daily-events--N225",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events--N225.jsonl.gz",
+   "created_at": "2026-12-31T06:59:53.915165+00:00",
+   "rows": 0,
+   "bytes": 61,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/^N225?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history--N225); available_at = the ex-date bar time; meta {\"currency\": \"JPY\", \"exchangeName\": \"OSA\", \"exchangeTimezoneName\": \"Asia/Tokyo\", \"firstTradeDate\": -157420800, \"instrumentType\": \"INDEX\", \"longName\": \"Nikkei 225\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-SPAQ": {
+   "name": "daily-history-SPAQ",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-SPAQ.jsonl.gz",
+   "created_at": "2026-12-31T06:59:55.474787+00:00",
+   "rows": 983,
+   "bytes": 35047,
+   "sha256": "176d733a5d57c82f936a300babb234585e829e9bc2f053270d80149651bacdf4",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SPAQ?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-SPAQ; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1675089000, \"instrumentType\": \"ETF\", \"longName\": \"Horizon Kinetics SPAC Active ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-SPAQ": {
+   "name": "daily-events-SPAQ",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-SPAQ.jsonl.gz",
+   "created_at": "2026-12-31T06:59:55.534590+00:00",
+   "rows": 4,
+   "bytes": 288,
+   "sha256": "4e6a18114b1d6d748842e3edbf7086c312b5882004a3876d4161a0216af4f587",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SPAQ?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-SPAQ); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1675089000, \"instrumentType\": \"ETF\", \"longName\": \"Horizon Kinetics SPAC Active ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-SPCK": {
+   "name": "daily-history-SPCK",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-SPCK.jsonl.gz",
+   "created_at": "2026-12-31T06:59:57.511052+00:00",
+   "rows": 1515,
+   "bytes": 51355,
+   "sha256": "9c0e4385ce1e5c91a47d33e93c8dc665cfb14d798e9de309016a454babaa0fcd",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SPCK?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-SPCK; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1608129000, \"instrumentType\": \"ETF\", \"longName\": \"SPAC and New Issue ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-SPCK": {
+   "name": "daily-events-SPCK",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-SPCK.jsonl.gz",
+   "created_at": "2026-12-31T06:59:57.576293+00:00",
+   "rows": 7,
+   "bytes": 354,
+   "sha256": "f007ae8488de75c4d04c774719e5a38d03b579680b698d4b448bd8612e0c6566",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SPCK?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-SPCK); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1608129000, \"instrumentType\": \"ETF\", \"longName\": \"SPAC and New Issue ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "binance-1s-ETHUSDT-2026-06": {
+   "name": "binance-1s-ETHUSDT-2026-06",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-ETHUSDT-2026-06.jsonl.gz",
+   "created_at": "2026-12-31T07:00:04.829078+00:00",
+   "rows": 30,
+   "bytes": 1715071,
+   "sha256": "a43bedfd2d7a3523ef236c8aec440b4043b7234f61e9a2820c184319632acab3",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days ETHUSDT 2026-06 2026-06 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-ETHUSDT-2026-07": {
+   "name": "binance-1s-ETHUSDT-2026-07",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-ETHUSDT-2026-07.jsonl.gz",
+   "created_at": "2026-12-31T07:00:18.614987+00:00",
+   "rows": 31,
+   "bytes": 1499990,
+   "sha256": "57adf024dda1c7f473478110ce1419eb5abd733119df511def51afdf761e6e80",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days ETHUSDT 2026-07 2026-07 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-ETHUSDT-2026-08": {
+   "name": "binance-1s-ETHUSDT-2026-08",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-ETHUSDT-2026-08.jsonl.gz",
+   "created_at": "2026-12-31T07:00:31.488704+00:00",
+   "rows": 31,
+   "bytes": 1388850,
+   "sha256": "0008a93c1dfba734e289a46e7a24ca83c1ef6aa1aa4f54cf9e4e3c15e731c3b9",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days ETHUSDT 2026-08 2026-08 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-ETHUSDT-2026-09": {
+   "name": "binance-1s-ETHUSDT-2026-09",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-ETHUSDT-2026-09.jsonl.gz",
+   "created_at": "2026-12-31T07:00:45.240430+00:00",
+   "rows": 30,
+   "bytes": 1500625,
+   "sha256": "0507d4b128b98fe4a9945576fb2ccf0f5d16a174c11941a1495879408f95c1a2",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days ETHUSDT 2026-09 2026-09 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-ETHUSDT-2026-10": {
+   "name": "binance-1s-ETHUSDT-2026-10",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-ETHUSDT-2026-10.jsonl.gz",
+   "created_at": "2026-12-31T07:00:58.042583+00:00",
+   "rows": 31,
+   "bytes": 1485688,
+   "sha256": "9baec4ac510b0717f03dda232addbb4518da4a5cf85144974ebd0ab2561161f5",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days ETHUSDT 2026-10 2026-10 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-ETHUSDT-2026-11": {
+   "name": "binance-1s-ETHUSDT-2026-11",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-ETHUSDT-2026-11.jsonl.gz",
+   "created_at": "2026-12-31T07:01:11.853240+00:00",
+   "rows": 30,
+   "bytes": 1797125,
+   "sha256": "c7feb5b0346aed57e097b68cdf31aee3e22385c1db8db89f5507381086d8d576",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days ETHUSDT 2026-11 2026-11 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "daily-history--STI": {
+   "name": "daily-history--STI",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history--STI.jsonl.gz",
+   "created_at": "2026-12-31T07:01:12.038426+00:00",
+   "rows": 9749,
+   "bytes": 344941,
+   "sha256": "21d7586bd87e97194f8c815a7f0afe4984d35ec435d7b5c6fece4306e40f0c2c",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/^STI?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events--STI; meta {\"currency\": \"SGD\", \"exchangeName\": \"SES\", \"exchangeTimezoneName\": \"Asia/Singapore\", \"firstTradeDate\": 567651600, \"instrumentType\": \"INDEX\", \"longName\": \"STI Index\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events--STI": {
+   "name": "daily-events--STI",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events--STI.jsonl.gz",
+   "created_at": "2026-12-31T07:01:12.219248+00:00",
+   "rows": 0,
+   "bytes": 60,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/^STI?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history--STI); available_at = the ex-date bar time; meta {\"currency\": \"SGD\", \"exchangeName\": \"SES\", \"exchangeTimezoneName\": \"Asia/Singapore\", \"firstTradeDate\": 567651600, \"instrumentType\": \"INDEX\", \"longName\": \"STI Index\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "binance-1s-ETHUSDT-2026-12": {
+   "name": "binance-1s-ETHUSDT-2026-12",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-ETHUSDT-2026-12.jsonl.gz",
+   "created_at": "2026-12-31T07:01:26.082901+00:00",
+   "rows": 28,
+   "bytes": 1833791,
+   "sha256": "3fa9b16f8a6f0f580bf8cd78c82841d2aa7ec9ff9b97f54045c4763cd6d059bd",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days ETHUSDT 2026-12 2026-12 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-SOLUSDT-2025-01": {
+   "name": "binance-1s-SOLUSDT-2025-01",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-SOLUSDT-2025-01.jsonl.gz",
+   "created_at": "2026-12-31T07:01:41.573936+00:00",
+   "rows": 31,
+   "bytes": 1509838,
+   "sha256": "d37bb403281ac457cb84fe9597e5297b84c2c058b45bbb92498f3e100f53dc70",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days SOLUSDT 2025-01 2025-01 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-SOLUSDT-2025-02": {
+   "name": "binance-1s-SOLUSDT-2025-02",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-SOLUSDT-2025-02.jsonl.gz",
+   "created_at": "2026-12-31T07:01:55.069524+00:00",
+   "rows": 28,
+   "bytes": 1316455,
+   "sha256": "4d32fc4ba08c0a909943a84f8bce24bcc42368f9bde49ba74d0ae5ddb77cd41a",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days SOLUSDT 2025-02 2025-02 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-SOLUSDT-2025-03": {
+   "name": "binance-1s-SOLUSDT-2025-03",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-SOLUSDT-2025-03.jsonl.gz",
+   "created_at": "2026-12-31T07:02:09.045690+00:00",
+   "rows": 31,
+   "bytes": 1236913,
+   "sha256": "84cec8aa50dd6e27bd6238b486f55a83ec96f33f0eec160c920e4059c7dd3e67",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days SOLUSDT 2025-03 2025-03 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "binance-1s-SOLUSDT-2025-04": {
+   "name": "binance-1s-SOLUSDT-2025-04",
+   "kind": "data",
+   "path": "mandel/archive/data/binance-1s-SOLUSDT-2025-04.jsonl.gz",
+   "created_at": "2026-12-31T07:02:22.810924+00:00",
+   "rows": 30,
+   "bytes": 1142920,
+   "sha256": "3cfa933a65a44fa264a77b91f11339b13679cc0dc2a1075417b2cb5eb00c6d65",
+   "tags": [
+    "1s",
+    "binance",
+    "local-only"
+   ],
+   "recipe": "mandel.data.binance_second_days SOLUSDT 2025-04 2025-04 2026-12-28",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
   }
  }
 }
