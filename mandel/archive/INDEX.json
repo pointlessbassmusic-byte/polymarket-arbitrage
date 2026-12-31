@@ -76265,6 +76265,26 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "value = {coin, end (window end, unix s), close: 3700 one-second closes stamped end-3700 .. end-1}"
+  },
+  "t1075-closes-navs-2026-12-30": {
+   "name": "t1075-closes-navs-2026-12-30",
+   "kind": "data",
+   "path": "mandel/archive/data/t1075-closes-navs-2026-12-30.jsonl.gz",
+   "created_at": "2026-12-31T01:18:00.963721+00:00",
+   "rows": 23,
+   "bytes": 1148,
+   "sha256": "ba35402ff1bef3588f0fdfd84acd858f03d97d1d98bf0abae90ecf2c1600bcf1",
+   "tags": [
+    "T-1075",
+    "muni",
+    "yahoo"
+   ],
+   "recipe": "python3 -m mandel.data.muni_january_record 2026-12-30 (Yahoo daily charts, five days back)",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": {
+    "value": "symbol, of, day, posted, price, how, newest_day, venue_time, read_at"
+   }
   }
  }
 }
