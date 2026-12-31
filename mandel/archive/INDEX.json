@@ -76305,6 +76305,45 @@
    "schema": {
     "value": "symbol, ratio (new shares per old), numerator, denominator"
    }
+  },
+  "coinbase-1m-bounce-days-2026-12-31": {
+   "name": "coinbase-1m-bounce-days-2026-12-31",
+   "kind": "data",
+   "path": "mandel/archive/data/coinbase-1m-bounce-days-2026-12-31.jsonl.gz",
+   "created_at": "2026-12-31T06:33:36.613065+00:00",
+   "rows": 102332,
+   "bytes": 1572714,
+   "sha256": "87e28ee016b76eb7e58d72956c191e14d4a71e8af6ec13b437307e3a541fb3ce",
+   "tags": [
+    "T-1178",
+    "coinbase",
+    "minutes"
+   ],
+   "recipe": "python3 -m mandel.data.coinbase_minute_days",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": {
+    "value": "t (open second), ohlc, day"
+   }
+  },
+  "hyperliquid-perp-names-2026-12-31": {
+   "name": "hyperliquid-perp-names-2026-12-31",
+   "kind": "data",
+   "path": "mandel/archive/data/hyperliquid-perp-names-2026-12-31.jsonl.gz",
+   "created_at": "2026-12-31T06:33:36.679280+00:00",
+   "rows": 235,
+   "bytes": 1293,
+   "sha256": "30a37082f149110aeafb1cc7f993ee8dfe5540931f5cf5657cc077a5c1761132",
+   "tags": [
+    "T-1175",
+    "reference-only"
+   ],
+   "recipe": "python3 -m mandel.data.coinbase_minute_days (public info meta, names only)",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": {
+    "value": "delisted"
+   }
   }
  }
 }

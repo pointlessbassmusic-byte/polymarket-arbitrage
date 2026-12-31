@@ -50576,11 +50576,16 @@
     "pass": "Precondition: G_raw > 0 with one-sided p < 0.05; otherwise the result is inconclusive, since there is nothing to split. Pass: D < 0 with one-sided p < 0.05. If D > 0 with one-sided p < 0.05, record that the auction is a separate effect in those years. Anything else is inconclusive.",
     "controls": "The three-session month end was picked by the public study after seeing its chart. Quarter ends are shown apart. The standard error of D is near 4 bp before clustering, so a middling share cannot be settled."
    },
-   "experiments": [],
+   "experiments": [
+    "b57_month_end_or_auction"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-ae6957e4",
+    "X-e8e1be5e"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "auctioncycle",
@@ -50782,11 +50787,15 @@
     "pass": "Mean per entry day > 0 and excess over random dates > 0, each with a 95% lower bound > 0; both date halves positive; the group without an offshore perp has a positive mean.",
     "controls": "One floor judged; $100,000 and $5 million reported. A trade-level t is not allowed. The random dates use the month's later days, so they are a yardstick and not a trade. Reported lines decide nothing."
    },
-   "experiments": [],
+   "experiments": [
+    "b57_unseen_coins"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-5158b37d"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "bounceshort",
@@ -50829,11 +50838,15 @@
     "pass": "Mean > 0 with the month-clustered 95% lower bound > 0 under both exit bounds, and both coins positive. If the two-month-clustered bound is not above 0 the verdict is inconclusive.",
     "controls": "Decomposition of seen data, not a new confirmation. One hedge size judged."
    },
-   "experiments": [],
+   "experiments": [
+    "b57_bitcoin_hedge"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-ec0d4998"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "bounceshort",
@@ -50877,11 +50890,15 @@
     "pass": "A minus B > 0 with a month-block 95% lower bound > 0, and A above the 95th percentile of the shifted-date draws.",
     "controls": "Power: with a 12.4% spread and about 113 against 199 trades the standard error is at least 1.5 points before clustering, so only a gap near 3 points or more can pass. A point gap at or below 0 is the informative result: the rule is then a trend short. Seen data for cell A."
    },
-   "experiments": [],
+   "experiments": [
+    "b57_bounce_needed"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-595a400d"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "bounceshort",
@@ -50925,11 +50942,15 @@
     "pass": "Month-clustered 95% lower bound > 0.",
     "controls": "A fail changes what the rule is worth after cost, not T-556's record at its own cost. Coinbase minutes stand in for a thinner perp book, so the slip is a floor. DOGE and SHIB perp fees are assumed equal to the BTC and SOL fills."
    },
-   "experiments": [],
+   "experiments": [
+    "b57_real_costs"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-8df9d0d7"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "bounceshort",
@@ -51024,11 +51045,15 @@
     "pass": "At least 25 trades and mean > 0 with one-sided t >= 1.65. Mean > 0 below that t: inconclusive. Mean <= 0: not supported.",
     "controls": "Power: 28 trades at a 12.4% spread give a standard error of about 2.3 points, so a true +2.4% passes about three times in ten. No US venue offered this short then. Do not pool with T-556 after seeing the sign."
    },
-   "experiments": [],
+   "experiments": [
+    "b57_dogecoin_early"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "inconclusive",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-2b32a85c"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "bounceshort",
@@ -51592,9 +51617,11 @@
     "b55_after_forward_split"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-e5fc3b9a"
+   ],
    "parent": "T-309",
    "notes": "pre-registered 2026-12-30 before any result. Prior 0.08. A pass earns a forward paper record, not money."
   },

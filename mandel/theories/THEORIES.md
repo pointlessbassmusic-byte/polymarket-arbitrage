@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `2f146143e25ce23d`). 1167 theories. supported 100, not_supported 416, inconclusive 82, untested 164, blocked 377, parked 28.
+Rendered from `registry.json` (hash `8465c1a6a560ac15`). 1167 theories. supported 100, not_supported 420, inconclusive 85, untested 157, blocked 377, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -1561,7 +1561,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-88674680: supported — with 30 s left the exact chance scores 0.0107 and spot against strike 0.0233 on 1998 real settlements: -0.0125 (upper end -0.0103); by coin btc -0.0107, eth -0.0169, sol -0.0110, xrp -0.0115; 3 ties. Checks the formula only, no price
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (416)
+## Not Supported (420)
 
 ### T-02 · longshot-bias
 
@@ -7931,6 +7931,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-90f8a505: not_supported — single-coin trusts bought 10% or more behind their coin, 20 sessions, against the coin after 2%: -3.93% a trade (median -2.78%, t -2.0, 299 trades in 95 months), halves -4.32% and -3.60%, without the best trust -5.21%; the trust alone -0.06%
 - note: pre-registered 2026-12-29 before any result. Prior 0.2. A pass earns a forward paper record, not money.
 
+### T-1171 · late-month-auction-recovery-month-end-share
+
+**Claim.** Over 1991-01 to 2010-05, adding a flag for the last three sessions of the month removes more than half of the after-minus-before gap in the synthetic 5-year Treasury return around 5-year note auctions.
+
+- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): Late-month auction recovery is the month-end index bid, https://ohlcv.io/posts/treasury-auction-cycle/, https://ifr.hkust.edu.hk/uploads/upload/files/20250212/f5cba4b7e2aa3ada8477ad2fc38fab02.pdf, https://www.fmg.ac.uk/sites/default/files/publications/DP684.pdf
+- statistic: Daily synthetic 5-year return regressed on flags for sessions 1 to 5 before and 1 to 5 after a 5-year auction (the auction day has its own flag). G_raw = after minus before, summed over five sessions, in bp. G_adj = the same with the month-end flag added. Test statistic D = G_adj - 0.5 x G_raw.
+- null: D >= 0: the auction keeps at least half of its gap. Block bootstrap by calendar month.
+- procedure: Synthetic return from FRED DGS5 with T-574's method. Nominal 5-year auctions only. Judge 1991-01 to 2010-05. Report 2010-06 onward as an already published replication and not as evidence. Two-session and one-session month-end flags are reported beside the main one. Repeat with DGS5 changes on the auction day and the session after left out, since the benchmark note can switch then. No trade and no cost.
+- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first); fred-DGS5 (archive) · min n: 190
+- pass: Precondition: G_raw > 0 with one-sided p < 0.05; otherwise the result is inconclusive, since there is nothing to split. Pass: D < 0 with one-sided p < 0.05. If D > 0 with one-sided p < 0.05, record that the auction is a separate effect in those years. Anything else is inconclusive.
+- controls: The three-session month end was picked by the public study after seeing its chart. Quarter ends are shown apart. The standard error of D is near 4 bp before clustering, so a middling share cannot be settled.
+- harness: b57_month_end_or_auction
+- result X-ae6957e4: inconclusive — 5-year notes around their auctions, 1991 to 2010-05 (199 auctions): after less before +31.8 bp (p 0.000); with the last three sessions of the month taken out +28.9 bp (+15.5 to +42.3); D +12.9 bp, se 3.8, p 1.000 below zero and 0.000 above
+- result X-e8e1be5e: not_supported — 5-year notes around their auctions, 1991 to 2010-05 (199 auctions): after less before +31.8 bp (p 0.000); with the last three sessions of the month taken out +28.9 bp (+15.5 to +42.3); D +12.9 bp, se 3.8, p 1.000 below zero and 0.000 above
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1172 · tips-auction-concession-tip-vs-ief
 
 **Claim.** From the close of the day a TIPS auction is announced to the close of the session before it, TIP hedged with IEF returns at least 6 bp less than in same-weekday windows of equal length with no TIPS auction pending, over 2014-01 to 2026-12, CPI windows excluded.
@@ -7978,6 +7994,36 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-77b3300a: not_supported — IEF over the two sessions after 7 to 30-year auctions per SD of bid-to-cover surprise, 2014 to 2026-10: -2.5 bp (SE 3.4, p 0.77 and 0.69, 526 days); halves +5.7 and -8.5; trade line net -6.0 bp (n 223)
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1175 · bounceshort-frozen-rule-unseen-coins-dead-included
+
+**Claim.** On Coinbase USD coins outside the desk's 18 meme coins and 14 Kalshi alts, 2021-01 to 2026-11, T-556's rule unchanged earns a positive mean net return per entry day and more than ordinary shorts in the same coins and months.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): The frozen rule on coins the desk never tried, dead coins included, https://www.cerge-ei.cz/pdf/wp/Wp730.pdf, https://ideas.repec.org/a/eee/finana/v78y2021ics1057521921002349.html, https://ideas.repec.org/a/eee/finana/v94y2024ics1057521924001509.html, https://alexandria.unisg.ch/handle/20.500.14171/108037
+- statistic: Mean over entry days of the equal-weight net return of that day's trades; and the same mean less the average of random-date shorts (same coin, same calendar month, same exits and costs). 14-day block bootstrap for both.
+- null: Either mean <= 0.
+- procedure: 1. Every archived Coinbase USD product except BTC, ETH, stable, wrapped, staked and gold coins, the 18 meme coins and the 14 alts. 2. Eligible if trailing 30-day median dollar volume is at least $1 million on bars before entry. 3. T-556 with each coin's own expanding terciles (120 days), next 00:00 UTC open, -20% target, +10% stop first, 14 days, one trade per coin. 4. A coin that stops trading exits at its last close, counted apart. 5. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 6. Yardstick: 200 random-date shorts per trade. 7. Report coins without a Hyperliquid perp apart (list read as a reference only), survivors against all coins, and above against below the day's median dollar volume.
+- data: Mandel archive coinbase-daily-<COIN>-USD (from the keyless Coinbase Exchange candles endpoint). · min n: 600
+- pass: Mean per entry day > 0 and excess over random dates > 0, each with a 95% lower bound > 0; both date halves positive; the group without an offshore perp has a positive mean.
+- controls: One floor judged; $100,000 and $5 million reported. A trade-level t is not allowed. The random dates use the month's later days, so they are a yardstick and not a trade. Reported lines decide nothing.
+- harness: b57_unseen_coins
+- result X-5158b37d: not_supported — T-556's rule on 244 coins it never saw: +0.39% an entry day after costs (-0.78 to +1.59; 2761 trades, 620 days), halves -0.85% and +1.28%; against random shorts of the same coin and month -0.01 points (-0.97 to +0.95); coins with no offshore perpetual +0.84% (1316 trades)
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1178 · bounceshort-full-cost-ten-bp-and-slipping-stop
+
+**Claim.** At 10 bp a side, 5 bp from mid a side, funding paid, and stops filled at the worst price of the minute after the touch, T-556's mean net return keeps a month-clustered 95% lower bound above zero.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Full cost: ten basis points a side and a stop that can slip, https://help.kalshi.com/en/articles/19008082, https://docs.kalshi.com/margin-rest/fees/get-fee-tier-rates.md, https://link.springer.com/article/10.1007/s11408-025-00474-9, https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf
+- statistic: Mean net per trade at full cost, month-clustered; plus mean and worst excess of the stop fill over +10%.
+- null: Lower bound <= 0.
+- procedure: 1. T-556's 109 trades and dates, frozen. 2. For each trade that hits a barrier, pull Coinbase one-minute candles for that day; also check days that touched both. 3. Stop fill = the highest price of the minute after the first touch; target fill = the target only if a later minute trades 5 bp through it, else the trade goes on. 4. Funding: 0.01% per 8 hours paid. 5. Bootstrap with 100,000 draws and a fixed seed. 6. Report the round-trip cost at which the mean and the lower bound reach zero, and the mean and worst stop slip.
+- data: Archive daily bars; Coinbase one-minute candles for 44 stop days and 26 target days (keyless; some DOGE months are already archived). · min n: 100
+- pass: Month-clustered 95% lower bound > 0.
+- controls: A fail changes what the rule is worth after cost, not T-556's record at its own cost. Coinbase minutes stand in for a thinner perp book, so the slip is a floor. DOGE and SHIB perp fees are assumed equal to the BTC and SOL fills.
+- harness: b57_real_costs
+- result X-8df9d0d7: not_supported — T-556's trades with stops and targets filled from minutes and 30 bp a round trip: +2.07% a trade (-0.25 to +4.31, 109 trades); stops filled 0.45 points past the level on average, 4.1 at worst (44 stops); the low end reaches zero at 5 bp a round trip, the mean at 237
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1191 · large-bond-day-then-rate-sensitive-shares
 
 **Claim.** After a day on which TLT moves 1.5 standard deviations or more, an equal basket of property, utility and homebuilder funds (VNQ, XLU, ITB), less its SPY beta, goes on in the direction of the bond move over the next three sessions by more than a 0.1% trading cost, 2007 to 2026.
@@ -7993,7 +8039,22 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-db2f93a7: not_supported — property, utility and homebuilder funds less their SPY beta, 3 sessions in the direction of a large day in TLT, after 0.1%: +0.08% a trade (t 0.9, 492 trades), halves -0.00% and +0.16%; after bonds up +0.06%, down +0.09%
 - note: pre-registered 2026-12-30 before any result. Prior 0.07. A pass earns a forward paper record, not money.
 
-## Inconclusive (82)
+### T-1192 · after-forward-split-twenty-sessions
+
+**Claim.** S&P 500 members that split 3-for-2 or more beat the average member by more than a 0.2% trading cost over the 20 sessions from the open after the first day at the new price, 2005 to 2026.
+
+- kind: underlying-strategy · origin: own idea 2026-12-30, T-309, T-691
+- statistic: mean return less the average member's less 0.2%, clustered by month
+- null: mean at or below zero, or t below 2.24
+- procedure: mandel/experiments/batch55_own_ideas.py, sha256 54bbddfdfb497bb63bb561cca65dd644dd98773e51ae87a67e3dd7191b166898. Entry at the open one session after the split date, exit 20 closes on. Members as of the split date.
+- data: Yahoo daily bars and split events; membership lists on disk. · min n: 150
+- pass: mean and median above zero, t at least 2.24, both halves above zero and above zero from 2015.
+- controls: Members that Yahoo no longer serves are missing. Companies split after a run-up, so momentum may explain a pass; the 20 sessions up to the split are printed.
+- harness: b55_after_forward_split
+- result X-e5fc3b9a: not_supported — S&P 500 members after a forward split of 3-for-2 or more, 20 sessions from the next open, over the average member after 0.2%: -0.99% (median -0.45%, t -1.8, 185 splits), halves -1.34% and -0.65%, from 2015 -0.60%; the 20 sessions up to the split +1.12%
+- note: pre-registered 2026-12-30 before any result. Prior 0.08. A pass earns a forward paper record, not money.
+
+## Inconclusive (85)
 
 ### T-01 · market-prices-beat-the-coin
 
@@ -9222,6 +9283,36 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result origin/kalshi/status e2ccc8d, t1163.json
 - note: pre-registered 2026-12-28 before any price was read. Prior 0.06. The same read counts exact ties for the first stage of T-1041.
 
+### T-1176 · bounceshort-doge-shib-net-of-long-bitcoin
+
+**Claim.** T-556's DOGE and SHIB trades, each paired with a bitcoin long of half the dollar size opened and closed on the same bars, still earn a positive mean net return.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): The DOGE and SHIB short, net of a long bitcoin position, https://ideas.repec.org/a/eee/finana/v94y2024ics1057521924001509.html, https://cowles.yale.edu/sites/default/files/2022-10/LiuTsyvinskiWu2019%20COMMON%20RISK%20FACTORS.pdf, https://www.cerge-ei.cz/pdf/wp/Wp730.pdf
+- statistic: Mean net return per pair trade, month-clustered studentized bootstrap; also with two-month clusters.
+- null: Mean <= 0.
+- procedure: 1. T-556's 109 trades, frozen. 2. For each, long BTC-USD at half the short's dollars from the same UTC open to the short's exit bar. On a barrier exit use that day's BTC close and, as the other bound, its open. 3. Reported: hedges of 0 and 1, and the regression of trade return on bitcoin return with its intercept. 4. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours on the coin leg; 10 bp a side plus 1 bp on the bitcoin leg. 5. Split the total into the bitcoin part and the coin's own part.
+- data: coinbase-daily-DOGE-USD, coinbase-daily-SHIB-USD, coinbase-daily-BTC-USD (archive). · min n: 100
+- pass: Mean > 0 with the month-clustered 95% lower bound > 0 under both exit bounds, and both coins positive. If the two-month-clustered bound is not above 0 the verdict is inconclusive.
+- controls: Decomposition of seen data, not a new confirmation. One hedge size judged.
+- harness: b57_bitcoin_hedge
+- result X-ec0d4998: inconclusive — DOGE and SHIB shorts with half as much bitcoin bought: +2.07% a pair (+0.26 to +3.83), with bitcoin sold at the exit day's open +1.83% (low end -0.21); two-month clusters low end +0.04; unhedged +2.43%; slope on bitcoin -1.20, intercept +1.82%; 109 trades
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1177 · bounceshort-against-fallen-coin-without-a-bounce
+
+**Claim.** Shorting DOGE and SHIB after a bottom-third three-day return that includes a top-third last day earns more than shorting them after a bottom-third three-day return with no such bounce, and more than random-date shorts from the same month.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Does the bounce matter, or only the fall?, https://ideas.repec.org/a/eee/finana/v78y2021ics1057521921002349.html, https://centaur.reading.ac.uk/99101/1/MAX%20Momentum.R1.pdf, https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0022109024000747, https://ideas.repec.org/a/spr/fininn/v7y2021i1d10.1186_s40854-021-00291-9.html
+- statistic: Difference in mean net 14-day trade return, bounce days minus falling days without a bounce, by month-block bootstrap.
+- null: Difference <= 0.
+- procedure: 1. T-556's pooled expanding terciles. 2. Cell A: three-day bottom third and one-day top third. Cell B: three-day bottom third and one-day in the other two thirds. 3. Same entry, barriers, one trade per coin per 14 days inside each cell, costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 4. Null for A: move all signal dates of both coins by one common random offset of 60 to 1,500 days, wrapping round each coin's own history, 10,000 draws. 5. Reported: A minus B inside calendar quarters; the best studentized mean of all nine cells under the same shifts; the same contrast on the unseen coins.
+- data: coinbase-daily-DOGE-USD, coinbase-daily-SHIB-USD; the unseen-coin set. · min n: 100
+- pass: A minus B > 0 with a month-block 95% lower bound > 0, and A above the 95th percentile of the shifted-date draws.
+- controls: Power: with a 12.4% spread and about 113 against 199 trades the standard error is at least 1.5 points before clustering, so only a gap near 3 points or more can pass. A point gap at or below 0 is the informative result: the rule is then a trend short. Seen data for cell A.
+- harness: b57_bounce_needed
+- result X-595a400d: inconclusive — after a three-day fall with a bounce the DOGE and SHIB shorts made +2.43% (109), without a bounce +1.49% (196): difference +0.95 points (-1.44 to +3.32); moved dates +0.70% on average, 95th percentile +2.52%; on the unseen coins +0.74% against +0.68%, difference +0.05 (-1.33 to +1.39)
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1179 · bounceshort-twenty-four-candle-clocks
 
 **Claim.** Built from the 23 other UTC start hours, T-556's rule on DOGE and SHIB earns a positive mean net return averaged over the 23 clocks.
@@ -9235,6 +9326,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: One test, never 23 confirmations: the independent sample is still about 109 trades. If the average is less than half of the 00:00 mean, say that midnight was a lucky cut.
 - harness: b53_bounce_clocks
 - result X-30f5b399: inconclusive — bounce-short on DOGE and SHIB at 30 bp a round trip and funding paid, 23 other day starts: +1.06% a trade (-0.63 to +2.71), 21 of 23 above zero; midnight UTC +2.55%, rank 1 of 24; about 111 trades a clock
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1180 · bounceshort-doge-before-2021-june-unseen-mania
+
+**Claim.** From 2018 to 2021-05, before either sample, T-556's rule on dogecoin alone earns a positive mean net return per trade.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Dogecoin before the search: 2019 to May 2021, https://link.springer.com/article/10.1007/s11408-025-00474-9, https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf, https://arxiv.org/pdf/2510.14435v4, https://centaur.reading.ac.uk/99101/1/MAX%20Momentum.R1.pdf
+- statistic: Mean net return per trade, month-clustered t.
+- null: Mean <= 0.
+- procedure: 1. Yahoo daily bars from 2017-11. 2. T-556 with dogecoin's own expanding terciles after 120 days; entries to 2021-05-31. 3. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 4. First rerun T-556's DOGE leg on Yahoo bars from 2021-06 and require the mean to be within 0.5 point of the Coinbase figure; if not, stop. 5. List every trade; mark 2021-01 to 2021-05. 6. Reported: the worst price reached before each exit.
+- data: Mandel archive daily-history-DOGE-USD and coinbase-daily-DOGE-USD. · min n: 25
+- pass: At least 25 trades and mean > 0 with one-sided t >= 1.65. Mean > 0 below that t: inconclusive. Mean <= 0: not supported.
+- controls: Power: 28 trades at a 12.4% spread give a standard error of about 2.3 points, so a true +2.4% passes about three times in ten. No US venue offered this short then. Do not pool with T-556 after seeing the sign.
+- harness: b57_dogecoin_early
+- result X-2b32a85c: inconclusive — stopped at the registered check: from 2021-06 the rule gives +2.63% on Yahoo's dogecoin bars and +3.38% on Coinbase's, more than half a point apart, so the early years were not scored
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1186 · updown15-large-head-start-worth-less
@@ -9252,7 +9358,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-88f9882e: inconclusive — BTC 2023 to 2025, the tenth of windows with the largest head start (6.4 bp on average): spot's later move is -0.169 of the head start (se 0.132, t -1.3); by year 2023 -0.48, 2024 -0.05, 2025 +0.01
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (164)
+## Untested (157)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -10919,84 +11025,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1171 · late-month-auction-recovery-month-end-share
-
-**Claim.** Over 1991-01 to 2010-05, adding a flag for the last three sessions of the month removes more than half of the after-minus-before gap in the synthetic 5-year Treasury return around 5-year note auctions.
-
-- kind: flow · origin: web sweep 2026-12-29 (auctioncycle): Late-month auction recovery is the month-end index bid, https://ohlcv.io/posts/treasury-auction-cycle/, https://ifr.hkust.edu.hk/uploads/upload/files/20250212/f5cba4b7e2aa3ada8477ad2fc38fab02.pdf, https://www.fmg.ac.uk/sites/default/files/publications/DP684.pdf
-- statistic: Daily synthetic 5-year return regressed on flags for sessions 1 to 5 before and 1 to 5 after a 5-year auction (the auction day has its own flag). G_raw = after minus before, summed over five sessions, in bp. G_adj = the same with the month-end flag added. Test statistic D = G_adj - 0.5 x G_raw.
-- null: D >= 0: the auction keeps at least half of its gap. Block bootstrap by calendar month.
-- procedure: Synthetic return from FRED DGS5 with T-574's method. Nominal 5-year auctions only. Judge 1991-01 to 2010-05. Report 2010-06 onward as an already published replication and not as evidence. Two-session and one-session month-end flags are reported beside the main one. Repeat with DGS5 changes on the auction day and the session after left out, since the benchmark note can switch then. No trade and no cost.
-- data: treasury-auctions bundle (Fiscal Data auctions_query, keyless; archived copy ends 2026-10-22, refresh first); fred-DGS5 (archive) · min n: 190
-- pass: Precondition: G_raw > 0 with one-sided p < 0.05; otherwise the result is inconclusive, since there is nothing to split. Pass: D < 0 with one-sided p < 0.05. If D > 0 with one-sided p < 0.05, record that the auction is a separate effect in those years. Anything else is inconclusive.
-- controls: The three-session month end was picked by the public study after seeing its chart. Quarter ends are shown apart. The standard error of D is near 4 bp before clustering, so a middling share cannot be settled.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1175 · bounceshort-frozen-rule-unseen-coins-dead-included
-
-**Claim.** On Coinbase USD coins outside the desk's 18 meme coins and 14 Kalshi alts, 2021-01 to 2026-11, T-556's rule unchanged earns a positive mean net return per entry day and more than ordinary shorts in the same coins and months.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): The frozen rule on coins the desk never tried, dead coins included, https://www.cerge-ei.cz/pdf/wp/Wp730.pdf, https://ideas.repec.org/a/eee/finana/v78y2021ics1057521921002349.html, https://ideas.repec.org/a/eee/finana/v94y2024ics1057521924001509.html, https://alexandria.unisg.ch/handle/20.500.14171/108037
-- statistic: Mean over entry days of the equal-weight net return of that day's trades; and the same mean less the average of random-date shorts (same coin, same calendar month, same exits and costs). 14-day block bootstrap for both.
-- null: Either mean <= 0.
-- procedure: 1. Every archived Coinbase USD product except BTC, ETH, stable, wrapped, staked and gold coins, the 18 meme coins and the 14 alts. 2. Eligible if trailing 30-day median dollar volume is at least $1 million on bars before entry. 3. T-556 with each coin's own expanding terciles (120 days), next 00:00 UTC open, -20% target, +10% stop first, 14 days, one trade per coin. 4. A coin that stops trading exits at its last close, counted apart. 5. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 6. Yardstick: 200 random-date shorts per trade. 7. Report coins without a Hyperliquid perp apart (list read as a reference only), survivors against all coins, and above against below the day's median dollar volume.
-- data: Mandel archive coinbase-daily-<COIN>-USD (from the keyless Coinbase Exchange candles endpoint). · min n: 600
-- pass: Mean per entry day > 0 and excess over random dates > 0, each with a 95% lower bound > 0; both date halves positive; the group without an offshore perp has a positive mean.
-- controls: One floor judged; $100,000 and $5 million reported. A trade-level t is not allowed. The random dates use the month's later days, so they are a yardstick and not a trade. Reported lines decide nothing.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1176 · bounceshort-doge-shib-net-of-long-bitcoin
-
-**Claim.** T-556's DOGE and SHIB trades, each paired with a bitcoin long of half the dollar size opened and closed on the same bars, still earn a positive mean net return.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): The DOGE and SHIB short, net of a long bitcoin position, https://ideas.repec.org/a/eee/finana/v94y2024ics1057521924001509.html, https://cowles.yale.edu/sites/default/files/2022-10/LiuTsyvinskiWu2019%20COMMON%20RISK%20FACTORS.pdf, https://www.cerge-ei.cz/pdf/wp/Wp730.pdf
-- statistic: Mean net return per pair trade, month-clustered studentized bootstrap; also with two-month clusters.
-- null: Mean <= 0.
-- procedure: 1. T-556's 109 trades, frozen. 2. For each, long BTC-USD at half the short's dollars from the same UTC open to the short's exit bar. On a barrier exit use that day's BTC close and, as the other bound, its open. 3. Reported: hedges of 0 and 1, and the regression of trade return on bitcoin return with its intercept. 4. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours on the coin leg; 10 bp a side plus 1 bp on the bitcoin leg. 5. Split the total into the bitcoin part and the coin's own part.
-- data: coinbase-daily-DOGE-USD, coinbase-daily-SHIB-USD, coinbase-daily-BTC-USD (archive). · min n: 100
-- pass: Mean > 0 with the month-clustered 95% lower bound > 0 under both exit bounds, and both coins positive. If the two-month-clustered bound is not above 0 the verdict is inconclusive.
-- controls: Decomposition of seen data, not a new confirmation. One hedge size judged.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1177 · bounceshort-against-fallen-coin-without-a-bounce
-
-**Claim.** Shorting DOGE and SHIB after a bottom-third three-day return that includes a top-third last day earns more than shorting them after a bottom-third three-day return with no such bounce, and more than random-date shorts from the same month.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Does the bounce matter, or only the fall?, https://ideas.repec.org/a/eee/finana/v78y2021ics1057521921002349.html, https://centaur.reading.ac.uk/99101/1/MAX%20Momentum.R1.pdf, https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0022109024000747, https://ideas.repec.org/a/spr/fininn/v7y2021i1d10.1186_s40854-021-00291-9.html
-- statistic: Difference in mean net 14-day trade return, bounce days minus falling days without a bounce, by month-block bootstrap.
-- null: Difference <= 0.
-- procedure: 1. T-556's pooled expanding terciles. 2. Cell A: three-day bottom third and one-day top third. Cell B: three-day bottom third and one-day in the other two thirds. 3. Same entry, barriers, one trade per coin per 14 days inside each cell, costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 4. Null for A: move all signal dates of both coins by one common random offset of 60 to 1,500 days, wrapping round each coin's own history, 10,000 draws. 5. Reported: A minus B inside calendar quarters; the best studentized mean of all nine cells under the same shifts; the same contrast on the unseen coins.
-- data: coinbase-daily-DOGE-USD, coinbase-daily-SHIB-USD; the unseen-coin set. · min n: 100
-- pass: A minus B > 0 with a month-block 95% lower bound > 0, and A above the 95th percentile of the shifted-date draws.
-- controls: Power: with a 12.4% spread and about 113 against 199 trades the standard error is at least 1.5 points before clustering, so only a gap near 3 points or more can pass. A point gap at or below 0 is the informative result: the rule is then a trend short. Seen data for cell A.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1178 · bounceshort-full-cost-ten-bp-and-slipping-stop
-
-**Claim.** At 10 bp a side, 5 bp from mid a side, funding paid, and stops filled at the worst price of the minute after the touch, T-556's mean net return keeps a month-clustered 95% lower bound above zero.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Full cost: ten basis points a side and a stop that can slip, https://help.kalshi.com/en/articles/19008082, https://docs.kalshi.com/margin-rest/fees/get-fee-tier-rates.md, https://link.springer.com/article/10.1007/s11408-025-00474-9, https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf
-- statistic: Mean net per trade at full cost, month-clustered; plus mean and worst excess of the stop fill over +10%.
-- null: Lower bound <= 0.
-- procedure: 1. T-556's 109 trades and dates, frozen. 2. For each trade that hits a barrier, pull Coinbase one-minute candles for that day; also check days that touched both. 3. Stop fill = the highest price of the minute after the first touch; target fill = the target only if a later minute trades 5 bp through it, else the trade goes on. 4. Funding: 0.01% per 8 hours paid. 5. Bootstrap with 100,000 draws and a fixed seed. 6. Report the round-trip cost at which the mean and the lower bound reach zero, and the mean and worst stop slip.
-- data: Archive daily bars; Coinbase one-minute candles for 44 stop days and 26 target days (keyless; some DOGE months are already archived). · min n: 100
-- pass: Month-clustered 95% lower bound > 0.
-- controls: A fail changes what the rule is worth after cost, not T-556's record at its own cost. Coinbase minutes stand in for a thinner perp book, so the slip is a floor. DOGE and SHIB perp fees are assumed equal to the BTC and SOL fills.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1180 · bounceshort-doge-before-2021-june-unseen-mania
-
-**Claim.** From 2018 to 2021-05, before either sample, T-556's rule on dogecoin alone earns a positive mean net return per trade.
-
-- kind: underlying-strategy · origin: web sweep 2026-12-29 (bounceshort): Dogecoin before the search: 2019 to May 2021, https://link.springer.com/article/10.1007/s11408-025-00474-9, https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf, https://arxiv.org/pdf/2510.14435v4, https://centaur.reading.ac.uk/99101/1/MAX%20Momentum.R1.pdf
-- statistic: Mean net return per trade, month-clustered t.
-- null: Mean <= 0.
-- procedure: 1. Yahoo daily bars from 2017-11. 2. T-556 with dogecoin's own expanding terciles after 120 days; entries to 2021-05-31. 3. Costs: 10 bp fee a side plus 5 bp from mid a side (30 bp a round trip) and funding paid at 0.01% per 8 hours. 4. First rerun T-556's DOGE leg on Yahoo bars from 2021-06 and require the mean to be within 0.5 point of the Coinbase figure; if not, stop. 5. List every trade; mark 2021-01 to 2021-05. 6. Reported: the worst price reached before each exit.
-- data: Mandel archive daily-history-DOGE-USD and coinbase-daily-DOGE-USD. · min n: 25
-- pass: At least 25 trades and mean > 0 with one-sided t >= 1.65. Mean > 0 below that t: inconclusive. Mean <= 0: not supported.
-- controls: Power: 28 trades at a 12.4% spread give a standard error of about 2.3 points, so a true +2.4% passes about three times in ten. No US venue offered this short then. Do not pool with T-556 after seeing the sign.
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1181 · updown15-exact-head-start-calibration-one-second
 
 **Claim.** On Binance BTC and ETH one-second prices in 2026, the exact chance at the open of a 15-minute window, computed only from spot, the mean of the 60 values before the open and past volatility, has a calibration slope between 0.85 and 1.15 and beats a flat 50% on Brier score.
@@ -11048,20 +11076,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: share at 300 s at least 15% with the lower 95% bound above 10%. A random walk gives 20.5% at 300 s and 12.2% at 900 s. Refuted if the upper bound is below 15%
 - controls: Levels fixed by the grid. One touch per level and month. Bootstrap by day, since one move can cross several levels; the row with only the first level of each day is printed. A single exchange spikes more than an index, which flatters the share. A pass is a warning about reading a chart. It is not a price test: that needs the venue's books at the moment of the touch.
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1192 · after-forward-split-twenty-sessions
-
-**Claim.** S&P 500 members that split 3-for-2 or more beat the average member by more than a 0.2% trading cost over the 20 sessions from the open after the first day at the new price, 2005 to 2026.
-
-- kind: underlying-strategy · origin: own idea 2026-12-30, T-309, T-691
-- statistic: mean return less the average member's less 0.2%, clustered by month
-- null: mean at or below zero, or t below 2.24
-- procedure: mandel/experiments/batch55_own_ideas.py, sha256 54bbddfdfb497bb63bb561cca65dd644dd98773e51ae87a67e3dd7191b166898. Entry at the open one session after the split date, exit 20 closes on. Members as of the split date.
-- data: Yahoo daily bars and split events; membership lists on disk. · min n: 150
-- pass: mean and median above zero, t at least 2.24, both halves above zero and above zero from 2015.
-- controls: Members that Yahoo no longer serves are missing. Companies split after a run-up, so momentum may explain a pass; the 20 sessions up to the split are printed.
-- harness: b55_after_forward_split
-- note: pre-registered 2026-12-30 before any result. Prior 0.08. A pass earns a forward paper record, not money.
 
 ### T-1193 · fx15-mid-run-turn-share-fourteen-years
 

@@ -401,7 +401,7 @@ def b57_month_end_or_auction(archive):
     a = run("1991-01-01", "2010-05-31")
     res = {"judged": a, "two_session_month_end": run("1991-01-01", "2010-05-31", 2), "one_session_month_end": run("1991-01-01", "2010-05-31", 1), "published_replication_2010_06_on": run("2010-06-01", "2026-10-14")}
     n = a["auctions"]
-    v = "inconclusive" if n < 190 or a["raw"] <= 0 or a["raw_p"] >= 0.05 else "supported" if a["p_below"] < 0.05 else "inconclusive"
+    v = "inconclusive" if n < 190 or a["raw"] <= 0 or a["raw_p"] >= 0.05 else "supported" if a["p_below"] < 0.05 else "not_supported" if a["p_above"] < 0.05 else "inconclusive"
     return _out(res, n, v, f"5-year notes around their auctions, 1991 to 2010-05 ({n} auctions): after less before {a['raw']:+.1f} bp (p {a['raw_p']:.3f}); with the last three sessions of the month taken out {a['adj']:+.1f} bp "
                 f"({a['adj_low']:+.1f} to {a['adj_high']:+.1f}); D {a['D']:+.1f} bp, se {a['D_se']:.1f}, p {a['p_below']:.3f} below zero and {a['p_above']:.3f} above")
 
