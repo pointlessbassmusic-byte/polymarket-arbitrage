@@ -1,6 +1,6 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `2847c2cb275b09ed`). 1147 theories. supported 100, not_supported 416, inconclusive 82, untested 157, blocked 364, parked 28.
+Rendered from `registry.json` (hash `2f146143e25ce23d`). 1167 theories. supported 100, not_supported 416, inconclusive 82, untested 164, blocked 377, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
@@ -9252,7 +9252,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-88f9882e: inconclusive — BTC 2023 to 2025, the tenth of windows with the largest head start (6.4 bp on average): spot's later move is -0.169 of the head start (se 0.132, t -1.3); by year 2023 -0.48, 2024 -0.05, 2025 +0.01
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (157)
+## Untested (164)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -11297,7 +11297,98 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Capital gain days are true falls in value and are handled apart. A symbol with under 95% of the sessions of its own span is left out by rule. The missing share is reported by class and year and does not decide.
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (364)
+### T-1214 · pmus15-public-feed-chance-vs-index-chance-brier
+
+**Claim.** On the stored Polymarket US 15-minute settlements for BTC, ETH, SOL and XRP, with 20 seconds left the chance built from Binance prices alone (T-976's formula) has a Brier score at least 0.003 worse than the chance built from the venue's own index average.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (lateaverage): How much of the final-minute formula's edge survives without the venue's own index?, https://docs.polymarket.us/faqs/crypto-faqs.md, https://docs.kalshi.com/websockets/cfbenchmarks-value.md, https://help.kalshi.com/en/articles/13823838-crypto-markets.md, https://arxiv.org/pdf/1911.12944v2.pdf
+- statistic: Paired difference in Brier score, Binance-only less index-based, at 20 s left, clustered by day. Reported: 45, 30, 15, 10 and 5 s, each coin, and both chances read 2 and 5 seconds late.
+- null: difference <= 0
+- procedure: 1. Take T-1187's 1,998 scored windows and its index-based chance unchanged (its code already reads Binance for the moves still to come and the index candle for the known part). 2. Binance-only chance: speed_fair.py's formula: strike and known part from Binance's own 60 closes, log prices, 1 basis point added to the spread. 3. Same look, T-1-n, for both chances; Binance second s is the close stamped s-1; a tie is Up. 4. Score once at n = 20. 5. Reported, not judged: 45, 30, 15, 10 and 5 s; each coin; the index candle read 2 and 5 s late against Binance read on time, which is the choice a trader has; the calibration slope of the Binance-only chance; and the median absolute difference between the two feeds' settlement less strike, in basis points. 6. No price, no cost, no trade.
+- data: On disk: pmus-15m-settlement-candles-2026-12-22 (settlement, strike, index candles) and binance-seconds-pmus-15m · min n: 1500
+- pass: difference >= +0.003 with a day-clustered lower 95% bound above 0, and positive in all four coins
+- controls: Index candle stamped t only. T-1187's one-second shift rows repeated. One judged look (20 s). T-1187 used these settlements once, so this compares two formulas and is not a fresh sample. Reading fixed now: a pass says a public feed is the worse input. It does not say the feed caused T-976's loss, because T-976's chance already carried the 1 basis point in its spread; a buyer who trades only where he differs from a better price loses in any case. If the pooled difference passes but one coin does not, the verdict is not supported and the coin is named.
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1215 · exact-late-chance-tail-calibration-one-second
+
+**Claim.** In 2025 and 2026 on Binance BTC, ETH, SOL and XRP one-second prices, windows whose exact average-based chance puts one side at 0.99 to 0.998 with 30 seconds left lose at least 1.5 times as often as that chance says.
+
+- kind: volatility · origin: web sweep 2026-12-31 (lateaverage): Is a 97% chance in the last half minute really 97%?, https://arxiv.org/abs/2402.11930v2, https://arxiv.org/pdf/1911.12944v2.pdf, https://docs.polymarket.us/faqs/crypto-faqs.md, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-12-28.zip
+- statistic: Realised losses of the leading side over the sum of their stated loss chances, windows with exact chance 0.99 to 0.998 at 30 s; day-block bootstrap across all coins together. Reported beside it with the same interval: the 0.95 to 0.99 band, 0.90 to 0.95, looks at 60, 45, 20 and 10 s, each coin, each year.
+- null: ratio <= 1
+- procedure: 1. Binance daily one-second files, 2025-01-01 to 2026-12-28. 2. For each quarter hour: strike = mean of the 60 closes stamped B-61 to B-2 (T-1181's reading), settlement the same for T, tie is Up. 3. Chance as in batch 54 with the known part and spot from the same feed, sigma from 5-second changes over the hour before the look. 4. Bin on the stated chance only. 5. The 0.95 to 0.99 band is printed as a reading for PS-004 and PS-005: is its ratio inside 0.8 to 1.25? 6. Fit nothing.
+- data: data.binance.vision daily 1s klines with checksums (keyless); settlement built from the same prices · min n: 5000
+- pass: ratio >= 1.5 with a day-block lower 95% bound above 1.0, on at least 5,000 windows and at least 25 expected losses, and above 1 in both years
+- controls: No venue price or result. Windows with 5 or more missing seconds in either minute are dropped and counted; a missing second carries the last trade. A second row with sigma from the last 5 minutes separates a slow volatility estimate from fat tails. A simulated random walk through the same code must give a ratio of 1 first. The bootstrap draws whole days, since the four coins jump together.
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1216 · averaging-minute-volatility-vs-trailing-hour
+
+**Claim.** On Binance BTC and ETH in 2026, squared 5-second returns in the last 60 seconds before a quarter hour are within 10% of the average of the hour before.
+
+- kind: volatility · origin: web sweep 2026-12-31 (lateaverage): Is the averaging minute itself calmer or wilder than the hour before it?, https://arxiv.org/pdf/2607.09426, https://ideas.repec.org/a/wly/jfutmk/v29y2009i5p430-450.html, https://arxiv.org/pdf/2606.31675, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-12-28.zip
+- statistic: Ratio A: mean squared 5-second log return in [T-60, T) over that in [T-3660, T-60). Ratio B: the same for [T, T+10). Judged on ratios of sums with a day-block bootstrap; beside each, the median over days of the daily ratio.
+- null: A outside 0.90 to 1.10
+- procedure: 1. Same files as the tail test, 2026-01-01 to 2026-12-28. 2. 5-second returns on a fixed grid from T-3660, the first return after the mark starting at the close stamped T-1. 3. A and B over all quarter hours, BTC and ETH with equal weight. 4. Report by hour of day, top of the hour against other marks, by 10-second slice of the last minute, and for the days without the five largest.
+- data: data.binance.vision daily 1s klines (keyless) · min n: 30000
+- pass: 90% interval of A inside 0.90 to 1.10. B is a gate, not a claim: its lower 95% bound must be above 1.10, or A is not read
+- controls: B is the clock check. Placebo marks 7 minutes off the quarter hour, run the same way: their A must also lie inside the band, or the hour before is the problem and not the averaging minute. If the ratio of sums and the median of days disagree on the band, the result is inconclusive.
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1223 · fill-correction-transport-coin-and-month
+
+**Claim.** On stored international 5-minute coin books (read-only reference), the strict-fill correction K fitted before 2026-05-04 predicts the same coin's later K within 0.75c in at least three of BTC, ETH, SOL and XRP, while Bitcoin's early K misses at least two of ETH, SOL and XRP by more than 0.5c.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (papergap): Does a correction fitted on one coin and month hold on the next, https://web.mit.edu/Alo/www/Papers/limit10.html, https://arxiv.org/html/2510.04354v1, https://hftbacktest.readthedocs.io/en/py-v2.4.2/order_fill.html
+- statistic: K = mean mark 60 s after placement of bids counted as filled only after the ask reaches them, minus the mean of the same mark over all accepted bids, in cents. Error = later K in the target minus early K from the source, 95% and 90% intervals by day blocks.
+- null: Fewer than three of four same-coin errors have a 90% interval inside plus or minus 0.75c, or fewer than two of three cross-coin errors exceed 0.5c
+- procedure: One bid per window at the first two-sided second from 5 to 15 s after the open, side by fixed seed, spread at most 3c, live one second later if the ask is still above it, resting 40 s. Both marks are the mid 60 s after the order went live. K by coin before 2026-05-04 and from then on. Same-coin: early to later. Cross-coin: early Bitcoin to later ETH, SOL, XRP. Second version, reported: K divided by the mean spread at placement. BNB, DOGE and HYPE are printed, not judged.
+- data: The archived one-second books intl-updown5-books: 89,233 windows, seven coins, 2026-03-24 to 2026-05-18, with 4,159 late windows a coin. On this machine. · min n: 12000
+- pass: At least three of four same-coin errors with a 90% interval inside plus or minus 0.75c, and at least two of three cross-coin errors above 0.5c in size with a 95% interval that excludes zero
+- controls: Later weeks were read before for other questions, never for K. Noise and counts, no means, were looked at to set these bars. Windows with a book frozen for ten seconds are dropped. Placebo: K between two random halves of the same coin and period must agree within two standard errors in at least three of four coins, else inconclusive. A pass says corrections are fitted per market, for these two simulated rules only.
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1224 · spy-1544-fill-vs-official-close-equivalence
+
+**Claim.** Over 2016 to 2026 an overnight SPY trade priced as Alpaca paper prices it (bought at 15:44, sold at 09:33) differs from the official close-to-open trade by less than 1.5 bp on average, and on weak-close days the 15:44 entry is within 4 bp of the official close.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (papergap): A 15:44 paper fill is noise and not bias, https://docs.alpaca.markets/us/docs/paper-trading, https://forum.alpaca.markets/t/opening-and-closing-market-prices-in-paper-trading/11664, https://docs.alpaca.markets/us/docs/orders-at-alpaca, http://www.aeaweb.org/conference/2021/preliminary/paper/H9T4hef7
+- statistic: D1 = paper-timed night return minus official night return in bp, mean and 90% interval, Newey-West 5 lags. D2 = 15:44 price over official close minus one, in bp, on days whose range position at 15:44 is below 0.2. Reported: standard deviation of D1 over that of the official night.
+- null: The 90% interval of D1 reaches beyond plus or minus 1.5 bp, or that of D2 beyond plus or minus 4 bp
+- procedure: Entry = open of the 15:44 one-minute bar. Exit = open of the 09:33 bar of the next session. Official prices = raw daily open and close. Range position from the opens and closes of bars before 15:44 (the file has no highs or lows). Skip nights between sessions that are not neighbours in the calendar, and days whose last minute is more than 50 bp from the daily close (three such days). Dividends fall out, since both versions hold the same night. No cost is charged.
+- data: alpaca-1m-sessions-spy (2,730 full sessions, 2016-01-04 to 2026-12-22) and daily-history-SPY. Both on this machine. The minute file is licensed for local use only. · min n: 2500
+- pass: Both 90% intervals inside their bands. If only D2 fails, weak-close paper entries are corrected by D2 and other entries are not
+- controls: Standard deviations and counts, no means, were seen before the bands were set. Print 2016 to 2020 and 2021 to 2026 apart; a bias is only named if both have the same sign. The paper journal is spent, since it was read while this was written. An interval that merely spills over the band is 'not shown equal', not 'biased'.
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1230 · spac-fund-floor-in-equity-falls
+
+**Claim.** From February 2023 to December 2026 the SPAC fund SPAQ moves with US shares by less than 0.10 per unit, one week of lag included, and loses less than 0.25% on average against bills over the week of a 2% fall in SPY and the week after.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-31 (spactrust): Does the floor hold when shares fall, https://query1.finance.yahoo.com/v8/finance/chart/SPAQ, https://site.warrington.ufl.edu/ritter/files/SPACs.pdf, https://law.stanford.edu/wp-content/uploads/2022/07/2022-01-24-A-Sober-Look-At-SPACs-Yale-Journal-on-Regulation.pdf
+- statistic: Sum of the coefficients of weekly SPAQ-BIL on the same week's and the previous week's SPY-BIL, Newey-West errors with four lags; mean two-week SPAQ-BIL over fall windows
+- null: Summed coefficient >= 0.10, or mean fall-window loss >= 0.25%
+- procedure: Friday-to-Friday total returns, 2023-02-03 to 2026-12-25. Fall window = a week with SPY at -2% or worse and the next week; windows that overlap are merged. Report 2023-2024 and 2025-2026 apart. Repeat without weeks whose last session had no SPAQ volume. SPCK is shown as a contrast without a bar.
+- data: Daily adjusted closes and volume of SPAQ, SPCK, BIL, SPY from the broker history or Yahoo, pulled once and hashed. · min n: 180
+- pass: Summed coefficient's one-sided 95% upper bound below 0.10 over all weeks, point estimate below 0.10 in both halves, and mean fall-window loss under 0.25% over all windows (at least 15).
+- controls: Two-week returns as a second check for staleness. Placebo: BIL-like fund SGOV should give about zero. No claim about profit. One surviving fund; say so in the verdict.
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1233 · spac-directory-archive-and-ticker-reuse
+
+**Claim.** Of the SPAC issuers in the Nasdaq Trader directories on the first saved day, at least 25% will no longer be listed as SPACs on 2027-12-31, and for at least half of those Yahoo will return no history, or another security's history, under the old ticker.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (spactrust): Save the SPAC list daily, because the dead disappear, https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt, https://boxexchange.com/assets/BOXOnnMemo207631.pdf, https://github.com/Jinay777/SPAC-Analysis, https://manilatimes.net/2025/03/22/tmt-newswire/globenewswire/robinson-alternative-yield-pre-merger-spac-etf-spax-to-close/2078005
+- statistic: Share of issuers gone, Wilson interval; share of the gone without a true history under the old ticker
+- null: Gone < 25%, or lost history < 50%
+- procedure: From the first session save nasdaqlisted.txt and otherlisted.txt whole, once a day after the close, with a hash. SPAC issuer = an issuer whose name holds Acquisition, Merger or SPAC and which lists a unit, right or warrant. Freeze that list on day one. Save weekly daily bars for each share line and the first trade date. On 2027-12-31 mark each issuer as listed, merged, liquidated or moved, and ask Yahoo once per lost share ticker. A true history has closes within 1% of the saved ones on five saved dates.
+- data: Nasdaq Trader symbol directory files (keyless); daily bars from the broker history or Yahoo. · min n: 200
+- pass: Both shares at or above their bars, with at least 200 issuers on the frozen list.
+- controls: Report the reason each issuer left. Report merged names with history under a new ticker apart. One request per ticker, stop on the first refusal. Ask the broker history the same question by date, to learn whether it can replace the archive.
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (377)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -16373,6 +16464,188 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Placebo: the same change after runs of one or two, stored from 2026-11-20 on, must be within two errors of zero. If filled rows exceed 5 percent, a pass needs both fillings to clear the bar. New read of stored prices, though the total gap over the window is already known. A pass is not a trade.
 - blocked on: Runs on the server's stored rows only.
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1217 · kxcoin15m-final-minute-late-longshot-resting-side
+
+**Claim.** On Kalshi KXBTC15M and KXETH15M from 2026-11-20 to 2026-12-27, in trades between 50 and 5 seconds before the close where a taker bought the leading side at 0.90 to 0.99, the resting side earned more than 0.5c a contract to settlement.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (lateaverage): Server job: who earns when late buyers pay 90 to 99 cents for the leader?, https://www.karlwhelan.com/Papers/Kalshi.pdf, https://law.stanford.edu/publications/adverse-selection-in-prediction-markets-evidence-from-kalshi/, https://arxiv.org/pdf/2606.31675, https://help.kalshi.com/en/articles/13823838-crypto-markets.md
+- statistic: Mean of price received less result, in cents, resting side; one row per coin-window (the first qualifying trade), averaged within a close time; t the smaller of window and day clustering.
+- null: mean <= 0
+- procedure: 1. Read raw/speed/prints.jsonl and pages.jsonl only; send no request. 2. First kept trade with 50 to 5 s left whose taker bought a side at 0.90 to 0.99. 3. Resting side gain = 100 x (price less result), maker fee as listed for the series on the trade date (0 in the desk's record), and a second row at the full 0.07 taker fee. 4. Taker row, fixed now: buy the leader at the next trade 2 s or later, one tick worse if its taker was on the other side, fee 0.07p(1-p), hold. 5. Same two rows for 50 to 30 s, 30 to 15 s and 15 to 5 s, reported.
+- data: Server only: the 14,432 market-minutes stored by speed_prints.py for T-976 (first and last trade of each taker side in each second, blocks left out) and stored results · min n: 700
+- pass: mean >= +0.5c with t >= 2.5, both date halves above 0, both coins above 0, and still at or above 0 when every qualifying window that could not be stored is counted at the mean of the worst tenth of days
+- controls: Everything is fixed before the read. Missing windows first: T-976's job left out 446 of 14,432 reads because the trades did not fit in its pages, and 398 last-minute reads have no trades or no result. These are likely the busiest minutes, where a leader is most often turned over. Print the missing count by coin before any result; if more than 10% of one coin's last minutes are missing, that coin is inconclusive. A filled trade shows someone was filled, not that we would have been: a pass is a front-of-queue bound. The taker row must have the opposite sign or the read is suspect. Sub-cent ticks read from the market's price structure. The standard error is likely 0.6c to 0.8c, so effects under about 1.5c to 2c will fail.
+- blocked on: Server run. The left-out minutes would need an approved reader job.
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1218 · kxcoin15m-last-minute-price-weight-on-fixed-average
+
+**Claim.** In Kalshi BTC and ETH 15-minute windows where the exact chance and the shortcut differ by at least 5 points between 50 and 10 seconds before the close, the trade price sits at least 85% of the way from the shortcut to the exact chance.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (lateaverage): Does Kalshi's last-minute price already count the fixed part?, https://docs.kalshi.com/websockets/cfbenchmarks-value.md, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/CRYPTO.pdf, https://docs.polymarket.us/faqs/crypto-faqs.md, https://arxiv.org/pdf/2607.26245
+- statistic: Slope of (price less shortcut) on (exact less shortcut), one row per coin-window at the first qualifying second, clustered by close time.
+- null: slope < 0.85
+- procedure: 1. Exact and shortcut from the stored index candles and Binance seconds, for the drawn Polymarket US windows that end on or after 2026-11-20 (249 BTC and 258 ETH, counted). 2. Known-answer check here, before anything is shipped: made-up prices with 0, 15 and 30% shortcut, built from inputs shifted by one second, go through the same code; it must return each weight within 0.05. 3. Ship both chances as one byte each, as speed_fair.json was. 4. On the server join to the stored Kalshi trades of the same close; chance known 1 s before the trade's second. 5. First second in 50 to 10 s left where the gap is 5 points or more and a trade exists. 6. Report the slope at delays 0, 2 and 5 s; the change from one to the next is how long the price takes to show the fixed part. 7. Print beside the slope the share of shortcut a public-feed reader needs to break even in simulation, about one quarter at 30 s. 8. Reported, not judged: all 38 days with a Binance-only chance.
+- data: On disk: the two T-1187 bundles. On the server: stored T-976 trades. No outcome used, no request sent. · min n: 100
+- pass: slope >= 0.85 with a lower 95% bound above 0.70. If the upper 95% bound is below 0.85 the price still holds some shortcut, and a fresh sample is registered before any trade rule. Anything else is inconclusive
+- controls: Settlement equality between the venues was matched earlier on 24 of 24 BTC windows. Windows missing from the stored trades (page limit) are counted by coin first. The slope at a later lag must not be higher than at lag 0 by more than its error, or a clock is off. Trades alternate between bid and ask, so also give the slope on the mean of the first trade of each taker side when both exist within 2 s.
+- blocked on: Server job; the byte file must be built here first.
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1219 · kx-hourly-ladder-late-longshot-ask-holdout
+
+**Claim.** On Kalshi's hourly ETH and SOL ladders outside the dates PS-004b read, one minute before the close, buying the cheap side at its own ask when the other side's ask is 0.95 to 0.99 returns more than the taker fee to settlement.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (lateaverage): Hourly ladders one minute before the close: is the cheap side worth buying?, https://help.kalshi.com/en/articles/13823838-crypto-markets.md, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/CRYPTO.pdf, https://www.karlwhelan.com/Papers/Kalshi.pdf, https://arxiv.org/abs/2402.11930v2
+- statistic: Mean net cents per contract, first averaged within a close time so that a ladder is one bet; t clustered by day.
+- null: mean <= 0
+- procedure: 1. PS-004b's code with unread dates: closes from 2026-07-01 to 2026-10-27 if the historical route serves these candles, and from 2026-12-16 on. The date list is frozen before the first call. 2. At the candle that ends 60 s before the close: both quotes present, cheap side's ask = 1 less the favourite's bid, no more than 6c. 3. Buy one contract of each qualifying strike, fee 0.07p(1-p), hold. 4. Step one, quotes only, on the months PS-004b already stored: the median cheap ask. If it is above 5c, stop; the in-sample loss rate was 7.5%, and fee and error leave nothing. 5. Reported: two minutes, XRP and DOGE, the favourite's side on the new dates, and the fee rounded up for one contract.
+- data: Kalshi candles and results through the server's signed reader (historical route for closes before its cutoff), in several bounded runs · min n: 1200
+- pass: mean > 0 with t >= 2.5 over at least 1,200 closes, positive in ETH and in SOL, both date blocks above 0, and still positive without the five best closes. Fewer closes is inconclusive
+- controls: Unread dates only. A candle quote may be stale in thin strikes: repeat with the next candle's quote as the fill, and require it to be above 0 too. One cell judged; it is the most extreme of fifteen, so shrinkage is expected.
+- blocked on: Candles outside 2026-10-28 to 12-15; server reader only.
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1220 · wti-two-minute-settlement-vwap-half-fixed
+
+**Claim.** For Kalshi daily oil contracts that settle on the ICE front-month WTI settle price, with 60 seconds of the 14:28 to 14:30 ET window left, the chance from the partial volume-weighted price scores a lower Brier than the Kalshi mid.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (lateaverage): Oil's two-minute settlement: what is fixed by 14:29, https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457085528/Daily+Settlement+Time+Details, https://www.ice.com/publicdocs/futures_us/Settlement_Window.pdf, https://kalshi-public-docs.s3.amazonaws.com/contract_terms/COMMODITYSETTLE.pdf, https://aeaweb.org/conference/2023/program/paper/FRQksbtk
+- statistic: Paired Brier difference, partial-VWAP chance less Kalshi mid, clustered by day
+- null: difference >= 0
+- procedure: 1. Read the rule file of each settled market; keep those that name the ICE settle price and trade until 14:30 ET. 2. Rebuild the ICE front-month volume-weighted price from one-second trades, with the contract roll the rule states (next month from two days before the last trading date). 3. Fixed part = the first 60 seconds; volume still to come = the trailing 20-session share for the second minute, frozen each morning. 4. Kalshi mid from the candle that ends at 14:29:00, spread 10c or less. 5. Strikes within 1 dollar of the running price. 6. First check, free of any score: the rebuilt full-window price must match the published settle within 1 cent on 95% of days. 7. Trade row at the ask with the 0.07 fee, reported.
+- data: Kalshi candles through the server reader; ICE WTI futures trades by the second (paid) · min n: 100
+- pass: difference <= -0.005 with t <= -2.0 on at least 100 days
+- controls: If the rebuilt price does not match the settle, stop: the exchange's method is not a plain average. NYMEX trades are not a stand-in unless the same check passes on them. Roll days apart. Count days with a two-sided Kalshi quote at 14:29 first.
+- blocked on: ICE futures trades by the second
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1221 · touch-gap-same-order-fill-selection-split
+
+**Claim.** On Polymarket US pre-game touch orders, the contracts the paper rule credits gain at least 0.5c more to the close than the contracts that really filled, on the same orders, venue and close.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (papergap): Same orders, same venue: how much of the paper gain is only the fill rule, https://web.mit.edu/Alo/www/Papers/limit10.html, https://arxiv.org/html/2502.18625v2, https://ideas.repec.org/a/bla/jfinan/v65y2010i4p1473-1506.html
+- statistic: A = mean close minus price over paper-credited contracts; B = the same over really filled contracts; both on the same set of shadowed orders. Gap = A minus B in cents, difference bootstrapped by whole games. Printed beside it: the paper book's mean on the international venue minus A (venue and sport mix), and both means weighted per order.
+- null: A minus B is zero or less (support also needs a point estimate of 0.5c)
+- procedure: One script, read-only, on a copy of the order database and the recorded US trade tape. Orders placed before 2026-12-28 00:00 UTC are for fitting; orders placed from then until 2026-12-31 00:00 UTC are judged once. Take every touch order with a stored tape shadow, filled or not. Close = size-weighted price of prints in the ten minutes before the start time known at placement; games without such a print are counted and left out for both. A weights by tape_through, B by filled size. Print also by sport, by queue ahead and by whether the tape cleared the queue. Makers pay no fee.
+- data: Server only: the desk's order rows (price, size, queue_ahead, tape_through, tape_strict, tape_queue, filled) and the recorded US trade tape. The desk's daily reports committed on the sports repo's telemetry branch, through the export of 2026-12-30 give totals only. · min n: 100
+- pass: On judged rows: at least 100 real fills in at least 30 games, gap at or above +0.5c, and the 95% game-bootstrap interval of the gap above zero
+- controls: Real totals for the whole period were seen before (-0.46c, 326 fills); the mean of A was not. Orders without a shadow are counted, not guessed. The tape close is checked against the stored close on filled games. If the venue-and-mix line is larger than the gap, the text must say so. Holm over the two reads of this job (this and the cancel credit).
+- blocked on: Server run on a read-only copy; row-level orders and tape
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1222 · paper-markdown-one-spread-rule
+
+**Claim.** For resting orders, the paper mean per fill minus one quoted spread at placement comes within 0.5c of the real mean on later arms and at least halves the error of the raw paper mean.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (papergap): Mark paper down by one full spread before anyone asks for money, https://arxiv.org/html/2407.16527v1, https://arxiv.org/html/2502.18625v2, https://mathinvestor.org/2017/08/backtest-overfitting-in-smart-beta-investments/, https://arxiv.org/pdf/2105.01380
+- statistic: Per arm and calendar month: e1 = real mean minus (paper mean minus spread); e0 = real mean minus paper mean, same horizon. Inverse-variance mean of e1 with its 95% interval, and mean absolute e1 over mean absolute e0.
+- null: Pooled bias outside plus or minus 0.5c, or the error ratio at or above 0.5
+- procedure: Rule from today: no request for money for a resting-order arm unless the paper lower 95% bound minus the mean quoted spread at placement minus fees is above zero, and expected fills are written as one fifteenth of what front-of-queue paper credits. Score arm-months from 2027-01-01 whose real mean has a clustered standard error of 0.5c or less and at least 60 real fills; all others are printed, not scored. Sports use the close, coins the 60-second mid. Read once at six scored arm-months or on 2027-06-30; fewer than six is inconclusive.
+- data: Daily paper and maker reports of the sports desk; coin sleeve reports; T-1068 and T-1069 paper rows after their own reads · min n: 360
+- pass: Six scored arm-months or more, pooled bias point within plus or minus 0.5c with its 95% interval inside plus or minus 1c, and error ratio below 0.5
+- controls: Sports rows through 2026-12-30 made the rule and are excluded. The rule only blocks or shrinks a request. It never turns a losing result into a pass. If it fails, the fallback is the stricter one: no paper number counts for a resting order at all.
+- blocked on: Forward arm-months; T-1068 and T-1069 stay sealed until their own reads; no sports arm is live now
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1225 · touch-queue-cancel-credit-one-number
+
+**Claim.** On Polymarket US touch orders, one cancel credit (the share of the queue ahead assumed to leave without trading), fitted before 2026-12-28, predicts the number of real fills in the judged days within 25% and tells filled from unfilled orders better than a flat fill share by sport.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (papergap): Cancels ahead explain the fills the queue rule misses, https://hftbacktest.readthedocs.io/en/py-v2.4.2/order_fill.html, https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf, https://arxiv.org/html/2502.18625v2, https://arxiv.org/pdf/2306.05479
+- statistic: Real filled orders over predicted filled orders on judged rows; log loss per order against a flat share by sport; reported: mean close minus price of fills that needed the credit against those that did not.
+- null: Ratio outside 0.75 to 1.25, or no gain in log loss
+- procedure: One script, read-only, on a copy of the order database and tape. Orders placed before 2026-12-28 00:00 UTC are for fitting; orders placed from then until 2026-12-31 00:00 UTC are judged once. An order is 'reached' when printed contracts exceed (1 minus c) times queue ahead plus its size, or when a print passes the price. On the first part choose c by lowest log loss, giving reached and not-reached orders each their own first-part fill share; one c for all sports. Freeze all three numbers and judge once. The rival is the first-part fill share by sport.
+- data: Server only: queue_ahead, tape_printed, tape_strict and filled per order · min n: 100
+- pass: At least 100 real fills judged, ratio within 0.75 to 1.25, and log loss lower than the rival with a 95% game-bootstrap interval of the difference below zero
+- controls: Period totals were seen before. The credit may make fills look likelier, never better: no live size may rise on it. Holm over the two reads of this job.
+- blocked on: Server run on a read-only copy
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1226 · pmus15-twin-window-paper-vs-live-fills
+
+**Claim.** On Polymarket US 15-minute BTC, ETH and SOL windows where the T-1069 paper bid and the live streak bid both stood, the live order filled its first whole contract at least 10 points more often than the print-counted one-contract paper order.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (papergap): Paper and live coin bids in the same windows, https://web.mit.edu/Alo/www/Papers/limit10.html, https://hftbacktest.readthedocs.io/en/py-v2.4.2/order_fill.html, https://arxiv.org/html/2407.16527v1
+- statistic: Live share minus paper share on shared windows, clustered by quarter hour. Live counts as filled at one whole contract (or the full order if smaller). Reported: live minus paper mean 60-second mark where both filled.
+- null: Difference of 10 points or less in the point estimate, or a 95% interval that includes zero
+- procedure: Windows from 2027-01-01. Same coin and side, prices within one tick, both placed within 15 s of the open; both cut at the shorter of the two resting times. Our own live size is taken out of the queue shown to paper and our own fills out of the tape. Opened only after T-1069's registered read.
+- data: Server only: the paper arm's rows and the live sleeve's rows · min n: 150
+- pass: At least 150 shared windows, difference of 10 points or more with a 95% lower bound above zero
+- controls: Both placement stamps are printed, and pairs more than 5 s apart are shown separately. Windows where own size cannot be removed are left out and counted. If either arm stops before 150 windows the read is inconclusive. More fills is not a gain: no size may rise on it.
+- blocked on: T-1069's registered read; both arms still running
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1227 · post-only-reject-hidden-losers
+
+**Claim.** On live Kalshi 15-minute coin markets, after a post-only order is refused for crossing, the mid moves at least 1c further against the refused side over the next 60 s than it does after an accepted order.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (papergap): Post-only refusals hide losing orders that paper keeps, https://arxiv.org/html/2409.12721v2, https://arxiv.org/pdf/2612.12087, https://arxiv.org/html/2502.18625v2
+- statistic: Mean (own-side mid 60 s after the venue's answer minus own-side mid at the answer) of refused orders minus the same for accepted orders, in cents, matched by coin and arm, clustered by window. Reported apart: the starting gap between limit price and mid, which is arithmetic.
+- null: Difference of zero or more
+- procedure: Use only refusals whose stored reason is the post-only cross. Accepted orders count from acceptance, filled or not. Mid = first stored book at or after the answer. Orders in T-967's first 150 are left out. Read once at 1,000 usable refusals or on 2027-03-31.
+- data: Server only: order rows with reject reason and the stored second-by-second book · min n: 1000
+- pass: At least 1,000 refused orders, difference at or below -1c with clustered t at or below -2
+- controls: Refusals for size, funds or rate limits are counted apart. Repeated tries in one window count once. Never a reason to send crossing orders. Whatever the result, a simulator of a post-only rule should refuse such orders, since the venue does.
+- blocked on: Reject reasons and second-by-second books on the server; at least 1,000 post-only refusals
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1228 · spac-announced-liquidation-last-sessions
+
+**Claim.** Among US-listed SPACs that announce a liquidation with a stated cash price and at least one full session left to trade, at least one in four offers 100 shares at an ask 0.03 dollars or more under that price, and buying those nets on average at least 2 dollars per 100 shares above the 3-month bill.
+
+- kind: market-structure · origin: web sweep 2026-12-31 (spactrust): Last days of a SPAC that has said it will liquidate, https://www.financialcontent.com/article/gnwcq-2026-10-29-dynamix-corporation-announces-its-intention-to-liquidate, https://www.quiverquant.com/news/Jackson+Acquisition+Company+II+Announces+Planned+Liquidation+and+Redemption+of+Public+Shares, https://github.com/Jinay777/SPAC-Analysis, https://site.warrington.ufl.edu/ritter/files/SPACs.pdf
+- statistic: (1) Share of eligible releases with a firing ask, Wilson interval; (2) mean net dollars per 100 shares over the bill for the entry-to-payment days, bootstrap by issuer
+- null: Firing share < 25%, or mean net dollars <= 0
+- procedure: From 2027-01-04 to 2028-12-31 log every liquidation release the day it appears: release stamp, stated price, last trade, payment date. Eligible = at least one full regular session after the release. At 15:45 New York time on each remaining session record the consolidated bid, ask and sizes. Paper-buy once per issuer, up to 100 shares and no more than the displayed size, at the first ask <= stated price - 0.03. Settle at the published final payment; when none is published settle at the stated price less 0.02 and flag it. Charge the 3-month bill for the days from settlement of the purchase to payment. Second record, reported apart: the same rule on releases of 2022-2026, only if one keyed request shows that broker history serves delisted tickers.
+- data: Issuer releases on public newswires; consolidated quotes from the broker feed (free key; history at least 15 minutes old); Treasury 3-month bill rate. · min n: 30
+- pass: At least 30 eligible releases: firing share point estimate >= 25% with the lower 95% bound above 10%; at least 10 trades with mean net >= 2 dollars per 100 shares and lower 95% bound above 0. Fewer than 10 trades with a sound firing share = inconclusive.
+- controls: Report releases with no window as a share of all. Report trades settled on an estimate apart. No annualized figure decides anything. Log names whose stated price was later cut or whose payment was late.
+- blocked on: Forward record, or one keyed check that broker history serves delisted SPAC tickers; final cash paid
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1229 · spac-below-floor-hold-to-cash-paper
+
+**Claim.** US-listed SPAC shares whose ask yields at least 1.0 point a year more than the 3-month bill to a cautious trust floor at their deadline earn, held to sale, redemption or liquidation, at least 1.0 point a year over the bill per dollar and day of capital used, before any election fee.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-31 (spactrust): Single names below the cash floor, held to cash, https://site.warrington.ufl.edu/ritter/files/SPACs.pdf, https://github.com/Jinay777/SPAC-Analysis, https://law.stanford.edu/wp-content/uploads/2022/07/2022-01-24-A-Sober-Look-At-SPACs-Yale-Journal-on-Regulation.pdf, https://www.boardroomalpha.com/spac/ipos
+- statistic: Sum of (profit less bill carry) over sum of (dollars x days held), annualized; block bootstrap by entry month. Shown again with a 100 dollar fee per election on 100 shares.
+- null: Excess <= 0
+- procedure: Last session of each month from 2027-01-29 to 2027-12-31: save the Nasdaq Trader files with a hash. SPAC lines = share lines of issuers that also list a unit, right or warrant and whose name holds Acquisition, Merger, SPAC or blank check. T0 = trust per share in the IPO release, replaced by the latest redemption price already released. Floor V = T0 grown at 90% of the 3-month bill less 0.02. Yield = V at the current deadline over the consolidated ask, annualized. Paper-buy 100 shares, no more than displayed size, if yield >= bill + 1.0 point and the deadline is 30 to 365 days away; at most five new names a month, highest yield first, one open trade per issuer. Sell at the bid if it is 2% above V. Otherwise redeem at the first extension or merger vote, instructing five business days before it, or take the liquidation payment. Never hold through a merger. Mark names still open on 2028-06-30 at the bid.
+- data: Nasdaq Trader directories (keyless); issuer IPO, vote and liquidation releases; consolidated 15:45 New York quotes from the broker feed (free key); Treasury 3-month bill rate. · min n: 30
+- pass: At least 30 closed trades from 10 or more entry months, excess >= 1.0 point a year with the lower 95% bound above 0 at zero fee. The money verdict uses the 100 dollar fee.
+- controls: List, floor and rank are hashed before the outcome. Stop if V is above the price paid in more than 5% of exits. Report trades exited by a price jump apart from those exited in cash, and the share of listed SPACs with no usable T0. T0, deadline and vote prices that cannot be found are logged as missing, not guessed.
+- blocked on: Forward record; exact trust per share is only in filings that this host cannot read
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1231 · spac-merger-news-jump-2027
+
+**Claim.** For US-listed SPACs that announce a signed merger agreement in 2027, the common share's mean market-adjusted return from the close before the news to the third session after it is under 2%, and the median is under 0.5%.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-31 (spactrust): How big is the free jump now, https://aisberg.unibg.it/bitstream/10446/226949/3/Euro%20Fin%20Management%20-%202022%20-%20Kiesel%20-%20SPAC%20merger%20announcement%20returns%20and%20subsequent%20performance.pdf, https://site.warrington.ufl.edu/ritter/files/IPOs-SPACs.pdf, https://www.boardroomalpha.com/spac/votes
+- statistic: Mean and median of share return less SPY over [-1,+3] sessions, bootstrap by announcement week; the raw return is reported too
+- null: Mean >= 2% or median >= 0.5%
+- procedure: Log every signed-merger release dated 2027-01-04 to 2027-12-31 with its stamp, completed or not. Day 0 is the first session that can trade on it (next session if released at or after 16:00 New York time). Day -1 is the close before day 0. Units-only names are logged and left out. Report rises above 10% apart.
+- data: Issuer releases on public newswires; daily closes saved weekly before any ticker change; SPY. · min n: 60
+- pass: At least 60 events; mean < 2% and median < 0.5%, with the upper 95% bound of the mean below 4%. If the bound is above 4% with both points under the bar: inconclusive.
+- controls: All announcements, also those later withdrawn. Letters of intent do not count. Also show the return from day 0 open to day +3, which is what a late buyer gets. No trade is implied.
+- blocked on: Forward record of 2027 announcements
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1232 · despac-unredeemed-first-year-2027-class
+
+**Claim.** Companies that complete a merger with a US-listed SPAC in 2027 return on average at least 30 points less than the US market in the year after their first post-merger close.
+
+- kind: underlying-strategy · origin: web sweep 2026-12-31 (spactrust): What happens to the holder who forgets to redeem, https://site.warrington.ufl.edu/ritter/files/IPOs-SPACs.pdf, https://site.warrington.ufl.edu/ritter/files/SPACs.pdf, https://www.yalejreg.com/wp-content/uploads/Spamann-Guo-Essay_Final.pdf, https://aisberg.unibg.it/bitstream/10446/226949/3/Euro%20Fin%20Management%20-%202022%20-%20Kiesel%20-%20SPAC%20merger%20announcement%20returns%20and%20subsequent%20performance.pdf
+- statistic: Equal-weighted mean of 252-session total return less VTI over the same days, bootstrap by name; the median is shown too
+- null: Mean gap >= 0
+- procedure: From 2027-01-04 add each completed merger the week it closes, from the issuer's release. Entry = first close as the new company. Hold 252 sessions; a name that stops trading on its exchange keeps its last exchange close and then earns zero. Adjust for reverse splits with saved unadjusted prices and split notices. Grade after the last window ends in 2028-12, or early 2029 for late December mergers.
+- data: Issuer releases; prices saved weekly from the broker history or Yahoo; VTI. · min n: 40
+- pass: At least 40 mergers, mean gap <= -30 points and the upper 95% bound below 0.
+- controls: Dead names stay in. Show the result without the three best names. Outcome is a rule never to hold past the redemption deadline, not a short: borrow and squeezes are not measured. Show the gap by redemption rate when it is stated.
+- blocked on: Forward record of 2027 mergers
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (28)
 

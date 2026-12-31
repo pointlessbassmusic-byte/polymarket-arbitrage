@@ -3302,5 +3302,151 @@
   ],
   "added": "2026-12-30",
   "from": "web sweep 2026-12-30 (jointloss)"
+ },
+ "feed_noise": {
+  "label": "Feed noise larger than the move left",
+  "group": "sweep",
+  "patterns": [
+   "\\bfeed noise\\b",
+   "\\bpublic[- ]feed readers?\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (lateaverage)"
+ },
+ "price_mix_weight": {
+  "label": "Break-even mix of naive money in a price",
+  "group": "sweep",
+  "patterns": [
+   "\\bprice mix\\b",
+   "\\bbreak-even mix\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (lateaverage)"
+ },
+ "late_longshot": {
+  "label": "Late longshot as a jump bet",
+  "group": "sweep",
+  "patterns": [
+   "\\blate longshots?\\b",
+   "\\bnear-sure favou?rites?\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (lateaverage)"
+ },
+ "paper_live_gap": {
+  "label": "Paper-to-real gap",
+  "group": "sweep",
+  "patterns": [
+   "\\bpaper[- ]to[- ]real gap\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (papergap)"
+ },
+ "paper_markdown": {
+  "label": "Paper markdown",
+  "group": "sweep",
+  "patterns": [
+   "\\bpaper markdown\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (papergap)"
+ },
+ "prediction_powered": {
+  "label": "Prediction-powered inference",
+  "group": "sweep",
+  "patterns": [
+   "\\bprediction-powered inference\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (papergap)"
+ },
+ "correction_transport": {
+  "label": "Carrying a correction over",
+  "group": "sweep",
+  "patterns": [
+   "\\bfill correction\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (papergap)"
+ },
+ "cancel_credit": {
+  "label": "Cancel credit in the queue",
+  "group": "sweep",
+  "patterns": [
+   "\\bcancel credit\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (papergap)"
+ },
+ "price_improvement": {
+  "label": "Price improvement",
+  "group": "sweep",
+  "patterns": [
+   "\\bprice improvement\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (papergap)"
+ },
+ "blank_cheque_company": {
+  "label": "Blank-cheque companies (SPACs)",
+  "group": "sweep",
+  "patterns": [
+   "\\bspacs?\\b",
+   "\\bblank[- ]cheque\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (spactrust)"
+ },
+ "redemption_floor": {
+  "label": "Floor from a right to redeem",
+  "group": "sweep",
+  "patterns": [
+   "\\bright to redeem\\b",
+   "\\bbuying below trust\\b",
+   "\\bcautious floor\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (spactrust)"
+ },
+ "trust_value": {
+  "label": "Cash in trust per share",
+  "group": "sweep",
+  "patterns": [
+   "\\btrust per share\\b",
+   "\\bbelow (the )?trust\\b",
+   "\\btrusts? in bank deposits\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (spactrust)"
+ },
+ "extension_vote": {
+  "label": "Extension votes and deadlines",
+  "group": "sweep",
+  "patterns": [
+   "\\bextension votes?\\b",
+   "\\b36[- ]month rule\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (spactrust)"
+ },
+ "ticker_reuse": {
+  "label": "Reused tickers and lost histories",
+  "group": "sweep",
+  "patterns": [
+   "\\breused tickers?\\b",
+   "\\bticker (reuse|changes?)\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (spactrust)"
+ },
+ "unit_parts": {
+  "label": "Units split into share, right and warrant",
+  "group": "sweep",
+  "patterns": [
+   "\\bunit splits?\\b",
+   "\\brights and warrants\\b"
+  ],
+  "added": "2026-12-31",
+  "from": "web sweep 2026-12-31 (spactrust)"
  }
 }
