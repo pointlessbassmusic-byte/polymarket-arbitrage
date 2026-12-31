@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `7d77cd1ded42f810`). 1167 theories. supported 109, not_supported 425, inconclusive 89, untested 133, blocked 383, parked 28.
+Rendered from `registry.json` (hash `e10d991b3cbb39ca`). 1167 theories. supported 111, not_supported 426, inconclusive 89, untested 130, blocked 383, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (109)
+## Supported (111)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1576,6 +1576,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-63a478a1: supported — weight in the 60-second mid of the last minute before the open over that of the first minute: -0.006 (-0.032 to +0.021) on 7268 windows outside runs; earlier weeks +0.010, after runs -0.024. Reference venue only
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1185 · intl-updown5-price-response-by-second-after-open
+
+**Claim.** On the international 5-minute BTC, ETH and SOL markets (read-only reference), more of a spot move is still missing from the mid five seconds after the open than 65 seconds after it: the share that arrives in the following ten seconds is larger by at least 0.15.
+
+- kind: market-structure · origin: web sweep 2026-12-29 (openhead): How long after the open does the price take to catch up?, https://arxiv.org/pdf/2607.26245, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-04-15.zip, https://arxiv.org/abs/2607.14430
+- statistic: Catch-up share at look s = slope of the mid's change from s to s+10 on the spot move of the five seconds before s, divided by its slope on the spot move from s to s+10. Judged: share at s = 5 less share at s = 65, same windows
+- null: difference <= 0
+- procedure: 1. Mid from the stored books at 5, 15, 65 and 75 s, two-sided, spread 5c or less, mid 0.10 to 0.90 at the look. 2. Spot moves from Binance one-second closes, each multiplied by the digital's slope at the look: normal density at the fair quantile over (sigma x root of the seconds left). 3. One regression at each look with both moves, then the two shares. 4. One judged difference, bootstrap by day. 5. Reported: looks at 10, 20 and 40 s, spot shifted by 1 and 2 s, spread and size by second, and the missing part in cents beside a 1.75c fee.
+- data: Stored intl-updown5-books-2026-04-05 and Binance one-second closes for the judged days, BTC, ETH and SOL. Settlement is not used. · min n: 9000
+- pass: difference at least 0.15 with the lower 95% bound above 0, in windows from 2026-05-04, and the same sign with spot shifted by 1 s. Refuted if the upper bound is below 0.15
+- controls: A fixed clock or cache error raises both shares alike and drops out of the difference. Earlier windows check the code. Holm with the placebo test. A pass describes a venue US persons may not use and is only a reason to read T-982.
+- harness: b61_quotes_catch_up
+- result X-6b3077ef: supported — share of a spot move that reaches the mid only in the next ten seconds: 0.26 five seconds after the open, 0.09 a minute later, difference +0.17 (+0.11 to +0.23); spot read a second later +0.17; about 0.78c is missing at five seconds beside a 1.75c fee. Reference venue only
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1187 · pmus15-final-30s-exact-average-vs-shortcut-brier
 
 **Claim.** On stored Polymarket US 15-minute settlements for BTC, ETH, SOL and XRP, the chance computed from the part of the average already fixed has a Brier score at least 0.004 lower than the shortcut of spot against strike with 30 seconds left.
@@ -1589,6 +1604,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Every input is stamped at or before the look. Clustered by day. Coarse decimals make ties likelier in SOL and XRP, so ties are counted. A miss points to a clock or basis fault, to be fixed before T-976 is read; a pass says nothing about whether any price ignores the average.
 - harness: b54_partial_average
 - result X-88674680: supported — with 30 s left the exact chance scores 0.0107 and spot against strike 0.0233 on 1998 real settlements: -0.0125 (upper end -0.0103); by coin btc -0.0107, eth -0.0169, sol -0.0110, xrp -0.0115; 3 ties. Checks the formula only, no price
+- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1190 · btc-one-touch-spot-touch-before-trimmed-mean
+
+**Claim.** When Binance BTC first touches a level that is a multiple of 2,500 dollars from the month's starting price, the rolling 60-second 20% trimmed mean of the same prices fails to reach that level within the next five minutes in at least 15% of cases.
+
+- kind: options-strategy · origin: web sweep 2026-12-29 (openhead): One-Touch: the chart touches, the trimmed mean does not, https://docs.polymarket.us/faqs/crypto-faqs.md, https://cftc.gov/filings/orgrules/rules1112248606.pdf, http://www.columbia.edu/~sk75/mfBGK.pdf, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-04-15.zip
+- statistic: Share of first spot touches with no trimmed-mean touch within 300 s, and within 900 s
+- null: share at 300 s <= 10%
+- procedure: 1. Levels on a 2,500 dollar grid from each month's first price, up and down. 2. First second at which the one-second close reaches the level. 3. Trimmed mean = mean of the middle 36 of the last 60 values. 4. One judged share. 5. Reported: the distance the maximum falls short, in dollars, by volatility third; share by coin if ETH is added. 6. No price is used; a price test would need the venue's books.
+- data: Binance one-second closes, BTCUSDT, 2023-01 to 2026-12. Settlement stand-in: trimmed mean of Binance values; the venue uses the BRTI index. · min n: 150
+- pass: share at 300 s at least 15% with the lower 95% bound above 10%. A random walk gives 20.5% at 300 s and 12.2% at 900 s. Refuted if the upper bound is below 15%
+- controls: Levels fixed by the grid. One touch per level and month. Bootstrap by day, since one move can cross several levels; the row with only the first level of each day is printed. A single exchange spikes more than an index, which flatters the share. A pass is a warning about reading a chart. It is not a price test: that needs the venue's books at the moment of the touch.
+- harness: b60_touch_without_average
+- result X-9bdd422d: supported — bitcoin's first touch of a 2,500 dollar level, 225 touches since 2023: the 60-second trimmed mean did not get there within five minutes in 24% (18 to 30), within fifteen in 16%; a random walk gives 20% and 12%. No price
 - note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1200 · coin-own-part-run-turns-fifteen-minute
@@ -1696,7 +1726,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-75119598: supported — the SPAC fund SPAQ, 202 weeks: moves +0.007 per unit of SPY with a week of lag (upper end 0.036), +0.002 in 2023 and 2024, +0.012 since; in 21 spells of falling shares it made +0.11% against bills while SPY made -1.4%. One surviving fund, no claim about profit
 - note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (425)
+## Not Supported (426)
 
 ### T-02 · longshot-bias
 
@@ -8234,6 +8264,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-0f50e318: not_supported — part A fails: value change against the ETF of the day after, the same day and the day before, 2016 to 2026: loan 0.14, 0.75, 0.39; junk 0.05, 0.77, 0.37; muni 0.06, 0.44, 0.38; S&P 500 fund -0.14, 1.00, -0.13; class years with a lead signal: loan 2017, loan 2018, loan 2019. Part B, 100 period ends against shareholder reports, needs the SEC's files and has not been done
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
+### T-1215 · exact-late-chance-tail-calibration-one-second
+
+**Claim.** In 2025 and 2026 on Binance BTC, ETH, SOL and XRP one-second prices, windows whose exact average-based chance puts one side at 0.99 to 0.998 with 30 seconds left lose at least 1.5 times as often as that chance says.
+
+- kind: volatility · origin: web sweep 2026-12-31 (lateaverage): Is a 97% chance in the last half minute really 97%?, https://arxiv.org/abs/2402.11930v2, https://arxiv.org/pdf/1911.12944v2.pdf, https://docs.polymarket.us/faqs/crypto-faqs.md, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-12-28.zip
+- statistic: Realised losses of the leading side over the sum of their stated loss chances, windows with exact chance 0.99 to 0.998 at 30 s; day-block bootstrap across all coins together. Reported beside it with the same interval: the 0.95 to 0.99 band, 0.90 to 0.95, looks at 60, 45, 20 and 10 s, each coin, each year.
+- null: ratio <= 1
+- procedure: 1. Binance daily one-second files, 2025-01-01 to 2026-12-28. 2. For each quarter hour: strike = mean of the 60 closes stamped B-61 to B-2 (T-1181's reading), settlement the same for T, tie is Up. 3. Chance as in batch 54 with the known part and spot from the same feed, sigma from 5-second changes over the hour before the look. 4. Bin on the stated chance only. 5. The 0.95 to 0.99 band is printed as a reading for PS-004 and PS-005: is its ratio inside 0.8 to 1.25? 6. Fit nothing.
+- data: data.binance.vision daily 1s klines with checksums (keyless); settlement built from the same prices · min n: 5000
+- pass: ratio >= 1.5 with a day-block lower 95% bound above 1.0, on at least 5,000 windows and at least 25 expected losses, and above 1 in both years
+- controls: No venue price or result. Windows with 5 or more missing seconds in either minute are dropped and counted; a missing second carries the last trade. A second row with sigma from the last 5 minutes separates a slow volatility estimate from fat tails. A simulated random walk through the same code must give a ratio of 1 first. The bootstrap draws whole days, since the four coins jump together.
+- harness: b60_sure_windows
+- result X-5721fdbc: not_supported — windows that look 99% to 99.8% sure with 30 s left lost 36 times against 35 expected: ratio 1.04 (0.72 to 1.38); 2025 1.13, 2026 0.96; those at 95% to 99%: 0.60 (0.50 to 0.70); with volatility from the last five minutes 2.68. No price
+- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
 ### T-1216 · averaging-minute-volatility-vs-trailing-hour
 
 **Claim.** On Binance BTC and ETH in 2026, squared 5-second returns in the last 60 seconds before a quarter hour are within 10% of the average of the hour before.
@@ -9629,7 +9674,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-7b4cced0: inconclusive — SPY held overnight as the paper account trades it (15:44 to 09:33) less close to open: +0.05 bp a night (-0.74 to +0.85), 2016 to 2020 -0.39, since +0.42; on weak days the 15:44 price is +2.5 bp from the close (+0.6 to +4.5, 472 days); the difference swings 0.38 times as much as the night itself
 - note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (133)
+## Untested (130)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -11257,34 +11302,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Drop hours with zero futures volume in the 15:00 bar. Roll weeks dropped. Placebo: the same test with SPY against its own futures must show zero.
 - note: pre-registered from the 2026-12-28 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1185 · intl-updown5-price-response-by-second-after-open
-
-**Claim.** On the international 5-minute BTC, ETH and SOL markets (read-only reference), more of a spot move is still missing from the mid five seconds after the open than 65 seconds after it: the share that arrives in the following ten seconds is larger by at least 0.15.
-
-- kind: market-structure · origin: web sweep 2026-12-29 (openhead): How long after the open does the price take to catch up?, https://arxiv.org/pdf/2607.26245, https://huggingface.co/datasets/kachoio/polymarket-5-minute-crypto-up-down-markets, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-04-15.zip, https://arxiv.org/abs/2607.14430
-- statistic: Catch-up share at look s = slope of the mid's change from s to s+10 on the spot move of the five seconds before s, divided by its slope on the spot move from s to s+10. Judged: share at s = 5 less share at s = 65, same windows
-- null: difference <= 0
-- procedure: 1. Mid from the stored books at 5, 15, 65 and 75 s, two-sided, spread 5c or less, mid 0.10 to 0.90 at the look. 2. Spot moves from Binance one-second closes, each multiplied by the digital's slope at the look: normal density at the fair quantile over (sigma x root of the seconds left). 3. One regression at each look with both moves, then the two shares. 4. One judged difference, bootstrap by day. 5. Reported: looks at 10, 20 and 40 s, spot shifted by 1 and 2 s, spread and size by second, and the missing part in cents beside a 1.75c fee.
-- data: Stored intl-updown5-books-2026-04-05 and Binance one-second closes for the judged days, BTC, ETH and SOL. Settlement is not used. · min n: 9000
-- pass: difference at least 0.15 with the lower 95% bound above 0, in windows from 2026-05-04, and the same sign with spot shifted by 1 s. Refuted if the upper bound is below 0.15
-- controls: A fixed clock or cache error raises both shares alike and drops out of the difference. Earlier windows check the code. Holm with the placebo test. A pass describes a venue US persons may not use and is only a reason to read T-982.
-- harness: b61_quotes_catch_up
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1190 · btc-one-touch-spot-touch-before-trimmed-mean
-
-**Claim.** When Binance BTC first touches a level that is a multiple of 2,500 dollars from the month's starting price, the rolling 60-second 20% trimmed mean of the same prices fails to reach that level within the next five minutes in at least 15% of cases.
-
-- kind: options-strategy · origin: web sweep 2026-12-29 (openhead): One-Touch: the chart touches, the trimmed mean does not, https://docs.polymarket.us/faqs/crypto-faqs.md, https://cftc.gov/filings/orgrules/rules1112248606.pdf, http://www.columbia.edu/~sk75/mfBGK.pdf, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-04-15.zip
-- statistic: Share of first spot touches with no trimmed-mean touch within 300 s, and within 900 s
-- null: share at 300 s <= 10%
-- procedure: 1. Levels on a 2,500 dollar grid from each month's first price, up and down. 2. First second at which the one-second close reaches the level. 3. Trimmed mean = mean of the middle 36 of the last 60 values. 4. One judged share. 5. Reported: the distance the maximum falls short, in dollars, by volatility third; share by coin if ETH is added. 6. No price is used; a price test would need the venue's books.
-- data: Binance one-second closes, BTCUSDT, 2023-01 to 2026-12. Settlement stand-in: trimmed mean of Binance values; the venue uses the BRTI index. · min n: 150
-- pass: share at 300 s at least 15% with the lower 95% bound above 10%. A random walk gives 20.5% at 300 s and 12.2% at 900 s. Refuted if the upper bound is below 15%
-- controls: Levels fixed by the grid. One touch per level and month. Bootstrap by day, since one move can cross several levels; the row with only the first level of each day is printed. A single exchange spikes more than an index, which flatters the share. A pass is a warning about reading a chart. It is not a price test: that needs the venue's books at the moment of the touch.
-- harness: b60_touch_without_average
-- note: pre-registered from the 2026-12-29 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1193 · fx15-mid-run-turn-share-fourteen-years
 
 **Claim.** From 2012-03 to 2026-11, after three or more same-way 15-minute windows on FXCM quote midpoints, the next window of USD/JPY, AUD/USD, EUR/USD, GBP/USD and USD/CAD (pooled) goes against the run at least 50.5 percent of the time.
@@ -11336,20 +11353,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - pass: Own slope below common slope by at least 0.005 with t >= 3, same sign in 2013-2019 and 2020-2026. Refuted if the 95 percent interval excludes a gap of 0.005; else inconclusive.
 - controls: A bar is stamped by its open (each open equals the last close, checked on seven files), so the price at boundary B is the close of the bar stamped B-60 s. Windows touching 16:45 to 18:15 New York and the first two hours after the weekend are dropped, because the ask alone jumps there and moves the midpoint. Exactly flat windows are dropped and break a run. Errors clustered by UTC day over all pairs. Noise in one pair's midpoint sits in its own part and gives false give-back, hence the late start. Holm over the three follow-up spot tests of this file.
 - note: pre-registered from the 2026-12-30 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1215 · exact-late-chance-tail-calibration-one-second
-
-**Claim.** In 2025 and 2026 on Binance BTC, ETH, SOL and XRP one-second prices, windows whose exact average-based chance puts one side at 0.99 to 0.998 with 30 seconds left lose at least 1.5 times as often as that chance says.
-
-- kind: volatility · origin: web sweep 2026-12-31 (lateaverage): Is a 97% chance in the last half minute really 97%?, https://arxiv.org/abs/2402.11930v2, https://arxiv.org/pdf/1911.12944v2.pdf, https://docs.polymarket.us/faqs/crypto-faqs.md, https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-12-28.zip
-- statistic: Realised losses of the leading side over the sum of their stated loss chances, windows with exact chance 0.99 to 0.998 at 30 s; day-block bootstrap across all coins together. Reported beside it with the same interval: the 0.95 to 0.99 band, 0.90 to 0.95, looks at 60, 45, 20 and 10 s, each coin, each year.
-- null: ratio <= 1
-- procedure: 1. Binance daily one-second files, 2025-01-01 to 2026-12-28. 2. For each quarter hour: strike = mean of the 60 closes stamped B-61 to B-2 (T-1181's reading), settlement the same for T, tie is Up. 3. Chance as in batch 54 with the known part and spot from the same feed, sigma from 5-second changes over the hour before the look. 4. Bin on the stated chance only. 5. The 0.95 to 0.99 band is printed as a reading for PS-004 and PS-005: is its ratio inside 0.8 to 1.25? 6. Fit nothing.
-- data: data.binance.vision daily 1s klines with checksums (keyless); settlement built from the same prices · min n: 5000
-- pass: ratio >= 1.5 with a day-block lower 95% bound above 1.0, on at least 5,000 windows and at least 25 expected losses, and above 1 in both years
-- controls: No venue price or result. Windows with 5 or more missing seconds in either minute are dropped and counted; a missing second carries the last trade. A second row with sigma from the last 5 minutes separates a slow volatility estimate from fat tails. A simulated random walk through the same code must give a ratio of 1 first. The bootstrap draws whole days, since the four coins jump together.
-- harness: b60_sure_windows
-- note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1233 · spac-directory-archive-and-ticker-reuse
 

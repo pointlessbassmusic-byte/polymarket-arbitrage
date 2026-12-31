@@ -51312,9 +51312,11 @@
     "b61_quotes_catch_up"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-6b3077ef"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "openhead",
@@ -51558,9 +51560,11 @@
     "b60_touch_without_average"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-9bdd422d"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "openhead",
@@ -52778,9 +52782,11 @@
     "b60_sure_windows"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-5721fdbc"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "lateaverage",
