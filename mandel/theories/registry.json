@@ -33056,11 +33056,15 @@
     "pass": "Mean A <= -50 bps and mean B >= +50 bps, each with one-sided p < 0.05 over years, each with the right sign in at least 70% of years, and each larger in magnitude than in the June placebo.",
     "controls": "Fixed windows declared here; two placebos; deflate with T-319 and the calendar family."
    },
-   "experiments": [],
+   "experiments": [
+    "b64_tax_losers"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-13729400"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "flowcal",
