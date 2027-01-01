@@ -79739,6 +79739,24 @@
    "schema": {
     "value": "year, quarter, day, path, title"
    }
+  },
+  "fred-DGS30": {
+   "name": "fred-DGS30",
+   "kind": "data",
+   "path": "mandel/archive/data/fred-DGS30.jsonl.gz",
+   "created_at": "2027-01-01T03:33:57.937647+00:00",
+   "rows": 12463,
+   "bytes": 127062,
+   "sha256": "4d39bff7683b99a35228def0a857eeb0c8404d2baaa3470e2a24110d8743ba9e",
+   "tags": [
+    "fred",
+    "history",
+    "rates"
+   ],
+   "recipe": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30 (via mandel.data.market_history.fetch_fred_series; available_at = day 20:00 UTC, the fred-DTB3 convention). licence https://fred.stlouisfed.org/legal/#copyright-public-domain; source Board of Governors of the Federal Reserve System (US); release H.15 Selected Interest Rates",
+   "parked_reason": "",
+   "in_git": true,
+   "schema": "value = {day, value}"
   }
  }
 }

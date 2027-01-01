@@ -32870,11 +32870,15 @@
     "pass": "QRA-eve coefficient >= 3 bps with one-sided HAC p < 0.05, positive in both halves, and positive in the non-FOMC-adjacent subset. Power note: with about 65 events the coefficient's SE is about 8 bps, so only a true effect of 13 bp or more passes reliably.",
     "controls": "Day-of-month and FOMC dummies absorb T-574 and pre-FOMC effects. Placebo: the same weekday one week earlier, with the same regression. One primary series (DGS10); DGS30 reported. Deflate with the Treasury-calendar family (T-442, T-574, T-589)."
    },
-   "experiments": [],
+   "experiments": [
+    "b65_refunding_eve"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-b6f8b8f9"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "flowcal",
