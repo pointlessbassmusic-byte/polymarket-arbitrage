@@ -1,5 +1,5 @@
 {
- "day": "2026-12-31",
+ "day": "2027-01-01",
  "grades": {
   "F": 2,
   "D": 5,
@@ -8,7 +8,7 @@
   "A": 7,
   "-": 7
  },
- "supported": 100,
+ "supported": 111,
  "converted": 28,
  "reaching_live": 6,
  "lineage": [
@@ -45,7 +45,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.5167,
+     "progress": 0.5333,
      "mode": "paper"
     },
     {
@@ -179,7 +179,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.5167,
+     "progress": 0.5333,
      "mode": "paper"
     },
     {
@@ -216,7 +216,7 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.5167,
+     "progress": 0.5333,
      "mode": "paper"
     },
     {
@@ -298,19 +298,19 @@
     {
      "id": "T-559",
      "grade": "B",
-     "progress": 0.5167,
+     "progress": 0.5333,
      "mode": "paper"
     },
     {
      "id": "T-566",
      "grade": "A",
-     "progress": 0.17,
+     "progress": 0.175,
      "mode": "forward"
     },
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.17,
+     "progress": 0.175,
      "mode": "forward"
     },
     {
@@ -347,7 +347,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.17,
+     "progress": 0.175,
      "mode": "forward"
     }
    ],
@@ -360,7 +360,7 @@
     {
      "id": "T-573",
      "grade": "A",
-     "progress": 0.17,
+     "progress": 0.175,
      "mode": "forward"
     }
    ],
@@ -392,7 +392,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.1,
+     "progress": 0.1167,
      "mode": "paper"
     }
    ],
@@ -418,7 +418,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.1,
+     "progress": 0.1167,
      "mode": "paper"
     }
    ],
@@ -431,7 +431,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.1,
+     "progress": 0.1167,
      "mode": "paper"
     }
    ],
@@ -444,7 +444,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.1,
+     "progress": 0.1167,
      "mode": "paper"
     }
    ],
@@ -457,7 +457,7 @@
     {
      "id": "T-957",
      "grade": "B",
-     "progress": 0.1,
+     "progress": 0.1167,
      "mode": "paper"
     }
    ],
@@ -552,9 +552,11 @@
   "T-1135",
   "T-1136",
   "T-1140",
-  "T-1182"
+  "T-1182",
+  "T-1200",
+  "T-1230"
  ],
- "backlog_options": 33,
+ "backlog_options": 42,
  "findings": 27,
- "tradeable": 73
+ "tradeable": 84
 }
