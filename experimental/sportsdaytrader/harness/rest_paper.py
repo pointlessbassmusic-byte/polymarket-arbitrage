@@ -136,7 +136,7 @@ def run() -> None:
                         v = px if o["long"] else 1 - px
                         log("orders.jsonl", {k: x for k, x in o.items() if k != "last"} | {"value": v, "C": round(o["mid"] - o["px"], 4), "pnl": round(o["filled"] * (v - o["px"]), 4)})
                         S["wait"].pop(slug)
-                    elif time.time() - o["start"] > 2 * 86400:
+                    elif time.time() - o["start"] > 21 * 86400:  # postponed matches stay open up to two weeks at the venue
                         S["wait"].pop(slug)
         except Exception as exc:  # noqa: BLE001
             log("errors.jsonl", {"t": int(time.time()), "err": repr(exc)[:300]})
