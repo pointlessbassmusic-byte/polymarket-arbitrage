@@ -2196,6 +2196,7 @@ mandel/archive/data/daily-history-RIOT.jsonl.gz
 mandel/archive/data/daily-history-ZCSH.jsonl.gz
 mandel/archive/data/binance-seconds-*.jsonl.gz
 mandel/archive/data/t1075-closes-navs-*.jsonl.gz
+mandel/archive/data/t1075-quotes-*.jsonl.gz
 mandel/archive/data/coinbase-1m-bounce-days-*.jsonl.gz
 mandel/archive/data/hyperliquid-perp-names-*.jsonl.gz
 mandel/archive/data/sp500-split-events-*.jsonl.gz

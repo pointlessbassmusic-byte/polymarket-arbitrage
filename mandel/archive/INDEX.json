@@ -79602,6 +79602,47 @@
    "parked_reason": "",
    "in_git": false,
    "schema": "kind day1s: value = {symbol, day, first, steps (ten-thousandths), absent}"
+  },
+  "t1075-closes-navs-2026-12-31": {
+   "name": "t1075-closes-navs-2026-12-31",
+   "kind": "data",
+   "path": "mandel/archive/data/t1075-closes-navs-2026-12-31.jsonl.gz",
+   "created_at": "2027-01-01T01:31:20.936215+00:00",
+   "rows": 23,
+   "bytes": 1154,
+   "sha256": "f0486ad8831150e4e8f70c712775bad233658d266f6e597267b685613ec5898d",
+   "tags": [
+    "T-1075",
+    "muni",
+    "yahoo"
+   ],
+   "recipe": "python3 -m mandel.data.muni_january_record 2026-12-31 (Yahoo daily charts, five days back)",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": {
+    "value": "symbol, of, day, posted, price, how, newest_day, venue_time, read_at"
+   }
+  },
+  "t1075-quotes-2026-12-31": {
+   "name": "t1075-quotes-2026-12-31",
+   "kind": "data",
+   "path": "mandel/archive/data/t1075-quotes-2026-12-31.jsonl.gz",
+   "created_at": "2027-01-01T01:31:40.714897+00:00",
+   "rows": 170,
+   "bytes": 3878,
+   "sha256": "71a98846943ebe1cc2a799a76fa782afea4ddb58b20316efaa3cb470dcf9f250",
+   "tags": [
+    "T-1075",
+    "T-1155",
+    "alpaca",
+    "muni"
+   ],
+   "recipe": "Alpaca SIP quotes, first 1000 of each minute 15:50 to 15:59 New York, minute medians",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": {
+    "value": "symbol, n, capped, median_bid, median_ask, median_half_spread_bp"
+   }
   }
  }
 }
