@@ -1,20 +1,117 @@
 {
  "test": "PS-031",
- "status": "running",
- "calls_total": 15272,
- "windows": 435,
- "orders": 4691,
+ "status": "complete",
+ "calls_total": 17437,
+ "windows": 500,
+ "orders": 5405,
  "drops": {
-  "price outside 0.10-0.90": 497,
+  "price outside 0.10-0.90": 563,
   "no result yet": 108
  },
- "busy_spans": 255,
+ "busy_spans": 281,
  "version": 3,
  "failed_reads": {},
  "last_error": null,
  "prints": {
-  "read": 9253359,
-  "with_block_flag": 9253359,
+  "read": 10546691,
+  "with_block_flag": 10546691,
   "block_left_out": 0
+ },
+ "score": {
+  "primary_per_order_5min": {
+   "n": 5405,
+   "windows": 500,
+   "mean_c": -1.381,
+   "se_c": 0.144,
+   "t": -9.57
+  },
+  "per_order_settled": {
+   "n": 5405,
+   "windows": 500,
+   "mean_c": -1.618,
+   "se_c": 0.195,
+   "t": -8.3
+  },
+  "first_half": {
+   "n": 2759,
+   "windows": 250,
+   "mean_c": -1.389,
+   "se_c": 0.198,
+   "t": -7.02
+  },
+  "second_half": {
+   "n": 2646,
+   "windows": 250,
+   "mean_c": -1.373,
+   "se_c": 0.211,
+   "t": -6.51
+  },
+  "per_fill_5min": {
+   "n": 4899,
+   "windows": 500,
+   "mean_c": -1.524,
+   "se_c": 0.163,
+   "t": -9.32
+  },
+  "per_fill_settled": {
+   "n": 4899,
+   "windows": 500,
+   "mean_c": -1.785,
+   "se_c": 0.219,
+   "t": -8.15
+  },
+  "fill_share": 0.9064,
+  "median_queue": 1749.01,
+  "missed_would_need": "orders not filled earn 0; their side is not scored",
+  "btc": {
+   "n": 2727,
+   "windows": 499,
+   "mean_c": -0.995,
+   "se_c": 0.149,
+   "t": -6.69
+  },
+  "eth": {
+   "n": 2678,
+   "windows": 500,
+   "mean_c": -1.775,
+   "se_c": 0.209,
+   "t": -8.48
+  },
+  "entry_60s": {
+   "n": 1978,
+   "windows": 495,
+   "mean_c": -1.177,
+   "se_c": 0.224,
+   "t": -5.25
+  },
+  "entry_240s": {
+   "n": 1868,
+   "windows": 475,
+   "mean_c": -1.192,
+   "se_c": 0.229,
+   "t": -5.21
+  },
+  "entry_420s": {
+   "n": 1559,
+   "windows": 423,
+   "mean_c": -1.867,
+   "se_c": 0.338,
+   "t": -5.52
+  },
+  "spread_1c": {
+   "n": 5385,
+   "windows": 500,
+   "mean_c": -1.379,
+   "se_c": 0.144,
+   "t": -9.55
+  },
+  "spread_over_1c": {
+   "n": 20,
+   "windows": 10,
+   "mean_c": -1.993,
+   "se_c": 4.646,
+   "t": -0.43
+  },
+  "pass": false
  }
 }
