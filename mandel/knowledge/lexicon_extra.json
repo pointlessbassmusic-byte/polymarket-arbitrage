@@ -3448,5 +3448,174 @@
   ],
   "added": "2026-12-31",
   "from": "web sweep 2026-12-31 (spactrust)"
+ },
+ "volatility_clock": {
+  "label": "Volatility clock",
+  "group": "sweep",
+  "patterns": [
+   "\\bvolatility clock\\b",
+   "\\bquiet minutes?\\b",
+   "\\bround[- ]time marks?\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (quietminute)"
+ },
+ "business_time": {
+  "label": "Business time / time deformation",
+  "group": "sweep",
+  "patterns": [
+   "\\bbusiness time\\b",
+   "\\btime deformation\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (quietminute)"
+ },
+ "microstructure_noise": {
+  "label": "Microstructure noise",
+  "group": "sweep",
+  "patterns": [
+   "\\bmicrostructure noise\\b",
+   "\\bsignature plots?\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (quietminute)"
+ },
+ "volatility_scatter": {
+  "label": "Volatility scatter (scale mixture)",
+  "group": "sweep",
+  "patterns": [
+   "\\bscale mixture\\b",
+   "\\bvolatility scatter\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (quietminute)"
+ },
+ "disagreement_trap": {
+  "label": "Disagreement trap",
+  "group": "sweep",
+  "patterns": [
+   "\\bdisagreement trap\\b",
+   "\\bwinner'?s curse\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (quietminute)"
+ },
+ "scheduled_algorithms": {
+  "label": "Scheduled algorithms",
+  "group": "sweep",
+  "patterns": [
+   "\\bscheduled (algorithms?|programs?|trading|orders?)\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (quietminute)"
+ },
+ "known_index_accrual": {
+  "label": "Known index accrual",
+  "group": "sweep",
+  "patterns": [
+   "\\bknown accruals?\\b",
+   "\\bindex ratios?\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (linkers)"
+ },
+ "indexation_season": {
+  "label": "Seasonal swing in indexation",
+  "group": "sweep",
+  "patterns": [
+   "\\bunadjusted (cpi|index)\\b",
+   "\\bseasonal indexation\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (linkers)"
+ },
+ "savings_bond_terms": {
+  "label": "Savings bond terms",
+  "group": "sweep",
+  "patterns": [
+   "\\bsavings bonds?\\b",
+   "\\bi[- ]bonds?\\b",
+   "\\bthree[- ]month penalty\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (linkers)"
+ },
+ "administered_rate_rule": {
+  "label": "Administered rate that follows a rule",
+  "group": "sweep",
+  "patterns": [
+   "\\badministered rates?\\b",
+   "\\bfixed rate rule\\b",
+   "\\b0\\.65 rule\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (linkers)"
+ },
+ "linker_nominal_gap": {
+  "label": "Linker to nominal Treasury gap",
+  "group": "sweep",
+  "patterns": [
+   "\\btips[- ]treasury\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (linkers)"
+ },
+ "excess_movement": {
+  "label": "excess movement test",
+  "group": "sweep",
+  "patterns": [
+   "\\bexcess movement\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (surgefade)"
+ },
+ "signal_strength_bias": {
+  "label": "weak and strong signals",
+  "group": "sweep",
+  "patterns": [
+   "\\bweak signals?\\b",
+   "\\bstrong signals?\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (surgefade)"
+ },
+ "surge_fade": {
+  "label": "betting against a longshot surge",
+  "group": "sweep",
+  "patterns": [
+   "\\bsurge bets?\\b",
+   "\\bsurge rule\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (surgefade)"
+ },
+ "quote_survival": {
+  "label": "does the quote survive",
+  "group": "sweep",
+  "patterns": [
+   "\\bquote ladder\\b",
+   "\\bquote surviv(es|al)\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (surgefade)"
+ },
+ "price_implied_wins": {
+  "label": "wins the price predicts",
+  "group": "sweep",
+  "patterns": [
+   "\\bwins the price predicts\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (surgefade)"
+ },
+ "set_order_exchange": {
+  "label": "order of sets and games",
+  "group": "sweep",
+  "patterns": [
+   "\\bdeciding sets?\\b",
+   "\\border of (sets|games)\\b"
+  ],
+  "added": "2027-01-01",
+  "from": "web sweep 2027-01-01 (surgefade)"
  }
 }

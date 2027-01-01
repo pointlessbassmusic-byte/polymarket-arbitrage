@@ -289,7 +289,7 @@
       "rows": 17.0
     },
     "report_count": 8,
-    "guidance_count": 7
+    "guidance_count": 8
   },
   "Guide": {
     "name": "Guide",
@@ -330,7 +330,7 @@
     "tags": [],
     "metrics": {},
     "report_count": 15,
-    "guidance_count": 1
+    "guidance_count": 2
   },
   "predictionspecialist": {
     "name": "predictionspecialist",

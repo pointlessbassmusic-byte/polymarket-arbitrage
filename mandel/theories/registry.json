@@ -53752,6 +53752,1001 @@
    ],
    "parent": "T-841",
    "notes": "pre-registered 2027-01-01 before any result. Prior 0.06. A pass earns a forward paper record, not money."
+  },
+  {
+   "id": "T-1236",
+   "slug": "kalshi-ibond-fixed-rate-running-average",
+   "kind": "market-structure",
+   "claim": "On Kalshi KXIBONDFIX, a frozen forecast (0.65 times the mean 5-year real yield since the last May 1 or November 1, unseen sessions filled at the latest yield, rounded to a tenth) has a lower Brier score than the two-sided book mid at 30, 10 and 3 sessions before the last business day of April or October; separately, its favoured side bought at the ask earns a positive mean after the taker fee.",
+   "origin": [
+    "web sweep 2027-01-01 (linkers): I bond fixed rate: a six-month average already mostly observed, against Kalshi's fixed rate ladder",
+    "https://tipswatch.com/2026/10/25/the-i-bonds-new-fixed-rate-should-be-1-40-however/",
+    "https://tipswatch.com/2026/10/30/treasury-sets-i-bonds-fixed-rate-of-1-40-composite-rate-rises-to-5-51/",
+    "https://treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/",
+    "https://assets.kalshi.com/contract_terms/ECONSTATB.pdf"
+   ],
+   "trial": {
+    "statistic": "Primary: Brier(book mid) minus Brier(model), averaged over qualifying strikes and the three snapshots within a reset, one value per reset. Secondary: net return per contract at the ask, one value per reset. Also: share of resets whose direction against the current fixed rate the rule names.",
+    "null": "Brier difference <= 0. Secondary: mean net return <= 0.",
+    "procedure": "Freeze before the first snapshot: DFII5 dated at least one session before the snapshot; model spread from a random walk with the trailing 250-session daily sd of DFII5 over the unseen sessions, times 0.65, plus a 5 percent chance of departure split between the two neighbouring tenths. Qualifying strike: both sides quoted, spread at most 20 cents, at least one contract at the ask. Secondary line buys one contract when model probability minus ask minus fee is at least 0.05 and holds to settlement. Kalshi's taker fee is read from its fee page on the day. No snapshot or order after the last but one business day of the window, or after Treasury has posted the rate.",
+    "data": "FRED DFII5 (keyless); settlement from TreasuryDirect's rate page; Kalshi books and candles for KXIBONDFIX, to be read from Mandel's own host and not from this machine",
+    "min_n": 8,
+    "pass": "Mean Brier difference > 0 in at least 7 of 8 resets (one-sided sign test p 0.035). The secondary line is reported and cannot rescue or fund anything: with 8 resets it has no power. Fewer than 8 qualifying resets: running record only.",
+    "controls": "Cluster by reset, never by strike or snapshot. Print the Brier of two baselines beside it: 0.65 times the latest yield, and a flat spread over the quoted strikes. If the book only loses to the flat baseline it is a quote-width effect. First window version is primary, the five-session-earlier one is reported. Any settled event used from history is reported apart as in sample, since the rule was chosen with those outcomes known."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Kalshi book history for past KXIBONDFIX events, and a forward recorder for the May 2027 event from about 2027-03-15 (30 sessions before the last April session).",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "linkers",
+    "evidence_quality": "anecdotal",
+    "replication": "Recomputed in this run from FRED DFII5 and Treasury's table: the rule gives the announced rate in 23 of 23 resets from 2015-11 to 2026-11 (16 of them above zero) and misses most resets before 2015-11. It was found by looking at the same resets, so that count is in sample. A second version whose window starts and ends five sessions earlier gave 1.3 for 2026-11, when 1.40 was announced.",
+    "extends": "worked",
+    "venue": "Kalshi",
+    "prior": 0.17,
+    "consistency": "consistent",
+    "priority": 2,
+    "learnings": "Same family as the one confirmed edge (Fed buckets against fed-funds futures), but weaker: the deep market prices the input, not the identical event. Cleveland Fed nowcast vs CPI and Result 28 (gas) show that a public calculation the crowd can do is usually in the price.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: both blog posts opened; rule recomputed from FRED DFII5 and matched 23 of 23 resets since 2015-11 (16 above zero), 17 misses in the 24 resets before. Kalshi terms PDF read: last trade one minute before the expected release. TreasuryDirect's own pages were not reopened by the verifier because that site had refused a query in this run; the research copy of the rate chart was used.",
+     "replication_concerns": "In-sample rule. It failed in most resets before 2015-11, so Treasury has changed its practice once within this data. The two window versions have disagreed once (2026-11), so the choice of the first rests on one reset.",
+     "data_notes": "DFII5 is keyless. Kalshi books and history must come from Mandel's own host. Number of past KXIBONDFIX events with two-sided books is unknown.",
+     "lookahead_risks": "Highest: book still open after the early announcement. Also DFII5 for a date is published after that session. Never use last prices: most strikes have none.",
+     "reason": "The rule is real and the venue is right, but the test needed four repairs. (1) The brief treated the book as a naive crowd; a broker page showing Kalshi's May 2027 event already leans the way the rule does ('above 1.6' 62 bid / 82 ask, 'above 1.8' 14 / 33). (2) Total event volume was about 3,186 dollars and three strikes quoted 99 / 89 (ask / bid) with no trades, so a mid-based Brier win can come from wide quotes alone: a spread cap and a net-at-the-ask line are needed, and a skill-free baseline. (3) The listed close is the first business day of May or November, while the 2026-11 figure was public on 2026-10-30 by 10:10: the open book after that point is a leak. (4) The Brier bar alone could pass with no trade that pays, so the two lines are separated. Row 'Buy the I bond now or wait' is folded in here as a secondary line."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1237",
+   "slug": "known-accrual-slope-short-linker-fund",
+   "kind": "underlying-strategy",
+   "claim": "The hedged return of an equal-weight VTIP and STIP position in month m rises with that month's index accrual, which is published before month m starts, with a slope of at least 0.35 bp per bp in 2020-2026 and a positive slope in 2014-2019. An efficient price gives zero.",
+   "origin": [
+    "web sweep 2027-01-01 (linkers): Is next month's fixed index accrual already in the price of a short linker fund?",
+    "https://www.law.cornell.edu/cfr/text/31/appendix-B_to_part_356",
+    "https://www.treasurydirect.gov/instit/annceresult/tipscpi/2025/CPI_20251218.pdf",
+    "https://ideas.repec.org/a/taf/apfiec/v13y2003i7p509-516.html",
+    "https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp830.pdf"
+   ],
+   "trial": {
+    "statistic": "OLS slope of the monthly hedged return on a(m) = CPI(m-2)/CPI(m-3) - 1, unadjusted CPI, Newey-West errors with 3 lags. Reported beside it: the slope on the accrual's calendar-month mean from the 10 earlier years and on the remainder.",
+    "null": "Slope = 0. Report also the distance from 1, which would mean nothing is priced.",
+    "procedure": "Daily hedged return = fund minus beta times SHY, beta from the 250 sessions before the month; sum from the last close of month m-1 to the last close of month m. Hold-out rule: long the two funds against SHY when a(m) is above the median of the prior 60 monthly accruals, the reverse otherwise, entered and left at month-end closes, 1 bp a side a leg. In sample 2014-01 to 2019-12; hold-out 2020-01 to 2026-12.",
+    "data": "Yahoo daily chart data, adjusted closes, keyless: VTIP from 2012-10-16, STIP from 2010-12-03, SHY from 2002-07-30; FRED CPIAUCNS (keyless); macro-release-cpi archive for release dates.",
+    "min_n": 80,
+    "pass": "Supported: hold-out slope >= 0.35 with one-sided t >= 1.65, in-sample slope > 0, and the rule's net mean > 0 in the hold-out. Recorded as priced: the full-sample 90 percent interval lies wholly below 0.35. Otherwise inconclusive.",
+    "controls": "Skip any month whose accrual was not published before entry, and those using the October 2025 substitute. Repeat with entry and exit one session later (T-907). Print the same-month return of UGA as a control, since energy drives both CPI and breakevens. No constant-maturity real yields. A positive slope near one would more likely be a date error than an edge: check the month offset by lagging a(m) one month each way."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "linkers",
+    "evidence_quality": "mixed",
+    "replication": "The seasonal effect in quoted linker yields is well documented for the euro area and the UK. No opened paper tests whether fund returns can be predicted from the known accrual. The likely answer is that it is priced.",
+    "extends": "new-market",
+    "venue": "NYSE Arca / Nasdaq listed funds through a US broker (Alpaca paper)",
+    "prior": 0.05,
+    "consistency": "consistent",
+    "priority": 2,
+    "learnings": "CLAUDE.md's weather and nowcast rows (the price already holds the public number) and Result 28. A zero slope is the expected result and is useful: it closes the 'known accruals' family for funds.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: appendix B opened and quoted, including the substitute for an unreported CPI; January 2027 accrual of -0.44 percent recomputed from FRED. Gapen and the ECB paper were not reopened by the verifier.",
+     "replication_concerns": "Chu, Pittman and Yu, Financial Analysts Journal 2011 (abstract): linker prices adjust during the survey month and show no discernible move after the announcement. That leaves no room for a known accrual to be missed.",
+     "data_notes": "All keyless. CPIAUCNS has no October 2025 value; Treasury's 325.604 is used. The accrual windows that use it (December 2025 and January 2026) are skipped because the release calendar broke.",
+     "lookahead_risks": "Low if month m's accrual was published before the last close of month m-1; check each date against the CPI release archive. T-907's last session sits in every window, hence the one-session shift.",
+     "reason": "Sound question, correct formula: under 31 CFR 356 appendix B the index ratio through month m depends on the CPI of months m-3 and m-2. Repairs: a 36-month hedge window cannot start in 2013 because VTIP begins in 2012-10, so betas use 250 sessions and the sample starts in 2014; the 'recorded as priced' rule asked for a standard error under 0.17 that the hold-out cannot give (verifier: hedged monthly sd 66 bp, accrual sd 38 bp, n 84, error 0.19), so it now uses the full sample; the surprise part of the accrual is made a reported split, not a second chance. A missed source (Chu, Pittman and Yu 2011, abstract) points to 'priced', so the prior is cut."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1238",
+   "slug": "short-linker-reversal-after-cpi-day",
+   "kind": "flow",
+   "claim": "After CPI releases in 2020-2026, the hedged return of an equal-weight VTIP and STIP position from the close of the second session after the release to the close of the eighth has a slope of -0.20 or lower on the release-day hedged return.",
+   "origin": [
+    "web sweep 2027-01-01 (linkers): Short linkers give back part of a large CPI-day move",
+    "https://www.federalreserve.gov/econres/feds/files/2025022pap.pdf",
+    "https://www.frbsf.org/wp-content/uploads/sites/4/wp2014-09.pdf",
+    "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting"
+   ],
+   "trial": {
+    "statistic": "OLS slope, across releases, of the hedged return over sessions 3 to 8 on the hedged return of session 0, heteroskedasticity-robust errors.",
+    "null": "Slope >= 0.",
+    "procedure": "Session 0 is the release session, close to close. Hedge with SHY at a beta from the 250 sessions ending the day before. STIP alone in 2012-2013. In sample 2012-01 to 2019-12 (reported), hold-out 2020-01 to 2026-12 (judged). Trading line, reported only: when session 0's absolute hedged return is in the top third of the prior 36 releases, take the other side at the close of session 2 and leave at the close of session 8, 4 bp a round trip for both legs.",
+    "data": "Yahoo daily chart data, adjusted closes, keyless: VTIP from 2012-10-16, STIP from 2010-12-03, SHY from 2002-07-30; release dates from the macro-release-cpi archive.",
+    "min_n": 80,
+    "pass": "Hold-out slope <= -0.20 with one-sided p < 0.05, and a slope of the same sign with 2021-2022 left out. No money claim without a positive net mean in the trading line.",
+    "controls": "Placebo: the same weekday two weeks later. FOMC decisions inside sessions 0 to 8 reported apart. 2024-2026 alone printed as a sign check, since Kroner's sample covers the earlier years. A positive slope is reported as evidence of a lag, not tested as a second hypothesis."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "linkers",
+    "evidence_quality": "mixed",
+    "replication": "Kroner finds that under high attention yields and inflation swaps respond more for two sessions and then converge to the low-attention path, over eight sessions, from 1996. Bauer finds a delay of under an hour and about one basis point after payrolls. No fund-level replication was found.",
+    "extends": "new-market",
+    "venue": "NYSE Arca / Nasdaq listed funds through a US broker (Alpaca paper)",
+    "prior": 0.07,
+    "consistency": "mixed",
+    "priority": 4,
+    "learnings": "T-584 and T-360 not supported. Price reactions to public numbers have been fast in every measured case here.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: paper opened, section on equation (9): stronger response for two days after the release, then convergence to the low-attention path, horizon 8 trading days, author calls it overreaction.",
+     "replication_concerns": "Chu, Pittman and Yu 2011 (abstract) find no discernible adjustment after the announcement. Kroner's sample holds the 2021-2023 inflation, which is also in this hold-out. T-584 found no FOMC drift.",
+     "data_notes": "Keyless. Release dates are in the macro-release-cpi archive.",
+     "lookahead_risks": "Low: entry two sessions after the release, close to close. A hedge ratio must end before day 0.",
+     "reason": "Kroner says what the brief claims, but for yields and swap rates under high attention, read from impulse responses. The test needed a reachable bar: the verifier's noise check (slope not looked at) gives an error of 0.11 in the hold-out (87 releases, day-0 sd 22 bp, days 3 to 8 sd 23 bp), so the -0.15 bar with p < 0.05 contradicts itself; it is now -0.20. The 'steeper in the top third' clause is dropped (about 29 events). A 2024-2026 check has about 35 events and is a sign check only. Kept because it is not a bare 'price reverts' claim: it has an event, a stated horizon and a rival sign; still weak."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1239",
+   "slug": "linker-fund-fee-gap-tip-vs-schp",
+   "kind": "market-structure",
+   "claim": "From 2013-01 to 2026-12 SCHP's total return exceeds TIP's by at least 5 bp a year on average, and the gap is positive in both halves, in line with its lower fee.",
+   "origin": [
+    "web sweep 2027-01-01 (linkers): Same bonds, lower fee: what the larger linker fund costs a small holder",
+    "https://www.ishares.com/us/products/239467/ishares-tips-bond-etf",
+    "https://www.ishares.com/us/products/239450/ishares-05-year-tips-bond-etf",
+    "https://www.schwabassetmanagement.com/products/schp"
+   ],
+   "trial": {
+    "statistic": "Annualised mean of the monthly log return difference, SCHP minus TIP, with Newey-West errors at 12 lags; the slope of the cumulative log ratio on time is printed beside it.",
+    "null": "Mean difference <= 0.",
+    "procedure": "Monthly log returns from adjusted closes. Halves 2013-2019 and 2020-2026. Any month whose absolute gap is over 30 bp is checked against both funds' dividend lists and corrected before the mean is computed, with the count printed. State dollars a year on 1,000 and 10,000.",
+    "data": "Yahoo daily chart data, adjusted closes, keyless (VTIP from 2012-10-16, STIP from 2010-12-03, SCHP from 2010-08-05, TIP from 2003-12-05, SHY and IEF from 2002-07-30, all read to 2026-12-30)",
+    "min_n": 120,
+    "pass": "Mean >= 5 bp a year with one-sided p < 0.05 and positive in both halves. Agreement with the fee gap is reported only if a dated fee history is found.",
+    "controls": "STIP against VTIP as the pair with like fees: its gap should be near zero. TIP's change of index in 2023 is marked. No tax effect of switching is counted, and it can exceed the gain for an existing holder."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "linkers",
+    "evidence_quality": "none",
+    "replication": "Not a premium, so no decay question. TIP's index changed in 2023 by T-907's notes, so the match is not exact after that.",
+    "extends": "method",
+    "venue": "NYSE Arca / Nasdaq listed funds through a US broker (Alpaca paper)",
+    "prior": 0.6,
+    "consistency": "no evidence",
+    "priority": 4,
+    "learnings": "T-377 (SGOV against its bill yield, not supported at a 10 bp tolerance) shows that fund tracking tests fail on tight bars.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes for today's fees: TIP's issuer page shows 0.18 percent; a comparison page shows 0.03 percent for SCHP. SCHP's issuer page refused and was left alone. The fee history was not verified.",
+     "replication_concerns": "None needed: a fee difference does not decay. Index differences and securities lending can hide it.",
+     "data_notes": "Yahoo adjusted closes can book a dividend in the wrong month. Fee history per year is not in hand; without it only the sign and the last years can be judged.",
+     "lookahead_risks": "None.",
+     "reason": "An accounting check, not an edge, and worth one line because T-907 trades TIP. The bar was unreachable: the monthly return difference has an sd of 9.1 bp over 168 months, a naive error of 8.4 bp a year, so 'within 5 bp' could not be shown and t 2 needed a gap of 17 bp. Most of that noise is dividend timing that cancels later, so the test now uses the cumulative ratio with long-run errors. The funds do not share an index today (ICE for TIP, Bloomberg for SCHP)."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1240",
+   "slug": "ibond-two-known-rates-window",
+   "kind": "market-structure",
+   "claim": "Between the March or September CPI release and month-end, the net return of an I bond issued that month and cashed at the first allowed date is known. Buying 10,000 dollars only when it beats a Treasury bill held for the same days would have added at least 10 dollars a year on average over 2015-2026 with 2021 and 2022 left out, idle years at zero.",
+   "origin": [
+    "web sweep 2027-01-01 (linkers): The two weeks when both I bond rates are known",
+    "https://treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/",
+    "https://treasurydirect.gov/files/savings-bonds/i-bond-rate-chart.pdf",
+    "https://www.law.cornell.edu/cfr/text/31/359.7",
+    "https://www.law.cornell.edu/cfr/text/31/359.14"
+   ],
+   "trial": {
+    "statistic": "Mean yearly dollars gained over the bill per 10,000 dollars of yearly cap, 2015-2026 without 2021 and 2022; count of windows that fire; the same with all years.",
+    "null": "The windows fire too rarely or for too little: mean below 10 dollars a year.",
+    "procedure": "Order date: three business days before the end of April and October, if the CPI for March or September is out. Return = (1 + c1/2) x (1 + c2/2)^0.5 - 1, where c1 is the composite rate for that issue month and c2 the next one at the same fixed rate. Days held: order date to the first business day of the twelfth month after the issue month. Bill return: DGS1 dated before the order, over those days. Fire when the difference is at least 10 dollars per 10,000. One purchase a calendar year: April if it fires, else October. Report a 15-month hold as a second line.",
+    "data": "TreasuryDirect rate chart; FRED CPIAUCNS and DGS1 (all keyless, read this run)",
+    "min_n": 20,
+    "pass": "Mean without 2021 and 2022 >= 10 dollars a year and at least 5 of those 20 windows fire. Forward windows from April 2027 are logged with the decision dated before month-end.",
+    "controls": "Disclosed in advance: 2021-10 (+342 dollars on the earlier method) and 2026-10 (does not fire). Show 2003-2014 first. Before tax; the source states that interest is exempt from state and local tax, which also holds for the bill. A cap used here cannot be used later in the year. Confirm the earliest redemption date rule before the run. This is an account of tens of dollars, not a strategy."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "linkers",
+    "evidence_quality": "rigorous",
+    "replication": "It follows from published formulas, so the only open questions are how often it pays and how much. In this run the six-month inflation rate recomputed from FRED's unadjusted CPI matched Treasury's figure at all 47 resets from 2003-11 to 2026-11.",
+    "extends": "new-market",
+    "venue": "TreasuryDirect",
+    "prior": 0.35,
+    "consistency": "no evidence",
+    "priority": 2,
+    "learnings": "Closest to the lane's premise of small-account terms; no measured result bears on it.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: 31 CFR 359.7 (three months) and 359.49 (issue date) opened; composite formula and six-month inflation recomputed and matched at 47 of 47 resets; 3.40 percent for 2026-10 and 3.57 for 2021-10 reproduced. TreasuryDirect was not reopened by the verifier.",
+     "replication_concerns": "Known practice on savers' blogs. An author comment puts a late-October 2025 purchase at about 3 percent over 11 months after the penalty. The cap keeps it from being traded away; the fixed rate set by Treasury can take it away.",
+     "data_notes": "All keyless. The CPI release for the second rate must be out before the order date: check 2025-10, when the release calendar was disrupted.",
+     "lookahead_risks": "Use the yield dated before the order. The outcome is arithmetic once both CPI prints are out, so the backtest is a count, not a forecast.",
+     "reason": "Good arithmetic, flawed execution and bar. (1) Buying at the last session of the month is not possible: orders post on the next business day, and 31 CFR 359.49 dates the bond by the month in which it posts, so the order would take the next month's rate. Entry moves to three business days before month-end. (2) The bond is dated the first of the month, so about 11 months of money earn the 12-month return; the fair comparison is a bill over the days actually held. (3) The disclosed 2021-10 window alone gives 342 dollars, or 28.5 a year over 12 years, so the 25 dollar bar was already passed before the test. The judged figure now leaves out 2021 and 2022. (4) 'The better of the two windows, in time order' used hindsight; it is now the first window that fires."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1241",
+   "slug": "late-chance-frozen-curve-btc-2023-2024",
+   "kind": "volatility",
+   "claim": "On Binance BTC one-second prices of 2023 and 2024, with 30 seconds left, a chance with two frozen numbers (a smaller usual spread and a wide scatter around it) has a lower log loss than the hourly-volatility chance, and the hourly chance's 0.90 to 0.99 windows lose less than 0.85 times as often as it says.",
+   "origin": [
+    "web sweep 2027-01-01 (quietminute): Does a two-number late correction fitted on 2025 and 2026 hold on bitcoin in 2023 and 2024?",
+    "https://arxiv.org/pdf/2109.12142",
+    "https://arxiv.org/pdf/2607.09426",
+    "https://repec.econ.au.dk/repec/creates/rp/18/rp18_05.pdf",
+    "https://ideas.repec.org/a/eee/empfin/v18y2011i2p353-367.html"
+   ],
+   "trial": {
+    "statistic": "Mean log loss of the hourly chance less that of the frozen curve, both capped to 0.001 to 0.999, clustered by day; second statistic: realised over stated losses of the hourly chance, 0.90 to 0.99 pooled, day bootstrap",
+    "null": "gain <= 0, or ratio >= 1",
+    "procedure": "1. Curve: z = T-1215's z; chance = average of normal(z / exp(m + s g)) over a standard normal g (41-point Gauss-Hermite). m and s minimise log loss on 2025 and 2026, four coins pooled, 30 s look, with every chance capped to 0.001 to 0.999. Write m and s to the ledger with a hash before any 2023 or 2024 price is opened. 2. Run batch 60's lead_rows unchanged on BTC 2023-01-01 to 2024-12-31 at 30 s. 3. Score both statistics once. 4. Report each band, each half-year, looks at 60, 45, 20 and 10 s, a one-number curve (s = 0), caps of 0.01 and 0.0001, and the frozen curve's own loss ratio by band. No entry, no cost.",
+    "data": "Local bundles binance-1s-BTCUSDT-2023-01 to 2024-12 (made from data.binance.vision daily files, checksums verified). Settlement is rebuilt from the same prices, a stand-in for the venue index. Fit: the 2025 and 2026 bundles.",
+    "min_n": 2000,
+    "pass": "gain > 0 with a day-clustered lower 95% bound above 0, and the ratio's upper 95% bound below 1 with its value at most 0.85; at least 80 expected losses",
+    "controls": "The random walk check of batch 60 is rerun first. If only one of the two parts passes the verdict is inconclusive. If the curve's own 0.90 to 0.99 ratio is above 1.25 on these years, write down that the pooled curve is too bold for bitcoin and may not be used for it, whatever the verdict. T-1190 read these years for first touches only."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "quietminute",
+    "evidence_quality": "mixed",
+    "replication": "The burst after the mark is shown for 2019 to 2024 by two papers. No opened source reports the minute before it. Fit and test share one exchange.",
+    "extends": "worked",
+    "venue": "none needed; would feed Kalshi and Polymarket US 15-minute coin fair values",
+    "prior": 0.6,
+    "consistency": "consistent",
+    "priority": 1,
+    "learnings": "T-1215 (0.38, 0.60, 1.04), T-1216 (0.72), T-1181 (slope 0.93). No price, so the eight non-members do not bear on it.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: Hansen, Kim and Kimbrough section 5.3 (burst in the first minute of the hour, medium after 15, 30, 45, smaller every five minutes; patterns grew over the years) and Kim and Hansen (26% more trades, 26% larger absolute returns, six perpetual contracts, 2021-01 to 2024-10) read in full text. Neither reports the minute before the mark.",
+     "replication_concerns": "The quiet minute itself is unpublished in what was opened. Patterns are said to grow over time, so 2023 and 2024 may show less of it. Fit and test share one exchange.",
+     "data_notes": "All 24 bundles are on disk. Bitcoin 2025 to 2026 gave 2,998 windows at 0.90 to 0.99, 126 expected losses, ratio 0.74 with a day-bootstrap interval of 0.59 to 0.89, so the 0.85 bar is fair and the power is good if the effect is the same.",
+     "lookahead_risks": "None in the chance: closes stamped before the look. The risk is opening the test years in another test first; the order is fixed.",
+     "reason": "Sound idea, unfair score. Log loss as written is broken: in the fit data 65% of windows have a stated chance that rounds to 1, and 6 of them lost, which makes log loss infinite or decided by the cap nobody fixed. Recomputed on 2025 and 2026 only: with a cap at 1e-12 twenty windows carry 60% of bitcoin's gain, with a cap at 0.001 they carry 5% and t is 6.6. The cap is now fixed in the fit and in the score. Also recorded beforehand: on its own fit data the pooled curve is too bold for bitcoin (loss ratio 1.25), so its loss ratio is reported with a warning line. The research file gave 5 to its best tests; the scale runs from 1, so priorities are reset in all rows."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1242",
+   "slug": "late-chance-placebo-marks-clock-share",
+   "kind": "volatility",
+   "claim": "On Binance BTC in 2023 and 2024, the loss ratio of stated 0.90 to 0.99 windows with 30 seconds left is at least 0.10 lower when windows end on a quarter hour than when the same 15-minute windows end 3, 7 or 12 minutes after one.",
+   "origin": [
+    "web sweep 2027-01-01 (quietminute): Is it the clock? The same formula at marks that mean nothing",
+    "https://arxiv.org/pdf/2109.12142",
+    "https://arxiv.org/pdf/2607.09426",
+    "https://ideas.repec.org/a/eee/intfin/v30y2014icp196-204.html",
+    "https://ideas.repec.org/a/eee/empfin/v18y2011i2p353-367.html"
+   ],
+   "trial": {
+    "statistic": "Loss ratio (realised over stated) at true marks less the mean ratio at the three shifted sets, whole-day bootstrap with the same days drawn for both",
+    "null": "difference >= 0",
+    "procedure": "1. Same code as T-1215 with the grid shifted by 180, 420 and 720 seconds; strike, settlement and look move together. 2. Pool the three shifted sets. 3. One judged number. 4. Report by band and by shift; beside it, over all windows, the trimmed squared error of the settlement over the formula's variance at true and shifted marks; and the same for four coins in 2025 and 2026, where only the shifted sets are unseen. 5. Report the share of the whole gap (1 less the ratio) that is left at shifted marks.",
+    "data": "Local bundles binance-1s-BTCUSDT-2023-01 to 2024-12 (made from data.binance.vision daily files, checksums verified). Settlement is rebuilt from the same prices, a stand-in for the venue index.",
+    "min_n": 6000,
+    "pass": "difference <= -0.10 with the upper 95% bound below 0. If the shifted ratio is itself below 0.85, write down that the formula is too timid at any time of day, whatever the verdict",
+    "controls": "The averaging minute of each shifted window starts at least one minute after a five-minute mark and ends at least one minute before the next. Overlapping windows are handled by drawing whole days. Run after the frozen curve test, and never used to refit it."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "quietminute",
+    "evidence_quality": "mixed",
+    "replication": "The bursts at five-minute marks are replicated. The split proposed here is new.",
+    "extends": "worked",
+    "venue": "none needed; method",
+    "prior": 0.45,
+    "consistency": "consistent",
+    "priority": 2,
+    "learnings": "T-1216 measured squared movement at shifted marks, T-1215 loss bands at true ones. This is the only test that can say the formula is wrong at every hour.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: both papers read; five-minute bursts confirmed. Broussard and Nikiforov abstract confirmed (20% jumps every 5 or 10 minutes, costs unchanged).",
+     "replication_concerns": "None published. Seven minutes off the mark T-1216 found 1.07.",
+     "data_notes": "On disk. The three shifted sets overlap each other, so they add less than three times the information.",
+     "lookahead_risks": "None: strike, settlement and look move together.",
+     "reason": "The third shift was not a placebo. A window that ends 11 minutes after a quarter hour has its averaging minute from :10 to :11, the first minute after a five-minute mark, where the cited paper reports a burst. Changed to 12 minutes (:11 to :12). The bar of 0.15 was harsh: if only scatter remained at shifted marks, a mixture with the same scatter and a mean variance of 1 gives about 0.93 there, against 0.74 for bitcoin seen in the fit years, and the error of the difference is near 0.09. Bar moved to 0.10 with the interval still required."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1243",
+   "slug": "pmus15-late-error-variance-against-formula",
+   "kind": "volatility",
+   "claim": "On the 1,998 stored Polymarket US 15-minute settlements, the squared error of the expected settlement with 30 seconds left, divided by the formula's own variance and with the top 1% trimmed in both the data and the reference, averages below 0.85, and the 99th percentile of the absolute error is at least 4.5 times its median (3.8 for a normal).",
+   "origin": [
+    "web sweep 2027-01-01 (quietminute): The whole error, not just the bands: how wide and how fat is the last half minute on the venue's own settlements?",
+    "https://arxiv.org/pdf/2109.12142",
+    "https://docs.kalshi.com/websockets/cfbenchmarks-value.md",
+    "https://www.stat.cmu.edu/tr/tr786/tr786.pdf",
+    "https://arxiv.org/pdf/2607.09426"
+   ],
+   "trial": {
+    "statistic": "Trimmed mean of ((settlement less expected) / sd) squared over the same trimmed mean of a normal; 99th percentile over median of the absolute scaled error; day bootstrap for both",
+    "null": "trimmed ratio >= 1, or tail ratio <= 3.82",
+    "procedure": "1. Expected settlement and sd as in batch 54 at n = 30, index for the known part. 2. Trim the top 1% of squares and divide by the same trimmed mean for a normal. 3. Judge the two pooled numbers. 4. Report by coin, at 45 and 20 s, and the raw kurtosis. No price.",
+    "data": "On disk: pmus-15m-settlement-candles-2026-12-22 and binance-seconds-pmus-15m. Settlement: the venue's published value.",
+    "min_n": 1500,
+    "pass": "trimmed ratio <= 0.85 with the upper 95% bound below 1, and tail ratio >= 4.5 with the lower 95% bound above 3.82",
+    "controls": "Movement differences between Binance and the index add error, so they work against the first part and may feed the second; print both again without the 20 largest errors. One part alone is inconclusive. Ties and coarse decimals in SOL and XRP are counted."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "quietminute",
+    "evidence_quality": "mixed",
+    "replication": "No opened source reports it. The sample is small in days and was used for two Brier tests.",
+    "extends": "worked",
+    "venue": "Polymarket US (read from stored files)",
+    "prior": 0.5,
+    "consistency": "consistent",
+    "priority": 2,
+    "learnings": "T-1187 (0.0107 Brier at 30 s), T-1214, T-1215 on Binance's own average.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: Zhang, Mykland and Ait-Sahalia (bias grows linearly with sample size) and the two Hansen papers read; T-1187's code read.",
+     "replication_concerns": "Nothing published. The same windows were used for T-1187 and T-1214's Brier scores, so the average size of the error is half known.",
+     "data_notes": "Counted: 1,998 windows, 1,766 distinct closes, 63 days between 2026-10-20 and 2026-12-21. Day bootstrap is fine.",
+     "lookahead_risks": "Index candle stamped at the look; Binance closes before it.",
+     "reason": "Useful: it is the only check on the venue's own settlements, and it uses every window. Kurtosis above 6 was a bad bar: one feed slip among 1,998 windows can produce it. Replaced by the 99th percentile over the median of the absolute error, which is 3.8 for a normal (3.5 to 4.1 at this sample size) and about 6.7 for a mixture like the fitted one (simulated). The side report on 2023 and 2024 is removed, because it would open sealed years."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1244",
+   "slug": "late-sigma-five-second-noise-by-coin",
+   "kind": "volatility",
+   "claim": "On Binance one-second prices of 2025 and 2026, the ratio of variance built from 30-second changes to variance built from 5-second changes is at least 0.04 lower in the mean of XRP and SOL than in BTC.",
+   "origin": [
+    "web sweep 2027-01-01 (quietminute): Is part of the gap a fault in our volatility? Five-second against thirty-second changes",
+    "https://www.stat.cmu.edu/tr/tr786/tr786.pdf",
+    "https://arxiv.org/pdf/2109.12142"
+   ],
+   "trial": {
+    "statistic": "Ratio of summed squared 30-second log changes to summed squared 5-second changes over the same seconds, each coin; mean of XRP and SOL less BTC, same days drawn for all coins",
+    "null": "difference >= 0",
+    "procedure": "1. Whole days, overlapping 30-second changes averaged over 30 offsets, 5-second changes over 5 offsets, each scaled to one second. 2. Leave out the two minutes around every quarter hour. 3. Judge the one difference. 4. Report each coin's level with its interval, 1, 2, 10 and 60 seconds (a signature plot), the smallest price step in basis points by month, and the order of months by step size inside SOL and XRP.",
+    "data": "Local bundles binance-1s for four coins, 2025 and 2026. Price changes only, no settlement.",
+    "min_n": 2000,
+    "pass": "difference <= -0.04 with the upper 95% bound below 0",
+    "controls": "Return reversal and noise look the same here. If BTC's own ratio is above 1, say so: a slower estimate would then raise its volatility. No formula is changed from this test alone."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "quietminute",
+    "evidence_quality": "rigorous",
+    "replication": "The bias from noise is textbook. Its size in these coins at five seconds was not found in any opened source.",
+    "extends": "method",
+    "venue": "none needed; method",
+    "prior": 0.35,
+    "consistency": "no evidence",
+    "priority": 4,
+    "learnings": "T-1181's slope of 0.93 over a whole window says five-second volatility was not too high there; T-1214's recorded one-second sds (0.69 to 0.99 basis points).",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: technical report section read; bias is positive and grows linearly with the number of samples.",
+     "replication_concerns": "Textbook for prices with independent noise. Last trades that lag add the opposite sign.",
+     "data_notes": "On disk. Hardly any absent seconds in the June 2026 day checked.",
+     "lookahead_risks": "No forecast. The 2025 and 2026 loss bands are seen, so they may not judge the change.",
+     "reason": "The mechanism cannot reach the bar as written. Smallest price steps read from stored June 2026 prices: 0.001 basis points in BTC, 0.05 in ETH, 1.2 in SOL, 0.8 in XRP. With one-step spreads bounce adds a few percent to five-second variance in SOL and XRP and nothing in BTC or ETH, so a four-coin mean of 7% would need something else. The claim is now the difference between coins. It also cannot explain T-1215: the fitted usual variance is about 0.39 of the formula's. Kept as a cheap input, low priority."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1245",
+   "slug": "quiet-minute-ladder-five-minute-hour-new-york-close",
+   "kind": "volatility",
+   "claim": "On Binance BTC in 2023 and 2024, the last minute's share of the hour's squared movement falls in order: highest before ordinary five-minute marks, lower before quarter hours, lowest before full hours, with the ordinary five-minute figure below 0.95.",
+   "origin": [
+    "web sweep 2027-01-01 (quietminute): Does the quiet grow with the importance of the mark?",
+    "https://arxiv.org/pdf/2109.12142",
+    "https://arxiv.org/pdf/2607.09426",
+    "https://ideas.repec.org/a/eee/intfin/v30y2014icp196-204.html",
+    "https://econpapers.repec.org/RePEc:bla:finmgt:v:51:y:2022:i:4:p:1201-1229"
+   ],
+   "trial": {
+    "statistic": "Ratio of mean squared 5-second log change in the last 60 seconds to that of the hour before, by class of mark; day bootstrap of the two gaps",
+    "null": "gaps <= 0",
+    "procedure": "1. batch 60's mark_sums logic on BTC 2023-01 to 2024-12, after the two curve tests. 2. Classes: :05, :10, :20, :25, :35, :40, :50, :55; :15, :30, :45; :00. 3. Divide each class by the mean of clean minutes of the hour before, where a clean minute starts two minutes after a five-minute mark (:02, :07 and so on). 4. Judge both gaps. 5. Report 17:00 New York and the 00, 08 and 16 UTC funding hours against other full hours, low, middle and high volatility thirds, and each half-year.",
+    "data": "Local bundles binance-1s-BTCUSDT-2023-01 to 2024-12 (made from data.binance.vision daily files, checksums verified). Settlement is rebuilt from the same prices, a stand-in for the venue index.",
+    "min_n": 60000,
+    "pass": "both gaps above 0 with lower 95% bounds above 0, and the ordinary five-minute ratio below 0.95",
+    "controls": "17:00 New York is one mark a day, about 731 cases, so it is reported and not judged. The order is fixed here. If the gaps pass but the five-minute ratio does not, the verdict is not supported and the note says that only quarter hours and hours are quiet. Ratio of sums and median day are both printed and must agree in sign."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "quietminute",
+    "evidence_quality": "mixed",
+    "replication": "The size order after the mark is published for 2021 to 2024. The order before the mark is ours and unpublished in what was opened.",
+    "extends": "worked",
+    "venue": "none needed; five-minute coin contracts trade on Polymarket US",
+    "prior": 0.5,
+    "consistency": "consistent",
+    "priority": 3,
+    "learnings": "T-1216: 0.60 at the hour, 0.77 elsewhere (bitcoin 0.63 and 0.78) in 2026; T-1055 found no direction effect at these marks.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes for both Hansen papers and for the futures depth study (Hautsch, Noe and Zhang: depth down more than 70% before a release, German bond futures). Muravyev and Picard, and Boudt, not opened by the verifier.",
+     "replication_concerns": "The order after the mark is published; the order before it is ours, from one year.",
+     "data_notes": "On disk. The full hour is 24 marks a day, over 17,000 in two years.",
+     "lookahead_risks": "None. It reads the same sealed years as the curve tests, but only movement, so it runs after them.",
+     "reason": "Sound and cheap, and the five-minute step is new. Two small repairs: the clean reference is defined exactly (only minutes that start two minutes after a five-minute mark are two minutes from both neighbours), and the whole claim is stated as three conditions with a verdict for a partial pass."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1246",
+   "slug": "quiet-minute-trade-count-or-step-size",
+   "kind": "market-structure",
+   "claim": "On Binance BTC and ETH spot in 2024, trades per second in the 30 seconds before a quarter hour are below those of clean minutes, and the fall in trades explains at least half of the fall in squared movement on a log scale.",
+   "origin": [
+    "web sweep 2027-01-01 (quietminute): Fewer trades or smaller steps? Who goes missing before the mark",
+    "https://arxiv.org/pdf/2607.09426",
+    "https://econpapers.repec.org/RePEc:bla:finmgt:v:51:y:2022:i:4:p:1201-1229",
+    "http://www.aeaweb.org/conference/2018/preliminary/paper/BR7Td2ez",
+    "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-12-30.zip"
+   ],
+   "trial": {
+    "statistic": "Share = log of the trade-count ratio over log of the squared-movement ratio, last 30 seconds before a quarter hour against clean minutes of the same hour, sums pooled over days, mean of two coins; day bootstrap",
+    "null": "share < 0.5",
+    "procedure": "1. Download the 2024 daily one-second files with checksums, keep close, trade count, volume and taker buy volume. 2. Clean minutes start two minutes after a five-minute mark. 3. Per day sum counts and squared 5-second log changes for both classes. 4. Read the share only if the squared-movement ratio is below 0.90 with its upper 95% bound below 1. 5. Report squared movement per trade, dollar volume, taker buy share, each coin and the ten seconds after the mark.",
+    "data": "data.binance.vision daily 1s klines, BTCUSDT and ETHUSDT, 2024-01-01 to 2024-12-31 (keyless), fields close, trade count, volume, taker buy volume",
+    "min_n": 60000,
+    "pass": "movement gate met, count ratio with upper 95% bound below 1, and share >= 0.5 with its lower 95% bound above 0.25; a share whose upper bound is below 0.5 is the other story (smaller steps per trade)",
+    "controls": "Counts are heavy-tailed, so the median day must fall on the same side of 0.5 or the result is inconclusive. Movement per trade falls mechanically if trades cluster, so the share is a description, not proof of who left."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "quietminute",
+    "evidence_quality": "mixed",
+    "replication": "Trade bursts after marks are replicated in stocks and coins. Depth falls before scheduled news, which is a different event.",
+    "extends": "method",
+    "venue": "none needed; decides what a live rule may assume",
+    "prior": 0.45,
+    "consistency": "no evidence",
+    "priority": 4,
+    "learnings": "T-1216 (price only). Kim and Hansen for the other side of the mark.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: Kim and Hansen (26% more trades after the mark, 2021 to 2024, perpetual futures); Hautsch, Noe and Zhang on depth. Binance file not opened by the verifier; the loader for the same files is in the repo.",
+     "replication_concerns": "Counts after the mark are replicated; before it nothing was found. The published order-flow result is on futures, this is spot.",
+     "data_notes": "Keyless, about 730 daily files with checksums. Column 9 is the trade count. No order books, so depth itself is not seen.",
+     "lookahead_risks": "None: description of the past. Uses 2024 bitcoin, so it runs after the curve tests.",
+     "reason": "The design could not pass. T-1216's interval on a full year was about 4% either side, so 34 days give about 13%, and an interval inside 0.90 to 1.10 was nearly out of reach. Waiting for 2027 is also needless: trade counts of past days were never read. Moved to 2024 files for BTC and ETH. The judged number is now the share of the quiet that trade counts explain, since a 10% fall in trades with equal steps could not produce a 0.72 ratio."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1247",
+   "slug": "kx15-old-late-entries-vanish-under-frozen-curve",
+   "kind": "market-structure",
+   "claim": "Of the 785 Kalshi entries of T-976, at least half disappear when only the movement part of its spread is replaced by the frozen curve, with its 1 basis point of feed error kept, at the same seconds and the same 3c margin.",
+   "origin": [
+    "web sweep 2027-01-01 (quietminute): Did our last-minute test lose because it kept buying the long shot?",
+    "https://www.botforkalshi.com/blog/kalshi-15-minute-bitcoin-markets.md",
+    "https://defirate.com/odds/15-minute-bitcoin/",
+    "https://arxiv.org/pdf/2607.09426",
+    "https://docs.kalshi.com/websockets/cfbenchmarks-value.md"
+   ],
+   "trial": {
+    "statistic": "Share of entries that vanish, clustered by close time; beside it the share of those priced at 0.35 or less against the same share among all 785, and the change in Brier on the 838 stored rows",
+    "null": "share vanished < 0.5",
+    "procedure": "1. Freeze the curve. 2. Rebuild speed_fair.json: for each node g the variance is movement variance x exp(2(m + s g)) + 1e-8, then average the chances (one byte a second, as before). Ship only that file. 3. On the server rerun T-976's entry rule on raw/speed/prints.jsonl, sending no request. 4. Report the net result of new entries without judging it, and the same counts with the 1 basis point left out. 5. Print the missing-window count by coin first.",
+    "data": "Server only: trades stored for T-976, 2026-11-20 to 2026-12-27, and stored results. Chances from Binance files.",
+    "min_n": 700,
+    "pass": "vanished share >= 0.50 with a lower 95% bound above 0.40. Below 0.30: the spread is not the main reason, and the note names feed and selection",
+    "controls": "A placebo row with the curve's inverse (spread widened by the same factors) shows how many entries any change of this size removes. If more than 10% of a coin's minutes are missing that coin is inconclusive."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "A read on the server of trades that are already stored, in T-1217's pass",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "quietminute",
+    "evidence_quality": "mixed",
+    "replication": "In-house loss, measured once. The average price of 0.28 is what this story predicts, but it was seen before the story was written.",
+    "extends": "near-miss",
+    "venue": "Kalshi (stored trades, read-only)",
+    "prior": 0.2,
+    "consistency": "mixed",
+    "priority": 4,
+    "learnings": "T-976 (lost 3.3c), T-1214 (public feed is the worse input), T-1187.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: the vendor blog (2,132 windows, 88.9c, 90.0%, +0.54c with t 0.93) and the tracker (2,361 windows, 99c, in line) opened and confirmed; the tracker's totals disagree with each other, as the markdown says. T-976's formula read in the repo.",
+     "replication_concerns": "Seen once, and the 28c mean price was known before the story.",
+     "data_notes": "Server only. First and last trade per taker side and second, not every trade.",
+     "lookahead_risks": "Curve fitted on the same calendar days, so it explains and supports no trade.",
+     "reason": "The plan leaves out a term in T-976's formula and the claim probably fails because of it. Its chance adds 1 basis point of feed error in variance (read in the code). From recorded volatility, the movement left for bitcoin is 1.1 basis points at 30 s, 0.6 at 20 s and 0.2 at 10 s. The curve may shrink only the movement, so late chances hardly change. Dropping the 1 basis point without evidence would be a silent refit. The rebuild now keeps it, and the version without it is a reported row. Prior cut, kept because the answer, either way, says what to blame for the loss."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1248",
+   "slug": "kx15-rest-skip-seconds-after-inner-marks",
+   "kind": "market-structure",
+   "claim": "On Kalshi BTC and ETH 15-minute markets, resting orders filled in the ten seconds after the :05 and :10 marks inside a window have a 60-second mark at least 0.5c worse than those filled in the first ten seconds of the minutes one before and two after the same marks.",
+   "origin": [
+    "web sweep 2027-01-01 (quietminute): Live rule: do not rest across the five-minute marks inside a window",
+    "https://arxiv.org/pdf/2109.12142",
+    "https://arxiv.org/pdf/2607.09426",
+    "http://www.aeaweb.org/conference/2018/preliminary/paper/BR7Td2ez"
+   ],
+   "trial": {
+    "statistic": "Mean 60-second mark of resting fills in the ten seconds after inner marks less the same for the control seconds of the same window, clustered by close time",
+    "null": "difference >= 0",
+    "procedure": "1. Stored trades of whole windows. 2. Resting side of each trade priced 0.10 to 0.90; mark = mean of the last trades on each side, each no older than 10 s, 60 s later. 3. One average per window and class; windows with both classes only. 4. Report the 10 seconds before the marks, and the effect after removing seconds that follow a 10 bp spot move. 5. If it passes: cancel resting orders five seconds before an inner mark and place none until ten seconds after it.",
+    "data": "Server: stored trades of whole Kalshi windows, if kept by earlier maker studies; coin prices from Binance files",
+    "min_n": 1500,
+    "pass": "difference <= -0.5c with the upper 95% bound below 0, in both coins",
+    "controls": "Count fills as well: a rule that only removes fills must save more than the fills earned. One judged cell. The bounce in last trades is handled by using both sides."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Whole-window trades on the server must be confirmed",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "quietminute",
+    "evidence_quality": "mixed",
+    "replication": "Five-minute bursts are published and smaller than quarter-hour ones. The cost to a resting order on Kalshi is unmeasured.",
+    "extends": "near-miss",
+    "venue": "Kalshi",
+    "prior": 0.15,
+    "consistency": "no evidence",
+    "priority": 5,
+    "learnings": "T-950, T-1043, T-1049; Result 24 (touch edge only at the queue front).",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: bursts every five minutes confirmed in Hansen, Kim and Kimbrough, called smaller than those at quarter hours; no size is given in the text read.",
+     "replication_concerns": "The cost to a resting order is unmeasured. Kim and Hansen found the strong effect at quarter hours, not at five-minute marks.",
+     "data_notes": "Needs whole-window trades; T-976's file holds last minutes and first seconds only.",
+     "lookahead_risks": "A 60-second mark from last trades can be stale; a window without a trade on both sides within 10 s of the mark time is left out and counted.",
+     "reason": "A different trigger from T-950 and T-1043 (the clock, not a spot move), and a rule that may only remove orders. Parked: whole-window trades are not confirmed on the server, and no live order rests at :05 or :10 today. The comparison was loose, because fills at minutes 5 and 10 differ from others in time left and price. The control seconds are now the first ten of the neighbouring minutes."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1249",
+   "slug": "late-chance-frozen-curve-forward-2027",
+   "kind": "volatility",
+   "claim": "On Binance BTC, ETH, SOL and XRP from 2026-12-29 to 2027-04-15, the frozen curve's 0.90 to 0.99 windows with 30 seconds left lose between 0.75 and 1.25 times as often as it says, and its log loss is lower than the hourly chance's.",
+   "origin": [
+    "web sweep 2027-01-01 (quietminute): The clean repeat: four coins, only days nobody has seen",
+    "https://arxiv.org/pdf/2607.09426",
+    "https://repec.econ.au.dk/repec/creates/rp/18/rp18_05.pdf",
+    "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2026-12-30.zip"
+   ],
+   "trial": {
+    "statistic": "Realised over stated losses of the frozen curve, 0.90 to 0.99; log loss gain over the hourly chance, both capped to 0.001 to 0.999; day bootstrap",
+    "null": "ratio outside 0.75 to 1.25",
+    "procedure": "1. Same frozen numbers, no refit. 2. Read once, on or after 2027-04-16. 3. 30 s look judged, 60, 45, 20 and 10 reported. 4. By coin and by volatility third.",
+    "data": "data.binance.vision daily 1s klines (keyless), 2026-12-29 on",
+    "min_n": 1200,
+    "pass": "90% interval of the ratio inside 0.60 to 1.50 and the value inside 0.75 to 1.25, log loss gain with a lower 95% bound above 0",
+    "controls": "About 21 such windows a day are expected under the curve, so 108 days give roughly 2,300. Each coin's ratio is printed; a coin outside 0.75 to 1.25 with an interval that excludes 1 may not use the curve. No look before the date. A change of the curve makes a new test."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Days up to 2027-04-15",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "quietminute",
+    "evidence_quality": "mixed",
+    "replication": "Published intraday patterns are stable over years in coins and change with volatility in stocks.",
+    "extends": "worked",
+    "venue": "none needed; gate before any live use",
+    "prior": 0.5,
+    "consistency": "consistent",
+    "priority": 3,
+    "learnings": "T-1215, T-1216.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: Kim and Hansen read. Andersen, Thyrsgaard and Todorov not opened by the verifier.",
+     "replication_concerns": "Published patterns move with the volatility level, and the pooled curve was too bold for bitcoin in sample (1.25).",
+     "data_notes": "Keyless daily files, readable on or after 2027-04-16.",
+     "lookahead_risks": "None if no look is taken before the date.",
+     "reason": "Right gate. Checked on the fit years with the cap: the curve puts about 21 windows a day at 0.90 to 0.99 (not 18, which was the old chance), so 108 days give about 2,300 windows and some 90 expected losses, an error near 0.12 on the ratio. The bar fits that. Cap added to match the first test; and the coin-level warning is new."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1250",
+   "slug": "inplay-mid-overshoot-slope-rackets",
+   "kind": "market-structure",
+   "claim": "On Polymarket US table tennis, ten minutes after the listed start, the result minus the mid is lower by at least 0.08 for each 1.00 the mid has moved since two minutes before the start, holding the price before the start fixed.",
+   "origin": [
+    "web sweep 2027-01-01 (surgefade): Does the in-play price overshoot the move since the start?",
+    "https://arxiv.org/pdf/2109.09871",
+    "https://ideas.repec.org/a/eee/jeborg/v107y2014ipbp614-629.html",
+    "https://nyuad.nyu.edu/content/dam/nyuad/academics/divisions/social-science/working-papers/2020/0058.pdf",
+    "https://github.com/pointlessbassmusic-byte/polymarket-arbitrage/tree/claude/sportsdaytrader/experimental/sportsdaytrader"
+   ],
+   "trial": {
+    "statistic": "OLS slope of (settlement minus mid at start+10 min) on (mid at start+10 min minus last mid at or before start-2 min), with an intercept and (pre-start mid minus 0.5) as second regressor; larger of the hour-clustered and day-clustered errors",
+    "null": "slope >= 0",
+    "procedure": "1. Long side only, one row a match; settled at exactly 0 or 1. 2. Last quote within 120 s before each clock time, spread 0 to 5c, pre-start mid 0.03 to 0.97. 3. Judged once: table tennis at 10 minutes. 4. Shown, not judged: table tennis at 5 minutes; tennis at 20 and 40; the slope holding the current mid fixed; the slope for moves under and over 15c; the mean result minus mid, and net at the next ask, for opponents of a 30c to 45c player whose bid reached 1.5 times its price.",
+    "data": "mandel/archive/data/pmus-rackets-minute-2026-12-22.jsonl.gz (Polymarket US minute quotes, 4,400 tennis and 4,400 table tennis matches, 44 days from 2026-09-21 to 2026-12-17; on disk, no venue call)",
+    "min_n": 3000,
+    "pass": "Slope at or below -0.08 with t at or below -2.5, and negative in both date halves split at 2026-11-11. A 95% interval wholly above -0.08 is recorded as 'no overshoot of useful size'. Anything else is inconclusive.",
+    "controls": "Design from quotes only: n about 3,670, spread of the move 0.256, expected error about 0.029, so -0.08 passes about half the time and -0.12 about nine in ten. Repeat with the move measured to minute 8 and the result taken against the mid at minute 10, so shared quote noise cannot make the slope. T-992 and T-996 to T-998 already used these results for other rules: say so beside the verdict. A pass is not a trade: 0.08 on a 25c move is 2c, below a taker's cost."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "surgefade",
+    "evidence_quality": "mixed",
+    "replication": "Overreaction early in matches is found across five sports by Augenblick and co-authors. Croxson and Reade, and Gauriot and Page, find no average abnormal return after goals. Nothing published on table tennis was found.",
+    "extends": "near-miss",
+    "venue": "Polymarket US",
+    "prior": 0.12,
+    "consistency": "mixed",
+    "priority": 1,
+    "learnings": "T-992: table tennis D6 (bought after a dip) -0.8c and H (bought near its high) -2.1c, PF -2.6c on 125, PD -3.6c on 126; no cell paid. SDT-038 +6.36c, SDT-034 arm 1 +0.14c. A general overshoot of the desk's size would be a slope near -0.3, which T-992 makes unlikely.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: Augenblick, Lazarus and Thaler opened in full (five team sports, 2006 to 2014, about 260,000 events; no racket sport, no trade after costs). Choi and Hui: abstract only. Gauriot and Page: abstract and introduction.",
+     "replication_concerns": "Gauriot and Page find no average abnormal return and under-reaction to large late shocks. Choi and Hui find over-reaction only to very surprising goals. Neither covers rackets.",
+     "data_notes": "On disk. About 2.8% of matches lack a tight quote at ten minutes; some are already over. 340 had moved under 1c, probably late starts.",
+     "lookahead_risks": "Clock time from the listed start, not from the end, so no leak from match length. The mid must be dated at or before the clock time. Quote noise alone tilts the slope down a little: 2c of noise gives under -0.01.",
+     "reason": "Sound question, wrong error. The draft held the current mid fixed. On the stored quotes the move and the current mid correlate 0.87, so the standard error is about 0.060, not 0.026, and a true slope of -0.08 could almost never reach t -2.5. Holding the price before the start fixed instead (correlation 0.02) gives about 0.029. That also matches the claim. The dropped 30c to 45c surge idea is folded in as a shown row. Row counts were rechecked: 3,673 at ten minutes, both halves about equal."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1251",
+   "slug": "racket-excess-movement-early-vs-late",
+   "kind": "market-structure",
+   "claim": "In Polymarket US table tennis the price swings more than the uncertainty it removes over the first ten minutes: noise-robust excess movement is at least 10% of the uncertainty removed.",
+   "origin": [
+    "web sweep 2027-01-01 (surgefade): Too much price movement for the uncertainty removed",
+    "https://arxiv.org/pdf/2109.09871",
+    "https://nyuad.nyu.edu/content/dam/nyuad/academics/divisions/social-science/working-papers/2020/0058.pdf"
+   ],
+   "trial": {
+    "statistic": "mean over matches of the sum over two-minute steps of (1 - 2 x mid one step earlier) x (next mid minus current mid), divided by the mean of [p0(1-p0) minus pT(1-pT)]; bootstrap by day",
+    "null": "mean <= 0",
+    "procedure": "1. Mid from both asks, spread 0 to 5c, last quote within 120 s. Grid from start-2 to start+10 minutes, with start-4 for the first weight. 2. Judged: table tennis, start-2 to +10 minutes. 3. Shown: the plain version with unlagged weights, 10 to 20 minutes, tennis 0 to 40 and 40 to 80, and a five-minute grid for the plain version. 4. A match whose price reaches the rail inside the window keeps its last mid; any other gap is missing and counted.",
+    "data": "mandel/archive/data/pmus-rackets-minute-2026-12-22.jsonl.gz (Polymarket US minute quotes, 4,400 tennis and 4,400 table tennis matches, 44 days from 2026-09-21 to 2026-12-17; on disk, no venue call)",
+    "min_n": 2500,
+    "pass": "Ratio at least 0.10 with the day-bootstrap 95% lower bound above zero, and above zero in both date halves.",
+    "controls": "From quotes only: spread of the match statistic 0.086 and mean squared net move 0.066, so the ratio's error is about 0.023 and the bar is about four errors. The gap between the plain and the lagged version shows how much is noise. Explains, never trades."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "surgefade",
+    "evidence_quality": "rigorous",
+    "replication": "Shown by the authors in five team sports on Betfair, 2006 to 2014. Not shown for racket sports or for a US venue.",
+    "extends": "method",
+    "venue": "Polymarket US",
+    "prior": 0.15,
+    "consistency": "no evidence",
+    "priority": 2,
+    "learnings": "No registry test of it. T-992's losing cells say any excess is smaller than the cost of trading it.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: paper opened in full. Movement against uncertainty reduction, early excess in all five sports, is as stated.",
+     "replication_concerns": "The authors say the result tests prices as beliefs and that part of the excess can come from noise and mixed beliefs; they keep one transaction a minute for that reason. No racket sport.",
+     "data_notes": "On disk. 3,374 matches have a tight quote on every two-minute step, counted without reading the mean.",
+     "lookahead_risks": "No result used. Needing a tight quote on every step drops matches that end or go wide inside the window; those must be counted and, if at the rail, closed at the last mid.",
+     "reason": "New to the registry and testable on disk, but the noise correction was unsafe. Books are wider and staler in play than before the start, so taking off the pre-start noise leaves false movement and favours a pass. Excess movement is exactly the sum of (1 - 2p) times the next price change. Using p from one step earlier keeps the expected value at zero under correct prices and removes the shared noise. The comparison with tennis was in the claim but not in the pass bar; it is now only shown."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1252",
+   "slug": "surge-quote-ladder-1-5-15-seconds",
+   "kind": "market-structure",
+   "claim": "For surge bets on Polymarket US table tennis the favourite's ask does not run away: five seconds after the paper entry it has risen by less than 1c more than at matched random in-play minutes.",
+   "origin": [
+    "web sweep 2027-01-01 (surgefade): Quote ladder after each surge entry",
+    "https://docs.polymarket.us/api-reference/websocket/markets.md",
+    "https://docs.polymarket.us/api-reference/price-history/get-price-history.md",
+    "https://ueaeprints.uea.ac.uk/id/eprint/45783/1/00036846_2010.pdf",
+    "https://github.com/pointlessbassmusic-byte/polymarket-arbitrage/tree/claude/sportsdaytrader/experimental/sportsdaytrader"
+   ],
+   "trial": {
+    "statistic": "mean of (ask at +5 s minus entry ask) after surge entries minus the same at matched placebo reads, clustered by match",
+    "null": "difference >= 1c",
+    "procedure": "1. At each SDT-034 entry store signal time, book time, both quotes with sizes and the traded-share counter. 2. Read the uncached quote at +1, +5 and +15 s. 3. Placebo: three reads a surge, from other live table tennis matches with the same ask to 5c and spread to 1c. 4. An ask that is gone counts as 0.99; a failed read is missing, counted in both groups. 5. Shown: share of asks still there or better at +1, +5 and +15 s in both groups, shares printed since, and the net result for survivors and the rest. 6. Nothing here changes SDT-034.",
+    "data": "Desk recorder on the box, keyless public quotes at the venue's allowed rate. Never from a machine the venue has refused.",
+    "min_n": 150,
+    "pass": "On at least 150 entries and 450 placebo reads: upper 95% bound of the difference below 1c. Lower bound above 1c: the paper price is stale and SDT-034 must be restated at the +5 s ask. Otherwise inconclusive.",
+    "controls": "Start only after T-1009 passes. Report how many asks were scored 0.99, and the result without them. Missing reads above 5% in either group stop the verdict. Size at +5 s is unknown on the keyless route."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "Quotes at +1, +5 and +15 s after each surge entry and at matched random minutes; T-1009's answer.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "surgefade",
+    "evidence_quality": "anecdotal",
+    "replication": "Results 23, 25 and 27 show scoring news is priced within 2 to 10 seconds in MLB, NFL and NBA. The desk's entry waits 60 seconds after the signal, which should be long past that. Not measured for table tennis.",
+    "extends": "near-miss",
+    "venue": "Polymarket US",
+    "prior": 0.5,
+    "consistency": "consistent",
+    "priority": 1,
+    "learnings": "SDT-018: paper +31.9% was stale quotes. SDT-038 still paid five minutes after the signal. Results 23, 25, 27. T-1009 and T-1014 are the nearest rows.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: both venue documents opened. Price history gives one-minute asks with no sizes and a 30-second cache; the stream has transactTime, sharesTraded, lastTradePx and trade times, and needs a key.",
+     "replication_concerns": "Results 23, 25 and 27: news is priced within 2 to 20 seconds in three US sports. Not measured here.",
+     "data_notes": "Needs the desk's recorder on the box at the venue's allowed rate. The uncached route has no size. At eight bets a day 150 entries take about three weeks.",
+     "lookahead_risks": "The first price must be the book the paper entry used, with its own time. T-1009 (is the uncached quote current) must be read first; if that fails, this test says nothing.",
+     "reason": "Useful and not a copy: T-1014 covers T-992's rules and the ask at 7 seconds, not this rule. But the bar was absolute. A table tennis price moves on nearly every point, so many asks change within five seconds for honest reasons and the test could fail with no stale quote. The judged number is now the change against random minutes of the same kind. 100 entries cannot fix a share to within ten points, so survival is shown and the mean is judged."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1253",
+   "slug": "surge-bets-betting-martingale-stop",
+   "kind": "market-structure",
+   "claim": "Counted only on SDT-034 bets entered after this registration, the surge rule earns more than zero per share after the fee, judged by a test that stays valid when read after every bet.",
+   "origin": [
+    "web sweep 2027-01-01 (surgefade): One stopping rule for new surge bets",
+    "https://arxiv.org/abs/2010.09686",
+    "https://github.com/pointlessbassmusic-byte/polymarket-arbitrage/tree/claude/sportsdaytrader/experimental/sportsdaytrader"
+   ],
+   "trial": {
+    "statistic": "With x = payout minus price minus fee per share: W = product of (1 + 0.35 x) and L = product of (1 - 0.35 (x - 0.05)), one factor a match",
+    "null": "mean of x <= 0",
+    "procedure": "1. Start with the first bet entered after registration. 2. Update at each settlement, in order of settlement. 3. From bet 50: W >= 40 passes; L >= 20 stops for futility. 4. Stop at 800 as inconclusive. 5. Voids count at what they paid. 6. Second surges (SDT-039) in the same match are left out. 7. Shown, not judged: wins against wins the price predicts, Setka Cup Ukraine and WTT apart, and bets signalled before against after the favourite lost a game.",
+    "data": "SDT-034 forward ledger on the box: price, fee, size, settlement, score at entry",
+    "min_n": 50,
+    "pass": "W >= 40 (one-sided error at most 2.5%). One claim with SDT-034: report both readings together and never as two confirmations.",
+    "controls": "On 56 stored entry prices, 3,000 simulated runs: no edge passes 2.6% and stops early 89%; 4.5c passes 72%; 6.4c passes 97%. No change of size, league or trigger while it runs. If the quote ladder shows the entry price is stale, x is restated at the later ask and the count starts again. A pass earns a review, not money; match-fixing risk stays."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "About 340 to 800 new bets.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "surgefade",
+    "evidence_quality": "rigorous",
+    "replication": "The method is proved for bounded outcomes. The edge itself has one good history month-block (+6.36c, n 295), one flat (+0.14c, n 120) and a short forward run.",
+    "extends": "near-miss",
+    "venue": "Polymarket US",
+    "prior": 0.15,
+    "consistency": "mixed",
+    "priority": 2,
+    "learnings": "SDT-034, SDT-038, T-992 (not supported), T-1031 and T-1032 (sequential tests on other desks, same method, other bets).",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: abstract of Waudby-Smith and Ramdas opened; tests for bounded means valid at any time. The desk's registrations were read on its branch.",
+     "replication_concerns": "SDT-034 is the survivor of several hundred rows. Its two unread history arms gave +0.14c (n 120) and +6.36c (n 295), and the second was gone at the worst ask. Most such rules shrink.",
+     "data_notes": "Forward ledger on the box. Settled bets at prices not yet shown to be takeable; see the quote ladder.",
+     "lookahead_risks": "Starts with the first bet entered after this row is registered. The bets already known may not be counted.",
+     "reason": "The arithmetic holds: a rerun on the 56 stored entry prices gave 2.6% false passes, 72% passes at 4.5c and 97% at 6.4c, with a median of 338 bets among the passes at 4.5c. That supports the stop as a method. It judges the same claim as SDT-034, so it must be named as its continuation and not counted as a second confirmation. The lost-game split from a dropped row is now shown here. The 35 of 41 count could not be found in any committed file. Markdown corrected: paper dollar totals removed, unconfirmed counts marked, adopted list and simulation lengths updated."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1254",
+   "slug": "worst-ask-haircut-against-matched-minutes",
+   "kind": "market-structure",
+   "claim": "Buying at the worst ask of the next three minutes instead of the next minute's ask costs at most 1.5c more after a table tennis surge than at random in-play minutes with the same ask, spread and recent movement.",
+   "origin": [
+    "web sweep 2027-01-01 (surgefade): Is the loss at the worst ask only arithmetic?",
+    "https://docs.polymarket.us/api-reference/price-history/get-price-history.md",
+    "https://github.com/pointlessbassmusic-byte/polymarket-arbitrage/tree/claude/sportsdaytrader/experimental/sportsdaytrader"
+   ],
+   "trial": {
+    "statistic": "mean of (highest ask in the 3 minutes after the signal minus next-minute ask) after surges, minus the same at matched minutes; clustered by match",
+    "null": "difference >= 1.5c",
+    "procedure": "1. Surges: longshot 5c to 45c at start-2 minutes, trigger 1.5 times, as in the desk's surge_score rule. 2. For each, up to 20 minutes from other table tennis matches: same side's ask to 3c, spread to 1c, minute of play to 3, and the absolute mid change over the last minute to 3c. 3. Same three-minute window and the same handling of missing asks. 4. Shown: 5c to 20c alone (56), tennis, and the match without the movement condition.",
+    "data": "mandel/archive/data/pmus-rackets-minute-2026-12-22.jsonl.gz (Polymarket US minute quotes, 4,400 tennis and 4,400 table tennis matches, 44 days from 2026-09-21 to 2026-12-17; on disk, no venue call)",
+    "min_n": 1000,
+    "pass": "Upper 95% bound of the difference below 1.5c on at least 1,000 matched surges. Lower bound above 1.5c: the worst-ask loss is a real cost of the surge. Otherwise inconclusive.",
+    "controls": "Surges without at least five matches are dropped and counted. Seen before: the haircut itself, 4.5c on the 56 surges; the matched side was not computed. Most rows are 30c to 45c longshots, so the answer for SDT-034's own band is indirect: print it beside the verdict."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "surgefade",
+    "evidence_quality": "anecdotal",
+    "replication": "Unknown.",
+    "extends": "method",
+    "venue": "Polymarket US",
+    "prior": 0.55,
+    "consistency": "no evidence",
+    "priority": 2,
+    "learnings": "SDT-038's leak check; T-1014 measures a real delay, this one measures the benchmark.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "yes: venue price-history document opened, and the desk's leak-check code read. The 4.5c haircut on 56 surges was reproduced.",
+     "replication_concerns": "None published. Simple arithmetic of a maximum.",
+     "data_notes": "On disk. Surge counts checked: 56 at 5c to 20c, 197 at 20c to 30c, 1,017 at 30c to 45c.",
+     "lookahead_risks": "The haircut looks ahead on purpose; it measures cost, not a rule. No settlement is opened.",
+     "reason": "The point is right: the highest of several later prices is dearer even in a fair market, so SDT-038's fall to +0.16c proves little. As drafted it needed the desk's uncommitted files. The stored file holds 1,270 table tennis surges for longshots of 5c to 45c, so it can be judged now. The draft matched on ask, spread and minute but not on how fast the price was moving, which is higher after a surge; that is now matched too."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1255",
+   "slug": "skip-surge-after-prestart-longshot-drift",
+   "kind": "flow",
+   "claim": "On Polymarket US table tennis, surge bets where the longshot's mid rose by 2c or more between 90 and 2 minutes before the start return at least 8c a share less than the other surge bets.",
+   "origin": [
+    "web sweep 2027-01-01 (surgefade): Skip a surge that money announced before the start",
+    "https://eprints.lancs.ac.uk/141874/1/2019hatfieldphd.pdf",
+    "https://ibia.bet/media/documents/IBIA_REPORT2025_FINAL.pdf",
+    "https://ibia.bet/media/documents/Q12026FINAL.pdf",
+    "https://ibia.bet/media/documents/IBIA_Q2_Report_2026_236x420mm_v4_2.pdf"
+   ],
+   "trial": {
+    "statistic": "difference of mean net result per share, drifted minus the rest, clustered by day",
+    "null": "difference >= 0",
+    "procedure": "1. All surge bets in the desk's history files (about 790, results known, this split not reported). 2. Rise = last tight mid at or before start-2 minutes minus the tight mid nearest start-90 minutes, longshot side. 3. One threshold, 2c. 4. Read once. 5. If it passes, count the same split on forward bets; until then nothing is skipped.",
+    "data": "Desk minute-history files on the box",
+    "min_n": 400,
+    "pass": "Difference at or below -8c with t <= -2, at least 100 bets in the drifted group, and below zero in both date halves. Fewer than 100 drifted bets: inconclusive.",
+    "controls": "The bets that found the rule are in the sample, which lifts both groups alike. Show Setka Cup Ukraine apart. Drop matches whose mid moved over 10c in the last five minutes before the start. A pass is first an integrity warning to the user and can only remove bets."
+   },
+   "experiments": [],
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "The desk's history files, which are not committed.",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "surgefade",
+    "evidence_quality": "anecdotal",
+    "replication": "Hatfield shows that odds against a model can find known suspicious tennis matches. No study of table tennis was found.",
+    "extends": "near-miss",
+    "venue": "Polymarket US",
+    "prior": 0.07,
+    "consistency": "no evidence",
+    "priority": 4,
+    "learnings": "T-1085 and SDT-020 study drift before the start as a signal by itself; this uses it only to skip. SDT-035 and SDT-037 did not confirm.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: the 2025 and both 2026 integrity reports opened; 34, 7 and 3 table tennis alerts are as stated. Hatfield's thesis page answered 503 and was left alone: not opened.",
+     "replication_concerns": "No study of table tennis prices. Alert counts have no match counts behind them.",
+     "data_notes": "Needs the desk's raw minute files on the box. The stored file starts 30 minutes before play, too late for this window.",
+     "lookahead_risks": "Both mids are dated before the start. The listed start can be late, so a quote stamped 'before' is safe but an early start would leak play into the drift: drop matches whose mid moved over 10c in the last five minutes.",
+     "reason": "A skip rule only reduces risk, and the integrity reason is fair. But 200 forward bets with 40 in the drifted group give an error near 7c, so a true 8c gap would pass about one time in five. The desk has already read about 790 surge bets, and this split of them is not reported. Judged there the error is about 3c to 4c. That is a development reading, so a pass only earns a forward count."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1256",
+   "slug": "tennis-decider-second-set-winner-half",
+   "kind": "market-structure",
+   "claim": "In completed best-of-three professional singles the player who won the second set wins the deciding set more than 51% of the time.",
+   "origin": [
+    "web sweep 2027-01-01 (surgefade): Who wins the deciding set?",
+    "https://huggingface.co/datasets/Aneeshers/tennis-sackmann-archive",
+    "https://ideas.repec.org/a/eee/intfor/v26yi3p564-575.html",
+    "https://github.com/pointlessbassmusic-byte/polymarket-arbitrage/tree/claude/sportsdaytrader/experimental/sportsdaytrader"
+   ],
+   "trial": {
+    "statistic": "share of completed third sets won by the winner of set two; error clustered by player pair",
+    "null": "share <= 0.51",
+    "procedure": "1. Public match files with set scores, 2000 on, singles, best of three, one set all. 2. Out: retirements, walkovers, match tie-breaks in place of a third set. 3. Judge the pooled share. 4. Shown: Tour, Challenger and ITF, men and women; tie-break second sets against 6-0 to 6-2 second sets.",
+    "data": "Aneeshers mirror of the Sackmann match files (CC BY-NC-SA 4.0, personal and non-commercial use)",
+    "min_n": 20000,
+    "pass": "Pooled 95% lower bound above 0.51, and above 0.50 as a point estimate in at least four of the six groups.",
+    "controls": "About 53% has been reported elsewhere, so a pass is a replication. If the excess sits only in one-sided second sets, read it as fatigue or injury and not momentum. Says nothing about prices and gives no licence to bet."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "",
+   "web_sweep": {
+    "cluster": "surgefade",
+    "evidence_quality": "mixed",
+    "replication": "Easton and Uylangco report that players lose more points than expected after being broken, and that prices are slow to show it (abstract).",
+    "extends": "method",
+    "venue": "none needed; would explain Polymarket US tennis prices",
+    "prior": 0.6,
+    "consistency": "no evidence",
+    "priority": 5,
+    "learnings": "SDT-019: 48.9% and 48.4% in table tennis, no momentum. T-993 found no value in comeback and deciding-set records.",
+    "verifier": {
+     "decision": "fix",
+     "source_verified": "partly: dataset page opened (score and winner columns, CC BY-NC-SA 4.0; its viewer shows an error). Easton and Uylangco: abstract summary only.",
+     "replication_concerns": "A UTR Sports article reports about 53% (search result; the page gave only its title). A statistics blog calls the evidence inconclusive because stronger players win close sets (search result).",
+     "data_notes": "Keyless; personal and non-commercial use. The file layout was not checked.",
+     "lookahead_risks": "No prices. Retirements are linked to injury and must be out, which lowers the share a little.",
+     "reason": "The logic is right: if sets are independent with fixed chances, LWW and WLW are equally likely, so the winner of set two wins set three half the time. A search result gives a published figure near 53% for best-of-three matches, so the draft's claim is probably known. The draft also read any excess as momentum; a player hurt or tired in set two gives the same sign. It is cheap, so it stays at the lowest priority with a narrower reading."
+    }
+   },
+   "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
   }
  ]
 }
