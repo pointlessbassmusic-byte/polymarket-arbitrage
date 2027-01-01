@@ -53702,11 +53702,15 @@
     "pass": "mean above zero with t at least 2.24, both halves above zero, and above zero without March to June 2020.",
     "controls": "Each commodity alone and the years from 2015 are printed and decide nothing. USL and UNL trade little, so a real cost may be above 0.2%. This chooses between two funds; it does not say either one makes money."
    },
-   "experiments": [],
+   "experiments": [
+    "b63_curve_switch"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-c85ede9f"
+   ],
    "parent": "T-687",
    "notes": "pre-registered 2027-01-01 before any result. Prior 0.15. A pass earns a forward paper record, not money."
   },
@@ -53729,11 +53733,15 @@
     "pass": "mean above zero with t at least 2.24 and both halves above zero.",
     "controls": "Up and down gaps, winter months, weekday gaps, the same rule on USO and the opposite trade are printed and decide nothing. Shorting UNG may cost a borrow fee that is not charged."
    },
-   "experiments": [],
+   "experiments": [
+    "b63_gas_weekend"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-3998f2c4"
+   ],
    "parent": "T-841",
    "notes": "pre-registered 2027-01-01 before any result. Prior 0.06. A pass earns a forward paper record, not money."
   }
