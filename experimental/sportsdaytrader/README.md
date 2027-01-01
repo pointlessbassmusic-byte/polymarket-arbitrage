@@ -174,6 +174,7 @@ Timing and speed of the surge (`harness/explore_surge_when.py`, development, sam
     python3 hist_pull.py list 2026-11-22 2026-12-22 && python3 hist_pull.py prices tt   # minute history of finished matches
     python3 hist_score.py 28              # SDT-028; 29 for SDT-029
     python3 explore_hist.py tennis        # development search on that history (also explore_hist2.py)
+    python3 surge_after.py                # surge bets: wins against the price, ask after entry against matched moments (shown only)
     python3 rest_paper.py run             # SDT-030 forward book
     HIST=hist2 python3 void_check.py      # SDT-030 arm 1 on final payouts only
 Reads are throttled; the trades API rate limit (429) is waited out, never worked around.
