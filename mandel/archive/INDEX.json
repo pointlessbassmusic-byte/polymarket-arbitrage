@@ -79643,6 +79643,82 @@
    "schema": {
     "value": "symbol, n, capped, median_bid, median_ask, median_half_spread_bp"
    }
+  },
+  "daily-history-USL": {
+   "name": "daily-history-USL",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-USL.jsonl.gz",
+   "created_at": "2027-01-01T03:25:32.354910+00:00",
+   "rows": 4796,
+   "bytes": 152539,
+   "sha256": "fe7fb91386c762227eeadd9e3c19eeecaeb7c74ce7319ad25c67ed210c9b49c6",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/USL?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-USL; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1196951400, \"instrumentType\": \"ETF\", \"longName\": \"United States 12 Month Oil Fund, LP\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-USL": {
+   "name": "daily-events-USL",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-USL.jsonl.gz",
+   "created_at": "2027-01-01T03:25:32.586653+00:00",
+   "rows": 0,
+   "bytes": 59,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/USL?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-USL); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1196951400, \"instrumentType\": \"ETF\", \"longName\": \"United States 12 Month Oil Fund, LP\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-UNL": {
+   "name": "daily-history-UNL",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-UNL.jsonl.gz",
+   "created_at": "2027-01-01T03:25:34.075796+00:00",
+   "rows": 4274,
+   "bytes": 128070,
+   "sha256": "7248a96c516073bb352f81cc9837a74717a8c96a4326e714949d935dd685ca4b",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/UNL?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-UNL; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1262615400, \"instrumentType\": \"ETF\", \"longName\": \"United States 12 Month Natural Gas Fund, LP\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-UNL": {
+   "name": "daily-events-UNL",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-UNL.jsonl.gz",
+   "created_at": "2027-01-01T03:25:34.488276+00:00",
+   "rows": 0,
+   "bytes": 59,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/UNL?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-UNL); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1262615400, \"instrumentType\": \"ETF\", \"longName\": \"United States 12 Month Natural Gas Fund, LP\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
   }
  }
 }

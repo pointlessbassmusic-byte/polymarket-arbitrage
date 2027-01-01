@@ -53682,6 +53682,60 @@
     }
    },
    "notes": "pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1234",
+   "slug": "front-or-strip-commodity-fund-by-three-month-lead",
+   "kind": "underlying-strategy",
+   "claim": "Holding each month whichever of the nearest-contract fund and the twelve-month fund led over the last 63 sessions (USO or USL for oil, UNG or UNL for gas) beats holding half in each, after 0.2% a switch, 2008 to 2026.",
+   "origin": [
+    "own idea 2027-01-01",
+    "T-687",
+    "T-688"
+   ],
+   "trial": {
+    "statistic": "mean monthly return of the rule less half in each, averaged over the commodities present, Newey-West 3 months",
+    "null": "mean at or below zero, or t below 2.24",
+    "procedure": "mandel/experiments/batch63_own_ideas.py, sha256 e004ee69c88532b2d5c0bded0088f91e3eee1058a65c33c7f121f548464619b4. Signal at a month's last close, traded at the next close, held to the same point of the next month.",
+    "data": "Yahoo daily closes adjusted for splits.",
+    "min_n": 150,
+    "pass": "mean above zero with t at least 2.24, both halves above zero, and above zero without March to June 2020.",
+    "controls": "Each commodity alone and the years from 2015 are printed and decide nothing. USL and UNL trade little, so a real cost may be above 0.2%. This chooses between two funds; it does not say either one makes money."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-687",
+   "notes": "pre-registered 2027-01-01 before any result. Prior 0.15. A pass earns a forward paper record, not money."
+  },
+  {
+   "id": "T-1235",
+   "slug": "gas-fund-weekend-gap-goes-on",
+   "kind": "underlying-strategy",
+   "claim": "After a weekend that opens UNG 3% or more away from Friday's close, UNG goes on in the direction of the gap from that day's close over the next three sessions by more than a 0.15% trading cost, 2007 to 2026.",
+   "origin": [
+    "own idea 2027-01-01",
+    "T-841",
+    "T-687"
+   ],
+   "trial": {
+    "statistic": "mean signed return from the close of the gap day to the third close, less 0.15%, clustered by month",
+    "null": "mean at or below zero, or t below 2.24",
+    "procedure": "mandel/experiments/batch63_own_ideas.py, sha256 e004ee69c88532b2d5c0bded0088f91e3eee1058a65c33c7f121f548464619b4. A weekend is three calendar days or more between sessions. One position at a time.",
+    "data": "Yahoo daily bars adjusted for splits.",
+    "min_n": 100,
+    "pass": "mean above zero with t at least 2.24 and both halves above zero.",
+    "controls": "Up and down gaps, winter months, weekday gaps, the same rule on USO and the opposite trade are printed and decide nothing. Shorting UNG may cost a borrow fee that is not charged."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-841",
+   "notes": "pre-registered 2027-01-01 before any result. Prior 0.06. A pass earns a forward paper record, not money."
   }
  ]
 }

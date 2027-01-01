@@ -2259,3 +2259,7 @@ mandel/archive/data/daily-history-SPAQ.jsonl.gz
 mandel/archive/data/daily-events-SPAQ.jsonl.gz
 mandel/archive/data/daily-history-SPCK.jsonl.gz
 mandel/archive/data/daily-events-SPCK.jsonl.gz
+mandel/archive/data/daily-history-USL.jsonl.gz
+mandel/archive/data/daily-history-UNL.jsonl.gz
+mandel/archive/data/daily-events-USL.jsonl.gz
+mandel/archive/data/daily-events-UNL.jsonl.gz
