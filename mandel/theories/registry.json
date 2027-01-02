@@ -53916,11 +53916,15 @@
     "pass": "Mean >= 5 bp a year with one-sided p < 0.05 and positive in both halves. Agreement with the fee gap is reported only if a dated fee history is found.",
     "controls": "STIP against VTIP as the pair with like fees: its gap should be near zero. TIP's change of index in 2023 is marked. No tax effect of switching is counted, and it can exceed the gain for an existing holder."
    },
-   "experiments": [],
+   "experiments": [
+    "b66_linker_fee"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-d14a5574"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "linkers",
@@ -54012,7 +54016,9 @@
     "pass": "gain > 0 with a day-clustered lower 95% bound above 0, and the ratio's upper 95% bound below 1 with its value at most 0.85; at least 80 expected losses",
     "controls": "The random walk check of batch 60 is rerun first. If only one of the two parts passes the verdict is inconclusive. If the curve's own 0.90 to 0.99 ratio is above 1.25 on these years, write down that the pooled curve is too bold for bitcoin and may not be used for it, whatever the verdict. T-1190 read these years for first touches only."
    },
-   "experiments": [],
+   "experiments": [
+    "b66_frozen_curve"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -54060,7 +54066,9 @@
     "pass": "difference <= -0.10 with the upper 95% bound below 0. If the shifted ratio is itself below 0.85, write down that the formula is too timid at any time of day, whatever the verdict",
     "controls": "The averaging minute of each shifted window starts at least one minute after a five-minute mark and ends at least one minute before the next. Overlapping windows are handled by drawing whole days. Run after the frozen curve test, and never used to refit it."
    },
-   "experiments": [],
+   "experiments": [
+    "b66_shifted_marks"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -54766,7 +54774,9 @@
     "pass": "mean above zero with t at least 2.24 and both halves above zero.",
     "controls": "Return over SPY, five and sixty sessions, the twenty sessions before and the years from 2015 are printed and decide nothing. Members Yahoo no longer serves are missing."
    },
-   "experiments": [],
+   "experiments": [
+    "b67_split_drift"
+   ],
    "testable_now": true,
    "status": "untested",
    "blocked_on": "",
@@ -54793,11 +54803,15 @@
     "pass": "mean above zero with t at least 2.24, both halves above zero, and above zero without September 2008 to March 2009 and February to April 2020.",
     "controls": "Each fund, the opposite trade after a like rise, one and ten sessions and the years from 2015 are printed and decide nothing. Hedge legs are charged inside the 0.1%. Opens on wild days can be far from any price one could get."
    },
-   "experiments": [],
+   "experiments": [
+    "b67_bond_fund_rebound"
+   ],
    "testable_now": true,
-   "status": "untested",
+   "status": "not_supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-ccc473dc"
+   ],
    "parent": "T-319",
    "notes": "pre-registered 2027-01-02 before any result. Prior 0.15. A pass earns a forward paper record, not money."
   }
