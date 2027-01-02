@@ -1,10 +1,10 @@
 # Theories and their trial math
 
-Rendered from `registry.json` (hash `1081596732b5ca59`). 1190 theories. supported 111, not_supported 430, inconclusive 89, untested 142, blocked 390, parked 28.
+Rendered from `registry.json` (hash `e69aa87a6a7864a0`). 1211 theories. supported 114, not_supported 431, inconclusive 89, untested 150, blocked 399, parked 28.
 
 A theory is one falsifiable statement. Its status moves only through a recorded experiment result or a ledgered park/unpark event. Parked theories are kept in full so they can be picked up without re-deriving them.
 
-## Supported (111)
+## Supported (114)
 
 ### T-06 · price-series-are-multifractal
 
@@ -1726,7 +1726,52 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-75119598: supported — the SPAC fund SPAQ, 202 weeks: moves +0.007 per unit of SPY with a week of lag (upper end 0.036), +0.002 in 2023 and 2024, +0.012 since; in 21 spells of falling shares it made +0.11% against bills while SPY made -1.4%. One surviving fund, no claim about profit
 - note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Not Supported (430)
+### T-1239 · linker-fund-fee-gap-tip-vs-schp
+
+**Claim.** From 2013-01 to 2026-12 SCHP's total return exceeds TIP's by at least 5 bp a year on average, and the gap is positive in both halves, in line with its lower fee.
+
+- kind: market-structure · origin: web sweep 2027-01-01 (linkers): Same bonds, lower fee: what the larger linker fund costs a small holder, https://www.ishares.com/us/products/239467/ishares-tips-bond-etf, https://www.ishares.com/us/products/239450/ishares-05-year-tips-bond-etf, https://www.schwabassetmanagement.com/products/schp
+- statistic: Annualised mean of the monthly log return difference, SCHP minus TIP, with Newey-West errors at 12 lags; the slope of the cumulative log ratio on time is printed beside it.
+- null: Mean difference <= 0.
+- procedure: Monthly log returns from adjusted closes. Halves 2013-2019 and 2020-2026. Any month whose absolute gap is over 30 bp is checked against both funds' dividend lists and corrected before the mean is computed, with the count printed. State dollars a year on 1,000 and 10,000.
+- data: Yahoo daily chart data, adjusted closes, keyless (VTIP from 2012-10-16, STIP from 2010-12-03, SCHP from 2010-08-05, TIP from 2003-12-05, SHY and IEF from 2002-07-30, all read to 2026-12-30) · min n: 120
+- pass: Mean >= 5 bp a year with one-sided p < 0.05 and positive in both halves. Agreement with the fee gap is reported only if a dated fee history is found.
+- controls: STIP against VTIP as the pair with like fees: its gap should be near zero. TIP's change of index in 2023 is marked. No tax effect of switching is counted, and it can exceed the gain for an existing holder.
+- harness: b66_linker_fee
+- result X-d14a5574: supported — SCHP less TIP, total return: +9.0 bp a year (t 2.4, 167 months), 2013 to 2019 +3.4, 2020 on +14.6; 1 months corrected; STIP less VTIP +2.2; 9 dollars a year on 10,000
+- note: pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1241 · late-chance-frozen-curve-btc-2023-2024
+
+**Claim.** On Binance BTC one-second prices of 2023 and 2024, with 30 seconds left, a chance with two frozen numbers (a smaller usual spread and a wide scatter around it) has a lower log loss than the hourly-volatility chance, and the hourly chance's 0.90 to 0.99 windows lose less than 0.85 times as often as it says.
+
+- kind: volatility · origin: web sweep 2027-01-01 (quietminute): Does a two-number late correction fitted on 2025 and 2026 hold on bitcoin in 2023 and 2024?, https://arxiv.org/pdf/2109.12142, https://arxiv.org/pdf/2607.09426, https://repec.econ.au.dk/repec/creates/rp/18/rp18_05.pdf, https://ideas.repec.org/a/eee/empfin/v18y2011i2p353-367.html
+- statistic: Mean log loss of the hourly chance less that of the frozen curve, both capped to 0.001 to 0.999, clustered by day; second statistic: realised over stated losses of the hourly chance, 0.90 to 0.99 pooled, day bootstrap
+- null: gain <= 0, or ratio >= 1
+- procedure: 1. Curve: z = T-1215's z; chance = average of normal(z / exp(m + s g)) over a standard normal g (41-point Gauss-Hermite). m and s minimise log loss on 2025 and 2026, four coins pooled, 30 s look, with every chance capped to 0.001 to 0.999. Write m and s to the ledger with a hash before any 2023 or 2024 price is opened. 2. Run batch 60's lead_rows unchanged on BTC 2023-01-01 to 2024-12-31 at 30 s. 3. Score both statistics once. 4. Report each band, each half-year, looks at 60, 45, 20 and 10 s, a one-number curve (s = 0), caps of 0.01 and 0.0001, and the frozen curve's own loss ratio by band. No entry, no cost.
+- data: Local bundles binance-1s-BTCUSDT-2023-01 to 2024-12 (made from data.binance.vision daily files, checksums verified). Settlement is rebuilt from the same prices, a stand-in for the venue index. Fit: the 2025 and 2026 bundles. · min n: 2000
+- pass: gain > 0 with a day-clustered lower 95% bound above 0, and the ratio's upper 95% bound below 1 with its value at most 0.85; at least 80 expected losses
+- controls: The random walk check of batch 60 is rerun first. If only one of the two parts passes the verdict is inconclusive. If the curve's own 0.90 to 0.99 ratio is above 1.25 on these years, write down that the pooled curve is too bold for bitcoin and may not be used for it, whatever the verdict. T-1190 read these years for first touches only.
+- harness: b66_frozen_curve
+- result X-de10848d: supported — Bitcoin 2023 and 2024, 30 s left, 70163 windows: windows stated at 90% to 99% lost 64 against 124 expected, ratio 0.52 (0.39 to 0.65); the frozen curve lowers log loss by 0.00202 (from 0.00162) and its own ratio is 1.03 (0.88 to 1.20). No price
+- note: pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1242 · late-chance-placebo-marks-clock-share
+
+**Claim.** On Binance BTC in 2023 and 2024, the loss ratio of stated 0.90 to 0.99 windows with 30 seconds left is at least 0.10 lower when windows end on a quarter hour than when the same 15-minute windows end 3, 7 or 12 minutes after one.
+
+- kind: volatility · origin: web sweep 2027-01-01 (quietminute): Is it the clock? The same formula at marks that mean nothing, https://arxiv.org/pdf/2109.12142, https://arxiv.org/pdf/2607.09426, https://ideas.repec.org/a/eee/intfin/v30y2014icp196-204.html, https://ideas.repec.org/a/eee/empfin/v18y2011i2p353-367.html
+- statistic: Loss ratio (realised over stated) at true marks less the mean ratio at the three shifted sets, whole-day bootstrap with the same days drawn for both
+- null: difference >= 0
+- procedure: 1. Same code as T-1215 with the grid shifted by 180, 420 and 720 seconds; strike, settlement and look move together. 2. Pool the three shifted sets. 3. One judged number. 4. Report by band and by shift; beside it, over all windows, the trimmed squared error of the settlement over the formula's variance at true and shifted marks; and the same for four coins in 2025 and 2026, where only the shifted sets are unseen. 5. Report the share of the whole gap (1 less the ratio) that is left at shifted marks.
+- data: Local bundles binance-1s-BTCUSDT-2023-01 to 2024-12 (made from data.binance.vision daily files, checksums verified). Settlement is rebuilt from the same prices, a stand-in for the venue index. · min n: 6000
+- pass: difference <= -0.10 with the upper 95% bound below 0. If the shifted ratio is itself below 0.85, write down that the formula is too timid at any time of day, whatever the verdict
+- controls: The averaging minute of each shifted window starts at least one minute after a five-minute mark and ends at least one minute before the next. Overlapping windows are handled by drawing whole days. Run after the frozen curve test, and never used to refit it.
+- harness: b66_shifted_marks
+- result X-a3663e85: supported — Bitcoin 2023 and 2024, windows stated at 90% to 99% with 30 s left: loss ratio 0.52 at quarter hours and 0.84 at windows moved 3, 7 and 12 minutes, difference -0.32 (-0.48 to -0.16); 2025 and 2026 BTC 0.74 and 0.88, ETH 0.41 and 0.79, SOL 0.37 and 0.83, XRP 0.37 and 0.91; the formula is too timid at any time of day
+- note: pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Not Supported (431)
 
 ### T-02 · longshot-bias
 
@@ -8369,6 +8414,21 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-3998f2c4: not_supported — UNG held 3 sessions in the direction of a weekend gap of 3% or more, from that day's close, after 0.15%: -0.03% a trade (t -0.1, 272 trades), halves +0.14% and -0.20%; weekday gaps -0.22%, the opposite trade -0.27%
 - note: pre-registered 2027-01-01 before any result. Prior 0.06. A pass earns a forward paper record, not money.
 
+### T-1258 · bond-fund-unexplained-fall-five-session-rebound
+
+**Claim.** When one of eight US funds of slow bonds (HYG, JNK, LQD, VCIT, MUB, BKLN, PFF, EMB) falls two spreads or more beyond what SPY and IEF explain that day, buying it at the next open and holding five sessions, hedged with SPY and IEF, earns more than 0.1%.
+
+- kind: underlying-strategy · origin: own idea 2027-01-02, T-319, T-1191
+- statistic: mean hedged return a trade less 0.1%, clustered by month
+- null: mean at or below zero, or t below 2.24
+- procedure: mandel/experiments/batch67_own_ideas.py, sha256 c2aed7b8568e2ff6a5f35aea127d8db8146affcb9dd014153f7520ae862ed4f3. Loadings and spread from the 250 sessions before the day. One position a fund at a time.
+- data: Yahoo daily bars adjusted for splits and dividends, each fund from its start, loadings need 250 sessions. · min n: 200
+- pass: mean above zero with t at least 2.24, both halves above zero, and above zero without September 2008 to March 2009 and February to April 2020.
+- controls: Each fund, the opposite trade after a like rise, one and ten sessions and the years from 2015 are printed and decide nothing. Hedge legs are charged inside the 0.1%. Opens on wild days can be far from any price one could get.
+- harness: b67_bond_fund_rebound
+- result X-ccc473dc: not_supported — eight bond funds bought at the open after an unexplained fall of two spreads, hedged, held five sessions, after 0.1%: -0.226% a trade (t -2.3, 788 trades in 186 months), halves -0.127% and -0.302%; without the two crises -0.140%; selling after a like rise -0.141%
+- note: pre-registered 2027-01-02 before any result. Prior 0.15. A pass earns a forward paper record, not money.
+
 ## Inconclusive (89)
 
 ### T-01 · market-prices-beat-the-coin
@@ -9734,7 +9794,7 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - result X-7b4cced0: inconclusive — SPY held overnight as the paper account trades it (15:44 to 09:33) less close to open: +0.05 bp a night (-0.74 to +0.85), 2016 to 2020 -0.39, since +0.42; on weak days the 15:44 price is +2.5 bp from the close (+0.6 to +4.5, 472 days); the difference swings 0.38 times as much as the night itself
 - note: pre-registered from the 2026-12-31 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Untested (142)
+## Untested (150)
 
 ### T-747 · logit-vs-linear-pool-deribit-pm-digitals
 
@@ -11427,19 +11487,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: Placebo: the same weekday two weeks later. FOMC decisions inside sessions 0 to 8 reported apart. 2024-2026 alone printed as a sign check, since Kroner's sample covers the earlier years. A positive slope is reported as evidence of a lag, not tested as a second hypothesis.
 - note: pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-### T-1239 · linker-fund-fee-gap-tip-vs-schp
-
-**Claim.** From 2013-01 to 2026-12 SCHP's total return exceeds TIP's by at least 5 bp a year on average, and the gap is positive in both halves, in line with its lower fee.
-
-- kind: market-structure · origin: web sweep 2027-01-01 (linkers): Same bonds, lower fee: what the larger linker fund costs a small holder, https://www.ishares.com/us/products/239467/ishares-tips-bond-etf, https://www.ishares.com/us/products/239450/ishares-05-year-tips-bond-etf, https://www.schwabassetmanagement.com/products/schp
-- statistic: Annualised mean of the monthly log return difference, SCHP minus TIP, with Newey-West errors at 12 lags; the slope of the cumulative log ratio on time is printed beside it.
-- null: Mean difference <= 0.
-- procedure: Monthly log returns from adjusted closes. Halves 2013-2019 and 2020-2026. Any month whose absolute gap is over 30 bp is checked against both funds' dividend lists and corrected before the mean is computed, with the count printed. State dollars a year on 1,000 and 10,000.
-- data: Yahoo daily chart data, adjusted closes, keyless (VTIP from 2012-10-16, STIP from 2010-12-03, SCHP from 2010-08-05, TIP from 2003-12-05, SHY and IEF from 2002-07-30, all read to 2026-12-30) · min n: 120
-- pass: Mean >= 5 bp a year with one-sided p < 0.05 and positive in both halves. Agreement with the fee gap is reported only if a dated fee history is found.
-- controls: STIP against VTIP as the pair with like fees: its gap should be near zero. TIP's change of index in 2023 is marked. No tax effect of switching is counted, and it can exceed the gain for an existing holder.
-- note: pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
 ### T-1240 · ibond-two-known-rates-window
 
 **Claim.** Between the March or September CPI release and month-end, the net return of an I bond issued that month and cashed at the first allowed date is known. Buying 10,000 dollars only when it beats a Treasury bill held for the same days would have added at least 10 dollars a year on average over 2015-2026 with 2021 and 2022 left out, idle years at zero.
@@ -11451,32 +11498,6 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - data: TreasuryDirect rate chart; FRED CPIAUCNS and DGS1 (all keyless, read this run) · min n: 20
 - pass: Mean without 2021 and 2022 >= 10 dollars a year and at least 5 of those 20 windows fire. Forward windows from April 2027 are logged with the decision dated before month-end.
 - controls: Disclosed in advance: 2021-10 (+342 dollars on the earlier method) and 2026-10 (does not fire). Show 2003-2014 first. Before tax; the source states that interest is exempt from state and local tax, which also holds for the bill. A cap used here cannot be used later in the year. Confirm the earliest redemption date rule before the run. This is an account of tens of dollars, not a strategy.
-- note: pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1241 · late-chance-frozen-curve-btc-2023-2024
-
-**Claim.** On Binance BTC one-second prices of 2023 and 2024, with 30 seconds left, a chance with two frozen numbers (a smaller usual spread and a wide scatter around it) has a lower log loss than the hourly-volatility chance, and the hourly chance's 0.90 to 0.99 windows lose less than 0.85 times as often as it says.
-
-- kind: volatility · origin: web sweep 2027-01-01 (quietminute): Does a two-number late correction fitted on 2025 and 2026 hold on bitcoin in 2023 and 2024?, https://arxiv.org/pdf/2109.12142, https://arxiv.org/pdf/2607.09426, https://repec.econ.au.dk/repec/creates/rp/18/rp18_05.pdf, https://ideas.repec.org/a/eee/empfin/v18y2011i2p353-367.html
-- statistic: Mean log loss of the hourly chance less that of the frozen curve, both capped to 0.001 to 0.999, clustered by day; second statistic: realised over stated losses of the hourly chance, 0.90 to 0.99 pooled, day bootstrap
-- null: gain <= 0, or ratio >= 1
-- procedure: 1. Curve: z = T-1215's z; chance = average of normal(z / exp(m + s g)) over a standard normal g (41-point Gauss-Hermite). m and s minimise log loss on 2025 and 2026, four coins pooled, 30 s look, with every chance capped to 0.001 to 0.999. Write m and s to the ledger with a hash before any 2023 or 2024 price is opened. 2. Run batch 60's lead_rows unchanged on BTC 2023-01-01 to 2024-12-31 at 30 s. 3. Score both statistics once. 4. Report each band, each half-year, looks at 60, 45, 20 and 10 s, a one-number curve (s = 0), caps of 0.01 and 0.0001, and the frozen curve's own loss ratio by band. No entry, no cost.
-- data: Local bundles binance-1s-BTCUSDT-2023-01 to 2024-12 (made from data.binance.vision daily files, checksums verified). Settlement is rebuilt from the same prices, a stand-in for the venue index. Fit: the 2025 and 2026 bundles. · min n: 2000
-- pass: gain > 0 with a day-clustered lower 95% bound above 0, and the ratio's upper 95% bound below 1 with its value at most 0.85; at least 80 expected losses
-- controls: The random walk check of batch 60 is rerun first. If only one of the two parts passes the verdict is inconclusive. If the curve's own 0.90 to 0.99 ratio is above 1.25 on these years, write down that the pooled curve is too bold for bitcoin and may not be used for it, whatever the verdict. T-1190 read these years for first touches only.
-- note: pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep.
-
-### T-1242 · late-chance-placebo-marks-clock-share
-
-**Claim.** On Binance BTC in 2023 and 2024, the loss ratio of stated 0.90 to 0.99 windows with 30 seconds left is at least 0.10 lower when windows end on a quarter hour than when the same 15-minute windows end 3, 7 or 12 minutes after one.
-
-- kind: volatility · origin: web sweep 2027-01-01 (quietminute): Is it the clock? The same formula at marks that mean nothing, https://arxiv.org/pdf/2109.12142, https://arxiv.org/pdf/2607.09426, https://ideas.repec.org/a/eee/intfin/v30y2014icp196-204.html, https://ideas.repec.org/a/eee/empfin/v18y2011i2p353-367.html
-- statistic: Loss ratio (realised over stated) at true marks less the mean ratio at the three shifted sets, whole-day bootstrap with the same days drawn for both
-- null: difference >= 0
-- procedure: 1. Same code as T-1215 with the grid shifted by 180, 420 and 720 seconds; strike, settlement and look move together. 2. Pool the three shifted sets. 3. One judged number. 4. Report by band and by shift; beside it, over all windows, the trimmed squared error of the settlement over the formula's variance at true and shifted marks; and the same for four coins in 2025 and 2026, where only the shifted sets are unseen. 5. Report the share of the whole gap (1 less the ratio) that is left at shifted marks.
-- data: Local bundles binance-1s-BTCUSDT-2023-01 to 2024-12 (made from data.binance.vision daily files, checksums verified). Settlement is rebuilt from the same prices, a stand-in for the venue index. · min n: 6000
-- pass: difference <= -0.10 with the upper 95% bound below 0. If the shifted ratio is itself below 0.85, write down that the formula is too timid at any time of day, whatever the verdict
-- controls: The averaging minute of each shifted window starts at least one minute after a five-minute mark and ends at least one minute before the next. Overlapping windows are handled by drawing whole days. Run after the frozen curve test, and never used to refit it.
 - note: pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ### T-1243 · pmus15-late-error-variance-against-formula
@@ -11583,7 +11604,150 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: About 53% has been reported elsewhere, so a pass is a replication. If the excess sits only in one-sided second sets, read it as fatigue or injury and not momentum. Says nothing about prices and gives no licence to bet.
 - note: pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
-## Blocked (390)
+### T-1260 · uranium-funds-overnight-vol-matched-placebo
+
+**Claim.** From 2018-01 to 2026-12, URA's close-to-next-open return less beta times SPY's same-night return exceeds the same excess of three non-metal, non-futures funds with the closest 2011 to 2017 night volatility.
+
+- kind: underlying-strategy · origin: web sweep 2027-01-02 (allowances): Uranium funds overnight against volatility-matched funds, https://sprottetfs.com/urnm-sprott-uranium-miners-etf/, https://query1.finance.yahoo.com/v8/finance/chart/KCCA
+- statistic: Mean nightly difference, simple returns, Newey-West t with 5 lags. Second lines, reported and not judged: URNM from 2021-01 with a trailing 250-night beta; the same difference with GDX's night move also removed; net of 24 bp a round trip.
+- null: Difference of zero or below.
+- procedure: Beta and night volatility from 2011 to 2017 only. Choose the placebo from T-918's fixed pool by volatility distance to URA and write it down before any later return is read. Add dividends on ex-dates. Apply T-918's rule for flat nights.
+- data: Yahoo daily open, close and dividends for URA, URNM, GDX, SPY and the T-918 pool. · min n: 2000
+- pass: Difference above zero with t of 2.0 or more and a positive mean in 2018 to 2022 and in 2023 to 2026. Labelled 'miners again' if t falls under 1.65 once GDX's night move is removed. A pass earns no money: 24 bp a night must be beaten first.
+- controls: Repeat with the 09:31 quote midpoint as in T-920. Report the day part. Report URA's index change as a split date, chosen from the sponsor's documents and not from returns.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1262 · bdry-after-freight-mark-fade-next-open
+
+**Claim.** From 2018-04 to 2026-12, BDRY's midpoint return from 14:15 to 15:55 New York time is partly undone by 09:35 on the next session, by more than its 10:00 to 11:45 return is.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (allowances): Freight fund move after the daily freight mark, https://amplifyetfs.com/wp-content/uploads/files/Amplify_BDRY_Prospectus.pdf, https://amplifyetfs.com/bdry/, https://econ.biu.ac.il/sites/econ/files/shared/riedp_1-13.pdf
+- statistic: Coefficient of the 15:55 to next 09:35 midpoint return on the 14:15 to 15:55 return, minus the coefficient on the 10:00 to 11:45 return, in one regression with SPY's same-window returns included; Newey-West, 5 lags.
+- null: Difference of zero or above.
+- procedure: Use the last valid quote at each stamp; drop days where any quote is missing, crossed or wider than 5%, and count them. In-sample 2018-04 to 2022-12, hold-out 2023-01 to 2026-12. Trade line: on hold-out days with a late move of 1.5% or more, take the other side at the 15:55 quote and leave at the 09:35 quote, paying bid and ask as quoted.
+- data: Stored broker SIP quotes for BDRY, SPY, GNK and SBLK. · min n: 1200
+- pass: Hold-out difference of -0.10 or lower with t of -2.0 or lower and a negative sign in-sample. Money needs the trade line above zero with t of 2.0 on at least 60 days.
+- controls: Same regression on GNK and SBLK, whose own market stays open: expected zero. Report quote widths by year. Commit the trigger before the hold-out is read.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1263 · kcca-quarterly-auction-dip-recovery
+
+**Claim.** Over the 21 joint auctions from November 2021 to November 2026, KCCA's return over bills from the auction-day close to the close two sessions after results, less its return over bills in the ten sessions before the auction-day close, averages 2% or more.
+
+- kind: underlying-strategy · origin: web sweep 2027-01-02 (allowances): California fund around the quarterly auctions, https://ww2.arb.ca.gov/our-work/programs/cap-and-trade-program/auction-information/auction-notices-and-reports, https://ww2.arb.ca.gov/sites/default/files/2026-12/2027_auction_dates.pdf, https://ww2.arb.ca.gov/sites/default/files/2020-08/results_summary.pdf, https://ww2.arb.ca.gov/news/california-and-quebec-release-summary-results-49th-joint-cap-and-invest-allowance-auction
+- statistic: Mean after-minus-before difference per auction, each leg first reduced by KCCA's mean daily excess return over the whole span times its number of sessions.
+- null: Zero difference, from 10,000 draws that move all auction dates by one common random shift within the quarter, windows kept whole.
+- procedure: All 21 auctions, no split into fitting and testing because nothing is fitted; report the first 9 and last 12 apart. Trade line: the after leg only, charged 0.46%.
+- data: Official auction and results dates; Yahoo KCCA, KRBN and BIL adjusted closes. · min n: 21
+- pass: Mean of 2% or more, shift p of 0.05 or less, and both parts positive. If the 90% interval spans both 0 and 2%, the verdict is inconclusive. A pass earns forward recording only.
+- controls: KRBN over the same dates as a diluted second look (27% California). Leave-one-out range. The windows are fixed here and not to be changed.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1264 · eua-wednesday-auction-vs-free-wednesday
+
+**Claim.** From 2020-08 to 2026-12, KRBN returns at least 0.4% less from Tuesday's close to Wednesday's open when a Polish general allowance auction is held that Wednesday than when no auction is held.
+
+- kind: flow · origin: web sweep 2027-01-02 (allowances): European auction Wednesdays against Wednesdays without an auction, https://www.eex.com/en/markets/environmentals/eu-ets1-eu-ets2-auctions/eu-ets1-auctions, https://www.eex.com/fileadmin/EEX/Downloads/Trading/Calendar/Auction_Calendar/EEX_ETS1_Auction_Calendar_2027_30.9.2026.pdf, https://onlinelibrary.wiley.com/doi/10.1111/irfi.70099, https://kraneshares.com/krbn/
+- statistic: Mean close-to-open return on auction Wednesdays minus that on free Wednesdays, SPY's same-night move removed with a trailing 250-night beta; permutation within half-years.
+- null: Zero difference.
+- procedure: Auction set: Polish general auctions of 2 million tonnes or more. Free set: Wednesdays with no auction of any kind and both US and UK markets open. Leave out 2021 (46 auctions, few controls). First half 2020-08 to 2023-12, second half 2024-01 to 2026-12. Trade line: Wednesday open to Thursday close, charged 0.67%.
+- data: EEX auction archives 2012 to 2025 and the 2026 report and calendar, all free files; Yahoo KRBN and SPY. · min n: 200
+- pass: Whole-sample difference of -0.4% or lower with permutation p of 0.05 or less, and negative in both halves. A positive Wednesday-open to Thursday-close gap of the same size is needed before any money line is read.
+- controls: Count both groups before returns are read. Same test on KCCA from 2021-10, whose supply does not change on these days: expected zero.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1265 · freight-fund-week-leads-dry-bulk-shares
+
+**Claim.** From 2023-01 to 2026-12, a one standard deviation rise in BDRY's week is followed by at least 0.4% more return over IWM in an equal-weight basket of GNK, SBLK, SB, PANL and DSX over the next week, starting one session later.
+
+- kind: underlying-strategy · origin: web sweep 2027-01-02 (allowances): Freight futures week and dry bulk shares the week after, https://hulltactical.com/?p=1335, https://cxoadvisory.com/economic-indicators/shipping-rates-and-stock-market-returns, https://ideas.repec.org/a/kap/revdev/v6y2003i3p203-230.html, https://query1.finance.yahoo.com/v8/finance/chart/KCCA
+- statistic: Slope of the basket's next-week return over IWM on BDRY's week, scaled by its trailing 52-week deviation, with the basket's own week, IWM's week and DBC's week held fixed; Newey-West, 2 lags.
+- null: Slope of zero or below.
+- procedure: Signal week Wednesday close to Wednesday close; holding period Thursday close to the next Thursday close. In-sample 2018-04 to 2022-12, hold-out from 2023-01. Trade line: long basket, short IWM after a BDRY week in the top third of the trailing 52, charged 0.20% a side for the basket and 0.02% for IWM.
+- data: Yahoo adjusted daily closes for BDRY, the five owners, IWM and DBC. · min n: 200
+- pass: Hold-out slope of 0.4% or more with t of 2.0 or more and a positive sign in-sample. Money needs a net trade mean above zero with t of 2.0 in the hold-out.
+- controls: No-skip version reported. Reverse slope (shares lead BDRY) reported. Same slope for IYT, which has no dry bulk owners: expected zero. Label: survivors only.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1266 · uranium-trust-premium-capped-discount-not
+
+**Claim.** From 2021-08 to 2026-12, the Sprott uranium trust's premium is pulled back faster than its discount: the slope of the next 20-session change on the level is more negative by at least 0.20 when the level is above zero than when it is below -5%.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (allowances): Uranium trust that can issue but not redeem, https://sprott.com/investment-strategies/physical-commodity-funds/uranium/, https://www.yellowcakeanalytics.com/sprott, https://sprottetfs.com/urnm-sprott-uranium-miners-etf/
+- statistic: Difference between the two slopes in one regression of the change in premium from t+1 to t+21 on the mean level over t-5 to t-1, with separate slopes and intercepts for levels above zero, 0 to -5% and below -5%.
+- null: Difference of zero or above.
+- procedure: Read the page once, store it and its hash. Bootstrap in blocks of 60 sessions, 5,000 draws. Split at 2024-01 for a sign check only. Pair line, described and not judged: long SRUUF, short beta times URNM for 63 sessions after each first visit to -10%, visits at least 63 sessions apart.
+- data: Daily premium, price and value in the source of the sponsor page; Yahoo SRUUF and URNM. · min n: 1300
+- pass: Difference of -0.20 or lower with the 95% bootstrap bound below zero. If fewer than 5 separate premium spells lie behind the upper slope, the verdict is inconclusive. A pass supports 'do not buy the discount for its own sake' and funds nothing.
+- controls: Repeat with non-overlapping 20-session blocks. Repeat with the 2021 launch months removed. Simulate a series with equal slopes and the same noise to show the false pass rate.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1268 · hkma-hibor-arm-takeover-hazard
+
+**Claim.** From 2009-04 to 2026-12, on days when the Fed arm is in force and leads the five-day HIBOR average by less than 0.25 point, the HIBOR arm takes over within the next 10 sessions on at least 15 percent of days, and at least 3 of the 5 takeovers were preceded by such a day 5 sessions earlier.
+
+- kind: underlying-strategy · origin: web sweep 2027-01-02 (rulenumbers): When does the HIBOR arm take over the Hong Kong base rate, https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity, https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261210-3/, https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL, https://investinglive.com/central-banks/hong-kong-holds-base-rate-at-4-25-why-the-hkma-always-moves-in-lockstep-with-the-fed/
+- statistic: Share of low-gap days followed by a takeover within 10 sessions; for each takeover, the gap 10, 5 and 1 sessions before; number of low-gap spells with no takeover.
+- null: Share below 15 percent, or fewer than 3 of 5 takeovers with a low gap 5 sessions before.
+- procedure: Each day t: gap = Fed lower limit + 0.50 minus the average over t-4..t of overnight and one-month HIBOR. Only days when the Fed arm is in force. Mark a takeover if the published base rate exceeds the Fed arm in t+1..t+10. Cluster days into episodes at least 20 sessions apart. Report year-end windows (December 10 to January 10) apart.
+- data: HKMA daily interbank liquidity file (keyless) and FRED DFEDTARL, both downloaded in this run. · min n: 5
+- pass: Both conditions hold. The result is a description of five events and sets no position size.
+- controls: Disclosed before registration: 66 days and five entry dates (2019-11-18, 2019-12-19, 2020-03-16, 2020-05-27, 2022-12-06). Drop the five broken HIBOR days of 2019-09. Label entries that came with a Fed move. Report year-end windows apart. Count spells, not days, in any interval.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1269 · cola-september-error-weekly-gasoline
+
+**Claim.** From 1999 to 2026, adding the August to September change in the weekly US gasoline price to the seasonal-median forecast cuts the root mean squared error of the unrounded COLA forecast made before the September CPI by at least 25 percent, out of sample.
+
+- kind: underlying-strategy · origin: web sweep 2027-01-02 (rulenumbers): Does gasoline shrink the last-month COLA error, https://fred.stlouisfed.org/graph/fredgraph.csv?id=CWUR0000SA0, https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASREGW, https://www.law.cornell.edu/cfr/text/20/404.275, https://www.federalregister.gov/api/v1/documents.json
+- statistic: Ratio of out-of-sample RMSE, gasoline model over plain model.
+- null: Ratio at or above 1.
+- procedure: Year t: fit September/August CPI-W change on the change in the monthly mean gasoline price using the 10 years before t, at least 8 points. Forecast year t with pump prices dated through the last Monday of September. Compare with the plain median forecast.
+- data: FRED CWUR0000SA0 and GASREGW (keyless). · min n: 25
+- pass: RMSE ratio at or below 0.75, and still below 0.90 with 2005 and 2006 left out.
+- controls: One specification, fixed now. The plain forecast is the median September change of the same 10 earlier years. Score the change before the last rounding to a tenth. Report with and without 2005 and 2006. No claim about any market price follows from a pass.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1271 · rule-set-number-departure-count
+
+**Claim.** For tax years 2019 to 2027, the statute's formula applied to chained CPI as first published with the August CPI gives the announced standard deduction (single, joint, head of household) and the six single-filer bracket thresholds to the dollar in at least 95 percent of cases.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (rulenumbers): How often do officials depart from a published rule, https://www.law.cornell.edu/uscode/text/42/415, https://www.law.cornell.edu/cfr/text/20/404.275, https://www.federalregister.gov/api/v1/documents.json, https://www.law.cornell.edu/uscode/text/20/1087e
+- statistic: Exact matches over announced figures; each miss labelled input revision, rounding, law or discretion.
+- null: Fewer than 95 percent match, or one miss is a choice by the official.
+- procedure: For each year take the SUUR0000SA0 vintage dated on the August CPI release. Apply 26 USC 1(f) and 63(c) with the base amounts in force that autumn, rounding the increase and not the sum where the statute says so. Compare with the IRS notice of that autumn.
+- data: FRED vintage archive (keyless), statutes, IRS yearly notices. · min n: 70
+- pass: At least 95 percent exact matches of about 81 figures and no discretionary miss.
+- controls: Figures changed later by Congress are scored against the autumn notice (2025: 15,000, not 15,750). Figures within a year share one index value, so report years with any miss too. Disclosed: revised data miss 2022. The counts for COLA, loans, wages, prime and HKMA are quoted as known and add nothing to this pass.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1274 · streak-turn-share-before-after-polymarket-start
+
+**Claim.** Over every window after a run of three or more on BTC, ETH and SOL, filled or not, the share that turned fell by at least 8 points from the block 2026-12-23 04:15Z to 12-27 11:45Z to the block 12-27 11:45Z to 2027-01-01 11:15Z.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (venuetwin): Did the coins turn less, or did our fills get worse?, https://engineeringblog.yelp.com/2021/07/analyzing-experiments-with-changing-cohort-allocations.html, https://cdn.amazon.science/8f/ee/94ab98594c4baede13703d8a54c9/kdd-nonstationary-abtest-posting-science.pdf, https://arxiv.org/html/2502.18625v2
+- statistic: Turn share of all coin windows after a run of three or more, first block minus second block, in points; the same on the windows the Kalshi bot filled
+- null: A fall of less than 3 points
+- procedure: 1. Boundary value at B = mean of the 60 one-second closes stamped B-61 to B-2 (candles are stamped by open second; same rule as T-1181). 2. Three or more windows one way make a run; a missing value breaks it; a tie is Up. 3. Count turns in both blocks for the three coins, by window open. 4. Kalshi's own fall on those blocks is 15.9 points (131 of 208 to 104 of 221); print the market's fall beside it and the remainder. 5. Print the long-run turn share of the same rule for 2026 as a yardstick. 6. No price, no order, no cost.
+- data: Stored one-second Binance day files for BTC, ETH and SOL up to 2026-12-28; 2026-12-29 to 2027-01-01 from the public day files (keyless, price reference only). · min n: 150
+- pass: At least 150 run windows in each block. Supported if the fall is 8 points or more, refuted if under 3, else inconclusive.
+- controls: A description of what happened: no p-value and no forecast is claimed, and the interval clustered by window is printed. Turn shares of these dates were not read by the author or the checker. Block edges come from report times. The stand-in index matched the venue's side in 97% of windows (T-983 validation); if that share is under 95% on the 2026-09 to 12-21 settled sides, the read is void.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1277 · two-copy-skip-shrink-stop-confidence-sequence
+
+**Claim.** A rule that stops a copy when the 98.75% one-sided betting confidence sequence of its own mean 60-second mark falls below zero, looked at after every window, still stops a harmless copy in at most 2.5% of replays when its mean drifts by day around zero, and stops a copy that truly loses 2c within 400 windows in at least 80%, at both venues' spreads.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (venuetwin): One stopping rule for two copies, https://arxiv.org/pdf/2010.09686.pdf, https://arxiv.org/pdf/2110.00115, https://arxiv.org/abs/1810.08240, https://arxiv.org/html/2605.30315
+- statistic: False stop share over 2,000 windows at a long-run mean of zero; share stopped within 400 windows at -2c; median windows to stop at -1c, -2c and -3c; share of replays in which the pair rule shrinks one of two equal copies
+- null: False stops above 2.5%, or power below 80% at -2c, at either spread
+- procedure: 1. Unit: mean mark of one copy in one window, cut to plus or minus 30c. 2. Copy rule: upper bound below zero, stop that copy for good. 3. Pair rule: on windows where both filled, when the 97.5% sequence of the difference excludes zero, the weaker copy goes to half size and stays there. 4. Freed money is not moved. 5. Draw windows from a Student t with 4 degrees of freedom scaled to 8.4c (Kalshi) and 10.6c (Polymarket US); add a day effect with a spread of 1c (30 windows a day) and a lag-one link of 0.05 between windows; correlate the two copies at 0.5 and 0.8. 6. The betting formula is written into the code before the run and hashed. 7. Reported, not judged: no day effect, a 2c day effect, and 3 degrees of freedom.
+- data: Synthetic replays, scaled to the spreads printed in the committed reports. A later check on recentred live windows may be added beside it and is not judged. · min n: 10000
+- pass: On 10,000 replays at each spread: upper 95% simulation bound of false stops per copy at most 2.5%, lower bound of the share stopped within 400 windows at -2c at least 80%, and the pair rule shrinks one of two equal copies in at most 5%
+- controls: The run without day effects or links was seen by the checker (about 1% false stops; 97% and 84% stopped) and cannot pass the test. The rule is blind to small losses: at -1c most copies run past 400 windows. It can only skip, shrink or stop. Adoption is the user's own choice, and the dollar stops in place remain.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+## Blocked (399)
 
 ### T-05 · cross-venue-arbitrage
 
@@ -17033,6 +17197,133 @@ A theory is one falsifiable statement. Its status moves only through a recorded 
 - controls: The bets that found the rule are in the sample, which lifts both groups alike. Show Setka Cup Ukraine apart. Drop matches whose mid moved over 10c in the last five minutes before the start. A pass is first an integrity warning to the user and can only remove bets.
 - blocked on: The desk's history files, which are not committed.
 - note: pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1257 · sp500-split-twenty-session-drift-vs-momentum-peers
+
+**Claim.** An S&P 500 member bought at the close of the first session after a share split of 3 for 2 or more takes effect beats the ten members with the most similar return over the 126 sessions before, over the next 20 sessions, by more than 0.2%.
+
+- kind: underlying-strategy · origin: own idea 2027-01-02, T-661
+- statistic: mean of the 20-session return less the ten peers' mean less 0.2%, clustered by month
+- null: mean at or below zero, or t below 2.24
+- procedure: mandel/experiments/batch67_own_ideas.py, sha256 c2aed7b8568e2ff6a5f35aea127d8db8146affcb9dd014153f7520ae862ed4f3. Entry at the close of the ex day, known weeks ahead; exit at the twentieth close after it.
+- data: Yahoo daily bars and split dates (yahoo-splits-sp500-members); point-in-time membership. · min n: 150
+- pass: mean above zero with t at least 2.24 and both halves above zero.
+- controls: Return over SPY, five and sixty sessions, the twenty sessions before and the years from 2015 are printed and decide nothing. Members Yahoo no longer serves are missing.
+- harness: b67_split_drift
+- blocked on: split dates: Yahoo answered 429 to the first call on 2027-01-02; the run stopped and was not retried
+- note: pre-registered 2027-01-02 before any result. Prior 0.12. A pass earns a forward paper record, not money.
+
+### T-1259 · kalshi-cca-auction-vs-ice-auction-contract
+
+**Claim.** On Kalshi markets about the California current auction price, a taker who buys the side favoured by ICE's auction clearing price contract when the two differ by 5 cents or more, after bidding closes and before results day, earns more than zero after Kalshi's fee.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (allowances): Kalshi California auction contracts against the ICE contract on the same auction, https://assets.kalshi.com/regulatory/product-certifications/CCAPRICE.pdf, https://kalshi.com/markets/kxccavsice/cca-auction-price-versus-ice-cca-futures/kxccavsice-26nov49, https://news.bgov.com/securities-law/kalshi-completes-first-block-trade-backed-by-jump-trading, https://www.ice.com/products/71090475/California-Carbon-Allowance-Current-Auction-Clearing-Price
+- statistic: Mean net return per auction of the one-contract rule (strikes of one auction averaged). Second: Brier of the Kalshi mid minus Brier of the ICE-implied chance, per auction.
+- null: Mean net return of zero or below.
+- procedure: Record at 16:30 New York time on auction day (bidding closes at 16:00) and at 14:00 the session before results day. ICE-implied chance: last two-sided ICE auction-contract mid plus the eligible future's settlement as the mean, and the standard deviation of past auction-minus-future gaps known on that day. No ICE quote that day means no observation. Enter at the Kalshi ask at the first stamp that qualifies, hold to settlement, charge the fee in force.
+- data: Kalshi quotes from the recorder host where the venue is allowed, never from the machine that was limited; ICE settlements are not free by feed, so the December future comes from the sponsor holdings file; settlement from the official California summary report. · min n: 30
+- pass: 30 auctions with both books two-sided, mean net above zero with t of 2.0 or more, and a lower Brier for the reference. No verdict before 30; a count and description are printed every four auctions.
+- controls: One auction is one observation. Both quotes within one minute. Report the base rate of auction at or above the future, and the number of auctions skipped.
+- blocked on: A licensed quote of the ICE auction contract; a Kalshi recorder at an allowed host; about 30 auctions, which at four a year ends near 2034.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1261 · sponsor-file-implied-cca-settlement-audit
+
+**Claim.** Notional value divided by contracts and by 1,000 in KCCA's dated holdings files equals the ICE California December settlement of that date to within 2 cents.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (allowances): Sponsor holdings files as a free futures price record, https://kraneshares.com/csv/12_31_2026_kcca_holdings.csv, https://kraneshares.com/kcca/, https://kraneshares.com/krbn/, https://climatemarketnow.com/california-carbon-november-auction-results-recap/
+- statistic: Largest absolute gap to settlements published elsewhere; share of sessions with a file; correlation of daily changes with KCCA's official close, reported only.
+- null: A gap over 2 cents, or files on under 95% of sessions.
+- procedure: After the terms are checked, fetch one file per session forward from 2027-01, and past files from May 2024 slowly if allowed. Store each with its fetch time. On roll days treat each contract apart. Compare with every dated settlement found in public notes, listed before the files are read.
+- data: Sponsor files of the form MM_DD_YYYY_kcca_holdings.csv and the same for KRBN. Files before some date between November 2023 and May 2024 return not found. · min n: 8
+- pass: No gap above 2 cents on at least 8 outside settlements spread over at least 4 quarters, and files on 95% or more of sessions asked for.
+- controls: Stop at the first refusal. Do not use fund value as the outside check, since it comes from the same settlement.
+- blocked on: Permission or clear terms for reading the sponsor's dated files in bulk; at least 8 published settlements from other sources.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1267 · hkma-base-rate-fed-ladder-dominated-pair
+
+**Claim.** On Kalshi, in at least 4 of the first 12 Fed meetings recorded, YES on the HKMA base rate above X plus NO on the fed funds upper limit above X minus 0.25 costs 0.99 dollar or less after both taker fees, for 50 or more pairs at the asks, in two snapshots in a row.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (rulenumbers): Hong Kong base rate against the Fed ladder: a one-sided bound, https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261210-3/, https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity, https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL, repo: mandel/ml_data/wx/kalshi_series.json
+- statistic: Per meeting: lowest cost of the pair at both asks with both fees, pairs available at 0.99 or less, and dollars available. Count of meetings that qualify.
+- null: Fewer than 4 of 12 meetings qualify.
+- procedure: First read the event rule text; register a meeting only if the base rate read is dated after that Fed decision. From 10 days before the decision to the close of the HKMA market, record both ladders every 10 minutes. Match X = a Fed strike plus 0.25. Take both asks from the same snapshot, walking the books to 50 pairs. Charge 0.07 x P x (1-P) per contract on each leg, rounded up on the order. Record only.
+- data: Kalshi books for KXHKBASE and KXFED (forward only, read by Mandel's own recorder); HKMA daily statistics and press releases; FRED DFEDTARL. · min n: 12
+- pass: At least 4 of 12 meetings qualify and no settled pair pays less than one dollar. A pass justifies a minimum-size live check, nothing more.
+- controls: Report snapshots after the Fed statement apart. Report the gap before fees. Any gap above 5 cents is checked against the rule text before it counts. Show the bill yield lost over the holding days.
+- blocked on: KXHKBASE event rules, strikes and two-sided books.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1270 · alaska-dividend-after-budget-vs-kalshi
+
+**Claim.** On Kalshi KXAKPFD, once the sum is law, the veto window has passed and no special session on the dividend is open or called, strikes more than 5 percent away from the stated per-person sum settle on the stated side every time, and that side can be bought at 0.96 or less for at least 100 contracts.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (rulenumbers): Alaska dividend once the budget is signed, https://public.com/prediction-markets/alaska-permanent-fund-dividend-amount-in-2027-xb3yonm, https://alaskapublic.org/2020/06/12/for-the-first-time-since-2013-the-alaska-permanent-fund-dividend-will-be-less-than-1000/, https://alaskapublic.org/news/2021-09-30/the-final-amount-for-alaskans-pfd-this-year-is-1114, https://www.juneauempire.com/news/this-years-permanent-fund-dividend-is-1702-with-first-payouts-scheduled-oct-3
+- statistic: Count of strikes settling against the stated side; net return per contract; contracts available at 0.97 or less.
+- null: The stated side costs more than 0.96 at every snapshot, or one strike settles against it.
+- procedure: Stamp the day the sum is law with no veto or session pending. At the first snapshot after it, read the state's per-person estimate with and without any energy relief. Drop strikes within 5 percent of either figure or between them. Buy the stated side at the ask if at or below 0.96, one entry per strike, hold to settlement, charge 0.07 x P x (1-P) and the Treasury bill yield for the days held. Paper record only.
+- data: Signed budget and Department of Revenue notices; Kalshi books from Mandel's own recorder. · min n: 8
+- pass: At least 8 qualifying strikes over at least 3 years, none settling against, and a mean net above 1.5 cents after fee and bill yield. Strikes of one year count as one cluster, so a pass extends the record and funds nothing.
+- controls: Replay the trigger on 2017 to 2026 first and count the years in which it fires before the announcement. Disclosed: it would have fired in August 2019 and mid September 2021. Never trade a strike equal to the set sum.
+- blocked on: Books from June 2027 and the sum in law for 2017, 2018 and 2023.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1272 · rule-set-numbers-pooled-forward-record
+
+**Claim.** Over the first 12 scored Kalshi events on rule-set numbers from 2027 on (I bond rate, COLA, Connecticut wage, Alaska dividend, HKMA base rate), a frozen model written down 10 sessions before the close has a lower Brier score than the two-sided mid in at least 10.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (rulenumbers): Pooled forward record of rule-set numbers, https://public.com/prediction-markets/social-security-cola-for-2028-rckawji, https://public.com/prediction-markets/will-connecticuts-minimum-wage-exceed-18-00-per-hour-on-january-1-2028-0n1mhs3, https://public.com/prediction-markets/alaska-permanent-fund-dividend-amount-in-2027-xb3yonm, https://assets.kalshi.com/contract_terms/ECONSTATB.pdf
+- statistic: Share of events with a lower model Brier; mean Brier difference; net return of the favoured side at the ask; volume and size at each snapshot.
+- null: The model wins in half of the scored events.
+- procedure: Recorder only, at 30, 10 and 3 sessions before the close; the 10-session row is scored. Frozen models. COLA: July and August CPI-W plus the median September change of the last 10 years, normal error sd 0.12, rounded as 20 CFR 404.275 says. Connecticut: last published twelve-month change, sd 0.27, rounded to a tenth, wage rounded to the cent. Alaska: 0.97 for the stated side once the sum is law under the trigger of the Alaska test, otherwise not scored. I bond: the T-1236 model. HKMA: the same-snapshot mid of Kalshi's Fed ladder at the strike 0.25 lower. Score strikes with both sides quoted within 10 cents, averaged to one value per event. An event with a Brier gap under 0.0005 is logged and not scored.
+- data: Books from Mandel's own host; FRED, BLS, HKMA and Treasury files; agency notices. · min n: 12
+- pass: At least 10 of 12 scored events (one-sided sign test p 0.019), and a majority of the events that are not HKMA.
+- controls: At most 3 HKMA events count, one per quarter. Report the count without the I bond events, which T-1236 also scores. Power is low: with a true win rate of 70 percent the bar is met one time in four, so a miss is inconclusive and not a refutation. Print Kalshi's own September CPI ladder beside COLA.
+- blocked on: A recorder for five series; rule text for KXHKBASE.
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1273 · twin-coin-copies-same-dates-no-gap-forward
+
+**Claim.** Counted only from 2027-01-03 00:00Z on, in windows where both copies were running and able to pay, the win share of the BTC, ETH and SOL streak bids on Kalshi and on Polymarket US (own fills, settled at 15 minutes) differs by less than 5 points.
+
+- kind: market-structure · origin: web sweep 2027-01-02 (venuetwin): Same dates, same record: the venue gap is a calendar gap, https://engineeringblog.yelp.com/2021/07/analyzing-experiments-with-changing-cohort-allocations.html, https://cdn.amazon.science/8f/ee/94ab98594c4baede13703d8a54c9/kdd-nonstationary-abtest-posting-science.pdf, https://docs.polymarket.us/faqs/crypto-faqs.md, https://help.kalshi.com/en/articles/13823838-crypto-markets.md
+- statistic: Kalshi win share minus Polymarket US win share on fills from eligible windows opening on or after 2027-01-03 00:00Z, error clustered by window across both venues
+- null: Absolute difference of 5 points or more
+- procedure: 1. Eligible coin window: both bots live, neither stopped, and neither order refused for lack of funds. 2. Take settled automated streak fills of both copies in eligible windows. 3. Count by coin and UTC day. 4. Cluster by window time over both venues. 5. Print three cells: filled on both, Kalshi only, Polymarket only, and the count of windows left out with the reason. 6. Read once. Price paid is printed beside the win share.
+- data: Live desk stores of both coin bots; first look possible from the report lines on the telemetry branch. Settlement: each venue's own result. · min n: 500
+- pass: At least 500 settled fills on each venue, and the whole 95% interval of the difference inside plus or minus 5 points. Refuted if the whole interval is outside. Otherwise inconclusive. If 500 is not reached by 2027-03-31, closed as inconclusive.
+- controls: Old rows are shown but never pooled in. One read. Manual trades out. Eligibility is fixed from order states only, never from results. Made-up replays with the seen overlap give a spread near 1.4 points at this size, so a true gap of zero passes about 9 times in 10. No size may rise on the answer.
+- blocked on: Forward fills while both copies are funded; two to three weeks
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1275 · both-filled-kalshi-copy-pays-more-forward
+
+**Claim.** On BTC, ETH and SOL windows where both copies filled the same side, the Kalshi copy pays at least 0.5c a contract more than the Polymarket US copy, from 2027-01-03 on.
+
+- kind: flow · origin: web sweep 2027-01-02 (venuetwin): The matched ledger: who paid more for the same ticket, https://arxiv.org/pdf/2601.01706, https://docs.polymarket.us/faqs/crypto-faqs.md, https://help.kalshi.com/en/articles/13823838-crypto-markets.md, https://pages.stern.nyu.edu/~jh4/SternMicroMtg/Old/SternMicroMtg2012/Accepted/WhatYouSee71.pdf
+- statistic: Mean of Kalshi average fill price minus Polymarket US average fill price, one value a coin window, clustered by window. Beside it: the same on pairs sent within 3 seconds of each other, and Kalshi price minus the Polymarket US best bid at the Kalshi send time
+- null: Mean difference of 0.5c or less
+- procedure: 1. One row per coin and window: send time, answer time, limit, average fill price, filled size, queue ahead, refusal reason and both books' best bid and ask at each send time, for each venue. 2. Keep rows with the same side filled on both, whole contracts only. 3. Price difference at once. 4. Split it into the part from the later send time (Polymarket US best bid at the Kalshi send time minus the Polymarket US limit) and the rest. 5. Maker fees as booked, printed apart.
+- data: Live desk stores of both bots joined on coin and window open. Settlement is not needed. · min n: 250
+- pass: At least 250 pairs over 125 windows, and the clustered lower 95% bound above 0.5c. Refuted if the upper bound is below 0.5c. Otherwise inconclusive.
+- controls: The 95 rebuilt pairs are seen and stay out. Read once. If the whole gap sits in the send-time part, the finding is that the Kalshi order goes later, not that the venue is dearer. The result may only lead to skipping the dearer copy or sending it sooner, never to a larger cheaper one.
+- blocked on: Joined ledger from both stores with both mids at each send time
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
+
+### T-1276 · cancel-twin-bid-after-first-venue-fill
+
+**Claim.** When one venue's streak bid fills first, the other venue's bid, if it fills more than two seconds later, has a mean 60-second mark below zero and at least 0.5c below that of fills at the same age whose twin was still resting unfilled.
+
+- kind: flow · origin: web sweep 2027-01-02 (venuetwin): Cancel the twin when the first copy fills, https://www.esma.europa.eu/sites/default/files/library/esma_wp_4_2020_hft_and_ghost_liquidity.pdf, https://pages.stern.nyu.edu/~jh4/SternMicroMtg/Old/SternMicroMtg2012/Accepted/WhatYouSee71.pdf, https://ideas.repec.org/a/oup/rfinst/v28y2015i7p2094-2127..html
+- statistic: Mean 60-second mark of later twin fills, clustered by window; and its difference from control fills matched on venue, coin and seconds since the order was placed (bins 0 to 5, 5 to 15, 15 to 40, 40 to 120)
+- null: Mean of zero or more, or no difference from the control fills
+- procedure: 1. Order the two fills by venue time, corrected by the measured clock difference. 2. Judge only later fills more than 2 seconds after the first; count the faster ones, since a cancel could not have saved them. 3. Mark each fill against its own venue's mid 60 seconds after that fill. 4. Control: first fills in windows where both bids were resting and the twin had not filled at that moment, whatever happened to it later. 5. Shadow gain per order placed = minus the mark of the removed fills, zero for orders that never filled.
+- data: Live desk stores, fill times of both bots · min n: 300
+- pass: At least 300 windows with a later twin fill, mean mark below zero with clustered t at or below -2, and the difference from control at or below -0.5c with its one-sided 95% bound below zero. Read once.
+- controls: One delay, 2 seconds, fixed now. Void if the clock difference cannot be measured to within half a second. Control fills are chosen on what was known at the fill, never on whether the twin filled later. Shadow only; a pass allows a rule that cancels, nothing else.
+- blocked on: Exact fill and order times on both venues, and their clock difference
+- note: pre-registered from the 2027-01-02 web sweep before any run; the adversarial verifier's notes are in web_sweep.
 
 ## Parked (28)
 

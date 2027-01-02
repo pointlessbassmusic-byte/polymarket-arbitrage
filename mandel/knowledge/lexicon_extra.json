@@ -3617,5 +3617,163 @@
   ],
   "added": "2027-01-01",
   "from": "web sweep 2027-01-01 (surgefade)"
+ },
+ "time_confounded_comparison": {
+  "label": "Calendar-confounded comparison",
+  "group": "sweep",
+  "patterns": [
+   "\\bsimpson'?s paradox\\b",
+   "\\bcalendar gap\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (venuetwin)"
+ },
+ "ghost_liquidity": {
+  "label": "Ghost liquidity",
+  "group": "sweep",
+  "patterns": [
+   "\\bghost liquidity\\b",
+   "\\bduplicated? (limit )?orders?\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (venuetwin)"
+ },
+ "matched_pair_ledger": {
+  "label": "Matched-pair ledger",
+  "group": "sweep",
+  "patterns": [
+   "\\bmatched[- ]pairs?\\b",
+   "\\bmatched ledger\\b",
+   "\\btwin (order|bid)s?\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (venuetwin)"
+ },
+ "discordant_pairs": {
+  "label": "Discordant pairs",
+  "group": "sweep",
+  "patterns": [
+   "\\bdiscordant pairs?\\b",
+   "\\bmcnemar\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (venuetwin)"
+ },
+ "emission_allowance": {
+  "label": "Emission allowances",
+  "group": "sweep",
+  "patterns": [
+   "\\b(emission|carbon|california|european|spot) allowances?\\b",
+   "\\bcap-and-(invest|trade)\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (allowances)"
+ },
+ "official_price_floor": {
+  "label": "Official price floor set by rule",
+  "group": "sweep",
+  "patterns": [
+   "\\b(auction )?reserve prices?\\b",
+   "\\bnext year's floor\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (allowances)"
+ },
+ "freight_futures": {
+  "label": "Dry bulk freight futures",
+  "group": "sweep",
+  "patterns": [
+   "\\bfreight (futures?|fund|forwards?)\\b",
+   "\\bbaltic (dry )?index\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (allowances)"
+ },
+ "sealed_result_window": {
+  "label": "Result fixed but not yet published",
+  "group": "sweep",
+  "patterns": [
+   "\\bsealed result\\b",
+   "\\bresults? (is|are) posted (about )?a week\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (allowances)"
+ },
+ "sponsor_holdings_file": {
+  "label": "Sponsor holdings file as price source",
+  "group": "sweep",
+  "patterns": [
+   "\\b(sponsor|dated|daily) holdings files?\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (allowances)"
+ },
+ "issue_only_trust": {
+  "label": "Trust that can issue but not redeem",
+  "group": "sweep",
+  "patterns": [
+   "\\bissue but not redeem\\b",
+   "\\bissue-only trusts?\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (allowances)"
+ },
+ "rule_departure": {
+  "label": "Departure from a published rule",
+  "group": "sweep",
+  "patterns": [
+   "\\bdepart(ure|ures|ed)? from (the|a|its) (published )?(rule|formula)\\b",
+   "\\brule departures?\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (rulenumbers)"
+ },
+ "rule_set_number": {
+  "label": "Rule-set number",
+  "group": "sweep",
+  "patterns": [
+   "\\brule[- ]set numbers?\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (rulenumbers)"
+ },
+ "cost_of_living_adjustment": {
+  "label": "Cost-of-living adjustment",
+  "group": "sweep",
+  "patterns": [
+   "\\bcost[- ]of[- ]living adjustments?\\b",
+   "\\bcolas?\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (rulenumbers)"
+ },
+ "currency_board_peg": {
+  "label": "Currency board and peg rate",
+  "group": "sweep",
+  "patterns": [
+   "\\bcurrency boards?\\b",
+   "\\bhong kong(?:'s)? base rate\\b",
+   "\\bhkma\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (rulenumbers)"
+ },
+ "rounding_edge": {
+  "label": "Rounding edge at a strike",
+  "group": "sweep",
+  "patterns": [
+   "\\brounding edges?\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (rulenumbers)"
+ },
+ "dominated_pair": {
+  "label": "Pair that cannot pay less than one",
+  "group": "sweep",
+  "patterns": [
+   "\\bdominated pairs?\\b"
+  ],
+  "added": "2027-01-02",
+  "from": "web sweep 2027-01-02 (rulenumbers)"
  }
 }
