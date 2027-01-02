@@ -18,3 +18,5 @@
 {"ts": "2026-12-31T15:44:02-05:00", "kind": "pairs.decision", "dry_run": false, "commit": "00159e5631916bb746a2f46e0f66fe2b32033a55", "day": "2026-12-31", "action": "none", "legs": null}
 {"ts": "2026-12-31T15:44:02-05:00", "kind": "pairs.heartbeat", "dry_run": false, "commit": "00159e5631916bb746a2f46e0f66fe2b32033a55", "phase": "close", "day": "2026-12-31", "outcome": "decided none: no order"}
 {"ts": "2026-12-31T16:20:05-05:00", "kind": "pairs.heartbeat", "dry_run": false, "commit": "00159e5631916bb746a2f46e0f66fe2b32033a55", "phase": "reconcile", "day": "2026-12-31", "outcome": "0 pairs orders reconciled (0 new)"}
+{"ts": "2027-01-01T15:44:08-05:00", "kind": "pairs.heartbeat", "dry_run": false, "commit": "00159e5631916bb746a2f46e0f66fe2b32033a55", "phase": "close", "day": "2027-01-01", "outcome": "not a session: nothing to do"}
+{"ts": "2027-01-01T16:20:08-05:00", "kind": "pairs.heartbeat", "dry_run": false, "commit": "00159e5631916bb746a2f46e0f66fe2b32033a55", "phase": "reconcile", "day": "2027-01-01", "outcome": "0 pairs orders reconciled (0 new)"}
