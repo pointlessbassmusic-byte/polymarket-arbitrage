@@ -2263,3 +2263,12 @@ mandel/archive/data/daily-history-USL.jsonl.gz
 mandel/archive/data/daily-history-UNL.jsonl.gz
 mandel/archive/data/daily-events-USL.jsonl.gz
 mandel/archive/data/daily-events-UNL.jsonl.gz
+mandel/archive/data/daily-events-EMB.jsonl.gz
+mandel/archive/data/daily-events-SCHP.jsonl.gz
+mandel/archive/data/daily-events-STIP.jsonl.gz
+mandel/archive/data/daily-events-VTIP.jsonl.gz
+mandel/archive/data/daily-history-EMB.jsonl.gz
+mandel/archive/data/daily-history-SCHP.jsonl.gz
+mandel/archive/data/daily-history-STIP.jsonl.gz
+mandel/archive/data/daily-history-VTIP.jsonl.gz
+mandel/archive/data/yahoo-splits-sp500-members.jsonl.gz

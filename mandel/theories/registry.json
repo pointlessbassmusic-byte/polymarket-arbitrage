@@ -54747,6 +54747,59 @@
     }
    },
    "notes": "pre-registered from the 2027-01-01 web sweep before any run; the adversarial verifier's notes are in web_sweep."
+  },
+  {
+   "id": "T-1257",
+   "slug": "sp500-split-twenty-session-drift-vs-momentum-peers",
+   "kind": "underlying-strategy",
+   "claim": "An S&P 500 member bought at the close of the first session after a share split of 3 for 2 or more takes effect beats the ten members with the most similar return over the 126 sessions before, over the next 20 sessions, by more than 0.2%.",
+   "origin": [
+    "own idea 2027-01-02",
+    "T-661"
+   ],
+   "trial": {
+    "statistic": "mean of the 20-session return less the ten peers' mean less 0.2%, clustered by month",
+    "null": "mean at or below zero, or t below 2.24",
+    "procedure": "mandel/experiments/batch67_own_ideas.py, sha256 c2aed7b8568e2ff6a5f35aea127d8db8146affcb9dd014153f7520ae862ed4f3. Entry at the close of the ex day, known weeks ahead; exit at the twentieth close after it.",
+    "data": "Yahoo daily bars and split dates (yahoo-splits-sp500-members); point-in-time membership.",
+    "min_n": 150,
+    "pass": "mean above zero with t at least 2.24 and both halves above zero.",
+    "controls": "Return over SPY, five and sixty sessions, the twenty sessions before and the years from 2015 are printed and decide nothing. Members Yahoo no longer serves are missing."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-661",
+   "notes": "pre-registered 2027-01-02 before any result. Prior 0.12. A pass earns a forward paper record, not money."
+  },
+  {
+   "id": "T-1258",
+   "slug": "bond-fund-unexplained-fall-five-session-rebound",
+   "kind": "underlying-strategy",
+   "claim": "When one of eight US funds of slow bonds (HYG, JNK, LQD, VCIT, MUB, BKLN, PFF, EMB) falls two spreads or more beyond what SPY and IEF explain that day, buying it at the next open and holding five sessions, hedged with SPY and IEF, earns more than 0.1%.",
+   "origin": [
+    "own idea 2027-01-02",
+    "T-319",
+    "T-1191"
+   ],
+   "trial": {
+    "statistic": "mean hedged return a trade less 0.1%, clustered by month",
+    "null": "mean at or below zero, or t below 2.24",
+    "procedure": "mandel/experiments/batch67_own_ideas.py, sha256 c2aed7b8568e2ff6a5f35aea127d8db8146affcb9dd014153f7520ae862ed4f3. Loadings and spread from the 250 sessions before the day. One position a fund at a time.",
+    "data": "Yahoo daily bars adjusted for splits and dividends, each fund from its start, loadings need 250 sessions.",
+    "min_n": 200,
+    "pass": "mean above zero with t at least 2.24, both halves above zero, and above zero without September 2008 to March 2009 and February to April 2020.",
+    "controls": "Each fund, the opposite trade after a like rise, one and ten sessions and the years from 2015 are printed and decide nothing. Hedge legs are charged inside the 0.1%. Opens on wild days can be far from any price one could get."
+   },
+   "experiments": [],
+   "testable_now": true,
+   "status": "untested",
+   "blocked_on": "",
+   "results": [],
+   "parent": "T-319",
+   "notes": "pre-registered 2027-01-02 before any result. Prior 0.15. A pass earns a forward paper record, not money."
   }
  ]
 }

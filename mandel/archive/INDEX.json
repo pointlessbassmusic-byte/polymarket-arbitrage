@@ -79757,6 +79757,158 @@
    "parked_reason": "",
    "in_git": true,
    "schema": "value = {day, value}"
+  },
+  "daily-history-EMB": {
+   "name": "daily-history-EMB",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-EMB.jsonl.gz",
+   "created_at": "2027-01-02T03:25:16.322767+00:00",
+   "rows": 4788,
+   "bytes": 184568,
+   "sha256": "991dfa2c3e761ca0da952643d8f15929df5ddbc06e45e67318264f0ef2c70e55",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/EMB?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-EMB; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1198074600, \"instrumentType\": \"ETF\", \"longName\": \"iShares J.P. Morgan USD Emerging Markets Bond ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-EMB": {
+   "name": "daily-events-EMB",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-EMB.jsonl.gz",
+   "created_at": "2027-01-02T03:25:16.494809+00:00",
+   "rows": 229,
+   "bytes": 4106,
+   "sha256": "df35a538e03ed887fa8e2c178a7679a28b2a6178adbdd8f1cf4a40a880ecfd73",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/EMB?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-EMB); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1198074600, \"instrumentType\": \"ETF\", \"longName\": \"iShares J.P. Morgan USD Emerging Markets Bond ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-SCHP": {
+   "name": "daily-history-SCHP",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-SCHP.jsonl.gz",
+   "created_at": "2027-01-02T03:25:18.255642+00:00",
+   "rows": 4127,
+   "bytes": 149491,
+   "sha256": "a70f8443593f275aa857a3157f206cf51dc9c99b52f386441fb98280ac08ed44",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SCHP?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-SCHP; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1281015000, \"instrumentType\": \"ETF\", \"longName\": \"Schwab U.S. TIPS ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-SCHP": {
+   "name": "daily-events-SCHP",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-SCHP.jsonl.gz",
+   "created_at": "2027-01-02T03:25:18.336969+00:00",
+   "rows": 136,
+   "bytes": 2646,
+   "sha256": "2bcd8fcd91d1f8ee78ba000596bb09c31b337c4d7b6b0a09174d9699b0e2801c",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/SCHP?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-SCHP); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1281015000, \"instrumentType\": \"ETF\", \"longName\": \"Schwab U.S. TIPS ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-VTIP": {
+   "name": "daily-history-VTIP",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-VTIP.jsonl.gz",
+   "created_at": "2027-01-02T03:25:20.229048+00:00",
+   "rows": 3572,
+   "bytes": 112185,
+   "sha256": "24b384705467c5aca9cfe5e6610a8a908e0b505b3a34d15f701c04dda0cc60cd",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/VTIP?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-VTIP; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1350394200, \"instrumentType\": \"ETF\", \"longName\": \"Vanguard Short-Term Inflation-Protected Securities Index Fund ETF Shares\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-VTIP": {
+   "name": "daily-events-VTIP",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-VTIP.jsonl.gz",
+   "created_at": "2027-01-02T03:25:20.310503+00:00",
+   "rows": 36,
+   "bytes": 917,
+   "sha256": "1627723d4fc7ce82f38ebcc997723dd7a814dc65bd711d7caa08fb69ebe8253c",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/VTIP?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-VTIP); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"NGM\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1350394200, \"instrumentType\": \"ETF\", \"longName\": \"Vanguard Short-Term Inflation-Protected Securities Index Fund ETF Shares\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
+  },
+  "daily-history-STIP": {
+   "name": "daily-history-STIP",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-history-STIP.jsonl.gz",
+   "created_at": "2027-01-02T03:25:22.246181+00:00",
+   "rows": 4043,
+   "bytes": 137357,
+   "sha256": "ee4a5d2672155b37282de652507100a733c81e208d778b88da72a9df7c94ae16",
+   "tags": [
+    "daily",
+    "history",
+    "prices"
+   ],
+   "recipe": "yahoo /v8/finance/chart/STIP?period1=-1400000000 (1925)&period2=now&interval=1d&events=div|split (available_at = bar time + 24h: a daily close is usable the next day); via mandel.data.market_history.fetch_daily_histories (query1, query2 fallback); bars not yet available at the fetch are left out; dividends and splits in daily-events-STIP; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1291386600, \"instrumentType\": \"ETF\", \"longName\": \"iShares 0-5 Year TIPS Bond ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "value = {symbol, t, open, high, low, close (split-adjusted), volume, adjclose (split and dividend adjusted, when Yahoo provides it)}"
+  },
+  "daily-events-STIP": {
+   "name": "daily-events-STIP",
+   "kind": "data",
+   "path": "mandel/archive/data/daily-events-STIP.jsonl.gz",
+   "created_at": "2027-01-02T03:25:22.326891+00:00",
+   "rows": 123,
+   "bytes": 2399,
+   "sha256": "c15111074260096002995ffa56665a5ffec031cb36ba327c68ebc5e05d8ac0a2",
+   "tags": [
+    "daily",
+    "dividends",
+    "events",
+    "prices",
+    "splits"
+   ],
+   "recipe": "yahoo /v8/finance/chart/STIP?period1=-1400000000&period2=now&interval=1d&events=div|split, chart.result[0].events (dividends, splits; the same call as daily-history-STIP); available_at = the ex-date bar time; meta {\"currency\": \"USD\", \"exchangeName\": \"PCX\", \"exchangeTimezoneName\": \"America/New_York\", \"firstTradeDate\": 1291386600, \"instrumentType\": \"ETF\", \"longName\": \"iShares 0-5 Year TIPS Bond ETF\"}. Yahoo Finance data: no redistribution licence (Yahoo terms of service), local disk only, never in git",
+   "parked_reason": "",
+   "in_git": false,
+   "schema": "kind dividend: value = {symbol, type, t (ex-date bar time, unix), ex_date, amount (per share as Yahoo shows it today, adjusted for later splits)}; kind split: value = {symbol, type, t, ex_date, numerator, denominator, ratio}; observed_at = available_at = the ex-date bar time (declared earlier, so conservative)"
   }
  }
 }
