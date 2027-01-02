@@ -17,7 +17,7 @@ from mandel.experiments.batch40_own_ideas import clustered
 from mandel.experiments.batch59_late_funds import ols
 from mandel.experiments.batch6_surf import _out
 
-CURVE = None                                           # (m, s), frozen by ``fit`` on 2025 and 2026
+CURVE = (-0.4993, 0.5076, -0.2669)                       # (m, s, m when s is 0), frozen by ``fit`` on 2025 and 2026, 279148 windows
 OLD = [bundle("BTCUSDT", m) for m in months("2023-01", "2024-12")]
 LOOKS, SHIFTS, MAIN = (60, 45, 30, 20, 10), (180, 420, 720), (0.90, 0.99)
 GX, GW = np.polynomial.hermite_e.hermegauss(41)
