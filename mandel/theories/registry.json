@@ -54020,9 +54020,11 @@
     "b66_frozen_curve"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-de10848d"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "quietminute",
@@ -54070,9 +54072,11 @@
     "b66_shifted_marks"
    ],
    "testable_now": true,
-   "status": "untested",
+   "status": "supported",
    "blocked_on": "",
-   "results": [],
+   "results": [
+    "X-a3663e85"
+   ],
    "parent": "",
    "web_sweep": {
     "cluster": "quietminute",
