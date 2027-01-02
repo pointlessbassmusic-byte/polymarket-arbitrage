@@ -54781,9 +54781,9 @@
    "experiments": [
     "b67_split_drift"
    ],
-   "testable_now": true,
-   "status": "untested",
-   "blocked_on": "",
+   "testable_now": false,
+   "status": "blocked",
+   "blocked_on": "split dates: Yahoo answered 429 to the first call on 2027-01-02; the run stopped and was not retried",
    "results": [],
    "parent": "T-661",
    "notes": "pre-registered 2027-01-02 before any result. Prior 0.12. A pass earns a forward paper record, not money."
